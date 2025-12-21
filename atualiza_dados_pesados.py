@@ -22,7 +22,12 @@ from tesouro_direto import atualizar_cache_tesouro_bruto
 from dados_focus import atualizar_cache_focus
 from balanca_comercial_bcb import atualizar_csv_balanca_comercial
 from risco_brasil_spread_10y import atualizar_spread_10y
-from dados_macro_fiscal_br import atualizar_divida_bruta_csv, atualizar_resultado_primario_csv
+from dados_macro_fiscal_br import (
+    atualizar_divida_bruta_csv,
+    atualizar_resultado_primario_csv,
+    atualizar_pnad_desemprego_csv,
+    atualizar_receita_despesa_nominal_csv,
+)
 from ipca_ibge import atualizar_ipca_mensal_csv
 from caged_saldo_brasil import atualizar_caged_saldo_brasil_csv
 from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidado, importar_sondagens_fgv_csv_wide
@@ -118,6 +123,22 @@ def main() -> None:
         print(f"    ✔ Resultado Primário ok ({len(df_prim)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Resultado Primário: {e}")
+
+    # 9b) Receita líquida e Despesa total (Tesouro) – nominais
+    try:
+        print("[9b] Atualizando Receita/Despesa (Tesouro)...")
+        df_rec, df_des = atualizar_receita_despesa_nominal_csv()
+        print(f"    ✔ Receita/Despesa ok (rec={len(df_rec)} | desp={len(df_des)} linhas).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Receita/Despesa (Tesouro): {e}")
+
+    # 9c) PNAD – taxa de desocupação (IBGE/SIDRA)
+    try:
+        print("[9c] Atualizando PNAD – taxa de desocupação (SIDRA)...")
+        df_pnad = atualizar_pnad_desemprego_csv()
+        print(f"    ✔ PNAD desemprego ok ({len(df_pnad)} linhas).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar PNAD desemprego: {e}")
     
     # 10) Novo Caged – saldo de empregos formais
     try:

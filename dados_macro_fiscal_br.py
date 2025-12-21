@@ -16,8 +16,16 @@ logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).parent
 CSV_DIVIDA_BRUTA = BASE_DIR / "data" / "fiscal" / "divida_bruta_pct_pib.csv"
 
+# CSV do IBC-Br (atividade) – gerado offline por `atualiza_dados_pesados.py`
+CSV_IBCBR = BASE_DIR / "data" / "atividade" / "ibcbr.csv"
+
 # CSV do Resultado Primário – Governo Central (R$ bi nominais)
 CSV_RESULTADO_PRIMARIO = BASE_DIR / "data" / "fiscal" / "resultado_primario_gc_bi.csv"
+
+# CSVs adicionais (offline-first) usados no runtime do dashboard
+CSV_PNAD_DESEMPREGO = BASE_DIR / "data" / "mercado_trabalho" / "pnad_desemprego.csv"
+CSV_RECEITA_LIQUIDA = BASE_DIR / "data" / "fiscal" / "receita_liquida_gc_bi.csv"
+CSV_DESPESA_TOTAL = BASE_DIR / "data" / "fiscal" / "despesa_total_gc_bi.csv"
 
 
 # =============================================================================
@@ -109,6 +117,34 @@ def _baixar_serie_sgs_json(codigo: int, n_ultimos: int = 24) -> pd.DataFrame:
     df = df.sort_values("data").tail(n_ultimos).reset_index(drop=True)
     return df
 
+
+def _carregar_ibcbr_csv_offline(n_ultimos: int = 180) -> pd.DataFrame:
+    """Carrega IBC-Br do CSV local (offline-first).
+
+    Espera colunas: `data`, `valor`.
+    O CSV é atualizado pelo job/script `atualiza_dados_pesados.py`.
+    """
+    if not CSV_IBCBR.exists():
+        return pd.DataFrame()
+
+    df = pd.read_csv(CSV_IBCBR)
+    if df is None or df.empty:
+        return pd.DataFrame()
+
+    if "data" not in df.columns or "valor" not in df.columns:
+        raise ValueError(
+            f"IBC-Br CSV inválido em {CSV_IBCBR} (esperado colunas 'data' e 'valor')."
+        )
+
+    df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    df = df.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+
+    if n_ultimos and len(df) > n_ultimos:
+        df = df.tail(n_ultimos).reset_index(drop=True)
+
+    return df
+
 def atualizar_divida_bruta_csv(n_ultimos: int = 240) -> pd.DataFrame:
     """
     Baixa a série de Dívida Bruta GG (% PIB) do SGS
@@ -171,7 +207,56 @@ def _carregar_ibcbr() -> tuple[
     - nível atual + m/m  -> série COM ajuste sazonal (SGS 24364)
     - variação 3m (dessaz.) -> também na série SA
     - variação a/a -> série SEM ajuste sazonal (SGS 24363)
+
+    Versão offline-first:
+    - 1ª tentativa: ler `data/atividade/ibcbr.csv` (atualizado offline pelo script);
+    - Fallback: baixar do SGS via API (quando o CSV não existir).
     """
+    # 1) tenta usar o CSV local (evita depender da API do BCB no runtime)
+    try:
+        df_off = _carregar_ibcbr_csv_offline(n_ultimos=180)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("IBC-Br: falha ao ler CSV local (%s): %s", CSV_IBCBR, exc)
+        df_off = pd.DataFrame()
+
+    if not df_off.empty and len(df_off) >= 2:
+        df_sa = df_off.sort_values("data").reset_index(drop=True)
+
+        ultimo_sa = df_sa.iloc[-1]
+        penultimo_sa = df_sa.iloc[-2]
+
+        nivel_sa = float(ultimo_sa["valor"])
+        var_mom = (nivel_sa / float(penultimo_sa["valor"]) - 1.0) * 100.0
+        data_ref = pd.to_datetime(ultimo_sa["data"])
+        ref_str = data_ref.strftime("%m/%Y")
+
+        # variação 3m (acumulada) usando o valor do mesmo mês de 3m atrás
+        data_3m = data_ref - pd.DateOffset(months=3)
+        mask_3m = (df_sa["data"].dt.year == data_3m.year) & (
+            df_sa["data"].dt.month == data_3m.month
+        )
+        df_3m = df_sa.loc[mask_3m]
+        if df_3m.empty:
+            var_3m = None
+        else:
+            valor_3m = float(df_3m.iloc[-1]["valor"])
+            var_3m = (nivel_sa / valor_3m - 1.0) * 100.0
+
+        # variação a/a (mesmo mês do ano anterior)
+        data_aa = data_ref - pd.DateOffset(years=1)
+        mask_aa = (df_sa["data"].dt.year == data_aa.year) & (
+            df_sa["data"].dt.month == data_aa.month
+        )
+        df_aa = df_sa.loc[mask_aa]
+        if df_aa.empty:
+            var_aa = None
+        else:
+            valor_aa = float(df_aa.iloc[-1]["valor"])
+            var_aa = (nivel_sa / valor_aa - 1.0) * 100.0
+
+        return nivel_sa, var_mom, ref_str, var_aa, var_3m
+
+    # 2) fallback: API SGS (se não existir CSV local)
     codigo_sa = 24364   # IBC-Br dessazonalizado
     codigo_nsa = 24363  # IBC-Br sem ajuste sazonal
 
@@ -355,35 +440,10 @@ def _carregar_desemprego_pnad() -> tuple[
     - taxa_24m     (mesmo trimestre móvel, 2 anos atrás)
     - referencia   (string para badge, ex.: 'TRI ATÉ OUT/2025')
     """
-    try:
-        resp = requests.get(PNAD_TAXA_DESOCUPACAO_URL, timeout=30)
-        resp.raise_for_status()
-        dados = resp.json()
-    except Exception as exc:  # noqa: BLE001
-        logger.error("Erro ao baixar PNAD (tabela 6381): %s", exc)
-        return None, None, None, None, None
-
-    # Primeira linha é cabeçalho -> pula com [1:]
-    df = pd.DataFrame(dados[1:])
+    df = _carregar_pnad_desemprego_offline_first()
 
     if df.empty:
         return None, None, None, None, None
-
-    # Valor da variável vem na coluna 'V' (string com vírgula)
-    df["valor"] = df["V"].str.replace(",", ".", regex=False).astype(float)
-
-    # D3N: nome do período (ex.: 'ago-set-out 2025')
-    # D3C: código do período
-    df["periodo_label"] = df["D3N"]
-    df["periodo_codigo"] = df["D3C"].astype(int)
-
-    # Ano = últimos 4 caracteres do label
-    df["ano"] = df["periodo_label"].str[-4:].astype(int)
-    # "chave" do trimestre (sem o ano), ex.: 'ago-set-out'
-    df["tri_key"] = df["periodo_label"].str[:-5].str.strip()
-
-    # Ordena do mais antigo para o mais recente
-    df = df.sort_values(["ano", "periodo_codigo"]).reset_index(drop=True)
 
     ultimo = df.iloc[-1]
     taxa_atual = float(ultimo["valor"])
@@ -439,6 +499,220 @@ PNAD_TAXA_DESOCUPACAO_URL = (
     "https://apisidra.ibge.gov.br/values/"
     "t/6381/n1/1/v/4099/p/all/d/v4099%201?formato=json"
 )
+
+
+def _baixar_pnad_desemprego_df() -> Optional[pd.DataFrame]:
+    """Baixa a PNAD (taxa de desocupação) e normaliza em um DataFrame.
+
+    Retorna colunas:
+      - periodo_label
+      - periodo_codigo
+      - ano
+      - tri_key
+      - valor
+    """
+    try:
+        resp = requests.get(PNAD_TAXA_DESOCUPACAO_URL, timeout=30)
+        resp.raise_for_status()
+        dados = resp.json()
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Erro ao baixar PNAD (tabela 6381): %s", exc)
+        return None
+
+    if not dados or len(dados) < 2:
+        return None
+
+    df = pd.DataFrame(dados[1:])
+    if df.empty:
+        return None
+
+    # Valor da variável vem na coluna 'V' (string com vírgula)
+    df["valor"] = pd.to_numeric(
+        df["V"].astype(str).str.replace(",", ".", regex=False),
+        errors="coerce",
+    )
+
+    df["periodo_label"] = df["D3N"].astype(str)
+    df["periodo_codigo"] = pd.to_numeric(df["D3C"], errors="coerce")
+
+    # Ano = últimos 4 caracteres do label
+    df["ano"] = pd.to_numeric(df["periodo_label"].str[-4:], errors="coerce")
+    # "chave" do trimestre (sem o ano), ex.: 'ago-set-out'
+    df["tri_key"] = df["periodo_label"].str[:-5].str.strip()
+
+    df = (
+        df[["periodo_label", "periodo_codigo", "ano", "tri_key", "valor"]]
+        .dropna(subset=["periodo_label", "periodo_codigo", "ano", "valor"])
+        .sort_values(["ano", "periodo_codigo"])
+        .reset_index(drop=True)
+    )
+    return df
+
+
+def _carregar_pnad_desemprego_csv_offline() -> pd.DataFrame:
+    """Carrega PNAD desemprego do CSV local (se existir)."""
+    if not CSV_PNAD_DESEMPREGO.exists():
+        return pd.DataFrame()
+
+    df = pd.read_csv(CSV_PNAD_DESEMPREGO)
+    if df is None or df.empty:
+        return pd.DataFrame()
+
+    for col in ["periodo_label", "tri_key"]:
+        if col in df.columns:
+            df[col] = df[col].astype(str)
+
+    for col in ["periodo_codigo", "ano", "valor"]:
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    obrigatorias = {"periodo_label", "periodo_codigo", "ano", "valor"}
+    if not obrigatorias.issubset(set(df.columns)):
+        raise ValueError(
+            f"PNAD CSV inválido em {CSV_PNAD_DESEMPREGO} (esperado colunas {sorted(obrigatorias)})."
+        )
+
+    if "tri_key" not in df.columns:
+        df["tri_key"] = df["periodo_label"].str[:-5].str.strip()
+
+    df = (
+        df.dropna(subset=["periodo_label", "periodo_codigo", "ano", "valor"])
+        .sort_values(["ano", "periodo_codigo"])
+        .reset_index(drop=True)
+    )
+    return df
+
+
+def _carregar_pnad_desemprego_offline_first() -> pd.DataFrame:
+    """Offline-first para PNAD: tenta CSV; se falhar, baixa e atualiza o CSV."""
+    try:
+        df = _carregar_pnad_desemprego_csv_offline()
+        if not df.empty:
+            return df
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("PNAD: falha ao ler CSV local (%s): %s", CSV_PNAD_DESEMPREGO, exc)
+
+    df_online = _baixar_pnad_desemprego_df()
+    if df_online is None or df_online.empty:
+        return pd.DataFrame()
+
+    try:
+        CSV_PNAD_DESEMPREGO.parent.mkdir(parents=True, exist_ok=True)
+        df_online.to_csv(CSV_PNAD_DESEMPREGO, index=False)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("PNAD: não consegui atualizar CSV em %s: %s", CSV_PNAD_DESEMPREGO, exc)
+
+    return df_online
+
+
+def atualizar_pnad_desemprego_csv() -> pd.DataFrame:
+    """Atualiza o CSV offline da taxa de desocupação (PNAD) em data/mercado_trabalho/."""
+    df = _baixar_pnad_desemprego_df()
+    if df is None or df.empty:
+        raise RuntimeError("Não foi possível atualizar o CSV de desemprego (PNAD).")
+
+    CSV_PNAD_DESEMPREGO.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(CSV_PNAD_DESEMPREGO, index=False)
+    logger.info("CSV de desemprego (PNAD) atualizado (%d linhas) em %s", len(df), CSV_PNAD_DESEMPREGO)
+    return df
+
+
+def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
+    """Baixa uma série mensal do Tesouro e normaliza em colunas ['data', 'valor_bi']."""
+    try:
+        resp = requests.get(url, timeout=30)
+        resp.raise_for_status()
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Erro ao baixar série do Tesouro (%s): %s", url, exc)
+        return None
+
+    try:
+        df_raw = pd.read_csv(
+            BytesIO(resp.content),
+            sep=None,
+            engine="python",
+            encoding="latin-1",
+        )
+    except Exception as exc:  # noqa: BLE001
+        logger.error("Erro ao ler CSV do Tesouro (%s): %s", url, exc)
+        return None
+
+    if df_raw.empty or df_raw.shape[1] < 2:
+        return None
+
+    col_data = df_raw.columns[0]
+    col_val = df_raw.columns[1]
+
+    df = df_raw[[col_data, col_val]].copy()
+    df.columns = ["data", "valor_milhoes"]
+
+    df["data"] = pd.to_datetime(
+        df["data"].astype(str).str.strip(),
+        dayfirst=True,
+        errors="coerce",
+    )
+    df["valor_milhoes"] = pd.to_numeric(
+        df["valor_milhoes"].astype(str)
+        .str.replace(".", "", regex=False)
+        .str.replace(",", ".", regex=False),
+        errors="coerce",
+    )
+
+    df = df.dropna(subset=["data", "valor_milhoes"]).sort_values("data")
+    if df.empty:
+        return None
+
+    df["valor_bi"] = df["valor_milhoes"] / 1000.0
+    df = df[["data", "valor_bi"]].reset_index(drop=True)
+    return df
+
+
+def _carregar_serie_tesouro_bi_offline_first(url: str, csv_path: Path) -> pd.DataFrame:
+    """Offline-first para séries do Tesouro: tenta CSV; se falhar, baixa e atualiza o CSV."""
+    if csv_path.exists():
+        try:
+            df = pd.read_csv(csv_path)
+            if df is not None and not df.empty and {"data", "valor_bi"}.issubset(df.columns):
+                df["data"] = pd.to_datetime(df["data"], errors="coerce")
+                df["valor_bi"] = pd.to_numeric(df["valor_bi"], errors="coerce")
+                df = df.dropna(subset=["data", "valor_bi"]).sort_values("data").reset_index(drop=True)
+                if not df.empty:
+                    return df
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Tesouro: falha ao ler CSV local (%s): %s", csv_path, exc)
+
+    df_online = _baixar_serie_tesouro_mensal_bi(url)
+    if df_online is None or df_online.empty:
+        return pd.DataFrame(columns=["data", "valor_bi"])
+
+    try:
+        csv_path.parent.mkdir(parents=True, exist_ok=True)
+        df_online.to_csv(csv_path, index=False)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Tesouro: não consegui atualizar CSV em %s: %s", csv_path, exc)
+
+    return df_online
+
+
+def atualizar_receita_despesa_nominal_csv() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Atualiza os CSVs offline de Receita líquida e Despesa total do Governo Central."""
+    df_rec = _baixar_serie_tesouro_mensal_bi(URL_TESOURO_RECEITA_LIQ)
+    df_des = _baixar_serie_tesouro_mensal_bi(URL_TESOURO_DESPESA_TOTAL)
+    if df_rec is None or df_rec.empty or df_des is None or df_des.empty:
+        raise RuntimeError("Não foi possível atualizar Receita/Despesa do Tesouro.")
+
+    CSV_RECEITA_LIQUIDA.parent.mkdir(parents=True, exist_ok=True)
+    df_rec.to_csv(CSV_RECEITA_LIQUIDA, index=False)
+    df_des.to_csv(CSV_DESPESA_TOTAL, index=False)
+
+    logger.info(
+        "CSVs de Receita/Despesa atualizados: %s (%d) | %s (%d)",
+        CSV_RECEITA_LIQUIDA,
+        len(df_rec),
+        CSV_DESPESA_TOTAL,
+        len(df_des),
+    )
+    return df_rec, df_des
 
 def _baixar_resultado_primario_df() -> Optional[pd.DataFrame]:
     """
@@ -726,50 +1000,18 @@ def _carregar_receita_despesa_nominal() -> Tuple[
     def _processar_serie(url: str) -> Tuple[
         Optional[float], Optional[float], Optional[float]
     ]:
-        try:
-            resp = requests.get(url, timeout=30)
-            resp.raise_for_status()
-        except Exception as exc:  # noqa: BLE001
-            logger.error("Erro ao baixar série do Tesouro (%s): %s", url, exc)
+        csv_path = None
+        if url == URL_TESOURO_RECEITA_LIQ:
+            csv_path = CSV_RECEITA_LIQUIDA
+        elif url == URL_TESOURO_DESPESA_TOTAL:
+            csv_path = CSV_DESPESA_TOTAL
+
+        if csv_path is None:
             return None, None, None
 
-        try:
-            df = pd.read_csv(
-                BytesIO(resp.content),
-                sep=";",
-                encoding="latin-1",
-            )
-        except Exception as exc:  # noqa: BLE001
-            logger.error("Erro ao ler CSV do Tesouro (%s): %s", url, exc)
+        df = _carregar_serie_tesouro_bi_offline_first(url, csv_path)
+        if df.empty or len(df) < 1:
             return None, None, None
-
-        if df.empty or df.shape[1] < 2:
-            return None, None, None
-
-        col_data = df.columns[0]
-        col_val = df.columns[1]
-
-        df = (
-            df[[col_data, col_val]]
-            .rename(columns={col_data: "data", col_val: "valor_milhoes"})
-        )
-
-        df["data"] = pd.to_datetime(
-            df["data"].astype(str).str.strip(),
-            dayfirst=True,
-            errors="coerce",
-        )
-        df["valor_milhoes"] = pd.to_numeric(
-            df["valor_milhoes"],
-            errors="coerce",
-        )
-
-        df = df.dropna(subset=["data", "valor_milhoes"]).sort_values("data")
-        if df.empty:
-            return None, None, None
-
-        # converte para R$ bi
-        df["valor_bi"] = df["valor_milhoes"] / 1000.0
 
         # último dado (mês mais recente)
         ult = df.iloc[-1]
@@ -819,29 +1061,14 @@ def carregar_pnad_desemprego_br() -> pd.DataFrame:
       - ano: ano do período
       - periodo_codigo: código do período (para ordenar)
     """
-    resp = requests.get(PNAD_TAXA_DESOCUPACAO_URL, timeout=30)
-    resp.raise_for_status()
-    dados = resp.json()
+        if True:
+        df = _carregar_pnad_desemprego_offline_first()
+        if df.empty:
+            if True:
+                return pd.DataFrame(columns=["periodo_label", "valor", "ano", "periodo_codigo"])
 
-    # Primeira linha é cabeçalho -> pula com [1:]
-    df = pd.DataFrame(dados[1:])
-
-    # Valor da variável vem na coluna 'V' (string com vírgula)
-    df["valor"] = df["V"].str.replace(",", ".", regex=False).astype(float)
-
-    # No SIDRA:
-    # - D3N = nome do período (trimestre móvel)
-    # - D3C = código do período
-    df["periodo_label"] = df["D3N"]
-    df["periodo_codigo"] = df["D3C"].astype(int)
-
-    # Ano = últimos 4 caracteres do label (ex.: '2025')
-    df["ano"] = df["periodo_label"].str[-4:].astype(int)
-
-    # Ordena do mais antigo pro mais recente
-    df = df.sort_values(["ano", "periodo_codigo"]).reset_index(drop=True)
-
-    return df
+        # Mantém o contrato público (subconjunto de colunas)
+        return df[["periodo_label", "valor", "ano", "periodo_codigo"]].copy()
 
 
 # =============================================================================

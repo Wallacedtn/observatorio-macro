@@ -1,0 +1,119 @@
+# config.py
+# -*- coding: utf-8 -*-
+
+"""
+Configurações globais do projeto Tesouro Macro Dashboard.
+"""
+
+from pathlib import Path
+
+# =============================================================================
+# CONFIGURAÇÕES DE SÉRIES SGS
+# =============================================================================
+
+SGS_SERIES = {
+    "selic_meta_aa": 432,
+    "cdi_diario": 12,
+    "ptax_venda": 10813,
+}
+
+# =============================================================================
+# CONFIGURAÇÕES IBGE
+# =============================================================================
+
+IBGE_TABELA_IPCA = 1737
+IBGE_VARIAVEL_IPCA = 63  # variação mensal (%)
+
+IBGE_TABELA_IPCA15 = 3065
+IBGE_VARIAVEL_IPCA15 = 355
+
+IBGE_NIVEL_BRASIL = "n1/all"  # nível Brasil
+
+# =============================================================================
+# DIRETÓRIOS DE DADOS
+# =============================================================================
+
+# Diretórios principais de dados (iguais às 3 seções do site)
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+
+EMBI_CACHE_PATH = DATA_DIR / "embi_brasil.csv"
+
+DATA_CURTO_PRAZO_DIR = DATA_DIR / "curto_prazo"
+DATA_EXPECTATIVAS_DIR = DATA_DIR / "expectativas"
+DATA_CURVAS_TESOURO_DIR = DATA_DIR / "curvas_tesouro"
+
+# FOCUS – endpoint definitivo (ExpectativasMercadoAnuais)
+FOCUS_BASE_URL = (
+    "https://olinda.bcb.gov.br/olinda/servico/"
+    "Expectativas/versao/v1/odata/ExpectativasMercadoAnuais"
+)
+
+FOCUS_TOP5_ANUAIS_URL = (
+    "https://olinda.bcb.gov.br/olinda/servico/"
+    "Expectativas/versao/v1/odata/ExpectativasMercadoTop5Anuais"
+)
+
+# Endpoint para expectativas MENSais (IPCA, câmbio, etc.)
+FOCUS_MENSAIS_URL = (
+    "https://olinda.bcb.gov.br/olinda/servico/"
+    "Expectativas/versao/v1/odata/ExpectativaMercadoMensais"
+)
+
+# Tolerância para considerar variações "nulas" no Focus (em pontos percentuais)
+FOCUS_DIFF_TOL = 0.01  # 0,01 = 1 basis point
+
+# Arquivos de cache do Focus (ficam em data/expectativas/)
+FOCUS_CACHE_DIR = DATA_EXPECTATIVAS_DIR
+FOCUS_CACHE_FILE = FOCUS_CACHE_DIR / "focus_expectativas_anuais.csv"
+FOCUS_TOP5_CACHE_FILE = FOCUS_CACHE_DIR / "focus_expectativas_top5_anuais.csv"
+FOCUS_MENSAIS_CACHE_FILE = FOCUS_CACHE_DIR / "focus_expectativas_mensais.csv"
+
+# === Balança Comercial (CSV mensal em US$ milhões) ==========================
+DATA_SETOR_EXTERNO_DIR = DATA_DIR / "setor_externo"
+BALANCA_COMERCIAL_CSV = DATA_SETOR_EXTERNO_DIR / "balanca_comercial_mensal_usd.csv"
+
+# Preços / Inflação
+DATA_PRECOS_DIR = DATA_DIR / "precos"
+IPCA_MENSAL_CSV = DATA_PRECOS_DIR / "ipca_mensal_ibge.csv"
+
+DATA_ATIVIDADE_DIR = DATA_DIR / "atividade"
+NUCI_CSV = DATA_ATIVIDADE_DIR / "nuci_capacidade.csv"
+IBC_BR_CSV = DATA_ATIVIDADE_DIR / "ibcbr.csv"
+
+# IBGE (CSV offline) – Coincidentes de atividade
+PIM_CSV = DATA_ATIVIDADE_DIR / "pim_pf.csv"
+PMS_CSV = DATA_ATIVIDADE_DIR / "pms.csv"
+PMC_CSV = DATA_ATIVIDADE_DIR / "pmc.csv"
+
+# =============================================================================
+# UI ICONS
+# =============================================================================
+
+ICON_PERCENT = """
+<div class="ion-icon">
+  <svg viewBox="0 0 24 24" width="20" height="20">
+    <line x1="5" y1="19" x2="19" y2="5" />
+    <circle cx="8" cy="8" r="2.2" />
+    <circle cx="16" cy="16" r="2.2" />
+  </svg>
+</div>
+"""
+
+ICON_CHART = """
+<div class="ion-icon">
+  <svg viewBox="0 0 24 24" width="20" height="20">
+    <polyline points="4 16 9 11 13 14 20 7" />
+    <polyline points="4 4 4 20 20 20" />
+  </svg>
+</div>
+"""
+
+ICON_DOLLAR = """
+<div class="ion-icon">
+  <svg viewBox="0 0 24 24" width="20" height="20">
+    <path d="M12 2v20" />
+    <path d="M17 7c0-2.2-2.2-3-5-3s-5 0.8-5 3 2.2 3 5 3 5 0.8 5 3-2.2 3-5 3-5-0.8-5-3" />
+  </svg>
+</div>
+"""

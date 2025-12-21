@@ -2,7 +2,7 @@
 setlocal
 
 REM Vai para a pasta do projeto
-cd /d C:\Dev\tesouro
+cd /d "%~dp0"
 
 REM Ativa o ambiente virtual
 call .venv\Scripts\activate.bat
