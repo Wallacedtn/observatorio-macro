@@ -11,6 +11,8 @@ from typing import Optional, Tuple, Dict, Any, List
 from functools import lru_cache
 from dateutil.relativedelta import relativedelta
 from icalendar import Calendar
+
+from config import ALLOW_NETWORK
 def _to_float_scalar(val: Any) -> float:
     """
     Converte de forma segura um valor vindo de pandas para float nativo.
@@ -187,6 +189,9 @@ _CACHED_DATAS_COPOM: Optional[List[date]] = None
 
 def _carregar_datas_copom_ics() -> List[date]:
     """Baixa o .ics do BC e extrai as datas de decisão do Copom."""
+    if not ALLOW_NETWORK:
+        raise RuntimeError("Rede desabilitada (runtime CSV-only).")
+
     resp = requests.get(COPOM_ICS_URL, timeout=10)
     resp.raise_for_status()
 
@@ -233,6 +238,10 @@ def _get_datas_copom() -> List[date]:
     global _CACHED_DATAS_COPOM
 
     if _CACHED_DATAS_COPOM is not None:
+        return _CACHED_DATAS_COPOM
+
+    if not ALLOW_NETWORK:
+        _CACHED_DATAS_COPOM = COPOM_DATAS_FIXAS
         return _CACHED_DATAS_COPOM
 
     datas: List[date] = []
@@ -284,6 +293,11 @@ def _buscar_serie_sgs_cached(
     Versão simplificada de busca na API do BCB (SGS), com cache em memória.
     Retorna DataFrame com colunas: data (datetime64) e valor (float).
     """
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
+
     url = (
         f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
         f"?formato=json&dataInicial={data_inicial}&dataFinal={data_final}"
@@ -1015,20 +1029,18 @@ def atualizar_cache_curto_prazo() -> None:
 
 def carregar_dados_curto_prazo_br() -> DadosCurtoPrazoBR:
     """
-    Carrega todos os dados usados no bloco 'Indicadores de Curto Prazo – Brasil'.
+        Carrega todos os dados usados no bloco 'Indicadores de Curto Prazo – Brasil'.
 
-     Agora:
-      • Selic, CDI e PTAX vêm de dados reais da API do BCB (SGS).
-      • Ibovespa via histórico local (CSV do Ipeadata, atualizado automaticamente).
-      • DI Futuro 2a / 5a via snapshot B3 (di_futuro_b3).
+        Runtime do Streamlit: CSV-only.
+        Rede (SGS/B3/etc.) deve ser usada somente no job `atualiza_dados_pesados.py`.
     """
 
     # ---------------------
     # Moeda & Juros
     # ---------------------
 
-    # Defaults (caso alguma API quebre, não derruba o app)
-    selic_meta = 10.75
+    # Defaults (CSV-only): se não houver CSV, mantemos None (UI deve mostrar "sem dados")
+    selic_meta = None
     selic_12m = None
     selic_24m = None
     selic_ultima_decisao = None
@@ -1055,10 +1067,7 @@ def carregar_dados_curto_prazo_br() -> DadosCurtoPrazoBR:
             df_selic = pd.read_csv(CAMINHO_SGS_SELIC)
             df_selic["data"] = pd.to_datetime(df_selic["data"])
         else:
-            df_selic = buscar_selic_meta_aa(
-                data_inicial=_dois_anos_atras_str(),
-                data_final=_hoje_str(),
-            )
+            df_selic = pd.DataFrame()
 
         if not df_selic.empty:
             df_selic = df_selic.sort_values("data").reset_index(drop=True)
@@ -1121,7 +1130,7 @@ def carregar_dados_curto_prazo_br() -> DadosCurtoPrazoBR:
             df_cdi = pd.read_csv(CAMINHO_SGS_CDI)
             df_cdi["data"] = pd.to_datetime(df_cdi["data"])
         else:
-            df_cdi = buscar_cdi_diario()  # por padrão usa ~1 ano
+            df_cdi = pd.DataFrame()
 
         if not df_cdi.empty:
             df_cdi = df_cdi.sort_values("data").reset_index(drop=True)
@@ -1168,7 +1177,7 @@ def carregar_dados_curto_prazo_br() -> DadosCurtoPrazoBR:
             df_ptax = pd.read_csv(CAMINHO_SGS_PTAX)
             df_ptax["data"] = pd.to_datetime(df_ptax["data"])
         else:
-            df_ptax = buscar_ptax_venda()
+            df_ptax = pd.DataFrame()
 
         if not df_ptax.empty:
             df_ptax = df_ptax.sort_values("data").reset_index(drop=True)

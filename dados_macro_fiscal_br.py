@@ -10,6 +10,8 @@ import pandas as pd
 import requests
 from pathlib import Path
 
+from config import ALLOW_NETWORK
+
 logger = logging.getLogger(__name__)
 
 # Caminho base e CSV da Dívida Bruta
@@ -22,10 +24,8 @@ CSV_IBCBR = BASE_DIR / "data" / "atividade" / "ibcbr.csv"
 # CSV do Resultado Primário – Governo Central (R$ bi nominais)
 CSV_RESULTADO_PRIMARIO = BASE_DIR / "data" / "fiscal" / "resultado_primario_gc_bi.csv"
 
-# CSVs adicionais (offline-first) usados no runtime do dashboard
+# CSV adicional (offline-first) usado no runtime do dashboard
 CSV_PNAD_DESEMPREGO = BASE_DIR / "data" / "mercado_trabalho" / "pnad_desemprego.csv"
-CSV_RECEITA_LIQUIDA = BASE_DIR / "data" / "fiscal" / "receita_liquida_gc_bi.csv"
-CSV_DESPESA_TOTAL = BASE_DIR / "data" / "fiscal" / "despesa_total_gc_bi.csv"
 
 
 # =============================================================================
@@ -75,15 +75,6 @@ class DadosMacroFiscalBr:
 
 
     # ----- Receita e despesa do Governo Central (nominais) -----
-    receita_mes_bi: Optional[float] = None
-    receita_mes_delta_bi_aa: Optional[float] = None
-    receita_mes_var_aa_pct: Optional[float] = None
-
-    despesa_mes_bi: Optional[float] = None
-    despesa_mes_delta_bi_aa: Optional[float] = None
-    despesa_mes_var_aa_pct: Optional[float] = None
-
-
     balanca_12m_usd_bi: Optional[float] = None
     balanca_delta_usd_bi_12m: Optional[float] = None
 
@@ -100,6 +91,11 @@ def _baixar_serie_sgs_json(codigo: int, n_ultimos: int = 24) -> pd.DataFrame:
     e faz o "tail" no pandas.
     """
     url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json"
+
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
 
     resp = requests.get(url, timeout=10)
     resp.raise_for_status()
@@ -256,7 +252,10 @@ def _carregar_ibcbr() -> tuple[
 
         return nivel_sa, var_mom, ref_str, var_aa, var_3m
 
-    # 2) fallback: API SGS (se não existir CSV local)
+    # 2) fallback: API SGS (somente no job de atualização)
+    if not ALLOW_NETWORK:
+        return None, None, None, None, None
+
     codigo_sa = 24364   # IBC-Br dessazonalizado
     codigo_nsa = 24363  # IBC-Br sem ajuste sazonal
 
@@ -367,11 +366,15 @@ def _carregar_divida_bruta() -> tuple[
         )
         df = None
 
-    # 2) se não deu pra usar o CSV, cai para a API SGS (fallback)
-    if df is None or df.empty:
+    # 2) se não deu pra usar o CSV, cai para a API SGS (somente no job)
+    if (df is None or df.empty) and ALLOW_NETWORK:
         try:
             df = _baixar_serie_sgs_json(codigo_divida, n_ultimos=240)
         except Exception as exc:  # noqa: BLE001
+                # Sem rede: runtime CSV-only (não tenta fallback)
+                if df is None or df.empty:
+                    return None, None, None, None, None
+
             logger.error(
                 "Erro ao baixar Dívida Bruta GG (SGS %s): %s",
                 codigo_divida,
@@ -485,16 +488,6 @@ URL_TESOURO_RESULTADO_PRIMARIO = (
     "backend-series-temporais/rest/Public/SerieGrafico/Download/8055"
 )
 
-URL_TESOURO_RECEITA_LIQ = (
-    "https://series-temporais-externo-frontend.tesouro.gov.br/"
-    "backend-series-temporais/rest/Public/SerieGrafico/Download/7960"
-)
-
-URL_TESOURO_DESPESA_TOTAL = (
-    "https://series-temporais-externo-frontend.tesouro.gov.br/"
-    "backend-series-temporais/rest/Public/SerieGrafico/Download/7970"
-)
-
 PNAD_TAXA_DESOCUPACAO_URL = (
     "https://apisidra.ibge.gov.br/values/"
     "t/6381/n1/1/v/4099/p/all/d/v4099%201?formato=json"
@@ -511,6 +504,9 @@ def _baixar_pnad_desemprego_df() -> Optional[pd.DataFrame]:
       - tri_key
       - valor
     """
+    if not ALLOW_NETWORK:
+        return None
+
     try:
         resp = requests.get(PNAD_TAXA_DESOCUPACAO_URL, timeout=30)
         resp.raise_for_status()
@@ -584,13 +580,19 @@ def _carregar_pnad_desemprego_csv_offline() -> pd.DataFrame:
 
 
 def _carregar_pnad_desemprego_offline_first() -> pd.DataFrame:
-    """Offline-first para PNAD: tenta CSV; se falhar, baixa e atualiza o CSV."""
+    """PNAD no runtime: CSV-only.
+
+    No job (TESOURO_ALLOW_NETWORK=1), se faltar CSV, baixa e atualiza.
+    """
     try:
         df = _carregar_pnad_desemprego_csv_offline()
         if not df.empty:
             return df
     except Exception as exc:  # noqa: BLE001
         logger.warning("PNAD: falha ao ler CSV local (%s): %s", CSV_PNAD_DESEMPREGO, exc)
+
+    if not ALLOW_NETWORK:
+        return pd.DataFrame()
 
     df_online = _baixar_pnad_desemprego_df()
     if df_online is None or df_online.empty:
@@ -619,6 +621,8 @@ def atualizar_pnad_desemprego_csv() -> pd.DataFrame:
 
 def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
     """Baixa uma série mensal do Tesouro e normaliza em colunas ['data', 'valor_bi']."""
+    if not ALLOW_NETWORK:
+        return None
     try:
         resp = requests.get(url, timeout=30)
         resp.raise_for_status()
@@ -667,113 +671,6 @@ def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
     return df
 
 
-def _carregar_serie_tesouro_bi_offline_first(url: str, csv_path: Path) -> pd.DataFrame:
-    """Offline-first para séries do Tesouro: tenta CSV; se falhar, baixa e atualiza o CSV."""
-    if csv_path.exists():
-        try:
-            df = pd.read_csv(csv_path)
-            if df is not None and not df.empty and {"data", "valor_bi"}.issubset(df.columns):
-                df["data"] = pd.to_datetime(df["data"], errors="coerce")
-                df["valor_bi"] = pd.to_numeric(df["valor_bi"], errors="coerce")
-                df = df.dropna(subset=["data", "valor_bi"]).sort_values("data").reset_index(drop=True)
-                if not df.empty:
-                    return df
-        except Exception as exc:  # noqa: BLE001
-            logger.warning("Tesouro: falha ao ler CSV local (%s): %s", csv_path, exc)
-
-    df_online = _baixar_serie_tesouro_mensal_bi(url)
-    if df_online is None or df_online.empty:
-        return pd.DataFrame(columns=["data", "valor_bi"])
-
-    try:
-        csv_path.parent.mkdir(parents=True, exist_ok=True)
-        df_online.to_csv(csv_path, index=False)
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Tesouro: não consegui atualizar CSV em %s: %s", csv_path, exc)
-
-    return df_online
-
-
-def atualizar_receita_despesa_nominal_csv() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Atualiza os CSVs offline de Receita líquida e Despesa total do Governo Central."""
-    df_rec = _baixar_serie_tesouro_mensal_bi(URL_TESOURO_RECEITA_LIQ)
-    df_des = _baixar_serie_tesouro_mensal_bi(URL_TESOURO_DESPESA_TOTAL)
-    if df_rec is None or df_rec.empty or df_des is None or df_des.empty:
-        raise RuntimeError("Não foi possível atualizar Receita/Despesa do Tesouro.")
-
-    CSV_RECEITA_LIQUIDA.parent.mkdir(parents=True, exist_ok=True)
-    df_rec.to_csv(CSV_RECEITA_LIQUIDA, index=False)
-    df_des.to_csv(CSV_DESPESA_TOTAL, index=False)
-
-    logger.info(
-        "CSVs de Receita/Despesa atualizados: %s (%d) | %s (%d)",
-        CSV_RECEITA_LIQUIDA,
-        len(df_rec),
-        CSV_DESPESA_TOTAL,
-        len(df_des),
-    )
-    return df_rec, df_des
-
-def _baixar_resultado_primario_df() -> Optional[pd.DataFrame]:
-    """
-    Baixa a série 10.04.1 (Resultado Primário GC) do Tesouro,
-    faz toda a limpeza e devolve um DataFrame com:
-
-      - data      (datetime64[ns])
-      - valor_bi  (R$ bilhões NOMINAIS)
-
-    Esse helper é usado tanto pelo job diário (atualizar CSV)
-    quanto pelo loader offline-first.
-    """
-    try:
-        resp = requests.get(URL_TESOURO_RESULTADO_PRIMARIO, timeout=30)
-        resp.raise_for_status()
-    except Exception as exc:  # noqa: BLE001
-        logger.warning(
-            "Erro ao baixar série de resultado primário do Tesouro (%s): %s",
-            URL_TESOURO_RESULTADO_PRIMARIO,
-            exc,
-        )
-        return None
-
-    try:
-        # deixa o pandas descobrir o separador (; , ou tab)
-        df_prim = pd.read_csv(
-            BytesIO(resp.content),
-            sep=None,
-            engine="python",
-            encoding="latin-1",
-        )
-    except Exception as exc:  # noqa: BLE001
-        logger.exception(
-            "Erro ao ler arquivo de resultado primário (CSV Tesouro): %s",
-            exc,
-        )
-        return None
-
-    if df_prim.empty:
-        logger.error("CSV do Tesouro veio vazio ou ilegível (resultado primário).")
-        return None
-
-    # ---------------------------
-    # 2) Seleciona colunas certas (Data / Valor)
-    # ---------------------------
-    df_prim.columns = [c.strip() for c in df_prim.columns]
-
-    if "Data" not in df_prim.columns or "Valor" not in df_prim.columns:
-        logger.error(
-            "CSV do Tesouro sem colunas 'Data'/'Valor' (resultado primário): %s",
-            list(df_prim.columns),
-        )
-        return None
-
-    df_prim = df_prim[["Data", "Valor"]].copy()
-    df_prim.rename(
-        columns={"Data": "data", "Valor": "valor_milhoes"},
-        inplace=True,
-    )
-
-    # normaliza texto bruto da coluna de valores
     val_raw = df_prim["valor_milhoes"].astype(str).str.strip()
 
     # trata formato com vírgula/ponto (suporta tanto '36526,68' quanto '36.526,68')
@@ -885,11 +782,15 @@ def _carregar_resultado_primario_real_ipea_style() -> Tuple[
         )
         df = None
 
-    # 2) Se não deu pra usar o CSV, cai para a API do Tesouro (fallback)
-    if df is None or df.empty:
+    # 2) Se não deu pra usar o CSV, cai para a API do Tesouro (somente no job)
+    if (df is None or df.empty) and ALLOW_NETWORK:
         df = _baixar_resultado_primario_df()
         if df is None or df.empty:
             return (None, None, None, None, None, None, None)
+    # Sem rede: runtime CSV-only (não tenta fallback)
+    if df is None or df.empty:
+        return (None, None, None, None, None, None, None)
+
 
         # tenta salvar/atualizar o CSV, mas sem travar se der erro
         try:
@@ -979,77 +880,6 @@ def _carregar_resultado_primario_real_ipea_style() -> Tuple[
 
 
 
-def _carregar_receita_despesa_nominal() -> Tuple[
-    Optional[float], Optional[float], Optional[float],
-    Optional[float], Optional[float], Optional[float],
-]:
-    """
-    Lê duas séries do Tesouro:
-      - Receita líquida (10.01.2, URL_TESOURO_RECEITA_LIQ)
-      - Despesa total (10.03.1, URL_TESOURO_DESPESA_TOTAL)
-
-    e devolve, nessa ordem:
-      0) receita_mes_bi        -> mês em R$ bi
-      1) receita_delta_bi_aa   -> delta em R$ bi vs mesmo mês do ano anterior
-      2) receita_var_aa_pct    -> variação a/a em %
-      3) despesa_mes_bi        -> mês em R$ bi
-      4) despesa_delta_bi_aa   -> delta em R$ bi vs mesmo mês do ano anterior
-      5) despesa_var_aa_pct    -> variação a/a em %
-    """
-
-    def _processar_serie(url: str) -> Tuple[
-        Optional[float], Optional[float], Optional[float]
-    ]:
-        csv_path = None
-        if url == URL_TESOURO_RECEITA_LIQ:
-            csv_path = CSV_RECEITA_LIQUIDA
-        elif url == URL_TESOURO_DESPESA_TOTAL:
-            csv_path = CSV_DESPESA_TOTAL
-
-        if csv_path is None:
-            return None, None, None
-
-        df = _carregar_serie_tesouro_bi_offline_first(url, csv_path)
-        if df.empty or len(df) < 1:
-            return None, None, None
-
-        # último dado (mês mais recente)
-        ult = df.iloc[-1]
-        val_bi = float(ult["valor_bi"])
-
-        # mesmo mês do ano anterior (assumindo série mensal contínua)
-        if len(df) > 12:
-            aa = df.iloc[-13]
-            val_bi_aa = float(aa["valor_bi"])
-            delta_bi_aa = val_bi - val_bi_aa
-            var_aa_pct = (
-                (val_bi / val_bi_aa - 1.0) * 100.0 if val_bi_aa != 0 else None
-            )
-        else:
-            delta_bi_aa = None
-            var_aa_pct = None
-
-        return val_bi, delta_bi_aa, var_aa_pct
-
-    # Receita líquida (10.01.2)
-    receita_mes_bi, receita_delta_bi_aa, receita_var_aa = _processar_serie(
-        URL_TESOURO_RECEITA_LIQ
-    )
-
-    # Despesa total (10.03.1)
-    despesa_mes_bi, despesa_delta_bi_aa, despesa_var_aa = _processar_serie(
-        URL_TESOURO_DESPESA_TOTAL
-    )
-
-    return (
-        receita_mes_bi,
-        receita_delta_bi_aa,
-        receita_var_aa,
-        despesa_mes_bi,
-        despesa_delta_bi_aa,
-        despesa_var_aa,
-    )
-
 def carregar_pnad_desemprego_br() -> pd.DataFrame:
     """
     Baixa a taxa de desocupação da PNAD Contínua (Brasil, 14+ anos)
@@ -1061,14 +891,12 @@ def carregar_pnad_desemprego_br() -> pd.DataFrame:
       - ano: ano do período
       - periodo_codigo: código do período (para ordenar)
     """
-        if True:
-        df = _carregar_pnad_desemprego_offline_first()
-        if df.empty:
-            if True:
-                return pd.DataFrame(columns=["periodo_label", "valor", "ano", "periodo_codigo"])
+    df = _carregar_pnad_desemprego_offline_first()
+    if df.empty:
+        return pd.DataFrame(columns=["periodo_label", "valor", "ano", "periodo_codigo"])
 
-        # Mantém o contrato público (subconjunto de colunas)
-        return df[["periodo_label", "valor", "ano", "periodo_codigo"]].copy()
+    # Mantém o contrato público (subconjunto de colunas)
+    return df[["periodo_label", "valor", "ano", "periodo_codigo"]].copy()
 
 
 # =============================================================================
@@ -1110,16 +938,6 @@ def carregar_dados_macro_fiscal_br() -> DadosMacroFiscalBr:
     ) = _carregar_resultado_primario_real_ipea_style()
 
 
-    (
-        receita_mes_bi,
-        receita_mes_delta_bi_aa,
-        receita_mes_var_aa_pct,
-        despesa_mes_bi,
-        despesa_mes_delta_bi_aa,
-        despesa_mes_var_aa_pct,
-    ) = _carregar_receita_despesa_nominal()
-
-
     return DadosMacroFiscalBr(
         # IBC-Br
         ibcbr_nivel=ibc_nivel,
@@ -1153,16 +971,6 @@ def carregar_dados_macro_fiscal_br() -> DadosMacroFiscalBr:
         primario_ano_real_bi=primario_ano_real_bi,
         primario_ano_real_bi_prev=primario_ano_real_bi_prev,
         primario_referencia=primario_referencia,
-
-
-        # Receita e despesa (nominais)
-        receita_mes_bi=receita_mes_bi,
-        receita_mes_delta_bi_aa=receita_mes_delta_bi_aa,
-        receita_mes_var_aa_pct=receita_mes_var_aa_pct,
-        despesa_mes_bi=despesa_mes_bi,
-        despesa_mes_delta_bi_aa=despesa_mes_delta_bi_aa,
-        despesa_mes_var_aa_pct=despesa_mes_var_aa_pct,
-
     )
 
 

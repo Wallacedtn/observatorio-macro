@@ -8,6 +8,8 @@ REM Ativa o ambiente virtual
 call .venv\Scripts\activate.bat
 
 REM Roda o pacote completo de dados pesados (SGS, ANBIMA, etc.)
+REM Habilita rede APENAS no job de atualização (o site fica CSV-only por padrão)
+set TESOURO_ALLOW_NETWORK=1
 python atualiza_dados_pesados.py
 
 REM ============================

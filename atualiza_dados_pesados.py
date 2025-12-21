@@ -26,9 +26,8 @@ from dados_macro_fiscal_br import (
     atualizar_divida_bruta_csv,
     atualizar_resultado_primario_csv,
     atualizar_pnad_desemprego_csv,
-    atualizar_receita_despesa_nominal_csv,
 )
-from ipca_ibge import atualizar_ipca_mensal_csv
+from ipca_ibge import atualizar_ipca_mensal_csv, atualizar_ipca15_mensal_csv
 from caged_saldo_brasil import atualizar_caged_saldo_brasil_csv
 from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidado, importar_sondagens_fgv_csv_wide
 from ibcbr_bcb import atualizar_ibcbr_csv
@@ -124,14 +123,6 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Resultado Primário: {e}")
 
-    # 9b) Receita líquida e Despesa total (Tesouro) – nominais
-    try:
-        print("[9b] Atualizando Receita/Despesa (Tesouro)...")
-        df_rec, df_des = atualizar_receita_despesa_nominal_csv()
-        print(f"    ✔ Receita/Despesa ok (rec={len(df_rec)} | desp={len(df_des)} linhas).")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar Receita/Despesa (Tesouro): {e}")
-
     # 9c) PNAD – taxa de desocupação (IBGE/SIDRA)
     try:
         print("[9c] Atualizando PNAD – taxa de desocupação (SIDRA)...")
@@ -155,6 +146,14 @@ def main() -> None:
         print(f"    ✔ IPCA mensal ok ({len(df_ipca)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar IPCA mensal: {e}")
+
+    # 11b) IPCA-15 mensal (IBGE/SIDRA)
+    try:
+        print("[11b] Atualizando IPCA-15 mensal (IBGE/SIDRA)...")
+        df_ipca15 = atualizar_ipca15_mensal_csv()  # gera data/precos/ipca15_mensal_ibge.csv
+        print(f"    ✔ IPCA-15 mensal ok ({len(df_ipca15)} linhas).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar IPCA-15 mensal: {e}")
     
     # 12) FGV – Índices de Confiança (Antecedentes)
     try:

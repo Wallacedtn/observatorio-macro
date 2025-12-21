@@ -15,7 +15,7 @@ import pandas as pd
 import requests
 from dateutil.relativedelta import relativedelta
 
-from config import ICON_PERCENT
+from config import ALLOW_NETWORK, ICON_PERCENT
 
 
 # =============================================================================
@@ -32,6 +32,12 @@ def _get_with_retry(
     - Retry só em Timeout / ConnectionError.
     - Erros 4xx/5xx não fazem retry (provavelmente problema de URL/servidor).
     """
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (modo offline do runtime). Rode o job de atualização "
+            "com TESOURO_ALLOW_NETWORK=1 para atualizar os CSVs."
+        )
+
     last_exc: Optional[Exception] = None
 
     for attempt in range(1, max_attempts + 1):

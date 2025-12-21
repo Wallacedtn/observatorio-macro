@@ -23,6 +23,8 @@ import re
 import html
 import html as _html
 
+from config import ALLOW_NETWORK
+
 
 from risco_brasil_spread_10y import (
     atualizar_spread_10y,
@@ -721,12 +723,15 @@ def buscar_selic_meta_aa() -> pd.DataFrame:
             # Se der problema para ler o CSV, cai pro modo online
             pass
 
-    # 2) Fallback: busca na API SGS (comportamento antigo)
-    return buscar_serie_sgs(
-        SGS_SERIES["selic_meta_aa"],
-        data_inicial=_quatro_anos_atras_str(),
-        data_final=_hoje_str(),
-    )
+    # 2) Fallback online (somente no job, nunca no runtime do site)
+    if ALLOW_NETWORK:
+        return buscar_serie_sgs(
+            SGS_SERIES["selic_meta_aa"],
+            data_inicial=_quatro_anos_atras_str(),
+            data_final=_hoje_str(),
+        )
+
+    return pd.DataFrame(columns=["data", "valor"])
 
 
 def buscar_cdi_diario() -> pd.DataFrame:
@@ -762,7 +767,10 @@ def buscar_cdi_diario() -> pd.DataFrame:
             # Se der problema pra ler o CSV, cai pro modo online
             pass
 
-    # 2) Fallback: busca na API SGS (comportamento antigo)
+    # 2) Fallback online (somente no job, nunca no runtime do site)
+    if not ALLOW_NETWORK:
+        return pd.DataFrame(columns=["data", "valor"])
+
     df = buscar_serie_sgs(
         SGS_SERIES["cdi_diario"],
         data_inicial=_dois_anos_atras_str(),
@@ -817,12 +825,15 @@ def buscar_ptax_venda() -> pd.DataFrame:
             # se der problema no CSV, volta pro modo online
             pass
 
-    # 2) Fallback: busca direto na API SGS (como era antes)
-    return buscar_serie_sgs(
-        SGS_SERIES["ptax_venda"],
-        data_inicial=_dois_anos_atras_str(),
-        data_final=_hoje_str(),
-    )
+    # 2) Fallback online (somente no job, nunca no runtime do site)
+    if ALLOW_NETWORK:
+        return buscar_serie_sgs(
+            SGS_SERIES["ptax_venda"],
+            data_inicial=_dois_anos_atras_str(),
+            data_final=_hoje_str(),
+        )
+
+    return pd.DataFrame(columns=["data", "valor"])
 
 
 # =============================================================================
@@ -941,14 +952,48 @@ def buscar_ipca_ibge() -> pd.DataFrame:
         # se der ruim na leitura do CSV, ignora e vai pro modo online
         pass
 
-    # 2) Fallback: busca direto na API SIDRA (comportamento antigo)
-    return buscar_serie_mensal_ibge(IBGE_TABELA_IPCA, IBGE_VARIAVEL_IPCA)
+    # 2) Fallback online (somente no job, nunca no runtime do site)
+    if ALLOW_NETWORK:
+        return buscar_serie_mensal_ibge(IBGE_TABELA_IPCA, IBGE_VARIAVEL_IPCA)
+
+    return pd.DataFrame(columns=["data", "valor"])
 
 
 
 def buscar_ipca15_ibge() -> pd.DataFrame:
-    """IPCA-15 - variação mensal (%)."""
-    return buscar_serie_mensal_ibge(IBGE_TABELA_IPCA15, IBGE_VARIAVEL_IPCA15)
+    """IPCA-15 - variação mensal (%).
+
+    Runtime (site) é CSV-only.
+    Para atualizar o CSV, rode o job com TESOURO_ALLOW_NETWORK=1.
+    """
+    base_dir = Path(__file__).parent
+    caminho_csv = base_dir / "data" / "precos" / "ipca15_mensal_ibge.csv"
+
+    try:
+        if caminho_csv.exists():
+            df = pd.read_csv(caminho_csv)
+
+            if "data" in df.columns:
+                df["data"] = pd.to_datetime(df["data"], errors="coerce")
+            if "valor" in df.columns:
+                df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+
+            df = (
+                df[["data", "valor"]]
+                .dropna(subset=["data", "valor"])
+                .sort_values("data")
+                .drop_duplicates(subset=["data"], keep="last")
+                .reset_index(drop=True)
+            )
+
+            return df
+    except Exception:
+        pass
+
+    if ALLOW_NETWORK:
+        return buscar_serie_mensal_ibge(IBGE_TABELA_IPCA15, IBGE_VARIAVEL_IPCA15)
+
+    return pd.DataFrame(columns=["data", "valor"])
 
 
 # =============================================================================

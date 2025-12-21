@@ -15,11 +15,16 @@ IBGE_TABELA_IPCA = 1737
 IBGE_VARIAVEL_IPCA = 63   # variação mensal (%)
 IBGE_NIVEL_BRASIL = "n1/all"
 
+# IPCA-15
+IBGE_TABELA_IPCA15 = 3065
+IBGE_VARIAVEL_IPCA15 = 355
+
 # Caminho do CSV que o painel vai usar
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 DATA_PRECOS_DIR = DATA_DIR / "precos"
 IPCA_MENSAL_CSV = DATA_PRECOS_DIR / "ipca_mensal_ibge.csv"
+IPCA15_MENSAL_CSV = DATA_PRECOS_DIR / "ipca15_mensal_ibge.csv"
 
 
 def _parse_periodo(p: str) -> pd.Timestamp:
@@ -98,6 +103,60 @@ def baixar_ipca_mensal_ultimos_anos() -> pd.DataFrame:
     return df
 
 
+def baixar_ipca15_mensal_ultimos_anos() -> pd.DataFrame:
+    """Baixa o IPCA-15 mensal (%), últimos 60 meses, direto do SIDRA."""
+    url = (
+        f"https://apisidra.ibge.gov.br/values/"
+        f"t/{IBGE_TABELA_IPCA15}/{IBGE_NIVEL_BRASIL}/v/{IBGE_VARIAVEL_IPCA15}/p/last60"
+    )
+
+    resp = requests.get(url, timeout=30)
+    resp.raise_for_status()
+    dados = resp.json()
+
+    if not dados:
+        raise ValueError("SIDRA (IPCA-15) retornou lista vazia.")
+
+    header = dados[0]
+    linhas = dados[1:]
+    df = pd.DataFrame(linhas)
+
+    col_periodo = None
+    for col in df.columns:
+        titulo = str(header.get(col, "")).lower()
+        if any(
+            p in titulo
+            for p in ["mês (código)", "mes (código)", "mês", "mes", "período", "periodo"]
+        ):
+            col_periodo = col
+            break
+
+    if col_periodo is None:
+        if "D3C" in df.columns:
+            col_periodo = "D3C"
+        elif "D2C" in df.columns:
+            col_periodo = "D2C"
+        else:
+            col_periodo = df.columns[0]
+
+    col_valor = "V"
+
+    df["data"] = df[col_periodo].apply(_parse_periodo)
+    df["valor"] = pd.to_numeric(
+        df[col_valor].astype(str).str.replace(",", "."),
+        errors="coerce",
+    )
+
+    df = (
+        df[["data", "valor"]]
+        .dropna()
+        .sort_values("data")
+        .drop_duplicates(subset=["data"], keep="last")
+        .reset_index(drop=True)
+    )
+    return df
+
+
 def atualizar_ipca_mensal_csv() -> pd.DataFrame:
     """
     Baixa IPCA mensal do SIDRA e grava em:
@@ -120,6 +179,28 @@ def atualizar_ipca_mensal_csv() -> pd.DataFrame:
     ultimo = df.iloc[-1]
     print(
         f"Último mês IPCA: {ultimo['data'].strftime('%m/%Y')} | "
+        f"variação: {ultimo['valor']:.2f}%"
+    )
+
+    return df
+
+
+def atualizar_ipca15_mensal_csv() -> pd.DataFrame:
+    """Baixa IPCA-15 mensal do SIDRA e grava em data/precos/ipca15_mensal_ibge.csv."""
+    df = baixar_ipca15_mensal_ultimos_anos()
+
+    DATA_PRECOS_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(IPCA15_MENSAL_CSV, index=False, encoding="utf-8")
+
+    logger.info(
+        "CSV do IPCA-15 mensal atualizado: %d linhas em %s",
+        len(df),
+        IPCA15_MENSAL_CSV,
+    )
+
+    ultimo = df.iloc[-1]
+    print(
+        f"Último mês IPCA-15: {ultimo['data'].strftime('%m/%Y')} | "
         f"variação: {ultimo['valor']:.2f}%"
     )
 

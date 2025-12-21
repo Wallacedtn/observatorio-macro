@@ -1,11 +1,27 @@
 # config.py
 # -*- coding: utf-8 -*-
 
-"""
-Configurações globais do projeto Tesouro Macro Dashboard.
+"""Configurações globais do projeto Tesouro Macro Dashboard.
+
+Observação importante (offline-first):
+- Por padrão, o runtime (Streamlit) deve ler APENAS CSVs locais.
+- Chamadas de rede devem acontecer no job/script de atualização.
+
+Para permitir rede explicitamente (ex.: no job), rode com:
+  TESOURO_ALLOW_NETWORK=1
 """
 
+import os
 from pathlib import Path
+
+
+def _env_flag(name: str) -> bool:
+    v = os.getenv(name, "").strip().lower()
+    return v in {"1", "true", "yes", "y", "sim"}
+
+
+# Se False, qualquer tentativa de rede deve ser evitada no runtime.
+ALLOW_NETWORK: bool = _env_flag("TESOURO_ALLOW_NETWORK")
 
 # =============================================================================
 # CONFIGURAÇÕES DE SÉRIES SGS
