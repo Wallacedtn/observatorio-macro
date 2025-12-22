@@ -7,6 +7,8 @@ from typing import Optional
 import pandas as pd
 import requests
 
+from config import ALLOW_NETWORK
+
 # 1) COLE A SUA API KEY AQUI
 FRED_API_KEY = "01b9a063f0338d2e0ac0c246a95690e2"  # <- substitua pela sua key real
 FRED_SERIES_US10Y = "DGS10"  # Treasury 10 anos
@@ -23,6 +25,11 @@ def carregar_serie_us10y(
     """
     if fim is None:
         fim = date.today()
+
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
 
     url = "https://api.stlouisfed.org/fred/series/observations"
     params = {

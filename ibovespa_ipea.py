@@ -12,6 +12,8 @@ import pandas as pd
 import requests
 import urllib3
 
+from config import ALLOW_NETWORK
+
 # O IPEA está com problema de certificado SSL.
 # Esta linha desativa o aviso de "InsecureRequestWarning"
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -44,6 +46,11 @@ def baixar_serie_ibovespa(
         - valor (float)
     """
     url = f"{IPEA_BASE_URL}/ValoresSerie(SERCODIGO='{IBOV_SERCODIGO}')"
+
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
 
     ultima_exc: Optional[Exception] = None
 

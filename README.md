@@ -36,6 +36,41 @@ atualiza_dados_pesados.bat
 streamlit run indicadores_macro_br.py
 ```
 
+## Deploy (Render) — site CSV-only
+
+Este projeto é **offline-first** no runtime do Streamlit: em produção, o site deve **ler apenas os CSVs em `data/`**.
+
+### Variável de ambiente
+
+- No Render, defina `TESOURO_ALLOW_NETWORK=0` (ou deixe não definido).
+- No job local (Windows Task Scheduler), use `TESOURO_ALLOW_NETWORK=1` para permitir atualizar os CSVs via rede.
+
+### Comandos no Render
+
+Use estes comandos no Web Service:
+
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `streamlit run indicadores_macro_br.py --server.address 0.0.0.0 --server.port $PORT`
+
+Opcional: você pode usar o blueprint em `render.yaml`.
+
+### Como os dados chegam no site
+
+O Render **não** roda o job de atualização. Ele apenas faz deploy do que estiver no Git.
+
+Fluxo recomendado:
+
+1. No seu PC (agendado 4x/dia), rode `atualiza_dados_pesados.bat`.
+2. O `.bat` atualiza os CSVs e faz commit/push.
+3. Com **Auto-Deploy** ligado no Render, cada push dispara um novo deploy.
+
+### Teste rápido (local) para confirmar “sem rede”
+
+- PowerShell:
+	- ` $env:TESOURO_ALLOW_NETWORK="0"; streamlit run indicadores_macro_br.py`
+- CMD:
+	- `set TESOURO_ALLOW_NETWORK=0` e depois `streamlit run indicadores_macro_br.py`
+
 ## Testes
 
 ```bash

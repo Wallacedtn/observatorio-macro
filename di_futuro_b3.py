@@ -5,6 +5,7 @@ import os
 import requests
 import pandas as pd
 from datetime import datetime
+from config import ALLOW_NETWORK
 
 # ============================================================
 # CONFIG BÁSICA
@@ -46,6 +47,11 @@ def _get_json(url: str, timeout: int = 30) -> dict:
     histórico antigo em vez de quebrar o app.
     """
     try:
+        if not ALLOW_NETWORK:
+            raise RuntimeError(
+                "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+            )
+
         resp = requests.get(url, headers=HEADERS, timeout=timeout)
         resp.raise_for_status()
         return resp.json()

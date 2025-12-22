@@ -18,8 +18,11 @@ logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).parent
 CSV_DIVIDA_BRUTA = BASE_DIR / "data" / "fiscal" / "divida_bruta_pct_pib.csv"
 
-# CSV do IBC-Br (atividade) – gerado offline por `atualiza_dados_pesados.py`
+# CSVs do IBC-Br (atividade) – gerados offline por `atualiza_dados_pesados.py`
+# - ibcbr.csv     : série COM ajuste sazonal (SA) – usada para nível, m/m e 3m
+# - ibcbr_nsa.csv : série SEM ajuste sazonal (NSA) – usada para a/a
 CSV_IBCBR = BASE_DIR / "data" / "atividade" / "ibcbr.csv"
+CSV_IBCBR_NSA = BASE_DIR / "data" / "atividade" / "ibcbr_nsa.csv"
 
 # CSV do Resultado Primário – Governo Central (R$ bi nominais)
 CSV_RESULTADO_PRIMARIO = BASE_DIR / "data" / "fiscal" / "resultado_primario_gc_bi.csv"
@@ -114,22 +117,22 @@ def _baixar_serie_sgs_json(codigo: int, n_ultimos: int = 24) -> pd.DataFrame:
     return df
 
 
-def _carregar_ibcbr_csv_offline(n_ultimos: int = 180) -> pd.DataFrame:
+def _carregar_ibcbr_csv_offline(path_csv: Path, n_ultimos: int = 180) -> pd.DataFrame:
     """Carrega IBC-Br do CSV local (offline-first).
 
     Espera colunas: `data`, `valor`.
-    O CSV é atualizado pelo job/script `atualiza_dados_pesados.py`.
+    Os CSVs são atualizados pelo job/script `atualiza_dados_pesados.py`.
     """
-    if not CSV_IBCBR.exists():
+    if not path_csv.exists():
         return pd.DataFrame()
 
-    df = pd.read_csv(CSV_IBCBR)
+    df = pd.read_csv(path_csv)
     if df is None or df.empty:
         return pd.DataFrame()
 
     if "data" not in df.columns or "valor" not in df.columns:
         raise ValueError(
-            f"IBC-Br CSV inválido em {CSV_IBCBR} (esperado colunas 'data' e 'valor')."
+            f"IBC-Br CSV inválido em {path_csv} (esperado colunas 'data' e 'valor')."
         )
 
     df["data"] = pd.to_datetime(df["data"], errors="coerce")
@@ -208,15 +211,21 @@ def _carregar_ibcbr() -> tuple[
     - 1ª tentativa: ler `data/atividade/ibcbr.csv` (atualizado offline pelo script);
     - Fallback: baixar do SGS via API (quando o CSV não existir).
     """
-    # 1) tenta usar o CSV local (evita depender da API do BCB no runtime)
+    # 1) tenta usar os CSVs locais (evita depender da API do BCB no runtime)
     try:
-        df_off = _carregar_ibcbr_csv_offline(n_ultimos=180)
+        df_sa_off = _carregar_ibcbr_csv_offline(CSV_IBCBR, n_ultimos=180)
     except Exception as exc:  # noqa: BLE001
         logger.warning("IBC-Br: falha ao ler CSV local (%s): %s", CSV_IBCBR, exc)
-        df_off = pd.DataFrame()
+        df_sa_off = pd.DataFrame()
 
-    if not df_off.empty and len(df_off) >= 2:
-        df_sa = df_off.sort_values("data").reset_index(drop=True)
+    try:
+        df_nsa_off = _carregar_ibcbr_csv_offline(CSV_IBCBR_NSA, n_ultimos=240)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("IBC-Br: falha ao ler CSV NSA local (%s): %s", CSV_IBCBR_NSA, exc)
+        df_nsa_off = pd.DataFrame()
+
+    if not df_sa_off.empty and len(df_sa_off) >= 2:
+        df_sa = df_sa_off.sort_values("data").reset_index(drop=True)
 
         ultimo_sa = df_sa.iloc[-1]
         penultimo_sa = df_sa.iloc[-2]
@@ -238,17 +247,31 @@ def _carregar_ibcbr() -> tuple[
             valor_3m = float(df_3m.iloc[-1]["valor"])
             var_3m = (nivel_sa / valor_3m - 1.0) * 100.0
 
-        # variação a/a (mesmo mês do ano anterior)
+        # variação a/a (mesmo mês do ano anterior): preferir NSA se existir
+        var_aa = None
         data_aa = data_ref - pd.DateOffset(years=1)
-        mask_aa = (df_sa["data"].dt.year == data_aa.year) & (
-            df_sa["data"].dt.month == data_aa.month
-        )
-        df_aa = df_sa.loc[mask_aa]
-        if df_aa.empty:
+        try:
+            if df_nsa_off is not None and (not df_nsa_off.empty):
+                df_nsa = df_nsa_off.sort_values("data").reset_index(drop=True)
+                mask_aa_nsa = (df_nsa["data"].dt.year == data_aa.year) & (
+                    df_nsa["data"].dt.month == data_aa.month
+                )
+                df_aa_nsa = df_nsa.loc[mask_aa_nsa]
+                if not df_aa_nsa.empty:
+                    valor_aa = float(df_aa_nsa.iloc[-1]["valor"])
+                    var_aa = (float(df_nsa[df_nsa["data"].dt.year == data_ref.year]["valor"].iloc[-1]) / valor_aa - 1.0) * 100.0
+        except Exception:
             var_aa = None
-        else:
-            valor_aa = float(df_aa.iloc[-1]["valor"])
-            var_aa = (nivel_sa / valor_aa - 1.0) * 100.0
+
+        if var_aa is None:
+            # fallback: calcula a/a usando a própria série SA
+            mask_aa = (df_sa["data"].dt.year == data_aa.year) & (
+                df_sa["data"].dt.month == data_aa.month
+            )
+            df_aa = df_sa.loc[mask_aa]
+            if not df_aa.empty:
+                valor_aa = float(df_aa.iloc[-1]["valor"])
+                var_aa = (nivel_sa / valor_aa - 1.0) * 100.0
 
         return nivel_sa, var_mom, ref_str, var_aa, var_3m
 
@@ -371,10 +394,6 @@ def _carregar_divida_bruta() -> tuple[
         try:
             df = _baixar_serie_sgs_json(codigo_divida, n_ultimos=240)
         except Exception as exc:  # noqa: BLE001
-                # Sem rede: runtime CSV-only (não tenta fallback)
-                if df is None or df.empty:
-                    return None, None, None, None, None
-
             logger.error(
                 "Erro ao baixar Dívida Bruta GG (SGS %s): %s",
                 codigo_divida,

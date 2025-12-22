@@ -12,6 +12,8 @@ import pandas as pd
 import requests
 from pathlib import Path
 
+from config import ALLOW_NETWORK
+
 # Pasta onde vamos guardar o CSV bruto do Tesouro Direto
 BASE_DIR = Path(__file__).resolve().parent
 TD_DATA_DIR = BASE_DIR / "data" / "curvas_tesouro" / "tesouro_direto"
@@ -46,6 +48,10 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
         pass
 
     # 2) Fallback: baixa on-line do Tesouro Transparente
+    # Runtime (Streamlit) é CSV-only: só permite rede no job (TESOURO_ALLOW_NETWORK=1).
+    if not ALLOW_NETWORK:
+        return pd.DataFrame()
+
     resp = requests.get(TESOURO_CSV_URL, timeout=60)
     resp.raise_for_status()
 
@@ -73,6 +79,11 @@ def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
 
     Usado pelo job pesado (atualiza_dados_pesados.py), fora do Streamlit.
     """
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Rode o job com TESOURO_ALLOW_NETWORK=1 para atualizar o Tesouro Direto."
+        )
+
     resp = requests.get(TESOURO_CSV_URL, timeout=60)
     resp.raise_for_status()
 

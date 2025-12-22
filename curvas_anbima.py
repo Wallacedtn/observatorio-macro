@@ -13,6 +13,8 @@ import requests
 import logging
 logging.basicConfig(level=logging.WARNING)
 
+from config import ALLOW_NETWORK
+
 
 # =============================================================================
 # CONFIGURAÇÃO DE PASTAS / ARQUIVOS
@@ -104,6 +106,13 @@ def _baixar_curva_zero_ultima() -> pd.DataFrame:
     }
 
     _log(f"Baixando Curva Zero (última disponível) de {url}", level="debug")
+
+    if not ALLOW_NETWORK:
+        _log(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1.",
+            level="warning",
+        )
+        return pd.DataFrame()
 
     try:
         resp = requests.get(url, headers=headers, timeout=30)

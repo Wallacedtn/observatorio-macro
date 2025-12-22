@@ -1,5 +1,5 @@
 @echo off
-setlocal
+setlocal EnableExtensions
 
 REM Vai para a pasta do projeto
 cd /d "%~dp0"
@@ -9,8 +9,11 @@ call .venv\Scripts\activate.bat
 
 REM Roda o pacote completo de dados pesados (SGS, ANBIMA, etc.)
 REM Habilita rede APENAS no job de atualização (o site fica CSV-only por padrão)
-set TESOURO_ALLOW_NETWORK=1
+set "TESOURO_ALLOW_NETWORK=1"
 python atualiza_dados_pesados.py
+
+REM Garante que a variável não “vaze” para comandos seguintes (mesmo com setlocal)
+set "TESOURO_ALLOW_NETWORK="
 
 REM ============================
 REM  BLOCO DE GIT AUTO COMMIT

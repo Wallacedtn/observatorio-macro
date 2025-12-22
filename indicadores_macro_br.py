@@ -207,9 +207,20 @@ BALANCA_COMERCIAL_CSV = DATA_SETOR_EXTERNO_DIR / "balanca_comercial_mensal_usd.c
 DATA_PRECOS_DIR = DATA_DIR / "precos"
 IPCA_MENSAL_CSV = DATA_PRECOS_DIR / "ipca_mensal_ibge.csv"
 
+# Mercado de trabalho (Defasados)
+DATA_MERCADO_TRABALHO_DIR = DATA_DIR / "mercado_trabalho"
+PNAD_DESEMPREGO_CSV = DATA_MERCADO_TRABALHO_DIR / "pnad_desemprego.csv"
+CAGED_SALDO_CSV = DATA_MERCADO_TRABALHO_DIR / "caged_saldo_brasil.csv"
+
+# Fiscal (Defasados)
+DATA_FISCAL_DIR = DATA_DIR / "fiscal"
+DIVIDA_BRUTA_CSV = DATA_FISCAL_DIR / "divida_bruta_pct_pib.csv"
+RESULTADO_PRIMARIO_CSV = DATA_FISCAL_DIR / "resultado_primario_gc_bi.csv"
+
 DATA_ATIVIDADE_DIR = DATA_DIR / "atividade"
 NUCI_CSV = DATA_ATIVIDADE_DIR / "nuci_capacidade.csv"
 IBC_BR_CSV = DATA_ATIVIDADE_DIR / "ibcbr.csv"
+IBC_BR_NSA_CSV = DATA_ATIVIDADE_DIR / "ibcbr_nsa.csv"
 
 # IBGE (CSV offline) – Coincidentes de atividade
 PIM_CSV = DATA_ATIVIDADE_DIR / "pim_pf.csv"
@@ -496,6 +507,313 @@ def _fmt_num(x: float | None, digits: int = 1) -> str:
     return f"{x:.{digits}f}"
 
 
+def _fmt_bi(x: float | None, digits: int = 1, signed: bool = False) -> str:
+    """Formata em R$ bi (apenas label; o CSV já está em 'bi')."""
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return "•"
+    prefix = "+" if signed and (x > 0) else ""
+    return f"{prefix}R$ {_format_delta_br(float(x), digits)} bi"
+
+
+def _fmt_mil(x: float | None, digits: int = 0, signed: bool = False) -> str:
+    """Formata em 'mil' unidades (ex.: vagas), usando notação BR."""
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return "•"
+    val_mil = float(x) / 1000.0
+    prefix = "+" if signed and (val_mil > 0) else ""
+    return f"{prefix}{_format_delta_br(val_mil, digits)} mil"
+
+
+def _rolling_sum(series: pd.Series, window: int) -> pd.Series:
+    s = pd.to_numeric(series, errors="coerce")
+    return s.rolling(window=window, min_periods=window).sum()
+
+
+def _ipca_12m_pct_from_mom(df: pd.DataFrame) -> pd.Series:
+    """Calcula inflação 12m (%) a partir da variação mensal (%), via produto móvel."""
+    if df.empty or "valor" not in df.columns:
+        return pd.Series(dtype=float)
+    mom = pd.to_numeric(df["valor"], errors="coerce") / 100.0
+    # usa log1p para estabilidade numérica
+    log1p = np.log1p(mom)
+    roll = log1p.rolling(window=12, min_periods=12).sum()
+    return (np.expm1(roll) * 100.0).astype(float)
+
+
+def _carregar_csv_simple(path_csv: Path, col_data: str = "data", col_val: str = "valor") -> pd.DataFrame:
+    if (not path_csv.exists()) or path_csv.stat().st_size == 0:
+        return pd.DataFrame(columns=["data", "valor"])
+    df = pd.read_csv(path_csv)
+    df.columns = [str(c).strip().lower() for c in df.columns]
+    if col_data.lower() not in df.columns:
+        df.rename(columns={df.columns[0]: col_data.lower()}, inplace=True)
+    if col_val.lower() not in df.columns:
+        # tenta achar uma coluna de valor comum
+        cand = None
+        for c in df.columns:
+            if "valor" in c:
+                cand = c
+                break
+        if cand is None and len(df.columns) >= 2:
+            cand = df.columns[1]
+        if cand is not None:
+            df.rename(columns={cand: col_val.lower()}, inplace=True)
+
+    df["data"] = pd.to_datetime(df[col_data.lower()], errors="coerce")
+    df["valor"] = pd.to_numeric(df[col_val.lower()], errors="coerce")
+    df = df.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+    return df[["data", "valor"]].copy()
+
+
+def _carregar_pnad_csv_offline(path_csv: Path = PNAD_DESEMPREGO_CSV) -> pd.DataFrame:
+    """PNAD desemprego: CSV tem 'periodo_codigo' (yyyymm) e 'valor' (%)."""
+    if (not path_csv.exists()) or path_csv.stat().st_size == 0:
+        return pd.DataFrame(columns=["data", "valor"])
+    df = pd.read_csv(path_csv)
+    df.columns = [str(c).strip().lower() for c in df.columns]
+
+    if "periodo_codigo" not in df.columns or "valor" not in df.columns:
+        return pd.DataFrame(columns=["data", "valor"])
+
+    # periodo_codigo vem como 201203 (yyyymm)
+    df["data"] = pd.to_datetime(df["periodo_codigo"].astype(str).str.strip(), format="%Y%m", errors="coerce")
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    df = df.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+    return df[["data", "valor"]].copy()
+
+
+def _resumo_pnad_desemprego_gestor_like() -> dict:
+    """PNAD desemprego: nível (%), deltas em p.p.; quartil 2022+ usa nível (menor = melhor)."""
+    df = _carregar_pnad_csv_offline(PNAD_DESEMPREGO_CSV)
+    if df.empty or len(df) < 2:
+        return {"referencia": None, "nivel": None, "mm_pp": None, "d3_pp": None, "d12_pp": None, "pct22": None}
+
+    last = df.iloc[-1]
+    nivel = float(last["valor"])
+    mm_pp = _delta_serie_pp(df, "valor", 1)
+    d3_pp = _delta_serie_pp(df, "valor", 3)
+    d12_pp = _delta_serie_pp(df, "valor", 12)
+
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+        s = pd.to_numeric(d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "valor"], errors="coerce").dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            # menor desemprego = melhor => inverte para manter (maior = mais forte)
+            pct22 = _percentil_22plus(float(-nivel), -s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "nivel": nivel,
+        "mm_pp": mm_pp,
+        "d3_pp": d3_pp,
+        "d12_pp": d12_pp,
+        "pct22": pct22,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
+    }
+
+
+def _resumo_caged_saldo_gestor_like() -> dict:
+    """CAGED saldo: define nível como saldo acumulado em 12m (vagas); deltas em vagas; quartil 2022+ usa nível 12m (maior = melhor)."""
+    df = _carregar_csv_simple(CAGED_SALDO_CSV)
+    if df.empty or len(df) < 13:
+        return {"referencia": None, "nivel_12m": None, "mm": None, "d3": None, "d12": None, "pct22": None}
+
+    d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+    d["nivel_12m"] = _rolling_sum(d["valor"], 12)
+    d = d.dropna(subset=["nivel_12m"]).reset_index(drop=True)
+    if d.empty or len(d) < 2:
+        return {"referencia": None, "nivel_12m": None, "mm": None, "d3": None, "d12": None, "pct22": None}
+
+    last = d.iloc[-1]
+    nivel = float(last["nivel_12m"])
+
+    mm = float(last["nivel_12m"]) - float(d.iloc[-2]["nivel_12m"]) if len(d) >= 2 else None
+    d3 = float(last["nivel_12m"]) - float(d.iloc[-4]["nivel_12m"]) if len(d) >= 4 else None
+    d12 = float(last["nivel_12m"]) - float(d.iloc[-13]["nivel_12m"]) if len(d) >= 13 else None
+
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        s = pd.to_numeric(d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "nivel_12m"], errors="coerce").dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(nivel), s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "nivel_12m": nivel,
+        "mm": mm,
+        "d3": d3,
+        "d12": d12,
+        "pct22": pct22,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
+    }
+
+
+def _resumo_ipca_12m_gestor_like() -> dict:
+    """IPCA: nível = inflação 12m (%), deltas em p.p. (12m vs 1m/3m/12m atrás); quartil 2022+ usa nível (menor = melhor)."""
+    df = _carregar_csv_simple(IPCA_MENSAL_CSV)
+    if df.empty or len(df) < 13:
+        return {"referencia": None, "nivel_12m": None, "mm_pp": None, "d3_pp": None, "d12_pp": None, "pct22": None}
+
+    d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+    d["ipca_12m"] = _ipca_12m_pct_from_mom(d)
+    d = d.dropna(subset=["ipca_12m"]).reset_index(drop=True)
+    if d.empty or len(d) < 2:
+        return {"referencia": None, "nivel_12m": None, "mm_pp": None, "d3_pp": None, "d12_pp": None, "pct22": None}
+
+    last = d.iloc[-1]
+    nivel = float(last["ipca_12m"])
+    mm_pp = float(last["ipca_12m"]) - float(d.iloc[-2]["ipca_12m"]) if len(d) >= 2 else None
+    d3_pp = float(last["ipca_12m"]) - float(d.iloc[-4]["ipca_12m"]) if len(d) >= 4 else None
+    d12_pp = float(last["ipca_12m"]) - float(d.iloc[-13]["ipca_12m"]) if len(d) >= 13 else None
+
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        s = pd.to_numeric(d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "ipca_12m"], errors="coerce").dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(-nivel), -s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "nivel_12m": nivel,
+        "mm_pp": mm_pp,
+        "d3_pp": d3_pp,
+        "d12_pp": d12_pp,
+        "pct22": pct22,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
+    }
+
+
+def _resumo_divida_bruta_gestor_like() -> dict:
+    """Dívida bruta/PIB: nível (%), deltas em p.p.; quartil 2022+ usa nível (menor = melhor)."""
+    df = _carregar_csv_simple(DIVIDA_BRUTA_CSV)
+    if df.empty or len(df) < 2:
+        return {"referencia": None, "nivel": None, "mm_pp": None, "d3_pp": None, "d12_pp": None, "pct22": None}
+
+    last = df.iloc[-1]
+    nivel = float(last["valor"])
+    mm_pp = _delta_serie_pp(df, "valor", 1)
+    d3_pp = _delta_serie_pp(df, "valor", 3)
+    d12_pp = _delta_serie_pp(df, "valor", 12)
+
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+        s = pd.to_numeric(d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "valor"], errors="coerce").dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(-nivel), -s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "nivel": nivel,
+        "mm_pp": mm_pp,
+        "d3_pp": d3_pp,
+        "d12_pp": d12_pp,
+        "pct22": pct22,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
+    }
+
+
+def _resumo_primario_12m_gestor_like() -> dict:
+    """Resultado primário GC: nível = soma 12m (R$ bi), deltas em R$ bi; quartil 2022+ usa nível 12m (maior = melhor)."""
+    df = _carregar_csv_simple(RESULTADO_PRIMARIO_CSV, col_data="data", col_val="valor_bi")
+    if df.empty or len(df) < 13:
+        return {"referencia": None, "nivel_12m": None, "mm": None, "d3": None, "d12": None, "pct22": None}
+
+    d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+    d["nivel_12m"] = _rolling_sum(d["valor"], 12)
+    d = d.dropna(subset=["nivel_12m"]).reset_index(drop=True)
+    if d.empty or len(d) < 2:
+        return {"referencia": None, "nivel_12m": None, "mm": None, "d3": None, "d12": None, "pct22": None}
+
+    last = d.iloc[-1]
+    nivel = float(last["nivel_12m"])
+    mm = float(last["nivel_12m"]) - float(d.iloc[-2]["nivel_12m"]) if len(d) >= 2 else None
+    d3 = float(last["nivel_12m"]) - float(d.iloc[-4]["nivel_12m"]) if len(d) >= 4 else None
+    d12 = float(last["nivel_12m"]) - float(d.iloc[-13]["nivel_12m"]) if len(d) >= 13 else None
+
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        s = pd.to_numeric(d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "nivel_12m"], errors="coerce").dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(nivel), s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "nivel_12m": nivel,
+        "mm": mm,
+        "d3": d3,
+        "d12": d12,
+        "pct22": pct22,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
+    }
+
+
 def _delta_serie_pct(df: pd.DataFrame, col_val: str, meses: int) -> float | None:
     """Δ % (variação relativa) em 'meses' meses: (v_t / v_{t-m} - 1)*100."""
     if df.empty or col_val not in df.columns:
@@ -522,10 +840,10 @@ def _delta_serie_pp(df: pd.DataFrame, col_val: str, meses: int) -> float | None:
     return (v_t - v_m)
 
 
-def _carregar_ibcbr_csv_offline() -> pd.DataFrame:
-    if (not IBC_BR_CSV.exists()) or IBC_BR_CSV.stat().st_size == 0:
+def _carregar_ibcbr_csv_offline(path_csv: Path = IBC_BR_CSV) -> pd.DataFrame:
+    if (not path_csv.exists()) or path_csv.stat().st_size == 0:
         return pd.DataFrame(columns=["data", "valor"])
-    df = pd.read_csv(IBC_BR_CSV)
+    df = pd.read_csv(path_csv)
     df.columns = [str(c).strip().lower() for c in df.columns]
     if "data" not in df.columns:
         df.rename(columns={df.columns[0]: "data"}, inplace=True)
@@ -538,26 +856,98 @@ def _carregar_ibcbr_csv_offline() -> pd.DataFrame:
 
 
 def _resumo_ibcbr_gestor_like() -> dict:
-    """IBC-Br: nível (índice), Δ m/m, Δ 3m, YTD, 12m (tudo em % exceto nível)."""
-    df = _carregar_ibcbr_csv_offline()
-    if df.empty or len(df) < 2:
-        return {"referencia": None, "nivel": None, "mm_pct": None, "d3_pct": None, "ytd_pct": None, "d12_pct": None, "pct22": None}
+    """IBC-Br: nível (índice), Δ m/m, Δ 3m, YTD, 12m (tudo em % exceto nível).
 
-    df = df.copy()
-    df["data"] = pd.to_datetime(df["data"])
-    last = df.iloc[-1]
-    prev = df.iloc[-2]
+    Importante: usa a MESMA lógica de 'mês correspondente' (DateOffset)
+    usada no Termômetro Macro, para evitar divergências por diferenças de
+    indexação (ex.: séries com buracos).
+    """
+    df_sa = _carregar_ibcbr_csv_offline(IBC_BR_CSV)
+    df_nsa = _carregar_ibcbr_csv_offline(IBC_BR_NSA_CSV)
+    if df_sa.empty or len(df_sa) < 2:
+        return {
+            "referencia": None,
+            "nivel": None,
+            "mm_pct": None,
+            "d3_pct": None,
+            "ytd_pct": None,
+            "d12_pct": None,
+            "pct22": None,
+        }
+
+    df_sa = df_sa.copy()
+    df_sa["data"] = pd.to_datetime(df_sa["data"], errors="coerce")
+    df_sa["valor"] = pd.to_numeric(df_sa["valor"], errors="coerce")
+    df_sa = df_sa.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+    if len(df_sa) < 2:
+        return {
+            "referencia": None,
+            "nivel": None,
+            "mm_pct": None,
+            "d3_pct": None,
+            "ytd_pct": None,
+            "d12_pct": None,
+            "pct22": None,
+        }
+
+    last = df_sa.iloc[-1]
+    prev = df_sa.iloc[-2]
 
     nivel = float(last["valor"])
-    mm_pct = (float(last["valor"]) / float(prev["valor"]) - 1.0) * 100.0 if float(prev["valor"]) != 0 else None
-    d3_pct = _delta_serie_pct(df, "valor", 3)
-    d12_pct = _delta_serie_pct(df, "valor", 12)
+    v_prev = float(prev["valor"])
+    mm_pct = (nivel / v_prev - 1.0) * 100.0 if v_prev != 0 else None
+
+    data_ref = pd.to_datetime(last["data"])
+
+    # Δ 3m (%): acumulada vs o mesmo mês de 3m atrás
+    d3_pct = None
+    try:
+        data_3m = data_ref - pd.DateOffset(months=3)
+        df_3m = df_sa[(df_sa["data"].dt.year == data_3m.year) & (df_sa["data"].dt.month == data_3m.month)]
+        if not df_3m.empty:
+            v_3m = float(df_3m.iloc[-1]["valor"])
+            if v_3m != 0:
+                d3_pct = (nivel / v_3m - 1.0) * 100.0
+    except Exception:
+        d3_pct = None
+
+    # 12m (%): a/a vs o mesmo mês de 1 ano atrás
+    # Preferência: série NSA (sem ajuste), se existir offline.
+    d12_pct = None
+    data_aa = data_ref - pd.DateOffset(years=1)
+    try:
+        if df_nsa is not None and (not df_nsa.empty):
+            df_nsa = df_nsa.copy()
+            df_nsa["data"] = pd.to_datetime(df_nsa["data"], errors="coerce")
+            df_nsa["valor"] = pd.to_numeric(df_nsa["valor"], errors="coerce")
+            df_nsa = df_nsa.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+
+            # pega o valor NSA do mesmo mês de referência e do mês a/a
+            df_ref_nsa = df_nsa[(df_nsa["data"].dt.year == data_ref.year) & (df_nsa["data"].dt.month == data_ref.month)]
+            df_aa_nsa = df_nsa[(df_nsa["data"].dt.year == data_aa.year) & (df_nsa["data"].dt.month == data_aa.month)]
+            if (not df_ref_nsa.empty) and (not df_aa_nsa.empty):
+                v_ref = float(df_ref_nsa.iloc[-1]["valor"])
+                v_aa = float(df_aa_nsa.iloc[-1]["valor"])
+                if v_aa != 0:
+                    d12_pct = (v_ref / v_aa - 1.0) * 100.0
+    except Exception:
+        d12_pct = None
+
+    if d12_pct is None:
+        try:
+            df_aa = df_sa[(df_sa["data"].dt.year == data_aa.year) & (df_sa["data"].dt.month == data_aa.month)]
+            if not df_aa.empty:
+                v_aa = float(df_aa.iloc[-1]["valor"])
+                if v_aa != 0:
+                    d12_pct = (nivel / v_aa - 1.0) * 100.0
+        except Exception:
+            d12_pct = None
 
     # YTD: compara com último dado de dezembro do ano anterior
     ytd_pct = None
     try:
-        ano = int(pd.to_datetime(last["data"]).year)
-        ref_dec = df[(df["data"].dt.year == (ano - 1)) & (df["data"].dt.month == 12)]
+        ano = int(pd.to_datetime(data_ref).year)
+        ref_dec = df_sa[(df_sa["data"].dt.year == (ano - 1)) & (df_sa["data"].dt.month == 12)]
         if not ref_dec.empty:
             v_dec = float(ref_dec.iloc[-1]["valor"])
             if v_dec != 0:
@@ -565,18 +955,76 @@ def _resumo_ibcbr_gestor_like() -> dict:
     except Exception:
         ytd_pct = None
 
-    # quartil 2022+: nível
-    df22 = df[df["data"] >= pd.Timestamp("2022-01-01")].copy()
-    pct22 = _percentil_22plus(nivel, df22["valor"]) if not df22.empty else None
+    # Médias (2022+) para contexto "acima/abaixo da média"
+    mu22_mm = None
+    mu22_12m = None
+    try:
+        base_sa = df_sa.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+        if not base_sa.empty:
+            v_sa = pd.to_numeric(base_sa["valor"], errors="coerce")
+            mm_series = v_sa.pct_change(1) * 100.0
+            s_mm = pd.to_numeric(
+                mm_series.where(base_sa["data"] >= pd.Timestamp("2022-01-01")),
+                errors="coerce",
+            ).dropna().astype(float)
+            if not s_mm.empty:
+                mu22_mm = float(s_mm.mean())
+
+        base_12 = None
+        if df_nsa is not None and (not df_nsa.empty):
+            base_12 = df_nsa.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+        else:
+            base_12 = base_sa
+
+        if base_12 is not None and (not base_12.empty):
+            v_12 = pd.to_numeric(base_12["valor"], errors="coerce")
+            d12_series = v_12.pct_change(12) * 100.0
+            s_12 = pd.to_numeric(
+                d12_series.where(base_12["data"] >= pd.Timestamp("2022-01-01")),
+                errors="coerce",
+            ).dropna().astype(float)
+            if not s_12.empty:
+                mu22_12m = float(s_12.mean())
+    except Exception:
+        mu22_mm = None
+        mu22_12m = None
+
+    # Quartil (2022+): IBC-Br tem nível interpretável (índice);
+    # para ficar no padrão "como Antecedentes", o quartil usa o NÍVEL (não o momentum).
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        base = df_sa.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
+        s = pd.to_numeric(
+            base.loc[base["data"] >= pd.Timestamp("2022-01-01"), "valor"],
+            errors="coerce",
+        ).dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(nivel), s)
+    except Exception:
+        pct22 = None
 
     return {
-        "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "referencia": _formata_mes(pd.to_datetime(data_ref)),
         "nivel": nivel,
         "mm_pct": mm_pct,
         "d3_pct": d3_pct,
         "ytd_pct": ytd_pct,
         "d12_pct": d12_pct,
         "pct22": pct22,
+        "mu22_mm": mu22_mm,
+        "mu22_12m": mu22_12m,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
     }
 
 
@@ -605,8 +1053,51 @@ def _resumo_nuci_gestor_like() -> dict:
     except Exception:
         ytd_pp = None
 
-    df22 = df[df["data"] >= pd.Timestamp("2022-01-01")].copy()
-    pct22 = _percentil_22plus(nivel, df22["valor"]) if not df22.empty else None
+    # Médias (2022+) para contexto "acima/abaixo da média"
+    mu22_mm = None
+    mu22_12m = None
+    try:
+        d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+        v = pd.to_numeric(d["valor"], errors="coerce")
+        mm_series = v - v.shift(1)
+        d12_series = v - v.shift(12)
+        s_mm = pd.to_numeric(
+            mm_series.where(d["data"] >= pd.Timestamp("2022-01-01")),
+            errors="coerce",
+        ).dropna().astype(float)
+        s_12 = pd.to_numeric(
+            d12_series.where(d["data"] >= pd.Timestamp("2022-01-01")),
+            errors="coerce",
+        ).dropna().astype(float)
+        if not s_mm.empty:
+            mu22_mm = float(s_mm.mean())
+        if not s_12.empty:
+            mu22_12m = float(s_12.mean())
+    except Exception:
+        mu22_mm = None
+        mu22_12m = None
+
+    # Quartil (2022+): NUCI tem nível interpretável (%);
+    # no padrão "como Antecedentes", o quartil usa o NÍVEL (não o momentum).
+    pct22 = None
+    lvl22_n = None
+    lvl22_mean = None
+    lvl22_min = None
+    lvl22_max = None
+    try:
+        d = df.dropna(subset=["data", "valor"]).sort_values("data").copy()
+        s = pd.to_numeric(
+            d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "valor"],
+            errors="coerce",
+        ).dropna().astype(float)
+        if not s.empty:
+            lvl22_n = int(s.shape[0])
+            lvl22_mean = float(s.mean())
+            lvl22_min = float(s.min())
+            lvl22_max = float(s.max())
+            pct22 = _percentil_22plus(float(nivel), s)
+    except Exception:
+        pct22 = None
 
     return {
         "referencia": _formata_mes(pd.to_datetime(last["data"])),
@@ -616,6 +1107,12 @@ def _resumo_nuci_gestor_like() -> dict:
         "ytd_pp": ytd_pp,
         "d12_pp": d12_pp,
         "pct22": pct22,
+        "mu22_mm": mu22_mm,
+        "mu22_12m": mu22_12m,
+        "lvl22_n": lvl22_n,
+        "lvl22_mean": lvl22_mean,
+        "lvl22_min": lvl22_min,
+        "lvl22_max": lvl22_max,
     }
 
 
@@ -624,14 +1121,13 @@ def _resumo_ibge_gestor_like(nome: str, csv_path: Path) -> dict:
     IBGE (PIM/PMS/PMC): usa CSV offline para:
       - Δ m/m (%): var_mom
       - No ano (%): acum_ano
-      - 12m (%): acum_12m
-      - Δ 3m (%): via índice sintético base 2022=100
-      - Nível: índice sintético base 2022=100
-      - Quartil 2022+: nível do índice sintético
+            - 12m (%): acum_12m
+            - Δ 3m (%): acumulado composto dos últimos 3 meses (a partir de var_mom)
+            - Força (2022+): quartil do 12m (acum_12m) dentro da janela 2022+
     """
     df = _carregar_csv_ibge_atividade(csv_path)
     if df.empty:
-        return {"referencia": None, "mm_pct": None, "d3_pct": None, "ytd_pct": None, "d12_pct": None, "nivel": None, "pct22": None}
+        return {"referencia": None, "mm_pct": None, "d3_pct": None, "ytd_pct": None, "d12_pct": None, "pct22": None}
 
     # referência do CSV é a última data disponível
     last_row = df.dropna(subset=["data"]).iloc[-1]
@@ -641,13 +1137,70 @@ def _resumo_ibge_gestor_like(nome: str, csv_path: Path) -> dict:
     ytd_pct = float(last_row["acum_ano"]) if pd.notna(last_row["acum_ano"]) else None
     d12_pct = float(last_row["acum_12m"]) if pd.notna(last_row["acum_12m"]) else None
 
-    # índice sintético 2022+
-    d22 = _indice_sintetico_base_2022(df)
-    nivel = float(d22.iloc[-1]["indice"]) if not d22.empty else None
-    d3_pct = _delta_serie_pct(d22, "indice", 3) if not d22.empty else None
-    pct22 = _percentil_22plus(nivel, d22["indice"]) if (not d22.empty) else None
+    # Médias (2022+) para contexto "acima/abaixo da média"
+    mu22_mm = None
+    mu22_12m = None
+    try:
+        df22 = df[df["data"] >= pd.Timestamp("2022-01-01")].copy()
+        if not df22.empty:
+            s_mm = pd.to_numeric(df22.get("var_mom"), errors="coerce").dropna().astype(float)
+            s_12 = pd.to_numeric(df22.get("acum_12m"), errors="coerce").dropna().astype(float)
+            if not s_mm.empty:
+                mu22_mm = float(s_mm.mean())
+            if not s_12.empty:
+                mu22_12m = float(s_12.mean())
+    except Exception:
+        mu22_mm = None
+        mu22_12m = None
 
-    return {"referencia": ref, "mm_pct": mm_pct, "d3_pct": d3_pct, "ytd_pct": ytd_pct, "d12_pct": d12_pct, "nivel": nivel, "pct22": pct22}
+    # Δ 3m composto (não precisa de nível/index)
+    d3_pct = None
+    try:
+        d = df.dropna(subset=["data", "var_mom"]).sort_values("data").copy()
+        if len(d) >= 3:
+            last3 = pd.to_numeric(d["var_mom"].tail(3), errors="coerce").dropna().astype(float)
+            if len(last3) == 3:
+                acc = 1.0
+                for v in last3:
+                    acc *= (1.0 + (v / 100.0))
+                d3_pct = (acc - 1.0) * 100.0
+    except Exception:
+        d3_pct = None
+
+    # Quartil (3m, 2022+): usa 3m como métrica de força para IBGE
+    pct22 = None
+    n22_3m = None
+    mu22_3m = None
+    try:
+        if d3_pct is not None:
+            d = df.dropna(subset=["data", "var_mom"]).sort_values("data").copy()
+            mom = pd.to_numeric(d["var_mom"], errors="coerce")
+            gf = 1.0 + (mom / 100.0)
+            d3_series = gf.rolling(3).apply(np.prod, raw=True)
+            d["d3_pct"] = (d3_series - 1.0) * 100.0
+            s = pd.to_numeric(
+                d.loc[d["data"] >= pd.Timestamp("2022-01-01"), "d3_pct"],
+                errors="coerce",
+            ).dropna().astype(float)
+            if not s.empty:
+                n22_3m = int(s.shape[0])
+                mu22_3m = float(s.mean())
+                pct22 = _percentil_22plus(float(d3_pct), s)
+    except Exception:
+        pct22 = None
+
+    return {
+        "referencia": ref,
+        "mm_pct": mm_pct,
+        "d3_pct": d3_pct,
+        "ytd_pct": ytd_pct,
+        "d12_pct": d12_pct,
+        "pct22": pct22,
+        "mu22_mm": mu22_mm,
+        "mu22_12m": mu22_12m,
+        "n22_3m": n22_3m,
+        "mu22_3m": mu22_3m,
+    }
 
 def _buscar_serie_sgs_cached(
     codigo: int,
@@ -5047,37 +5600,15 @@ def render_bloco1_observatorio_mercado(
 
 
 
-def render_bloco2_fiscal():
-    st.info(
-        "Em construção: resultado primário (12m), resultado nominal, juros nominais, "
-        "DBGG (% do PIB), DLSP (% do PIB) e NFSP (Tesouro / BCB)."
-    )
-
-
-def render_bloco3_setor_externo():
-    st.info(
-        "Em construção: exportações, importações, balança comercial, transações correntes, "
-        "conta financeira, renda primária/secundária e reservas internacionais."
-    )
-
-
-def render_bloco4_mercado_trabalho():
-    st.info(
-        "Em construção: PNAD Contínua (desemprego, ocupados, renda), CAGED e desemprego nos EUA."
-    )
-
-
 def render_bloco5_atividade(df_ativ: pd.DataFrame):
     if df_ativ is None or df_ativ.empty:
         st.info("Ainda não há dados de atividade econômica disponíveis.")
         return
 
-    st.markdown("### Atividade econômica – Indicadores (IBGE/FGV)")
+    st.markdown("### Atividade econômica – Indicadores do ciclo")
     st.caption("Indicadores classificados em antecedentes, coincidentes e defasados do ciclo econômico.")
 
     with st.container(border=True):
-        st.markdown("##### Classificação cíclica dos indicadores")
-
         # -----------------------------
         # Helpers locais (não mexe no resto do projeto)
         # -----------------------------
@@ -5090,6 +5621,16 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                 return "•"
             s = f"{v:+.1f}" if signed else f"{v:.1f}"
             return f"{s.replace('.', ',')} pts"
+
+        def _fmt_pp(x, digits=1, signed=False):
+            if x is None:
+                return "•"
+            try:
+                v = float(x)
+            except Exception:
+                return "•"
+            s = f"{v:+.{digits}f}" if signed else f"{v:.{digits}f}"
+            return f"{s.replace('.', ',')} p.p."
         
 
         # --- CSS simples do ícone/tooltip (usa o tooltip nativo do browser via title="...") ---
@@ -5099,28 +5640,18 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
         /* mantém o look da tabela padrão (classe dataframe já é usada abaixo) */
         table.dataframe { width: 100%; }
 
-        /* ícone de informação */
-        .ion-info {
-        margin-left: 6px;
-        font-size: 0.92em;
-        opacity: 0.75;
-        cursor: help;
+        /* títulos das subseções (leve destaque, sem inventar cor nova) */
+        .ion-subsection-title {
+            font-size: 0.98rem;
+            font-weight: 650;
+            color: var(--ion-text-muted);
+            /* mais respiro entre título e tabela */
+            margin: 0.65rem 0 0.45rem 0;
         }
-        .ion-info:hover { opacity: 1; }
         </style>
         """,
             unsafe_allow_html=True,
         )
-
-        # --- Descrição curta (aparece no tooltip) ---
-        _FGV_DESC = {
-            "ICC": "ICC: Confiança do consumidor (percepção atual + expectativas).",
-            "ICE": "ICE: Confiança empresarial (síntese de indústria, serviços, comércio e construção).",
-            "ICI": "ICI: Confiança da indústria (situação atual + expectativas).",
-            "ICS": "ICS: Confiança de serviços (situação atual + expectativas).",
-            "ICOM": "ICOM: Confiança do comércio (situação atual + expectativas).",
-            "ICST": "ICST: Confiança da construção (situação atual + expectativas).",
-        }
 
         def _fgv_stats_22plus(sigla: str):
             """
@@ -5181,30 +5712,6 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                 return out
             except Exception:
                 return None
-
-        def _tooltip_text(sigla: str) -> str:
-            sig = str(sigla).upper()
-            desc = _FGV_DESC.get(sig, f"{sig}: Índice de confiança (FGV).")
-            stt = _fgv_stats_22plus(sig)
-            if not stt:
-                return desc
-            # Quebra de linha no tooltip: usar &#10; no HTML depois
-            return (
-                f"{desc}\n"
-                f"Pós-2022 (n={stt['n']}): média {stt['mean']:.1f} | "
-                f"mín {stt['min']:.1f} ({stt['min_mes']}) | "
-                f"máx {stt['max']:.1f} ({stt['max_mes']})"
-            )
-
-        def _tooltip_attr(sigla: str) -> str:
-            # escapa aspas e transforma \n em quebra de linha do tooltip HTML
-            txt = _tooltip_text(sigla)
-            return _html.escape(txt, quote=True).replace("\n", "&#10;")
-
-        def _render_table_html(df_: pd.DataFrame):
-            # mantém classe dataframe para herdar o CSS do tema
-            html_table = df_.to_html(index=False, escape=False, classes="dataframe")
-            st.markdown(html_table, unsafe_allow_html=True)
 
 
         def _fmt_pct(x, digits=1, signed=False):
@@ -5307,51 +5814,6 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                 return "3º quartil (fraco)"
             return "4º quartil (muito fraco)"
 
-        def _fgv_stats_22plus(sigla: str):
-            """
-            Retorna min/média/máx e n na janela 2022+ (mesma janela do percentil).
-            Usa o consolidado: data/sondagens_fgv/sondagens_fgv_consolidado.csv
-            """
-            try:
-                if not sigla:
-                    return None
-                sig = str(sigla).upper()
-                cut = pd.Timestamp("2022-01-01")
-
-                # reaproveita o mesmo cache do percentil, se existir
-                dfc = None
-                if hasattr(_fgv_percentil_22plus, "_cache"):
-                    dfc = getattr(_fgv_percentil_22plus, "_cache", {}).get("dfc")
-
-                if dfc is None:
-                    arq_c = DATA_DIR / "sondagens_fgv" / "sondagens_fgv_consolidado.csv"
-                    if not arq_c.exists() or arq_c.stat().st_size == 0:
-                        return None
-                    dfc = pd.read_csv(arq_c)
-
-                dfx = dfc[dfc["sigla"].astype(str).str.upper() == sig].copy()
-                if dfx.empty:
-                    return None
-
-                dfx["mes_ref"] = pd.to_datetime(dfx["mes_ref"], errors="coerce")
-                dfx = dfx.dropna(subset=["mes_ref"])
-                dfx = dfx[dfx["mes_ref"] >= cut].copy()
-                if dfx.empty:
-                    return None
-
-                vals = pd.to_numeric(dfx["pontos"], errors="coerce").dropna()
-                if vals.empty:
-                    return None
-
-                return {
-                    "n": int(vals.shape[0]),
-                    "min": float(vals.min()),
-                    "mean": float(vals.mean()),
-                    "max": float(vals.max()),
-                }
-            except Exception:
-                return None
-
         _FGV_DESC = {
             "ICE": "Índice de Confiança Empresarial (síntese de confiança do setor empresarial).",
             "ICC": "Índice de Confiança do Consumidor (humor das famílias/consumo).",
@@ -5396,7 +5858,23 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             """
             css = """
             <style>
-            .fgv_tbl table { width: 100%; border-collapse: collapse; }
+            /* Faz o bloco HTML ficar com o mesmo “card”/contraste do st.table (ex.: Expectativas) */
+            .fgv_tbl {
+                width: 100%;
+                box-sizing: border-box;
+                background: linear-gradient(135deg, var(--ion-panel-1), var(--ion-panel-2));
+                border-radius: 14px;
+                border: 1px solid var(--ion-border-soft);
+                overflow: hidden;
+                /* evita “colar” no título e na borda do container (principalmente no último bloco) */
+                margin: 0.35rem 0 0.85rem 0;
+            }
+            .fgv_tbl table { width: 100%; border-collapse: collapse; background: transparent; }
+                /* Mantém o interior em cinza (como era antes), mas garantindo que spans/ícones
+                    dentro das células não “fujam” da cor por CSS global. */
+                .fgv_tbl thead th, .fgv_tbl thead th * { color: var(--ion-text-soft) !important; }
+                .fgv_tbl tbody td, .fgv_tbl tbody td * { color: var(--ion-text-muted) !important; }
+
             .fgv_tbl th, .fgv_tbl td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); }
             .fgv_tbl th { font-weight: 600; text-align: left; }
             .fgv_tbl tr:hover td { background: rgba(255,255,255,0.03); }
@@ -5416,7 +5894,10 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             </style>
             """
             st.markdown(css, unsafe_allow_html=True)
-            st.markdown(f"<div class='fgv_tbl'>{df.to_html(index=False, escape=False)}</div>", unsafe_allow_html=True)
+            st.markdown(
+                f"<div class='fgv_tbl'>{df.to_html(index=False, escape=False)}</div>",
+                unsafe_allow_html=True,
+            )
 
 
 
@@ -5536,8 +6017,8 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
         if not df_ant.empty:
             df_ant["sigla"] = df_ant["Indicador"].apply(_extract_sigla)
 
-            df_ant["Δ 3m"] = df_ant["sigla"].apply(lambda s: _fmt_pts(_fgv_delta_pts(s, 3), signed=True) if s else "•")
-            df_ant["Δ 12m"] = df_ant["sigla"].apply(lambda s: _fmt_pts(_fgv_delta_pts(s, 12), signed=True) if s else "•")
+            df_ant["Δ 3m (Mês ref. vs 3 meses atrás)"] = df_ant["sigla"].apply(lambda s: _fmt_pts(_fgv_delta_pts(s, 3), signed=True) if s else "•")
+            df_ant["Δ 12m (Mês ref. vs 12 meses atrás)"] = df_ant["sigla"].apply(lambda s: _fmt_pts(_fgv_delta_pts(s, 12), signed=True) if s else "•")
             
             # percentil numérico (0..100) e quartil (onde 1º = TOP 25%)
             df_ant["_pct22"] = df_ant["sigla"].apply(lambda s: _fgv_percentil_22plus(s) if s else None)
@@ -5555,7 +6036,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             # 1) Renomeia só o que não conflita
             df_ant_view = df_ant_view.rename(
                 columns={
-                    "Var. mensal": "Δ m/m",
+                    "Var. mensal": "Δ m/m (Mês ref. vs mês anterior)",
                     "Acum. no ano": "No ano (YTD)",
                 }
             )
@@ -5575,7 +6056,16 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
             # Mantém só o que faz sentido para antecedente
             df_ant_view = df_ant_view[
-                ["Indicador", "Mês ref.", "Δ m/m", "Δ 3m", "Δ 12m", "Quartil (2022+)", "Nível", "Fonte"]
+                [
+                    "Indicador",
+                    "Mês ref.",
+                    "Δ m/m (Mês ref. vs mês anterior)",
+                    "Δ 3m (Mês ref. vs 3 meses atrás)",
+                    "Δ 12m (Mês ref. vs 12 meses atrás)",
+                    "Quartil (2022+)",
+                    "Nível",
+                    "Fonte",
+                ]
             ].copy()
 
             # Ordenação simples e estável
@@ -5594,7 +6084,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
             df_ant_view = df_ant_view.sort_values(sort_cols, ascending=ascending)
 
-            st.markdown("**Antecedentes (Confiança – FGV)**")
+            st.markdown("<div class='ion-subsection-title'>Antecedentes (Confiança – FGV)</div>", unsafe_allow_html=True)
             _render_table_html(df_ant_view)
 
 
@@ -5602,13 +6092,15 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
         # -----------------------------
         # 2) COINCIDENTES (Atividade – IBGE/BCB/CNI) — “gestor-like”
         #
-        # Ideia:
-        # - Separar claramente *nível* (estado do ciclo) de *momentum* (direção).
-        # - Quartil (2022+) é calculado sobre o **nível** da série (ou índice sintético base 2022=100, no caso IBGE).
-        # - Δ m/m / Δ 3m / YTD / 12m ficam como “momentum”.
+        # Objetivo para gestão:
+        # - Responder rapidamente: o ciclo está acelerando ou desacelerando?
+        # - Mostrar o último dado (quando existe um nível interpretável) + momentum em janelas curtas.
         #
-        # Obs.: Para IBGE (PIM/PMS/PMC), o “Nível” é um índice sintético base 2022-01=100 (derivado de var_mom),
-        #       para permitir comparação rápida com a média 2022+ sem depender de um índice oficial no CSV.
+        # Regras:
+        # - NUCI: tem nível (%). Δ em p.p.; quartil (2022+) usa o nível (padrão Antecedentes).
+        # - IBC-Br: tem nível (índice). Curto prazo (m/m, 3m) usa SA; quartil (2022+) usa o nível SA (padrão Antecedentes).
+        # - IBGE (PIM/PMS/PMC): CSV offline só tem variações; quartil (2022+) usa Δ 3m.
+        #   Δ 3m é acumulado composto dos últimos 3 m/m.
         # -----------------------------
         if not df_coi.empty:
 
@@ -5619,89 +6111,117 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             pms = _resumo_ibge_gestor_like("PMS", PMS_CSV)
             pmc = _resumo_ibge_gestor_like("PMC", PMC_CSV)
 
-            def _row(indicador: str, ref: str, mm: str, d3: str, ytd: str, d12: str, quartil: str, nivel: str, fonte: str) -> dict:
+            def _with_tooltip(label: str, tip: str) -> str:
+                tip_html = html.escape(str(tip)).replace("\n", "&#10;")
+                label_html = html.escape(str(label))
+                return (
+                    f"<span class='fgv-ind' title='{tip_html}'>{label_html}</span>"
+                    f"<span class='fgv-info' title='{tip_html}'>ⓘ</span>"
+                )
+
+            def _cmp_vs_media(val: float | None, mu: float | None) -> str:
+                if val is None or mu is None or pd.isna(val) or pd.isna(mu):
+                    return "•"
+                if float(val) > float(mu):
+                    return "acima"
+                if float(val) < float(mu):
+                    return "abaixo"
+                return "na média"
+
+            def _linha_vs_media(
+                rotulo: str,
+                val: float | None,
+                mu: float | None,
+                fmt: callable,
+            ) -> str:
+                if val is None or mu is None or pd.isna(val) or pd.isna(mu):
+                    return f"{rotulo} vs média (2022+): •"
+                return f"{rotulo} vs média (2022+): {fmt(val)} | média {fmt(mu)} ({_cmp_vs_media(val, mu)})"
+
+            def _linha_nivel_atual(rotulo: str, nivel: float | None, fmt: callable) -> str:
+                if nivel is None or pd.isna(nivel):
+                    return f"{rotulo}: •"
+                return f"{rotulo}: {fmt(nivel)}"
+
+            def _linha_stats_nivel_22plus(
+                n: int | None,
+                vmin: float | None,
+                vmean: float | None,
+                vmax: float | None,
+                fmt: callable,
+            ) -> str:
+                if (
+                    n is None
+                    or vmin is None
+                    or vmean is None
+                    or vmax is None
+                    or pd.isna(vmin)
+                    or pd.isna(vmean)
+                    or pd.isna(vmax)
+                ):
+                    return "Mín (2022+): •\nMédia (2022+): •\nMáx (2022+): •"
+                return f"Mín (2022+): {fmt(vmin)}\nMédia (2022+): {fmt(vmean)}\nMáx (2022+): {fmt(vmax)}"
+
+            def _row(
+                indicador: str,
+                ref: str,
+                mm: str,
+                d3: str,
+                d12: str,
+                quartil: str,
+                fonte: str,
+            ) -> dict:
                 return {
                     "Indicador": indicador,
                     "Mês ref.": ref or "•",
-                    "Δ m/m": mm,
-                    "Δ 3m": d3,
-                    "No ano (YTD)": ytd,
-                    "12m": d12,
+                    "Δ m/m (Mês ref. vs mês anterior)": mm,
+                    "Δ 3m (Mês ref. vs 3 meses atrás)": d3,
+                    "Δ 12m (Mês ref. vs 12 meses atrás)": d12,
                     "Quartil (2022+)": quartil,
-                    "Nível": nivel,
                     "Fonte": fonte,
                 }
 
             rows = []
 
-            # NUCI (p.p. + nível %)
-            if nuci.get("referencia"):
-                pct22 = nuci.get("pct22")
-                quartil = _quartil_label_from_pct_top(pct22)
-                # tooltip com média 2022+
-                try:
-                    df_nuci = carregar_nuci_csv()
-                    mu = float(df_nuci[df_nuci["data"] >= pd.Timestamp("2022-01-01")]["valor"].mean())
-                    tip = f"Média 2022+: {mu:.1f}%"
-                except Exception:
-                    tip = "Média 2022+: •"
-                indicador = f'NUCI – utilização da capacidade <span title="{tip}">ⓘ</span>'
-                rows.append(
-                    _row(
-                        indicador=indicador,
-                        ref=nuci.get("referencia"),
-                        mm=_fmt_pp(nuci.get("mm_pp"), digits=1, signed=True),
-                        d3=_fmt_pp(nuci.get("d3_pp"), digits=1, signed=True),
-                        ytd=_fmt_pp(nuci.get("ytd_pp"), digits=1, signed=True),
-                        d12=_fmt_pp(nuci.get("d12_pp"), digits=1, signed=True),
-                        quartil=quartil,
-                        nivel=f'{_fmt_num(nuci.get("nivel"), digits=1)}%',
-                        fonte="CNI (NUCI) – via CSV local",
-                    )
-                )
-
-            # IBC-Br (nível índice + variações %)
-            if ibc.get("referencia"):
-                pct22 = ibc.get("pct22")
-                quartil = _quartil_label_from_pct_top(pct22)
-                try:
-                    df_ibc = _carregar_ibcbr_csv_offline()
-                    mu = float(df_ibc[df_ibc["data"] >= pd.Timestamp("2022-01-01")]["valor"].mean())
-                    tip = f"Média 2022+: {mu:.1f}"
-                except Exception:
-                    tip = "Média 2022+: •"
-                indicador = f'IBC-Br (BCB) – índice <span title="{tip}">ⓘ</span>'
-                rows.append(
-                    _row(
-                        indicador=indicador,
-                        ref=ibc.get("referencia"),
-                        mm=_fmt_pct(ibc.get("mm_pct"), digits=2, signed=False),
-                        d3=_fmt_pct(ibc.get("d3_pct"), digits=2, signed=False),
-                        ytd=_fmt_pct(ibc.get("ytd_pct"), digits=2, signed=False),
-                        d12=_fmt_pct(ibc.get("d12_pct"), digits=2, signed=False),
-                        quartil=quartil,
-                        nivel=_fmt_num(ibc.get("nivel"), digits=1),
-                        fonte="BCB (CSV offline)",
-                    )
-                )
-
-            # IBGE (índice sintético base 2022=100)
+            # IBGE (sem nível oficial no CSV): quartil por 3m
             def _ibge_row(nome: str, r: dict, fonte: str) -> None:
                 if not r.get("referencia"):
                     return
-                quartil = _quartil_label_from_pct_top(r.get("pct22"))
-                tip = "Nível = índice sintético (base 2022-01=100) | Quartil calculado sobre o nível (2022+)."
-                indicador = f'{nome} <span title="{tip}">ⓘ</span>'
+                pct22 = r.get("pct22")
+                quartil = _quartil_label_from_pct_top(pct22)
+                n22 = r.get("n22_3m")
+                mu3 = r.get("mu22_3m")
+                stats = ""
+                if (n22 is not None) and (mu3 is not None):
+                    stats = f"\nBase do quartil (2022+): N={int(n22)} | média Δ 3m={mu3:+.2f}%"
+                l_mm = _linha_vs_media(
+                    "Δ m/m",
+                    r.get("mm_pct"),
+                    r.get("mu22_mm"),
+                    lambda x: _fmt_pct(float(x), digits=1, signed=True),
+                )
+                l_12 = _linha_vs_media(
+                    "Δ 12m",
+                    r.get("d12_pct"),
+                    r.get("mu22_12m"),
+                    lambda x: _fmt_pct(float(x), digits=1, signed=True),
+                )
+                tip = (
+                    "IBGE (volume, %).\n"
+                    "Conceito: variação do volume/produção do setor (proxy de atividade setorial).\n"
+                    f"{l_mm}\n"
+                    f"{l_12}\n"
+                    f"{stats}"
+                )
+                indicador = _with_tooltip(nome, tip)
                 rows.append(
                     _row(
                         indicador=indicador,
                         ref=r.get("referencia"),
                         mm=_fmt_pct(r.get("mm_pct"), digits=1, signed=False),
                         d3=_fmt_pct(r.get("d3_pct"), digits=2, signed=False),
-                        ytd=_fmt_pct(r.get("ytd_pct"), digits=1, signed=False),
                         d12=_fmt_pct(r.get("d12_pct"), digits=1, signed=False),
                         quartil=quartil,
-                        nivel=_fmt_num(r.get("nivel"), digits=1),
                         fonte=fonte,
                     )
                 )
@@ -5710,39 +6230,352 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             _ibge_row("Serviços (PMS) – volume", pms, "IBGE / PMS (CSV offline)")
             _ibge_row("Varejo (PMC) – volume", pmc, "IBGE / PMC (CSV offline)")
 
+            # NUCI (p.p. + nível %): quartil por Δ 3m (p.p.)
+            if nuci.get("referencia"):
+                pct22 = nuci.get("pct22")
+                quartil = _quartil_label_from_pct_top(pct22)
+                try:
+                    stats_nivel = _linha_stats_nivel_22plus(
+                        nuci.get("lvl22_n"),
+                        nuci.get("lvl22_min"),
+                        nuci.get("lvl22_mean"),
+                        nuci.get("lvl22_max"),
+                        lambda x: _fmt_pct(float(x), digits=1, signed=False),
+                    )
+                    nivel_atual = _linha_nivel_atual(
+                        "Nível atual",
+                        nuci.get("nivel"),
+                        lambda x: _fmt_pct(float(x), digits=1, signed=False),
+                    )
+                    tip = (
+                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada (CNI).\n"
+                        "Leitura: % alto = menos folga; % baixo = mais folga.\n"
+                        f"{nivel_atual}\n"
+                        f"{stats_nivel}"
+                    )
+                except Exception:
+                    tip = (
+                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada (CNI).\n"
+                        "Leitura: % alto = menos folga; % baixo = mais folga.\n"
+                        "Nível atual: •\n"
+                        "Mín (2022+): •\n"
+                        "Média (2022+): •\n"
+                        "Máx (2022+): •"
+                    )
+                indicador = _with_tooltip("NUCI – utilização da capacidade", tip)
+                rows.append(
+                    _row(
+                        indicador=indicador,
+                        ref=nuci.get("referencia"),
+                        mm=_fmt_pp(nuci.get("mm_pp"), digits=1, signed=True),
+                        d3=_fmt_pp(nuci.get("d3_pp"), digits=1, signed=True),
+                        d12=_fmt_pp(nuci.get("d12_pp"), digits=1, signed=True),
+                        quartil=quartil,
+                        fonte="CNI (NUCI) – via CSV local",
+                    )
+                )
+
+            # IBC-Br (nível índice + variações %): quartil por Δ 3m
+            if ibc.get("referencia"):
+                pct22 = ibc.get("pct22")
+                quartil = _quartil_label_from_pct_top(pct22)
+                try:
+                    stats_nivel = _linha_stats_nivel_22plus(
+                        ibc.get("lvl22_n"),
+                        ibc.get("lvl22_min"),
+                        ibc.get("lvl22_mean"),
+                        ibc.get("lvl22_max"),
+                        lambda x: _fmt_num(float(x), digits=1),
+                    )
+                    nivel_atual = _linha_nivel_atual(
+                        "Nível atual (SA)",
+                        ibc.get("nivel"),
+                        lambda x: _fmt_num(float(x), digits=1),
+                    )
+                    tip = (
+                        "Conceito: IBC-Br = índice mensal de atividade (proxy do PIB; BCB).\n"
+                        f"{nivel_atual}\n"
+                        f"{stats_nivel}"
+                    )
+                except Exception:
+                    tip = (
+                        "Conceito: IBC-Br = índice mensal de atividade (proxy do PIB; BCB).\n"
+                        "Nível atual (SA): •\n"
+                        "Mín (2022+): •\n"
+                        "Média (2022+): •\n"
+                        "Máx (2022+): •"
+                    )
+                indicador = _with_tooltip("IBC-Br (BCB) – índice", tip)
+                rows.append(
+                    _row(
+                        indicador=indicador,
+                        ref=ibc.get("referencia"),
+                        mm=_fmt_pct(ibc.get("mm_pct"), digits=2, signed=False),
+                        d3=_fmt_pct(ibc.get("d3_pct"), digits=2, signed=False),
+                        d12=_fmt_pct(ibc.get("d12_pct"), digits=2, signed=False),
+                        quartil=quartil,
+                        fonte="BCB (CSV offline SA/NSA)",
+                    )
+                )
+
             df_coi_view = pd.DataFrame(rows)
 
-            # ordena para ficar “leitura de gestor”: primeiro nível (mais alto) e depois indicador
             if not df_coi_view.empty:
-                # cria auxiliar numérica do nível para ordenar sem perder formatação
-                df_coi_view["_nivel_num"] = (
-                    df_coi_view["Nível"]
-                    .astype(str)
-                    .str.replace("%", "", regex=False)
-                    .str.replace(",", ".", regex=False)
-                    .apply(lambda x: pd.to_numeric(x, errors="coerce"))
-                )
-                df_coi_view = df_coi_view.sort_values(["_nivel_num", "Indicador"], ascending=[False, True]).drop(columns=["_nivel_num"])
+                df_coi_view = df_coi_view[
+                    [
+                        "Indicador",
+                        "Mês ref.",
+                        "Δ m/m (Mês ref. vs mês anterior)",
+                        "Δ 3m (Mês ref. vs 3 meses atrás)",
+                        "Δ 12m (Mês ref. vs 12 meses atrás)",
+                        "Quartil (2022+)",
+                        "Fonte",
+                    ]
+                ].copy()
 
-            st.markdown("**Coincidentes (Atividade – IBGE)**")
-            st.markdown(_render_table_html(df_coi_view), unsafe_allow_html=True)
-# -----------------------------
+            st.markdown("<div class='ion-subsection-title'>Coincidentes (Atividade – IBGE/BCB/CNI)</div>", unsafe_allow_html=True)
+            if df_coi_view.empty:
+                st.info("Sem dados coincidentes disponíveis no momento.")
+            else:
+                _render_table_html(df_coi_view)
+        # -----------------------------
         # 3) DEFASADOS (se você adicionar depois)
         # -----------------------------
-        if not df_def.empty:
-            df_def_view = df_def.rename(
-                columns={
-                    "Var. mensal": "Δ m/m",
-                    "Acum. 12 meses": "12m",
-                    "Acum. no ano": "No ano (YTD)",
-                }
-            )
-            df_def_view = df_def_view[["Indicador", "Mês ref.", "Δ m/m", "No ano (YTD)", "12m", "Fonte"]].copy()
-            df_def_view = df_def_view.sort_values(["Indicador"])
+        # Lista fixa (5) – Defasados do tipo “confirmadores / consequências”, todos CSV-only.
+        try:
+            pnad = _resumo_pnad_desemprego_gestor_like()
+            caged = _resumo_caged_saldo_gestor_like()
+            ipca12 = _resumo_ipca_12m_gestor_like()
+            divida = _resumo_divida_bruta_gestor_like()
+            prim12 = _resumo_primario_12m_gestor_like()
+        except Exception:
+            pnad = {}
+            caged = {}
+            ipca12 = {}
+            divida = {}
+            prim12 = {}
 
-            st.markdown("**Defasados**")
-            df_def_view.index = [""] * len(df_def_view)
-            st.table(df_def_view)
+        def _with_tooltip(label: str, tip: str) -> str:
+            tip_html = html.escape(str(tip)).replace("\n", "&#10;")
+            label_html = html.escape(str(label))
+            return (
+                f"<span class='fgv-ind' title='{tip_html}'>{label_html}</span>"
+                f"<span class='fgv-info' title='{tip_html}'>ⓘ</span>"
+            )
+
+        def _linha_nivel_atual(rotulo: str, nivel: float | None, fmt: callable) -> str:
+            if nivel is None or pd.isna(nivel):
+                return f"{rotulo}: •"
+            return f"{rotulo}: {fmt(nivel)}"
+
+        def _linha_stats_nivel_22plus(
+            n: int | None,
+            vmin: float | None,
+            vmean: float | None,
+            vmax: float | None,
+            fmt: callable,
+        ) -> str:
+            if (
+                n is None
+                or vmin is None
+                or vmean is None
+                or vmax is None
+                or pd.isna(vmin)
+                or pd.isna(vmean)
+                or pd.isna(vmax)
+            ):
+                return "Mín (2022+): •\nMédia (2022+): •\nMáx (2022+): •"
+            return f"Mín (2022+): {fmt(vmin)}\nMédia (2022+): {fmt(vmean)}\nMáx (2022+): {fmt(vmax)}"
+
+        def _row(
+            indicador: str,
+            ref: str,
+            nivel: str,
+            mm: str,
+            d3: str,
+            d12: str,
+            quartil: str,
+            fonte: str,
+        ) -> dict:
+            return {
+                "Indicador": indicador,
+                "Mês ref.": ref or "•",
+                "Nível": nivel,
+                "Δ m/m (Mês ref. vs mês anterior)": mm,
+                "Δ 3m (Mês ref. vs 3 meses atrás)": d3,
+                "Δ 12m (Mês ref. vs 12 meses atrás)": d12,
+                "Quartil (2022+)": quartil,
+                "Fonte": fonte,
+            }
+
+        rows_def = []
+
+        # 1) PNAD desemprego (menor = melhor)
+        if pnad.get("referencia"):
+            quartil = _quartil_label_from_pct_top(pnad.get("pct22"))
+            tip = (
+                "Conceito: PNAD Contínua (taxa de desocupação, %, trimestre móvel).\n"
+                "Leitura: menor desemprego = melhor (mais apertado).\n"
+                + _linha_nivel_atual("Nível atual", pnad.get("nivel"), lambda x: _fmt_pct(float(x), digits=1))
+                + "\n"
+                + _linha_stats_nivel_22plus(
+                    pnad.get("lvl22_n"),
+                    pnad.get("lvl22_min"),
+                    pnad.get("lvl22_mean"),
+                    pnad.get("lvl22_max"),
+                    lambda x: _fmt_pct(float(x), digits=1),
+                )
+            )
+            rows_def.append(
+                _row(
+                    indicador=_with_tooltip("Desemprego (PNAD)", tip),
+                    ref=pnad.get("referencia"),
+                    nivel=_fmt_pct(pnad.get("nivel"), digits=1),
+                    mm=_fmt_pp(pnad.get("mm_pp"), digits=1, signed=True),
+                    d3=_fmt_pp(pnad.get("d3_pp"), digits=1, signed=True),
+                    d12=_fmt_pp(pnad.get("d12_pp"), digits=1, signed=True),
+                    quartil=quartil,
+                    fonte="IBGE / SIDRA (CSV offline)",
+                )
+            )
+
+        # 2) CAGED saldo 12m (maior = melhor)
+        if caged.get("referencia"):
+            quartil = _quartil_label_from_pct_top(caged.get("pct22"))
+            tip = (
+                "Conceito: Novo CAGED (saldo de empregos formais).\n"
+                "Nível: saldo acumulado em 12m (vagas).\n"
+                + _linha_nivel_atual("Nível atual (12m)", caged.get("nivel_12m"), lambda x: _fmt_mil(float(x), digits=0))
+                + "\n"
+                + _linha_stats_nivel_22plus(
+                    caged.get("lvl22_n"),
+                    caged.get("lvl22_min"),
+                    caged.get("lvl22_mean"),
+                    caged.get("lvl22_max"),
+                    lambda x: _fmt_mil(float(x), digits=0),
+                )
+            )
+            rows_def.append(
+                _row(
+                    indicador=_with_tooltip("Emprego formal (CAGED)", tip),
+                    ref=caged.get("referencia"),
+                    nivel=_fmt_mil(caged.get("nivel_12m"), digits=0),
+                    mm=_fmt_mil(caged.get("mm"), digits=0, signed=True),
+                    d3=_fmt_mil(caged.get("d3"), digits=0, signed=True),
+                    d12=_fmt_mil(caged.get("d12"), digits=0, signed=True),
+                    quartil=quartil,
+                    fonte="Ipeadata (CSV offline)",
+                )
+            )
+
+        # 3) IPCA 12m (menor = melhor)
+        if ipca12.get("referencia"):
+            quartil = _quartil_label_from_pct_top(ipca12.get("pct22"))
+            tip = (
+                "Conceito: IPCA (inflação ao consumidor).\n"
+                "Nível: inflação em 12m (%), calculada a partir dos meses.\n"
+                "Leitura: menor inflação = melhor (menos pressão).\n"
+                + _linha_nivel_atual("Nível atual (12m)", ipca12.get("nivel_12m"), lambda x: _fmt_pct(float(x), digits=1))
+                + "\n"
+                + _linha_stats_nivel_22plus(
+                    ipca12.get("lvl22_n"),
+                    ipca12.get("lvl22_min"),
+                    ipca12.get("lvl22_mean"),
+                    ipca12.get("lvl22_max"),
+                    lambda x: _fmt_pct(float(x), digits=1),
+                )
+            )
+            rows_def.append(
+                _row(
+                    indicador=_with_tooltip("Inflação (IPCA 12m)", tip),
+                    ref=ipca12.get("referencia"),
+                    nivel=_fmt_pct(ipca12.get("nivel_12m"), digits=1),
+                    mm=_fmt_pp(ipca12.get("mm_pp"), digits=1, signed=True),
+                    d3=_fmt_pp(ipca12.get("d3_pp"), digits=1, signed=True),
+                    d12=_fmt_pp(ipca12.get("d12_pp"), digits=1, signed=True),
+                    quartil=quartil,
+                    fonte="IBGE / SIDRA (CSV offline)",
+                )
+            )
+
+        # 4) Resultado primário 12m (maior = melhor)
+        if prim12.get("referencia"):
+            quartil = _quartil_label_from_pct_top(prim12.get("pct22"))
+            tip = (
+                "Conceito: Resultado primário do Governo Central.\n"
+                "Nível: soma em 12m (R$ bi).\n"
+                + _linha_nivel_atual("Nível atual (12m)", prim12.get("nivel_12m"), lambda x: _fmt_bi(float(x), digits=1))
+                + "\n"
+                + _linha_stats_nivel_22plus(
+                    prim12.get("lvl22_n"),
+                    prim12.get("lvl22_min"),
+                    prim12.get("lvl22_mean"),
+                    prim12.get("lvl22_max"),
+                    lambda x: _fmt_bi(float(x), digits=1),
+                )
+            )
+            rows_def.append(
+                _row(
+                    indicador=_with_tooltip("Primário GC (12m)", tip),
+                    ref=prim12.get("referencia"),
+                    nivel=_fmt_bi(prim12.get("nivel_12m"), digits=1),
+                    mm=_fmt_bi(prim12.get("mm"), digits=1, signed=True),
+                    d3=_fmt_bi(prim12.get("d3"), digits=1, signed=True),
+                    d12=_fmt_bi(prim12.get("d12"), digits=1, signed=True),
+                    quartil=quartil,
+                    fonte="Tesouro (CSV offline)",
+                )
+            )
+
+        # 5) Dívida bruta/PIB (menor = melhor)
+        if divida.get("referencia"):
+            quartil = _quartil_label_from_pct_top(divida.get("pct22"))
+            tip = (
+                "Conceito: Dívida Bruta do Governo Geral (% do PIB).\n"
+                "Leitura: menor dívida = melhor (menor risco/pressão fiscal).\n"
+                + _linha_nivel_atual("Nível atual", divida.get("nivel"), lambda x: _fmt_pct(float(x), digits=1))
+                + "\n"
+                + _linha_stats_nivel_22plus(
+                    divida.get("lvl22_n"),
+                    divida.get("lvl22_min"),
+                    divida.get("lvl22_mean"),
+                    divida.get("lvl22_max"),
+                    lambda x: _fmt_pct(float(x), digits=1),
+                )
+            )
+            rows_def.append(
+                _row(
+                    indicador=_with_tooltip("Dívida bruta/PIB", tip),
+                    ref=divida.get("referencia"),
+                    nivel=_fmt_pct(divida.get("nivel"), digits=1),
+                    mm=_fmt_pp(divida.get("mm_pp"), digits=1, signed=True),
+                    d3=_fmt_pp(divida.get("d3_pp"), digits=1, signed=True),
+                    d12=_fmt_pp(divida.get("d12_pp"), digits=1, signed=True),
+                    quartil=quartil,
+                    fonte="BCB / SGS (CSV offline)",
+                )
+            )
+
+        df_def_view = pd.DataFrame(rows_def)
+        if not df_def_view.empty:
+            df_def_view = df_def_view[
+                [
+                    "Indicador",
+                    "Mês ref.",
+                    "Nível",
+                    "Δ m/m (Mês ref. vs mês anterior)",
+                    "Δ 3m (Mês ref. vs 3 meses atrás)",
+                    "Δ 12m (Mês ref. vs 12 meses atrás)",
+                    "Quartil (2022+)",
+                    "Fonte",
+                ]
+            ].copy()
+
+        st.markdown("<div class='ion-subsection-title'>Defasados (Trabalho, Inflação e Fiscal)</div>", unsafe_allow_html=True)
+        if df_def_view.empty:
+            st.info("Sem dados defasados disponíveis no momento (verifique os CSVs em data/).");
+        else:
+            _render_table_html(df_def_view)
 
 
 
@@ -5823,49 +6656,6 @@ def render_bloco_expectativas_focus(
         st.table(df_focus_mensal_prox.set_index("Indicador"))
 
 
-def render_bloco6_inflacao(df_infla: pd.DataFrame):
-    """Bloco 6 – Inflação (IPCA e IPCA-15) em layout Ion-like."""
-    if df_infla is None or df_infla.empty:
-        st.markdown("### IPCA e IPCA-15 – visão consolidada")
-        st.caption(
-            "Inflação cheia e IPCA-15: mensal, acumulado no ano e em 12 meses."
-        )
-        st.info(
-            "Ainda não há dados de inflação montados (DataFrame vazio). "
-            "Verifique a rotina de carregamento dos dados."
-        )
-        return
-
-    # Deixa o DataFrame com um índice mais bonitinho
-    df_view = df_infla.copy()
-    df_view = df_view.set_index("Indicador")
-
-    st.markdown("### IPCA e IPCA-15 – visão consolidada")
-    st.caption(
-        "Inflação cheia e IPCA-15: mensal, acumulado no ano e em 12 meses."
-    )
-
-    col_label, _ = st.columns([3, 1])
-    with col_label:
-        st.markdown("##### Indicadores de inflação – IBGE / SIDRA")
-
-    # AQUI é a mudança: usar st.table para pegar o CSS Íon,
-    # em vez de st.dataframe (que fica preto).
-    st.table(df_view)
-
-    st.info(
-        "⚙️ Em construção: núcleos, difusão, IGPs, INCC e inflação internacional."
-    )
-
-
-
-def render_bloco7_credito_condicoes():
-    st.info(
-        "Em construção: inadimplência PF/PJ, concessões, spreads, estoque total, "
-        "crédito/PIB e índice de condições financeiras."
-    )
-
-
 # =============================================================================
 # WRAPPERS CACHEADOS (Streamlit) PARA AS TABELAS
 # =============================================================================
@@ -5886,11 +6676,6 @@ def get_comparacao_tesouro_ipca_vs_curva():
     e deixa o resultado em cache por 1 dia.
     """
     return comparar_tesouro_ipca_vs_curva()
-
-
-@st.cache_data(ttl=60 * 30)  # 30 minutos
-def get_tabela_inflacao():
-    return montar_tabela_inflacao()
 
 
 @st.cache_data(ttl=60 * 30)
@@ -5992,7 +6777,6 @@ def main():
     st.write("---")
 
     with st.spinner("Buscando dados mais recentes..."):
-        df_infla = get_tabela_inflacao()
         df_ativ = get_tabela_atividade()
         df_focus = get_tabela_focus()
         df_focus_top5 = get_tabela_focus_top5()
@@ -6007,15 +6791,11 @@ def main():
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs(
+    tab1, tab2, tab3 = st.tabs(
         [
             "📊 Termômetros de Mercado",
-            "🏛 Fiscal",
-            "🌍 Setor Externo",
-            "👷 Mercado de Trabalho",
             "🏭 Atividade Real",
             "📈 Expectativas",
-            "💳 Crédito & Condições",
         ]
     )
 
@@ -6034,31 +6814,14 @@ def main():
 
     with tab2:
         with st.container():
-            render_bloco2_fiscal()
-
-    with tab3:
-        with st.container():
-            render_bloco3_setor_externo()
-
-    with tab4:
-        with st.container():
-            render_bloco4_mercado_trabalho()
-
-    with tab5:
-        with st.container():
             render_bloco5_atividade(df_ativ=df_ativ)
 
-    with tab6:
+    with tab3:
         with st.container():
             render_bloco_expectativas_focus(
                 df_focus=df_focus,
                 df_focus_top5=df_focus_top5,
             )
-
-
-    with tab7:
-        with st.container():
-            render_bloco7_credito_condicoes()
 
     st.write("---")
     st.caption(

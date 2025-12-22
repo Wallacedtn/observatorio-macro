@@ -1,41 +1,31 @@
-# Instruções Copilot para Tesouro Macro Dashboard
+# Tesouro Macro Dashboard — Copilot Instructions
 
-## Visão Geral do Projeto
-- **Propósito:** Dashboard Streamlit para indicadores macroeconômicos do Brasil, com dados em CSVs locais atualizados por scripts.
-- **Entrypoint principal:** `indicadores_macro_br.py` (app Streamlit)
-- **Módulos de dados:** Cada indicador (ex: Tesouro Direto, IPCA, DI Futuro) tem um módulo próprio de carregamento/processamento (ex: `tesouro_direto.py`, `ipca_ibge.py`).
-- **Local dos dados:** Todos os CSVs ficam em `data/` (organizados por tema/subpasta).
-- **Benchmarks:** Scripts em `benchmarks/` para testes de performance.
-- **Testes:** Testes mínimos em `tests/` (foco em carregamento/importação de dados).
+## Big picture
+- Streamlit dashboard (entrypoint: `indicadores_macro_br.py`) + módulos por indicador (`tesouro_direto.py`, `ipca_ibge.py`, `di_futuro_b3.py`, etc.).
+- **Offline-first no runtime**: o app deve ler **apenas CSVs em `data/`**; rede é reservada ao job de atualização.
+- Atualização offline gera/atualiza CSVs em `data/**` (ver `atualiza_dados_pesados.py`).
 
-## Fluxos de Trabalho
-- **Atualizar dados:** `python atualiza_dados_pesados.py` (atualiza todos os CSVs locais)
-- **Rodar dashboard:** `streamlit run indicadores_macro_br.py`
-- **Rodar testes:** `pytest tests/ -v`
-- **Benchmark de carregamento:** `python benchmarks/benchmark_load.py`
+## Workflows (Windows)
+- Atualizar dados (rede habilitada): `TESOURO_ALLOW_NETWORK=1 python atualiza_dados_pesados.py`
+- Alternativa com auto-commit/push: execute `atualiza_dados_pesados.bat` (ativa `.venv`, roda update, faz `git add/commit/push` se houver mudanças).
+- Rodar dashboard: `streamlit run indicadores_macro_br.py`
+- Testes mínimos: `pytest tests/ -v` (ver `tests/test_basic.py`)
+- Benchmark de load: `python benchmarks/benchmark_load.py`
 
-## Padrões & Convenções
-- **Cache:** Use `@lru_cache` ou `@st.cache_data` para cargas de dados pesadas.
-- **Acesso a dados:** Sempre use `Path(__file__).resolve().parent` para caminhos de arquivos (nunca hardcode caminhos relativos).
-- **Logging:** Prefira logging ao invés de print para diagnósticos.
-- **UI:** Toda lógica de interface está no arquivo principal Streamlit; lógica de dados fica em módulos separados.
-- **Sem fetch em tempo real:** Dados são atualizados offline, não no carregamento do dashboard.
-- **Tabelas:** Use `st.table` para DataFrames, seguindo o CSS/tema do projeto.
+## Conventions & constraints (project-specific)
+- **Network gate**: `config.ALLOW_NETWORK` vem da env `TESOURO_ALLOW_NETWORK`.
+	- Helpers que fazem rede (ex.: `utils._get_with_retry`, `data_helpers._get_with_retry`) **lançam erro** quando `ALLOW_NETWORK=False`.
+	- No runtime, prefira caminho “CSV existe -> lê; senão -> retorna DF vazio” (ex.: `tesouro_direto.carregar_tesouro_bruto`).
+- **Paths**: preferir `Path(__file__).resolve().parent` e os paths centralizados em `config.py` (ex.: `DATA_DIR`, `FOCUS_CACHE_FILE`).
+	- Há módulos legados com paths string (ex.: `curvas_anbima.py`); evite introduzir novos hardcodes.
+- **Caching**: loaders usam `@lru_cache` (ex.: `data_loaders.py`); UI usa `@st.cache_data` quando apropriado.
+- **Separação**: UI fica no app Streamlit; módulos fazem leitura/processamento/atualização de CSV.
 
-## Integração & Dependências
-- **Externo:** Streamlit, pandas, numpy e outros pacotes padrão de data science (veja `requirements.txt`).
-- **Sem banco de dados:** Todos os dados são CSVs locais; não há integração com DB ou API.
+## Adding/changing an indicator (pattern)
+- Crie/edite um módulo `foo.py` com duas APIs:
+	- `carregar_*()` que lê CSV de `data/...` e retorna `pd.DataFrame` mesmo quando vazio.
+	- `atualizar_*()` que baixa/transforma e grava CSV (deve exigir `ALLOW_NETWORK=True`).
+- Registre a atualização no job `atualiza_dados_pesados.py` (ex.: `atualizar_historico_di_futuro`, `atualizar_cache_tesouro_bruto`).
 
-## Exemplos
-- Para adicionar novo indicador: crie um novo módulo (ex: `fgv_confianca.py`), adicione dados em `data/` e atualize o dashboard principal.
-- Para novo teste: coloque o arquivo em `tests/` e cubra pelo menos importação e carregamento de dados.
-
-## Arquivos de Referência
-- App principal: `indicadores_macro_br.py`
-- Loaders de dados: `data_loaders.py`, `data_helpers.py`, mais um módulo por indicador
-- Dados: `data/`
-- Testes: `tests/`
-- Benchmarks: `benchmarks/`
-
----
-Se tiver dúvida sobre algum fluxo ou padrão, consulte o `README.md` ou exemplos no app principal.
+## Deploy note (Render)
+- Em produção, manter `TESOURO_ALLOW_NETWORK=0` (ou não definido): o site deve ser **CSV-only**; os CSVs chegam via pushes do job local.

@@ -15,6 +15,8 @@ import time as _time
 import pandas as pd
 import requests
 
+from config import ALLOW_NETWORK
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "sondagens_fgv"
 BASE_URL = "https://portalibre.fgv.br"
@@ -163,6 +165,10 @@ def _curl_bytes(url: str) -> bytes:
 
 
 def _fetch_text(url: str) -> str:
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
     # tenta requests; se SSL falhar, usa curl.exe (TLS do Windows)
     try:
         resp = requests.get(
@@ -177,6 +183,10 @@ def _fetch_text(url: str) -> str:
 
 
 def _fetch_bytes(url: str) -> bytes:
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
     try:
         resp = requests.get(
             url,

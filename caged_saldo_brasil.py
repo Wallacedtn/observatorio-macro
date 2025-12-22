@@ -10,6 +10,8 @@ from typing import Optional
 import pandas as pd
 import requests
 
+from config import ALLOW_NETWORK
+
 BASE_DIR = Path(__file__).resolve().parent
 CSV_CAGED_SALDO = BASE_DIR / "data" / "mercado_trabalho" / "caged_saldo_brasil.csv"
 
@@ -31,6 +33,11 @@ def baixar_caged_saldo_ipeadata(max_anos: int = 10) -> pd.DataFrame:
         - valor (float)
     Limitado aos últimos `max_anos` anos.
     """
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
+
     resp = requests.get(IPEADATA_URL, timeout=20)
     resp.raise_for_status()
     dados = resp.json()
