@@ -6733,7 +6733,7 @@ def get_historico_di_futuro():
 
 
 @st.cache_data(ttl=60 * 30)
-def get_noticias(_csv_mtime: float = 0.0) -> pd.DataFrame:
+def get_noticias(_csv_cache_key: tuple[int, int] | None = None) -> pd.DataFrame:
     """Lê o CSV offline de notícias (data/noticias/noticias.csv).
 
     Se ainda não existir, retorna DataFrame vazio.
@@ -6782,20 +6782,8 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
         df_view["data"] = pd.to_datetime(df_view["data"], errors="coerce")
         df_view = df_view.sort_values("data", ascending=False, na_position="last")
 
-    # Mostra somente o mês de referência (mês mais recente presente no CSV).
-    # Motivo: o dashboard é offline-first; então usamos o "mês mais recente disponível" como referência.
-    try:
-        if "data" in df_view.columns:
-            _valid = df_view["data"].dropna()
-            if not _valid.empty:
-                _mes_ref = _valid.max().to_period("M")
-                df_view = df_view[df_view["data"].dt.to_period("M") == _mes_ref].copy()
-                try:
-                    st.caption(f"Mês de referência: {_mes_ref.strftime('%m/%Y')}")
-                except Exception:
-                    st.caption(f"Mês de referência: {_mes_ref}")
-    except Exception:
-        pass
+    # Nota: o filtro de “mês de referência” é aplicado por coluna (Brasil/Global)
+    # mais abaixo, para evitar que um mês mais recente no Brasil zere o Global.
 
     def _render_cascata(df_items: pd.DataFrame) -> None:
         if df_items is None or df_items.empty:
@@ -6889,7 +6877,7 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
     if df_view["_escopo_norm"].eq("").all():
         df_view["_escopo_norm"] = df_view.get("fonte", "").apply(_escopo_fallback_from_fonte)
 
-    is_br = df_view["_escopo_norm"].str.contains(r"\b(brasil|br)\b", regex=True, na=False)
+    is_br = df_view["_escopo_norm"].str.contains(r"\b(?:brasil|br)\b", regex=True, na=False)
 
     df_br = df_view[is_br].drop(columns=["_escopo_norm"], errors="ignore")
     df_gl = df_view[~is_br].drop(columns=["_escopo_norm"], errors="ignore")
@@ -6907,13 +6895,42 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
     df_br = _sort_by_date_desc(df_br)
     df_gl = _sort_by_date_desc(df_gl)
 
+    # Filtro: últimos 7 dias (independente de Brasil/Global)
+    # Importante: usamos dias de calendário (00:00) para não excluir itens
+    # que vêm como "data" sem horário (00:00:00) exatamente 7 dias atrás.
+    now = pd.Timestamp.now()
+    today = now.normalize()
+    start_7d = today - pd.Timedelta(days=7)
+    # Texto curto de referência (ex.: "Últimos 7 dias: 15/12/2025–22/12/2025")
+    ref_7d = f"Últimos 7 dias: {start_7d.strftime('%d/%m/%Y')}–{today.strftime('%d/%m/%Y')}"
+
+    def _filter_last_7_days(df_items: pd.DataFrame) -> pd.DataFrame:
+        if df_items is None or df_items.empty or ("data" not in df_items.columns):
+            return df_items
+        out = df_items.copy()
+        out["data"] = pd.to_datetime(out["data"], errors="coerce")
+        d = out["data"]
+        try:
+            # Se vier tz-aware, remove tz mantendo o horário local
+            if getattr(getattr(d.dt, "tz", None), "zone", None) is not None or getattr(d.dtype, "tz", None) is not None:
+                d = d.dt.tz_convert(None)
+        except Exception:
+            pass
+        out = out[(d.notna()) & (d >= start_7d) & (d <= now)].copy()
+        return out.reset_index(drop=True)
+
+    df_br = _filter_last_7_days(df_br)
+    df_gl = _filter_last_7_days(df_gl)
+
     col_br, col_gl = st.columns(2, gap="large")
     with col_br:
         st.markdown("#### Brasil")
+        st.caption(ref_7d)
         _render_cascata(df_br)
 
     with col_gl:
         st.markdown("#### Global")
+        st.caption(ref_7d)
         _render_cascata(df_gl)
 
 
@@ -6973,11 +6990,12 @@ def main():
         df_di_fut = get_tabela_di_futuro()
         df_hist_di = get_historico_di_futuro()
         try:
-            _mtime_news = NOTICIAS_CSV.stat().st_mtime
+            st_ = NOTICIAS_CSV.stat()
+            _news_cache_key = (int(getattr(st_, "st_mtime_ns", st_.st_mtime * 1e9)), int(st_.st_size))
         except Exception:
-            _mtime_news = 0.0
+            _news_cache_key = None
 
-        df_noticias = get_noticias(_mtime_news)
+        df_noticias = get_noticias(_news_cache_key)
 
 
     # ==========

@@ -197,7 +197,12 @@ def main() -> None:
     # 15) Notícias – multi-fonte (Brasil + Global)
     try:
         print("[15/15] Atualizando notícias (multi-fonte: Brasil + Global)...")
-        df_news = atualizar_noticias_multifonte_csv(max_total=200, max_items_por_fonte=80, max_imagens=40)
+        df_news = atualizar_noticias_multifonte_csv(
+            max_total=200,
+            max_items_por_fonte=80,
+            baixar_imagens=True,
+            max_imagens=40,
+        )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Notícias: {e}")

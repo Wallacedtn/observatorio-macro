@@ -31,6 +31,7 @@ RSS_AGENCIA_BRASIL_POLITICA = "https://agenciabrasil.ebc.com.br/rss/politica/fee
 
 AGENCIA_BRASIL_BASE = "https://agenciabrasil.ebc.com.br"
 AGENCIA_BRASIL_ECONOMIA_URL = f"{AGENCIA_BRASIL_BASE}/economia"
+AGENCIA_BRASIL_INTERNACIONAL_URL = f"{AGENCIA_BRASIL_BASE}/internacional"
 
 
 # Fontes globais (institucionais) – focadas em macro/política econômica.
@@ -40,14 +41,172 @@ RSS_OECD_NEWSROOM = "https://www.oecd.org/newsroom/rss.xml"
 RSS_WORLD_BANK_ALL_NEWS = "https://www.worldbank.org/en/news/all?format=rss"
 RSS_BIS_PRESSRELS = "https://www.bis.org/doclist/all_pressrels.rss"
 RSS_ECB_PRESS = "https://www.ecb.europa.eu/rss/press.html"
+RSS_ECB_BLOG = "https://www.ecb.europa.eu/rss/blog.html"
 RSS_IMF_NEWS = "https://www.imf.org/en/News/rss"
 
+RSS_BOJ_WHATSNEW = "https://www.boj.or.jp/en/rss/whatsnew.xml"
+RSS_BANK_OF_CANADA_NEWS = (
+    "https://www.bankofcanada.ca/feed/?utility=news&post_type%5B0%5D=post&post_type%5B1%5D=page"
+)
+
 RSS_FED_PRESS_ALL = "https://www.federalreserve.gov/feeds/press_all.xml"
+RSS_FED_PRESS_MONETARY = "https://www.federalreserve.gov/feeds/press_monetary.xml"
+RSS_FED_SPEECHES = "https://www.federalreserve.gov/feeds/speeches.xml"
 RSS_BOE_NEWS = "https://www.bankofengland.co.uk/rss/news"
+
+OECD_BASE = "https://www.oecd.org"
+OECD_NEWSROOM_URL = f"{OECD_BASE}/en/about/newsroom.html"
 
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+
+
+_MONTHS_EN = {
+    "january": 1,
+    "february": 2,
+    "march": 3,
+    "april": 4,
+    "may": 5,
+    "june": 6,
+    "july": 7,
+    "august": 8,
+    "september": 9,
+    "october": 10,
+    "november": 11,
+    "december": 12,
+}
+
+
+def _coerce_ts(v) -> Optional[pd.Timestamp]:
+    """Converte para pd.Timestamp (tz-naive). Retorna None se falhar."""
+
+    if v is None:
+        return None
+    try:
+        ts = pd.to_datetime(v, errors="coerce")
+    except Exception:
+        return None
+    if ts is None or pd.isna(ts):
+        return None
+    try:
+        # Preferência: remover tz sem deslocar o horário (mantém o clock time)
+        if getattr(ts, "tz", None) is not None:
+            ts = ts.tz_localize(None)
+    except Exception:
+        pass
+    try:
+        if getattr(getattr(ts, "tzinfo", None), "zone", None) is not None:
+            ts = pd.Timestamp(ts).tz_localize(None)
+    except Exception:
+        pass
+    try:
+        return pd.Timestamp(ts)
+    except Exception:
+        return None
+
+
+def _infer_date_from_link(fonte: str, link: str) -> Optional[pd.Timestamp]:
+    """Fallback de data quando o feed não fornece pubDate/updated.
+
+    Importante: usamos heurísticas por fonte/padrão de URL.
+    Isso mantém o filtro de mês funcionando (principal problema do Global vazio).
+    """
+
+    f = str(fonte or "").strip().lower()
+    u = str(link or "").strip()
+    if not u:
+        return None
+
+    # 1) Padrão genérico /YYYY/MM/DD/
+    m = re.search(r"/(20\d{2})/(0\d|1[0-2])/(0\d|[12]\d|3[01])(/|\b)", u)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            return pd.Timestamp(year=y, month=mo, day=d)
+        except Exception:
+            pass
+
+    # 2) Fed: ...20251215a.htm (8 dígitos)
+    if "federalreserve" in u or f == "fed" or " fed" in f:
+        m = re.search(r"(20\d{2})(0\d|1[0-2])([0-2]\d|3[01])", u)
+        if m:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            try:
+                return pd.Timestamp(year=y, month=mo, day=d)
+            except Exception:
+                pass
+
+    # 3) ECB: ecb.pr251219_1 / ecb.sp251203_1 (YYMMDD)
+    if "ecb.europa.eu" in u or f == "ecb" or "ecb" in f:
+        m = re.search(r"\b(?:pr|sp)(\d{2})(\d{2})(\d{2})\b", u, flags=re.IGNORECASE)
+        if m:
+            yy, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            y = 2000 + yy
+            try:
+                return pd.Timestamp(year=y, month=mo, day=d)
+            except Exception:
+                pass
+        m = re.search(r"ecb\.(?:pr|sp)(\d{2})(\d{2})(\d{2})", u, flags=re.IGNORECASE)
+        if m:
+            yy, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            y = 2000 + yy
+            try:
+                return pd.Timestamp(year=y, month=mo, day=d)
+            except Exception:
+                pass
+
+    # 4) BIS: /press/p251112.htm (YYMMDD)
+    if "bis.org" in u or f == "bis" or "bis" in f:
+        m = re.search(r"/p(\d{2})(\d{2})(\d{2})\.htm", u, flags=re.IGNORECASE)
+        if m:
+            yy, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            y = 2000 + yy
+            try:
+                return pd.Timestamp(year=y, month=mo, day=d)
+            except Exception:
+                pass
+
+    # 5) BoE: /2025/december/... ou slug ...-19-december-2025
+    if "bankofengland.co.uk" in u or "bank of england" in f:
+        m = re.search(
+            r"-(\d{1,2})-(january|february|march|april|may|june|july|august|september|october|november|december)-(20\d{2})\b",
+            u,
+            flags=re.IGNORECASE,
+        )
+        if m:
+            d = int(m.group(1))
+            mo = _MONTHS_EN.get(m.group(2).lower())
+            y = int(m.group(3))
+            if mo:
+                try:
+                    return pd.Timestamp(year=y, month=mo, day=d)
+                except Exception:
+                    pass
+
+        m = re.search(
+            r"/(20\d{2})/(january|february|march|april|may|june|july|august|september|october|november|december)/",
+            u,
+            flags=re.IGNORECASE,
+        )
+        if m:
+            y = int(m.group(1))
+            mo = _MONTHS_EN.get(m.group(2).lower())
+            if mo:
+                try:
+                    # Sem dia explícito no link: usa dia 1 (suficiente para filtro por mês).
+                    return pd.Timestamp(year=y, month=mo, day=1)
+                except Exception:
+                    pass
+
+    return None
+
+
+def _normalize_item_date(raw_date, fonte: str, link: str) -> Optional[pd.Timestamp]:
+    ts = _coerce_ts(raw_date)
+    if ts is not None:
+        return ts
+    return _infer_date_from_link(fonte=fonte, link=link)
 
 
 def _first_nonempty(*vals: str) -> str:
@@ -139,6 +298,127 @@ def _agencia_abs_url(href: str) -> str:
     return AGENCIA_BRASIL_BASE + "/" + href.lstrip("/")
 
 
+def _oecd_abs_url(href: str) -> str:
+    href = str(href or "").strip()
+    if not href:
+        return ""
+    if href.startswith(("http://", "https://")):
+        return href
+    if href.startswith("//"):
+        return "https:" + href
+    if href.startswith("/"):
+        return OECD_BASE + href
+    return OECD_BASE + "/" + href.lstrip("/")
+
+
+def _scrape_oecd_newsroom_links(
+    max_links: int = 140,
+) -> list[str]:
+    """Coleta links recentes da OECD (Newsroom) via HTML.
+
+    Motivo: o RSS do OECD frequentemente responde 403 no job.
+    """
+
+    links: list[str] = []
+    seen: set[str] = set()
+
+    try:
+        html_text = _fetch_html_text(OECD_NEWSROOM_URL, timeout=25, max_attempts=2)
+    except Exception:
+        return links
+
+    patterns = [
+        r'href="(/en/about/news/press-releases/\d{4}/\d{2}/[^"]+\.html)"',
+        r'href="(/en/data/insights/statistical-releases/\d{4}/\d{2}/[^"]+\.html)"',
+        r'href="(/en/about/news/speech-statements/\d{4}/\d{2}/[^"]+\.html)"',
+        r'href="(/en/about/news/media-advisories/\d{4}/\d{2}/[^"]+\.html)"',
+    ]
+
+    found: list[str] = []
+    for pat in patterns:
+        try:
+            found.extend(re.findall(pat, html_text, flags=re.IGNORECASE))
+        except Exception:
+            pass
+
+    for href in found:
+        u = _oecd_abs_url(href)
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        links.append(u)
+        if len(links) >= int(max_links):
+            break
+
+    return links
+
+
+def _parse_oecd_artigo(url: str) -> Optional[dict]:
+    """Extrai título/data/resumo/imagem de uma página da OECD."""
+
+    url = str(url or "").strip()
+    if not url:
+        return None
+
+    try:
+        html_text = _fetch_html_text(url, timeout=25, max_attempts=2)
+    except Exception:
+        return None
+
+    def _meta(prop_or_name: str) -> str:
+        pat1 = rf'<meta[^>]+property="{re.escape(prop_or_name)}"[^>]+content="([^"]+)"'
+        pat2 = rf'<meta[^>]+name="{re.escape(prop_or_name)}"[^>]+content="([^"]+)"'
+        m = re.search(pat1, html_text, flags=re.IGNORECASE)
+        if not m:
+            m = re.search(pat2, html_text, flags=re.IGNORECASE)
+        return html.unescape((m.group(1) or "").strip()) if m else ""
+
+    title = _first_nonempty(_meta("og:title"), "")
+    img = _first_nonempty(_meta("og:image"), "")
+    desc = _first_nonempty(_meta("og:description"), _meta("description"), "")
+
+    if not title:
+        m = re.search(r"<h1[^>]*>(.*?)</h1>", html_text, flags=re.IGNORECASE | re.DOTALL)
+        if m:
+            title = _strip_html(m.group(1))
+
+    # Data costuma aparecer como: "Press release 19 December 2025"
+    data_ts = None
+    m = re.search(
+        r"(?:Press release|Media advisory|Speech|Statement|Statistical(?: news)? release)\s+(\d{1,2}\s+[A-Za-z]+\s+\d{4})",
+        html_text,
+        flags=re.IGNORECASE,
+    )
+    if m:
+        try:
+            data_ts = pd.to_datetime((m.group(1) or "").strip(), errors="coerce")
+        except Exception:
+            data_ts = None
+
+    resumo = _strip_html(desc)
+    if not resumo:
+        m = re.search(r"<p[^>]*>(.*?)</p>", html_text, flags=re.IGNORECASE | re.DOTALL)
+        if m:
+            resumo = _strip_html(m.group(1))
+
+    if resumo:
+        resumo = resumo[:520].rstrip()
+        if len(resumo) == 520:
+            resumo = resumo + "…"
+
+    if not title:
+        return None
+
+    return {
+        "data": data_ts,
+        "titulo": title,
+        "resumo": resumo,
+        "link": url,
+        "imagem_url": img,
+        "rss_url": OECD_NEWSROOM_URL,
+    }
+
+
 def _scrape_agencia_brasil_listagem_economia(
     max_pages: int = 10,
     max_links: int = 160,
@@ -166,6 +446,54 @@ def _scrape_agencia_brasil_listagem_economia(
         if not found:
             # fallback: alguns templates usam links absolutos
             found = re.findall(r'href="(https?://agenciabrasil\.ebc\.com\.br/economia/noticia/[^"]+)"', html_text, flags=re.IGNORECASE)
+
+        new_any = False
+        for href in found:
+            abs_url = _agencia_abs_url(href)
+            if not abs_url or abs_url in seen:
+                continue
+            seen.add(abs_url)
+            links.append(abs_url)
+            new_any = True
+            if len(links) >= int(max_links):
+                return links
+
+        if not new_any:
+            break
+
+    return links
+
+
+def _scrape_agencia_brasil_listagem_internacional(
+    max_pages: int = 10,
+    max_links: int = 160,
+) -> list[str]:
+    """Coleta links da listagem Internacional da Agência Brasil.
+
+    Observação: isso complementa fontes globais com itens em PT-BR.
+    """
+
+    links: list[str] = []
+    seen: set[str] = set()
+
+    for page in range(int(max_pages)):
+        url = AGENCIA_BRASIL_INTERNACIONAL_URL
+        if page > 0:
+            url = f"{AGENCIA_BRASIL_INTERNACIONAL_URL}?page={page}"
+
+        try:
+            html_text = _fetch_html_text(url, timeout=25, max_attempts=2)
+        except Exception:
+            break
+
+        # Links típicos: /internacional/noticia/2025-12/<slug>
+        found = re.findall(r'href="(/internacional/noticia/[^"]+)"', html_text, flags=re.IGNORECASE)
+        if not found:
+            found = re.findall(
+                r'href="(https?://agenciabrasil\.ebc\.com\.br/internacional/noticia/[^"]+)"',
+                html_text,
+                flags=re.IGNORECASE,
+            )
 
         new_any = False
         for href in found:
@@ -445,6 +773,7 @@ def _economia_score(text: str) -> int:
     # Keywords PT/EN (macro, política econômica, mercado, fiscal/monetário, trabalho etc.)
     kw = [
         "econom",
+        "macro",
         "fiscal",
         "orçamento",
         "orcamento",
@@ -452,12 +781,29 @@ def _economia_score(text: str) -> int:
         "imposto",
         "taxa",
         "juros",
+        "interest rate",
+        "interest rates",
+        "policy rate",
+        "policy rates",
+        "rate cut",
+        "rate hike",
         "selic",
         "copom",
         "banco central",
+        "central bank",
+        "monetary",
+        "monetary policy",
+        "policy decision",
+        "refinancing",
+        "liquidity",
+        "prudential",
+        "supervis",
+        "financial stability",
         "infl",
         "ipca",
         "cpi",
+        "wage",
+        "wage growth",
         "gdp",
         "pib",
         "crescimento",
@@ -588,7 +934,16 @@ def _parse_feed_items(xml_text: str, rss_url: str) -> list[dict]:
                 except Exception:
                     pass
                 try:
-                    s = e.get("published") or e.get("updated") or ""
+                    # Alguns feeds (ex.: RSS 1.0/RDF) usam chaves como "date".
+                    # Alguns feeds do Bank of Canada trazem a data em campos "cb:*".
+                    s = _first_nonempty(
+                        e.get("published"),
+                        e.get("updated"),
+                        e.get("dc_date"),
+                        e.get("date"),
+                        e.get("cb_occurrencedate"),
+                        e.get("cb_occurrenceDate"),
+                    )
                     ts = pd.to_datetime(s, errors="coerce")
                     if pd.isna(ts):
                         return None
@@ -799,7 +1154,7 @@ def _parse_feed_items(xml_text: str, rss_url: str) -> list[dict]:
 
 def atualizar_noticias_multifonte_csv(
     max_items_por_fonte: int = 80,
-    max_total: int = 200,
+    max_total: int = 320,
     baixar_imagens: bool = True,
     max_imagens: int = 40,
     somente_economia: bool = True,
@@ -833,26 +1188,6 @@ def atualizar_noticias_multifonte_csv(
             "rss_url": RSS_AGENCIA_BRASIL_ULTIMAS,
             "escopo": "Brasil",
         },
-        {
-            "fonte": "BIS",
-            "rss_url": RSS_BIS_PRESSRELS,
-            "escopo": "Global",
-        },
-        {
-            "fonte": "ECB",
-            "rss_url": RSS_ECB_PRESS,
-            "escopo": "Global",
-        },
-        {
-            "fonte": "Fed",
-            "rss_url": RSS_FED_PRESS_ALL,
-            "escopo": "Global",
-        },
-        {
-            "fonte": "Bank of England",
-            "rss_url": RSS_BOE_NEWS,
-            "escopo": "Global",
-        },
     ]
 
     rows: list[dict] = []
@@ -877,9 +1212,11 @@ def atualizar_noticias_multifonte_csv(
             if somente_economia and not _is_economia_related(titulo, resumo, min_score=min_score_economia):
                 continue
 
+            data_item = _normalize_item_date(it.get("data"), fonte="Agência Brasil", link=link)
+
             rows.append(
                 {
-                    "data": it.get("data"),
+                    "data": data_item,
                     "titulo": titulo,
                     "resumo": resumo,
                     "link": str(it.get("link") or "").strip(),
@@ -888,6 +1225,42 @@ def atualizar_noticias_multifonte_csv(
                     "fonte": "Agência Brasil",
                     "escopo": "Brasil",
                     "rss_url": AGENCIA_BRASIL_ECONOMIA_URL,
+                    "atualizado_em": pd.Timestamp(datetime.now()),
+                }
+            )
+            n += 1
+    except Exception:
+        pass
+
+    # Extra Global (PT-BR): Agência Brasil – editoria Internacional.
+    try:
+        links = _scrape_agencia_brasil_listagem_internacional(max_pages=10, max_links=160)
+        n = 0
+        for link in links:
+            if n >= int(max_items_por_fonte):
+                break
+            it = _parse_agencia_brasil_artigo(link)
+            if not it:
+                continue
+
+            titulo = str(it.get("titulo") or "").strip()
+            resumo = str(it.get("resumo") or "").strip()
+            if not titulo:
+                continue
+
+            data_item = _normalize_item_date(it.get("data"), fonte="Agência Brasil", link=link)
+
+            rows.append(
+                {
+                    "data": data_item,
+                    "titulo": titulo,
+                    "resumo": resumo,
+                    "link": str(it.get("link") or "").strip(),
+                    "imagem_url": str(it.get("imagem_url") or "").strip(),
+                    "imagem_local": "",
+                    "fonte": "Agência Brasil",
+                    "escopo": "Global",
+                    "rss_url": AGENCIA_BRASIL_INTERNACIONAL_URL,
                     "atualizado_em": pd.Timestamp(datetime.now()),
                 }
             )
@@ -917,12 +1290,14 @@ def atualizar_noticias_multifonte_csv(
             if not titulo or not link:
                 continue
 
+            data_item = _normalize_item_date(it.get("data"), fonte=str(fonte or ""), link=link)
+
             if somente_economia and not _is_economia_related(titulo, resumo, min_score=min_score_economia):
                 continue
 
             rows.append(
                 {
-                    "data": it.get("data"),
+                    "data": data_item,
                     "titulo": titulo,
                     "resumo": resumo,
                     "link": link,
@@ -953,12 +1328,73 @@ def atualizar_noticias_multifonte_csv(
             ]
         )
 
-    # normaliza, ordena e dedup
+    # normaliza datas (inclui fallback por link quando o feed não fornece pubDate/updated)
+    # Importante: primeiro remove qualquer timezone por item.
+    # Caso contrário, pd.to_datetime pode escolher um dtype tz-aware e coagir timestamps tz-naive para NaT.
+    df["data"] = df["data"].apply(_coerce_ts)
     df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    # Se algum item veio com offset (tz-aware), normaliza para tz-naive (mantém clock time)
+    try:
+        if getattr(df["data"].dtype, "tz", None) is not None:
+            df["data"] = df["data"].dt.tz_localize(None)
+    except Exception:
+        pass
+    try:
+        if (not df.empty) and ("link" in df.columns) and ("fonte" in df.columns):
+            mask = df["data"].isna() & df["link"].astype(str).str.strip().ne("")
+            if mask.any():
+                inferred = df.loc[mask].apply(
+                    lambda r: _infer_date_from_link(r.get("fonte"), r.get("link")),
+                    axis=1,
+                )
+                inferred = pd.to_datetime(inferred, errors="coerce")
+                df.loc[mask, "data"] = inferred
+                df["data"] = pd.to_datetime(df["data"], errors="coerce")
+                try:
+                    if getattr(df["data"].dtype, "tz", None) is not None:
+                        df["data"] = df["data"].dt.tz_localize(None)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+
+    # ordena e dedup
     df = df.sort_values(["data", "titulo"], ascending=[False, True], na_position="last")
     df = df.drop_duplicates(subset=["link"], keep="first").reset_index(drop=True)
     if len(df) > int(max_total):
         df = df.head(int(max_total)).copy()
+
+    # Preserva thumbnails já baixadas em execuções anteriores.
+    # Isso evita “sumir imagem” quando o usuário roda com baixar_imagens=False.
+    try:
+        if (not df.empty) and ("link" in df.columns):
+            if "imagem_local" not in df.columns:
+                df["imagem_local"] = ""
+
+            old_map: dict[str, str] = {}
+            if NOTICIAS_CSV.exists() and NOTICIAS_CSV.stat().st_size > 0:
+                try:
+                    old = pd.read_csv(NOTICIAS_CSV, usecols=["link", "imagem_local"])
+                    old["link"] = old["link"].astype(str).str.strip()
+                    old["imagem_local"] = old["imagem_local"].fillna("").astype(str).str.strip()
+                    for link, fname in old[["link", "imagem_local"]].dropna().itertuples(index=False, name=None):
+                        if not link or not fname:
+                            continue
+                        p = DATA_NOTICIAS_IMG_DIR / fname
+                        if p.exists() and p.stat().st_size > 0:
+                            old_map[str(link)] = str(fname)
+                except Exception:
+                    old_map = {}
+
+            if old_map:
+                cur_link = df["link"].astype(str).str.strip()
+                cur_img = df["imagem_local"].fillna("").astype(str).str.strip()
+                mask = cur_img.eq("") & cur_link.ne("")
+                if mask.any():
+                    filled = cur_link.map(old_map).fillna("")
+                    df.loc[mask, "imagem_local"] = filled[mask]
+    except Exception:
+        pass
 
     # Baixa thumbnails localmente (offline-first no runtime)
     if baixar_imagens and (not df.empty):
