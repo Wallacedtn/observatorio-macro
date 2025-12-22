@@ -649,24 +649,42 @@ def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
         logger.error("Erro ao baixar série do Tesouro (%s): %s", url, exc)
         return None
 
+    df_raw: Optional[pd.DataFrame] = None
     try:
         df_raw = pd.read_csv(
             BytesIO(resp.content),
             sep=None,
             engine="python",
-            encoding="latin-1",
+            encoding="utf-8-sig",
         )
-    except Exception as exc:  # noqa: BLE001
-        logger.error("Erro ao ler CSV do Tesouro (%s): %s", url, exc)
-        return None
+    except Exception:
+        try:
+            df_raw = pd.read_csv(
+                BytesIO(resp.content),
+                sep=None,
+                engine="python",
+                encoding="latin-1",
+            )
+        except Exception as exc:  # noqa: BLE001
+            logger.error("Erro ao ler CSV do Tesouro (%s): %s", url, exc)
+            return None
 
     if df_raw.empty or df_raw.shape[1] < 2:
         return None
 
-    col_data = df_raw.columns[0]
-    col_val = df_raw.columns[1]
+    # Alguns endpoints vêm no formato: Série;Tema;...;Data;Valor
+    cols = [str(c).strip() for c in df_raw.columns]
+    df_raw.columns = cols
 
-    df = df_raw[[col_data, col_val]].copy()
+    col_data = next((c for c in cols if c.casefold() == "data"), None)
+    col_val = next((c for c in cols if c.casefold() == "valor"), None)
+
+    if col_data is not None and col_val is not None:
+        df = df_raw[[col_data, col_val]].copy()
+    else:
+        # fallback genérico: assume que as 2 primeiras colunas são data e valor
+        df = df_raw[[cols[0], cols[1]]].copy()
+
     df.columns = ["data", "valor_milhoes"]
 
     df["data"] = pd.to_datetime(
@@ -690,61 +708,14 @@ def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
     return df
 
 
-    val_raw = df_prim["valor_milhoes"].astype(str).str.strip()
+def _baixar_resultado_primario_df() -> Optional[pd.DataFrame]:
+    """Baixa Resultado Primário do Governo Central (série 10.04.1 do Tesouro).
 
-    # trata formato com vírgula/ponto (suporta tanto '36526,68' quanto '36.526,68')
-    tem_virgula = val_raw.str.contains(",", regex=False)
-    tem_ponto = val_raw.str.contains(r"\.", regex=True)
-
-    # caso 1: tem vírgula e ponto -> típico "36.526,68" (ponto milhar, vírgula decimal)
-    mask_milhar = tem_virgula & tem_ponto
-    val_norm = val_raw.copy()
-    val_norm[mask_milhar] = (
-        val_norm[mask_milhar]
-        .str.replace(".", "", regex=False)
-        .str.replace(",", ".", regex=False)
-    )
-
-    # caso 2: só vírgula -> "36526,68" (sem pontuação de milhar)
-    mask_so_virgula = tem_virgula & ~tem_ponto
-    val_norm[mask_so_virgula] = val_norm[mask_so_virgula].str.replace(
-        ",", ".", regex=False
-    )
-
-    # demais casos (já com ponto decimal ou número limpo) ficam como estão
-    df_prim["valor_milhoes"] = val_norm
-
-    # ---------------------------
-    # 3) Converte tipos
-    # ---------------------------
-    df_prim["data"] = df_prim["data"].astype(str).str.strip()
-    df_prim["data"] = pd.to_datetime(
-        df_prim["data"],
-        format="%d/%m/%Y",
-        errors="coerce",
-    )
-
-    df_prim["valor_milhoes"] = pd.to_numeric(
-        df_prim["valor_milhoes"],
-        errors="coerce",
-    )
-
-    df_prim = df_prim.dropna(subset=["data", "valor_milhoes"])
-    if df_prim.empty:
-        logger.error(
-            "Após conversão, nenhuma linha válida em data/valor_milhoes (resultado primário)."
-        )
-        return None
-
-    df_prim = df_prim.sort_values("data").reset_index(drop=True)
-
-    # ---------------------------
-    # 4) Converte para R$ bi NOMINAIS
-    # ---------------------------
-    df_prim["valor_bi"] = df_prim["valor_milhoes"] / 1000.0
-
-    # devolve só o essencial pro resto do código
-    return df_prim[["data", "valor_bi"]].copy()
+    Retorna DataFrame com colunas:
+      - data (datetime)
+      - valor_bi (float, R$ bi nominais)
+    """
+    return _baixar_serie_tesouro_mensal_bi(URL_TESOURO_RESULTADO_PRIMARIO)
 
 
 def _carregar_resultado_primario_real_ipea_style() -> Tuple[
@@ -810,8 +781,8 @@ def _carregar_resultado_primario_real_ipea_style() -> Tuple[
     if df is None or df.empty:
         return (None, None, None, None, None, None, None)
 
-
-        # tenta salvar/atualizar o CSV, mas sem travar se der erro
+    # tenta salvar/atualizar o CSV (apenas no job), mas sem travar se der erro
+    if ALLOW_NETWORK:
         try:
             CSV_RESULTADO_PRIMARIO.parent.mkdir(parents=True, exist_ok=True)
             df.to_csv(CSV_RESULTADO_PRIMARIO, index=False)

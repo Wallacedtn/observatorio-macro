@@ -23,7 +23,7 @@ import re
 import html
 import html as _html
 
-from config import ALLOW_NETWORK
+from config import ALLOW_NETWORK, DATA_NOTICIAS_IMG_DIR, NOTICIAS_CSV
 
 
 from risco_brasil_spread_10y import (
@@ -6733,7 +6733,7 @@ def get_historico_di_futuro():
 
 
 @st.cache_data(ttl=60 * 30)
-def get_noticias() -> pd.DataFrame:
+def get_noticias(_csv_mtime: float = 0.0) -> pd.DataFrame:
     """Lê o CSV offline de notícias (data/noticias/noticias.csv).
 
     Se ainda não existir, retorna DataFrame vazio.
@@ -6748,17 +6748,9 @@ def get_noticias() -> pd.DataFrame:
 
 def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
     st.markdown("### Notícias")
-    st.caption(
-        "Cascata de notícias (mais recente → mais antiga). "
-        "No runtime, o painel lê apenas CSVs em data/. "
-        "Atualize via job com TESOURO_ALLOW_NETWORK=1."
-    )
 
     if df_noticias is None or df_noticias.empty:
-        st.info(
-            "Ainda não há notícias (CSV ausente ou vazio). "
-            "Rode o job de atualização para gerar data/noticias/noticias.csv."
-        )
+        st.info("Ainda não há notícias disponíveis no momento.")
         return
 
     def _fmt_data_pt(ts) -> str:
@@ -6790,29 +6782,139 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
         df_view["data"] = pd.to_datetime(df_view["data"], errors="coerce")
         df_view = df_view.sort_values("data", ascending=False, na_position="last")
 
-    for _, row in df_view.iterrows():
-        titulo = str(row.get("titulo", "")).strip()
-        link = str(row.get("link", "")).strip()
-        resumo = str(row.get("resumo", "")).strip()
-        imagem_url = str(row.get("imagem_url", "")).strip()
-        data_txt = _fmt_data_pt(row.get("data"))
-
-        if not titulo:
-            continue
-
-        with st.container(border=True):
-            st.markdown(f"## {titulo}")
-            if data_txt:
-                st.caption(f"● {data_txt}")
-            if imagem_url:
+    # Mostra somente o mês de referência (mês mais recente presente no CSV).
+    # Motivo: o dashboard é offline-first; então usamos o "mês mais recente disponível" como referência.
+    try:
+        if "data" in df_view.columns:
+            _valid = df_view["data"].dropna()
+            if not _valid.empty:
+                _mes_ref = _valid.max().to_period("M")
+                df_view = df_view[df_view["data"].dt.to_period("M") == _mes_ref].copy()
                 try:
-                    st.image(imagem_url, use_container_width=True)
+                    st.caption(f"Mês de referência: {_mes_ref.strftime('%m/%Y')}")
                 except Exception:
-                    pass
-            if resumo:
-                st.write(resumo)
-            if link:
-                st.markdown(f"[Ver notícia]({link})")
+                    st.caption(f"Mês de referência: {_mes_ref}")
+    except Exception:
+        pass
+
+    def _render_cascata(df_items: pd.DataFrame) -> None:
+        if df_items is None or df_items.empty:
+            st.info("Sem itens no momento.")
+            return
+
+        def _cell_str(v) -> str:
+            try:
+                if v is None or (isinstance(v, float) and math.isnan(v)) or pd.isna(v):
+                    return ""
+            except Exception:
+                pass
+            return str(v).strip()
+
+        IMG_WIDTH = 320
+
+        for _, row in df_items.iterrows():
+            titulo = _cell_str(row.get("titulo", ""))
+            link = _cell_str(row.get("link", ""))
+            resumo = _cell_str(row.get("resumo", ""))
+            imagem_url = _cell_str(row.get("imagem_url", ""))
+            imagem_local = _cell_str(row.get("imagem_local", ""))
+            data_txt = _fmt_data_pt(row.get("data"))
+            fonte = _cell_str(row.get("fonte", ""))
+
+            if not titulo:
+                continue
+
+            with st.container(border=True):
+                # Offline-first: preferir imagem local (gerada no job). Só usa URL quando rede estiver habilitada.
+                img_path = None
+                if imagem_local:
+                    p = DATA_NOTICIAS_IMG_DIR / imagem_local
+                    if p.exists() and p.stat().st_size > 0:
+                        img_path = str(p)
+
+                img_url_ok = bool(
+                    imagem_url
+                    and ALLOW_NETWORK
+                    and imagem_url.lower().startswith(("http://", "https://"))
+                )
+                has_img = bool(img_path or img_url_ok)
+
+                # Layout consistente: sempre 2 colunas.
+                col_img, col_txt = st.columns([1, 2], gap="large")
+
+                with col_img:
+                    if has_img:
+                        try:
+                            if img_path:
+                                st.image(img_path, width=IMG_WIDTH)
+                            elif img_url_ok:
+                                st.image(imagem_url, width=IMG_WIDTH)
+                        except Exception:
+                            pass
+
+                with col_txt:
+                    st.markdown(f"#### {titulo}")
+                    if fonte and data_txt:
+                        st.caption(f"● {fonte} · {data_txt}")
+                    elif data_txt:
+                        st.caption(f"● {data_txt}")
+                    elif fonte:
+                        st.caption(f"● {fonte}")
+                    if resumo:
+                        st.write(resumo)
+                    if link:
+                        st.markdown(f"[Ver notícia]({link})")
+
+    # -----------------------------
+    # Classificação Brasil vs Global
+    # - Preferência: coluna 'escopo' (gerada no job).
+    # - Fallback: heurística por 'fonte'.
+    # -----------------------------
+    df_view["_escopo_norm"] = ""
+    if "escopo" in df_view.columns:
+        df_view["_escopo_norm"] = df_view["escopo"].astype(str).str.strip().str.lower()
+    else:
+        df_view["_escopo_norm"] = ""
+
+    def _escopo_fallback_from_fonte(fonte: str) -> str:
+        f = str(fonte or "").strip().lower()
+        if not f:
+            return "global"
+        if "agência brasil" in f or "agencia brasil" in f:
+            return "brasil"
+        if "brasil" in f or "br" == f:
+            return "brasil"
+        return "global"
+
+    if df_view["_escopo_norm"].eq("").all():
+        df_view["_escopo_norm"] = df_view.get("fonte", "").apply(_escopo_fallback_from_fonte)
+
+    is_br = df_view["_escopo_norm"].str.contains(r"\b(brasil|br)\b", regex=True, na=False)
+
+    df_br = df_view[is_br].drop(columns=["_escopo_norm"], errors="ignore")
+    df_gl = df_view[~is_br].drop(columns=["_escopo_norm"], errors="ignore")
+
+    # Ordena cada coluna separadamente (garante mais recente → mais antiga)
+    def _sort_by_date_desc(df_items: pd.DataFrame) -> pd.DataFrame:
+        if df_items is None or df_items.empty:
+            return df_items
+        out = df_items.copy()
+        if "data" in out.columns:
+            out["data"] = pd.to_datetime(out["data"], errors="coerce")
+            out = out.sort_values("data", ascending=False, na_position="last")
+        return out.reset_index(drop=True)
+
+    df_br = _sort_by_date_desc(df_br)
+    df_gl = _sort_by_date_desc(df_gl)
+
+    col_br, col_gl = st.columns(2, gap="large")
+    with col_br:
+        st.markdown("#### Brasil")
+        _render_cascata(df_br)
+
+    with col_gl:
+        st.markdown("#### Global")
+        _render_cascata(df_gl)
 
 
 # =============================================================================
@@ -6870,7 +6972,12 @@ def main():
         df_ibov_curto = get_tabela_ibovespa_curto()
         df_di_fut = get_tabela_di_futuro()
         df_hist_di = get_historico_di_futuro()
-        df_noticias = get_noticias()
+        try:
+            _mtime_news = NOTICIAS_CSV.stat().st_mtime
+        except Exception:
+            _mtime_news = 0.0
+
+        df_noticias = get_noticias(_mtime_news)
 
 
     # ==========

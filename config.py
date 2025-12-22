@@ -61,6 +61,7 @@ DATA_CURVAS_TESOURO_DIR = DATA_DIR / "curvas_tesouro"
 
 # Notícias (CSV offline, alimentado pelo job de atualização)
 DATA_NOTICIAS_DIR = DATA_DIR / "noticias"
+DATA_NOTICIAS_IMG_DIR = DATA_NOTICIAS_DIR / "imagens"
 NOTICIAS_CSV = DATA_NOTICIAS_DIR / "noticias.csv"
 
 # FOCUS – endpoint definitivo (ExpectativasMercadoAnuais)
