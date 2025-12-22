@@ -6,6 +6,7 @@ Roda 1x/dia (via Agendador de Tarefas) para atualizar:
 - Curvas ANBIMA
 - DI Futuro (B3)
 - Ibovespa (IPEA)
+- Notícias (Agência Brasil RSS)
 
 O Streamlit depois só lê os CSVs prontos.
 """
@@ -32,6 +33,7 @@ from caged_saldo_brasil import atualizar_caged_saldo_brasil_csv
 from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidado, importar_sondagens_fgv_csv_wide
 from ibcbr_bcb import atualizar_ibcbr_csv
 from atividade_ibge import atualizar_pim_csv, atualizar_pms_csv, atualizar_pmc_csv
+from noticias import atualizar_noticias_agencia_brasil_csv
 
 
 
@@ -191,6 +193,14 @@ def main() -> None:
         print(f"    ✔ PIM ok ({len(df_pim)} linhas) | PMS ok ({len(df_pms)} linhas) | PMC ok ({len(df_pmc)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar IBGE Coincidentes: {e}")
+
+    # 15) Notícias – Agência Brasil (RSS)
+    try:
+        print("[15/15] Atualizando notícias (Agência Brasil RSS)...")
+        df_news = atualizar_noticias_agencia_brasil_csv(max_items=150)
+        print(f"    ✔ Notícias ok ({len(df_news)} itens).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Notícias: {e}")
 
 
 

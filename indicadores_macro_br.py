@@ -65,6 +65,7 @@ from analise_tesouro_vs_curva import (
     comparar_tesouro_ipca_vs_curva,
 )
 from tesouro_direto import carregar_tesouro_ultimo_dia
+from noticias import carregar_noticias_csv
 import logging
 
 
@@ -6731,6 +6732,89 @@ def get_historico_di_futuro():
         return pd.DataFrame()
 
 
+@st.cache_data(ttl=60 * 30)
+def get_noticias() -> pd.DataFrame:
+    """Lê o CSV offline de notícias (data/noticias/noticias.csv).
+
+    Se ainda não existir, retorna DataFrame vazio.
+    """
+    try:
+        return carregar_noticias_csv()
+    except FileNotFoundError:
+        return pd.DataFrame()
+    except Exception:
+        return pd.DataFrame()
+
+
+def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
+    st.markdown("### Notícias")
+    st.caption(
+        "Cascata de notícias (mais recente → mais antiga). "
+        "No runtime, o painel lê apenas CSVs em data/. "
+        "Atualize via job com TESOURO_ALLOW_NETWORK=1."
+    )
+
+    if df_noticias is None or df_noticias.empty:
+        st.info(
+            "Ainda não há notícias (CSV ausente ou vazio). "
+            "Rode o job de atualização para gerar data/noticias/noticias.csv."
+        )
+        return
+
+    def _fmt_data_pt(ts) -> str:
+        try:
+            d = pd.to_datetime(ts)
+            if pd.isna(d):
+                return ""
+            meses = [
+                "janeiro",
+                "fevereiro",
+                "março",
+                "abril",
+                "maio",
+                "junho",
+                "julho",
+                "agosto",
+                "setembro",
+                "outubro",
+                "novembro",
+                "dezembro",
+            ]
+            return f"{d.day} de {meses[int(d.month) - 1]} de {d.year}"
+        except Exception:
+            return str(ts)
+
+    # garante ordenação
+    df_view = df_noticias.copy()
+    if "data" in df_view.columns:
+        df_view["data"] = pd.to_datetime(df_view["data"], errors="coerce")
+        df_view = df_view.sort_values("data", ascending=False, na_position="last")
+
+    for _, row in df_view.iterrows():
+        titulo = str(row.get("titulo", "")).strip()
+        link = str(row.get("link", "")).strip()
+        resumo = str(row.get("resumo", "")).strip()
+        imagem_url = str(row.get("imagem_url", "")).strip()
+        data_txt = _fmt_data_pt(row.get("data"))
+
+        if not titulo:
+            continue
+
+        with st.container(border=True):
+            st.markdown(f"## {titulo}")
+            if data_txt:
+                st.caption(f"● {data_txt}")
+            if imagem_url:
+                try:
+                    st.image(imagem_url, use_container_width=True)
+                except Exception:
+                    pass
+            if resumo:
+                st.write(resumo)
+            if link:
+                st.markdown(f"[Ver notícia]({link})")
+
+
 # =============================================================================
 # STREAMLIT - INTERFACE
 # =============================================================================
@@ -6786,16 +6870,18 @@ def main():
         df_ibov_curto = get_tabela_ibovespa_curto()
         df_di_fut = get_tabela_di_futuro()
         df_hist_di = get_historico_di_futuro()
+        df_noticias = get_noticias()
 
 
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3 = st.tabs(
+    tab1, tab2, tab3, tab4 = st.tabs(
         [
             "📊 Termômetros de Mercado",
             "🏭 Atividade Real",
             "📈 Expectativas",
+            "📰 Notícias",
         ]
     )
 
@@ -6822,6 +6908,10 @@ def main():
                 df_focus=df_focus,
                 df_focus_top5=df_focus_top5,
             )
+
+    with tab4:
+        with st.container():
+            render_bloco_noticias(df_noticias=df_noticias)
 
     st.write("---")
     st.caption(

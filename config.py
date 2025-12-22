@@ -59,6 +59,10 @@ DATA_CURTO_PRAZO_DIR = DATA_DIR / "curto_prazo"
 DATA_EXPECTATIVAS_DIR = DATA_DIR / "expectativas"
 DATA_CURVAS_TESOURO_DIR = DATA_DIR / "curvas_tesouro"
 
+# Notícias (CSV offline, alimentado pelo job de atualização)
+DATA_NOTICIAS_DIR = DATA_DIR / "noticias"
+NOTICIAS_CSV = DATA_NOTICIAS_DIR / "noticias.csv"
+
 # FOCUS – endpoint definitivo (ExpectativasMercadoAnuais)
 FOCUS_BASE_URL = (
     "https://olinda.bcb.gov.br/olinda/servico/"
