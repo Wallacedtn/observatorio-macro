@@ -1,13 +1,15 @@
 {
-  "ok": false,
-  "gerado_em": "2025-12-23T12:07:18",
-  "eventos_total": 8,
-  "eventos_proximos_60d": 1,
+  "ok": true,
+  "gerado_em": "2025-12-23T16:06:42",
+  "eventos_total": 318,
+  "eventos_proximos_60d": 20,
   "fontes": {
-    "BLS_ics": 0,
-    "IBGE_html": 0,
+    "BLS_ics": 125,
+    "IBGE_html": 9,
     "ECB_html": 8,
-    "CN": 0
+    "NBS_html": 142,
+    "GACC_html": 34,
+    "CN": 176
   },
-  "observacao": "China ainda não está coberta por fonte pública estável sem chave/API."
+  "observacao": "China: calendário via NBS (macro) + GACC (trade). Datas podem ser ajustadas pelos órgãos."
 }

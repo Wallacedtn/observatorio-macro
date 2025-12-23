@@ -7149,7 +7149,7 @@ def main():
             # -----------------------------
             # Agenda macro (releases) — CSV-only/offline-first
             # -----------------------------
-            st.markdown("### Agenda macro – releases (próximos dias)")
+            st.markdown("### Agenda macro – releases (próximos 30 dias)")
 
             # Status da agenda (job)
             try:
@@ -7187,18 +7187,65 @@ def main():
                         df_view["data"] = pd.to_datetime(df_view["data"], errors="coerce")
 
                     today = pd.Timestamp.now().normalize()
-                    end = today + pd.Timedelta(days=14)
+                    end = today + pd.Timedelta(days=30)
                     df_view = df_view[df_view["data"].notna()].copy()
                     df_view = df_view[(df_view["data"] >= today) & (df_view["data"] <= end)].copy()
 
                     if df_view.empty:
-                        st.info("Sem eventos nos próximos 14 dias no CSV offline.")
+                        st.info("Sem eventos nos próximos 30 dias no CSV offline.")
                     else:
+                        # Display PT-BR (mantém o CSV como está)
+                        reg_map = {
+                            "BR": "Brasil",
+                            "US": "EUA",
+                            "EU": "Europa",
+                            "CN": "China",
+                        }
+
                         df_view["Data"] = df_view["data"].dt.strftime("%d/%m/%Y")
-                        cols = ["Data", "regiao", "evento", "hora_local", "fonte"]
+                        df_view["Região"] = df_view.get("regiao", "").map(reg_map).fillna(df_view.get("regiao", ""))
+
+                        cols = ["Data", "Região", "evento", "hora_local", "fonte"]
                         cols = [c for c in cols if c in df_view.columns]
-                        df_view = df_view.sort_values(["data", "regiao", "evento"], ascending=[True, True, True]).head(30)
-                        st.dataframe(df_view[cols].rename(columns={"regiao": "Região", "evento": "Evento", "hora_local": "Hora", "fonte": "Fonte"}), use_container_width=True, hide_index=True)
+
+                        df_view = df_view.sort_values(["data", "regiao", "evento"], ascending=[True, True, True])
+
+                        # Tabela no estilo Íon (mesmo padrão visual dos outros cards/tabelas)
+                        st.markdown(
+                            """
+                            <style>
+                            .ion_tbl {
+                                width: 100%;
+                                box-sizing: border-box;
+                                background: linear-gradient(135deg, var(--ion-panel-1), var(--ion-panel-2));
+                                border-radius: 14px;
+                                border: 1px solid var(--ion-border-soft);
+                                overflow: hidden;
+                                margin: 0.35rem 0 0.85rem 0;
+                            }
+                            .ion_tbl table { width: 100%; border-collapse: collapse; background: transparent; }
+                            .ion_tbl thead th, .ion_tbl thead th * { color: var(--ion-text-soft) !important; }
+                            .ion_tbl tbody td, .ion_tbl tbody td * { color: var(--ion-text-muted) !important; }
+                            .ion_tbl th, .ion_tbl td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: left; }
+                            .ion_tbl tr:hover td { background: rgba(255,255,255,0.03); }
+                            </style>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+
+                        df_out = df_view[cols].rename(
+                            columns={"evento": "Evento", "hora_local": "Hora", "fonte": "Fonte"}
+                        )
+
+                        # Evita 'NaN' aparecer na tabela (hora pode vir vazia no CSV)
+                        try:
+                            df_out = df_out.fillna("")
+                        except Exception:
+                            pass
+                        st.markdown(
+                            f"<div class='ion_tbl'>{df_out.to_html(index=False, escape=True)}</div>",
+                            unsafe_allow_html=True,
+                        )
             except Exception:
                 st.info("Não foi possível carregar a agenda no momento.")
 
