@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
+import re
 from io import StringIO
 from pathlib import Path
 from typing import Optional
@@ -53,7 +54,12 @@ def _download_csv_to_df(url: str) -> pd.DataFrame:
 
 
 def _stooq_daily(symbol: str) -> Optional[_Quote]:
-    """Baixa OHLC diário do Stooq e retorna último close + variação vs dia anterior."""
+    """Baixa OHLC diário do Stooq e retorna último close + variação vs dia anterior.
+
+    Observação: alguns tickers (principalmente futuros) não retornam histórico no endpoint
+    CSV (/q/d/l). Nesses casos, usamos fallback por parsing da página /q/?s=... para obter
+    Last e Prev. (dados reais, mas tipicamente intraday).
+    """
     if not ALLOW_NETWORK:
         raise RuntimeError("Rede desabilitada. Rode com TESOURO_ALLOW_NETWORK=1.")
 
@@ -61,24 +67,65 @@ def _stooq_daily(symbol: str) -> Optional[_Quote]:
     if not sym:
         return None
 
+    def _from_quote_page(sym_norm: str) -> Optional[_Quote]:
+        url_q = f"https://stooq.com/q/?s={sym_norm}"
+        try:
+            resp = _get_with_retry(url_q, max_attempts=3, timeout=20)
+            html = resp.text or ""
+        except Exception:
+            return None
+
+        # IDs no HTML usam o símbolo em minúsculas (ex.: aq_es.f_l, aq_es.f_p)
+        sym_esc = re.escape(sym_norm)
+
+        def _extract_float(field: str) -> Optional[float]:
+            m = re.search(rf"id=aq_{sym_esc}_{field}>([0-9\.,]+)<", html, flags=re.IGNORECASE)
+            if not m:
+                return None
+            s = (m.group(1) or "").strip().replace(",", "")
+            try:
+                return float(s)
+            except Exception:
+                return None
+
+        last = _extract_float("l")
+        prev = _extract_float("p")
+        if last is None:
+            return None
+
+        # Data: usa o primeiro link de "Last Session" (formato YYYYMMDD) se existir
+        ref_date = None
+        m_dt = re.search(rf"q/\?s={sym_esc}&d=(\d{{8}})", html, flags=re.IGNORECASE)
+        if m_dt:
+            try:
+                ref_date = pd.to_datetime(m_dt.group(1), format="%Y%m%d", errors="coerce")
+            except Exception:
+                ref_date = None
+
+        if ref_date is None or pd.isna(ref_date):
+            ref_date = pd.Timestamp(datetime.now().date())
+
+        return _Quote(ref_date=pd.Timestamp(ref_date), close=float(last), prev_close=float(prev) if prev is not None else None)
+
     url = f"https://stooq.com/q/d/l/?s={sym}&i=d"
     try:
         df = _download_csv_to_df(url)
     except Exception:
-        return None
+        # Alguns tickers (ex.: futuros) retornam corpo vazio nesse endpoint.
+        return _from_quote_page(sym)
 
     if df is None or df.empty:
-        return None
+        return _from_quote_page(sym)
 
     # Stooq: Date, Open, High, Low, Close, Volume
     if "Date" not in df.columns or "Close" not in df.columns:
-        return None
+        return _from_quote_page(sym)
 
     df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
     df["Close"] = pd.to_numeric(df["Close"], errors="coerce")
     df = df.dropna(subset=["Date", "Close"]).sort_values("Date")
     if df.empty:
-        return None
+        return _from_quote_page(sym)
 
     last = df.iloc[-1]
     prev_close = None
@@ -160,26 +207,30 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
                 return q
         return None
 
-    # Ásia
-    nikkei = pick(["^n225", "n225", "nikkei"])
-    kospi = pick(["^ks11", "ks11", "kospi"])
-    hang_seng = pick(["^hsi", "hsi", "hangseng"])
-    taiex = pick(["^twii", "twii", "taiex"])
-    xangai = pick(["^000001", "^ssec", "000001"])
-    shenzhen = pick(["^399001", "399001", "szcomp"])
-    asx = pick(["^aord", "aord", "asx"])
+    # Ásia (tickers válidos no Stooq: ver grupos "Indices Asia" / "Main Indices")
+    nikkei = pick(["^nkx"])
+    kospi = pick(["^kospi"])
+    hang_seng = pick(["^hsi"])
+    taiex = pick(["^twse"])
+    xangai = pick(["^shc"])
+    # Stooq não expõe Shenzhen nessa lista; usamos SSE B-Share como proxy de 2º indicador China.
+    shenzhen = pick(["^shbs"])
+    # All Ordinaries como proxy de Austrália (ASX)
+    asx = pick(["^aor"])
 
     # Europa
-    stoxx = pick(["^stoxx", "^stoxx600", "stoxx600"])
-    dax = pick(["^dax", "dax"])
-    ftse100 = pick(["^ftse", "ftse"])
-    cac40 = pick(["^cac40", "cac40"])
-    ftse_mib = pick(["^ftsemib", "ftsemib", "mib"])
+    # Nota: o Stooq não expõe um ticker do "STOXX 600" como índice. Usamos um replicador bem próximo:
+    # EXSA.DE = iShares STOXX Europe 600 UCITS ETF (tracking do índice), com fallback para futuro.
+    stoxx = pick(["exsa.de", "fx.f"])  # FX.F = Euro Stoxx 50 future (fallback)
+    dax = pick(["^dax"])
+    ftse100 = pick(["^ukx"])  # UK100 (proxy FTSE100)
+    cac40 = pick(["^cac"])
+    ftse_mib = pick(["^fmib"])
 
-    # Futuros EUA (tentativas comuns)
-    dow_fut = pick(["ym.f", "dj.f", "dow.f"])
-    sp_fut = pick(["es.f", "sp.f", "spx.f"])
-    nasdaq_fut = pick(["nq.f", "nd.f", "nasdaq.f"])
+    # Futuros EUA (no Stooq, via página /q/?s=...; o endpoint CSV pode retornar vazio)
+    dow_fut = pick(["ym.f"])
+    sp_fut = pick(["es.f"])
+    nasdaq_fut = pick(["nq.f"])
 
     # FX (Stooq)
     eurusd = pick(["eurusd", "eurusd.f", "eurusd=x"])

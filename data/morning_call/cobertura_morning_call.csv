@@ -1,38 +1,38 @@
 data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no_csv,rotulo_no_texto,observacao
-2025-12-23,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,25848.12,False,True,True,Hang Seng,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,0.1796388387308223,False,True,True,Hang Seng,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:shenzhen_nivel,nivel_shenzhen,,True,False,True,Shenzhen,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:shenzhen_var_pct,var_shenzhen,,True,False,True,Shenzhen,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:asx_nivel,nivel_asx,,True,False,True,S&P/ASX 200,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:asx_var_pct,var_asx,,True,False,True,S&P/ASX 200,Aparece se nível+var existirem
-2025-12-23,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,,True,False,True,STOXX 600,Aparece se nível+var existirem (nível ainda não está no snapshot)
-2025-12-23,mundo,mercados_globais.csv:dax_var_pct,var_dax,-0.0182391594341302,False,True,True,DAX,Aparece se var existir
-2025-12-23,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,,True,False,True,FTSE 100,Aparece se var existir
-2025-12-23,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,,True,False,True,CAC 40,Aparece se var existir
-2025-12-23,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,,True,False,True,FTSE MIB,Aparece se var existir
-2025-12-23,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,,True,False,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
-2025-12-23,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,,True,False,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
-2025-12-23,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,,True,False,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
+2025-12-23,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,50412.87,False,True,True,Nikkei,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,0.0207926647922906,False,True,True,Nikkei,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,4117.32,False,True,True,Kospi,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,0.2774036576366212,False,True,True,Kospi,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,25774.14,False,True,True,Hang Seng,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,-0.1070856766803296,False,True,True,Hang Seng,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,28310.47,False,True,True,Taiex,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,0.5713394558509499,False,True,True,Taiex,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,3919.9786,False,True,True,Xangai,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,0.066748970315178,False,True,True,Xangai,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:shenzhen_nivel,nivel_shenzhen,249.1664,False,True,True,Shenzhen,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:shenzhen_var_pct,var_shenzhen,0.3773521057311102,False,True,True,Shenzhen,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:asx_nivel,nivel_asx,9096.2,False,True,True,S&P/ASX 200,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:asx_var_pct,var_asx,1.06102858666548,False,True,True,S&P/ASX 200,Aparece se nível+var existirem
+2025-12-23,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,-0.1721170395869165,False,False,True,STOXX 600,Aparece se nível+var existirem (nível ainda não está no snapshot)
+2025-12-23,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.125638435560571,False,True,True,DAX,Aparece se var existir
+2025-12-23,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.045307253113469,False,True,True,FTSE 100,Aparece se var existir
+2025-12-23,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-0.2265711291738581,False,True,True,CAC 40,Aparece se var existir
+2025-12-23,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-0.3053352947508081,False,True,True,FTSE MIB,Aparece se var existir
+2025-12-23,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.0842269608447354,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2025-12-23,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.1226418497276671,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
+2025-12-23,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.1809303320947086,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
 2025-12-23,mundo,mercados_globais.csv:wti_usd,preco_wti,56.97,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2025-12-23,mundo,mercados_globais.csv:wti_var_pct,var_wti,-1.1109182433605258,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2025-12-23,mundo,mercados_globais.csv:brent_usd,preco_brent,61.55,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2025-12-23,mundo,mercados_globais.csv:brent_var_pct,var_brent,-0.9016261471582744,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2025-12-23,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4491.605,False,True,True,Ouro,Aparece se preço+var existirem
-2025-12-23,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,1.0879387117356032,False,True,True,Ouro,Aparece se preço+var existirem
+2025-12-23,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4484.385,False,True,True,Ouro,Aparece se preço+var existirem
+2025-12-23,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.925445590123486,False,True,True,Ouro,Aparece se preço+var existirem
 2025-12-23,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,96.1666666666667,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2025-12-23,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-4.094892716832588,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2025-12-23,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17785,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2025-12-23,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.34855,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2025-12-23,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,156.239,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2025-12-23,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,7.02302,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-23,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17993,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-23,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.35088,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-23,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,155.947,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-23,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,7.01952,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2025-12-23,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,0.0964788539441485,False,True,True,índice do dólar,Aparece se var existir
 2025-12-23,mundo,mercados_globais.csv:ust_2y,yield_2y,3.48,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2025-12-23,mundo,mercados_globais.csv:ust_5y,yield_5y,3.7,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
