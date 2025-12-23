@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "gerado_em": "2025-12-23T12:07:18",
+  "eventos_total": 8,
+  "eventos_proximos_60d": 1,
+  "fontes": {
+    "BLS_ics": 0,
+    "IBGE_html": 0,
+    "ECB_html": 8,
+    "CN": 0
+  },
+  "observacao": "China ainda não está coberta por fonte pública estável sem chave/API."
+}

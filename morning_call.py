@@ -13,6 +13,7 @@ import pandas as pd
 
 from config import IPCA_MENSAL_CSV
 from config import MERCADOS_GLOBAIS_CSV
+from config import AGENDA_RELEASES_CSV
 from config import MORNING_CALL_COBERTURA_CSV
 from config import MORNING_CALL_STATUS_JSON
 from config import MORNING_CALL_TXT
@@ -171,6 +172,25 @@ def _try_load_mercados_globais_snapshot() -> tuple[dict, Optional[pd.Timestamp]]
         return {}, None
 
 
+def _try_load_agenda_releases() -> pd.DataFrame:
+    """Lê `data/agenda/agenda_releases.csv` e devolve DataFrame.
+
+    Offline-first: se não existir, retorna DF vazio.
+    """
+
+    try:
+        if not AGENDA_RELEASES_CSV.exists() or AGENDA_RELEASES_CSV.stat().st_size == 0:
+            return pd.DataFrame()
+        df = pd.read_csv(AGENDA_RELEASES_CSV)
+        if df.empty:
+            return pd.DataFrame()
+        if "data" in df.columns:
+            df["data"] = pd.to_datetime(df["data"], errors="coerce")
+        return df
+    except Exception:
+        return pd.DataFrame()
+
+
 def _fmt_signed(v: Optional[float], digits: int = 2, suffix: str = "") -> str:
     if v is None or (isinstance(v, float) and pd.isna(v)):
         return "•"
@@ -245,8 +265,6 @@ class MorningCallDados:
     nivel_taiex: Optional[float] = None
     var_xangai: Optional[float] = None
     nivel_xangai: Optional[float] = None
-    var_shenzhen: Optional[float] = None
-    nivel_shenzhen: Optional[float] = None
     var_asx: Optional[float] = None
     nivel_asx: Optional[float] = None
 
@@ -398,11 +416,10 @@ def gerar_relatorio_cobertura_morning_call(
         ("taiex_var_pct", "var_taiex", "Taiex", "Aparece se nível+var existirem"),
         ("xangai_nivel", "nivel_xangai", "Xangai", "Aparece se nível+var existirem"),
         ("xangai_var_pct", "var_xangai", "Xangai", "Aparece se nível+var existirem"),
-        ("shenzhen_nivel", "nivel_shenzhen", "Shenzhen", "Aparece se nível+var existirem"),
-        ("shenzhen_var_pct", "var_shenzhen", "Shenzhen", "Aparece se nível+var existirem"),
-        ("asx_nivel", "nivel_asx", "S&P/ASX 200", "Aparece se nível+var existirem"),
-        ("asx_var_pct", "var_asx", "S&P/ASX 200", "Aparece se nível+var existirem"),
-        ("stoxx600_var_pct", "var_stoxx", "STOXX 600", "Aparece se nível+var existirem (nível ainda não está no snapshot)"),
+        ("asx_nivel", "nivel_asx", "All Ordinaries", "Aparece se nível+var existirem"),
+        ("asx_var_pct", "var_asx", "All Ordinaries", "Aparece se nível+var existirem"),
+        ("stoxx600_nivel", "nivel_stoxx", "ETF (replica STOXX Europe 600)", "Aparece se nível+var existirem"),
+        ("stoxx600_var_pct", "var_stoxx", "ETF (replica STOXX Europe 600)", "Aparece se nível+var existirem"),
         ("dax_var_pct", "var_dax", "DAX", "Aparece se var existir"),
         ("ftse100_var_pct", "var_ftse100", "FTSE 100", "Aparece se var existir"),
         ("cac40_var_pct", "var_cac40", "CAC 40", "Aparece se var existir"),
@@ -689,12 +706,11 @@ def coletar_dados_morning_call() -> MorningCallDados:
         dados.nivel_taiex = _num("taiex_nivel")
         dados.var_xangai = _num("xangai_var_pct")
         dados.nivel_xangai = _num("xangai_nivel")
-        dados.var_shenzhen = _num("shenzhen_var_pct")
-        dados.nivel_shenzhen = _num("shenzhen_nivel")
         dados.var_asx = _num("asx_var_pct")
         dados.nivel_asx = _num("asx_nivel")
 
         # Europa
+        dados.nivel_stoxx = _num("stoxx600_nivel")
         dados.var_stoxx = _num("stoxx600_var_pct")
         dados.var_dax = _num("dax_var_pct")
         dados.var_ftse100 = _num("ftse100_var_pct")
@@ -801,7 +817,6 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
             d.var_hang_seng,
             d.var_taiex,
             d.var_xangai,
-            d.var_shenzhen,
             d.var_asx,
         ]
     )
@@ -850,26 +865,25 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
     else:
         l3 = _frase_indisponivel("Hang Seng e Taiex")
 
-    if d.var_xangai is not None and d.nivel_xangai is not None and d.var_shenzhen is not None and d.nivel_shenzhen is not None:
+    if d.var_xangai is not None and d.nivel_xangai is not None:
         l4 = (
-            f"Na China continental, o Xangai Composto {_alta_baixa(d.var_xangai)} {_fmt_unsigned(d.var_xangai, 2, '%')}, a {_fmt_unsigned(d.nivel_xangai, 2)} pontos, "
-            f"enquanto o Shenzhen Composto {_alta_baixa(d.var_shenzhen)} {_fmt_unsigned(d.var_shenzhen, 2, '%')}, a {_fmt_unsigned(d.nivel_shenzhen, 2)} pontos."
+            f"Na China continental, o Xangai Composto {_alta_baixa(d.var_xangai)} {_fmt_unsigned(d.var_xangai, 2, '%')}, a {_fmt_unsigned(d.nivel_xangai, 2)} pontos."
         )
     else:
-        l4 = _frase_indisponivel("Xangai e Shenzhen")
+        l4 = _frase_indisponivel("Xangai")
 
     if d.var_asx is not None and d.nivel_asx is not None:
         l5 = (
-            f"Na Oceania, o S&P/ASX 200, de Sydney, {_alta_baixa(d.var_asx)} {_fmt_unsigned(d.var_asx, 2, '%')}, a {_fmt_unsigned(d.nivel_asx, 2)} pontos."
+            f"Na Oceania, o All Ordinaries, de Sydney, {_alta_baixa(d.var_asx)} {_fmt_unsigned(d.var_asx, 2, '%')}, a {_fmt_unsigned(d.nivel_asx, 2)} pontos."
         )
     else:
-        l5 = _frase_indisponivel("S&P/ASX 200")
+        l5 = _frase_indisponivel("All Ordinaries")
 
     # --- Europa ---
     l6 = titulo_europa
     l7 = f"Os mercados europeus operam {descricao_direcao_europa} na manhã desta {dia_semana}, {frase_contexto_europa}."
     if d.var_stoxx is not None and d.nivel_stoxx is not None:
-        l8 = f"STOXX 600: {_fmt_signed(d.var_stoxx, 2, '%')}"
+        l8 = f"Europa (ETF que replica o STOXX Europe 600): {_fmt_signed(d.var_stoxx, 2, '%')} (a {_fmt_unsigned(d.nivel_stoxx, 2)})"
     else:
         l8 = _frase_indisponivel("Stoxx 600")
 
@@ -1061,6 +1075,48 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
     else:
         l26 = "Sem dados de precificação do Fed (swaps) no snapshot offline no momento."
 
+    # --- Agenda (CSV offline gerado no job) ---
+    agenda_df = _try_load_agenda_releases()
+    l27 = "AGENDA (PRÓXIMOS DIAS)"
+    agenda_lines: list[str] = []
+    try:
+        if agenda_df is not None and not agenda_df.empty:
+            ref_day = pd.to_datetime(dt_ref).normalize()
+            end_day = ref_day + pd.Timedelta(days=7)
+
+            df_a = agenda_df.copy()
+            if "data" in df_a.columns:
+                df_a["data"] = pd.to_datetime(df_a["data"], errors="coerce")
+            df_a = df_a[df_a["data"].notna()].copy()
+            df_a = df_a[(df_a["data"] >= ref_day) & (df_a["data"] <= end_day)].copy()
+
+            # Mostra no máximo 12 itens para manter o wire curto
+            df_a = df_a.sort_values(["data", "regiao", "evento"], ascending=[True, True, True]).head(12)
+
+            def _fmt_row(r: pd.Series) -> str:
+                try:
+                    d0 = pd.to_datetime(r.get("data"), errors="coerce")
+                    dtxt = d0.strftime("%d/%m") if pd.notna(d0) else "•"
+                except Exception:
+                    dtxt = "•"
+                reg = str(r.get("regiao") or r.get("pais") or "").strip()
+                if reg:
+                    reg = reg.upper()
+                ev = str(r.get("evento") or "").strip()
+                href = str(r.get("url") or "").strip()
+                if href:
+                    return f"{dtxt} [{reg}] {ev} ({href})"
+                return f"{dtxt} [{reg}] {ev}"
+
+            for _, row in df_a.iterrows():
+                s = _fmt_row(row)
+                if s.strip():
+                    agenda_lines.append(s)
+    except Exception:
+        agenda_lines = []
+
+    l27b = "\n".join(agenda_lines) if agenda_lines else "Sem agenda consolidada no CSV offline no momento."
+
     parts = [
         l0,
         l0b,
@@ -1101,6 +1157,8 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
         l24,
         l25,
         l26,
+        l27,
+        l27b,
     ]
 
     out = "\n".join([str(x).strip() for x in parts if str(x).strip()])

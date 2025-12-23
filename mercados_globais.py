@@ -213,15 +213,16 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     hang_seng = pick(["^hsi"])
     taiex = pick(["^twse"])
     xangai = pick(["^shc"])
-    # Stooq não expõe Shenzhen nessa lista; usamos SSE B-Share como proxy de 2º indicador China.
-    shenzhen = pick(["^shbs"])
-    # All Ordinaries como proxy de Austrália (ASX)
+    # Shenzhen: sem proxy. Se não houver ticker do alvo no Stooq, fica vazio.
+    shenzhen = None
+    # Austrália: índice All Ordinaries.
     asx = pick(["^aor"])
 
     # Europa
-    # Nota: o Stooq não expõe um ticker do "STOXX 600" como índice. Usamos um replicador bem próximo:
-    # EXSA.DE = iShares STOXX Europe 600 UCITS ETF (tracking do índice), com fallback para futuro.
-    stoxx = pick(["exsa.de", "fx.f"])  # FX.F = Euro Stoxx 50 future (fallback)
+    # Nota: o Stooq não expõe um ticker do "STOXX 600" como índice. Usamos ETFs que replicam o índice.
+    # EXSA.DE = iShares STOXX Europe 600 UCITS ETF (tracking do índice)
+    # SXRT.DE = iShares Core STOXX Europe 600 UCITS ETF (tracking do índice)
+    stoxx = pick(["exsa.de", "sxrt.de"])
     dax = pick(["^dax"])
     ftse100 = pick(["^ukx"])  # UK100 (proxy FTSE100)
     cac40 = pick(["^cac"])
@@ -268,6 +269,12 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     # Data de referência do snapshot: hoje (local)
     snap_date = pd.Timestamp(datetime.now().date())
 
+    # Colunas removidas por política "sem proxy" (mantém o snapshot limpo e consistente).
+    drop_cols = [
+        "shenzhen_nivel",
+        "shenzhen_var_pct",
+    ]
+
     row = {
         "data": snap_date,
         # Ásia
@@ -281,11 +288,10 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "taiex_var_pct": getattr(taiex, "var_pct", None),
         "xangai_nivel": getattr(xangai, "close", None),
         "xangai_var_pct": getattr(xangai, "var_pct", None),
-        "shenzhen_nivel": getattr(shenzhen, "close", None),
-        "shenzhen_var_pct": getattr(shenzhen, "var_pct", None),
         "asx_nivel": getattr(asx, "close", None),
         "asx_var_pct": getattr(asx, "var_pct", None),
         # Europa
+        "stoxx600_nivel": getattr(stoxx, "close", None),
         "stoxx600_var_pct": getattr(stoxx, "var_pct", None),
         "dax_var_pct": getattr(dax, "var_pct", None),
         "ftse100_var_pct": getattr(ftse100, "var_pct", None),
@@ -325,15 +331,21 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         try:
             df_old = pd.read_csv(MERCADOS_GLOBAIS_CSV)
             df_old["data"] = pd.to_datetime(df_old.get("data"), errors="coerce")
+            df_old = df_old.drop(columns=[c for c in drop_cols if c in df_old.columns], errors="ignore")
         except Exception:
             df_old = pd.DataFrame()
     else:
         df_old = pd.DataFrame()
 
+    df_new = df_new.drop(columns=[c for c in drop_cols if c in df_new.columns], errors="ignore")
+
     df_all = pd.concat([df_old, df_new], ignore_index=True)
     df_all = df_all.dropna(subset=["data"])
     df_all = df_all.sort_values("data")
     df_all = df_all.drop_duplicates(subset=["data"], keep="last")
+
+    # Garante remoção no arquivo final (inclusive se aparecer via concat/union)
+    df_all = df_all.drop(columns=[c for c in drop_cols if c in df_all.columns], errors="ignore")
 
     df_all.to_csv(MERCADOS_GLOBAIS_CSV, index=False)
     return df_all

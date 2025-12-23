@@ -29,10 +29,14 @@ import json
 from config import (
     ALLOW_NETWORK,
     DATA_NOTICIAS_IMG_DIR,
+    AGENDA_RELEASES_CSV,
+    AGENDA_RELEASES_STATUS_JSON,
     MORNING_CALL_STATUS_JSON,
     MORNING_CALL_TXT,
     NOTICIAS_CSV,
 )
+
+from agenda_releases import carregar_agenda_releases_csv
 
 
 from risco_brasil_spread_10y import (
@@ -7141,6 +7145,62 @@ def main():
 
             # Renderiza preservando quebras e com espaçamento/títulos legíveis
             st.markdown(_morning_call_to_html(texto_morning_call), unsafe_allow_html=True)
+
+            # -----------------------------
+            # Agenda macro (releases) — CSV-only/offline-first
+            # -----------------------------
+            st.markdown("### Agenda macro – releases (próximos dias)")
+
+            # Status da agenda (job)
+            try:
+                if AGENDA_RELEASES_STATUS_JSON.exists() and AGENDA_RELEASES_STATUS_JSON.stat().st_size > 0:
+                    payload = json.loads(AGENDA_RELEASES_STATUS_JSON.read_text(encoding="utf-8"))
+                    ok = bool(payload.get("ok"))
+                    gerado_em = payload.get("gerado_em")
+                    total = payload.get("eventos_total")
+                    prox60 = payload.get("eventos_proximos_60d")
+
+                    def _fmt_dt_ts(v) -> str:
+                        if not v:
+                            return "-"
+                        try:
+                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
+                        except Exception:
+                            return str(v)
+
+                    msg = f"Status (job): {'OK' if ok else 'ATENÇÃO'} | gerado {_fmt_dt_ts(gerado_em)} | eventos={total} | próximos 60d={prox60}"
+                    if ok:
+                        st.caption(msg)
+                    else:
+                        st.warning(msg)
+            except Exception:
+                pass
+
+            # Tabela da agenda
+            try:
+                df_ag = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
+                if df_ag is None or df_ag.empty:
+                    st.info("Ainda não há agenda disponível (verifique o job de atualização).")
+                else:
+                    df_view = df_ag.copy()
+                    if "data" in df_view.columns:
+                        df_view["data"] = pd.to_datetime(df_view["data"], errors="coerce")
+
+                    today = pd.Timestamp.now().normalize()
+                    end = today + pd.Timedelta(days=14)
+                    df_view = df_view[df_view["data"].notna()].copy()
+                    df_view = df_view[(df_view["data"] >= today) & (df_view["data"] <= end)].copy()
+
+                    if df_view.empty:
+                        st.info("Sem eventos nos próximos 14 dias no CSV offline.")
+                    else:
+                        df_view["Data"] = df_view["data"].dt.strftime("%d/%m/%Y")
+                        cols = ["Data", "regiao", "evento", "hora_local", "fonte"]
+                        cols = [c for c in cols if c in df_view.columns]
+                        df_view = df_view.sort_values(["data", "regiao", "evento"], ascending=[True, True, True]).head(30)
+                        st.dataframe(df_view[cols].rename(columns={"regiao": "Região", "evento": "Evento", "hora_local": "Hora", "fonte": "Fonte"}), use_container_width=True, hide_index=True)
+            except Exception:
+                st.info("Não foi possível carregar a agenda no momento.")
 
     st.write("---")
     st.caption(

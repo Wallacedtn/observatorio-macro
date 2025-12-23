@@ -69,6 +69,11 @@ MORNING_CALL_TXT = DATA_MORNING_CALL_DIR / "morning_call.txt"
 MORNING_CALL_COBERTURA_CSV = DATA_MORNING_CALL_DIR / "cobertura_morning_call.csv"
 MORNING_CALL_STATUS_JSON = DATA_MORNING_CALL_DIR / "status_morning_call.json"
 
+# Agenda macro (calendário de divulgações / eventos) — CSV offline, alimentado pelo job
+DATA_AGENDA_DIR = DATA_DIR / "agenda"
+AGENDA_RELEASES_CSV = DATA_AGENDA_DIR / "agenda_releases.csv"
+AGENDA_RELEASES_STATUS_JSON = DATA_AGENDA_DIR / "status_agenda_releases.json"
+
 # Notícias (CSV offline, alimentado pelo job de atualização)
 DATA_NOTICIAS_DIR = DATA_DIR / "noticias"
 DATA_NOTICIAS_IMG_DIR = DATA_NOTICIAS_DIR / "imagens"

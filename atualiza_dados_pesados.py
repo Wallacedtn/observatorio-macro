@@ -35,6 +35,7 @@ from ibcbr_bcb import atualizar_ibcbr_csv
 from atividade_ibge import atualizar_pim_csv, atualizar_pms_csv, atualizar_pmc_csv
 from noticias import atualizar_noticias_multifonte_csv
 from mercados_globais import atualizar_mercados_globais_csv
+from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
 from morning_call import (
     atualizar_morning_call_cache,
     gerar_relatorio_cobertura_morning_call,
@@ -221,6 +222,17 @@ def main() -> None:
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
+
+    # 16b) Agenda macro – calendário de releases (para Morning Call / dashboard)
+    try:
+        print("[16b] Atualizando agenda macro (releases BR/EUA/Europa)...")
+        csv_path, status_path = atualizar_agenda_releases_csv()
+        # strict=False aqui para não derrubar o job inteiro caso uma fonte externa mude.
+        # A UI mostra o status e o CSV continua sendo a fonte única no runtime.
+        validar_status_agenda_releases_ou_erro(status_path, strict=False)
+        print(f"    ✔ Agenda ok ({csv_path} | {status_path}).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Agenda: {e}")
 
     # 17) Morning Call – texto offline (para o Streamlit só ler)
     try:
