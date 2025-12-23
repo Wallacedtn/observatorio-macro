@@ -534,7 +534,7 @@ def _parse_agencia_brasil_artigo(url: str) -> Optional[dict]:
         return html.unescape((m.group(1) or "").strip()) if m else ""
 
     title = _first_nonempty(_meta("og:title"), "")
-    img = _first_nonempty(_meta("og:image"), "")
+    img = _first_nonempty(_meta("og:image"), _meta("og:image:secure_url"), "")
     desc = _first_nonempty(_meta("og:description"), _meta("description"), "")
 
     # Data: article:published_time costuma existir.
@@ -564,6 +564,20 @@ def _parse_agencia_brasil_artigo(url: str) -> Optional[dict]:
         if m:
             resumo = _strip_html(m.group(1))
 
+    # Fallback de imagem quando og:image não vier.
+    # Em algumas páginas a imagem está apenas no corpo (<img src="...">).
+    if not img:
+        try:
+            candidates = re.findall(r"<img[^>]+src=\"([^\"]+)\"", html_text, flags=re.IGNORECASE)
+            candidates = [html.unescape((c or "").strip()) for c in candidates]
+            preferred = [c for c in candidates if "sites/default/files" in c]
+            img = _first_nonempty(*(preferred[:1] or candidates[:1] or [""]))
+        except Exception:
+            img = ""
+
+    if img:
+        img = _agencia_abs_url(img)
+
     if resumo:
         resumo = resumo[:520].rstrip()
         if len(resumo) == 520:
@@ -580,6 +594,121 @@ def _parse_agencia_brasil_artigo(url: str) -> Optional[dict]:
         "imagem_url": img,
         "rss_url": AGENCIA_BRASIL_ECONOMIA_URL,
     }
+
+
+def _baixar_thumbnails_balanceado(
+    df: pd.DataFrame,
+    out_dir: Path,
+    max_imagens: int,
+) -> pd.DataFrame:
+    """Baixa thumbnails priorizando itens mais recentes e evitando que um escopo zere o outro."""
+
+    if df is None or df.empty or int(max_imagens) <= 0:
+        return df
+
+    if "imagem_local" not in df.columns:
+        df["imagem_local"] = ""
+
+    # Coluna auxiliar de ordenação (mais recentes primeiro)
+    try:
+        df["__data_sort"] = pd.to_datetime(df.get("data"), errors="coerce")
+    except Exception:
+        df["__data_sort"] = pd.NaT
+
+    def _iter_idx_sorted(mask: Optional[pd.Series] = None) -> list[int]:
+        try:
+            work = df
+            if mask is not None:
+                work = df.loc[mask]
+            return (
+                work.sort_values(["__data_sort"], ascending=[False], na_position="last")
+                .index.astype(int)
+                .tolist()
+            )
+        except Exception:
+            return df.index.astype(int).tolist()
+
+    downloaded = 0
+
+    # Se houver escopo, reserva metade para Global e metade para Brasil.
+    escopo_vals = set()
+    if "escopo" in df.columns:
+        try:
+            escopo_vals = set(df["escopo"].fillna("").astype(str).str.strip().tolist())
+        except Exception:
+            escopo_vals = set()
+
+    scopes = [s for s in ["Global", "Brasil"] if s in escopo_vals]
+    quotas: dict[Optional[str], int] = {}
+    if len(scopes) >= 2:
+        q_base = int(max_imagens) // 2
+        quotas["Global"] = q_base
+        quotas["Brasil"] = int(max_imagens) - q_base
+    elif len(scopes) == 1:
+        quotas[scopes[0]] = int(max_imagens)
+    else:
+        quotas[None] = int(max_imagens)
+
+    # 1) Passo com quotas por escopo (quando disponível)
+    for scope, quota in quotas.items():
+        if downloaded >= int(max_imagens):
+            break
+
+        scope_downloaded = 0
+        mask = None
+        if scope is not None and "escopo" in df.columns:
+            mask = df["escopo"].fillna("").astype(str).str.strip().eq(scope)
+
+        for idx in _iter_idx_sorted(mask):
+            if downloaded >= int(max_imagens) or scope_downloaded >= int(quota):
+                break
+
+            cur_local = str(df.at[idx, "imagem_local"] or "").strip()
+            if cur_local:
+                continue
+
+            url = str(df.at[idx, "imagem_url"] or "").strip()
+            if not url:
+                continue
+
+            try:
+                fname = _download_thumbnail_webp(url, out_dir)
+            except Exception:
+                fname = None
+
+            if fname:
+                df.at[idx, "imagem_local"] = fname
+                downloaded += 1
+                scope_downloaded += 1
+
+    # 2) Se sobrar orçamento, preenche com qualquer item mais recente sem imagem
+    if downloaded < int(max_imagens):
+        for idx in _iter_idx_sorted(None):
+            if downloaded >= int(max_imagens):
+                break
+
+            cur_local = str(df.at[idx, "imagem_local"] or "").strip()
+            if cur_local:
+                continue
+
+            url = str(df.at[idx, "imagem_url"] or "").strip()
+            if not url:
+                continue
+
+            try:
+                fname = _download_thumbnail_webp(url, out_dir)
+            except Exception:
+                fname = None
+
+            if fname:
+                df.at[idx, "imagem_local"] = fname
+                downloaded += 1
+
+    try:
+        df = df.drop(columns=["__data_sort"])
+    except Exception:
+        pass
+    return df
 
 
 def _extract_image_url_from_item(it: ET.Element) -> str:
@@ -699,7 +828,7 @@ def _download_thumbnail_webp(url: str, out_dir: Path) -> Optional[str]:
     max_bytes = 1_800_000  # ~1.8MB antes de comprimir
 
     try:
-        with requests.get(url, timeout=20, stream=True) as r:
+        with requests.get(url, headers=_DEFAULT_FEED_HEADERS, timeout=20, stream=True, allow_redirects=True) as r:
             r.raise_for_status()
             content = bytearray()
             for chunk in r.iter_content(chunk_size=64 * 1024):
@@ -1398,24 +1527,7 @@ def atualizar_noticias_multifonte_csv(
 
     # Baixa thumbnails localmente (offline-first no runtime)
     if baixar_imagens and (not df.empty):
-        if "imagem_local" not in df.columns:
-            df["imagem_local"] = ""
-
-        n = 0
-        for i in range(len(df)):
-            if n >= int(max_imagens):
-                break
-            url = str(df.loc[i, "imagem_url"] or "").strip()
-            if not url:
-                continue
-            try:
-                fname = _download_thumbnail_webp(url, DATA_NOTICIAS_IMG_DIR)
-            except Exception:
-                fname = None
-
-            if fname:
-                df.loc[i, "imagem_local"] = fname
-                n += 1
+        df = _baixar_thumbnails_balanceado(df, DATA_NOTICIAS_IMG_DIR, max_imagens=max_imagens)
 
         # limpa imagens antigas não referenciadas (mantém repositório leve)
         try:
@@ -1541,23 +1653,7 @@ def atualizar_noticias_agencia_brasil_csv(
 
     # Baixa thumbnails localmente (offline-first no runtime)
     if baixar_imagens and (not df.empty):
-        if "imagem_local" not in df.columns:
-            df["imagem_local"] = ""
-
-        n = 0
-        for i in range(len(df)):
-            if n >= int(max_imagens):
-                break
-            url = str(df.loc[i, "imagem_url"] or "").strip()
-            if not url:
-                continue
-            try:
-                fname = _download_thumbnail_webp(url, DATA_NOTICIAS_IMG_DIR)
-            except Exception:
-                fname = None
-            if fname:
-                df.loc[i, "imagem_local"] = fname
-                n += 1
+        df = _baixar_thumbnails_balanceado(df, DATA_NOTICIAS_IMG_DIR, max_imagens=max_imagens)
 
         # limpa imagens antigas não referenciadas (mantém repositório leve)
         try:

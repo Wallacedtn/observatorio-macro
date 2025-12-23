@@ -12,6 +12,8 @@ from datetime import datetime, date, timedelta
 from datetime import timedelta as _td
 from dateutil.relativedelta import relativedelta
 import streamlit as st
+
+from morning_call import coletar_dados_morning_call, gerar_morning_call
 from typing import Optional, Dict, List, Tuple
 from functools import lru_cache
 from pathlib import Path
@@ -22,8 +24,15 @@ from fgv_confianca import resumo_fgv_indice
 import re
 import html
 import html as _html
+import json
 
-from config import ALLOW_NETWORK, DATA_NOTICIAS_IMG_DIR, NOTICIAS_CSV
+from config import (
+    ALLOW_NETWORK,
+    DATA_NOTICIAS_IMG_DIR,
+    MORNING_CALL_STATUS_JSON,
+    MORNING_CALL_TXT,
+    NOTICIAS_CSV,
+)
 
 
 from risco_brasil_spread_10y import (
@@ -7001,12 +7010,13 @@ def main():
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3, tab4 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "📊 Termômetros de Mercado",
             "🏭 Atividade Real",
             "📈 Expectativas",
             "📰 Notícias",
+            "Morning Call",
         ]
     )
 
@@ -7037,6 +7047,100 @@ def main():
     with tab4:
         with st.container():
             render_bloco_noticias(df_noticias=df_noticias)
+
+    with tab5:
+        with st.container():
+            st.subheader("Morning Call – Termômetro Macro BR")
+
+            # Status do Morning Call (gerado no job; CSV-only/offline-first no runtime)
+            try:
+                status_txt = None
+                if MORNING_CALL_STATUS_JSON.exists() and MORNING_CALL_STATUS_JSON.stat().st_size > 0:
+                    payload = json.loads(MORNING_CALL_STATUS_JSON.read_text(encoding="utf-8"))
+
+                    ok = bool(payload.get("ok"))
+                    data_ref = payload.get("data_ref")
+                    gerado_em = payload.get("gerado_em")
+                    missing_required = payload.get("missing_required") or []
+
+                    def _fmt_dt(v) -> str:
+                        if not v:
+                            return "-"
+                        try:
+                            return pd.to_datetime(v).strftime("%d/%m/%Y")
+                        except Exception:
+                            return str(v)
+
+                    def _fmt_dt_ts(v) -> str:
+                        if not v:
+                            return "-"
+                        try:
+                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
+                        except Exception:
+                            return str(v)
+
+                    if ok:
+                        status_txt = f"Status (job): OK | ref {_fmt_dt(data_ref)} | gerado {_fmt_dt_ts(gerado_em)}"
+                        st.caption(status_txt)
+                    else:
+                        faltas = ", ".join([str(x) for x in missing_required][:20])
+                        status_txt = (
+                            f"Status (job): FALHA | ref {_fmt_dt(data_ref)} | gerado {_fmt_dt_ts(gerado_em)}"
+                        )
+                        st.warning(status_txt)
+                        if faltas:
+                            st.caption(f"Faltando (essencial): {faltas}")
+            except Exception:
+                # Não bloqueia a renderização do texto
+                pass
+
+            try:
+                texto_morning_call = None
+                try:
+                    if MORNING_CALL_TXT.exists() and MORNING_CALL_TXT.stat().st_size > 0:
+                        texto_morning_call = MORNING_CALL_TXT.read_text(encoding="utf-8")
+                except Exception:
+                    texto_morning_call = None
+
+                if not texto_morning_call:
+                    dados_mc = coletar_dados_morning_call()
+                    texto_morning_call = gerar_morning_call(dados_mc)
+            except Exception:
+                texto_morning_call = (
+                    "Não foi possível gerar o Morning Call no momento. "
+                    "Verifique se os CSVs do projeto estão atualizados e tente novamente."
+                )
+
+            def _morning_call_to_html(txt: str) -> str:
+                lines = str(txt or "").splitlines()
+
+                def _is_title(s: str) -> bool:
+                    s = (s or "").strip()
+                    if not s:
+                        return False
+                    # Heurística simples: títulos vêm em CAIXA ALTA (ex.: "BRASIL", "COMMODITIES")
+                    # e são relativamente curtos.
+                    return (s == s.upper()) and (len(s) <= 80)
+
+                out = [
+                    "<div style=\"white-space: pre-wrap; line-height: 1.35; color: var(--ion-text-muted);\">"
+                ]
+                for raw in lines:
+                    line = (raw or "").rstrip()
+                    if not line.strip():
+                        out.append("<br>")
+                        continue
+                    if _is_title(line.strip()):
+                        out.append(
+                            f"<br><strong style=\"color: var(--ion-text-soft);\">{html.escape(line.strip())}</strong><br>"
+                        )
+                    else:
+                        out.append(f"{html.escape(line)}<br>")
+                out.append("</div>")
+                return "\n".join(out)
+
+            # Renderiza preservando quebras e com espaçamento/títulos legíveis
+            st.markdown(_morning_call_to_html(texto_morning_call), unsafe_allow_html=True)
 
     st.write("---")
     st.caption(

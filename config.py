@@ -59,6 +59,16 @@ DATA_CURTO_PRAZO_DIR = DATA_DIR / "curto_prazo"
 DATA_EXPECTATIVAS_DIR = DATA_DIR / "expectativas"
 DATA_CURVAS_TESOURO_DIR = DATA_DIR / "curvas_tesouro"
 
+# Mercados Globais (CSV offline, alimentado pelo job de atualização)
+DATA_MUNDO_DIR = DATA_DIR / "mundo"
+MERCADOS_GLOBAIS_CSV = DATA_MUNDO_DIR / "mercados_globais.csv"
+
+# Morning Call (texto offline, alimentado pelo job de atualização)
+DATA_MORNING_CALL_DIR = DATA_DIR / "morning_call"
+MORNING_CALL_TXT = DATA_MORNING_CALL_DIR / "morning_call.txt"
+MORNING_CALL_COBERTURA_CSV = DATA_MORNING_CALL_DIR / "cobertura_morning_call.csv"
+MORNING_CALL_STATUS_JSON = DATA_MORNING_CALL_DIR / "status_morning_call.json"
+
 # Notícias (CSV offline, alimentado pelo job de atualização)
 DATA_NOTICIAS_DIR = DATA_DIR / "noticias"
 DATA_NOTICIAS_IMG_DIR = DATA_NOTICIAS_DIR / "imagens"

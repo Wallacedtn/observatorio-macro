@@ -16,6 +16,7 @@ def _get_with_retry(
     url: str,
     max_attempts: int = 2,
     timeout: int = 10,
+    headers: Optional[dict] = None,
 ) -> requests.Response:
     """
     Faz GET com poucas tentativas e timeout configurável.
@@ -30,9 +31,16 @@ def _get_with_retry(
 
     last_exc: Optional[Exception] = None
 
+    # Alguns provedores bloqueiam o User-Agent padrão do requests.
+    default_headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; TesouroMacroDashboard/1.0; +https://github.com/)",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    }
+    req_headers = {**default_headers, **(headers or {})}
+
     for attempt in range(1, max_attempts + 1):
         try:
-            resp = requests.get(url, timeout=timeout)
+            resp = requests.get(url, timeout=timeout, headers=req_headers)
             resp.raise_for_status()
             return resp
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:

@@ -34,6 +34,13 @@ from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidad
 from ibcbr_bcb import atualizar_ibcbr_csv
 from atividade_ibge import atualizar_pim_csv, atualizar_pms_csv, atualizar_pmc_csv
 from noticias import atualizar_noticias_multifonte_csv
+from mercados_globais import atualizar_mercados_globais_csv
+from morning_call import (
+    atualizar_morning_call_cache,
+    gerar_relatorio_cobertura_morning_call,
+    gerar_status_morning_call,
+    validar_status_morning_call_ou_erro,
+)
 
 
 
@@ -201,11 +208,57 @@ def main() -> None:
             max_total=200,
             max_items_por_fonte=80,
             baixar_imagens=True,
-            max_imagens=40,
+            max_imagens=120,
         )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Notícias: {e}")
+
+    # 16) Mercados Globais – snapshot (para Morning Call)
+    try:
+        print("[16/16] Atualizando Mercados Globais (snapshot para Morning Call)...")
+        df_mundo = atualizar_mercados_globais_csv()  # gera data/mundo/mercados_globais.csv
+        print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
+
+    # 17) Morning Call – texto offline (para o Streamlit só ler)
+    try:
+        print("[17/17] Gerando cache do Morning Call (texto offline)...")
+        out_path = atualizar_morning_call_cache()
+        print(f"    ✔ Morning Call ok ({out_path}).")
+    except Exception as e:
+        print(f"    ❌ Erro ao gerar Morning Call: {e}")
+
+    # 17b) Morning Call – relatório de cobertura (auditoria)
+    try:
+        print("[17b] Gerando relatório de cobertura do Morning Call (CSV)...")
+        out_path = gerar_relatorio_cobertura_morning_call()
+        print(f"    ✔ Cobertura Morning Call ok ({out_path}).")
+
+        print("[17c] Gerando status do Morning Call (JSON) + validação automática...")
+        status_path = gerar_status_morning_call()
+        validar_status_morning_call_ou_erro(status_path, strict=True)
+        print(f"    ✔ Status Morning Call ok ({status_path}).")
+
+        # Log resumido para observabilidade (sem precisar abrir arquivos)
+        try:
+            import json
+
+            payload = json.loads(status_path.read_text(encoding="utf-8"))
+            ok = bool(payload.get("ok"))
+            data_ref = payload.get("data_ref") or "-"
+            miss_req = payload.get("missing_required_count")
+            miss_opt = payload.get("missing_optional_count")
+            print(
+                "    ℹ resumo: "
+                f"ok={ok} | data_ref={data_ref} | missing_required_count={miss_req} | missing_optional_count={miss_opt}"
+            )
+        except Exception:
+            pass
+    except Exception as e:
+        print(f"    ❌ Erro ao gerar/validar Morning Call (cobertura/status): {e}")
+        raise
 
 
 
