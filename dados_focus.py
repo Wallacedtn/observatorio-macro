@@ -1,27 +1,133 @@
-# dados_focus.py
-# Atualiza os arquivos de cache do Boletim Focus
-# (anuais e Top5) em data/expectativas/.
+"""dados_focus.py
 
-from indicadores_macro_br import (
-    _carregar_focus_raw,
-    _carregar_focus_top5_raw,
+Atualiza os arquivos de cache do Boletim Focus em data/expectativas/.
+
+Regra offline-first:
+- No runtime (Streamlit), o app deve só ler CSVs locais.
+- Aqui é o job de atualização: quando TESOURO_ALLOW_NETWORK=1, baixa da API
+  e sobrescreve os CSVs (mesmo que já existam).
+"""
+
+from __future__ import annotations
+
+from typing import Optional
+
+import pandas as pd
+
+from config import (
+    ALLOW_NETWORK,
+    FOCUS_BASE_URL,
+    FOCUS_TOP5_ANUAIS_URL,
+    FOCUS_MENSAIS_URL,
+    FOCUS_CACHE_DIR,
     FOCUS_CACHE_FILE,
     FOCUS_TOP5_CACHE_FILE,
+    FOCUS_MENSAIS_CACHE_FILE,
 )
+from utils import _get_with_retry
+
+
+def _fmt_max_date(df: pd.DataFrame) -> str:
+    try:
+        if df is None or df.empty or "Data" not in df.columns:
+            return "sem data"
+        d = pd.to_datetime(df["Data"], errors="coerce").max()
+        if pd.isna(d):
+            return "sem data"
+        return pd.to_datetime(d).strftime("%d/%m/%Y")
+    except Exception:
+        return "sem data"
+
+
+def _baixar_focus_anuais() -> pd.DataFrame:
+    url = (
+        f"{FOCUS_BASE_URL}"
+        "?$top=50000"
+        "&$orderby=Data%20desc"
+        "&$format=json"
+        "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana"
+    )
+    resp = _get_with_retry(url)
+    dados = resp.json().get("value", [])
+    df = pd.DataFrame(dados)
+    if "Data" in df.columns:
+        df["Data"] = pd.to_datetime(df["Data"], errors="coerce")
+    return df
+
+
+def _baixar_focus_top5() -> pd.DataFrame:
+    url = (
+        f"{FOCUS_TOP5_ANUAIS_URL}"
+        "?$top=50000"
+        "&$orderby=Data%20desc"
+        "&$format=json"
+        "&$select=Indicador,Data,DataReferencia,Mediana"
+    )
+    resp = _get_with_retry(url)
+    dados = resp.json().get("value", [])
+    df = pd.DataFrame(dados)
+    if "Data" in df.columns:
+        df["Data"] = pd.to_datetime(df["Data"], errors="coerce")
+    return df
+
+
+def _baixar_focus_mensais() -> pd.DataFrame:
+    url = f"{FOCUS_MENSAIS_URL}?$format=json&$top=50000"
+    resp = _get_with_retry(url)
+    dados = resp.json().get("value", [])
+    df = pd.DataFrame(dados)
+    if "Data" in df.columns:
+        df["Data"] = pd.to_datetime(df["Data"], errors="coerce")
+    if "DataReferencia" in df.columns:
+        df["DataReferencia"] = pd.to_datetime(df["DataReferencia"], errors="coerce")
+    return df
+
+
+def _ler_csv_se_existir(path) -> Optional[pd.DataFrame]:
+    try:
+        if path.exists() and path.stat().st_size > 0:
+            df = pd.read_csv(path)
+            if "Data" in df.columns:
+                df["Data"] = pd.to_datetime(df["Data"], errors="coerce")
+            return df
+    except Exception:
+        return None
+    return None
 
 
 def atualizar_cache_focus() -> None:
-    print("Atualizando cache do Focus (anuais e Top5)...")
+    """Atualiza (ou reporta) os caches do Focus.
 
-    # Isso baixa da API SÓ quando o CSV ainda não existe
-    # ou está ruim, e já salva em data/expectativas/.
-    df_anuais = _carregar_focus_raw()
-    print(f" - Anuais salvos em: {FOCUS_CACHE_FILE} ({len(df_anuais)} linhas)")
+    - Com rede habilitada (TESOURO_ALLOW_NETWORK=1): baixa e sobrescreve CSVs.
+    - Sem rede: não tenta baixar; apenas reporta o estado atual dos CSVs.
+    """
+    FOCUS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-    df_top5 = _carregar_focus_top5_raw()
-    print(f" - Top5 salvos em: {FOCUS_TOP5_CACHE_FILE} ({len(df_top5)} linhas)")
+    if not ALLOW_NETWORK:
+        print("[FOCUS] Rede desabilitada; mantendo CSVs atuais.")
+        df_anuais = _ler_csv_se_existir(FOCUS_CACHE_FILE)
+        df_top5 = _ler_csv_se_existir(FOCUS_TOP5_CACHE_FILE)
+        df_mens = _ler_csv_se_existir(FOCUS_MENSAIS_CACHE_FILE)
+        print(f" - Anuais: {FOCUS_CACHE_FILE} | max(Data)={_fmt_max_date(df_anuais) if df_anuais is not None else 'sem arquivo'}")
+        print(f" - Top5:   {FOCUS_TOP5_CACHE_FILE} | max(Data)={_fmt_max_date(df_top5) if df_top5 is not None else 'sem arquivo'}")
+        print(f" - Mensais:{FOCUS_MENSAIS_CACHE_FILE} | max(Data)={_fmt_max_date(df_mens) if df_mens is not None else 'sem arquivo'}")
+        return
 
-    print("Pronto: cache do Focus atualizado em data/expectativas.")
+    print("[FOCUS] Atualizando cache do Focus (anuais + Top5 + Mensais)...")
+
+    df_anuais = _baixar_focus_anuais()
+    df_anuais.to_csv(FOCUS_CACHE_FILE, index=False)
+    print(f" - Anuais salvos em: {FOCUS_CACHE_FILE} ({len(df_anuais)} linhas | max(Data)={_fmt_max_date(df_anuais)})")
+
+    df_top5 = _baixar_focus_top5()
+    df_top5.to_csv(FOCUS_TOP5_CACHE_FILE, index=False)
+    print(f" - Top5 salvos em:   {FOCUS_TOP5_CACHE_FILE} ({len(df_top5)} linhas | max(Data)={_fmt_max_date(df_top5)})")
+
+    df_mens = _baixar_focus_mensais()
+    df_mens.to_csv(FOCUS_MENSAIS_CACHE_FILE, index=False)
+    print(f" - Mensais salvos em:{FOCUS_MENSAIS_CACHE_FILE} ({len(df_mens)} linhas | max(Data)={_fmt_max_date(df_mens)})")
+
+    print("[FOCUS] Pronto: cache do Focus atualizado em data/expectativas.")
 
 
 if __name__ == "__main__":

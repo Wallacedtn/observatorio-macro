@@ -1,15 +1,19 @@
 {
   "ok": true,
-  "gerado_em": "2025-12-23T16:06:42",
-  "eventos_total": 318,
-  "eventos_proximos_60d": 20,
+  "gerado_em": "2025-12-24T00:07:58",
+  "eventos_total": 1152,
+  "eventos_proximos_60d": 55,
   "fontes": {
     "BLS_ics": 125,
+    "BEA_ics": 79,
+    "Fed_fomc_html": 17,
     "IBGE_html": 9,
+    "BCB_ics": 686,
     "ECB_html": 8,
+    "Eurostat_html": 68,
     "NBS_html": 142,
-    "GACC_html": 34,
-    "CN": 176
+    "GACC_html": 22,
+    "CN": 164
   },
-  "observacao": "China: calendário via NBS (macro) + GACC (trade). Datas podem ser ajustadas pelos órgãos."
+  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }

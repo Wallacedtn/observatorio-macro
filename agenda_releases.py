@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from io import StringIO
 import json
 import re
 from pathlib import Path
 from typing import Optional
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
@@ -25,8 +26,20 @@ from config import (
 
 
 BLS_ICS_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
+BEA_ICS_URL = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
+FED_FOMC_CALENDAR_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 IBGE_CALENDAR_URL = "https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html"
 ECB_MGCGC_URL = "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+EUROSTAT_RELEASE_CALENDAR_URL = "https://ec.europa.eu/eurostat/web/main/news/release-calendar"
+EUROSTAT_EVENTS_JSON_URL = "https://ec.europa.eu/eurostat/o/calendars/eventsJson"
+
+# Brasil (BCB) — iCalendar oficial por categoria
+# A rota HTML /acessoinformacao/calendariobc_ics é uma SPA (shell). Os links reais são expostos
+# no conteúdo retornado por /api/paginasite e apontam para /api/exportarics.
+BCB_CALENDAR_PAGE_API_URL = (
+    "https://www.bcb.gov.br/api/paginasite/sitebcb/acessoinformacao/calendariobc_ics"
+)
+BCB_EXPORTARICS_AGENDA_URL = "https://www.bcb.gov.br/api/exportarics/sitebcb/agendaics"
 
 # China (fontes oficiais e relativamente estáveis)
 NBS_RELEASE_CALENDAR_INDEX_URL = "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/"
@@ -79,8 +92,26 @@ def _fetch_text(url: str, timeout: int = 20) -> str:
         "Connection": "keep-alive",
     }
 
-    resp = requests.get(url, timeout=timeout, headers=headers)
-    resp.raise_for_status()
+    # BCB costuma ser sensível a keep-alive/negociação TLS em alguns ambientes.
+    if "bcb.gov.br" in str(url):
+        headers["Connection"] = "close"
+        headers["Accept-Encoding"] = "identity"
+        timeout = max(timeout, 35)
+
+    # Alguns hosts (ex.: BCB) podem falhar handshake em tentativas pontuais.
+    last_exc: Optional[Exception] = None
+    for _ in range(3):
+        try:
+            resp = requests.get(url, timeout=timeout, headers=headers)
+            resp.raise_for_status()
+            last_exc = None
+            break
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError, requests.exceptions.SSLError) as e:
+            last_exc = e
+            continue
+
+    if last_exc is not None:
+        raise last_exc
 
     # Alguns sites retornam HTML em UTF-8 mas com headers inconsistentes.
     # Força UTF-8 para o NBS para evitar mojibake (ex.: "CommuniquÃ©").
@@ -90,6 +121,33 @@ def _fetch_text(url: str, timeout: int = 20) -> str:
     except Exception:
         pass
     return resp.text
+
+
+def _fetch_json(url: str, params: dict, timeout: int = 30) -> object:
+    if not ALLOW_NETWORK:
+        raise RuntimeError("Rede desabilitada (runtime CSV-only).")
+
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/json,text/plain,*/*",
+        "Referer": EUROSTAT_RELEASE_CALENDAR_URL,
+    }
+
+    resp = requests.get(url, params=params, timeout=timeout, headers=headers)
+    resp.raise_for_status()
+
+    # Alguns endpoints retornam JSON sem content-type; faz parse manual.
+    txt = (resp.text or "").strip()
+    if not txt:
+        return []
+    try:
+        return json.loads(txt)
+    except Exception:
+        return []
 
 
 def _abs_url(base: str, href: str) -> str:
@@ -536,10 +594,9 @@ def _parse_gacc_release_calendar(html: str, year: int, url: str) -> pd.DataFrame
             _emit(_day_from_cell(cells[idx_pre]), "China Customs: trade statistics (preliminary release)", "alta")
         if idx_bul is not None:
             _emit(_day_from_cell(cells[idx_bul]), "China Customs: trade statistics (monthly bulletin)", "média")
-        if idx_qry is not None:
-            _emit(_day_from_cell(cells[idx_qry]), "China Customs: trade statistics (online query update)", "baixa")
-        if idx_ybk is not None:
-            _emit(_day_from_cell(cells[idx_ybk]), "China Customs: trade statistics (yearbook)", "baixa")
+
+        # Perfil moderado (gestor): desconsidera itens de baixa relevância/baixo acompanhamento.
+        # Mantém o core (preliminar + boletim mensal).
 
     return pd.DataFrame(rows)
 
@@ -556,6 +613,353 @@ def _dt_to_fields(dt: object) -> tuple[Optional[str], Optional[str]]:
     except Exception:
         return None, None
     return None, None
+
+
+def _dt_to_fields_tz(dt: object, tz_name: str) -> tuple[Optional[str], Optional[str]]:
+    """Converte dt (date/datetime) em (YYYY-MM-DD, HH:MM), tentando ajustar para tz_name."""
+    if dt is None:
+        return None, None
+    try:
+        if isinstance(dt, datetime):
+            if dt.tzinfo is not None:
+                try:
+                    dt = dt.astimezone(ZoneInfo(tz_name))
+                except Exception:
+                    pass
+            return dt.date().isoformat(), dt.strftime("%H:%M")
+        if isinstance(dt, date):
+            return dt.isoformat(), None
+    except Exception:
+        return None, None
+    return None, None
+
+
+def _parse_bea_ics(text: str) -> pd.DataFrame:
+    """Parse do calendário oficial do BEA (EUA).
+
+    Mantém apenas releases macro mais acompanhados (PIB, renda/gastos, trade etc.).
+    """
+
+    cal = Calendar.from_ical(text)
+
+    keep = {
+        "Gross Domestic Product": ("atividade", "alta", "EUA: PIB (BEA)"),
+        "Personal Income and Outlays": ("atividade/inflação", "alta", "EUA: renda e gastos pessoais (BEA)"),
+        "U.S. International Trade in Goods and Services": ("setor externo", "média", "EUA: comércio internacional (BEA)"),
+        "U.S. International Transactions": ("setor externo", "baixa", "EUA: transações internacionais (BEA)"),
+        "U.S. International Investment Position": ("setor externo", "baixa", "EUA: posição de investimento internacional (BEA)"),
+    }
+
+    rows: list[dict] = []
+    for comp in cal.walk("VEVENT"):
+        try:
+            summary = " ".join(str(comp.get("SUMMARY") or "").split())
+            dtstart = comp.get("DTSTART")
+            dt = getattr(dtstart, "dt", None)
+        except Exception:
+            continue
+
+        if not summary:
+            continue
+
+        tipo = None
+        importancia = None
+        evento_pt = None
+        for k, (tp, imp, label) in keep.items():
+            if k.lower() in summary.lower():
+                tipo, importancia, evento_pt = tp, imp, label
+                break
+        if tipo is None:
+            continue
+
+        data_iso, hora = _dt_to_fields_tz(dt, "America/New_York")
+        if not data_iso:
+            continue
+
+        rows.append(
+            {
+                "data": data_iso,
+                "hora_local": hora or "",
+                "timezone": "US/Eastern",
+                "regiao": "US",
+                "pais": "EUA",
+                "evento": evento_pt or summary,
+                "referencia": summary if (evento_pt or "") != summary else "",
+                "tipo": tipo,
+                "importancia": importancia,
+                "fonte": "BEA",
+                "url": "https://www.bea.gov/news/schedule",
+            }
+        )
+
+    return pd.DataFrame(rows)
+
+
+def _parse_fed_fomc_calendar(html: str, years: set[int]) -> pd.DataFrame:
+    """Parse do calendário do FOMC (Fed) a partir do HTML.
+
+    Extrai datas de reuniões (faixas) e cria um evento no último dia da reunião.
+    """
+
+    month_map = {
+        "january": 1,
+        "february": 2,
+        "march": 3,
+        "april": 4,
+        "may": 5,
+        "june": 6,
+        "july": 7,
+        "august": 8,
+        "september": 9,
+        "october": 10,
+        "november": 11,
+        "december": 12,
+    }
+
+    soup = BeautifulSoup(html or "", "lxml")
+
+    rows: list[dict] = []
+    for panel in soup.select("div.panel.panel-default"):
+        heading = panel.select_one(".panel-heading")
+        heading_text = " ".join(heading.get_text(" ", strip=True).split()) if heading else ""
+        m_year = re.search(r"\b(\d{4})\s+FOMC\s+Meetings\b", heading_text, flags=re.IGNORECASE)
+        if not m_year:
+            continue
+        try:
+            y = int(m_year.group(1))
+        except Exception:
+            continue
+        if y not in years:
+            continue
+
+        for meet in panel.select("div.row.fomc-meeting"):
+            month_txt = meet.select_one(".fomc-meeting__month")
+            date_txt = meet.select_one(".fomc-meeting__date")
+            month_name = " ".join(month_txt.get_text(" ", strip=True).split()).lower() if month_txt else ""
+            date_range = " ".join(date_txt.get_text(" ", strip=True).split()) if date_txt else ""
+
+            if not month_name or not date_range:
+                continue
+            mm = month_map.get(month_name)
+            if not mm:
+                continue
+
+            # pega o último dia numérico (ex.: "28-29" -> 29; "17-18*" -> 18)
+            nums = re.findall(r"\d{1,2}", date_range)
+            if not nums:
+                continue
+            try:
+                d2 = int(nums[-1])
+            except Exception:
+                continue
+
+            try:
+                dt = date(y, mm, d2)
+            except Exception:
+                continue
+
+            full_txt = " ".join(meet.get_text(" ", strip=True).split())
+            full_l = full_txt.lower()
+            if "notation vote" in full_l:
+                evento = "EUA: FOMC (voto por notação)"
+                importancia = "média"
+            else:
+                evento = "EUA: FOMC (decisão de juros)"
+                importancia = "alta"
+
+            rows.append(
+                {
+                    "data": dt.isoformat(),
+                    "hora_local": "14:00",
+                    "timezone": "US/Eastern",
+                    "regiao": "US",
+                    "pais": "EUA",
+                    "evento": evento,
+                    "referencia": "",
+                    "tipo": "política monetária",
+                    "importancia": importancia,
+                    "fonte": "Fed",
+                    "url": FED_FOMC_CALENDAR_URL,
+                }
+            )
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    return df.drop_duplicates(subset=["data", "evento", "fonte"])
+
+
+def _bcb_agendaics_url(lista: str) -> str:
+    """Monta a URL do feed ICS do BCB para uma lista/categoria."""
+
+    return f"{BCB_EXPORTARICS_AGENDA_URL}?lista={quote(str(lista or '').strip())}"
+
+
+def _parse_bcb_ics(text: str, nome_calendario: str) -> pd.DataFrame:
+    """Parse de um feed ICS do BCB (por categoria)."""
+
+    meta = {
+        "Reuniões do Copom": ("Brasil: Copom (reunião)", "política monetária", "alta"),
+        "Atas e Comunicados do Copom": ("Brasil: Copom (ata/comunicado)", "política monetária", "alta"),
+        "Focus": ("Brasil: Focus (expectativas)", "expectativas", "média"),
+        "Índice de atividade econômica (IBC-Br)": ("Brasil: IBC-Br (atividade)", "atividade", "média"),
+        "Relatório de Política Monetária": ("Brasil: Relatório de Política Monetária (BCB)", "política monetária", "média"),
+        "Boletim Regional": ("Brasil: Boletim Regional (BCB)", "atividade", "média"),
+        "Relatório de Estabilidade Financeira": ("Brasil: Relatório de Estabilidade Financeira (BCB)", "estabilidade financeira", "média"),
+        "Estatísticas macroeconômicas": ("Brasil: estatísticas macroeconômicas (BCB)", "macro", "média"),
+        "Estatísticas monetárias e de crédito": ("Brasil: estatísticas monetárias e crédito (BCB)", "crédito", "média"),
+        "Estatísticas fiscais": ("Brasil: estatísticas fiscais (BCB)", "fiscal", "média"),
+        "Estatísticas do setor externo": ("Brasil: estatísticas do setor externo (BCB)", "setor externo", "média"),
+    }
+
+    # Normaliza chaves (há variações de espaço/hífen no HTML)
+    def _pick_meta(name: str) -> tuple[str, str, str]:
+        for k, v in meta.items():
+            if k.lower() == str(name or "").strip().lower():
+                return v
+        # fallback
+        return (f"Brasil: {nome_calendario}", "macro", "baixa")
+
+    evento_label, tipo, importancia = _pick_meta(nome_calendario)
+
+    cal = Calendar.from_ical(text)
+    rows: list[dict] = []
+    for comp in cal.walk("VEVENT"):
+        try:
+            summary = " ".join(str(comp.get("SUMMARY") or "").split())
+            dtstart = comp.get("DTSTART")
+            dt = getattr(dtstart, "dt", None)
+            url = str(comp.get("URL") or "").strip()
+        except Exception:
+            continue
+
+        data_iso, hora = _dt_to_fields_tz(dt, "America/Sao_Paulo")
+        if not data_iso:
+            continue
+
+        rows.append(
+            {
+                "data": data_iso,
+                "hora_local": hora or "",
+                "timezone": "America/Sao_Paulo",
+                "regiao": "BR",
+                "pais": "Brasil",
+                "evento": evento_label,
+                "referencia": summary if summary and summary != evento_label else "",
+                "tipo": tipo,
+                "importancia": importancia,
+                "fonte": "BCB",
+                "url": url or "https://www.bcb.gov.br/acessoinformacao/calendariobc",
+            }
+        )
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    return df.drop_duplicates(subset=["data", "evento", "fonte", "referencia"])
+
+
+def _parse_eurostat_events_json(payload: object) -> pd.DataFrame:
+    """Parse do payload do Eurostat /o/calendars/eventsJson."""
+
+    macro_pats = [
+        r"\binflation\b",
+        r"\bhicp\b",
+        r"\bgdp\b",
+        r"\bunemployment\b",
+        r"\bindustrial production\b",
+        r"\bproducer prices\b|\bppi\b",
+        r"\bretail trade\b|\bretail\b",
+        r"\bbalance of payments\b|\bcurrent account\b",
+        r"\binternational trade in goods\b",
+    ]
+    macro_re = re.compile("|".join(macro_pats), flags=re.IGNORECASE)
+
+    rows: list[dict] = []
+    items = payload if isinstance(payload, list) else []
+    for ev in items:
+        if not isinstance(ev, dict):
+            continue
+
+        title = " ".join(str(ev.get("title") or "").split())
+        start_s = str(ev.get("start") or "").strip()
+        types = ev.get("types") or []
+        type_labels = {
+            " ".join(str(t.get("label") or "").split())
+            for t in types
+            if isinstance(t, dict) and str(t.get("label") or "").strip()
+        }
+
+        if not title or not start_s:
+            continue
+
+        # Mantém apenas releases (evita ruído de "Statistics Explained" etc.)
+        if not ("Data release" in type_labels or "Euro indicators release" in type_labels):
+            continue
+
+        if not macro_re.search(title):
+            continue
+
+        # Parse ISO (ex.: 2026-01-29T11:00Z)
+        try:
+            dt_utc = datetime.fromisoformat(start_s.replace("Z", "+00:00"))
+        except Exception:
+            continue
+
+        data_iso, hora = _dt_to_fields_tz(dt_utc, "Europe/Luxembourg")
+        if not data_iso:
+            continue
+
+        tl = title.lower()
+        tipo = "macro"
+        importancia = "média"
+        evento_pt = title
+
+        if "unemployment" in tl:
+            evento_pt = "Europa: desemprego (Eurostat)"
+            tipo, importancia = "trabalho", "alta"
+        elif "inflation" in tl or "hicp" in tl:
+            evento_pt = "Europa: inflação (HICP) (Eurostat)"
+            tipo, importancia = "inflação", "alta"
+        elif "gdp" in tl:
+            evento_pt = "Europa: PIB (Eurostat)"
+            tipo, importancia = "atividade", "alta"
+        elif "industrial production" in tl:
+            evento_pt = "Europa: produção industrial (Eurostat)"
+            tipo, importancia = "atividade", "média"
+        elif "producer prices" in tl or "ppi" in tl:
+            evento_pt = "Europa: preços ao produtor (PPI) (Eurostat)"
+            tipo, importancia = "inflação", "média"
+        elif "retail" in tl:
+            evento_pt = "Europa: vendas no varejo (Eurostat)"
+            tipo, importancia = "atividade", "média"
+        elif "balance of payments" in tl or "current account" in tl:
+            evento_pt = "Europa: balanço de pagamentos / conta corrente (Eurostat)"
+            tipo, importancia = "setor externo", "média"
+        elif "international trade in goods" in tl:
+            evento_pt = "Europa: comércio internacional de bens (Eurostat)"
+            tipo, importancia = "setor externo", "média"
+
+        rows.append(
+            {
+                "data": data_iso,
+                "hora_local": hora or "",
+                "timezone": "Europe/Luxembourg",
+                "regiao": "EU",
+                "pais": "Europa",
+                "evento": evento_pt,
+                "referencia": title if evento_pt != title else "",
+                "tipo": tipo,
+                "importancia": importancia,
+                "fonte": "Eurostat",
+                "url": EUROSTAT_RELEASE_CALENDAR_URL,
+            }
+        )
+
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    return df.drop_duplicates(subset=["data", "evento", "fonte", "referencia"])
 
 
 def _parse_bls_ics(text: str) -> pd.DataFrame:
@@ -755,6 +1159,25 @@ def atualizar_agenda_releases_csv(
     except Exception:
         fontes["BLS_ics"] = 0
 
+    # 1b) EUA — BEA (iCal oficial)
+    try:
+        bea_ics = _fetch_text(BEA_ICS_URL)
+        df_bea = _parse_bea_ics(bea_ics)
+        frames.append(df_bea)
+        fontes["BEA_ics"] = int(len(df_bea))
+    except Exception:
+        fontes["BEA_ics"] = 0
+
+    # 1c) EUA — Fed (FOMC meeting calendar)
+    try:
+        fed_html = _fetch_text(FED_FOMC_CALENDAR_URL)
+        years = {datetime.now().year, datetime.now().year + 1}
+        df_fomc = _parse_fed_fomc_calendar(fed_html, years=years)
+        frames.append(df_fomc)
+        fontes["Fed_fomc_html"] = int(len(df_fomc))
+    except Exception:
+        fontes["Fed_fomc_html"] = 0
+
     # 2) Brasil — IBGE (página oficial "calendário de divulgações")
     try:
         ibge_html = _fetch_text(IBGE_CALENDAR_URL)
@@ -764,6 +1187,32 @@ def atualizar_agenda_releases_csv(
     except Exception:
         fontes["IBGE_html"] = 0
 
+    # 2b) Brasil — BCB (iCal oficial por calendário temático)
+    try:
+        wanted = [
+            # Política monetária / comunicação
+            "Reuniões do Copom",
+            "Atas e Comunicados do Copom",
+            "Relatório de Política Monetária",
+            "Relatório de Estabilidade Financeira",
+            # Expectativas / atividade
+            "Focus",
+            "Índice de atividade econômica (IBC-Br)",
+            "Boletim Regional",
+        ]
+
+        bcb_frames: list[pd.DataFrame] = []
+        for name in wanted:
+            ics_text = _fetch_text(_bcb_agendaics_url(name), timeout=60)
+            df_bcb = _parse_bcb_ics(ics_text, nome_calendario=name)
+            if df_bcb is not None and not df_bcb.empty:
+                bcb_frames.append(df_bcb)
+        df_bcb_all = pd.concat(bcb_frames, ignore_index=True) if bcb_frames else pd.DataFrame()
+        frames.append(df_bcb_all)
+        fontes["BCB_ics"] = int(len(df_bcb_all))
+    except Exception:
+        fontes["BCB_ics"] = 0
+
     # 3) Europa — ECB (calendário oficial; parse HTML)
     try:
         ecb_html = _fetch_text(ECB_MGCGC_URL)
@@ -772,6 +1221,34 @@ def atualizar_agenda_releases_csv(
         fontes["ECB_html"] = int(len(df_ecb))
     except Exception:
         fontes["ECB_html"] = 0
+
+    # 3b) Europa — Eurostat (release calendar oficial; HTML semanal)
+    try:
+        start_day = datetime.now(timezone.utc).date()
+        horizon_days = 180
+        step_days = 45
+        euro_frames: list[pd.DataFrame] = []
+
+        for i in range(0, horizon_days, step_days):
+            d0 = start_day + timedelta(days=i)
+            d1 = min(start_day + timedelta(days=horizon_days), d0 + timedelta(days=step_days))
+            start_iso = datetime(d0.year, d0.month, d0.day, tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+            end_iso = datetime(d1.year, d1.month, d1.day, tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+
+            payload = _fetch_json(
+                EUROSTAT_EVENTS_JSON_URL,
+                params={"start": start_iso, "end": end_iso, "timeZone": "UTC"},
+                timeout=30,
+            )
+            df_chunk = _parse_eurostat_events_json(payload)
+            if df_chunk is not None and not df_chunk.empty:
+                euro_frames.append(df_chunk)
+
+        df_eurostat = pd.concat(euro_frames, ignore_index=True) if euro_frames else pd.DataFrame()
+        frames.append(df_eurostat)
+        fontes["Eurostat_html"] = int(len(df_eurostat))
+    except Exception:
+        fontes["Eurostat_html"] = 0
 
     # 4) China — (ainda não há fonte pública estável sem chave). Mantém vazio.
     cn_total = 0
@@ -888,9 +1365,9 @@ def atualizar_agenda_releases_csv(
         eventos_proximos_60d=eventos_prox_60d,
         fontes=fontes,
         observacao=(
-            "China: calendário via NBS (macro) + GACC (trade). Datas podem ser ajustadas pelos órgãos."
-            if fontes.get("CN")
-            else "China ainda não está coberta (falha ao obter NBS/GACC)."
+            "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
+            if (fontes.get("CN") or 0) > 0
+            else "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB). China falhou ao obter NBS/GACC."
         ),
     )
 

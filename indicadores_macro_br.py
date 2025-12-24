@@ -13,6 +13,7 @@ from datetime import timedelta as _td
 from dateutil.relativedelta import relativedelta
 import streamlit as st
 
+from weekly_call import coletar_dados_weekly_call, gerar_weekly_call
 from morning_call import coletar_dados_morning_call, gerar_morning_call
 from typing import Optional, Dict, List, Tuple
 from functools import lru_cache
@@ -28,12 +29,14 @@ import json
 
 from config import (
     ALLOW_NETWORK,
+    MORNING_CALL_STATUS_JSON,
+    MORNING_CALL_TXT,
     DATA_NOTICIAS_IMG_DIR,
     AGENDA_RELEASES_CSV,
     AGENDA_RELEASES_STATUS_JSON,
-    MORNING_CALL_STATUS_JSON,
-    MORNING_CALL_TXT,
     NOTICIAS_CSV,
+    WEEKLY_CALL_STATUS_JSON,
+    WEEKLY_CALL_TXT,
 )
 
 from agenda_releases import carregar_agenda_releases_csv
@@ -1821,7 +1824,6 @@ def resumo_inflacao(df: pd.DataFrame) -> Dict[str, float]:
 # FOCUS – EXPECTATIVAS MENSAIS (para surpresa do IPCA mensal)
 # =============================================================================
 
-@lru_cache(maxsize=1)
 def _carregar_focus_mensais_raw() -> pd.DataFrame:
     """
     Carrega o dataset de Expectativas de Mercado Mensais do BCB.
@@ -1841,6 +1843,27 @@ def _carregar_focus_mensais_raw() -> pd.DataFrame:
             if "DataReferencia" in df_cache.columns:
                 df_cache["DataReferencia"] = pd.to_datetime(
                     df_cache["DataReferencia"], errors="coerce"
+                )
+
+            # Compatibilidade com CSV "cru" (job offline): garante colunas derivadas
+            # usadas pelos filtros abaixo (ex.: IPCA mensal).
+            if "indicador_norm" not in df_cache.columns:
+                if "Indicador" in df_cache.columns:
+                    df_cache["indicador_norm"] = df_cache["Indicador"].apply(_normalizar_str)
+                else:
+                    df_cache["indicador_norm"] = ""
+
+            if "detalhe_norm" not in df_cache.columns:
+                if "IndicadorDetalhe" in df_cache.columns:
+                    df_cache["detalhe_norm"] = df_cache["IndicadorDetalhe"].fillna("").apply(_normalizar_str)
+                else:
+                    df_cache["detalhe_norm"] = ""
+
+            # Mediana às vezes vem como string; padroniza para numérico quando possível.
+            if "Mediana" in df_cache.columns:
+                df_cache["Mediana"] = pd.to_numeric(
+                    df_cache["Mediana"].astype(str).str.replace(",", "."),
+                    errors="coerce",
                 )
 
             return df_cache
@@ -2322,6 +2345,61 @@ def _normalizar_str(s: str) -> str:
     return s.lower()
 
 
+def _enriquecer_df_focus_anuais(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return pd.DataFrame() if df is None else df
+
+    out = df.copy()
+
+    if "Data" in out.columns:
+        out["Data"] = pd.to_datetime(out["Data"], errors="coerce")
+
+    if "ano_ref" not in out.columns:
+        if "DataReferencia" in out.columns:
+            out["ano_ref"] = out["DataReferencia"].astype(str).str[:4]
+            out = out[out["ano_ref"].str.isdigit()].copy()
+            out["ano_ref"] = out["ano_ref"].astype(int)
+        else:
+            out["ano_ref"] = pd.NA
+
+    if "indicador_norm" not in out.columns and "Indicador" in out.columns:
+        out["indicador_norm"] = out["Indicador"].apply(_normalizar_str)
+
+    if "detalhe_norm" not in out.columns:
+        if "IndicadorDetalhe" in out.columns:
+            out["detalhe_norm"] = out["IndicadorDetalhe"].fillna("").apply(_normalizar_str)
+        else:
+            out["detalhe_norm"] = ""
+
+    return out
+
+
+def _enriquecer_df_focus_top5(df: pd.DataFrame) -> pd.DataFrame:
+    if df is None or df.empty:
+        return pd.DataFrame() if df is None else df
+
+    out = df.copy()
+
+    if "Data" in out.columns:
+        out["Data"] = pd.to_datetime(out["Data"], errors="coerce")
+
+    if "ano_ref" not in out.columns:
+        if "DataReferencia" in out.columns:
+            out["ano_ref"] = out["DataReferencia"].astype(str).str[:4]
+            out = out[out["ano_ref"].str.isdigit()].copy()
+            out["ano_ref"] = out["ano_ref"].astype(int)
+        else:
+            out["ano_ref"] = pd.NA
+
+    if "indicador_norm" not in out.columns and "Indicador" in out.columns:
+        out["indicador_norm"] = out["Indicador"].apply(_normalizar_str)
+
+    if "detalhe_norm" not in out.columns:
+        out["detalhe_norm"] = ""
+
+    return out
+
+
 
 def _carregar_focus_raw() -> pd.DataFrame:
     """
@@ -2336,11 +2414,7 @@ def _carregar_focus_raw() -> pd.DataFrame:
     if FOCUS_CACHE_FILE.exists():
         try:
             df_cache = pd.read_csv(FOCUS_CACHE_FILE)
-            if "Data" in df_cache.columns:
-                df_cache["Data"] = pd.to_datetime(
-                    df_cache["Data"], errors="coerce"
-                )
-            return df_cache
+            return _enriquecer_df_focus_anuais(df_cache)
         except Exception:
             # se o CSV estiver corrompido, ignora e baixa de novo
             pass
@@ -2497,7 +2571,6 @@ def resumo_caged_saldo_novo() -> dict:
     }
 
 
-@lru_cache(maxsize=1)
 def _carregar_focus_top5_raw() -> pd.DataFrame:
     """
     Carrega o dataset de Expectativas Anuais Top5.
@@ -2510,11 +2583,7 @@ def _carregar_focus_top5_raw() -> pd.DataFrame:
     if FOCUS_TOP5_CACHE_FILE.exists():
         try:
             df_cache = pd.read_csv(FOCUS_TOP5_CACHE_FILE)
-            if "Data" in df_cache.columns:
-                df_cache["Data"] = pd.to_datetime(
-                    df_cache["Data"], errors="coerce"
-                )
-            return df_cache
+            return _enriquecer_df_focus_top5(df_cache)
         except Exception:
             pass
 
@@ -6632,14 +6701,28 @@ def render_bloco_expectativas_focus(
         except Exception:
             return str(d)
 
+    def _dias_defasagem(d) -> Optional[int]:
+        if d is None or pd.isna(d):
+            return None
+        try:
+            dd = pd.to_datetime(d)
+            if pd.isna(dd):
+                return None
+            today = pd.Timestamp.now().normalize()
+            return int((today - dd.normalize()).days)
+        except Exception:
+            return None
+
     data_mediana_txt = _fmt_data(data_mediana)
     data_top5_txt = _fmt_data(data_top5)
+    def_med = _dias_defasagem(data_mediana)
+    def_top5 = _dias_defasagem(data_top5)
 
     # ---------- Focus – Mediana ----------
     st.markdown("**Focus – Mediana (consenso do mercado)**")
     st.caption(
         "Mediana das projeções de todas as instituições participantes "
-        f"do boletim Focus. Dados de {data_mediana_txt}."
+        f"do boletim Focus. Dados de {data_mediana_txt}" + (f" (defasagem: {def_med}d)." if def_med is not None else ".")
     )
     st.table(df_focus.set_index("Indicador"))
 
@@ -6647,7 +6730,7 @@ def render_bloco_expectativas_focus(
     st.markdown("**Focus – Top 5 (instituições mais assertivas)**")
     st.caption(
         "Mediana das projeções das 5 instituições com melhor "
-        f"desempenho histórico no Focus. Dados de {data_top5_txt}."
+        f"desempenho histórico no Focus. Dados de {data_top5_txt}" + (f" (defasagem: {def_top5}d)." if def_top5 is not None else ".")
     )
     st.table(df_focus_top5.set_index("Indicador"))
 
@@ -6698,12 +6781,12 @@ def get_tabela_atividade():
 
 
 @st.cache_data(ttl=60 * 30)
-def get_tabela_focus():
+def get_tabela_focus(_csv_cache_key: tuple[int, int] | None = None):
     return montar_tabela_focus()
 
 
 @st.cache_data(ttl=60 * 30)
-def get_tabela_focus_top5():
+def get_tabela_focus_top5(_csv_cache_key: tuple[int, int] | None = None):
     return montar_tabela_focus_top5()
 
 
@@ -6994,8 +7077,21 @@ def main():
 
     with st.spinner("Buscando dados mais recentes..."):
         df_ativ = get_tabela_atividade()
-        df_focus = get_tabela_focus()
-        df_focus_top5 = get_tabela_focus_top5()
+        # Cache keys (mtime_ns, size): garante refresh quando CSV muda (job atualiza em disco)
+        try:
+            st_ = FOCUS_CACHE_FILE.stat()
+            _focus_cache_key = (int(getattr(st_, "st_mtime_ns", st_.st_mtime * 1e9)), int(st_.st_size))
+        except Exception:
+            _focus_cache_key = None
+
+        try:
+            st_ = FOCUS_TOP5_CACHE_FILE.stat()
+            _focus_top5_cache_key = (int(getattr(st_, "st_mtime_ns", st_.st_mtime * 1e9)), int(st_.st_size))
+        except Exception:
+            _focus_top5_cache_key = None
+
+        df_focus = get_tabela_focus(_focus_cache_key)
+        df_focus_top5 = get_tabela_focus_top5(_focus_top5_cache_key)
         df_selic = get_tabela_selic()
         df_cdi = get_tabela_cdi()
         df_ptax = get_tabela_ptax()
@@ -7014,13 +7110,14 @@ def main():
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         [
             "📊 Termômetros de Mercado",
             "🏭 Atividade Real",
             "📈 Expectativas",
             "📰 Notícias",
             "Morning Call",
+            "Call Semanal",
         ]
     )
 
@@ -7052,20 +7149,99 @@ def main():
         with st.container():
             render_bloco_noticias(df_noticias=df_noticias)
 
+    def _call_to_html(txt: str) -> str:
+        lines = str(txt or "").splitlines()
+
+        def _is_title(s: str) -> bool:
+            s = (s or "").strip()
+            if not s:
+                return False
+            return (s == s.upper()) and (len(s) <= 80)
+
+        out = [
+            "<div style=\"white-space: pre-wrap; line-height: 1.35; color: var(--ion-text-muted);\">"
+        ]
+        for raw in lines:
+            line = (raw or "").rstrip()
+            if not line.strip():
+                out.append("<br>")
+                continue
+            if _is_title(line.strip()):
+                out.append(
+                    f"<br><strong style=\"color: var(--ion-text-soft);\">{html.escape(line.strip())}</strong><br>"
+                )
+            else:
+                out.append(f"{html.escape(line)}<br>")
+        out.append("</div>")
+        return "\n".join(out)
+
     with tab5:
         with st.container():
-            st.subheader("Morning Call – Termômetro Macro BR")
+            st.subheader("Morning Call")
 
             # Status do Morning Call (gerado no job; CSV-only/offline-first no runtime)
             try:
-                status_txt = None
                 if MORNING_CALL_STATUS_JSON.exists() and MORNING_CALL_STATUS_JSON.stat().st_size > 0:
                     payload = json.loads(MORNING_CALL_STATUS_JSON.read_text(encoding="utf-8"))
-
                     ok = bool(payload.get("ok"))
-                    data_ref = payload.get("data_ref")
                     gerado_em = payload.get("gerado_em")
                     missing_required = payload.get("missing_required") or []
+
+                    def _fmt_dt_ts(v) -> str:
+                        if not v:
+                            return "-"
+                        try:
+                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
+                        except Exception:
+                            return str(v)
+
+                    msg = f"Status (job): {'OK' if ok else 'ATENÇÃO'} | gerado {_fmt_dt_ts(gerado_em)}"
+                    if ok:
+                        st.caption(msg)
+                    else:
+                        st.warning(msg)
+                        if missing_required:
+                            st.caption("Faltando (essencial): " + ", ".join([str(x) for x in missing_required][:20]))
+            except Exception:
+                pass
+
+            # Texto (preferir TXT do job; fallback: gera a partir dos CSVs locais)
+            try:
+                texto_call = None
+                try:
+                    if MORNING_CALL_TXT.exists() and MORNING_CALL_TXT.stat().st_size > 0:
+                        texto_call = MORNING_CALL_TXT.read_text(encoding="utf-8")
+                except Exception:
+                    texto_call = None
+
+                if not texto_call:
+                    dados = coletar_dados_morning_call()
+                    texto_call = gerar_morning_call(dados)
+            except Exception:
+                texto_call = (
+                    "Não foi possível gerar o Morning Call no momento. "
+                    "Verifique se os CSVs do projeto estão atualizados e tente novamente."
+                )
+
+            st.markdown(_call_to_html(texto_call), unsafe_allow_html=True)
+
+    with tab6:
+        with st.container():
+            st.subheader("Call Semanal – Termômetro Macro BR")
+
+            # Status do Call Semanal (gerado no job; CSV-only/offline-first no runtime)
+            try:
+                status_txt = None
+                if WEEKLY_CALL_STATUS_JSON.exists() and WEEKLY_CALL_STATUS_JSON.stat().st_size > 0:
+                    payload = json.loads(WEEKLY_CALL_STATUS_JSON.read_text(encoding="utf-8"))
+
+                    ok = bool(payload.get("ok"))
+                    week_start = payload.get("week_start")
+                    week_end = payload.get("week_end")
+                    gerado_em = payload.get("gerado_em")
+                    missing_required = payload.get("missing_required") or []
+                    focus_last_date = payload.get("focus_last_date")
+                    focus_days_behind = payload.get("focus_days_behind_week_end")
 
                     def _fmt_dt(v) -> str:
                         if not v:
@@ -7084,67 +7260,57 @@ def main():
                             return str(v)
 
                     if ok:
-                        status_txt = f"Status (job): OK | ref {_fmt_dt(data_ref)} | gerado {_fmt_dt_ts(gerado_em)}"
+                        status_txt = (
+                            f"Status (job): OK | semana {week_start}–{week_end} | gerado {_fmt_dt_ts(gerado_em)}"
+                        )
                         st.caption(status_txt)
+                        if focus_last_date or (focus_days_behind is not None):
+                            extra = []
+                            if focus_last_date:
+                                extra.append(f"Focus: {focus_last_date}")
+                            if focus_days_behind is not None:
+                                extra.append(f"defasagem: {focus_days_behind}d")
+                            if extra:
+                                st.caption(" | ".join(extra))
                     else:
                         faltas = ", ".join([str(x) for x in missing_required][:20])
                         status_txt = (
-                            f"Status (job): FALHA | ref {_fmt_dt(data_ref)} | gerado {_fmt_dt_ts(gerado_em)}"
+                            f"Status (job): FALHA | semana {week_start}–{week_end} | gerado {_fmt_dt_ts(gerado_em)}"
                         )
                         st.warning(status_txt)
                         if faltas:
                             st.caption(f"Faltando (essencial): {faltas}")
+                        if focus_last_date or (focus_days_behind is not None):
+                            extra = []
+                            if focus_last_date:
+                                extra.append(f"Focus: {focus_last_date}")
+                            if focus_days_behind is not None:
+                                extra.append(f"defasagem: {focus_days_behind}d")
+                            if extra:
+                                st.caption(" | ".join(extra))
             except Exception:
                 # Não bloqueia a renderização do texto
                 pass
 
             try:
-                texto_morning_call = None
+                texto_call = None
                 try:
-                    if MORNING_CALL_TXT.exists() and MORNING_CALL_TXT.stat().st_size > 0:
-                        texto_morning_call = MORNING_CALL_TXT.read_text(encoding="utf-8")
+                    if WEEKLY_CALL_TXT.exists() and WEEKLY_CALL_TXT.stat().st_size > 0:
+                        texto_call = WEEKLY_CALL_TXT.read_text(encoding="utf-8")
                 except Exception:
-                    texto_morning_call = None
+                    texto_call = None
 
-                if not texto_morning_call:
-                    dados_mc = coletar_dados_morning_call()
-                    texto_morning_call = gerar_morning_call(dados_mc)
+                if not texto_call:
+                    dados = coletar_dados_weekly_call()
+                    texto_call = gerar_weekly_call(dados)
             except Exception:
-                texto_morning_call = (
-                    "Não foi possível gerar o Morning Call no momento. "
+                texto_call = (
+                    "Não foi possível gerar o Call Semanal no momento. "
                     "Verifique se os CSVs do projeto estão atualizados e tente novamente."
                 )
 
-            def _morning_call_to_html(txt: str) -> str:
-                lines = str(txt or "").splitlines()
-
-                def _is_title(s: str) -> bool:
-                    s = (s or "").strip()
-                    if not s:
-                        return False
-                    # Heurística simples: títulos vêm em CAIXA ALTA (ex.: "BRASIL", "COMMODITIES")
-                    # e são relativamente curtos.
-                    return (s == s.upper()) and (len(s) <= 80)
-
-                out = [
-                    "<div style=\"white-space: pre-wrap; line-height: 1.35; color: var(--ion-text-muted);\">"
-                ]
-                for raw in lines:
-                    line = (raw or "").rstrip()
-                    if not line.strip():
-                        out.append("<br>")
-                        continue
-                    if _is_title(line.strip()):
-                        out.append(
-                            f"<br><strong style=\"color: var(--ion-text-soft);\">{html.escape(line.strip())}</strong><br>"
-                        )
-                    else:
-                        out.append(f"{html.escape(line)}<br>")
-                out.append("</div>")
-                return "\n".join(out)
-
             # Renderiza preservando quebras e com espaçamento/títulos legíveis
-            st.markdown(_morning_call_to_html(texto_morning_call), unsafe_allow_html=True)
+            st.markdown(_call_to_html(texto_call), unsafe_allow_html=True)
 
             # -----------------------------
             # Agenda macro (releases) — CSV-only/offline-first

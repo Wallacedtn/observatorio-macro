@@ -16,9 +16,19 @@ def test_imports():
         import ipca_ibge
         import curvas_anbima
         import dados_curto_prazo_br
+        import weekly_call
         assert True
     except ImportError as e:
         pytest.fail(f"Import failed: {e}")
+
+
+def test_weekly_call_generation_smoke():
+    from weekly_call import coletar_dados_weekly_call, gerar_weekly_call
+
+    dados = coletar_dados_weekly_call()
+    txt = gerar_weekly_call(dados)
+    assert isinstance(txt, str)
+    assert len(txt.strip()) > 0
 
 def test_csv_loading():
     """Test that CSV files can be loaded."""

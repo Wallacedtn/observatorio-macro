@@ -43,6 +43,8 @@ from morning_call import (
     validar_status_morning_call_ou_erro,
 )
 
+from weekly_call import atualizar_weekly_call_cache
+
 
 
 
@@ -60,11 +62,11 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao atualizar SGS curto prazo: {e}")
 
-    # 1) Focus – expectativas anuais e Top5
+    # 1) Focus – expectativas anuais, Top5 e Mensais
     try:
-        print("[1/11] Atualizando cache do Focus (anuais + Top5)...")
+        print("[1/11] Atualizando cache do Focus (anuais + Top5 + Mensais)...")
         atualizar_cache_focus()
-        print("    ✔ Focus (anuais + Top5) ok.")
+        print("    ✔ Focus (anuais + Top5 + Mensais) ok.")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Focus: {e}")
 
@@ -271,6 +273,17 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao gerar/validar Morning Call (cobertura/status): {e}")
         raise
+
+    # 18) Call Semanal – texto offline (semanal, preferencialmente 2ª feira)
+    try:
+        print("[18/18] Gerando cache do Call Semanal (texto offline; roda na 2ª feira)...")
+        out_path = atualizar_weekly_call_cache(only_if_monday=True)
+        if out_path is None:
+            print("    ℹ Call Semanal: skip (hoje não é 2ª feira).")
+        else:
+            print(f"    ✔ Call Semanal ok ({out_path}).")
+    except Exception as e:
+        print(f"    ❌ Erro ao gerar Call Semanal: {e}")
 
 
 

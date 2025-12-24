@@ -14,6 +14,7 @@ import pandas as pd
 from config import IPCA_MENSAL_CSV
 from config import MERCADOS_GLOBAIS_CSV
 from config import AGENDA_RELEASES_CSV
+from config import FOCUS_CACHE_FILE
 from config import MORNING_CALL_COBERTURA_CSV
 from config import MORNING_CALL_STATUS_JSON
 from config import MORNING_CALL_TXT
@@ -191,6 +192,171 @@ def _try_load_agenda_releases() -> pd.DataFrame:
         return pd.DataFrame()
 
 
+def _fmt_int_pt(v: Optional[float]) -> str:
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return "•"
+    try:
+        n = int(round(float(v)))
+        return f"{n:,}".replace(",", ".")
+    except Exception:
+        return "•"
+
+
+def _try_load_last_from_series_csv(path: Path) -> tuple[Optional[pd.Timestamp], Optional[float]]:
+    try:
+        if not path.exists() or path.stat().st_size == 0:
+            return None, None
+        df = pd.read_csv(path)
+        if df is None or df.empty:
+            return None, None
+        df["data"] = pd.to_datetime(df.get("data"), errors="coerce")
+        df["valor"] = pd.to_numeric(df.get("valor"), errors="coerce")
+        df = df.dropna(subset=["data", "valor"]).sort_values("data")
+        if df.empty:
+            return None, None
+        last = df.iloc[-1]
+        return pd.to_datetime(last["data"]), float(last["valor"])
+    except Exception:
+        return None, None
+
+
+def _try_load_value_on_date(path: Path, target: pd.Timestamp) -> Optional[float]:
+    try:
+        if target is None or pd.isna(target):
+            return None
+        if not path.exists() or path.stat().st_size == 0:
+            return None
+        df = pd.read_csv(path)
+        if df is None or df.empty:
+            return None
+        df["data"] = pd.to_datetime(df.get("data"), errors="coerce")
+        df["valor"] = pd.to_numeric(df.get("valor"), errors="coerce")
+        df = df.dropna(subset=["data", "valor"]).sort_values("data")
+        if df.empty:
+            return None
+        t = pd.to_datetime(target).normalize()
+        df["_d"] = pd.to_datetime(df["data"]).dt.normalize()
+        sub = df[df["_d"] == t]
+        if sub.empty:
+            return None
+        return float(sub.iloc[-1]["valor"])
+    except Exception:
+        return None
+
+
+def _try_load_var_pct_on_date(path: Path, target: pd.Timestamp) -> Optional[float]:
+    """Calcula variação % no dia (target vs dia anterior) a partir do CSV (data, valor)."""
+    try:
+        if target is None or pd.isna(target):
+            return None
+        if not path.exists() or path.stat().st_size == 0:
+            return None
+        df = pd.read_csv(path)
+        if df is None or df.empty:
+            return None
+        df["data"] = pd.to_datetime(df.get("data"), errors="coerce")
+        df["valor"] = pd.to_numeric(df.get("valor"), errors="coerce")
+        df = df.dropna(subset=["data", "valor"]).sort_values("data")
+        if len(df) < 2:
+            return None
+
+        t = pd.to_datetime(target).normalize()
+        df["_d"] = pd.to_datetime(df["data"]).dt.normalize()
+        idx = df.index[df["_d"] == t]
+        if len(idx) == 0:
+            return None
+        i = int(idx[-1])
+        # pega o imediatamente anterior na série (não necessariamente D-1 calendário, mas o último disponível)
+        pos = df.index.get_loc(i)
+        if isinstance(pos, slice):
+            return None
+        if pos <= 0:
+            return None
+        v0 = float(df.iloc[pos]["valor"])
+        v1 = float(df.iloc[pos - 1]["valor"])
+        if v1 == 0:
+            return None
+        return (v0 / v1 - 1.0) * 100.0
+    except Exception:
+        return None
+
+
+def _try_load_focus_ipca_2025_2026() -> dict:
+    """Extrai do Focus (CSV offline) a mediana de IPCA para 2025/2026 e compara com a edição anterior."""
+    out: dict[str, object] = {
+        "data": None,
+        "data_prev": None,
+        "ipca_2025": None,
+        "ipca_2026": None,
+        "ipca_2025_prev": None,
+        "ipca_2026_prev": None,
+    }
+    try:
+        if not FOCUS_CACHE_FILE.exists() or FOCUS_CACHE_FILE.stat().st_size == 0:
+            return out
+        df = pd.read_csv(FOCUS_CACHE_FILE)
+        if df is None or df.empty:
+            return out
+
+        d = df.copy()
+
+        # Compatibilidade: o job salva o CSV cru (sem colunas derivadas).
+        # Deriva aqui se necessário.
+        if "Data" not in d.columns or "Mediana" not in d.columns:
+            return out
+
+        if "indicador_norm" not in d.columns:
+            if "Indicador" not in d.columns:
+                return out
+            d["indicador_norm"] = d["Indicador"].astype(str)
+
+        if "ano_ref" not in d.columns:
+            if "DataReferencia" not in d.columns:
+                return out
+            d["ano_ref"] = d["DataReferencia"].astype(str).str[:4]
+
+        d["indicador_norm"] = d["indicador_norm"].astype(str).str.strip().str.lower()
+        d["ano_ref"] = pd.to_numeric(d["ano_ref"], errors="coerce")
+        d = d[d["indicador_norm"].eq("ipca")].copy()
+        if d.empty:
+            return out
+
+        d["Data"] = pd.to_datetime(d["Data"], errors="coerce")
+        d["Mediana"] = pd.to_numeric(d["Mediana"], errors="coerce")
+        d = d.dropna(subset=["Data", "ano_ref", "Mediana"]).copy()
+        if d.empty:
+            return out
+
+        # colapsa duplicatas (nosso CSV pode vir sem baseCalculo e duplicar linhas)
+        g = d.groupby(["Data", "ano_ref"], as_index=False)["Mediana"].median()
+        datas = sorted(pd.to_datetime(g["Data"]).dropna().unique())
+        if not datas:
+            return out
+
+        last = pd.to_datetime(datas[-1])
+        prev = pd.to_datetime(datas[-2]) if len(datas) >= 2 else None
+
+        def _val(dt: pd.Timestamp, ano: int) -> Optional[float]:
+            sub = g[(g["Data"] == dt) & (g["ano_ref"] == float(ano))]
+            if sub.empty:
+                return None
+            try:
+                return float(sub.iloc[0]["Mediana"])
+            except Exception:
+                return None
+
+        out["data"] = last
+        out["data_prev"] = prev
+        out["ipca_2025"] = _val(last, 2025)
+        out["ipca_2026"] = _val(last, 2026)
+        if prev is not None:
+            out["ipca_2025_prev"] = _val(prev, 2025)
+            out["ipca_2026_prev"] = _val(prev, 2026)
+        return out
+    except Exception:
+        return out
+
+
 def _fmt_signed(v: Optional[float], digits: int = 2, suffix: str = "") -> str:
     if v is None or (isinstance(v, float) and pd.isna(v)):
         return "•"
@@ -317,6 +483,33 @@ class MorningCallDados:
     ptax_variacao_dia: Optional[float] = None
     ibov_nivel: Optional[float] = None
     ibov_var_dia: Optional[float] = None
+
+    # Brasil (complementares do bloco curto prazo — CSV-only)
+    ibov_var_mes: Optional[float] = None
+    ibov_var_ano: Optional[float] = None
+
+    ibov_data: Optional[str] = None
+    ptax_data: Optional[str] = None
+
+    di_2_anos_taxa: Optional[float] = None
+    di_2_anos_delta: Optional[float] = None  # var em p.p. no dia
+    di_2_anos_ticker: Optional[str] = None
+
+    di_5_anos_taxa: Optional[float] = None
+    di_5_anos_delta: Optional[float] = None  # var em p.p. no dia
+    di_5_anos_ticker: Optional[str] = None
+
+    pre_2_anos: Optional[float] = None
+    pre_5_anos: Optional[float] = None
+    data_curva_anbima: Optional[str] = None
+
+    # Focus (IPCA 2025/2026) — CSV-only
+    focus_data: Optional[str] = None
+    focus_data_prev: Optional[str] = None
+    focus_ipca_2025: Optional[float] = None
+    focus_ipca_2026: Optional[float] = None
+    focus_ipca_2025_prev: Optional[float] = None
+    focus_ipca_2026_prev: Optional[float] = None
     desemprego_pnad: Optional[float] = None
     desemprego_ref: Optional[str] = None
     divida_bruta_pct_pib: Optional[float] = None
@@ -460,6 +653,17 @@ def gerar_relatorio_cobertura_morning_call(
     rows.append(_row("brasil", "dados_curto_prazo_br", "ptax_variacao_dia", "câmbio (PTAX)", getattr(dados, "ptax_variacao_dia", None), "Aparece no parágrafo Brasil"))
     rows.append(_row("brasil", "dados_curto_prazo_br", "ibov_nivel", "Ibovespa", getattr(dados, "ibov_nivel", None), "Aparece no parágrafo Brasil"))
     rows.append(_row("brasil", "dados_curto_prazo_br", "ibov_var_dia", "Ibovespa", getattr(dados, "ibov_var_dia", None), "Aparece no parágrafo Brasil"))
+
+    # Complementares (pregão)
+    rows.append(_row("brasil", "dados_curto_prazo_br", "ibov_var_mes", "Ibovespa", getattr(dados, "ibov_var_mes", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "ibov_var_ano", "Ibovespa", getattr(dados, "ibov_var_ano", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "di_2_anos_taxa", "DI", getattr(dados, "di_2_anos_taxa", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "di_2_anos_delta", "DI", getattr(dados, "di_2_anos_delta", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "di_5_anos_taxa", "DI", getattr(dados, "di_5_anos_taxa", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "di_5_anos_delta", "DI", getattr(dados, "di_5_anos_delta", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "pre_2_anos", "Anbima", getattr(dados, "pre_2_anos", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "pre_5_anos", "Anbima", getattr(dados, "pre_5_anos", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
+    rows.append(_row("brasil", "dados_curto_prazo_br", "data_curva_anbima", "Anbima", getattr(dados, "data_curva_anbima", None), "Aparece no bloco 'Como foi o pregão' (se houver)"))
 
     rows.append(_row("brasil", "dados_curto_prazo_br", "selic_referencia", "Copom", getattr(dados, "selic_referencia", None), "Aparece se houver referência"))
     rows.append(_row("brasil", "dados_curto_prazo_br", "selic_data_ultima_reuniao", "decisão de política monetária", getattr(dados, "selic_data_ultima_reuniao", None), "Aparece se não houver referência da próxima reunião"))
@@ -760,6 +964,76 @@ def coletar_dados_morning_call() -> MorningCallDados:
 
         dados.ibov_nivel = getattr(curto.ativos_domesticos, "ibov_nivel", None)
         dados.ibov_var_dia = getattr(curto.ativos_domesticos, "ibov_var_dia", None)
+
+        dados.ibov_var_mes = getattr(curto.ativos_domesticos, "ibov_var_mes", None)
+        dados.ibov_var_ano = getattr(curto.ativos_domesticos, "ibov_var_ano", None)
+
+        dados.di_2_anos_taxa = getattr(curto.ativos_domesticos, "di_2_anos_taxa", None)
+        dados.di_2_anos_delta = getattr(curto.ativos_domesticos, "di_2_anos_delta", None)
+        dados.di_2_anos_ticker = getattr(curto.ativos_domesticos, "di_2_anos_ticker", None)
+
+        dados.di_5_anos_taxa = getattr(curto.ativos_domesticos, "di_5_anos_taxa", None)
+        dados.di_5_anos_delta = getattr(curto.ativos_domesticos, "di_5_anos_delta", None)
+        dados.di_5_anos_ticker = getattr(curto.ativos_domesticos, "di_5_anos_ticker", None)
+
+        dados.pre_2_anos = getattr(curto.ativos_domesticos, "pre_2_anos", None)
+        dados.pre_5_anos = getattr(curto.ativos_domesticos, "pre_5_anos", None)
+
+        try:
+            dt_curva = getattr(curto.ativos_domesticos, "data_curva_anbima", None)
+            if dt_curva is not None:
+                dados.data_curva_anbima = dt_curva.strftime("%d/%m/%Y")
+        except Exception:
+            dados.data_curva_anbima = None
+    except Exception:
+        pass
+
+    # Datas explícitas (para escrever no estilo "na segunda-feira (22)")
+    try:
+        base_dir = Path(__file__).resolve().parent
+        ibov_csv = base_dir / "data" / "curto_prazo" / "ibovespa_ipea.csv"
+        ptax_csv = base_dir / "data" / "curto_prazo" / "ptax_venda.csv"
+
+        ib_dt, ib_val = _try_load_last_from_series_csv(ibov_csv)
+        px_dt, _ = _try_load_last_from_series_csv(ptax_csv)
+
+        if ib_dt is not None:
+            dados.ibov_data = pd.to_datetime(ib_dt).strftime("%d/%m/%Y")
+            # preferir alinhar PTAX na mesma data do pregão (se houver no CSV)
+            px_val_same = _try_load_value_on_date(ptax_csv, ib_dt)
+            px_var_same = _try_load_var_pct_on_date(ptax_csv, ib_dt)
+            if px_val_same is not None:
+                dados.ptax_data = pd.to_datetime(ib_dt).strftime("%d/%m/%Y")
+                dados.ptax_fechamento = px_val_same
+                if px_var_same is not None:
+                    dados.ptax_variacao_dia = px_var_same
+            elif px_dt is not None:
+                dados.ptax_data = pd.to_datetime(px_dt).strftime("%d/%m/%Y")
+        elif px_dt is not None:
+            dados.ptax_data = pd.to_datetime(px_dt).strftime("%d/%m/%Y")
+
+        if ib_dt is not None and ib_val is not None:
+            # garante consistência do nível com o CSV (sem depender de arredondamento do loader)
+            dados.ibov_nivel = ib_val
+            v = _try_load_var_pct_on_date(ibov_csv, ib_dt)
+            if v is not None:
+                dados.ibov_var_dia = v
+    except Exception:
+        pass
+
+    # Focus (IPCA 2025/2026) — CSV-only
+    try:
+        f = _try_load_focus_ipca_2025_2026()
+        d0 = f.get("data")
+        d1 = f.get("data_prev")
+        if d0 is not None:
+            dados.focus_data = pd.to_datetime(d0).strftime("%d/%m/%Y")
+        if d1 is not None:
+            dados.focus_data_prev = pd.to_datetime(d1).strftime("%d/%m/%Y")
+        dados.focus_ipca_2025 = f.get("ipca_2025")  # type: ignore[assignment]
+        dados.focus_ipca_2026 = f.get("ipca_2026")  # type: ignore[assignment]
+        dados.focus_ipca_2025_prev = f.get("ipca_2025_prev")  # type: ignore[assignment]
+        dados.focus_ipca_2026_prev = f.get("ipca_2026_prev")  # type: ignore[assignment]
     except Exception:
         pass
 
@@ -845,36 +1119,112 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
     l0 = f"Principais Notícias desta {dia_semana_titulo}"
     l0b = data_extenso
 
+    # --- Brasil (como foi o pregão + macro, sem duplicar blocos) ---
+    l_p0 = "BRASIL"
+    # Parágrafo 1: ações + câmbio (com referência de data quando existir)
+    ref_txt = ""
+    try:
+        if d.ibov_data:
+            ref_txt = f" ({d.ibov_data})"
+        elif d.ptax_data:
+            ref_txt = f" ({d.ptax_data})"
+    except Exception:
+        ref_txt = ""
+
+    p1_parts: list[str] = []
+    if d.ibov_var_dia is not None and d.ibov_nivel is not None:
+        p1_parts.append(
+            f"O Ibovespa {_alta_baixa(d.ibov_var_dia)} {_fmt_unsigned(abs(float(d.ibov_var_dia)), 2, '%')} e fechou aos {_fmt_int_pt(d.ibov_nivel)} pontos{ref_txt}."
+        )
+    if d.ptax_fechamento is not None and d.ptax_variacao_dia is not None:
+        dt_fx = f" ({d.ptax_data})" if d.ptax_data else ""
+        p1_parts.append(
+            f"O dólar (PTAX) {_alta_baixa(d.ptax_variacao_dia)} {_fmt_unsigned(abs(float(d.ptax_variacao_dia)), 2, '%')}, cotado a R$ {_fmt_fx(d.ptax_fechamento, 4)}{dt_fx}."
+        )
+    elif d.ptax_fechamento is not None:
+        dt_fx = f" ({d.ptax_data})" if d.ptax_data else ""
+        p1_parts.append(f"O dólar (PTAX) ficou em R$ {_fmt_fx(d.ptax_fechamento, 4)}{dt_fx}.")
+
+    # Parágrafo 2: juros/curva (apenas descrição; sem explicação causal)
+    p2_parts: list[str] = []
+    di_parts: list[str] = []
+    if d.di_2_anos_taxa is not None:
+        label = d.di_2_anos_ticker or "DI ~2 anos"
+        if d.di_2_anos_delta is not None:
+            di_parts.append(f"{label} em {_fmt_unsigned(d.di_2_anos_taxa, 2, '%')} ({_fmt_signed(d.di_2_anos_delta, 2, ' p.p.')} no dia)")
+        else:
+            di_parts.append(f"{label} em {_fmt_unsigned(d.di_2_anos_taxa, 2, '%')}")
+    if d.di_5_anos_taxa is not None:
+        label = d.di_5_anos_ticker or "DI ~5 anos"
+        if d.di_5_anos_delta is not None:
+            di_parts.append(f"{label} em {_fmt_unsigned(d.di_5_anos_taxa, 2, '%')} ({_fmt_signed(d.di_5_anos_delta, 2, ' p.p.')} no dia)")
+        else:
+            di_parts.append(f"{label} em {_fmt_unsigned(d.di_5_anos_taxa, 2, '%')}")
+
+    if di_parts:
+        p2_parts.append("Na curva de juros, " + "; ".join(di_parts) + ".")
+
+    if d.pre_2_anos is not None or d.pre_5_anos is not None:
+        p2 = f"{_fmt_unsigned(d.pre_2_anos, 2, '%')}" if d.pre_2_anos is not None else "•"
+        p5 = f"{_fmt_unsigned(d.pre_5_anos, 2, '%')}" if d.pre_5_anos is not None else "•"
+        base = f" (base {d.data_curva_anbima})" if d.data_curva_anbima else ""
+        p2_parts.append(f"Na curva pré (ANBIMA), 2 anos em {p2} e 5 anos em {p5}{base}.")
+
+    # Parágrafo 3: Focus (se existir)
+    p3 = ""
+    if d.focus_data and (d.focus_ipca_2025 is not None or d.focus_ipca_2026 is not None):
+        itens: list[str] = []
+        if d.focus_ipca_2025 is not None:
+            if d.focus_ipca_2025_prev is not None:
+                itens.append(
+                    f"IPCA 2025 em {_fmt_unsigned(d.focus_ipca_2025, 2, '%')} (vs {_fmt_unsigned(d.focus_ipca_2025_prev, 2, '%')} no relatório anterior)"
+                )
+            else:
+                itens.append(f"IPCA 2025 em {_fmt_unsigned(d.focus_ipca_2025, 2, '%')}")
+        if d.focus_ipca_2026 is not None:
+            if d.focus_ipca_2026_prev is not None:
+                itens.append(
+                    f"IPCA 2026 em {_fmt_unsigned(d.focus_ipca_2026, 2, '%')} (vs {_fmt_unsigned(d.focus_ipca_2026_prev, 2, '%')} no relatório anterior)"
+                )
+            else:
+                itens.append(f"IPCA 2026 em {_fmt_unsigned(d.focus_ipca_2026, 2, '%')}")
+        if itens:
+            p3 = f"No Boletim Focus ({d.focus_data}), a mediana apontou " + " e ".join(itens) + "."
+
+    l_p1 = " ".join([x.strip() for x in p1_parts if x.strip()]) if p1_parts else _frase_indisponivel("mercados no Brasil")
+    l_p2 = " ".join([x.strip() for x in p2_parts if x.strip()])
+    l_p3 = p3
+
     # --- Ásia ---
     l1h = titulo_asia
     l1 = f"As bolsas da Ásia fecharam {descricao_direcao_asia} nesta {dia_semana}, {frase_contexto_asia}."
 
     if d.var_nikkei is not None and d.nivel_nikkei is not None and d.var_kospi is not None and d.nivel_kospi is not None:
         l2 = (
-            f"O índice japonês Nikkei {_alta_baixa(d.var_nikkei)} {_fmt_unsigned(d.var_nikkei, 2, '%')}, a {_fmt_unsigned(d.nivel_nikkei, 2)} pontos, "
-            f"enquanto o sul-coreano Kospi {_alta_baixa(d.var_kospi)} {_fmt_unsigned(d.var_kospi, 2, '%')}, a {_fmt_unsigned(d.nivel_kospi, 2)} pontos."
+            f"O índice japonês Nikkei {_alta_baixa(d.var_nikkei)} {_fmt_unsigned(abs(float(d.var_nikkei)), 2, '%')}, a {_fmt_unsigned(d.nivel_nikkei, 2)} pontos, "
+            f"enquanto o sul-coreano Kospi {_alta_baixa(d.var_kospi)} {_fmt_unsigned(abs(float(d.var_kospi)), 2, '%')}, a {_fmt_unsigned(d.nivel_kospi, 2)} pontos."
         )
     else:
         l2 = _frase_indisponivel("Nikkei e Kospi")
 
     if d.var_hang_seng is not None and d.nivel_hang_seng is not None and d.var_taiex is not None and d.nivel_taiex is not None:
         l3 = (
-            f"Em Hong Kong, o Hang Seng {_alta_baixa(d.var_hang_seng)} {_fmt_unsigned(d.var_hang_seng, 2, '%')}, a {_fmt_unsigned(d.nivel_hang_seng, 2)} pontos, "
-            f"e em Taiwan o Taiex {_alta_baixa(d.var_taiex)} {_fmt_unsigned(d.var_taiex, 2, '%')}, a {_fmt_unsigned(d.nivel_taiex, 2)} pontos."
+            f"Em Hong Kong, o Hang Seng {_alta_baixa(d.var_hang_seng)} {_fmt_unsigned(abs(float(d.var_hang_seng)), 2, '%')}, a {_fmt_unsigned(d.nivel_hang_seng, 2)} pontos, "
+            f"e em Taiwan o Taiex {_alta_baixa(d.var_taiex)} {_fmt_unsigned(abs(float(d.var_taiex)), 2, '%')}, a {_fmt_unsigned(d.nivel_taiex, 2)} pontos."
         )
     else:
         l3 = _frase_indisponivel("Hang Seng e Taiex")
 
     if d.var_xangai is not None and d.nivel_xangai is not None:
         l4 = (
-            f"Na China continental, o Xangai Composto {_alta_baixa(d.var_xangai)} {_fmt_unsigned(d.var_xangai, 2, '%')}, a {_fmt_unsigned(d.nivel_xangai, 2)} pontos."
+            f"Na China continental, o Xangai Composto {_alta_baixa(d.var_xangai)} {_fmt_unsigned(abs(float(d.var_xangai)), 2, '%')}, a {_fmt_unsigned(d.nivel_xangai, 2)} pontos."
         )
     else:
         l4 = _frase_indisponivel("Xangai")
 
     if d.var_asx is not None and d.nivel_asx is not None:
         l5 = (
-            f"Na Oceania, o All Ordinaries, de Sydney, {_alta_baixa(d.var_asx)} {_fmt_unsigned(d.var_asx, 2, '%')}, a {_fmt_unsigned(d.nivel_asx, 2)} pontos."
+            f"Na Oceania, o All Ordinaries, de Sydney, {_alta_baixa(d.var_asx)} {_fmt_unsigned(abs(float(d.var_asx)), 2, '%')}, a {_fmt_unsigned(d.nivel_asx, 2)} pontos."
         )
     else:
         l5 = _frase_indisponivel("All Ordinaries")
@@ -919,47 +1269,6 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
         l12c = ""
         l12d = ""
     bloco_macro_eua_texto_corrido = _frase_sentimento(descricao_direcao_futuros)
-
-    # --- Brasil ---
-    l13 = "BRASIL"
-
-    # resumo_brasil_macro: texto curto e coeso
-    partes_br = []
-    if d.selic_meta is not None:
-        partes_br.append(f"Selic em {_fmt_unsigned(d.selic_meta, 2, '%')}")
-    if d.ptax_fechamento is not None:
-        if d.ptax_variacao_dia is not None:
-            partes_br.append(
-                f"câmbio (PTAX) a R$ {_fmt_unsigned(d.ptax_fechamento, 2)} ({_fmt_signed(d.ptax_variacao_dia, 2, '%')} no dia)"
-            )
-        else:
-            partes_br.append(f"câmbio (PTAX) a R$ {_fmt_unsigned(d.ptax_fechamento, 2)}")
-    if d.ibov_nivel is not None and d.ibov_var_dia is not None:
-        partes_br.append(f"Ibovespa a {float(d.ibov_nivel):.0f} pontos ({_fmt_signed(d.ibov_var_dia, 2, '%')} no dia)")
-
-    if partes_br:
-        resumo_brasil_macro = "; ".join(partes_br) + "."
-    else:
-        resumo_brasil_macro = "os ativos domésticos operam sem referência consolidada."
-
-    # Interpretação curta do mix bolsa/câmbio (quando houver)
-    gancho_br = ""
-    if d.ibov_var_dia is not None and d.ptax_variacao_dia is not None:
-        try:
-            ib = float(d.ibov_var_dia)
-            fx = float(d.ptax_variacao_dia)
-            if ib > 0 and fx < 0:
-                gancho_br = " O dia teve leitura mais positiva: bolsa subiu e o real se valorizou."
-            elif ib < 0 and fx > 0:
-                gancho_br = " O dia teve viés defensivo: bolsa caiu e o real perdeu valor."
-            elif ib > 0:
-                gancho_br = " A bolsa avançou, enquanto o câmbio trouxe menos alívio."
-            elif ib < 0:
-                gancho_br = " A bolsa recuou, com cautela nos ativos domésticos."
-        except Exception:
-            gancho_br = ""
-
-    l14 = f"No Brasil, {resumo_brasil_macro}{gancho_br}"
 
     if d.selic_referencia:
         frase_sobre_bc_ou_copom = f"No radar, a próxima reunião do Copom está marcada para {d.selic_referencia}."
@@ -1121,6 +1430,11 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
         l0,
         l0b,
         "",
+        l_p0,
+        l_p1,
+        l_p2,
+        l_p3,
+        "",
         l1h,
         l1,
         l2,
@@ -1139,8 +1453,6 @@ def gerar_morning_call(dados: MorningCallDados | Dict[str, Any]) -> str:
         l12c,
         l12d,
         bloco_macro_eua_texto_corrido,
-        l13,
-        l14,
         frase_sobre_bc_ou_copom,
         frase_sobre_inflacao_ou_ipca,
         frase_sobre_atividade_ou_emprego,

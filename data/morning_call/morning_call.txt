@@ -1,28 +1,30 @@
-Principais Notícias desta Terça-feira
-23 de dezembro de 2025
+Principais Notícias desta Quarta-feira
+24 de dezembro de 2025
+BRASIL
+O Ibovespa caiu 0,21% e fechou aos 158.142 pontos (22/12/2025). O dólar (PTAX) subiu 0,42%, cotado a R$ 5,5383 (22/12/2025).
+Na curva de juros, DI1J27 em 13,62% (+0,00 p.p. no dia); DI1N29 em 13,39% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,30% e 5 anos em 13,83% (base 23/12/2025).
+No Boletim Focus (19/12/2025), a mediana apontou IPCA 2025 em 4,32% (vs 4,34% no relatório anterior) e IPCA 2026 em 4,07% (vs 4,06% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,02%, a 50412,87 pontos, enquanto o sul-coreano Kospi subiu 0,28%, a 4117,32 pontos.
-Em Hong Kong, o Hang Seng caiu -0,11%, a 25774,14 pontos, e em Taiwan o Taiex subiu 0,57%, a 28310,47 pontos.
-Na China continental, o Xangai Composto subiu 0,07%, a 3919,98 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 1,06%, a 9096,20 pontos.
+As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei subiu 0,14%, a 50481,42 pontos, enquanto o sul-coreano Kospi subiu 0,11%, a 4121,81 pontos.
+Em Hong Kong, o Hang Seng subiu 0,19%, a 25824,30 pontos, e em Taiwan o Taiex subiu 0,16%, a 28354,95 pontos.
+Na China continental, o Xangai Composto subiu 0,07%, a 3922,66 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,35%, a 9064,80 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,17% (a 58,00)
-DAX (Alemanha): +0,22%
+DAX (Alemanha): +0,23%
 FTSE 100 (Reino Unido): +0,24%
 CAC 40 (França): -0,21%
 FTSE MIB (Itália): +0,03%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,30%
-S&P 500 Futuro: -0,24%
-Nasdaq Futuro: -0,35%
+Dow Jones Futuro: -0,02%
+S&P 500 Futuro: -0,06%
+Nasdaq Futuro: -0,11%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
-BRASIL
-No Brasil, Selic em 15,00%; câmbio (PTAX) a R$ 5,54 (+0,42% no dia); Ibovespa a 158142 pontos (-0,21% no dia). O dia teve viés defensivo: bolsa caiu e o real perdeu valor.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ OUT/2025).
@@ -30,17 +32,18 @@ No fiscal, a dívida bruta do governo geral estava em 78,4% do PIB (10/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +1,13%, a US$ 4493,41 por onça
+Ouro, -0,02%, a US$ 4483,44 por onça
 Petróleo em queda
 Petróleo WTI, -1,11%, a US$ 56,97 o barril
 Petróleo Brent, -0,90%, a US$ 61,55 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1786 dólar(es), a libra a 1,3494 dólar(es), o iene a 156,22 ienes por dólar e o yuan a 7,0195 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,48%, os de 5 anos em 3,70%, os de 10 anos em 4,16% e os de 30 anos em 4,82%.
+O euro era negociado a 1,1793 dólar(es), a libra a 1,3523 dólar(es), o iene a 155,80 ienes por dólar e o yuan a 7,0184 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,44%, os de 5 anos em 3,71%, os de 10 anos em 4,17% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-23/12 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-23/12 [BR] Índice Nacional de Preços ao Consumidor Amplo Especial (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-especial.html)
 27/12 [CN] China: lucros industriais (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202412/t20241231_1958129.html)
+29/12 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 30/12 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
+31/12 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
+31/12 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202412/t20241231_1958129.html)
