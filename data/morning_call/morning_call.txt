@@ -14,14 +14,14 @@ BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,36% (a 58,21)
 DAX (Alemanha): +0,23%
-FTSE 100 (Reino Unido): -0,21%
-CAC 40 (França): +0,16%
+FTSE 100 (Reino Unido): -0,19%
+CAC 40 (França): -0,00%
 FTSE MIB (Itália): +0,03%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,06%
+Dow Jones Futuro: -0,10%
 S&P 500 Futuro: -0,08%
 Nasdaq Futuro: -0,13%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,4% do PIB (10/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,22%, a US$ 4494,15 por onça
+Ouro, -0,28%, a US$ 4471,57 por onça
 Petróleo em queda
 Petróleo WTI, -1,11%, a US$ 56,97 o barril
 Petróleo Brent, -0,90%, a US$ 61,55 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1791 dólar(es), a libra a 1,3511 dólar(es), o iene a 155,92 ienes por dólar e o yuan a 7,0039 yuans por dólar.
+O euro era negociado a 1,1781 dólar(es), a libra a 1,3502 dólar(es), o iene a 155,76 ienes por dólar e o yuan a 7,0039 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,44%, os de 5 anos em 3,71%, os de 10 anos em 4,17% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)

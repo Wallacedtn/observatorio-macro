@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 
 import pandas as pd
 import requests
+from bs4 import BeautifulSoup
 from PIL import Image
 try:
     import feedparser  # type: ignore
@@ -60,6 +61,80 @@ OECD_NEWSROOM_URL = f"{OECD_BASE}/en/about/newsroom.html"
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+
+
+def _extract_main_text_from_html(html_text: str) -> str:
+    """Extrai texto principal (aprox.) de um HTML.
+
+    Observação: é uma heurística leve (sem dependências pesadas). O objetivo é
+    evitar que o call semanal use um 'recorte' incompleto do RSS.
+    """
+
+    s = str(html_text or "").strip()
+    if not s:
+        return ""
+
+    try:
+        soup = BeautifulSoup(s, "lxml")
+    except Exception:
+        try:
+            soup = BeautifulSoup(s, "html.parser")
+        except Exception:
+            return ""
+
+    for tag in soup(["script", "style", "noscript", "header", "footer", "nav", "aside"]):
+        try:
+            tag.decompose()
+        except Exception:
+            pass
+
+    container = soup.find("article") or soup.find("main") or soup.body or soup
+
+    paras: list[str] = []
+    for p in container.find_all("p"):
+        try:
+            txt = p.get_text(" ", strip=True)
+        except Exception:
+            continue
+
+        txt = html.unescape(str(txt or "").strip())
+        txt = _WS_RE.sub(" ", txt).strip()
+
+        if len(txt) < 40:
+            continue
+
+        # filtros simples de boilerplate
+        if re.search(r"\b(cookies?|privacidade|assine|newsletter|compartilhe|siga|publicidade)\b", txt, flags=re.IGNORECASE):
+            continue
+        if re.search(r"\bleia\s+tamb[eé]m\b", txt, flags=re.IGNORECASE):
+            continue
+
+        paras.append(txt)
+
+    # Se não encontrou parágrafos, tenta fallback com texto bruto.
+    if not paras:
+        try:
+            raw = soup.get_text(" ", strip=True)
+            raw = html.unescape(str(raw or ""))
+            raw = _WS_RE.sub(" ", raw).strip()
+            return raw
+        except Exception:
+            return ""
+
+    return "\n".join(paras).strip()
+
+
+def _fetch_article_full_text(url: str, timeout: int = 25, max_attempts: int = 2) -> str:
+    """Baixa HTML de um link e extrai texto principal.
+
+    Usado apenas no job (ALLOW_NETWORK=True). No runtime Streamlit é CSV-only.
+    """
+
+    try:
+        html_text = _fetch_html_text(url, timeout=timeout, max_attempts=max_attempts)
+    except Exception:
+        return ""
+    return _extract_main_text_from_html(html_text)
 
 
 _MONTHS_EN = {
@@ -1288,6 +1363,10 @@ def atualizar_noticias_multifonte_csv(
     max_imagens: int = 40,
     somente_economia: bool = True,
     min_score_economia: int = 1,
+    baixar_conteudo: bool = True,
+    max_conteudo_items: int = 90,
+    conteudo_max_chars: int = 15000,
+    conteudo_lookback_days: int = 45,
 ) -> pd.DataFrame:
     """Atualiza o CSV offline de notícias com múltiplas fontes (Brasil + Global).
 
@@ -1447,6 +1526,7 @@ def atualizar_noticias_multifonte_csv(
                 "data",
                 "titulo",
                 "resumo",
+                "conteudo",
                 "link",
                 "imagem_url",
                 "imagem_local",
@@ -1454,8 +1534,14 @@ def atualizar_noticias_multifonte_csv(
                 "escopo",
                 "rss_url",
                 "atualizado_em",
+                "conteudo_atualizado_em",
             ]
         )
+    else:
+        if "conteudo" not in df.columns:
+            df["conteudo"] = ""
+        if "conteudo_atualizado_em" not in df.columns:
+            df["conteudo_atualizado_em"] = pd.NaT
 
     # normaliza datas (inclui fallback por link quando o feed não fornece pubDate/updated)
     # Importante: primeiro remove qualquer timezone por item.
@@ -1522,6 +1608,78 @@ def atualizar_noticias_multifonte_csv(
                 if mask.any():
                     filled = cur_link.map(old_map).fillna("")
                     df.loc[mask, "imagem_local"] = filled[mask]
+    except Exception:
+        pass
+
+    # Preserva texto completo já coletado (por link) e baixa conteúdo faltante.
+    # Isso mantém o runtime CSV-only: o Call Semanal nunca precisa abrir link.
+    try:
+        if (not df.empty) and ("link" in df.columns):
+            if "conteudo" not in df.columns:
+                df["conteudo"] = ""
+            if "conteudo_atualizado_em" not in df.columns:
+                df["conteudo_atualizado_em"] = pd.NaT
+
+            # Preserva conteúdo de execuções anteriores
+            old_map: dict[str, str] = {}
+            old_ts: dict[str, Any] = {}
+            if NOTICIAS_CSV.exists() and NOTICIAS_CSV.stat().st_size > 0:
+                try:
+                    old = pd.read_csv(NOTICIAS_CSV)
+                    if "link" in old.columns and "conteudo" in old.columns:
+                        old["link"] = old["link"].astype(str).str.strip()
+                        old["conteudo"] = old["conteudo"].fillna("").astype(str)
+                        if "conteudo_atualizado_em" in old.columns:
+                            old["conteudo_atualizado_em"] = pd.to_datetime(old["conteudo_atualizado_em"], errors="coerce")
+                        for _, r in old.iterrows():
+                            lk = str(r.get("link") or "").strip()
+                            ct = str(r.get("conteudo") or "").strip()
+                            if not lk or not ct:
+                                continue
+                            old_map[lk] = ct
+                            old_ts[lk] = r.get("conteudo_atualizado_em")
+                except Exception:
+                    old_map = {}
+                    old_ts = {}
+
+            if old_map:
+                cur_link = df["link"].astype(str).str.strip()
+                cur_cont = df["conteudo"].fillna("").astype(str)
+                mask = cur_cont.eq("") & cur_link.ne("")
+                if mask.any():
+                    filled = cur_link.map(old_map).fillna("")
+                    df.loc[mask, "conteudo"] = filled[mask]
+                    if old_ts:
+                        df.loc[mask, "conteudo_atualizado_em"] = cur_link.map(old_ts)
+
+            # Baixa conteúdo apenas para itens recentes e ainda sem conteúdo
+            if baixar_conteudo:
+                now = pd.Timestamp(datetime.now())
+                lb = now - pd.Timedelta(days=max(int(conteudo_lookback_days), 1))
+
+                df["conteudo"] = df["conteudo"].fillna("").astype(str)
+                df["link"] = df["link"].fillna("").astype(str).str.strip()
+
+                cand = df[(df["conteudo"].str.strip() == "") & (df["link"].str.startswith("http"))].copy()
+                if "data" in cand.columns:
+                    dts = pd.to_datetime(cand["data"], errors="coerce")
+                    cand = cand[dts.notna()].copy()
+                    cand = cand[dts >= lb].copy()
+
+                cand = cand.sort_values(["data"], ascending=[False]).head(max(int(max_conteudo_items), 0))
+
+                for idx, row in cand.iterrows():
+                    url = str(row.get("link") or "").strip()
+                    if not url:
+                        continue
+                    txt = _fetch_article_full_text(url, timeout=25, max_attempts=2)
+                    txt = str(txt or "").strip()
+                    if not txt:
+                        continue
+                    if len(txt) > int(conteudo_max_chars):
+                        txt = txt[: int(conteudo_max_chars)].rstrip() + "…"
+                    df.at[idx, "conteudo"] = txt
+                    df.at[idx, "conteudo_atualizado_em"] = now
     except Exception:
         pass
 
@@ -1688,6 +1846,7 @@ def carregar_noticias_csv() -> pd.DataFrame:
         "data",
         "titulo",
         "resumo",
+        "conteudo",
         "link",
         "imagem_url",
         "imagem_local",
@@ -1695,6 +1854,7 @@ def carregar_noticias_csv() -> pd.DataFrame:
         "escopo",
         "rss_url",
         "atualizado_em",
+        "conteudo_atualizado_em",
     ]
 
     if not NOTICIAS_CSV.exists() or NOTICIAS_CSV.stat().st_size == 0:
@@ -1708,6 +1868,85 @@ def carregar_noticias_csv() -> pd.DataFrame:
 
     df["data"] = pd.to_datetime(df["data"], errors="coerce")
     df["atualizado_em"] = pd.to_datetime(df["atualizado_em"], errors="coerce")
+    if "conteudo_atualizado_em" in df.columns:
+        df["conteudo_atualizado_em"] = pd.to_datetime(df["conteudo_atualizado_em"], errors="coerce")
 
     df = df.sort_values(["data", "titulo"], ascending=[False, True], na_position="last").reset_index(drop=True)
     return df[cols]
+
+
+def enriquecer_conteudo_noticias_para_links(
+    links: list[str],
+    conteudo_max_chars: int = 15000,
+    timeout: int = 25,
+    max_attempts: int = 2,
+) -> int:
+    """Baixa e persiste texto completo (conteudo) para links específicos.
+
+    Uso típico: job que gera o Call Semanal prioriza exatamente as notícias
+    selecionadas, garantindo que o resumo seja informativo no modo offline.
+    """
+
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Rode com TESOURO_ALLOW_NETWORK=1 para enriquecer conteúdo das notícias."
+        )
+
+    lk = [str(x or "").strip() for x in (links or []) if str(x or "").strip()]
+    lk = [x for x in lk if x.lower().startswith("http")]
+    if not lk:
+        return 0
+
+    if not NOTICIAS_CSV.exists() or NOTICIAS_CSV.stat().st_size == 0:
+        return 0
+
+    try:
+        df = pd.read_csv(NOTICIAS_CSV)
+    except Exception:
+        return 0
+    if df is None or df.empty or "link" not in df.columns:
+        return 0
+
+    if "conteudo" not in df.columns:
+        df["conteudo"] = ""
+    if "conteudo_atualizado_em" not in df.columns:
+        df["conteudo_atualizado_em"] = pd.NaT
+
+    df["link"] = df["link"].fillna("").astype(str).str.strip()
+    df["conteudo"] = df["conteudo"].fillna("").astype(str)
+
+    now = pd.Timestamp(datetime.now())
+    updated = 0
+
+    for url in lk:
+        try:
+            m = df["link"].eq(url)
+            if not m.any():
+                continue
+
+            # Só baixa se ainda não há conteúdo
+            has = df.loc[m, "conteudo"].astype(str).str.strip().ne("")
+            if has.any():
+                continue
+
+            txt = _fetch_article_full_text(url, timeout=timeout, max_attempts=max_attempts)
+            txt = str(txt or "").strip()
+            if not txt:
+                continue
+            if len(txt) > int(conteudo_max_chars):
+                txt = txt[: int(conteudo_max_chars)].rstrip() + "…"
+
+            df.loc[m, "conteudo"] = txt
+            df.loc[m, "conteudo_atualizado_em"] = now
+            updated += int(m.sum())
+        except Exception:
+            continue
+
+    if updated > 0:
+        try:
+            NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
+            df.to_csv(NOTICIAS_CSV, index=False)
+        except Exception:
+            pass
+
+    return int(updated)

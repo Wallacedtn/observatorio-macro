@@ -212,6 +212,9 @@ def main() -> None:
             max_items_por_fonte=80,
             baixar_imagens=True,
             max_imagens=120,
+            baixar_conteudo=True,
+            max_conteudo_items=150,
+            conteudo_lookback_days=45,
         )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
     except Exception as e:
