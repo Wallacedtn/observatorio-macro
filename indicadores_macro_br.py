@@ -14,7 +14,6 @@ from dateutil.relativedelta import relativedelta
 import streamlit as st
 
 from weekly_call import coletar_dados_weekly_call, gerar_weekly_call
-from morning_call import coletar_dados_morning_call, gerar_morning_call
 from typing import Optional, Dict, List, Tuple
 from functools import lru_cache
 from pathlib import Path
@@ -29,8 +28,6 @@ import json
 
 from config import (
     ALLOW_NETWORK,
-    MORNING_CALL_STATUS_JSON,
-    MORNING_CALL_TXT,
     DATA_NOTICIAS_IMG_DIR,
     AGENDA_RELEASES_CSV,
     AGENDA_RELEASES_STATUS_JSON,
@@ -7110,13 +7107,12 @@ def main():
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(
         [
             "📊 Termômetros de Mercado",
             "🏭 Atividade Real",
             "📈 Expectativas",
             "📰 Notícias",
-            "Morning Call",
             "Call Semanal",
         ]
     )
@@ -7176,56 +7172,6 @@ def main():
         return "\n".join(out)
 
     with tab5:
-        with st.container():
-            st.subheader("Morning Call")
-
-            # Status do Morning Call (gerado no job; CSV-only/offline-first no runtime)
-            try:
-                if MORNING_CALL_STATUS_JSON.exists() and MORNING_CALL_STATUS_JSON.stat().st_size > 0:
-                    payload = json.loads(MORNING_CALL_STATUS_JSON.read_text(encoding="utf-8"))
-                    ok = bool(payload.get("ok"))
-                    gerado_em = payload.get("gerado_em")
-                    missing_required = payload.get("missing_required") or []
-
-                    def _fmt_dt_ts(v) -> str:
-                        if not v:
-                            return "-"
-                        try:
-                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
-                        except Exception:
-                            return str(v)
-
-                    msg = f"Status (job): {'OK' if ok else 'ATENÇÃO'} | gerado {_fmt_dt_ts(gerado_em)}"
-                    if ok:
-                        st.caption(msg)
-                    else:
-                        st.warning(msg)
-                        if missing_required:
-                            st.caption("Faltando (essencial): " + ", ".join([str(x) for x in missing_required][:20]))
-            except Exception:
-                pass
-
-            # Texto (preferir TXT do job; fallback: gera a partir dos CSVs locais)
-            try:
-                texto_call = None
-                try:
-                    if MORNING_CALL_TXT.exists() and MORNING_CALL_TXT.stat().st_size > 0:
-                        texto_call = MORNING_CALL_TXT.read_text(encoding="utf-8")
-                except Exception:
-                    texto_call = None
-
-                if not texto_call:
-                    dados = coletar_dados_morning_call()
-                    texto_call = gerar_morning_call(dados)
-            except Exception:
-                texto_call = (
-                    "Não foi possível gerar o Morning Call no momento. "
-                    "Verifique se os CSVs do projeto estão atualizados e tente novamente."
-                )
-
-            st.markdown(_call_to_html(texto_call), unsafe_allow_html=True)
-
-    with tab6:
         with st.container():
             st.subheader("Call Semanal – Termômetro Macro BR")
 

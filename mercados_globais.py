@@ -53,6 +53,38 @@ def _download_csv_to_df(url: str) -> pd.DataFrame:
     return pd.read_csv(StringIO(txt))
 
 
+def _stooq_history(symbol: str, tail_rows: int = 90) -> pd.DataFrame:
+    """Baixa histórico diário do Stooq e retorna DF com colunas: data, close.
+
+    Usado para backfill quando o CSV local ainda não tem histórico suficiente.
+    """
+    sym = str(symbol or "").strip().lower()
+    if not sym:
+        return pd.DataFrame(columns=["data", "close"])
+
+    url = f"https://stooq.com/q/d/l/?s={sym}&i=d"
+    try:
+        df = _download_csv_to_df(url)
+    except Exception:
+        return pd.DataFrame(columns=["data", "close"])
+
+    if df is None or df.empty or ("Date" not in df.columns) or ("Close" not in df.columns):
+        return pd.DataFrame(columns=["data", "close"])
+
+    df = df[["Date", "Close"]].copy()
+    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+    df["Close"] = pd.to_numeric(df["Close"], errors="coerce")
+    df = df.dropna(subset=["Date", "Close"]).sort_values("Date")
+    if df.empty:
+        return pd.DataFrame(columns=["data", "close"])
+
+    if tail_rows is not None and int(tail_rows) > 0:
+        df = df.tail(int(tail_rows))
+
+    out = df.rename(columns={"Date": "data", "Close": "close"}).reset_index(drop=True)
+    return out
+
+
 def _stooq_daily(symbol: str) -> Optional[_Quote]:
     """Baixa OHLC diário do Stooq e retorna último close + variação vs dia anterior.
 
@@ -336,6 +368,49 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
             df_old = pd.DataFrame()
     else:
         df_old = pd.DataFrame()
+
+    # Backfill do OURO (XAUUSD): se o CSV ainda está "novo" e não cobre uma semana útil,
+    # puxamos um histórico curto do Stooq e preenchemos apenas as colunas do ouro.
+    try:
+        if df_old is not None and not df_old.empty and "data" in df_old.columns:
+            n_dates = int(df_old["data"].dropna().nunique())
+        else:
+            n_dates = 0
+    except Exception:
+        n_dates = 0
+
+    try:
+        if n_dates < 10:
+            gold_hist = _stooq_history("xauusd", tail_rows=120)
+            if gold_hist is not None and not gold_hist.empty:
+                gold_hist["data"] = pd.to_datetime(gold_hist["data"], errors="coerce")
+                gold_hist = gold_hist.dropna(subset=["data", "close"]).sort_values("data")
+                gold_hist["ouro_usd"] = gold_hist["close"].astype(float)
+                gold_hist["ouro_var_pct"] = gold_hist["ouro_usd"].pct_change() * 100.0
+                gold_hist = gold_hist[["data", "ouro_usd", "ouro_var_pct"]]
+
+                if df_old is None or df_old.empty:
+                    df_old = gold_hist.copy()
+                else:
+                    # Atualiza somente colunas do ouro (sem sobrescrever outras colunas existentes)
+                    base = df_old.copy()
+                    base["data"] = pd.to_datetime(base.get("data"), errors="coerce")
+                    base = base.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last")
+                    base = base.set_index("data")
+
+                    gh = gold_hist.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last").set_index("data")
+                    # Expande para incluir datas do histórico (senão o combine_first não cria novas linhas)
+                    base = base.reindex(base.index.union(gh.index)).sort_index()
+                    for col in ["ouro_usd", "ouro_var_pct"]:
+                        if col in gh.columns:
+                            if col not in base.columns:
+                                base[col] = gh[col]
+                            else:
+                                base[col] = base[col].combine_first(gh[col])
+                    df_old = base.reset_index()
+    except Exception:
+        # Backfill é best-effort; não quebra o job.
+        pass
 
     df_new = df_new.drop(columns=[c for c in drop_cols if c in df_new.columns], errors="ignore")
 

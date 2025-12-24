@@ -109,7 +109,16 @@ def _safe_read_csv(path: Path, **kwargs) -> pd.DataFrame:
     try:
         if not path.exists() or path.stat().st_size == 0:
             return pd.DataFrame()
-        return pd.read_csv(path, **kwargs)
+        # Preferência: UTF-8 (arquivos gerados pelo job). Fallbacks ajudam em Windows.
+        try:
+            return pd.read_csv(path, encoding="utf-8", **kwargs)
+        except Exception:
+            pass
+        try:
+            return pd.read_csv(path, encoding="utf-8-sig", **kwargs)
+        except Exception:
+            pass
+        return pd.read_csv(path, encoding="latin1", **kwargs)
     except Exception:
         return pd.DataFrame()
 
