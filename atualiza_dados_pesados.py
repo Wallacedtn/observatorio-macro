@@ -44,6 +44,7 @@ from morning_call import (
 )
 
 from weekly_call import atualizar_weekly_call_cache
+from itau_bba_cenario_brasil import atualizar_itau_bba_cenario_brasil
 
 
 
@@ -287,6 +288,14 @@ def main() -> None:
             print(f"    ✔ Call Semanal ok ({out_path}).")
     except Exception as e:
         print(f"    ❌ Erro ao gerar Call Semanal: {e}")
+
+    # 19) Itaú BBA — Cenário Brasil (PDF + resumo offline)
+    try:
+        print("[19/19] Atualizando Itaú BBA — Cenário Brasil (PDF + resumo)...")
+        out_path = atualizar_itau_bba_cenario_brasil()
+        print(f"    ✔ Itaú BBA Cenário Brasil ok ({out_path}).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Itaú BBA Cenário Brasil: {e}")
 
 
 

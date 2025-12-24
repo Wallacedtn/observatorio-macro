@@ -74,6 +74,15 @@ DATA_WEEKLY_CALL_DIR = DATA_DIR / "weekly_call"
 WEEKLY_CALL_TXT = DATA_WEEKLY_CALL_DIR / "weekly_call.txt"
 WEEKLY_CALL_STATUS_JSON = DATA_WEEKLY_CALL_DIR / "status_weekly_call.json"
 
+# Itaú BBA — Cenário Brasil (PDF + resumo offline; alimentado pelo job)
+DATA_ITAU_BBA_DIR = DATA_DIR / "itau_bba"
+ITAU_BBA_BRASIL_URL = "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil"
+ITAU_BBA_CENARIO_BR_DIR = DATA_ITAU_BBA_DIR / "cenario_brasil"
+ITAU_BBA_CENARIO_BR_LATEST_PDF = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_latest.pdf"
+ITAU_BBA_CENARIO_BR_RESUMO_TXT = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_resumo.txt"
+ITAU_BBA_CENARIO_BR_TEXTO_TXT = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_texto_extraido.txt"
+ITAU_BBA_CENARIO_BR_META_JSON = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_meta.json"
+
 # Agenda macro (calendário de divulgações / eventos) — CSV offline, alimentado pelo job
 DATA_AGENDA_DIR = DATA_DIR / "agenda"
 AGENDA_RELEASES_CSV = DATA_AGENDA_DIR / "agenda_releases.csv"

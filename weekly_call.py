@@ -5,9 +5,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
+import math
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+from collections import Counter
 
 import pandas as pd
 import re
@@ -47,6 +49,9 @@ class WeeklyCallDados:
     noticias_focus: List[Dict[str, Any]]
     destaque_br: Optional[Dict[str, Any]]
     destaque_global: Optional[Dict[str, Any]]
+
+    # base completa de notícias filtrada na semana (para resumo macro por clustering)
+    noticias_semana: List[Dict[str, Any]]
 
     agenda_semana: List[Dict[str, Any]]
 
@@ -336,6 +341,52 @@ _STOPWORDS_PT = {
 }
 
 
+# Frases com "moral da história"/recomendação (migração de investimentos) ou
+# causalidade simplista ("levou a") tendem a soar opinativas. Como o objetivo
+# é um resumo macro semanal factual, evitamos esse tipo de recorte.
+_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES: List[str] = [
+    r"\bmigra\w+\b",
+    r"\brenda\s+fixa\b",
+    r"\bmercado\s+de\s+a[cç][oõ]es\b",
+    r"\binvestiment\w+\b",
+    r"\bincentiv\w+\b",
+    r"\bestimul\w+\b",
+    r"\breflete\b",
+    r"\bpor\s+causa\b",
+    r"\bpor\s+conta\b",
+    r"\bdevido\s+a\b",
+    r"\bpor\s+isso\b",
+    # causalidade simplista (inclui contrações: "à")
+    r"\blevou\s+a\b",
+    r"\blevou\s+à\b",
+    r"\blevaram\s+a\b",
+    r"\blevaram\s+à\b",
+    r"\bo\s+que\s+levou\b",
+    # linguagem probabilística/comportamental (tende a introduzir inferência)
+    r"\breduz\s+as\s+chances\b",
+    r"\baumenta\s+as\s+chances\b",
+    r"\bchances?\s+de\b",
+    r"\btende\s+a\b",
+]
+
+
+# Boilerplate típico de matérias (definições/explicações repetitivas) que não
+# agrega informação no resumo semanal.
+_EXCLUDE_BOILERPLATE_SUMMARY_REGEXES: List[str] = [
+    r"\bpesquisa\s+divulgad[ao]\s+semanalmente\b",
+    r"\bpublicad[ao]\s+semanalmente\b",
+    r"\bestimativa\s+foi\s+publicad[ao]\b",
+    r"\bfoi\s+publicad[ao]\s+no\s+boletim\s+focus\b",
+    r"\bcom\s+a\s+expectativa\s+de\s+institui[cç][oõ]es\s+financeiras\b",
+    r"\ba\s+finalidade\b",
+    r"\bserve\s+para\b",
+    r"\bprincipal\s+instrumento\b",
+    r"\bjuros\s+b[aá]sicos\s+da\s+economia\b",
+    r"\bconsiderad[ao]\s+a\s+infla[cç][aã]o\s+oficial\b",
+    r"\bo\s+efeito\s+colateral\b",
+]
+
+
 def _split_sentences(text: str) -> List[str]:
     s = (text or "").strip()
     if not s:
@@ -421,6 +472,7 @@ def _rank_sentences_for_snippet(
     include_keywords: Optional[List[str]] = None,
     exclude_regexes: Optional[List[str]] = None,
     mode: str = "default",
+    require_regexes: Optional[List[str]] = None,
 ) -> List[str]:
     """Retorna sentenças candidatas ordenadas por relevância (maior primeiro)."""
 
@@ -439,8 +491,26 @@ def _rank_sentences_for_snippet(
         except Exception:
             continue
 
+    rx_req: List[re.Pattern] = []
+    for pat in (require_regexes or []):
+        try:
+            rx_req.append(re.compile(pat, flags=re.IGNORECASE))
+        except Exception:
+            continue
+
     def _excluded(s: str) -> bool:
         for rx in rx_ex:
+            try:
+                if rx.search(s):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    def _required(s: str) -> bool:
+        if not rx_req:
+            return True
+        for rx in rx_req:
             try:
                 if rx.search(s):
                     return True
@@ -468,6 +538,8 @@ def _rank_sentences_for_snippet(
         if not ss:
             continue
         if _excluded(ss):
+            continue
+        if not _required(ss):
             continue
 
         score = 0
@@ -500,6 +572,15 @@ def _rank_sentences_for_snippet(
         # sentenças que dependem de nível/fechamento tendem a ficar quebradas depois da sanitização
         if re.search(r"\b(aos\s+\d|aos\s+pontos|encerrou|fechou|cotad[oa]|em\s+\d)", ss, flags=re.IGNORECASE):
             score -= 4
+
+        # Evita frases que soam como "recomendação" ou causalidade especulativa.
+        for pat in _EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES:
+            try:
+                if re.search(pat, ss, flags=re.IGNORECASE):
+                    score -= 8
+                    break
+            except Exception:
+                continue
 
         if len(ss) > 240:
             score -= 4
@@ -637,6 +718,98 @@ def _extractive_summary(text: str, keywords: Optional[List[str]] = None, max_sen
     chosen = [sents[i] for i in chosen_idx if 0 <= i < len(sents)]
     out = " ".join(chosen).strip()
     return _truncate(out, n=max_chars)
+
+
+def _summary_full_sentences(
+    text: str,
+    keywords: Optional[List[str]] = None,
+    max_sentences: int = 2,
+    max_chars: int = 320,
+    require_regexes: Optional[List[str]] = None,
+    exclude_regexes: Optional[List[str]] = None,
+) -> str:
+    """Resumo curto usando frases completas (sem reticências).
+
+    Estratégia: escolhe frases relevantes e mantém apenas frases inteiras.
+    Se estourar tamanho, remove a última frase; se ainda estourar, encurta
+    a primeira frase via _shorten_sentence_to_fit (sem '…').
+    """
+
+    txt = (text or "").strip()
+    if not txt:
+        return ""
+
+    cands = _rank_sentences_for_snippet(
+        txt,
+        include_keywords=keywords,
+        exclude_regexes=exclude_regexes,
+        mode="highlight",
+        require_regexes=require_regexes,
+    )
+    if not cands:
+        # fallback: mantém os mesmos filtros (quando possível)
+        cands = []
+        for s in _split_sentences(txt):
+            ss = (s or "").strip()
+            if not ss:
+                continue
+            ok_req = True
+            if require_regexes:
+                ok_req = False
+                for pat in require_regexes:
+                    try:
+                        if re.search(pat, ss, flags=re.IGNORECASE):
+                            ok_req = True
+                            break
+                    except Exception:
+                        continue
+            if not ok_req:
+                continue
+            ok_ex = True
+            for pat in (exclude_regexes or []):
+                try:
+                    if re.search(pat, ss, flags=re.IGNORECASE):
+                        ok_ex = False
+                        break
+                except Exception:
+                    continue
+            if not ok_ex:
+                continue
+            cands.append(ss)
+
+    picked: List[str] = []
+    for s in cands:
+        ss = (s or "").strip()
+        if not ss:
+            continue
+        # evita frases obviamente cortadas do scraping
+        ss = ss.strip(" \t\n\r\u2026")
+        ss = re.sub(r"\s+", " ", ss).strip()
+        if len(ss) < 45:
+            continue
+        picked.append(ss)
+        if len(picked) >= max(1, int(max_sentences)):
+            break
+
+    if not picked:
+        return ""
+
+    # preserva ordem original do texto para ficar mais natural
+    sents_all = _split_sentences(txt)
+    idx_map = {s.strip(): i for i, s in enumerate(sents_all) if str(s or "").strip()}
+    picked_sorted = sorted(picked, key=lambda s: idx_map.get(s, 10**9))
+    out = " ".join(picked_sorted).strip()
+
+    # garante limite sem usar reticências
+    while len(out) > max_chars and len(picked_sorted) > 1:
+        picked_sorted = picked_sorted[:-1]
+        out = " ".join(picked_sorted).strip()
+
+    if len(out) > max_chars:
+        out = _shorten_sentence_to_fit(out, max_chars=max_chars)
+
+    out = out.strip(" \t\n\r\u2026")
+    return out
 
 
 def _recent_change_from_df(
@@ -781,12 +954,389 @@ def _select_noticias(
     return items
 
 
+def _select_noticias_semana(
+    df_news: pd.DataFrame,
+    start: Optional[pd.Timestamp],
+    end: Optional[pd.Timestamp],
+    escopo: Optional[str] = None,
+    limit: int = 600,
+) -> List[Dict[str, Any]]:
+    """Carrega TODAS as notícias do recorte semanal (para clustering/resumo macro).
+
+    Importante: mantém offline-first (dados vêm do CSV). Usa 'conteudo' quando existir.
+    """
+
+    if df_news is None or df_news.empty or start is None or end is None:
+        return []
+
+    tmp = df_news.copy()
+    if "data" not in tmp.columns:
+        return []
+
+    tmp["data"] = pd.to_datetime(tmp["data"], errors="coerce")
+    tmp = tmp[tmp["data"].notna()].copy()
+    tmp = tmp[(tmp["data"] >= start) & (tmp["data"] <= (end + pd.Timedelta(days=1)))].copy()
+    if tmp.empty:
+        return []
+
+    if escopo and ("escopo" in tmp.columns):
+        tmp["_esc"] = tmp["escopo"].astype(str).str.strip().str.lower()
+        esc = str(escopo).strip().lower()
+        tmp = tmp[tmp["_esc"].str.contains(esc, na=False)].copy()
+        if tmp.empty:
+            return []
+
+    # ordena por data desc para priorizar mais recente no recorte
+    tmp = tmp.sort_values(["data"], ascending=[False]).head(max(int(limit), 50))
+
+    items: List[Dict[str, Any]] = []
+    for _, row in tmp.iterrows():
+        titulo = _clean_text_field(row.get("titulo", ""))
+        fonte = _clean_text_field(row.get("fonte", ""))
+        link = _clean_text_field(row.get("link", ""))
+        resumo = _clean_text_field(row.get("resumo", ""))
+        conteudo = _clean_text_field(row.get("conteudo", ""))
+        esc = _clean_text_field(row.get("escopo", ""))
+
+        # precisa ter algum conteúdo útil
+        base = conteudo if conteudo else _clean_resumo(resumo)
+        if not titulo or len(base.strip()) < 60:
+            continue
+
+        items.append(
+            {
+                "data": _ts(row.get("data")),
+                "titulo": titulo,
+                "resumo": resumo,
+                "conteudo": conteudo,
+                "fonte": fonte,
+                "link": link,
+                "escopo": esc,
+            }
+        )
+
+    return items
+
+
+def _doc_text_for_similarity(it: Dict[str, Any]) -> str:
+    titulo = _clean_text_field(it.get("titulo", ""))
+    conteudo = _clean_text_field(it.get("conteudo", ""))
+    resumo = _clean_text_field(it.get("resumo", ""))
+    base = conteudo if conteudo else _clean_resumo(resumo)
+    return f"{titulo}. {base}".strip()
+
+
+def _tokenize_doc(text: str) -> List[str]:
+    s = _norm(text or "")
+    toks = re.findall(r"[a-z0-9_\u00c0-\u00ff]{3,}", s, flags=re.IGNORECASE)
+    out = [t for t in toks if t and (t not in _STOPWORDS_PT) and (len(t) >= 3)]
+    return out
+
+
+def _tfidf_vectors(texts: List[str], max_terms: int = 6000) -> List[Dict[str, float]]:
+    """TF-IDF simples em Python puro (sparse dict), sem sklearn."""
+
+    docs_tokens = [_tokenize_doc(t) for t in (texts or [])]
+    if not docs_tokens:
+        return []
+
+    # limita vocabulário a termos mais frequentes para reduzir custo
+    tf_all = Counter()
+    for toks in docs_tokens:
+        tf_all.update(toks)
+    vocab = {w for w, _ in tf_all.most_common(max(int(max_terms), 1000))}
+
+    N = len(docs_tokens)
+    df = Counter()
+    for toks in docs_tokens:
+        seen = set([t for t in toks if t in vocab])
+        df.update(seen)
+
+    idf: Dict[str, float] = {}
+    for t, c in df.items():
+        # idf suavizado
+        idf[t] = math.log((N + 1.0) / (c + 1.0)) + 1.0
+
+    vecs: List[Dict[str, float]] = []
+    for toks in docs_tokens:
+        tf = Counter([t for t in toks if t in vocab])
+        if not tf:
+            vecs.append({})
+            continue
+        m = float(max(tf.values()))
+        v: Dict[str, float] = {}
+        for t, c in tf.items():
+            # tf normalizado
+            v[t] = (float(c) / m) * idf.get(t, 0.0)
+        vecs.append(v)
+    return vecs
+
+
+def _cosine_sparse(a: Dict[str, float], b: Dict[str, float]) -> float:
+    if (not a) or (not b):
+        return 0.0
+    # itera no menor
+    if len(a) > len(b):
+        a, b = b, a
+    dot = 0.0
+    for k, av in a.items():
+        bv = b.get(k)
+        if bv is None:
+            continue
+        dot += av * bv
+    na = math.sqrt(sum(v * v for v in a.values()))
+    nb = math.sqrt(sum(v * v for v in b.values()))
+    if na <= 0.0 or nb <= 0.0:
+        return 0.0
+    return float(dot / (na * nb))
+
+
+def _dedupe_items(items: List[Dict[str, Any]], sim_threshold: float = 0.93) -> List[Dict[str, Any]]:
+    """Remove duplicatas e quase-duplicatas (republicações) no recorte semanal."""
+
+    if not items:
+        return []
+
+    # 1) dedupe exato por assinatura canônica
+    seen = set()
+    unique: List[Dict[str, Any]] = []
+    for it in items:
+        txt = _doc_text_for_similarity(it)
+        key = _norm(txt)
+        key = re.sub(r"\s+", " ", key).strip()
+        key = key[:2500]
+        h = hash(key)
+        if h in seen:
+            continue
+        seen.add(h)
+        unique.append(it)
+
+    if len(unique) <= 2:
+        return unique
+
+    # 2) dedupe por similaridade TF-IDF (O(n^2) em semana: aceitável)
+    texts = [_doc_text_for_similarity(it) for it in unique]
+    vecs = _tfidf_vectors(texts)
+
+    keep = [True] * len(unique)
+    for i in range(len(unique)):
+        if not keep[i]:
+            continue
+        for j in range(i + 1, len(unique)):
+            if not keep[j]:
+                continue
+            sim = _cosine_sparse(vecs[i], vecs[j])
+            if sim >= float(sim_threshold):
+                # mantém o mais "rico" (conteúdo maior), senão o mais recente
+                li = len(_clean_text_field(unique[i].get("conteudo", "")) or _clean_text_field(unique[i].get("resumo", "")))
+                lj = len(_clean_text_field(unique[j].get("conteudo", "")) or _clean_text_field(unique[j].get("resumo", "")))
+                if lj > li:
+                    keep[i] = False
+                    break
+                keep[j] = False
+
+    return [it for it, k in zip(unique, keep) if k]
+
+
+def _topic_defs() -> Dict[str, Dict[str, Any]]:
+    """Definições de tópicos macro (keywords e filtros de sentença)."""
+
+    return {
+        "Inflação e juros": {
+            "keywords": ["ipca", "inflacao", "juros", "selic", "copom", "banco central", "bc", "expectativa", "focus"],
+            "require": [r"\b(ipca|inflac\w+|selic|juros|copom|banco\s+central|mediana|projec\w+|expectativ\w+)\b"],
+        },
+        "Atividade e emprego": {
+            "keywords": ["pib", "atividade", "ibcbr", "ibc-br", "varejo", "servicos", "industria", "pmc", "pms", "pim", "emprego", "desemprego", "caged", "pnad"],
+            "require": [r"\b(pib|atividade|ibc\s*-?\s*br|industr\w+|servic\w+|varej\w+|empreg\w+|desempreg\w+|caged|pnad)\b"],
+        },
+        "Fiscal e política": {
+            "keywords": ["fiscal", "divida", "resultado primario", "orcamento", "arrecadacao", "tribut", "gasto", "tesouro", "congresso", "governo"],
+            "require": [r"\b(fiscal|d[íi]vida|orcament\w+|arrecad\w+|tribut\w+|gasto\w+|tesouro|congresso|governo)\b"],
+        },
+        "Exterior e commodities": {
+            "keywords": ["fed", "bce", "banco central", "juros", "inflacao", "pmi", "pib", "emprego", "china", "eua", "europa", "tarifa", "comercio", "commodit", "petroleo", "gas", "ouro"],
+            "require": [r"\b(fed|bce|banco\s+central|juros|inflac\w+|pmi|pib|empreg\w+|china|eua|europa|tarif\w+|comerc\w+|commodit\w+|petrole\w+|ouro|gas)\b"],
+        },
+    }
+
+
+def _topic_priority_for_scope(scope: str) -> List[str]:
+    """Ordem editorial fixa (prioridade) para o resumo macro."""
+
+    s = str(scope or "").strip().lower()
+    if "global" in s or "mundo" in s or "extern" in s:
+        return [
+            "Exterior e commodities",
+            "Inflação e juros",
+            "Atividade e emprego",
+            "Fiscal e política",
+        ]
+    # Brasil: normalmente começa por juros/inflação, depois atividade, fiscal e, por fim, exterior.
+    return [
+        "Inflação e juros",
+        "Atividade e emprego",
+        "Fiscal e política",
+        "Exterior e commodities",
+    ]
+
+
+def _topic_score(it: Dict[str, Any], topic_keywords: List[str]) -> int:
+    txt = _doc_text_for_similarity(it)
+    return int(_score_keywords(txt, topic_keywords))
+
+
+def _cluster_items(items: List[Dict[str, Any]], topic_keywords: List[str], sim_threshold: float = 0.22) -> List[List[int]]:
+    """Clustering guloso por similaridade TF-IDF. Retorna clusters como índices."""
+
+    if not items:
+        return []
+
+    texts = [_doc_text_for_similarity(it) for it in items]
+    vecs = _tfidf_vectors(texts)
+
+    scored_idx = list(range(len(items)))
+    scored_idx.sort(
+        key=lambda i: (
+            _topic_score(items[i], topic_keywords),
+            len(_clean_text_field(items[i].get("conteudo", "")) or _clean_text_field(items[i].get("resumo", ""))),
+            items[i].get("data") or pd.Timestamp.min,
+        ),
+        reverse=True,
+    )
+
+    clusters: List[List[int]] = []
+    reps: List[int] = []
+    for i in scored_idx:
+        assigned = False
+        for cpos, rep in enumerate(reps):
+            sim = _cosine_sparse(vecs[i], vecs[rep])
+            if sim >= float(sim_threshold):
+                clusters[cpos].append(i)
+                assigned = True
+                break
+        if not assigned:
+            clusters.append([i])
+            reps.append(i)
+        if len(clusters) >= 18:  # trava de segurança
+            continue
+
+    # ordena clusters por relevância (tamanho e score)
+    def _cscore(c: List[int]) -> Tuple[int, int]:
+        s = sum(_topic_score(items[i], topic_keywords) for i in c)
+        return (len(c), s)
+
+    clusters.sort(key=_cscore, reverse=True)
+    return clusters
+
+
+def _macro_digest_lines(
+    items: List[Dict[str, Any]],
+    escopo: str,
+    max_topics: int = 3,
+    bullets_per_topic: int = 2,
+) -> List[str]:
+    """Gera linhas (bullets) de resumo macro a partir das notícias, por escopo."""
+
+    if not items:
+        return []
+
+    esc_norm = str(escopo or "").strip().lower()
+    pool = [it for it in items if str(it.get("escopo", "") or "").strip().lower().find(esc_norm) >= 0]
+    if not pool:
+        return []
+
+    # trava de performance: recorte semanal pode ser grande dependendo das fontes
+    if len(pool) > 320:
+        pool = pool[:320]
+
+    pool = _dedupe_items(pool)
+    tdefs = _topic_defs()
+
+    # calcula melhor tópico por notícia
+    assigned: Dict[str, List[Dict[str, Any]]] = {k: [] for k in tdefs.keys()}
+    for it in pool:
+        best_t = None
+        best_s = 0
+        for tname, cfg in tdefs.items():
+            s = _topic_score(it, cfg.get("keywords") or [])
+            if s > best_s:
+                best_s = s
+                best_t = tname
+        if best_t and best_s > 0:
+            assigned[best_t].append(it)
+
+    # escolhe tópicos que realmente têm material, em ordem lógica fixa
+    preferred = _topic_priority_for_scope(esc_norm)
+    topic_order = [t for t in preferred if assigned.get(t)]
+    if not topic_order:
+        topic_order = [t for t in tdefs.keys() if assigned.get(t)]
+    topic_order = topic_order[: max(int(max_topics), 1)]
+
+    lines: List[str] = []
+    for tname in topic_order:
+        cfg = tdefs[tname]
+        topic_items = assigned.get(tname) or []
+        if not topic_items:
+            continue
+
+        # trava por tópico para manter clustering leve
+        if len(topic_items) > 220:
+            topic_items = topic_items[:220]
+
+        clusters = _cluster_items(topic_items, cfg.get("keywords") or [])
+        if not clusters:
+            continue
+
+        topic_lines: List[str] = []
+        bullets = 0
+        for cl in clusters:
+            rep = topic_items[cl[0]]
+            base = _clean_text_field(rep.get("conteudo", ""))
+            base = base if base else _clean_resumo(_clean_text_field(rep.get("resumo", "")))
+            resumo = _summary_full_sentences(
+                base,
+                keywords=cfg.get("keywords") or [],
+                max_sentences=2,
+                max_chars=320,
+                require_regexes=cfg.get("require") or None,
+                exclude_regexes=[
+                    r"[\"\u201c\u201d\u2018\u2019]",
+                    r"\bdisse\b",
+                    r"\bafirmou\b",
+                    r"\bdeclarou\b",
+                    *_EXCLUDE_BOILERPLATE_SUMMARY_REGEXES,
+                    *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES,
+                ],
+            )
+            if not resumo:
+                continue
+            fonte = _clean_text_field(rep.get("fonte", ""))
+            ref = f"{fonte} ({_fmt_dt_pt(rep.get('data'))})" if fonte else f"({_fmt_dt_pt(rep.get('data'))})"
+            topic_lines.append(f"- {ref}: {resumo}")
+            bullets += 1
+            if bullets >= max(1, int(bullets_per_topic)):
+                break
+
+        # evita deixar títulos de tópico sem bullets (fica feio no texto final)
+        if topic_lines:
+            lines.append(tname.upper())
+            lines.extend(topic_lines)
+
+    # evita lista vazia com só títulos
+    out = [ln for ln in lines if str(ln or "").strip()]
+    return out
+
+
 def _best_destaque(
     df_news: pd.DataFrame,
     start: Optional[pd.Timestamp],
     end: Optional[pd.Timestamp],
     escopo: str,
     exclude_links: set,
+    keywords: Optional[List[str]] = None,
+    require_keyword_hit: bool = False,
+    exclude_title_patterns: Optional[List[str]] = None,
 ) -> Optional[Dict[str, Any]]:
     if df_news is None or df_news.empty or start is None or end is None:
         return None
@@ -806,12 +1356,66 @@ def _best_destaque(
     if tmp.empty:
         return None
 
-    # heurística simples: maior resumo + mais recente
-    if "conteudo" in tmp.columns:
-        tmp["_res_len"] = tmp.get("conteudo", "").astype(str).map(lambda s: len(s.strip()))
+    # 1) Exclui títulos obviamente fora do tema (opcional)
+    if exclude_title_patterns:
+        for pat in exclude_title_patterns:
+            try:
+                rx = re.compile(pat, flags=re.IGNORECASE)
+                tnorm = tmp.get("titulo", "").astype(str)
+                tmp = tmp[~tnorm.map(lambda s: bool(rx.search(str(s or ""))))].copy()
+            except Exception:
+                continue
+
+    if tmp.empty:
+        return None
+
+    kws = [k for k in (keywords or []) if str(k or "").strip()]
+
+    def _row_score(r: pd.Series) -> int:
+        title = str(r.get("titulo", "") or "")
+        full = _news_text(r)
+        title_hits = _score_keywords(title, kws) if kws else 0
+        full_hits = _score_keywords(full, kws) if kws else 0
+        # bônus leve por conteúdo mais completo (sem dominar o score)
+        content_len = len(str(r.get("conteudo", "") or "").strip())
+        len_bonus = min(int(content_len / 800), 8)
+        return 10 * title_hits + 4 * full_hits + len_bonus
+
+    tmp["_score"] = tmp.apply(_row_score, axis=1)
+    if require_keyword_hit and kws:
+        tmp = tmp[tmp["_score"] > 0].copy()
+
+    # fallback: se nada casar com keywords, volta para uma heurística geral, mas mantendo exclusões de título
+    if tmp.empty:
+        tmp = df_news.copy()
+        tmp["data"] = pd.to_datetime(tmp.get("data"), errors="coerce")
+        tmp = tmp[tmp["data"].notna()].copy()
+        tmp = tmp[(tmp["data"] >= start) & (tmp["data"] <= (end + pd.Timedelta(days=1)))].copy()
+        if "escopo" in tmp.columns:
+            tmp["_esc"] = tmp["escopo"].astype(str).str.strip().str.lower()
+            tmp = tmp[tmp["_esc"].str.contains(str(escopo).strip().lower(), na=False)].copy()
+        if exclude_title_patterns:
+            for pat in exclude_title_patterns:
+                try:
+                    rx = re.compile(pat, flags=re.IGNORECASE)
+                    tnorm = tmp.get("titulo", "").astype(str)
+                    tmp = tmp[~tnorm.map(lambda s: bool(rx.search(str(s or ""))))].copy()
+                except Exception:
+                    continue
+
+    if tmp.empty:
+        return None
+
+    # ordenação final: score (se existir) e data
+    if "_score" in tmp.columns:
+        tmp = tmp.sort_values(["_score", "data"], ascending=[False, False])
     else:
-        tmp["_res_len"] = tmp.get("resumo", "").astype(str).map(lambda s: len(s.strip()))
-    tmp = tmp.sort_values(["_res_len", "data"], ascending=[False, False])
+        # heurística simples: maior resumo + mais recente
+        if "conteudo" in tmp.columns:
+            tmp["_res_len"] = tmp.get("conteudo", "").astype(str).map(lambda s: len(s.strip()))
+        else:
+            tmp["_res_len"] = tmp.get("resumo", "").astype(str).map(lambda s: len(s.strip()))
+        tmp = tmp.sort_values(["_res_len", "data"], ascending=[False, False])
 
     for _, row in tmp.iterrows():
         link = _clean_text_field(row.get("link", ""))
@@ -863,8 +1467,10 @@ def _news_snippets(
     context_keywords: Optional[List[str]] = None,
     exclude_sentence_regexes: Optional[List[str]] = None,
     mode: str = "default",
+    require_sentence_regexes: Optional[List[str]] = None,
 ) -> List[str]:
     out: List[str] = []
+    mode_norm = str(mode or "default").strip().lower()
     for it in (items or [])[: max(int(max_items), 0)]:
         titulo = _clean_text_field(it.get("titulo", ""))
         fonte = _clean_text_field(it.get("fonte", ""))
@@ -877,10 +1483,29 @@ def _news_snippets(
             include_keywords=context_keywords,
             exclude_regexes=exclude_sentence_regexes,
             mode=mode,
+            require_regexes=require_sentence_regexes,
         )
+
+        def _repair_after_sanitize(txt: str) -> str:
+            s = (txt or "").strip()
+            if not s:
+                return ""
+            # Após remover números, estruturas do tipo "passou de X para Y" viram "passou de para".
+            # Fazemos uma reparação mínima para manter a frase legível sem inventar valores.
+            s = re.sub(r"\bpassou\s+de\s+para\b", "foi revisada", s, flags=re.IGNORECASE)
+            s = re.sub(r"\bsubiu\s+de\s+para\b", "foi revisada", s, flags=re.IGNORECASE)
+            s = re.sub(r"\bcaiu\s+de\s+para\b", "foi revisada", s, flags=re.IGNORECASE)
+            s = re.sub(r"\s+", " ", s).strip()
+            return s
         for s in cands[:6]:
-            s2 = _sanitize_numbers_in_text(s)
+            # No Focus, números são parte da informação (projeções/medianas), então não sanitizamos.
+            s2 = (s or "").strip() if mode_norm == "focus" else _sanitize_numbers_in_text(s)
+            if mode_norm == "focus":
+                s2 = re.sub(r"\s+", " ", s2).strip()
             if len(s2.strip()) < 40:
+                continue
+            # evita frases corrompidas por remoção de números (aplica-se ao modo default)
+            if mode_norm != "focus" and re.search(r"\b(passou|subiu|caiu)\s+de\s+para\b", s2, flags=re.IGNORECASE):
                 continue
             # evita trechos que ficaram claramente incompletos
             if re.search(r"\b(aos\s+pontos|aos\s*$|com\s+(alta|queda)\s+de\s*$)", s2, flags=re.IGNORECASE):
@@ -916,7 +1541,8 @@ def _news_snippets(
             if titulo2:
                 titulo = titulo2
 
-        head = f"{titulo}{f' ({fonte})' if fonte else ''}"
+        # Referência à fonte sem link (mais limpo que parênteses)
+        head = f"{titulo}{f' — {fonte}' if fonte else ''}"
         # Evita caracteres que podem quebrar em alguns consoles/encodings
         out.append(f"{head} - {r1}" if r1 else head)
     return out
@@ -1129,6 +1755,9 @@ def coletar_dados_weekly_call() -> WeeklyCallDados:
     df_news = _safe_read_csv(NOTICIAS_CSV)
     exclude_links: set = set()
 
+    # Base completa para o resumo macro por clustering
+    noticias_semana = _select_noticias_semana(df_news, start, end, escopo=None, limit=900)
+
     # Evita 'bolsa' (captura Bolsa Família). Usa termos mais específicos de mercado.
     kw_ibov = ["ibovespa", "bovespa", "bolsa", "bolsa de valores", "b3", "acoes", "pregao", "mercado acionario"]
     kw_dolar = ["dolar", "cambio", "ptax", "brl", "usd"]
@@ -1175,16 +1804,157 @@ def coletar_dados_weekly_call() -> WeeklyCallDados:
         ],
     )
 
-    destaque_br = _best_destaque(df_news, start, end, escopo="brasil", exclude_links=exclude_links)
+    macro_kws_br = [
+        "selic",
+        "copom",
+        "banco central",
+        "bc",
+        "ipca",
+        "inflacao",
+        "juros",
+        "pib",
+        "atividade",
+        "ibcbr",
+        "ibc-br",
+        "emprego",
+        "desemprego",
+        "caged",
+        "pnad",
+        "fiscal",
+        "divida",
+        "tesouro",
+        "leilao",
+        "orcamento",
+        "arrecadacao",
+        "tribut",
+        "cambio",
+        "dolar",
+        "ptax",
+        "balanca",
+        "export",
+        "import",
+        "mercosul",
+        "uniao europeia",
+        "ue",
+        "acordo",
+        "tarifa",
+        "comercio",
+        "investimento",
+    ]
+
+    destaque_br = _best_destaque(
+        df_news,
+        start,
+        end,
+        escopo="brasil",
+        exclude_links=exclude_links,
+        keywords=macro_kws_br,
+        require_keyword_hit=True,
+        exclude_title_patterns=[
+            r"\binmetro\b",
+            r"\bnatal\b",
+            r"\bprodut\w*\b",
+            r"\bconsumidor\b",
+            r"\bluzes\b",
+            r"\birregularidad\w*\b",
+        ],
+    )
     if destaque_br and destaque_br.get("link"):
         exclude_links.add(destaque_br["link"])
 
     # global highlight
-    kw_global = ["eua", "fed", "powell", "china", "europa", "bce", "geopol", "guerra", "petróleo", "petroleo", "ouro", "gold"]
-    destaque_global = _best_destaque(df_news, start, end, escopo="global", exclude_links=exclude_links)
+    macro_kws_global = [
+        "fed",
+        "bce",
+        "banco central",
+        "juros",
+        "inflacao",
+        "tarifa",
+        "tarifas",
+        "comercio",
+        "trade",
+        "gdp",
+        "pib",
+        "pmi",
+        "employment",
+        "emprego",
+        "desemprego",
+        "yields",
+        "yield",
+        "treasury",
+        "t-bond",
+        "bond",
+        "titulo",
+        "oil",
+        "petróleo",
+        "petroleo",
+        "gas",
+        "commodit",
+        "china",
+        "eua",
+        "euro",
+    ]
+
+    exclude_global_base = [
+        r"\barmas?\b",
+        r"\bmassacre\b",
+        r"\btiroteio\b",
+        r"\bataque\b",
+        r"\bcrime\b",
+        r"\bpolicia\b",
+        r"\baborto\b",
+    ]
+
+    # Evita repetir o mesmo tema do Destaque Brasil quando possível (ex.: Mercosul–UE nos dois).
+    exclude_global_topic: List[str] = []
+    try:
+        if destaque_br and destaque_br.get("titulo"):
+            tbr = _norm(str(destaque_br.get("titulo") or ""))
+            if ("mercosul" in tbr) or ("uniao europeia" in tbr) or re.search(r"\bue\b", tbr):
+                exclude_global_topic.extend(
+                    [
+                        r"\bmercosul\b",
+                        r"\buni[aã]o\s+europeia\b",
+                        r"\bacordo\b",
+                        r"\bue\b",
+                    ]
+                )
+    except Exception:
+        exclude_global_topic = []
+
+    def _pick_global(exclude_topic: bool) -> Optional[Dict[str, Any]]:
+        pats = list(exclude_global_base)
+        if exclude_topic and exclude_global_topic:
+            pats.extend(exclude_global_topic)
+        it = _best_destaque(
+            df_news,
+            start,
+            end,
+            escopo="global",
+            exclude_links=exclude_links,
+            keywords=macro_kws_global,
+            require_keyword_hit=True,
+            exclude_title_patterns=pats,
+        )
+        if it:
+            return it
+        sel = _select_noticias(
+            df_news,
+            start,
+            end,
+            escopo="global",
+            keywords=macro_kws_global,
+            k=1,
+            exclude_links=exclude_links,
+            exclude_title_patterns=pats,
+        )
+        return sel[0] if sel else None
+
+    # 1ª tentativa: não repetir tema do Brasil (quando detectável)
+    destaque_global = _pick_global(exclude_topic=True)
+    # 2ª tentativa: se não houver alternativa, permite repetir tema (mas ainda evita crime/armas)
     if not destaque_global:
-        sel = _select_noticias(df_news, start, end, escopo="global", keywords=kw_global, k=1, exclude_links=exclude_links)
-        destaque_global = sel[0] if sel else None
+        destaque_global = _pick_global(exclude_topic=False)
 
     # 5) agenda: semana seguinte (2ª a 6ª da semana seguinte)
     agenda_semana: List[Dict[str, Any]] = []
@@ -1223,6 +1993,7 @@ def coletar_dados_weekly_call() -> WeeklyCallDados:
         noticias_focus=noticias_focus,
         destaque_br=destaque_br,
         destaque_global=destaque_global,
+        noticias_semana=noticias_semana,
         agenda_semana=agenda_semana,
     )
 
@@ -1236,8 +2007,37 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
 
     header = "CALL SEMANAL\n" + f"Semana: {_fmt_dt_pt(start)}–{_fmt_dt_pt(end)}\n"
 
+    def _pick_first_digest_bullet(
+        digest: List[str],
+        skip_regexes: Optional[List[str]] = None,
+    ) -> Optional[Tuple[str, str]]:
+        for ln in (digest or []):
+            s = str(ln or "").strip()
+            if not s.startswith("- "):
+                continue
+            body = s[2:].strip()
+            if ":" not in body:
+                continue
+            ref, txt = body.split(":", 1)
+            ref = ref.strip()
+            txt = txt.strip()
+            if skip_regexes:
+                skip = False
+                for pat in skip_regexes:
+                    try:
+                        if re.search(pat, txt, flags=re.IGNORECASE):
+                            skip = True
+                            break
+                    except Exception:
+                        continue
+                if skip:
+                    continue
+            if ref and txt:
+                return ref, txt
+        return None
+
     # -----------------------------------------------------------------
-    # 1) Brasil: Ibov + Dólar + contexto por notícias (sem inventar)
+    # 1) Brasil: Ibov + Dólar (séries) + contexto (notícias) + Focus
     # -----------------------------------------------------------------
     ib = d.ibov or {}
     px = d.ptax or {}
@@ -1248,33 +2048,49 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
     ib_move = _classificar_movimento(ib_var)
     px_move = _classificar_movimento(px_var)
 
+    def _first_last_hint(sd: Any, ed: Any, label_first: str = "no primeiro dado da semana", label_last: str = "no último dado da semana") -> Tuple[str, str]:
+        sd_t = _ts(sd)
+        ed_t = _ts(ed)
+        first_hint = label_first
+        last_hint = label_last
+        try:
+            if sd_t is not None and pd.Timestamp(sd_t).normalize() == pd.Timestamp(start).normalize():
+                first_hint = "na segunda-feira"
+        except Exception:
+            pass
+        try:
+            if ed_t is not None and pd.Timestamp(ed_t).normalize() == pd.Timestamp(end).normalize():
+                last_hint = "na sexta-feira"
+        except Exception:
+            pass
+        return first_hint, last_hint
+
     ib_txt = ""
     if ib.get("end_value") is not None:
-        ib_ed = _ts(ib.get("end_date"))
-        ib_is_fri = False
-        try:
-            ib_is_fri = (ib_ed is not None) and (pd.Timestamp(ib_ed).normalize() == pd.Timestamp(end).normalize())
-        except Exception:
-            ib_is_fri = False
-        ib_day_hint = "na sexta-feira" if ib_is_fri else "no último dado disponível no CSV"
+        first_hint, last_hint = _first_last_hint(ib.get("start_date"), ib.get("end_date"))
+        end_points = _fmt_int_pt(ib.get("end_value"))
+        end_date = _fmt_dt_pt(ib.get("end_date"))
+        start_points = _fmt_int_pt(ib.get("start_value")) if ib.get("start_value") is not None else "•"
+        start_date = _fmt_dt_pt(ib.get("start_date"))
+
+        # Estilo mais natural: "caiu X% e fechou em Y; vindo de Z"
         ib_txt = (
             f"O Ibovespa {ib_move} {_fmt_pct_pt(abs(ib_var) if ib_var is not None else None)} "
-            f"na semana, encerrando aos {_fmt_int_pt(ib.get('end_value'))} pontos "
-            f"({ib_day_hint}, {_fmt_dt_pt(ib.get('end_date'))})."
+            f"na semana e fechou aos {end_points} pontos ({last_hint}, {end_date}), "
+            f"vindo de {start_points} ({first_hint}, {start_date})."
         )
 
     px_txt = ""
     if px.get("end_value") is not None:
-        px_ed = _ts(px.get("end_date"))
-        px_is_fri = False
-        try:
-            px_is_fri = (px_ed is not None) and (pd.Timestamp(px_ed).normalize() == pd.Timestamp(end).normalize())
-        except Exception:
-            px_is_fri = False
-        px_day_hint = "na sexta-feira" if px_is_fri else "no último dado disponível no CSV"
+        first_hint, last_hint = _first_last_hint(px.get("start_date"), px.get("end_date"))
+        end_brl = _fmt_brl(px.get("end_value"))
+        end_date = _fmt_dt_pt(px.get("end_date"))
+        start_brl = _fmt_brl(px.get("start_value")) if px.get("start_value") is not None else "•"
+        start_date = _fmt_dt_pt(px.get("start_date"))
         px_txt = (
             f"No câmbio, o dólar (PTAX) {px_move} {_fmt_pct_pt(abs(px_var) if px_var is not None else None)} "
-            f"e fechou em {_fmt_brl(px.get('end_value'))} ({px_day_hint}, {_fmt_dt_pt(px.get('end_date'))})."
+            f"e terminou em {end_brl} ({last_hint}, {end_date}), "
+            f"partindo de {start_brl} ({first_hint}, {start_date})."
         )
 
     # contexto: usa resumos curtos para soar mais natural (sem inferir causalidade)
@@ -1290,6 +2106,7 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
             r"\bd[óo]lar\b",
             r"\bptax\b",
             r"\bc[âa]mbio\b",
+            *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES,
         ],
     )
     px_snip = _news_snippets(
@@ -1301,12 +2118,15 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
             r"\bibovespa\b",
             r"\bbolsa\b",
             r"\bb3\b",
+            *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES,
         ],
     )
 
     ctx_parts: List[str] = []
-    s1 = _journalistic_from_snips(ib_snip, "No noticiário local, destaque para")
-    s2 = _journalistic_from_snips(px_snip, "No câmbio, destaque para")
+    s1 = _journalistic_from_snips(ib_snip, "No mercado doméstico, destaque para")
+    # Se já houver um bloco anterior, usa conectivo para soar mais natural.
+    s2_lead = "No câmbio, destaque para" if not s1 else "Além disso, no câmbio, destaque para"
+    s2 = _journalistic_from_snips(px_snip, s2_lead)
     if s1:
         ctx_parts.append(s1)
     if s2:
@@ -1317,7 +2137,7 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
     else:
         temas_txt = "Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio."
 
-    p1 = "\n".join([s for s in ["BRASIL", ib_txt + (" " if ib_txt and px_txt else "") + px_txt, temas_txt] if s.strip()])
+    br_mercado_txt = (ib_txt + (" " if ib_txt and px_txt else "") + px_txt).strip()
 
     # -----------------------------------------------------------------
     # 2) Focus: direção e magnitude (ano corrente e próximo) + notícias
@@ -1382,33 +2202,36 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
             return f"(estável vs. edição anterior: {prev_txt})"
         return f"({_dir_txt(delta_pp)} {_fmt_pp(delta_pp)} vs. edição anterior: {prev_txt})"
 
+    def _fmt_focus_move(year: int, val: Any, prev: Any, delta_pp: Optional[float]) -> str:
+        val_txt = _fmt_pct_pt(val, digits=2) if val is not None else "•"
+        prev_txt = _fmt_pct_pt(prev, digits=2) if prev is not None else "•"
+        if delta_pp is None:
+            return f"para {year}, a mediana foi {val_txt} (sem comparação vs. edição anterior)."
+        if abs(float(delta_pp)) < 1e-9:
+            return f"para {year}, a mediana ficou em {val_txt} (estável vs. {prev_txt})."
+        # Mantém natural e explícito: "caiu de X para Y" / "subiu de X para Y"
+        verbo = "subiu" if float(delta_pp) > 0 else "caiu"
+        return f"para {year}, a mediana {verbo} de {prev_txt} para {val_txt}."
+
     if fdate is not None:
         suffix = ""
         try:
             if (pd.Timestamp(end).normalize() - pd.Timestamp(fdate).normalize()).days > 10:
-                suffix = f"; última edição no CSV até {_fmt_dt_pt(end)}"
+                suffix = f" (última edição no CSV até {_fmt_dt_pt(end)})"
         except Exception:
             suffix = ""
-        curr_txt = _fmt_pct_pt(ipca_curr, digits=2) if ipca_curr is not None else "•"
-        next_txt = _fmt_pct_pt(ipca_next, digits=2) if ipca_next is not None else "•"
-
-        curr_vs = _vs_prev(ipca_curr_prev, d_curr)
-        next_vs = _vs_prev(ipca_next_prev, d_next)
 
         foco_l1 = (
-            f"No Boletim Focus ({_fmt_dt_pt(fdate)}{suffix}), a mediana para IPCA {fy} foi {curr_txt} {curr_vs}, "
-            f"e para IPCA {fy+1} foi {next_txt} {next_vs}."
+            f"A divulgação do Boletim Focus ({_fmt_dt_pt(fdate)}){suffix} trouxe revisão nas projeções: "
+            f"{_fmt_focus_move(fy, ipca_curr, ipca_curr_prev, d_curr)} "
+            f"{_fmt_focus_move(fy + 1, ipca_next, ipca_next_prev, d_next)}"
         )
     else:
-        curr_txt = _fmt_pct_pt(ipca_curr, digits=2) if ipca_curr is not None else "•"
-        next_txt = _fmt_pct_pt(ipca_next, digits=2) if ipca_next is not None else "•"
-        curr_vs = _vs_prev(ipca_curr_prev, d_curr)
-        next_vs = _vs_prev(ipca_next_prev, d_next)
         foco_l1 = (
-            f"No Boletim Focus, a última leitura disponível para IPCA {fy} foi {curr_txt} "
-            f"({_fmt_dt_pt(fdate_curr)}; {_stable_or_move(d_curr)}), {curr_vs}. "
-            f"Para IPCA {fy+1}, a última leitura disponível foi {next_txt} "
-            f"({_fmt_dt_pt(fdate_next)}; {_stable_or_move(d_next)}), {next_vs}."
+            f"Pelo CSV offline do Focus, a última leitura para IPCA {fy} foi {_fmt_pct_pt(ipca_curr, digits=2)} "
+            f"({_fmt_dt_pt(fdate_curr)}; {_stable_or_move(d_curr)}). "
+            f"Para IPCA {fy+1}, a última leitura foi {_fmt_pct_pt(ipca_next, digits=2)} "
+            f"({_fmt_dt_pt(fdate_next)}; {_stable_or_move(d_next)})."
         )
 
     focus_ctx_kws = ["focus", "boletim focus", "ipca", "inflacao", "selic", "copom", "juros"]
@@ -1427,33 +2250,36 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
             r"\b(reflexos?|impactos?)\s+nos\s+precos\b",
             r"\bpesquisa\s+divulgad[ao]\s+semanalmente\b",
             r"\bpublicad[ao]\s+semanalmente\b",
+            r"\bmeta\s+de\s+inflac\w+\b",
+            r"\bprincipal\s+instrumento\b",
+            r"\btaxa\s+b[aá]sica\s+de\s+juros\b",
+            r"\busa\s+como\s+principal\s+instrumento\b",
+            r"\bpara\s+alcan\w+ar\s+a\s+meta\b",
+            # frases definicionais/enciclopédicas
+            r"\bconsiderad[oa]\s+a\s+inflac\w+\s+oficial\b",
+            r"\bconsiderad[oa]\s+o\s+indice\b",
+            *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES,
         ],
         mode="focus",
+        # Exige que a frase selecione algo concreto sobre projeções/revisões.
+        require_sentence_regexes=[
+            # precisa falar de revisão/projeção e amarrar a um tema (juros/selic, câmbio ou inflação)
+            r"\b(previs\w+|projec\w+|estimativ\w+|revis\w+|reduz\w+|aument\w+|mantev\w+|ajust\w+|expectativ\w+|mediana)\b",
+            r"\b(selic|juros|copom|cambio|dolar|ipca|inflac\w+|pib|crescimento)\b",
+        ],
     )
     if focus_snip:
-        foco_l2 = _journalistic_from_snips(focus_snip, "Na cobertura sobre inflação e juros, destaque para")
+        foco_l2 = _journalistic_from_snips(focus_snip, "Além disso, na cobertura de inflação e juros, destaque para")
     else:
         foco_l2 = "Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros."
 
-    p2 = "\n".join(["FOCUS", foco_l1, foco_l2])
+    # -----------------------------------------------------------------
+    # 2) Resumo macro semanal (notícias) — extrativo, por clustering
+    # -----------------------------------------------------------------
+    digest_br = _macro_digest_lines(d.noticias_semana or [], escopo="brasil", max_topics=3, bullets_per_topic=2)
 
     # -----------------------------------------------------------------
-    # 3) Destaque Brasil
-    # -----------------------------------------------------------------
-    p3 = "DESTAQUE BRASIL"
-    if d.destaque_br:
-        it = d.destaque_br
-        conteudo = str(it.get("conteudo", "") or "").strip()
-        base = conteudo if conteudo else _clean_resumo(str(it.get("resumo", "") or ""))
-        resumo = _extractive_summary(base, max_sentences=2, max_chars=320)
-        fonte = str(it.get("fonte", "") or "").strip()
-        link = str(it.get("link", "") or "").strip()
-        p3 += "\n" + f"{it.get('titulo','').strip()} ({_fmt_dt_pt(it.get('data'))}{' | ' + fonte if fonte else ''}).\n{resumo}" + (f"\nLink: {link}" if link else "")
-    else:
-        p3 += "\n" + "Sem destaque selecionado (poucas notícias Brasil no recorte da semana)."
-
-    # -----------------------------------------------------------------
-    # 4) Internacional: Ouro + destaque global
+    # 3) Internacional: Ouro + resumo macro global
     # -----------------------------------------------------------------
     ou = d.ouro or {}
     ou_var = ou.get("var_pct")
@@ -1466,7 +2292,9 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
         same_week = False
         try:
             if ou_sd is not None and ou_ed is not None:
-                same_week = (pd.Timestamp(ou_sd).normalize() == start.normalize()) and (pd.Timestamp(ou_ed).normalize() == end.normalize())
+                same_week = (pd.Timestamp(ou_sd).normalize() == start.normalize()) and (
+                    pd.Timestamp(ou_ed).normalize() == end.normalize()
+                )
         except Exception:
             same_week = False
 
@@ -1485,24 +2313,95 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
     else:
         ou_txt = "Sem dado de ouro disponível no CSV offline desta semana."
 
-    gl_txt = ""
-    if d.destaque_global:
-        it = d.destaque_global
-        conteudo = str(it.get("conteudo", "") or "").strip()
-        base = conteudo if conteudo else _clean_resumo(str(it.get("resumo", "") or ""))
-        resumo = _extractive_summary(base, max_sentences=2, max_chars=320)
-        fonte = str(it.get("fonte", "") or "").strip()
-        link = str(it.get("link", "") or "").strip()
-        gl_txt = f"Destaque global: {it.get('titulo','').strip()} ({_fmt_dt_pt(it.get('data'))}{' | ' + fonte if fonte else ''}). {resumo}" + (f" Link: {link}" if link else "")
+    digest_gl = _macro_digest_lines(d.noticias_semana or [], escopo="global", max_topics=2, bullets_per_topic=2)
+
+    # -----------------------------------------------------------------
+    # 4) RESUMO (estilo editorial) — sem links; sem inventar números
+    # -----------------------------------------------------------------
+    def _lower_first(s: str) -> str:
+        ss = str(s or "").strip()
+        if not ss:
+            return ""
+        return ss[:1].lower() + ss[1:]
+
+    resumo_parts: List[str] = []
+    if br_mercado_txt:
+        resumo_parts.append(f"No Brasil, {_lower_first(br_mercado_txt)}")
+    if foco_l1:
+        resumo_parts.append(foco_l1)
+    br_pick = _pick_first_digest_bullet(
+        digest_br,
+        skip_regexes=[*_EXCLUDE_BOILERPLATE_SUMMARY_REGEXES, *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES],
+    )
+    if br_pick:
+        ref, txt = br_pick
+        resumo_parts.append(f"Destaque na semana: {txt} (Fonte: {ref}).")
+
+    resumo_int_parts: List[str] = []
+    if ou_txt:
+        resumo_int_parts.append(ou_txt)
+    gl_pick = _pick_first_digest_bullet(
+        digest_gl,
+        skip_regexes=[*_EXCLUDE_BOILERPLATE_SUMMARY_REGEXES, *_EXCLUDE_SPECULATIVE_OR_ADVICE_REGEXES],
+    )
+    if gl_pick:
+        ref, txt = gl_pick
+        resumo_int_parts.append(f"Destaque no exterior: {txt} (Fonte: {ref}).")
+
+    p_resumo = "RESUMO"
+    if resumo_parts:
+        p_resumo += "\n" + " ".join([s.strip() for s in resumo_parts if str(s or "").strip()]).strip()
+    if resumo_int_parts:
+        p_resumo += "\n" + " ".join([s.strip() for s in resumo_int_parts if str(s or "").strip()]).strip()
+
+    # -----------------------------------------------------------------
+    # 5) CENÁRIO INTERNACIONAL — tópicos + bullets (extrativo)
+    # -----------------------------------------------------------------
+    p_int = "CENÁRIO INTERNACIONAL"
+    p_int += "\n" + ou_txt
+    if digest_gl:
+        p_int += "\n" + "\n".join(digest_gl)
     else:
-        gl_txt = "Sem notícia global selecionada no recorte da semana."
-
-    p4 = "\n".join(["INTERNACIONAL", ou_txt, gl_txt])
+        if d.destaque_global:
+            it = d.destaque_global
+            conteudo = str(it.get("conteudo", "") or "").strip()
+            base = conteudo if conteudo else _clean_resumo(str(it.get("resumo", "") or ""))
+            resumo = _summary_full_sentences(base, max_sentences=2, max_chars=320)
+            fonte = str(it.get("fonte", "") or "").strip()
+            ref = f"{fonte} ({_fmt_dt_pt(it.get('data'))})" if fonte else f"({_fmt_dt_pt(it.get('data'))})"
+            p_int += "\n" + f"- {ref}: {resumo or it.get('titulo','').strip()}"
+        else:
+            p_int += "\n" + "Sem notícias globais suficientes no recorte para compor um resumo macro."
 
     # -----------------------------------------------------------------
-    # 5) Agenda da semana (próxima semana)
+    # 6) ENQUANTO ISSO, NO BRASIL… — mercado/focus + tópicos macro
     # -----------------------------------------------------------------
-    p5 = "AGENDA"
+    p_br = "ENQUANTO ISSO, NO BRASIL…"
+    if br_mercado_txt:
+        p_br += "\n" + br_mercado_txt
+    if temas_txt:
+        p_br += "\n" + temas_txt
+    p_br += "\n" + foco_l1
+    p_br += "\n" + foco_l2
+
+    if digest_br:
+        p_br += "\n" + "\n".join(digest_br)
+    else:
+        if d.destaque_br:
+            it = d.destaque_br
+            conteudo = str(it.get("conteudo", "") or "").strip()
+            base = conteudo if conteudo else _clean_resumo(str(it.get("resumo", "") or ""))
+            resumo = _summary_full_sentences(base, max_sentences=2, max_chars=320)
+            fonte = str(it.get("fonte", "") or "").strip()
+            ref = f"{fonte} ({_fmt_dt_pt(it.get('data'))})" if fonte else f"({_fmt_dt_pt(it.get('data'))})"
+            p_br += "\n" + f"- {ref}: {resumo or it.get('titulo','').strip()}"
+        else:
+            p_br += "\n" + "Sem notícias suficientes no recorte para compor um resumo macro Brasil."
+
+    # -----------------------------------------------------------------
+    # 7) Destaques da próxima semana (agenda Mon–Fri seguinte)
+    # -----------------------------------------------------------------
+    p_next = "DESTAQUES DA PRÓXIMA SEMANA"
     if d.agenda_semana:
         reg_map = {"BR": "Brasil", "US": "EUA", "EU": "Europa", "CN": "China"}
         linhas = []
@@ -1513,15 +2412,11 @@ def gerar_weekly_call(d: WeeklyCallDados) -> str:
             hora = "" if hora.lower() == "nan" else hora
             hora_txt = f" {hora}" if hora else ""
             linhas.append(f"- {_fmt_dt_pt(ev.get('data'))}{hora_txt} | {reg}: {ev.get('evento','').strip()}")
-        p5 += "\n" + "Principais eventos mapeados no calendário offline para a semana seguinte:\n" + "\n".join(linhas)
+        p_next += "\n" + "\n".join(linhas)
     else:
-        p5 += (
-            "\n" +
-            "Sem eventos relevantes no calendário offline para a semana seguinte. "
-            "(Se você quiser o fallback de ‘maiores altas/baixas de ações BR’, preciso de um CSV offline com preços/retornos por ticker.)"
-        )
+        p_next += "\n" + "Sem eventos relevantes no calendário offline para a semana seguinte."
 
-    return "\n\n".join([header.strip(), p1.strip(), p2.strip(), p3.strip(), p4.strip(), p5.strip()]) + "\n"
+    return "\n\n".join([header.strip(), p_resumo.strip(), p_int.strip(), p_br.strip(), p_next.strip()]) + "\n"
 
 
 def gerar_status_weekly_call(d: WeeklyCallDados, out_path: Path) -> Path:

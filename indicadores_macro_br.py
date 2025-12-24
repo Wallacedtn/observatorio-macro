@@ -34,6 +34,9 @@ from config import (
     NOTICIAS_CSV,
     WEEKLY_CALL_STATUS_JSON,
     WEEKLY_CALL_TXT,
+    ITAU_BBA_CENARIO_BR_RESUMO_TXT,
+    ITAU_BBA_CENARIO_BR_TEXTO_TXT,
+    ITAU_BBA_CENARIO_BR_META_JSON,
 )
 
 from agenda_releases import carregar_agenda_releases_csv
@@ -7113,7 +7116,7 @@ def main():
             "🏭 Atividade Real",
             "📈 Expectativas",
             "📰 Notícias",
-            "Call Semanal",
+            "📄 Resumo de Mercado",
         ]
     )
 
@@ -7141,154 +7144,13 @@ def main():
                 df_focus_top5=df_focus_top5,
             )
 
-    with tab4:
+        # -----------------------------
+        # Agenda macro (releases) — movido para a aba Expectativas
+        # -----------------------------
         with st.container():
-            render_bloco_noticias(df_noticias=df_noticias)
-
-    def _call_to_html(txt: str) -> str:
-        lines = str(txt or "").splitlines()
-
-        def _is_title(s: str) -> bool:
-            s = (s or "").strip()
-            if not s:
-                return False
-            return (s == s.upper()) and (len(s) <= 80)
-
-        out = [
-            "<div style=\"white-space: pre-wrap; line-height: 1.35; color: var(--ion-text-muted);\">"
-        ]
-        for raw in lines:
-            line = (raw or "").rstrip()
-            if not line.strip():
-                out.append("<br>")
-                continue
-            if _is_title(line.strip()):
-                out.append(
-                    f"<br><strong style=\"color: var(--ion-text-soft);\">{html.escape(line.strip())}</strong><br>"
-                )
-            else:
-                out.append(f"{html.escape(line)}<br>")
-        out.append("</div>")
-        return "\n".join(out)
-
-    with tab5:
-        with st.container():
-            st.subheader("Call Semanal – Termômetro Macro BR")
-
-            # Status do Call Semanal (gerado no job; CSV-only/offline-first no runtime)
-            try:
-                status_txt = None
-                if WEEKLY_CALL_STATUS_JSON.exists() and WEEKLY_CALL_STATUS_JSON.stat().st_size > 0:
-                    payload = json.loads(WEEKLY_CALL_STATUS_JSON.read_text(encoding="utf-8"))
-
-                    ok = bool(payload.get("ok"))
-                    week_start = payload.get("week_start")
-                    week_end = payload.get("week_end")
-                    gerado_em = payload.get("gerado_em")
-                    missing_required = payload.get("missing_required") or []
-                    focus_last_date = payload.get("focus_last_date")
-                    focus_days_behind = payload.get("focus_days_behind_week_end")
-
-                    def _fmt_dt(v) -> str:
-                        if not v:
-                            return "-"
-                        try:
-                            return pd.to_datetime(v).strftime("%d/%m/%Y")
-                        except Exception:
-                            return str(v)
-
-                    def _fmt_dt_ts(v) -> str:
-                        if not v:
-                            return "-"
-                        try:
-                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
-                        except Exception:
-                            return str(v)
-
-                    if ok:
-                        status_txt = (
-                            f"Status (job): OK | semana {week_start}–{week_end} | gerado {_fmt_dt_ts(gerado_em)}"
-                        )
-                        st.caption(status_txt)
-                        if focus_last_date or (focus_days_behind is not None):
-                            extra = []
-                            if focus_last_date:
-                                extra.append(f"Focus: {focus_last_date}")
-                            if focus_days_behind is not None:
-                                extra.append(f"defasagem: {focus_days_behind}d")
-                            if extra:
-                                st.caption(" | ".join(extra))
-                    else:
-                        faltas = ", ".join([str(x) for x in missing_required][:20])
-                        status_txt = (
-                            f"Status (job): FALHA | semana {week_start}–{week_end} | gerado {_fmt_dt_ts(gerado_em)}"
-                        )
-                        st.warning(status_txt)
-                        if faltas:
-                            st.caption(f"Faltando (essencial): {faltas}")
-                        if focus_last_date or (focus_days_behind is not None):
-                            extra = []
-                            if focus_last_date:
-                                extra.append(f"Focus: {focus_last_date}")
-                            if focus_days_behind is not None:
-                                extra.append(f"defasagem: {focus_days_behind}d")
-                            if extra:
-                                st.caption(" | ".join(extra))
-            except Exception:
-                # Não bloqueia a renderização do texto
-                pass
-
-            try:
-                texto_call = None
-                try:
-                    if WEEKLY_CALL_TXT.exists() and WEEKLY_CALL_TXT.stat().st_size > 0:
-                        texto_call = WEEKLY_CALL_TXT.read_text(encoding="utf-8")
-                except Exception:
-                    texto_call = None
-
-                if not texto_call:
-                    dados = coletar_dados_weekly_call()
-                    texto_call = gerar_weekly_call(dados)
-            except Exception:
-                texto_call = (
-                    "Não foi possível gerar o Call Semanal no momento. "
-                    "Verifique se os CSVs do projeto estão atualizados e tente novamente."
-                )
-
-            # Renderiza preservando quebras e com espaçamento/títulos legíveis
-            st.markdown(_call_to_html(texto_call), unsafe_allow_html=True)
-
-            # -----------------------------
-            # Agenda macro (releases) — CSV-only/offline-first
-            # -----------------------------
             st.markdown("### Agenda macro – releases (próximos 30 dias)")
 
-            # Status da agenda (job)
-            try:
-                if AGENDA_RELEASES_STATUS_JSON.exists() and AGENDA_RELEASES_STATUS_JSON.stat().st_size > 0:
-                    payload = json.loads(AGENDA_RELEASES_STATUS_JSON.read_text(encoding="utf-8"))
-                    ok = bool(payload.get("ok"))
-                    gerado_em = payload.get("gerado_em")
-                    total = payload.get("eventos_total")
-                    prox60 = payload.get("eventos_proximos_60d")
-
-                    def _fmt_dt_ts(v) -> str:
-                        if not v:
-                            return "-"
-                        try:
-                            return pd.to_datetime(v).strftime("%d/%m/%Y %H:%M")
-                        except Exception:
-                            return str(v)
-
-                    msg = f"Status (job): {'OK' if ok else 'ATENÇÃO'} | gerado {_fmt_dt_ts(gerado_em)} | eventos={total} | próximos 60d={prox60}"
-                    if ok:
-                        st.caption(msg)
-                    else:
-                        st.warning(msg)
-            except Exception:
-                pass
-
-            # Tabela da agenda
+            # Tabela da agenda (CSV offline; sem "Status (job)")
             try:
                 df_ag = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
                 if df_ag is None or df_ag.empty:
@@ -7360,6 +7222,111 @@ def main():
                         )
             except Exception:
                 st.info("Não foi possível carregar a agenda no momento.")
+
+    with tab4:
+        with st.container():
+            render_bloco_noticias(df_noticias=df_noticias)
+
+    def _call_to_html(txt: str) -> str:
+        lines = str(txt or "").splitlines()
+
+        def _is_title(s: str) -> bool:
+            s = (s or "").strip()
+            if not s:
+                return False
+            # Evita que itens de lista (ex.: AGENDA) virem "título" quando estão em caixa alta.
+            if s.startswith("-"):
+                return False
+            return (s == s.upper()) and (len(s) <= 80)
+
+        # Importante: não usar 'white-space: pre-wrap' aqui.
+        # O HTML final contém '\n' entre tags e também '<br>' por linha;
+        # com pre-wrap isso vira espaçamento duplo (linha em branco entre itens).
+        out = ["<div style=\"line-height: 1.35; color: var(--ion-text-muted);\">"]
+        for raw in lines:
+            line = (raw or "").rstrip()
+            if not line.strip():
+                out.append("<br>")
+                continue
+            if _is_title(line.strip()):
+                out.append(
+                    f"<br><strong style=\"color: var(--ion-text-soft);\">{html.escape(line.strip())}</strong><br>"
+                )
+            else:
+                out.append(f"{html.escape(line)}<br>")
+        out.append("</div>")
+        return "".join(out)
+
+    with tab5:
+        with st.container():
+            st.subheader("Resumo de Mercado (PDF)")
+
+            # -----------------------------
+            # Resumo de mercado (PDF offline — Itaú BBA)
+            # -----------------------------
+            try:
+                resumo_pdf = ""
+                if ITAU_BBA_CENARIO_BR_RESUMO_TXT.exists() and ITAU_BBA_CENARIO_BR_RESUMO_TXT.stat().st_size > 0:
+                    resumo_pdf = ITAU_BBA_CENARIO_BR_RESUMO_TXT.read_text(encoding="utf-8")
+
+                if resumo_pdf:
+                    st.markdown("### Resumo de mercado (Itaú BBA — Cenário Brasil)")
+
+                    # tenta mostrar a data de extração (se meta existir)
+                    try:
+                        if ITAU_BBA_CENARIO_BR_META_JSON.exists() and ITAU_BBA_CENARIO_BR_META_JSON.stat().st_size > 0:
+                            meta = json.loads(ITAU_BBA_CENARIO_BR_META_JSON.read_text(encoding="utf-8"))
+                            extraido_em = str(meta.get("extraido_em", "")).strip()
+                            periodo = str(meta.get("periodo", "")).strip()
+                            titulo = str(meta.get("titulo", "")).strip()
+                            head_parts = []
+                            if titulo:
+                                head_parts.append(titulo)
+                            if periodo:
+                                head_parts.append(periodo)
+                            if extraido_em:
+                                head_parts.append(f"extraído em {extraido_em}")
+                            if head_parts:
+                                st.caption(" · ".join(head_parts))
+                    except Exception:
+                        pass
+
+                    st.markdown(resumo_pdf)
+
+                    try:
+                        if ITAU_BBA_CENARIO_BR_TEXTO_TXT.exists() and ITAU_BBA_CENARIO_BR_TEXTO_TXT.stat().st_size > 0:
+                            with st.expander("Ver texto completo extraído do PDF", expanded=False):
+                                st.text(ITAU_BBA_CENARIO_BR_TEXTO_TXT.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+                else:
+                    st.info(
+                        "Resumo de mercado (Itaú BBA) ainda não disponível. "
+                        "Rode o job de atualização com TESOURO_ALLOW_NETWORK=1 para baixar o PDF e gerar o resumo."
+                    )
+            except Exception:
+                st.info("Não foi possível carregar o resumo de mercado (PDF) no momento.")
+
+            with st.expander("Ver Call Semanal (legado)", expanded=False):
+                try:
+                    texto_call = None
+                    try:
+                        if WEEKLY_CALL_TXT.exists() and WEEKLY_CALL_TXT.stat().st_size > 0:
+                            texto_call = WEEKLY_CALL_TXT.read_text(encoding="utf-8")
+                    except Exception:
+                        texto_call = None
+
+                    if not texto_call:
+                        dados = coletar_dados_weekly_call()
+                        texto_call = gerar_weekly_call(dados)
+                except Exception:
+                    texto_call = (
+                        "Não foi possível gerar o Call Semanal no momento. "
+                        "Verifique se os CSVs do projeto estão atualizados e tente novamente."
+                    )
+
+                # Renderiza preservando quebras e com espaçamento/títulos legíveis
+                st.markdown(_call_to_html(texto_call), unsafe_allow_html=True)
 
     st.write("---")
     st.caption(
