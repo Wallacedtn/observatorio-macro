@@ -1,0 +1,61 @@
+{
+  "gerado_em": "2025-12-25T11:31:48",
+  "inputs": {
+    "cenario_global": {
+      "ok": true,
+      "meta": {
+        "titulo": "Cenário | Dezembro, 2025",
+        "periodo": "Dezembro, 2025",
+        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/49d5b982-a75a-44ac-b1df-d303802ba00f/CenarioMacro-GLOBAL_dez25.pdf",
+        "pdf_filename": "CenarioMacro-GLOBAL_dez25.pdf",
+        "sha256": "92cf78477a2067a50099b119ec61c286fc65b23da6fc3a66e355551c47c318dd",
+        "extraido_em": "2025-12-25T10:53:23",
+        "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/mundo",
+        "texto_chars": 18912,
+        "texto_lines": 2,
+        "resumo_sections": true,
+        "resumo_lines": 27,
+        "extract": {
+          "extractor": "pymupdf",
+          "pdf_pages": 6,
+          "pages_with_text": 6,
+          "raw_chars": 19515,
+          "score": 13965,
+          "best_label": "pymupdf",
+          "reflow_chars": 18912,
+          "reflow_lines": 2
+        }
+      }
+    },
+    "macro_visao_global": {
+      "ok": true,
+      "meta": {
+        "titulo": "Simulando impactos de tarifas EUAxChina",
+        "periodo": "Maio 2025 | O Brasil figura entre os principais beneficiados de uma redistribuição do fluxo de comércio após tarifas EUA x China.",
+        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/329e9134-6be7-4fd1-bf49-b739972999f7/13052025_MacroInsights_Simulacao_tarifas.pdf",
+        "pdf_filename": "13052025_MacroInsights_Simulacao_tarifas.pdf",
+        "sha256": "83beb78137733e43b46bde3bcbfd3c9658eca43ac43e3bd20b88f60c121ea887",
+        "extraido_em": "2025-12-25T11:13:23",
+        "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/mundo",
+        "texto_chars": 12738,
+        "texto_lines": 2,
+        "resumo_sections": true,
+        "resumo_lines": 14,
+        "extract": {
+          "extractor": "pymupdf",
+          "pdf_pages": 11,
+          "pages_with_text": 11,
+          "raw_chars": 13604,
+          "score": 9836,
+          "best_label": "pymupdf",
+          "reflow_chars": 12738,
+          "reflow_lines": 2
+        }
+      }
+    }
+  },
+  "resumo_sections": true,
+  "resumo_lines": 16,
+  "highlights_lines": 4,
+  "combined_chars": 31610
+}
