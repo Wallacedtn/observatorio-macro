@@ -45,6 +45,8 @@ from morning_call import (
 
 from weekly_call import atualizar_weekly_call_cache
 from itau_bba_cenario_brasil import atualizar_itau_bba_cenario_brasil
+from itau_bba_macro_visao import atualizar_itau_bba_macro_visao
+from itau_bba_resumo_mercado import atualizar_itau_bba_resumo_mercado
 
 
 
@@ -256,8 +258,12 @@ def main() -> None:
 
         print("[17c] Gerando status do Morning Call (JSON) + validação automática...")
         status_path = gerar_status_morning_call()
-        validar_status_morning_call_ou_erro(status_path, strict=True)
-        print(f"    ✔ Status Morning Call ok ({status_path}).")
+        try:
+            validar_status_morning_call_ou_erro(status_path, strict=True)
+            print(f"    ✔ Status Morning Call ok ({status_path}).")
+        except Exception as e:
+            # Não aborta o job: o objetivo é manter as outras rotinas (ex.: Itaú BBA) rodando.
+            print(f"    ⚠️ Morning Call status inválido (continuando): {e}")
 
         # Log resumido para observabilidade (sem precisar abrir arquivos)
         try:
@@ -276,7 +282,8 @@ def main() -> None:
             pass
     except Exception as e:
         print(f"    ❌ Erro ao gerar/validar Morning Call (cobertura/status): {e}")
-        raise
+        # Não aborta o job.
+        pass
 
     # 18) Call Semanal – texto offline (semanal, preferencialmente 2ª feira)
     try:
@@ -291,11 +298,30 @@ def main() -> None:
 
     # 19) Itaú BBA — Cenário Brasil (PDF + resumo offline)
     try:
-        print("[19/19] Atualizando Itaú BBA — Cenário Brasil (PDF + resumo)...")
+        print("[19/21] Atualizando Itaú BBA — Cenário Brasil (PDF + resumo)...")
         out_path = atualizar_itau_bba_cenario_brasil()
         print(f"    ✔ Itaú BBA Cenário Brasil ok ({out_path}).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Itaú BBA Cenário Brasil: {e}")
+
+    # 20) Itaú BBA — Macro Visão (PDF + resumo offline)
+    try:
+        print("[20/21] Atualizando Itaú BBA — Macro Visão (PDF + resumo)...")
+        out_path = atualizar_itau_bba_macro_visao()
+        print(f"    ✔ Itaú BBA Macro Visão ok ({out_path}).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar Itaú BBA Macro Visão: {e}")
+
+    # 21) Itaú BBA — Resumo de Mercado consolidado (sem rede)
+    try:
+        print("[21/21] Gerando resumo Itaú BBA consolidado (sem rede)...")
+        txt = atualizar_itau_bba_resumo_mercado()
+        if not txt:
+            print("    ℹ Resumo consolidado: sem insumo suficiente.")
+        else:
+            print("    ✔ Resumo consolidado ok.")
+    except Exception as e:
+        print(f"    ❌ Erro ao gerar resumo Itaú BBA consolidado: {e}")
 
 
 

@@ -37,6 +37,11 @@ from config import (
     ITAU_BBA_CENARIO_BR_RESUMO_TXT,
     ITAU_BBA_CENARIO_BR_TEXTO_TXT,
     ITAU_BBA_CENARIO_BR_META_JSON,
+    ITAU_BBA_MACRO_VISAO_RESUMO_TXT,
+    ITAU_BBA_MACRO_VISAO_TEXTO_TXT,
+    ITAU_BBA_MACRO_VISAO_META_JSON,
+    ITAU_BBA_RESUMO_MERCADO_TXT,
+    ITAU_BBA_RESUMO_MERCADO_META_JSON,
 )
 
 from agenda_releases import carregar_agenda_releases_csv
@@ -7266,26 +7271,33 @@ def main():
             # -----------------------------
             try:
                 resumo_pdf = ""
-                if ITAU_BBA_CENARIO_BR_RESUMO_TXT.exists() and ITAU_BBA_CENARIO_BR_RESUMO_TXT.stat().st_size > 0:
+                if ITAU_BBA_RESUMO_MERCADO_TXT.exists() and ITAU_BBA_RESUMO_MERCADO_TXT.stat().st_size > 0:
+                    resumo_pdf = ITAU_BBA_RESUMO_MERCADO_TXT.read_text(encoding="utf-8")
+                elif ITAU_BBA_CENARIO_BR_RESUMO_TXT.exists() and ITAU_BBA_CENARIO_BR_RESUMO_TXT.stat().st_size > 0:
                     resumo_pdf = ITAU_BBA_CENARIO_BR_RESUMO_TXT.read_text(encoding="utf-8")
 
                 if resumo_pdf:
-                    st.markdown("### Resumo de mercado (Itaú BBA — Cenário Brasil)")
+                    st.markdown("### Resumo de mercado (Itaú BBA)")
 
                     # tenta mostrar a data de extração (se meta existir)
                     try:
-                        if ITAU_BBA_CENARIO_BR_META_JSON.exists() and ITAU_BBA_CENARIO_BR_META_JSON.stat().st_size > 0:
-                            meta = json.loads(ITAU_BBA_CENARIO_BR_META_JSON.read_text(encoding="utf-8"))
-                            extraido_em = str(meta.get("extraido_em", "")).strip()
-                            periodo = str(meta.get("periodo", "")).strip()
-                            titulo = str(meta.get("titulo", "")).strip()
+                        meta_path = ITAU_BBA_RESUMO_MERCADO_META_JSON if ITAU_BBA_RESUMO_MERCADO_META_JSON.exists() else ITAU_BBA_CENARIO_BR_META_JSON
+                        if meta_path.exists() and meta_path.stat().st_size > 0:
+                            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+
                             head_parts = []
-                            if titulo:
-                                head_parts.append(titulo)
-                            if periodo:
-                                head_parts.append(periodo)
-                            if extraido_em:
-                                head_parts.append(f"extraído em {extraido_em}")
+                            if isinstance(meta, dict):
+                                ge = str(meta.get("gerado_em") or meta.get("extraido_em") or "").strip()
+                                if ge:
+                                    head_parts.append(f"atualizado em {ge}")
+
+                                # no meta consolidado, mostramos se os dois insumos existem
+                                inputs = meta.get("inputs") if isinstance(meta.get("inputs"), dict) else None
+                                if inputs:
+                                    ok_c = bool(inputs.get("cenario_brasil", {}).get("ok"))
+                                    ok_m = bool(inputs.get("macro_visao", {}).get("ok"))
+                                    head_parts.append(f"Cenário Brasil={'ok' if ok_c else 'off'}")
+                                    head_parts.append(f"Macro Visão={'ok' if ok_m else 'off'}")
                             if head_parts:
                                 st.caption(" · ".join(head_parts))
                     except Exception:
@@ -7294,9 +7306,13 @@ def main():
                     st.markdown(resumo_pdf)
 
                     try:
-                        if ITAU_BBA_CENARIO_BR_TEXTO_TXT.exists() and ITAU_BBA_CENARIO_BR_TEXTO_TXT.stat().st_size > 0:
-                            with st.expander("Ver texto completo extraído do PDF", expanded=False):
+                        with st.expander("Ver texto completo extraído dos PDFs", expanded=False):
+                            if ITAU_BBA_CENARIO_BR_TEXTO_TXT.exists() and ITAU_BBA_CENARIO_BR_TEXTO_TXT.stat().st_size > 0:
+                                st.markdown("**Cenário Brasil**")
                                 st.text(ITAU_BBA_CENARIO_BR_TEXTO_TXT.read_text(encoding="utf-8"))
+                            if ITAU_BBA_MACRO_VISAO_TEXTO_TXT.exists() and ITAU_BBA_MACRO_VISAO_TEXTO_TXT.stat().st_size > 0:
+                                st.markdown("**Macro Visão**")
+                                st.text(ITAU_BBA_MACRO_VISAO_TEXTO_TXT.read_text(encoding="utf-8"))
                     except Exception:
                         pass
                 else:

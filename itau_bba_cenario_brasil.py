@@ -765,7 +765,7 @@ def _pick_latest_entry(entries: List[Dict[str, str]]) -> Optional[Dict[str, str]
     return entries_sorted[0]
 
 
-def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
+def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> Tuple[str, Dict[str, Any]]:
     def _score_text(t: str) -> int:
         tt = _clean(t)
         if not tt:
@@ -775,14 +775,16 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
         lines = tt.count("\n")
         return int(letters + min(lines, 400))
 
-    candidates: List[Tuple[str, str]] = []  # (label, text)
+    candidates: List[Tuple[str, str, Dict[str, Any]]] = []  # (label, text, stats)
 
     # 1) PyMuPDF (fitz): normalmente o melhor para extração robusta
     try:
         import fitz  # PyMuPDF
 
         doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        total_pages = int(doc.page_count)
         pages: List[str] = []
+        pages_with_text = 0
         for i in range(doc.page_count):
             try:
                 page = doc.load_page(i)
@@ -792,8 +794,22 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
             t = _clean(t)
             if t:
                 pages.append(t)
+                pages_with_text += 1
         doc.close()
-        candidates.append(("pymupdf", "\n\n".join(pages)))
+        raw = "\n\n".join(pages)
+        candidates.append(
+            (
+                "pymupdf",
+                raw,
+                {
+                    "extractor": "pymupdf",
+                    "pdf_pages": int(total_pages),
+                    "pages_with_text": int(pages_with_text),
+                    "raw_chars": int(len(raw)),
+                    "score": int(_score_text(raw)),
+                },
+            )
+        )
     except Exception:
         pass
 
@@ -802,7 +818,10 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
         import pdfplumber
 
         texts: List[str] = []
+        pages_with_text = 0
+        total_pages = 0
         with pdfplumber.open(BytesIO(pdf_bytes)) as pdf:
+            total_pages = len(pdf.pages)
             for page in pdf.pages:
                 try:
                     t = page.extract_text() or ""
@@ -811,7 +830,21 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
                 t = _clean(t)
                 if t:
                     texts.append(t)
-        candidates.append(("pdfplumber", "\n\n".join(texts)))
+                    pages_with_text += 1
+        raw = "\n\n".join(texts)
+        candidates.append(
+            (
+                "pdfplumber",
+                raw,
+                {
+                    "extractor": "pdfplumber",
+                    "pdf_pages": int(total_pages),
+                    "pages_with_text": int(pages_with_text),
+                    "raw_chars": int(len(raw)),
+                    "score": int(_score_text(raw)),
+                },
+            )
+        )
     except Exception:
         pass
 
@@ -826,6 +859,7 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
 
         reader = PdfReader(BytesIO(pdf_bytes))
         texts = []
+        pages_with_text = 0
         for p in getattr(reader, "pages", []) or []:
             try:
                 t = p.extract_text() or ""
@@ -834,7 +868,22 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
             t = _clean(t)
             if t:
                 texts.append(t)
-        candidates.append((label, "\n\n".join(texts)))
+                pages_with_text += 1
+        total_pages = len(getattr(reader, "pages", []) or [])
+        raw = "\n\n".join(texts)
+        candidates.append(
+            (
+                label,
+                raw,
+                {
+                    "extractor": label,
+                    "pdf_pages": int(total_pages),
+                    "pages_with_text": int(pages_with_text),
+                    "raw_chars": int(len(raw)),
+                    "score": int(_score_text(raw)),
+                },
+            )
+        )
     except Exception:
         pass
 
@@ -842,22 +891,29 @@ def _extract_text_from_pdf_bytes(pdf_bytes: bytes) -> str:
     best_raw = ""
     best_label = ""
     best_score = 0
-    for label, raw in candidates:
-        sc = _score_text(raw)
+    best_stats: Dict[str, Any] = {}
+    for label, raw, stats in candidates:
+        sc = int(stats.get("score", _score_text(raw)))
         if sc > best_score:
             best_score = sc
             best_label = label
             best_raw = raw
+            best_stats = stats
 
     if not best_raw:
-        return ""
+        return "", {"extractor": "", "pdf_pages": 0, "pages_with_text": 0, "raw_chars": 0, "score": 0}
 
     # Reflow preserva estrutura e reduz colagens
     out = _reflow_pdf_text(best_raw)
     # marca discretamente o extractor no começo (apenas no texto completo; resumo não usa isso)
     if best_label and out:
         out = f"[extractor={best_label}]\n\n" + out
-    return out
+    # guarda também métricas do texto pós-reflow
+    best_stats = {**(best_stats or {})}
+    best_stats["best_label"] = best_label
+    best_stats["reflow_chars"] = int(len(out or ""))
+    best_stats["reflow_lines"] = int((out or "").count("\n"))
+    return out, best_stats
 
 
 def atualizar_itau_bba_cenario_brasil() -> Path:
@@ -895,7 +951,7 @@ def atualizar_itau_bba_cenario_brasil() -> Path:
     # Atualiza o "latest"
     ITAU_BBA_CENARIO_BR_LATEST_PDF.write_bytes(pdf_bytes)
 
-    text = _extract_text_from_pdf_bytes(pdf_bytes)
+    text, extract_stats = _extract_text_from_pdf_bytes(pdf_bytes)
 
     # salva o texto completo extraído para uso no Streamlit (offline)
     try:
@@ -939,6 +995,7 @@ def atualizar_itau_bba_cenario_brasil() -> Path:
         "texto_lines": int((text or "").count("\n")),
         "resumo_sections": True,
         "resumo_lines": len(bullets or []),
+        "extract": extract_stats,
     }
     ITAU_BBA_CENARIO_BR_META_JSON.write_text(
         __import__("json").dumps(meta, ensure_ascii=False, indent=2),

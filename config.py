@@ -83,6 +83,17 @@ ITAU_BBA_CENARIO_BR_RESUMO_TXT = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_resum
 ITAU_BBA_CENARIO_BR_TEXTO_TXT = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_texto_extraido.txt"
 ITAU_BBA_CENARIO_BR_META_JSON = ITAU_BBA_CENARIO_BR_DIR / "cenario_brasil_meta.json"
 
+# Itaú BBA — Macro Visão (PDF + resumo offline; alimentado pelo job)
+ITAU_BBA_MACRO_VISAO_DIR = DATA_ITAU_BBA_DIR / "macro_visao"
+ITAU_BBA_MACRO_VISAO_LATEST_PDF = ITAU_BBA_MACRO_VISAO_DIR / "macro_visao_latest.pdf"
+ITAU_BBA_MACRO_VISAO_RESUMO_TXT = ITAU_BBA_MACRO_VISAO_DIR / "macro_visao_resumo.txt"
+ITAU_BBA_MACRO_VISAO_TEXTO_TXT = ITAU_BBA_MACRO_VISAO_DIR / "macro_visao_texto_extraido.txt"
+ITAU_BBA_MACRO_VISAO_META_JSON = ITAU_BBA_MACRO_VISAO_DIR / "macro_visao_meta.json"
+
+# Itaú BBA — Resumo de Mercado consolidado (Cenário Brasil + Macro Visão)
+ITAU_BBA_RESUMO_MERCADO_TXT = DATA_ITAU_BBA_DIR / "resumo_mercado_itau_bba.txt"
+ITAU_BBA_RESUMO_MERCADO_META_JSON = DATA_ITAU_BBA_DIR / "resumo_mercado_itau_bba_meta.json"
+
 # Agenda macro (calendário de divulgações / eventos) — CSV offline, alimentado pelo job
 DATA_AGENDA_DIR = DATA_DIR / "agenda"
 AGENDA_RELEASES_CSV = DATA_AGENDA_DIR / "agenda_releases.csv"
