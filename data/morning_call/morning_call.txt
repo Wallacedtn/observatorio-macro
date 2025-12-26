@@ -2,7 +2,7 @@ Principais Notícias desta Sexta-feira
 26 de dezembro de 2025
 BRASIL
 O Ibovespa subiu 1,46% e fechou aos 160.456 pontos (23/12/2025). O dólar (PTAX) subiu 0,46%, cotado a R$ 5,5637 (23/12/2025).
-Na curva de juros, DI1J27 em 13,62% (+0,00 p.p. no dia); DI1N29 em 13,44% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,30% e 5 anos em 13,83% (base 24/12/2025).
+Na curva de juros, DI1J27 em 13,53% (-0,09 p.p. no dia); DI1N29 em 13,36% (-0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,30% e 5 anos em 13,83% (base 24/12/2025).
 No Boletim Focus (19/12/2025), a mediana apontou IPCA 2025 em 4,32% (vs 4,34% no relatório anterior) e IPCA 2026 em 4,07% (vs 4,06% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -21,9 +21,9 @@ No campo macroeconômico, este relatório não inclui (ainda) uma leitura da age
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,23%
-S&P 500 Futuro: -0,11%
-Nasdaq Futuro: -0,14%
+Dow Jones Futuro: -0,32%
+S&P 500 Futuro: -0,19%
+Nasdaq Futuro: -0,18%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,4% do PIB (10/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +1,12%, a US$ 4529,41 por onça
+Ouro, +1,10%, a US$ 4528,51 por onça
 Petróleo em alta
 Petróleo WTI, +1,14%, a US$ 56,07 o barril
 Petróleo Brent, +1,13%, a US$ 60,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1789 dólar(es), a libra a 1,3520 dólar(es), o iene a 156,35 ienes por dólar e o yuan a 7,0063 yuans por dólar.
+O euro era negociado a 1,1771 dólar(es), a libra a 1,3494 dólar(es), o iene a 156,58 ienes por dólar e o yuan a 7,0063 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,44%, os de 5 anos em 3,71%, os de 10 anos em 4,17% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
