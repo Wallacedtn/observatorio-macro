@@ -24,13 +24,13 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2025-12-26,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.1363636363636465,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2025-12-26,mundo,mercados_globais.csv:brent_usd,preco_brent,60.61,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2025-12-26,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1346570999499317,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2025-12-26,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4510.53,False,True,True,Ouro,Aparece se preço+var existirem
-2025-12-26,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.6966451418461528,False,True,True,Ouro,Aparece se preço+var existirem
+2025-12-26,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4529.415,False,True,True,Ouro,Aparece se preço+var existirem
+2025-12-26,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,1.1182488432966986,False,True,True,Ouro,Aparece se preço+var existirem
 2025-12-26,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,96.1666666666667,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2025-12-26,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-4.094892716832588,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2025-12-26,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17761,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2025-12-26,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.34917,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2025-12-26,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,156.454,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-26,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17894,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-26,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.35196,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2025-12-26,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,156.348,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2025-12-26,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,7.00634,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2025-12-26,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,0.0964788539441485,False,True,True,índice do dólar,Aparece se var existir
 2025-12-26,mundo,mercados_globais.csv:ust_2y,yield_2y,3.44,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
@@ -44,10 +44,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2025-12-26,brasil,dados_curto_prazo_br,ibov_var_dia,1.4632418965233818,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2025-12-26,brasil,dados_curto_prazo_br,ibov_var_mes,1.1632232316800328,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2025-12-26,brasil,dados_curto_prazo_br,ibov_var_ano,33.574193548387086,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2025-12-26,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.6,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2025-12-26,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.015000000000000568,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2025-12-26,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.41,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2025-12-26,brasil,dados_curto_prazo_br,di_5_anos_delta,0.015000000000000568,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2025-12-26,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.615,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2025-12-26,brasil,dados_curto_prazo_br,di_2_anos_delta,0.0,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2025-12-26,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.44,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2025-12-26,brasil,dados_curto_prazo_br,di_5_anos_delta,0.04499999999999993,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2025-12-26,brasil,dados_curto_prazo_br,pre_2_anos,13.2998,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2025-12-26,brasil,dados_curto_prazo_br,pre_5_anos,13.8319,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2025-12-26,brasil,dados_curto_prazo_br,data_curva_anbima,24/12/2025,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
