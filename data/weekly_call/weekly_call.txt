@@ -1,33 +1,33 @@
 CALL SEMANAL
-Semana: 15/12/2025–19/12/2025
+Semana: 22/12/2025–26/12/2025
 
 RESUMO
-No Brasil, o Ibovespa caiu 2,47% na semana e fechou aos 158.473 pontos (na sexta-feira, 19/12/2025), vindo de 162.482 (na segunda-feira, 15/12/2025). No câmbio, o dólar (PTAX) subiu 2,28% e terminou em R$ 5,5154 (na sexta-feira, 19/12/2025), partindo de R$ 5,3923 (na segunda-feira, 15/12/2025). A divulgação do Boletim Focus (19/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,17% para 4,15%. para 2026, a mediana ficou em 4,12% (estável vs. 4,12%). Destaque na semana: Num dia de instabilidade no mercado financeiro, a bolsa teve forte queda, e o dólar subiu em meio à indefinição sobre os juros no Brasil e no exterior. No Brasil, a divulgação de pesquisas eleitorais e a divulgação da ata da última reunião do Comitê de Política Monetária (Copom) trouxeram instabilidade às negociações. (Fonte: Agência Brasil (16/12/2025)).
-No ouro, o metal subiu 0,79% na semana e encerrou em US$ 4339,65 (19/12/2025). Destaque no exterior: Padovan reiterou que o Brasil sempre lutou para integrar os setores automotivo e açucareiro na Tarifa Externa Comum (TEC) do Mercosul, saindo das atuais exceções e acordos bilaterais (como Brasil-Argentina), para criar uma política comum gradual. (Fonte: Agência Brasil (15/12/2025)).
+No Brasil, o Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025). A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%. Destaque na semana: O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia da instituição é manter a Selic neste patamar por bastante tempo. (Fonte: Agência Brasil (22/12/2025)).
+No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025). Destaque no exterior: A Guarda Costeira dos EUA apreendeu um superpetroleiro sancionado que transportava petróleo bruto venezuelano no início deste mês e tentou interceptar duas outras embarcações ligadas à Venezuela no fim de semana, segundo autoridades norte-americanas. (Fonte: Agência Brasil (23/12/2025)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 0,79% na semana e encerrou em US$ 4339,65 (19/12/2025).
+No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025).
 EXTERIOR E COMMODITIES
-- Agência Brasil (15/12/2025): Padovan reiterou que o Brasil sempre lutou para integrar os setores automotivo e açucareiro na Tarifa Externa Comum (TEC) do Mercosul, saindo das atuais exceções e acordos bilaterais (como Brasil-Argentina), para criar uma política comum gradual.
-- Agência Brasil (15/12/2025): A apreensão do navio-tanque Skipper, na costa da Venezuela na última quarta-feira (10), marcou a primeira captura de carga de petróleo venezuelana pelos Estados Unidos (EUA) desde que sanções norte-americanas foram impostas em 2019.
+- Agência Brasil (23/12/2025): A Guarda Costeira dos EUA apreendeu um superpetroleiro sancionado que transportava petróleo bruto venezuelano no início deste mês e tentou interceptar duas outras embarcações ligadas à Venezuela no fim de semana, segundo autoridades norte-americanas.
+- Agência Brasil (24/12/2025): A Embaixada da China em Washington expressou oposição a quaisquer tarifas.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 2,47% na semana e fechou aos 158.473 pontos (na sexta-feira, 19/12/2025), vindo de 162.482 (na segunda-feira, 15/12/2025). No câmbio, o dólar (PTAX) subiu 2,28% e terminou em R$ 5,5154 (na sexta-feira, 19/12/2025), partindo de R$ 5,3923 (na segunda-feira, 15/12/2025).
-No mercado doméstico, destaque para Bolsa cai com indefinição sobre juros no Brasil e no exterior — Agência Brasil - Tanto fatores internos como externos pressionaram o mercado financeiro. Também chamou atenção: Bolsa supera os 162 mil pontos com dados de desaceleração da economia — Agência Brasil - A bolsa teve forte alta após dados de desaceleração econômica.
-A divulgação do Boletim Focus (19/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,17% para 4,15%. para 2026, a mediana ficou em 4,12% (estável vs. 4,12%).
-Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - A previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA).
+O Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025).
+No mercado doméstico, destaque para Lula faz balanço de ações e desafios: "povo brasileiro é vencedor" — Agência Brasil - Entre as conquistas elencadas por Lula está a saída do Brasil do Mapa da Fome. Também chamou atenção: Após sete altas seguidas, dólar cai e fecha em R$ 5,53 — Agência Brasil - Após vários dias de turbulência, o mercado financeiro teve um dia de trégua.
+A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Nesta edição do boletim Focus, a estimativa das instituições financeiras para o crescimento da economia brasileira este ano passou de 2,25% para 2,26%. Também chamou atenção: Prévia de mostra inflação de 2025 dentro da meta do governo — Agência Brasil - O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base.
 INFLAÇÃO E JUROS
-- Agência Brasil (16/12/2025): Num dia de instabilidade no mercado financeiro, a bolsa teve forte queda, e o dólar subiu em meio à indefinição sobre os juros no Brasil e no exterior. No Brasil, a divulgação de pesquisas eleitorais e a divulgação da ata da última reunião do Comitê de Política Monetária (Copom) trouxeram instabilidade às negociações.
-- Agência Brasil (15/12/2025): O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia do BC é manter a Selic neste patamar por bastante tempo .
+- Agência Brasil (22/12/2025): O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia da instituição é manter a Selic neste patamar por bastante tempo.
+- Agência Brasil (23/12/2025): A cotação iniciou o dia estável, mas despencou a partir das 11h30, quando o Banco Central (BC) interveio no câmbio, e o ex-presidente Jair Bolsonaro anunciou o cancelamento de uma entrevista que concederia a um portal de notícias.
 ATIVIDADE E EMPREGO
-- Agência Brasil (16/12/2025): O resultado é o segundo mês consecutivo com queda na atividade econômica. Os dados fazem parte do Monitor do PIB, estudo mensal elaborado pelo Instituto Brasileiro de Economia (Ibre) da Fundação Getulio Vargas (FGV), divulgado nesta terça-feira (16).
-- Agência Brasil (19/12/2025): Das 30 cidades que mais perderam participação no PIB, sete tiveram perda relacionada à extração do petróleo, incluindo os cinco primeiros da lista: Maricá (RJ), Niterói (RJ), Saquarema (RJ), Ilhabela (SP) e Campos (RJ).
+- Agência Brasil (22/12/2025): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+- Agência Brasil (23/12/2025): Segundo o Ministério do Trabalho e Emprego (MTE), o saque será feito em duas parcelas.
 FISCAL E POLÍTICA
-- Agência Brasil (19/12/2025): Segundo ele, a arrecadação potencial pode ajudar a compensar a frustração de receitas decorrente da desidratação do pacote aprovado pelo Congresso. Haddad rejeitou críticas de que o governo teria sido ingênuo ao incluir no Orçamento medidas ainda não aprovadas pelo Congresso.
-- Agência Brasil (15/12/2025): Além do relatório mensal, o Tesouro Nacional disponibiliza os dados no Painel de Garantias Honradas . Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
+- Agência Brasil (22/12/2025): Em 2023, o governo federal limitou o número de passageiros no Santos Dumont em 6,5 milhões por ano. No ano seguinte, a Changi procurou o governo para renegociar o contrato.
+- Agência Brasil (26/12/2025): O balanço completo do Tesouro Direto está disponível na página do Tesouro Nacional na internet [https://www.tesourotransparente.gov.br/publicacoes/balanco-do-tesouro-direto-btd/2025/11].
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 22/12/2025 08:30 | Brasil: Brasil: Focus (expectativas)
-- 23/12/2025 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
-- 23/12/2025 | Brasil: Índice Nacional de Preços ao Consumidor Amplo Especial
-- 23/12/2025 08:30 | EUA: EUA: PIB (BEA)
+- 29/12/2025 08:30 | Brasil: Brasil: Focus (expectativas)
+- 30/12/2025 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 31/12/2025 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
+- 31/12/2025 9:30 | China: China: PMI (atividade)
