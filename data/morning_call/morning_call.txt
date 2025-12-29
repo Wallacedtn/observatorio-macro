@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 29 de dezembro de 2025
 BRASIL
 O Ibovespa subiu 0,27% e fechou aos 160.897 pontos (26/12/2025). O dólar (PTAX) subiu 0,12%, cotado a R$ 5,5407 (26/12/2025).
-Na curva de juros, DI1N27 em 13,32% (-0,00 p.p. no dia); DI1N29 em 13,33% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,20% e 5 anos em 13,77% (base 26/12/2025).
+Na curva de juros, DI1N27 em 13,30% (-0,02 p.p. no dia); DI1N29 em 13,29% (-0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,20% e 5 anos em 13,77% (base 26/12/2025).
 No Boletim Focus (26/12/2025), a mediana apontou IPCA 2025 em 4,31% (vs 4,32% no relatório anterior) e IPCA 2026 em 4,05% (vs 4,07% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,17 +13,17 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,41%, a 9032,00 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,36% (a 58,21)
-DAX (Alemanha): -0,01%
-FTSE 100 (Reino Unido): +0,21%
-CAC 40 (França): +0,15%
-FTSE MIB (Itália): -0,10%
+DAX (Alemanha): -0,04%
+FTSE 100 (Reino Unido): +0,02%
+CAC 40 (França): +0,18%
+FTSE MIB (Itália): -0,31%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,10%
-S&P 500 Futuro: -0,31%
-Nasdaq Futuro: -0,51%
+Dow Jones Futuro: -0,39%
+S&P 500 Futuro: -0,53%
+Nasdaq Futuro: -0,80%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,4% do PIB (10/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, -1,75%, a US$ 4452,16 por onça
+Ouro, -4,45%, a US$ 4329,96 por onça
 Petróleo em alta
 Petróleo WTI, +1,14%, a US$ 56,07 o barril
 Petróleo Brent, +1,13%, a US$ 60,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1760 dólar(es), a libra a 1,3479 dólar(es), o iene a 156,36 ienes por dólar e o yuan a 7,0009 yuans por dólar.
+O euro era negociado a 1,1782 dólar(es), a libra a 1,3495 dólar(es), o iene a 156,17 ienes por dólar e o yuan a 7,0009 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,44%, os de 5 anos em 3,71%, os de 10 anos em 4,17% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
