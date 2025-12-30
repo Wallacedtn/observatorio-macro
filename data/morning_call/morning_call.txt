@@ -1,44 +1,44 @@
 Principais Notícias desta Terça-feira
 30 de dezembro de 2025
 BRASIL
-O Ibovespa subiu 0,27% e fechou aos 160.897 pontos (26/12/2025). O dólar (PTAX) subiu 0,12%, cotado a R$ 5,5407 (26/12/2025).
+O Ibovespa caiu 0,25% e fechou aos 160.490 pontos (29/12/2025). O dólar (PTAX) subiu 0,59%, cotado a R$ 5,5733 (29/12/2025).
 Na curva de juros, DI1N27 em 13,34% (-0,01 p.p. no dia); DI1N29 em 13,30% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,19% e 5 anos em 13,74% (base 29/12/2025).
 No Boletim Focus (26/12/2025), a mediana apontou IPCA 2025 em 4,31% (vs 4,32% no relatório anterior) e IPCA 2026 em 4,05% (vs 4,07% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,12%, a 50465,35 pontos, enquanto o sul-coreano Kospi caiu 0,25%, a 4209,89 pontos.
-Em Hong Kong, o Hang Seng subiu 0,37%, a 25731,00 pontos, e em Taiwan o Taiex caiu 0,45%, a 28681,88 pontos.
-Na China continental, o Xangai Composto subiu 0,01%, a 3965,49 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,18%, a 9015,30 pontos.
+O índice japonês Nikkei caiu 0,37%, a 50339,48 pontos, enquanto o sul-coreano Kospi caiu 0,15%, a 4214,17 pontos.
+Em Hong Kong, o Hang Seng subiu 0,86%, a 25854,60 pontos, e em Taiwan o Taiex caiu 0,36%, a 28707,13 pontos.
+Na China continental, o Xangai Composto caiu 0,00%, a 3965,12 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,11%, a 9022,40 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,14% (a 58,29)
-DAX (Alemanha): +0,05%
-FTSE 100 (Reino Unido): -0,04%
-CAC 40 (França): +0,10%
-FTSE MIB (Itália): -0,38%
+DAX (Alemanha): +0,51%
+FTSE 100 (Reino Unido): +0,42%
+CAC 40 (França): +0,41%
+FTSE MIB (Itália): +1,09%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,03%
-S&P 500 Futuro: -0,09%
-Nasdaq Futuro: -0,17%
+Dow Jones Futuro: -0,13%
+S&P 500 Futuro: -0,16%
+Nasdaq Futuro: -0,21%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
-Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ OUT/2025).
-No fiscal, a dívida bruta do governo geral estava em 78,4% do PIB (10/2025).
+Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,2% (TRI ATÉ NOV/2025).
+No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,70%, a US$ 4362,33 por onça
+Ouro, +1,50%, a US$ 4396,99 por onça
 Petróleo em alta
 Petróleo WTI, +1,14%, a US$ 56,07 o barril
 Petróleo Brent, +1,13%, a US$ 60,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
-O euro era negociado a 1,1773 dólar(es), a libra a 1,3502 dólar(es), o iene a 156,31 ienes por dólar e o yuan a 7,0015 yuans por dólar.
+O euro era negociado a 1,1765 dólar(es), a libra a 1,3504 dólar(es), o iene a 155,94 ienes por dólar e o yuan a 6,9836 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,46%, os de 5 anos em 3,68%, os de 10 anos em 4,14% e os de 30 anos em 4,81%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
