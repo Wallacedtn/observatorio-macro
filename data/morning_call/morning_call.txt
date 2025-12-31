@@ -1,29 +1,29 @@
 Principais Notícias desta Quarta-feira
 31 de dezembro de 2025
 BRASIL
-O Ibovespa caiu 0,25% e fechou aos 160.490 pontos (29/12/2025). O dólar (PTAX) subiu 0,59%, cotado a R$ 5,5733 (29/12/2025).
+O Ibovespa subiu 0,40% e fechou aos 161.125 pontos (30/12/2025). O dólar (PTAX) caiu 1,28%, cotado a R$ 5,5018 (30/12/2025).
 Na curva de juros, DI1N27 em 13,37% (-0,04 p.p. no dia); DI1N29 em 13,27% (-0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,21% e 5 anos em 13,69% (base 30/12/2025).
 No Boletim Focus (26/12/2025), a mediana apontou IPCA 2025 em 4,31% (vs 4,32% no relatório anterior) e IPCA 2026 em 4,05% (vs 4,07% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei caiu 0,37%, a 50339,48 pontos, enquanto o sul-coreano Kospi caiu 0,15%, a 4214,17 pontos.
-Em Hong Kong, o Hang Seng caiu 0,65%, a 25686,55 pontos, e em Taiwan o Taiex subiu 0,70%, a 28907,70 pontos.
-Na China continental, o Xangai Composto subiu 0,14%, a 3970,57 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,08%, a 9015,00 pontos.
+Em Hong Kong, o Hang Seng caiu 0,87%, a 25630,54 pontos, e em Taiwan o Taiex subiu 0,89%, a 28963,60 pontos.
+Na China continental, o Xangai Composto subiu 0,09%, a 3968,84 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,04%, a 9018,80 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,53% (a 58,60)
 DAX (Alemanha): +0,57%
-FTSE 100 (Reino Unido): +0,75%
-CAC 40 (França): +0,69%
+FTSE 100 (Reino Unido): -0,06%
+CAC 40 (França): -0,51%
 FTSE MIB (Itália): +1,14%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,13%
-S&P 500 Futuro: -0,22%
-Nasdaq Futuro: -0,33%
+Dow Jones Futuro: -0,18%
+S&P 500 Futuro: -0,31%
+Nasdaq Futuro: -0,47%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,34%, a US$ 4353,61 por onça
+Ouro, -0,72%, a US$ 4307,27 por onça
 Petróleo em queda
 Petróleo WTI, -3,61%, a US$ 56,60 o barril
 Petróleo Brent, +0,00%, a US$ 63,70 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
-O euro era negociado a 1,1742 dólar(es), a libra a 1,3463 dólar(es), o iene a 156,45 ienes por dólar e o yuan a 6,9826 yuans por dólar.
+O euro era negociado a 1,1752 dólar(es), a libra a 1,3457 dólar(es), o iene a 156,60 ienes por dólar e o yuan a 6,9853 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,45%, os de 5 anos em 3,67%, os de 10 anos em 4,12% e os de 30 anos em 4,80%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
