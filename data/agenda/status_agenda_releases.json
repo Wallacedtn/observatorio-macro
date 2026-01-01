@@ -1,19 +1,19 @@
 {
   "ok": true,
-  "gerado_em": "2025-12-31T16:08:56",
-  "eventos_total": 1297,
-  "eventos_proximos_60d": 74,
+  "gerado_em": "2026-01-01T09:19:25",
+  "eventos_total": 1130,
+  "eventos_proximos_60d": 79,
   "fontes": {
     "BLS_ics": 125,
     "BEA_ics": 79,
-    "Fed_fomc_html": 17,
-    "IBGE_html": 9,
+    "Fed_fomc_html": 16,
+    "IBGE_html": 7,
     "BCB_ics": 686,
     "ECB_html": 8,
-    "Eurostat_html": 73,
-    "NBS_html": 284,
-    "GACC_html": 22,
-    "CN": 306
+    "Eurostat_html": 72,
+    "NBS_html": 142,
+    "GACC_html": 0,
+    "CN": 142
   },
   "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
