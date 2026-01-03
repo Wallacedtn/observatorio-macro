@@ -51,7 +51,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-03,brasil,dados_curto_prazo_br,pre_2_anos,13.067,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-01-03,brasil,dados_curto_prazo_br,pre_5_anos,13.5337,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-01-03,brasil,dados_curto_prazo_br,data_curva_anbima,02/01/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-01-03,brasil,dados_curto_prazo_br,selic_referencia,27/01/2026,False,True,,Copom,Aparece se houver referência
+2026-01-03,brasil,dados_curto_prazo_br,selic_referencia,28/01/2026,False,True,,Copom,Aparece se houver referência
 2026-01-03,brasil,dados_curto_prazo_br,selic_data_ultima_reuniao,10/12/2025,False,False,,decisão de política monetária,Aparece se não houver referência da próxima reunião
 2026-01-03,brasil,ipca_mensal_ibge.csv,ipca_mensal_valor,0.18,False,True,,IPCA,Aparece se houver valor e mês ref.
 2026-01-03,brasil,ipca_mensal_ibge.csv,ipca_mensal_ref,11/2025,False,True,,IPCA,Aparece se houver valor e mês ref.

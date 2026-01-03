@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "gerado_em": "2026-01-03T09:17:00",
-  "eventos_total": 1136,
-  "eventos_proximos_60d": 89,
+  "gerado_em": "2026-01-03T12:08:32",
+  "eventos_total": 444,
+  "eventos_proximos_60d": 78,
   "fontes": {
     "BLS_ics": 125,
     "BEA_ics": 79,
     "Fed_fomc_html": 16,
     "IBGE_html": 7,
-    "BCB_ics": 692,
+    "BCB_ics": 0,
     "ECB_html": 8,
     "Eurostat_html": 75,
     "NBS_html": 142,
