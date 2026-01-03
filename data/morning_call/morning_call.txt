@@ -25,7 +25,7 @@ Dow Jones Futuro: -0,50%
 S&P 500 Futuro: -0,37%
 Nasdaq Futuro: -0,75%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
-No radar, a próxima reunião do Copom está marcada para 28/01/2026.
+No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 11/2025 foi de 0,18% (abaixo da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,2% (TRI ATÉ NOV/2025).
 No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
@@ -42,6 +42,7 @@ O euro era negociado a 1,1718 dólar(es), a libra a 1,3457 dólar(es), o iene a 
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,73%, os de 10 anos em 4,18% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
+05/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 07/01 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 07/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 08/01 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
@@ -53,4 +54,3 @@ AGENDA (PRÓXIMOS DIAS)
 09/01 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 09/01 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 09/01 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-09/01 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
