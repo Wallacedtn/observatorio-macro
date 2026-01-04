@@ -39,7 +39,7 @@ Petróleo Brent, -0,94%, a US$ 63,10 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
 O euro era negociado a 1,1718 dólar(es), a libra a 1,3457 dólar(es), o iene a 156,87 ienes por dólar e o yuan a 6,9685 yuans por dólar.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,73%, os de 10 anos em 4,18% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 05/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
