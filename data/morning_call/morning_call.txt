@@ -1,17 +1,17 @@
-Principais Notícias desta Sábado
-3 de janeiro de 2026
+Principais Notícias desta Domingo
+4 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,40% e fechou aos 161.125 pontos (30/12/2025). O dólar (PTAX) caiu 1,28%, cotado a R$ 5,5018 (30/12/2025).
-Na curva de juros, DI1N27 em 13,24% (-0,03 p.p. no dia); DI1N29 em 13,14% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,07% e 5 anos em 13,53% (base 02/01/2026).
+Na curva de juros, DI1N27 em 13,24% (+0,00 p.p. no dia); DI1N29 em 13,14% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,07% e 5 anos em 13,53% (base 02/01/2026).
 No Boletim Focus (26/12/2025), a mediana apontou IPCA 2025 em 4,31% (vs 4,32% no relatório anterior) e IPCA 2026 em 4,05% (vs 4,07% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei caiu 0,37%, a 50339,48 pontos, enquanto o sul-coreano Kospi subiu 2,27%, a 4309,63 pontos.
 Em Hong Kong, o Hang Seng subiu 2,76%, a 26338,47 pontos, e em Taiwan o Taiex subiu 1,33%, a 29349,81 pontos.
 Na China continental, o Xangai Composto subiu 0,09%, a 3968,84 pontos.
 Na Oceania, o All Ordinaries, de Sydney, subiu 0,20%, a 9036,60 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,73% (a 59,03)
 DAX (Alemanha): +0,20%
 FTSE 100 (Reino Unido): +0,20%
@@ -19,7 +19,7 @@ CAC 40 (França): +0,56%
 FTSE MIB (Itália): +0,96%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,50%
 S&P 500 Futuro: -0,37%
