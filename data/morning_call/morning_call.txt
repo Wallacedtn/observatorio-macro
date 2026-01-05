@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 5 de janeiro de 2026
 BRASIL
 O Ibovespa caiu 0,36% e fechou aos 160.539 pontos (02/01/2026). O dólar (PTAX) caiu 1,19%, cotado a R$ 5,4366 (02/01/2026).
-Na curva de juros, DI1N27 em 13,25% (+0,00 p.p. no dia); DI1N29 em 13,13% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,07% e 5 anos em 13,53% (base 02/01/2026).
+Na curva de juros, DI1N27 em 13,27% (+0,02 p.p. no dia); DI1N29 em 13,14% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,07% e 5 anos em 13,53% (base 02/01/2026).
 No Boletim Focus (02/01/2026), a mediana apontou IPCA 2025 em 4,30% (vs 4,30% no relatório anterior) e IPCA 2026 em 4,03% (vs 4,02% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,15 +13,15 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,02%, a 9034,70 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,73% (a 59,03)
-DAX (Alemanha): +0,58%
-FTSE 100 (Reino Unido): +0,15%
-CAC 40 (França): +0,12%
-FTSE MIB (Itália): +0,60%
+DAX (Alemanha): +0,92%
+FTSE 100 (Reino Unido): +0,13%
+CAC 40 (França): -0,02%
+FTSE MIB (Itália): +0,73%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,09%
+Dow Jones Futuro: -0,12%
 S&P 500 Futuro: -0,01%
 Nasdaq Futuro: +0,09%
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +1,98%, a US$ 4417,48 por onça
+Ouro, +2,75%, a US$ 4450,77 por onça
 Petróleo em alta
 Petróleo WTI, +2,28%, a US$ 57,89 o barril
 Petróleo Brent, -0,94%, a US$ 63,10 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
-O euro era negociado a 1,1681 dólar(es), a libra a 1,3466 dólar(es), o iene a 156,59 ienes por dólar e o yuan a 6,9810 yuans por dólar.
+O euro era negociado a 1,1694 dólar(es), a libra a 1,3480 dólar(es), o iene a 156,67 ienes por dólar e o yuan a 6,9810 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,73%, os de 10 anos em 4,18% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
