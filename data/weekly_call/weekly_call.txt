@@ -3,17 +3,18 @@ Semana: 22/12/2025–26/12/2025
 
 RESUMO
 No Brasil, o Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025). A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%. Destaque na semana: O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia da instituição é manter a Selic neste patamar por bastante tempo. (Fonte: Agência Brasil (22/12/2025)).
-No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025). Destaque no exterior: A Guarda Costeira dos EUA apreendeu um superpetroleiro sancionado que transportava petróleo bruto venezuelano no início deste mês e tentou interceptar duas outras embarcações ligadas à Venezuela no fim de semana, segundo autoridades norte-americanas. (Fonte: Agência Brasil (23/12/2025)).
+No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025). Destaque no exterior: O presidente dos EUA, Donald Trump, prometeu repetidamente acabar com o conflito mais mortal na Europa desde a Segunda Guerra Mundial, e seu enviado Steve Witkoff e seu genro Jared Kushner estão negociando com a Rússia, a Ucrânia e as potências europeias. (Fonte: Agência Brasil (26/12/2025)).
 
 CENÁRIO INTERNACIONAL
 No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025).
 EXTERIOR E COMMODITIES
-- Agência Brasil (23/12/2025): A Guarda Costeira dos EUA apreendeu um superpetroleiro sancionado que transportava petróleo bruto venezuelano no início deste mês e tentou interceptar duas outras embarcações ligadas à Venezuela no fim de semana, segundo autoridades norte-americanas.
-- Agência Brasil (24/12/2025): A Embaixada da China em Washington expressou oposição a quaisquer tarifas.
+- Agência Brasil (26/12/2025): O presidente dos EUA, Donald Trump, prometeu repetidamente acabar com o conflito mais mortal na Europa desde a Segunda Guerra Mundial, e seu enviado Steve Witkoff e seu genro Jared Kushner estão negociando com a Rússia, a Ucrânia e as potências europeias.
+FISCAL E POLÍTICA
+- Agência Brasil (26/12/2025): A Síria vem sendo atingida por vários episódios de violência desde que o antigo líder Bashar al-Assad, alauita, foi deposto por uma ofensiva rebelde no ano passado e substituído por um governo liderado por membros da maioria muçulmana sunita.
 
 ENQUANTO ISSO, NO BRASIL…
 O Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025).
-No mercado doméstico, destaque para Lula faz balanço de ações e desafios: "povo brasileiro é vencedor" — Agência Brasil - Entre as conquistas elencadas por Lula está a saída do Brasil do Mapa da Fome. Também chamou atenção: Após sete altas seguidas, dólar cai e fecha em R$ 5,53 — Agência Brasil - Após vários dias de turbulência, o mercado financeiro teve um dia de trégua.
+No mercado doméstico, destaque para Após sete altas seguidas, dólar cai e fecha em R$ 5,53 — Agência Brasil - Após vários dias de turbulência, o mercado financeiro teve um dia de trégua. Também chamou atenção: Dólar aproxima-se de R$ 5,60 com remessas de empresas ao exterior — Agência Brasil - A bolsa teve leve queda, contrastando com as altas no mercado internacional.
 A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%.
 Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Nesta edição do boletim Focus, a estimativa das instituições financeiras para o crescimento da economia brasileira este ano passou de 2,25% para 2,26%. Também chamou atenção: Prévia de mostra inflação de 2025 dentro da meta do governo — Agência Brasil - O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base.
 INFLAÇÃO E JUROS
@@ -29,5 +30,3 @@ FISCAL E POLÍTICA
 DESTAQUES DA PRÓXIMA SEMANA
 - 29/12/2025 08:30 | Brasil: Brasil: Focus (expectativas)
 - 30/12/2025 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
-- 31/12/2025 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
-- 31/12/2025 9:30 | China: China: PMI (atividade)
