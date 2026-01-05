@@ -1,32 +1,42 @@
 CALL SEMANAL
-Semana: 22/12/2025–26/12/2025
+Semana: 29/12/2025–02/01/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025). A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%. Destaque na semana: O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia da instituição é manter a Selic neste patamar por bastante tempo. (Fonte: Agência Brasil (22/12/2025)).
-No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025). Destaque no exterior: O presidente dos EUA, Donald Trump, prometeu repetidamente acabar com o conflito mais mortal na Europa desde a Segunda Guerra Mundial, e seu enviado Steve Witkoff e seu genro Jared Kushner estão negociando com a Rússia, a Ucrânia e as potências europeias. (Fonte: Agência Brasil (26/12/2025)).
+No Brasil, o Ibovespa andou de lado 0,03% na semana e fechou aos 160.539 pontos (na sexta-feira, 02/01/2026), vindo de 160.490 (na segunda-feira, 29/12/2025). No câmbio, o dólar (PTAX) caiu 2,45% e terminou em R$ 5,4366 (na sexta-feira, 02/01/2026), partindo de R$ 5,5733 (na segunda-feira, 29/12/2025). A divulgação do Boletim Focus (02/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,06% para 4,07%. para 2027, a mediana caiu de 3,79% para 3,75%. Destaque na semana: Por se tratar do último mês do ano, quando os números se apresentam praticamente consolidados, o Boletim Focus, produzido pelo Banco Central, após consultar o mercado financeiro, não apresentou, nesta segunda-feira (29), em Brasília, projeções para a taxa básica de juros - a Selic. (Fonte: Agência Brasil (29/12/2025)).
+No ouro, o metal caiu 0,18% na semana e encerrou em US$ 4320,82 (02/01/2026). Destaque no exterior: A Casa Branca não fez comentários sobre a questão do envio de tropas dos EUA para a Ucrânia em qualquer acordo de paz com a Rússia. Ambos os lados têm atacado ativos navais e comerciais no Mar Negro e além . (Fonte: Agência Brasil (30/12/2025)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 1,03% na semana e encerrou em US$ 4528,51 (26/12/2025).
+No ouro, o metal caiu 0,18% na semana e encerrou em US$ 4320,82 (02/01/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (26/12/2025): O presidente dos EUA, Donald Trump, prometeu repetidamente acabar com o conflito mais mortal na Europa desde a Segunda Guerra Mundial, e seu enviado Steve Witkoff e seu genro Jared Kushner estão negociando com a Rússia, a Ucrânia e as potências europeias.
+- Agência Brasil (30/12/2025): A Casa Branca não fez comentários sobre a questão do envio de tropas dos EUA para a Ucrânia em qualquer acordo de paz com a Rússia. Ambos os lados têm atacado ativos navais e comerciais no Mar Negro e além .
+- Agência Brasil (31/12/2025): Também neste ano, os embarques australianos para a China aumentaram, ganhando participação às custas da carne bovina dos EUA, depois que Pequim, em março, permitiu que as licenças expirassem em centenas de frigoríficos norte-americanos e o presidente dos EUA, Donald Trump, desencadeou uma guerra tarifária.
 FISCAL E POLÍTICA
-- Agência Brasil (26/12/2025): A Síria vem sendo atingida por vários episódios de violência desde que o antigo líder Bashar al-Assad, alauita, foi deposto por uma ofensiva rebelde no ano passado e substituído por um governo liderado por membros da maioria muçulmana sunita.
+- Agência Brasil (02/01/2026): Menos de dois meses após o início do mandato , o novo governo da Bolívia já enfrenta a primeira onda de protestos e paralisações convocados por sindicatos e movimentos sociais.
+- Agência Brasil (29/12/2025): O governo venezuelano não comentou o incidente descrito por Trump, e não houve relatos independentes da Venezuela sobre o fato.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 1,74% na semana e fechou aos 160.897 pontos (na sexta-feira, 26/12/2025), vindo de 158.142 (na segunda-feira, 22/12/2025). No câmbio, o dólar (PTAX) andou de lado 0,04% e terminou em R$ 5,5407 (na sexta-feira, 26/12/2025), partindo de R$ 5,5383 (na segunda-feira, 22/12/2025).
-No mercado doméstico, destaque para Após sete altas seguidas, dólar cai e fecha em R$ 5,53 — Agência Brasil - Após vários dias de turbulência, o mercado financeiro teve um dia de trégua. Também chamou atenção: Dólar aproxima-se de R$ 5,60 com remessas de empresas ao exterior — Agência Brasil - A bolsa teve leve queda, contrastando com as altas no mercado internacional.
-A divulgação do Boletim Focus (26/12/2025) trouxe revisão nas projeções: para 2025, a mediana caiu de 4,14% para 4,12%. para 2026, a mediana caiu de 4,14% para 4,11%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Nesta edição do boletim Focus, a estimativa das instituições financeiras para o crescimento da economia brasileira este ano passou de 2,25% para 2,26%. Também chamou atenção: Prévia de mostra inflação de 2025 dentro da meta do governo — Agência Brasil - O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base.
+O Ibovespa andou de lado 0,03% na semana e fechou aos 160.539 pontos (na sexta-feira, 02/01/2026), vindo de 160.490 (na segunda-feira, 29/12/2025). No câmbio, o dólar (PTAX) caiu 2,45% e terminou em R$ 5,4366 (na sexta-feira, 02/01/2026), partindo de R$ 5,5733 (na segunda-feira, 29/12/2025).
+Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
+A divulgação do Boletim Focus (02/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,06% para 4,07%. para 2027, a mediana caiu de 3,79% para 3,75%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão de inflação para em 2025 — Agência Brasil - No caso do Índice de Preços ao Consumidor Amplo (IPCA, a inflação oficial do país), o mercado financeiro reduziu as expectativas pela sétima semana consecutiva. Também chamou atenção: Inflação do aluguel encerra 2025 com queda de — Agência Brasil - Segundo o boletim Focus, divulgado nesta segunda-feira (29), o mercado financeiro prevê que o ano fechará.
 INFLAÇÃO E JUROS
-- Agência Brasil (22/12/2025): O colegiado não deu pistas de quando deve começar a cortar os juros. Em comunicado, o BC informou que o cenário atual está marcado por grande incerteza, que exige cautela na política monetária, e que a estratégia da instituição é manter a Selic neste patamar por bastante tempo.
-- Agência Brasil (23/12/2025): A cotação iniciou o dia estável, mas despencou a partir das 11h30, quando o Banco Central (BC) interveio no câmbio, e o ex-presidente Jair Bolsonaro anunciou o cancelamento de uma entrevista que concederia a um portal de notícias.
+- Agência Brasil (29/12/2025): Por se tratar do último mês do ano, quando os números se apresentam praticamente consolidados, o Boletim Focus, produzido pelo Banco Central, após consultar o mercado financeiro, não apresentou, nesta segunda-feira (29), em Brasília, projeções para a taxa básica de juros - a Selic.
+- Agência Brasil (30/12/2025): Claro que não tivemos, na plenitude, tudo que esperávamos, mas foi um julgamento que retrata a expectativa da categoria.
 ATIVIDADE E EMPREGO
-- Agência Brasil (22/12/2025): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
-- Agência Brasil (23/12/2025): Segundo o Ministério do Trabalho e Emprego (MTE), o saque será feito em duas parcelas.
+- Agência Brasil (02/01/2026): Os empreendedores que realizam os dois tipos de atividade precisam pagar os dois impostos, desembolsando R$ 6 a mais na contribuição.
+- Agência Brasil (01/01/2026): Desse total, três são federais: o Programa de Integração Social (PIS), a Contribuição para o Financiamento da Seguridade Social (Cofins) e o Imposto sobre Produtos Industrializados (IPI).
 FISCAL E POLÍTICA
-- Agência Brasil (22/12/2025): Em 2023, o governo federal limitou o número de passageiros no Santos Dumont em 6,5 milhões por ano. No ano seguinte, a Changi procurou o governo para renegociar o contrato.
-- Agência Brasil (26/12/2025): O governo do Rio de Janeiro sancionou lei que autoriza adesão ao Programa de Pleno Pagamento das Dívidas dos Estados (Propag). O texto foi publicado no Diário Oficial desta sexta-feira (26) e determina que o Poder Executivo solicite o encerramento do Regime de Recuperação Fiscal (RRF) para ingressar no novo modelo .
+- Agência Brasil (29/12/2025): As contas do Governo Central (Tesouro Nacional, Banco Central e Previdência Social) apresentaram déficit primário de R$ 20,2 bilhões em novembro de 2025. O resultado foi divulgado nesta segunda-feira (29) pelo Tesouro Nacional.
+- Agência Brasil (01/01/2026): O presidente Luiz Inácio Lula da Silva sancionou com 26 vetos a Lei de Diretrizes Orçamentárias (LDO), aprovada pelo Congresso Nacional em dezembro . Pela legislação do arcabouço fiscal, a meta será cumprida mesmo com resultado zero.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 29/12/2025 08:30 | Brasil: Brasil: Focus (expectativas)
-- 30/12/2025 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 05/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 07/01/2026 12:00 | Europa: Europa: inflação (HICP) (Eurostat)
+- 07/01/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 08/01/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
+- 08/01/2026 12:00 | Europa: Europa: desemprego (Eurostat)
+- 08/01/2026 12:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
+- 08/01/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+- 09/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor
+- 09/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
+- 09/01/2026 9:30 | China: China: CPI (inflação ao consumidor)
