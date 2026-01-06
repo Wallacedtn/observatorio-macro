@@ -13,10 +13,10 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,42%, a 8996,90 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,90% (a 59,56)
-DAX (Alemanha): +0,29%
-FTSE 100 (Reino Unido): +1,20%
-CAC 40 (França): +0,25%
-FTSE MIB (Itália): +0,25%
+DAX (Alemanha): +0,11%
+FTSE 100 (Reino Unido): +1,18%
+CAC 40 (França): +0,32%
+FTSE MIB (Itália): -0,20%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,85%, a US$ 4486,74 por onça
+Ouro, +0,81%, a US$ 4485,18 por onça
 Petróleo em alta
 Petróleo WTI, +2,28%, a US$ 57,89 o barril
 Petróleo Brent, -0,94%, a US$ 63,10 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,11%.
-O euro era negociado a 1,1707 dólar(es), a libra a 1,3522 dólar(es), o iene a 156,48 ienes por dólar e o yuan a 6,9800 yuans por dólar.
+O euro era negociado a 1,1685 dólar(es), a libra a 1,3493 dólar(es), o iene a 156,74 ienes por dólar e o yuan a 6,9800 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,74%, os de 10 anos em 4,19% e os de 30 anos em 4,86%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
