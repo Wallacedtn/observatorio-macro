@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 6 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,83% e fechou aos 161.870 pontos (05/01/2026). O dólar (PTAX) caiu 0,04%, cotado a R$ 5,4345 (05/01/2026).
-Na curva de juros, DI1N27 em 13,22% (-0,02 p.p. no dia); DI1N29 em 13,10% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,02% e 5 anos em 13,54% (base 05/01/2026).
+Na curva de juros, DI1N27 em 13,23% (-0,01 p.p. no dia); DI1N29 em 13,09% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,02% e 5 anos em 13,54% (base 05/01/2026).
 No Boletim Focus (02/01/2026), a mediana apontou IPCA 2025 em 4,30% (vs 4,30% no relatório anterior) e IPCA 2026 em 4,03% (vs 4,02% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,10 +13,10 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,42%, a 8996,90 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,90% (a 59,56)
-DAX (Alemanha): +0,19%
-FTSE 100 (Reino Unido): +0,69%
-CAC 40 (França): -0,40%
-FTSE MIB (Itália): +0,32%
+DAX (Alemanha): +0,29%
+FTSE 100 (Reino Unido): +1,20%
+CAC 40 (França): +0,25%
+FTSE MIB (Itália): +0,25%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,33%, a US$ 4463,89 por onça
+Ouro, +0,85%, a US$ 4486,74 por onça
 Petróleo em alta
 Petróleo WTI, +2,28%, a US$ 57,89 o barril
 Petróleo Brent, -0,94%, a US$ 63,10 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,11%.
-O euro era negociado a 1,1711 dólar(es), a libra a 1,3526 dólar(es), o iene a 156,36 ienes por dólar e o yuan a 6,9800 yuans por dólar.
+O euro era negociado a 1,1707 dólar(es), a libra a 1,3522 dólar(es), o iene a 156,48 ienes por dólar e o yuan a 6,9800 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,74%, os de 10 anos em 4,19% e os de 30 anos em 4,86%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
