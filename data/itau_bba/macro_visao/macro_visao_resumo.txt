@@ -1,37 +1,23 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: Deterioração fiscal no mundo (17/12/2025)
-Extraído em: 2026-01-09T16:07:35
+Referência: IDAT-Imob: O novo índice de preços imobiliários (22/12/2025)
+Extraído em: 2026-01-10T00:10:03
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Nesse estudo, estimamos o tamanho do esforço fiscal necessário para estabilizar a dívida pública como proporção do PIB no patamar atual em 30 países, considerando os patamares atuais de juros reais de 5 anos.
-- Além disso, há elevação da despesa com juros, diante de uma política monetária mais restritiva para combater os efeitos inflacionários resultantes da reabertura (e estímulos) e de restrições de oferta na saída da pandemia.
-- do PIB em 4 anos, em tendência próxima a esperada no Brasil, um país emergente de patamar elevado de dívida pública (gráfico 18) e taxas de juros bem mais elevadas.
-- No caso brasileiro, utilizando o nosso cenário prospectivo e a definição de dívida do Banco Central, e não do FMI, estimamos uma necessidade de ajuste menor, mas ainda assim expressiva, cerca de 4% do PIB.
+- (IV) 2019-2021 - reaquecimento do mercado: fase de forte retomada dos preços de imóveis, principalmente devido à queda de juros em decorrência da crise sanitária da pandemia do COVID-19 (SELIC chega 2% a.a.
+- (III) 2016-2018 - preços estagnados: nesse período de forte recessão/estagnação econômica e manutenção de juros elevados, o IDAT-Imob permaneceu próximo de 0% a/a, refletindo a estagnação nominal de preços dos imóveis.
+- (II) 2014-2015 - forte desaceleração: aguda desaceleração dos preços de imóveis, fortemente correlacionado com a desaceleração e crise econômica do período, impulsionado também pela mudança para um regime restritivo de juros.
+- (V) 2022-atual - desaceleração recente: Os anos mais recentes marcam uma nova desaceleração dos preços, mediante a patamares de juros a níveis contracionistas.
 
 ### Inflação
-- Esse crescimento é decorrente, ao menos parcialmente, da descoordenação da política econômica pós pandemia, com a expansão fiscal contribuindo para a elevação da inflação e tendo que ser parcialmente contrabalanceada pela política monetária mais restritiva.
-- As consequências inflacionárias são fáceis de se antever.
-- Dado o elevado custo social dos surtos inflacionários, a própria sustentabilidade política do ajuste “fácil” parece questionável.
+- Essa dinâmica foi na contramão da inflação geral (medida pelo IPCA, linha azul da Figura 17), que chegou a 10,4% a/a em 2016.
 - Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
 
-### Atividade e trabalho
-- Por outro lado, houve impacto negativo e aumento de expectativas após a revisão da meta fiscal de 2025, aprovação da PEC dos Precatórios e, mais recentemente, do anúncio de pacote fiscal sem iniciativas de redução de gastos e incluindo proposta de isenção do imposto de renda.
-- Para cada país, utilizamos a média do juro real de mercado de 5 anos nos últimos 12 meses1, a projeção de PIB do FMI para 5 anos à frente e como ponto de partida os dados realizados de superávit primário e dívida bruta como proporção do PIB de 2024, conforme harmonizado pelo FMI para 𝑟, 𝑔, 𝑠 𝑒 𝐷, respectivamente.
-- Entre os países analisados, 20 necessitam de ajuste fiscal superior a 1% do PIB.
-- Elevação dos gastos públicos com proteção social como % PIB Fonte: OCDE, Itaú 6.
-
-### Fiscal
-- Em artigo na época, Blanchard (2019) argumentou que, nesse regime, o custo fiscal e de bem-estar atrelado ao endividamento público seria baixo.
-- Em suma, a deterioração fiscal recente exige ajustes significativos em grande parte dos países, seja por meio de aumento de tributos ou redução de gastos, conforme cada situação.
-- Deterioração pós-pandemia, maior necessidade de ajuste Nos últimos 5 anos, a dívida pública apresentou significativa deterioração em grande parte do mundo, superando tanto o nível pré-pandemia quanto as projeções feitas antes da eclosão da Covid-19.
-- Enquanto o FMI projetava, em 2017, que menos de 30% dos países veriam aumento da dívida pública em cinco anos, essa estimativa saltou para cerca de 60% em 2025 - com pouca diferença entre economias avançadas e emergentes (gráfico 17).
-
 ### Outros
-- Macro Visão 17 de dezembro de 2025 A última página deste relatório contém informações importantes sobre o seu conteúdo.
-- O governo recuou após reação de mercado, com queda posterior da primeira-ministra Liz Truss; ii) Estados Unidos em 2023 (+0.4p.p.
-- em 20 dias): redução de rating pela Fitch (de AAA para AA+), iii) França em 2024 (+0.4p.p.
-- Esses episódios foram seguidos de uma queda de, em média, -0,8p.p.
+- Macro Visão 22 de dezembro de 2025 Não Corporativo A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- Com isso, o cálculo do IDAT-Imob consiste em duas etapas: a primeira é calcular as variações de preços no nível de cada prédio; e a segunda consiste na agregação das variações para formar um índice mensal, cuja base é o 4º trimestre de 2019 (=100).
+- A Tabela 2 exemplifica o cálculo da variação de preços.
+- Tabela 5: IDAT-Imob por idade de imóveis em Out/2025 Fonte: Itaú Out/2025 var.
 
-Fonte (download): Itaú BBA (2026-01-09)
+Fonte (download): Itaú BBA (2026-01-10)

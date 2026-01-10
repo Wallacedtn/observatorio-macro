@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-01-09T16:07:35
+Gerado em: 2026-01-10T00:10:03
 
 RESUMO (EXTRATIVO)
 
@@ -7,25 +7,22 @@ RESUMO (EXTRATIVO)
 - O cenário evoluiu de forma favorável, com sinais de desaceleração da atividade e melhora qualitativa da inflação, criando condições para o início do ciclo de cortes de juros no próximo ano.
 - Barra mais alta para corte de juros em janeiro Real: limitado por fatores domésticos Mantivemos nossa projeção para a taxa de câmbio em R$/US$ 5,50 para 2026.
 - O cenário externo mais benigno, com expectativa de mais cortes na taxa de juros americana e de um enfraquecimento adicional do dólar no ano que vem, em condições normais abriria espaço para um real mais apreciado.
-- Nesse estudo, estimamos o tamanho do esforço fiscal necessário para estabilizar a dívida pública como proporção do PIB no patamar atual em 30 países, considerando os patamares atuais de juros reais de 5 anos.
+- Para 2026, mantivemos a projeção de crescimento do PIB em 1,7%, com viés de alta, à luz da possível adoção de medidas fiscais e parafiscais de caráter contracíclico, que podem mitigar a desaceleração da atividade.
 
 ### Inflação
 - Também ajustamos marginalmente para cima a projeção para a indústria, movimento que é, em grande parte, compensado por uma pequena revisão baixista na expectativa para o setor de serviços.
 - A queda dos IGPs, especialmente nos componentes de bens de consumo final, já vem sendo repassada ao IPCA, reforçando a tendência de desinflação de bens industriais.
+- Essa dinâmica foi na contramão da inflação geral (medida pelo IPCA, linha azul da Figura 17), que chegou a 10,4% a/a em 2016.
 - O cenário evoluiu de forma favorável ao longo dos últimos meses, com sinais de desaceleração da atividade, incipientes de desaquecimento do mercado de trabalho e melhora qualitativa da inflação.
-- Esse crescimento é decorrente, ao menos parcialmente, da descoordenação da política econômica pós pandemia, com a expansão fiscal contribuindo para a elevação da inflação e tendo que ser parcialmente contrabalanceada pela política monetária mais restritiva.
 
 ### Atividade e trabalho
 - A projeção nesse horizonte ainda é superior à média histórica, próxima de 2,2% do PIB, mas aponta para uma trajetória de convergência gradual, em linha com a esperada desaceleração da atividade econômica nos próximos anos.
 - Para 2027, projetamos crescimento de 1,7% do PIB, com o menor impulso fiscal sendo contrabalançado pela redução na intensidade contracionista da política monetária.
 - Mantivemos nossa projeção para déficit em conta corrente de US$ 78 bilhões (3,5% do PIB) em 2025 e US$ 77 bilhões (3,1% do PIB) em 2026.
-- Por outro lado, houve impacto negativo e aumento de expectativas após a revisão da meta fiscal de 2025, aprovação da PEC dos Precatórios e, mais recentemente, do anúncio de pacote fiscal sem iniciativas de redução de gastos e incluindo proposta de isenção do imposto de renda.
+- Para 2027 projetamos déficit de US$ 71 bilhões (2,8% PIB).
 
 ### Fiscal
-- Em artigo na época, Blanchard (2019) argumentou que, nesse regime, o custo fiscal e de bem-estar atrelado ao endividamento público seria baixo.
-- Em suma, a deterioração fiscal recente exige ajustes significativos em grande parte dos países, seja por meio de aumento de tributos ou redução de gastos, conforme cada situação.
-- Deterioração pós-pandemia, maior necessidade de ajuste Nos últimos 5 anos, a dívida pública apresentou significativa deterioração em grande parte do mundo, superando tanto o nível pré-pandemia quanto as projeções feitas antes da eclosão da Covid-19.
-- Enquanto o FMI projetava, em 2017, que menos de 30% dos países veriam aumento da dívida pública em cinco anos, essa estimativa saltou para cerca de 60% em 2025 - com pouca diferença entre economias avançadas e emergentes (gráfico 17).
+- Para o ano que vem, o principal risco segue sendo a adoção de medidas que enfraqueçam, direta ou indiretamente, as restrições impostas pelo arcabouço fiscal, regra que em seu formato atual já se mostra insuficiente para garantir trajetória de superávits capaz de estabilizar a dívida pública.
 
 ### Câmbio e externo
 - O aumento do prêmio de risco tipicamente observado em anos eleitorais limita o potencial de valorização do real, compensando a expectativa de um ambiente externo mais favorável no próximo ano.
@@ -35,6 +32,6 @@ RESUMO (EXTRATIVO)
 - O balanço de riscos para a projeção segue assimétrico para baixo em itens comercializáveis.
 - A última página deste relatório contém informações importantes sobre o seu conteúdo.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
-- Macro Visão 17 de dezembro de 2025 A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- Macro Visão 22 de dezembro de 2025 Não Corporativo A última página deste relatório contém informações importantes sobre o seu conteúdo.
 
-Fonte: Itaú BBA (2026-01-09)
+Fonte: Itaú BBA (2026-01-10)
