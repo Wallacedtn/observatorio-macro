@@ -11,19 +11,19 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-10,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,0.9171539171352272,False,True,True,Xangai,Aparece se nível+var existirem
 2026-01-10,mundo,mercados_globais.csv:asx_nivel,nivel_asx,9045.9,False,True,True,All Ordinaries,Aparece se nível+var existirem
 2026-01-10,mundo,mercados_globais.csv:asx_var_pct,var_asx,-0.0068645173100345,False,True,True,All Ordinaries,Aparece se nível+var existirem
-2026-01-10,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,59.75,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
-2026-01-10,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,-0.2004342742608966,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
+2026-01-10,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,60.4,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
+2026-01-10,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,1.087866108786617,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-01-10,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.5339974673126635,False,True,True,DAX,Aparece se var existir
 2026-01-10,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,0.7955447106879232,False,True,True,FTSE 100,Aparece se var existir
 2026-01-10,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,1.4389571381954624,False,True,True,CAC 40,Aparece se var existir
 2026-01-10,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,0.1041345078024447,False,True,True,FTSE MIB,Aparece se var existir
-2026-01-10,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,100734.69387755102,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
-2026-01-10,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,99817.38505747129,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
-2026-01-10,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,99615.8427403659,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-01-10,mundo,mercados_globais.csv:wti_usd,preco_wti,58.1,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-10,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.555672085299764,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-10,mundo,mercados_globais.csv:brent_usd,preco_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-10,mundo,mercados_globais.csv:brent_var_pct,var_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-10,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.1697209706423175,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2026-01-10,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.1113185866130406,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
+2026-01-10,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.2725113870829632,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
+2026-01-10,mundo,mercados_globais.csv:wti_usd,preco_wti,58.1,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-10,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.555672085299764,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-10,mundo,mercados_globais.csv:brent_usd,preco_brent,63.0,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-10,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.645692158760892,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-10,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4508.015,False,True,True,Ouro,Aparece se preço+var existirem
 2026-01-10,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.6622967585196093,False,True,True,Ouro,Aparece se preço+var existirem
 2026-01-10,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,96.1666666666667,False,True,True,Minério de ferro,Aparece se preço+var existirem
