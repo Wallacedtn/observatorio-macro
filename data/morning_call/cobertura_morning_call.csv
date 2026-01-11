@@ -20,14 +20,14 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-11,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.1717414583880527,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-01-11,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.1113185866130406,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-01-11,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.2783509168061693,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-01-11,mundo,mercados_globais.csv:wti_usd,preco_wti,58.1,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-11,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.555672085299764,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-11,mundo,mercados_globais.csv:brent_usd,preco_brent,63.0,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-11,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.645692158760892,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-11,mundo,mercados_globais.csv:wti_usd,preco_wti,58.1,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-11,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.555672085299764,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-11,mundo,mercados_globais.csv:brent_usd,preco_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-11,mundo,mercados_globais.csv:brent_var_pct,var_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-11,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4508.015,False,True,True,Ouro,Aparece se preço+var existirem
 2026-01-11,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.6622967585196093,False,True,True,Ouro,Aparece se preço+var existirem
-2026-01-11,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,96.1666666666667,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2026-01-11,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-4.094892716832588,False,True,True,Minério de ferro,Aparece se preço+var existirem
+2026-01-11,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,,True,False,True,Minério de ferro,Aparece se preço+var existirem
+2026-01-11,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,,True,False,True,Minério de ferro,Aparece se preço+var existirem
 2026-01-11,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.16348,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-01-11,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.34069,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-01-11,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,157.887,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem

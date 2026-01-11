@@ -30,12 +30,12 @@ Na inflação, o IPCA de 12/2025 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,2% (TRI ATÉ NOV/2025).
 No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
-Minério de ferro em queda
-Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
 Ouro, +0,66%, a US$ 4508,02 por onça
-Petróleo em alta
-Petróleo WTI, +1,56%, a US$ 58,10 o barril
-Petróleo Brent, +1,65%, a US$ 63,00 o barril
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,11%.
 O euro era negociado a 1,1635 dólar(es), a libra a 1,3407 dólar(es), o iene a 157,89 ienes por dólar e o yuan a 6,9829 yuans por dólar.
@@ -43,14 +43,12 @@ Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,49%, os de 5 anos e
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 12/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-13/01 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
 13/01 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 13/01 [US] EUA: CPI (inflação ao consumidor) (https://www.bls.gov/schedule/)
-14/01 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
 14/01 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
 14/01 [US] EUA: transações internacionais (BEA) (https://www.bea.gov/news/schedule)
-15/01 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
 15/01 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 15/01 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 15/01 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 16/01 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+16/01 [US] EUA: posição de investimento internacional (BEA) (https://www.bea.gov/news/schedule)
