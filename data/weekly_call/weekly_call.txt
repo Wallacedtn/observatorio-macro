@@ -3,16 +3,11 @@ Semana: 29/12/2025–02/01/2026
 
 RESUMO
 No Brasil, o Ibovespa andou de lado 0,03% na semana e fechou aos 160.539 pontos (na sexta-feira, 02/01/2026), vindo de 160.490 (na segunda-feira, 29/12/2025). No câmbio, o dólar (PTAX) caiu 2,45% e terminou em R$ 5,4366 (na sexta-feira, 02/01/2026), partindo de R$ 5,5733 (na segunda-feira, 29/12/2025). A divulgação do Boletim Focus (02/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,06% para 4,07%. para 2027, a mediana caiu de 3,79% para 3,75%. Destaque na semana: Por se tratar do último mês do ano, quando os números se apresentam praticamente consolidados, o Boletim Focus, produzido pelo Banco Central, após consultar o mercado financeiro, não apresentou, nesta segunda-feira (29), em Brasília, projeções para a taxa básica de juros - a Selic. (Fonte: Agência Brasil (29/12/2025)).
-No ouro, o metal caiu 0,18% na semana e encerrou em US$ 4320,82 (02/01/2026). Destaque no exterior: A Casa Branca não fez comentários sobre a questão do envio de tropas dos EUA para a Ucrânia em qualquer acordo de paz com a Rússia. Ambos os lados têm atacado ativos navais e comerciais no Mar Negro e além . (Fonte: Agência Brasil (30/12/2025)).
+No ouro, o metal caiu 0,18% na semana e encerrou em US$ 4320,82 (02/01/2026).
 
 CENÁRIO INTERNACIONAL
 No ouro, o metal caiu 0,18% na semana e encerrou em US$ 4320,82 (02/01/2026).
-EXTERIOR E COMMODITIES
-- Agência Brasil (30/12/2025): A Casa Branca não fez comentários sobre a questão do envio de tropas dos EUA para a Ucrânia em qualquer acordo de paz com a Rússia. Ambos os lados têm atacado ativos navais e comerciais no Mar Negro e além .
-- Agência Brasil (31/12/2025): Também neste ano, os embarques australianos para a China aumentaram, ganhando participação às custas da carne bovina dos EUA, depois que Pequim, em março, permitiu que as licenças expirassem em centenas de frigoríficos norte-americanos e o presidente dos EUA, Donald Trump, desencadeou uma guerra tarifária.
-FISCAL E POLÍTICA
-- Agência Brasil (02/01/2026): Menos de dois meses após o início do mandato , o novo governo da Bolívia já enfrenta a primeira onda de protestos e paralisações convocados por sindicatos e movimentos sociais.
-- Agência Brasil (29/12/2025): O governo venezuelano não comentou o incidente descrito por Trump, e não houve relatos independentes da Venezuela sobre o fato.
+Sem notícias globais suficientes no recorte para compor um resumo macro.
 
 ENQUANTO ISSO, NO BRASIL…
 O Ibovespa andou de lado 0,03% na semana e fechou aos 160.539 pontos (na sexta-feira, 02/01/2026), vindo de 160.490 (na segunda-feira, 29/12/2025). No câmbio, o dólar (PTAX) caiu 2,45% e terminou em R$ 5,4366 (na sexta-feira, 02/01/2026), partindo de R$ 5,5733 (na segunda-feira, 29/12/2025).
@@ -27,16 +22,12 @@ ATIVIDADE E EMPREGO
 - Agência Brasil (01/01/2026): Desse total, três são federais: o Programa de Integração Social (PIS), a Contribuição para o Financiamento da Seguridade Social (Cofins) e o Imposto sobre Produtos Industrializados (IPI).
 FISCAL E POLÍTICA
 - Agência Brasil (29/12/2025): As contas do Governo Central (Tesouro Nacional, Banco Central e Previdência Social) apresentaram déficit primário de R$ 20,2 bilhões em novembro de 2025. O resultado foi divulgado nesta segunda-feira (29) pelo Tesouro Nacional.
-- Agência Brasil (01/01/2026): O presidente Luiz Inácio Lula da Silva sancionou com 26 vetos a Lei de Diretrizes Orçamentárias (LDO), aprovada pelo Congresso Nacional em dezembro . Pela legislação do arcabouço fiscal, a meta será cumprida mesmo com resultado zero.
+- Agência Brasil (30/12/2025): Os valores constam do relatório mensal da dívida, divulgado nesta terça-feira (30) pelo Tesouro Nacional . Com informações sobre emissões, resgates, estoque, composição, Tesouro Direto da Dívida Pública Federal, o relatório apresenta detalhes das dívidas interna e externa de responsabilidade do Tesouro Nacional.
 
 DESTAQUES DA PRÓXIMA SEMANA
 - 05/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 07/01/2026 12:00 | Europa: Europa: inflação (HICP) (Eurostat)
 - 07/01/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
-- 08/01/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
-- 08/01/2026 12:00 | Europa: Europa: desemprego (Eurostat)
-- 08/01/2026 12:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
 - 08/01/2026 08:30 | EUA: EUA: comércio internacional (BEA)
-- 09/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor
-- 09/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
 - 09/01/2026 9:30 | China: China: CPI (inflação ao consumidor)
+- 09/01/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 09/01/2026 08:30 | EUA: EUA: Relatório de emprego (Payroll)
