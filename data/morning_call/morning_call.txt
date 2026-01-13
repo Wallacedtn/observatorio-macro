@@ -1,29 +1,29 @@
-Principais Notícias desta Segunda-feira
-12 de janeiro de 2026
+Principais Notícias desta Terça-feira
+13 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,27% e fechou aos 163.370 pontos (09/01/2026). O dólar (PTAX) caiu 0,28%, cotado a R$ 5,3701 (09/01/2026).
-Na curva de juros, DI1N27 em 13,27% (-0,04 p.p. no dia); DI1N29 em 13,09% (-0,06 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,10% e 5 anos em 13,57% (base 09/01/2026).
+Na curva de juros, DI1N27 em 13,26% (-0,01 p.p. no dia); DI1N29 em 13,09% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,05% e 5 anos em 13,49% (base 12/01/2026).
 No Boletim Focus (09/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,03% no relatório anterior).
-BOLSAS DA ÁSIA FECHAM EM ALTA
-As bolsas da Ásia fecharam em alta nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 1,61%, a 51939,89 pontos, enquanto o sul-coreano Kospi subiu 0,84%, a 4624,79 pontos.
-Em Hong Kong, o Hang Seng subiu 1,44%, a 26608,48 pontos, e em Taiwan o Taiex subiu 0,92%, a 30567,29 pontos.
-Na China continental, o Xangai Composto subiu 1,09%, a 4165,29 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,52%, a 9092,70 pontos.
+BOLSAS DA ÁSIA FECHAM MISTAS
+As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei subiu 3,08%, a 53540,60 pontos, enquanto o sul-coreano Kospi subiu 0,59%, a 4652,04 pontos.
+Em Hong Kong, o Hang Seng subiu 1,06%, a 26891,64 pontos, e em Taiwan o Taiex subiu 0,46%, a 30708,47 pontos.
+Na China continental, o Xangai Composto caiu 0,02%, a 4164,46 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 0,92%, a 9176,10 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +1,09% (a 60,40)
-DAX (Alemanha): +0,54%
+Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): +0,17% (a 60,50)
+DAX (Alemanha): +0,57%
 FTSE 100 (Reino Unido): +0,16%
 CAC 40 (França): -0,04%
 FTSE MIB (Itália): +0,03%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,03%
-S&P 500 Futuro: -0,78%
-Nasdaq Futuro: -1,17%
+Dow Jones Futuro: -0,07%
+S&P 500 Futuro: -0,18%
+Nasdaq Futuro: -0,37%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
@@ -32,17 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +2,28%, a US$ 4610,78 por onça
+Ouro, -0,07%, a US$ 4595,45 por onça
 Petróleo em alta
 Petróleo WTI, +1,56%, a US$ 58,10 o barril
 Petróleo Brent, +1,65%, a US$ 63,00 o barril
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,11%.
-O euro era negociado a 1,1670 dólar(es), a libra a 1,3458 dólar(es), o iene a 158,14 ienes por dólar e o yuan a 6,9680 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,49%, os de 5 anos em 3,74%, os de 10 anos em 4,19% e os de 30 anos em 4,85%.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
+O euro era negociado a 1,1659 dólar(es), a libra a 1,3474 dólar(es), o iene a 158,68 ienes por dólar e o yuan a 6,9731 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,54%, os de 5 anos em 3,75%, os de 10 anos em 4,18% e os de 30 anos em 4,82%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-12/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 13/01 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
 13/01 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 13/01 [US] EUA: CPI (inflação ao consumidor) (https://www.bls.gov/schedule/)
@@ -54,3 +53,4 @@ AGENDA (PRÓXIMOS DIAS)
 15/01 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 15/01 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 16/01 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+16/01 [US] EUA: posição de investimento internacional (BEA) (https://www.bea.gov/news/schedule)

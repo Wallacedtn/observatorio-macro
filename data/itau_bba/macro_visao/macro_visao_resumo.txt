@@ -1,6 +1,6 @@
 ITAÚ BBA — MACRO VISÃO
 Referência: IDAT-Imob: O novo índice de preços imobiliários (22/12/2025)
-Extraído em: 2026-01-12T16:06:42
+Extraído em: 2026-01-13T00:04:38
 
 RESUMO (EXTRATIVO)
 
@@ -20,4 +20,4 @@ RESUMO (EXTRATIVO)
 - A Tabela 2 exemplifica o cálculo da variação de preços.
 - Tabela 5: IDAT-Imob por idade de imóveis em Out/2025 Fonte: Itaú Out/2025 var.
 
-Fonte (download): Itaú BBA (2026-01-12)
+Fonte (download): Itaú BBA (2026-01-13)
