@@ -1,29 +1,29 @@
-Principais Notícias desta Terça-feira
-13 de janeiro de 2026
+Principais Notícias desta Quarta-feira
+14 de janeiro de 2026
 BRASIL
 O Ibovespa caiu 0,13% e fechou aos 163.150 pontos (12/01/2026). O dólar (PTAX) subiu 0,10%, cotado a R$ 5,3754 (12/01/2026).
-Na curva de juros, DI1N27 em 13,20% (-0,07 p.p. no dia); DI1N29 em 13,04% (-0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,05% e 5 anos em 13,49% (base 12/01/2026).
+Na curva de juros, DI1N27 em 13,21% (+0,01 p.p. no dia); DI1N29 em 13,09% (+0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,00% e 5 anos em 13,51% (base 13/01/2026).
 No Boletim Focus (09/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,03% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 3,10%, a 53549,16 pontos, enquanto o sul-coreano Kospi subiu 1,47%, a 4692,64 pontos.
-Em Hong Kong, o Hang Seng subiu 0,90%, a 26848,47 pontos, e em Taiwan o Taiex subiu 0,46%, a 30707,22 pontos.
-Na China continental, o Xangai Composto caiu 0,64%, a 4138,76 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,50%, a 9138,50 pontos.
+As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei subiu 1,61%, a 54413,92 pontos, enquanto o sul-coreano Kospi caiu 0,18%, a 4684,38 pontos.
+Em Hong Kong, o Hang Seng subiu 0,67%, a 27029,07 pontos, e em Taiwan o Taiex subiu 0,66%, a 30909,94 pontos.
+Na China continental, o Xangai Composto subiu 1,04%, a 4181,85 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,12%, a 9127,40 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,17% (a 60,50)
-DAX (Alemanha): +0,02%
+DAX (Alemanha): +0,06%
 FTSE 100 (Reino Unido): -0,03%
 CAC 40 (França): -0,14%
 FTSE MIB (Itália): -0,45%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,83%
-S&P 500 Futuro: -0,47%
-Nasdaq Futuro: -0,56%
+Dow Jones Futuro: -0,19%
+S&P 500 Futuro: -0,12%
+Nasdaq Futuro: -0,08%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
@@ -32,19 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, -0,17%, a US$ 4590,68 por onça
+Ouro, +0,78%, a US$ 4621,86 por onça
 Petróleo em alta
 Petróleo WTI, +1,56%, a US$ 58,10 o barril
 Petróleo Brent, +1,65%, a US$ 63,00 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1649 dólar(es), a libra a 1,3433 dólar(es), o iene a 159,09 ienes por dólar e o yuan a 6,9728 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,54%, os de 5 anos em 3,75%, os de 10 anos em 4,18% e os de 30 anos em 4,82%.
+O euro era negociado a 1,1645 dólar(es), a libra a 1,3439 dólar(es), o iene a 159,14 ienes por dólar e o yuan a 6,9757 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,54%, os de 5 anos em 3,77%, os de 10 anos em 4,19% e os de 30 anos em 4,83%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-13/01 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
-13/01 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-13/01 [US] EUA: CPI (inflação ao consumidor) (https://www.bls.gov/schedule/)
 14/01 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
 14/01 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
 14/01 [US] EUA: transações internacionais (BEA) (https://www.bea.gov/news/schedule)
@@ -54,3 +51,6 @@ AGENDA (PRÓXIMOS DIAS)
 15/01 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 16/01 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 16/01 [US] EUA: posição de investimento internacional (BEA) (https://www.bea.gov/news/schedule)
+19/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+19/01 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+19/01 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
