@@ -652,7 +652,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2025-05-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, April 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2025-06-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2025-06-03,10:00,US/Eastern,US,EUA,EUA: JOLTS (vagas e rotatividade),Job Openings and Labor Turnover Survey,trabalho,média,BLS,https://www.bls.gov/schedule/
-2025-06-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, April 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-06-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, Annual Update",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2025-06-06,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
 2025-06-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2025-06-11,08:30,US/Eastern,US,EUA,EUA: CPI (inflação ao consumidor),Consumer Price Index,inflação,alta,BLS,https://www.bls.gov/schedule/
@@ -775,8 +775,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-01-13,08:30,US/Eastern,US,EUA,EUA: CPI (inflação ao consumidor),Consumer Price Index,inflação,alta,BLS,https://www.bls.gov/schedule/
 2026-01-14,08:30,US/Eastern,US,EUA,EUA: PPI (inflação ao produtor),Producer Price Index,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-01-14,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions, 3rd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
-2026-01-15,12:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-01-15,12:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-01-15,08:30,US/Eastern,US,EUA,EUA: preços de importação e exportação,U.S. Import and Export Price Indexes,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-01-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de atividade econômica (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-01-16,10:00,US/Eastern,US,EUA,EUA: posição de investimento internacional (BEA),"U.S. International Investment Position, 3rd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
@@ -836,7 +834,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-02-20,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, December 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-02-25,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2026-02-25,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-02-26,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"To Be Rescheduled: Personal Income and Outlays, January 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-02-27,08:30,US/Eastern,US,EUA,EUA: PPI (inflação ao produtor),Producer Price Index,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-02-28,9:30,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),Statistical Communiqué on the 2025 National Economic and Social Development,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-03-03,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
@@ -854,6 +851,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-03-11,08:30,US/Eastern,US,EUA,EUA: CPI (inflação ao consumidor),Consumer Price Index,inflação,alta,BLS,https://www.bls.gov/schedule/
 2026-03-12,08:30,US/Eastern,US,EUA,EUA: PPI (inflação ao produtor),Producer Price Index,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-03-13,12:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-03-13,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, January 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-03-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de atividade econômica (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-03-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-03-16,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
@@ -873,7 +871,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-03-25,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 4th Quarter and Year 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
 2026-03-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-03-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
-2026-03-27,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-03-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-03-31,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
@@ -884,6 +881,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-04-08,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-04-09,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-10,08:30,US/Eastern,US,EUA,EUA: CPI (inflação ao consumidor),Consumer Price Index,inflação,alta,BLS,https://www.bls.gov/schedule/
@@ -951,7 +949,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-06-04,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-06-05,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-06-05,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
-2026-06-09,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, April 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-06-09,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, Annual Update",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-06-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-06-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-06-10,08:30,US/Eastern,US,EUA,EUA: CPI (inflação ao consumidor),Consumer Price Index,inflação,alta,BLS,https://www.bls.gov/schedule/
@@ -983,7 +981,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-07-02,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-02,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
 2026-07-03,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-07,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, May 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-07-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
