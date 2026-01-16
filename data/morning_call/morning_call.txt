@@ -2,7 +2,7 @@ Principais Notícias desta Sexta-feira
 16 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,26% e fechou aos 165.568 pontos (15/01/2026). O dólar (PTAX) subiu 0,09%, cotado a R$ 5,3840 (15/01/2026).
-Na curva de juros, DI1N27 em 13,37% (+0,07 p.p. no dia); DI1N29 em 13,27% (+0,11 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,10% e 5 anos em 13,58% (base 15/01/2026).
+Na curva de juros, DI1N27 em 13,39% (+0,09 p.p. no dia); DI1N29 em 13,29% (+0,12 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,10% e 5 anos em 13,58% (base 15/01/2026).
 No Boletim Focus (09/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,03% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,18 +13,18 @@ Na Oceania, o All Ordinaries, de Sydney, subiu 0,46%, a 9226,70 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,58% (a 60,87)
-DAX (Alemanha): -0,40%
-FTSE 100 (Reino Unido): -0,15%
-CAC 40 (França): -0,93%
-FTSE MIB (Itália): -0,34%
+DAX (Alemanha): -0,30%
+FTSE 100 (Reino Unido): -0,04%
+CAC 40 (França): -0,65%
+FTSE MIB (Itália): -0,11%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,23%
-S&P 500 Futuro: +0,02%
-Nasdaq Futuro: -0,01%
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+Dow Jones Futuro: -0,43%
+S&P 500 Futuro: -0,30%
+Nasdaq Futuro: -0,44%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,2% (TRI ATÉ NOV/2025).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +0,07%, a US$ 4619,31 por onça
+Ouro, -0,62%, a US$ 4587,34 por onça
 Petróleo em alta
 Petróleo WTI, +0,73%, a US$ 59,39 o barril
 Petróleo Brent, +0,45%, a US$ 65,40 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1623 dólar(es), a libra a 1,3402 dólar(es), o iene a 157,87 ienes por dólar e o yuan a 6,9674 yuans por dólar.
+O euro era negociado a 1,1597 dólar(es), a libra a 1,3384 dólar(es), o iene a 158,18 ienes por dólar e o yuan a 6,9674 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,51%, os de 5 anos em 3,72%, os de 10 anos em 4,15% e os de 30 anos em 4,79%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
