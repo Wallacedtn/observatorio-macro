@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-01-16T08:49:01",
+  "gerado_em": "2026-01-16T09:17:16",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/edae5964-0e59-47f3-b591-e8bd7c22c599/CenarioMacro_BRASIL_dez25.pdf",
         "pdf_filename": "CenarioMacro_BRASIL_dez25.pdf",
         "sha256": "1bc0c92868807aa28745ddf502f37eb6267bdc5df84b0bcd7f552a7b53ee2d33",
-        "extraido_em": "2026-01-16T08:48:59",
+        "extraido_em": "2026-01-16T09:17:14",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 17100,
         "texto_lines": 2,
@@ -35,7 +35,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/c8175d97-70bb-4a3d-b771-f2d5c22b7506/22122025_MACRO_VISAO_IDAT_IMOB.pdf",
         "pdf_filename": "22122025_MACRO_VISAO_IDAT_IMOB.pdf",
         "sha256": "a46b0363f2cdae72c64ac5eb8f1f85bd9fa0fd228318d944a83e7363d94f424d",
-        "extraido_em": "2026-01-16T08:49:01",
+        "extraido_em": "2026-01-16T09:17:16",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 21444,
         "texto_lines": 2,
