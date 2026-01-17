@@ -20,10 +20,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-17,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.4331271782267998,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-01-17,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.3007841873455819,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-01-17,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.444453089289365,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-01-17,mundo,mercados_globais.csv:wti_usd,preco_wti,59.39,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-17,mundo,mercados_globais.csv:wti_var_pct,var_wti,0.7293080054274093,False,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-17,mundo,mercados_globais.csv:brent_usd,preco_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-17,mundo,mercados_globais.csv:brent_var_pct,var_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-17,mundo,mercados_globais.csv:wti_usd,preco_wti,59.39,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-17,mundo,mercados_globais.csv:wti_var_pct,var_wti,0.7293080054274093,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-17,mundo,mercados_globais.csv:brent_usd,preco_brent,65.4,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-17,mundo,mercados_globais.csv:brent_var_pct,var_brent,0.4454000921517487,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-17,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4582.265,False,True,True,Ouro,Aparece se preço+var existirem
 2026-01-17,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,-0.7345908679805224,False,True,True,Ouro,Aparece se preço+var existirem
 2026-01-17,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,96.1666666666667,False,True,True,Minério de ferro,Aparece se preço+var existirem
