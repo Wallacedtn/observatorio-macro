@@ -3,13 +3,13 @@ Semana: 05/01/2026–09/01/2026
 
 RESUMO
 No Brasil, o Ibovespa subiu 0,93% na semana e fechou aos 163.370 pontos (na sexta-feira, 09/01/2026), vindo de 161.870 (na segunda-feira, 05/01/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 5,3701 (na sexta-feira, 09/01/2026), partindo de R$ 5,4345 (na segunda-feira, 05/01/2026). A divulgação do Boletim Focus (09/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,11% para 4,12%. para 2027, a mediana subiu de 3,75% para 3,77%. Destaque na semana: O Tribunal de Contas da União (TCU) confirmou o recebimento do recurso apresentado pelo Banco Central, que recorre de decisão do ministro relator do caso Banco Master, Jhonatan de Jesus, que determinou uma inspeção ao órgão regulador do mercado financeiro. (Fonte: Agência Brasil (07/01/2026)).
-No ouro, o metal subiu 1,20% na semana e encerrou em US$ 4494,06 (09/01/2026). Destaque no exterior: Trump revelou na terça-feira um plano para refinar e vender até 50 milhões de barris de petróleo venezuelano que estavam presos na Venezuela sob o bloqueio dos EUA. (Fonte: Agência Brasil (08/01/2026)).
+No ouro, o metal subiu 1,20% na semana e encerrou em US$ 4494,06 (09/01/2026). Destaque no exterior: A invasão da Venezuela pelos Estados Unidos (EUA) e as ameaças de Donald Trump contra Colômbia, Groenlândia e México favorecem o avanço militar da Rússia contra a Ucrânia, avalia o historiador Francisco Carlos Teixeira da Silva. Se o Trump tomar a Groenlândia à revelia da Europa, acabou a Otan. (Fonte: Agência Brasil (09/01/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, o metal subiu 1,20% na semana e encerrou em US$ 4494,06 (09/01/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (08/01/2026): Trump revelou na terça-feira um plano para refinar e vender até 50 milhões de barris de petróleo venezuelano que estavam presos na Venezuela sob o bloqueio dos EUA.
-- Agência Brasil (06/01/2026): O Departamento de Justiça dos Estados Unidos (EUA) recuou em acusar o presidente da Venezuela, Nicolás Maduro, de liderar o suposto Cartel de Los Soles. A peça do Departamento de Justiça dos EUA afirma, em seguida, que os lucros dessa atividade foram para funcionários corruptos.
+- Agência Brasil (09/01/2026): A invasão da Venezuela pelos Estados Unidos (EUA) e as ameaças de Donald Trump contra Colômbia, Groenlândia e México favorecem o avanço militar da Rússia contra a Ucrânia, avalia o historiador Francisco Carlos Teixeira da Silva. Se o Trump tomar a Groenlândia à revelia da Europa, acabou a Otan.
+- Agência Brasil (09/01/2026): Trump já havia afirmado que os EUA se apropriaram de 50 milhões de barris de petróleo venezuelano, que seriam destinados ao refino e à venda.
 INFLAÇÃO E JUROS
 - Agência Brasil (09/01/2026): Na conversa, Lula agradeceu o empenho de Sánchez na aprovação do acordo Mercosul-União Europeia pelo Conselho Europeu e reiterou a expectativa de que o acordo gere benefícios concretos para quem vive nos dois blocos.
 
@@ -22,19 +22,15 @@ INFLAÇÃO E JUROS
 - Agência Brasil (07/01/2026): O Tribunal de Contas da União (TCU) confirmou o recebimento do recurso apresentado pelo Banco Central, que recorre de decisão do ministro relator do caso Banco Master, Jhonatan de Jesus, que determinou uma inspeção ao órgão regulador do mercado financeiro.
 - Agência Brasil (05/01/2026): A inflação oficial do país tem como referência o Índice de Preços ao Consumidor Amplo (IPCA).
 ATIVIDADE E EMPREGO
-- Agência Brasil (09/01/2026): O tratado, na projeção da associação, pode propiciar o aumento das exportações do setor eletroeletrônico para a União Europeia entre 25 e 30% no médio prazo , assim como permitirá uma diversificação dos fornecedores de insumos para a produção industrial.
+- Agência Brasil (09/01/2026): Segundo Viana, o mercado formado por Mercosul e União Europeia reúne mais de 700 milhões de consumidores e um Produto Interno Bruto (PIB) próximo de US$ 22 trilhões.
 FISCAL E POLÍTICA
-- Agência Brasil (08/01/2026): Naquele dia, apoiadores do então ex-presidente Jair Bolsonaro invadiram e depredaram o Congresso Nacional, o Palácio do Planalto e o STF, em Brasília .
-- Agência Brasil (08/01/2026): O presidente Luiz Inácio Lula da Silva vetou integramente, nesta quinta-feira (8), o Projeto de Lei nº 2.162 de 2023 , conhecido como PL da Dosimetria, aprovado em dezembro pelo Congresso Nacional. Com o veto, o projeto volta para o Congresso.
+- Agência Brasil (06/01/2026): Tabela anual de isenção e redução do IR (Declaração de 2027: ano-calendário 2026) Tabela anual do Imposto de Renda em 2026 Para compensar a perda de arrecadação
 
 DESTAQUES DA PRÓXIMA SEMANA
 - 12/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 13/01/2026 | Brasil: Pesquisa Mensal de Serviços
-- 13/01/2026 12:00 | Europa: Europa: balanço de pagamentos / conta corrente (Eurostat)
 - 13/01/2026 08:30 | EUA: EUA: CPI (inflação ao consumidor)
-- 14/01/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
 - 14/01/2026 08:30 | EUA: EUA: PPI (inflação ao produtor)
 - 14/01/2026 08:30 | EUA: EUA: transações internacionais (BEA)
-- 15/01/2026 | Brasil: Pesquisa Mensal de Comércio
-- 15/01/2026 12:00 | Europa: Europa: comércio internacional de bens (Eurostat)
-- 15/01/2026 12:00 | Europa: Europa: produção industrial (Eurostat)
+- 15/01/2026 08:30 | EUA: EUA: preços de importação e exportação
+- 16/01/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
+- 16/01/2026 10:00 | EUA: EUA: posição de investimento internacional (BEA)
