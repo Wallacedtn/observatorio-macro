@@ -1,36 +1,39 @@
 CALL SEMANAL
-Semana: 05/01/2026–09/01/2026
+Semana: 12/01/2026–16/01/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 0,93% na semana e fechou aos 163.370 pontos (na sexta-feira, 09/01/2026), vindo de 161.870 (na segunda-feira, 05/01/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 5,3701 (na sexta-feira, 09/01/2026), partindo de R$ 5,4345 (na segunda-feira, 05/01/2026). A divulgação do Boletim Focus (09/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,11% para 4,12%. para 2027, a mediana subiu de 3,75% para 3,77%. Destaque na semana: O Tribunal de Contas da União (TCU) confirmou o recebimento do recurso apresentado pelo Banco Central, que recorre de decisão do ministro relator do caso Banco Master, Jhonatan de Jesus, que determinou uma inspeção ao órgão regulador do mercado financeiro. (Fonte: Agência Brasil (07/01/2026)).
-No ouro, o metal subiu 1,20% na semana e encerrou em US$ 4494,06 (09/01/2026). Destaque no exterior: A invasão da Venezuela pelos Estados Unidos (EUA) e as ameaças de Donald Trump contra Colômbia, Groenlândia e México favorecem o avanço militar da Rússia contra a Ucrânia, avalia o historiador Francisco Carlos Teixeira da Silva. Se o Trump tomar a Groenlândia à revelia da Europa, acabou a Otan. (Fonte: Agência Brasil (09/01/2026)).
+No Brasil, o Ibovespa subiu 1,01% na semana e fechou aos 164.800 pontos (na sexta-feira, 16/01/2026), vindo de 163.150 (na segunda-feira, 12/01/2026). No câmbio, o dólar (PTAX) andou de lado 0,07% e terminou em R$ 5,3792 (na sexta-feira, 16/01/2026), partindo de R$ 5,3754 (na segunda-feira, 12/01/2026). A divulgação do Boletim Focus (16/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,11% (estável vs. 4,11%). para 2027, a mediana subiu de 3,89% para 3,90%. Destaque na semana: O Banco Central (BC) desistiu nesta terça-feira (13) dos embargos de declaração apresentados contra a decisão do ministro Jhonatan de Jesus, do Tribunal de Contas da União (TCU), que autorizou a inspeção de documentos relacionados à liquidação do Banco Master . (Fonte: Agência Brasil (13/01/2026)).
+No ouro, o metal caiu 0,51% na semana e encerrou em US$ 4587,34 (16/01/2026). Destaque no exterior: Os três diplomatas disseram à Reuters que alguns funcionários foram aconselhados a deixar a Base Aérea Al Udeid dos EUA no Catar até a noite de quarta-feira. (Fonte: Agência Brasil (14/01/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 1,20% na semana e encerrou em US$ 4494,06 (09/01/2026).
+No ouro, o metal caiu 0,51% na semana e encerrou em US$ 4587,34 (16/01/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (09/01/2026): A invasão da Venezuela pelos Estados Unidos (EUA) e as ameaças de Donald Trump contra Colômbia, Groenlândia e México favorecem o avanço militar da Rússia contra a Ucrânia, avalia o historiador Francisco Carlos Teixeira da Silva. Se o Trump tomar a Groenlândia à revelia da Europa, acabou a Otan.
-- Agência Brasil (09/01/2026): Trump já havia afirmado que os EUA se apropriaram de 50 milhões de barris de petróleo venezuelano, que seriam destinados ao refino e à venda.
-INFLAÇÃO E JUROS
-- Agência Brasil (09/01/2026): Na conversa, Lula agradeceu o empenho de Sánchez na aprovação do acordo Mercosul-União Europeia pelo Conselho Europeu e reiterou a expectativa de que o acordo gere benefícios concretos para quem vive nos dois blocos.
+- Agência Brasil (14/01/2026): Os três diplomatas disseram à Reuters que alguns funcionários foram aconselhados a deixar a Base Aérea Al Udeid dos EUA no Catar até a noite de quarta-feira.
+- Agência Brasil (13/01/2026): O Serviço de Imigração e Alfândega (ICE, na sigla em inglês) dos Estados Unidos está no centro dos mais de mil protestos que tomaram as ruas dos Estados Unidos (EUA) nos últimos dias.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 0,93% na semana e fechou aos 163.370 pontos (na sexta-feira, 09/01/2026), vindo de 161.870 (na segunda-feira, 05/01/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 5,3701 (na sexta-feira, 09/01/2026), partindo de R$ 5,4345 (na segunda-feira, 05/01/2026).
-No mercado doméstico, destaque para B3 realiza 75 leilões em 2025 e alcança marca histórica — Agência Brasil - Segundo a B3, a bolsa de valores de São Paulo, os leilões do ano passado fizeram com que ativos públicos fossem concedidos. Também chamou atenção: Dólar cai para R$ 5,36 com desaceleração do emprego nos EUA — Agência Brasil - Apesar de perder força no fim do dia, a bolsa subiu e recuperou os mil pontos. Além disso, no câmbio, destaque para Dólar cai para R$ 5,37 com redução de preocupações com Venezuela — Agência Brasil - A redução das preocupações em torno da Venezuela e o maior apetite por economias emergentes impulsionaram o mercado financeiro. Também chamou atenção: Dólar cai para R$ 5,40 após invasão à Venezuela — Agência Brasil - Apesar das tensões com a invasão da Venezuela e o sequestro de Nicolás Maduro, o mercado financeiro teve um dia de alívio.
-A divulgação do Boletim Focus (09/01/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,11% para 4,12%. para 2027, a mediana subiu de 3,75% para 3,77%.
-Além disso, na cobertura de inflação e juros, destaque para Fazenda comemora IPCA de e projeta menor inflação do Plano Real — Agência Brasil - A ministra acrescentou que a combinação de inflação mais baixa, mercado de trabalho aquecido e aumento da renda melhora diretamente a vida dos brasileiros. Também chamou atenção: Mercado financeiro projeta inflação de em 2026 — Agência Brasil - A inflação oficial do país tem como referência o Índice de Preços ao Consumidor Amplo (IPCA).
+O Ibovespa subiu 1,01% na semana e fechou aos 164.800 pontos (na sexta-feira, 16/01/2026), vindo de 163.150 (na segunda-feira, 12/01/2026). No câmbio, o dólar (PTAX) andou de lado 0,07% e terminou em R$ 5,3792 (na sexta-feira, 16/01/2026), partindo de R$ 5,3754 (na segunda-feira, 12/01/2026).
+No mercado doméstico, destaque para Bolsa volta a bater recorde com redução de tensões externas — Agência Brasil - Num dia de alívio no mercado financeiro, a bolsa voltou a bater recorde e aproximou-se dos mil pontos. Também chamou atenção: Bolsa bate recorde e fecha pela primeira vez acima dos 165 mil pontos — Agência Brasil - Num dia misto no mercado financeiro, a bolsa de valores bateu recorde e fechou, pela primeira vez, acima dos mil pontos.
+A divulgação do Boletim Focus (16/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,11% (estável vs. 4,11%). para 2027, a mediana subiu de 3,89% para 3,90%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado reduz para expectativas da inflação para 2026 — Agência Brasil - De acordo com o Boletim Focus, divulgado nesta segunda-feira (12) pelo Banco Central (BC), o ano fechará com o Índice de Preços ao Consumidor Amplo (IPCA).
 INFLAÇÃO E JUROS
-- Agência Brasil (07/01/2026): O Tribunal de Contas da União (TCU) confirmou o recebimento do recurso apresentado pelo Banco Central, que recorre de decisão do ministro relator do caso Banco Master, Jhonatan de Jesus, que determinou uma inspeção ao órgão regulador do mercado financeiro.
-- Agência Brasil (05/01/2026): A inflação oficial do país tem como referência o Índice de Preços ao Consumidor Amplo (IPCA).
+- Agência Brasil (13/01/2026): O Banco Central (BC) desistiu nesta terça-feira (13) dos embargos de declaração apresentados contra a decisão do ministro Jhonatan de Jesus, do Tribunal de Contas da União (TCU), que autorizou a inspeção de documentos relacionados à liquidação do Banco Master .
+- Agência Brasil (12/01/2026): O mercado financeiro reviu para baixo as expectativas de inflação para o ano de 2026. De acordo com o Boletim Focus, divulgado nesta segunda-feira (12) pelo Banco Central (BC), o ano fechará com o Índice de Preços ao Consumidor Amplo (IPCA) em 4,05%.
 ATIVIDADE E EMPREGO
-- Agência Brasil (09/01/2026): Segundo Viana, o mercado formado por Mercosul e União Europeia reúne mais de 700 milhões de consumidores e um Produto Interno Bruto (PIB) próximo de US$ 22 trilhões.
+- Agência Brasil (16/01/2026): No dia 4 de dezembro, o Instituto Brasileiro de Geografia e Estatística (IBGE) revisou os dados do Produto Interno Bruto (PIB, soma dos bens e serviços produzidos no país) de 2024, confirmando expansão em 3,4%.
+- Agência Brasil (12/01/2026): Entre as 5,88 milhões de admissões formais no período, segundo dados do Cadastro Geral de Empregados e Desempregados (Caged), a participação desses trabalhadores foi de 9%. No comércio, o varejo tem 55% das contratações ocupadas por mulheres.
 FISCAL E POLÍTICA
-- Agência Brasil (06/01/2026): Tabela anual de isenção e redução do IR (Declaração de 2027: ano-calendário 2026) Tabela anual do Imposto de Renda em 2026 Para compensar a perda de arrecadação
+- Agência Brasil (15/01/2026): Os dados estão no Relatório de Garantias Honradas pela União em Operações de Crédito, divulgado nesta quinta-feira (15), em Brasília, pela Secretaria do Tesouro Nacional. Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
+- Agência Brasil (13/01/2026): Pelas regras do arcabouço fiscal, em vigor desde 2023, o resultado primário, que são as receitas e despesas, sem os juros da dívida pública, pode variar dentro da banda de tolerância em até 0,25 ponto percentual do PIB sem caracterizar descumprimento da meta.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 12/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 13/01/2026 08:30 | EUA: EUA: CPI (inflação ao consumidor)
-- 14/01/2026 08:30 | EUA: EUA: PPI (inflação ao produtor)
-- 14/01/2026 08:30 | EUA: EUA: transações internacionais (BEA)
-- 15/01/2026 08:30 | EUA: EUA: preços de importação e exportação
-- 16/01/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
-- 16/01/2026 10:00 | EUA: EUA: posição de investimento internacional (BEA)
+- 19/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 19/01/2026 10:00 | China: China: atividade (desempenho econômico)
+- 19/01/2026 10:00 | China: China: investimento em ativos fixos
+- 19/01/2026 10:00 | China: China: investimento imobiliário
+- 19/01/2026 10:00 | China: China: produção de energia
+- 19/01/2026 10:00 | China: China: produção industrial
+- 19/01/2026 10:00 | China: China: utilização de capacidade (trimestral)
+- 19/01/2026 10:00 | China: China: vendas no varejo
+- 19/01/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
+- 19/01/2026 10:00 | China: Quarterly Report on Households’ Income and Consumption Expenditure
