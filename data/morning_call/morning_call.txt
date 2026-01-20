@@ -13,16 +13,16 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,61%, a 9138,60 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -1,33% (a 60,07)
-DAX (Alemanha): -1,15%
-FTSE 100 (Reino Unido): -1,06%
-CAC 40 (França): -0,86%
-FTSE MIB (Itália): -1,18%
+DAX (Alemanha): -1,08%
+FTSE 100 (Reino Unido): -0,67%
+CAC 40 (França): -0,61%
+FTSE MIB (Itália): -1,07%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,72%
-S&P 500 Futuro: -0,95%
+Dow Jones Futuro: -1,79%
+S&P 500 Futuro: -1,10%
 Nasdaq Futuro: -2,30%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +1,52%, a US$ 4741,92 por onça
+Ouro, +2,03%, a US$ 4765,80 por onça
 Petróleo em alta
 Petróleo WTI, +0,73%, a US$ 59,39 o barril
 Petróleo Brent, +0,45%, a US$ 65,40 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1722 dólar(es), a libra a 1,3460 dólar(es), o iene a 158,05 ienes por dólar e o yuan a 6,9528 yuans por dólar.
+O euro era negociado a 1,1723 dólar(es), a libra a 1,3438 dólar(es), o iene a 158,12 ienes por dólar e o yuan a 6,9528 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,56%, os de 5 anos em 3,77%, os de 10 anos em 4,17% e os de 30 anos em 4,79%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
