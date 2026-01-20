@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 20 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,03% e fechou aos 164.849 pontos (19/01/2026). O dólar (PTAX) caiu 0,27%, cotado a R$ 5,3647 (19/01/2026).
-Na curva de juros, DI1N27 em 13,34% (+0,00 p.p. no dia); DI1N29 em 13,26% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,16% e 5 anos em 13,70% (base 19/01/2026).
+Na curva de juros, DI1N27 em 13,38% (+0,04 p.p. no dia); DI1N29 em 13,33% (+0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,16% e 5 anos em 13,70% (base 19/01/2026).
 No Boletim Focus (16/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,01% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,10 +13,10 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,61%, a 9138,60 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -1,33% (a 60,07)
-DAX (Alemanha): -1,68%
-FTSE 100 (Reino Unido): -1,02%
-CAC 40 (França): -1,32%
-FTSE MIB (Itália): -1,48%
+DAX (Alemanha): -1,15%
+FTSE 100 (Reino Unido): -1,06%
+CAC 40 (França): -0,86%
+FTSE MIB (Itália): -1,18%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +1,26%, a US$ 4729,80 por onça
+Ouro, +1,52%, a US$ 4741,92 por onça
 Petróleo em alta
 Petróleo WTI, +0,73%, a US$ 59,39 o barril
 Petróleo Brent, +0,45%, a US$ 65,40 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1742 dólar(es), a libra a 1,3463 dólar(es), o iene a 157,68 ienes por dólar e o yuan a 6,9528 yuans por dólar.
+O euro era negociado a 1,1722 dólar(es), a libra a 1,3460 dólar(es), o iene a 158,05 ienes por dólar e o yuan a 6,9528 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,56%, os de 5 anos em 3,77%, os de 10 anos em 4,17% e os de 30 anos em 4,79%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
@@ -50,5 +50,6 @@ AGENDA (PRÓXIMOS DIAS)
 23/01 [US] EUA: PIB (BEA) (https://www.bea.gov/news/schedule)
 26/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+27/01 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/01 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 27/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
