@@ -1,29 +1,29 @@
-Principais Notícias desta Segunda-feira
-19 de janeiro de 2026
+Principais Notícias desta Terça-feira
+20 de janeiro de 2026
 BRASIL
 O Ibovespa caiu 0,46% e fechou aos 164.800 pontos (16/01/2026). O dólar (PTAX) caiu 0,09%, cotado a R$ 5,3792 (16/01/2026).
-Na curva de juros, DI1N27 em 13,34% (-0,05 p.p. no dia); DI1N29 em 13,26% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,22% e 5 anos em 13,72% (base 16/01/2026).
+Na curva de juros, DI1N27 em 13,34% (+0,00 p.p. no dia); DI1N29 em 13,26% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,16% e 5 anos em 13,70% (base 19/01/2026).
 No Boletim Focus (16/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,01% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,65%, a 53583,57 pontos, enquanto o sul-coreano Kospi subiu 1,32%, a 4904,66 pontos.
-Em Hong Kong, o Hang Seng caiu 1,05%, a 26563,90 pontos, e em Taiwan o Taiex subiu 0,73%, a 31639,29 pontos.
-Na China continental, o Xangai Composto subiu 0,29%, a 4114,00 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,34%, a 9194,90 pontos.
-BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +0,02% (a 60,88)
-DAX (Alemanha): -1,33%
+As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,22%, a 52931,11 pontos, enquanto o sul-coreano Kospi caiu 0,08%, a 4900,95 pontos.
+Em Hong Kong, o Hang Seng caiu 0,18%, a 26516,55 pontos, e em Taiwan o Taiex subiu 0,25%, a 31718,22 pontos.
+Na China continental, o Xangai Composto caiu 0,33%, a 4100,50 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,61%, a 9138,40 pontos.
+BOLSAS NA EUROPA OPERAM MISTAS
+Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -1,33% (a 60,07)
+DAX (Alemanha): -1,34%
 FTSE 100 (Reino Unido): -0,39%
 CAC 40 (França): -1,78%
 FTSE MIB (Itália): -1,32%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,00%
-S&P 500 Futuro: -1,29%
-Nasdaq Futuro: -1,75%
+Dow Jones Futuro: -0,98%
+S&P 500 Futuro: -0,25%
+Nasdaq Futuro: -1,42%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
@@ -32,25 +32,24 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +2,02%, a US$ 4674,64 por onça
+Ouro, -0,05%, a US$ 4668,79 por onça
 Petróleo em alta
 Petróleo WTI, +0,73%, a US$ 59,39 o barril
 Petróleo Brent, +0,45%, a US$ 65,40 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1644 dólar(es), a libra a 1,3427 dólar(es), o iene a 158,08 ienes por dólar e o yuan a 6,9576 yuans por dólar.
+O euro era negociado a 1,1644 dólar(es), a libra a 1,3424 dólar(es), o iene a 158,01 ienes por dólar e o yuan a 6,9559 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,56%, os de 5 anos em 3,77%, os de 10 anos em 4,17% e os de 30 anos em 4,79%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-19/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-19/01 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: produção de energia (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: produção industrial (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: utilização de capacidade (trimestral) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] China: vendas no varejo (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] Monthly Report on Sales Price Index of Commercial Residential Buildings (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [CN] Quarterly Report on Households’ Income and Consumption Expenditure (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/01 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 20/01 [CN] Preliminary Accounting Report on Quarterly Value Added of Major Industries (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+20/01 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+20/01 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+22/01 [US] EUA: PIB (BEA) (https://www.bea.gov/news/schedule)
+22/01 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
+23/01 [US] EUA: PIB (BEA) (https://www.bea.gov/news/schedule)
+26/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+27/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+27/01 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
+27/01 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+27/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
