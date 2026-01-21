@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 21 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 0,87% e fechou aos 166.277 pontos (20/01/2026). O dólar (PTAX) subiu 0,26%, cotado a R$ 5,3784 (20/01/2026).
-Na curva de juros, DI1N27 em 13,33% (-0,04 p.p. no dia); DI1N29 em 13,28% (-0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,22% e 5 anos em 13,79% (base 20/01/2026).
+Na curva de juros, DI1N27 em 13,30% (-0,07 p.p. no dia); DI1N29 em 13,23% (-0,10 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,22% e 5 anos em 13,79% (base 20/01/2026).
 No Boletim Focus (16/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,01% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,10 +13,10 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,33%, a 9108,60 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,73% (a 59,63)
-DAX (Alemanha): -0,59%
-FTSE 100 (Reino Unido): +0,27%
-CAC 40 (França): +0,21%
-FTSE MIB (Itália): -0,37%
+DAX (Alemanha): -0,51%
+FTSE 100 (Reino Unido): +0,11%
+CAC 40 (França): +0,08%
+FTSE MIB (Itália): -0,50%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -4,09%, a US$ 96,17 por tonelada
-Ouro, +2,03%, a US$ 4860,52 por onça
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Ouro, +1,80%, a US$ 4849,53 por onça
+Petróleo em alta
+Petróleo WTI, +0,73%, a US$ 59,39 o barril
+Petróleo Brent, +0,45%, a US$ 65,40 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,10%.
-O euro era negociado a 1,1722 dólar(es), a libra a 1,3452 dólar(es), o iene a 158,11 ienes por dólar e o yuan a 6,9600 yuans por dólar.
+O euro era negociado a 1,1699 dólar(es), a libra a 1,3426 dólar(es), o iene a 158,19 ienes por dólar e o yuan a 6,9600 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,59%, os de 5 anos em 3,82%, os de 10 anos em 4,24% e os de 30 anos em 4,83%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
