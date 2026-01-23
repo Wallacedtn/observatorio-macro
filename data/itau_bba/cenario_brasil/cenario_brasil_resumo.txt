@@ -1,37 +1,39 @@
 ITAÚ BBA — CENÁRIO BRASIL
-Referência: Cenário | Dezembro, 2025 (Dezembro, 2025)
-Extraído em: 2026-01-23T00:05:20
+Referência: Cenário | Janeiro, 2026 (Janeiro, 2026)
+Extraído em: 2026-01-23T09:17:02
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- O cenário evoluiu de forma favorável, com sinais de desaceleração da atividade e melhora qualitativa da inflação, criando condições para o início do ciclo de cortes de juros no próximo ano.
-- Barra mais alta para corte de juros em janeiro Real: limitado por fatores domésticos Mantivemos nossa projeção para a taxa de câmbio em R$/US$ 5,50 para 2026.
-- O cenário externo mais benigno, com expectativa de mais cortes na taxa de juros americana e de um enfraquecimento adicional do dólar no ano que vem, em condições normais abriria espaço para um real mais apreciado.
-- Para 2026, mantivemos a projeção de crescimento do PIB em 1,7%, com viés de alta, à luz da possível adoção de medidas fiscais e parafiscais de caráter contracíclico, que podem mitigar a desaceleração da atividade.
+- O Copom continua ganhando confiança de que a atual estratégia de política monetária está surtindo efeito: há sinais de moderação da atividade/consumo e melhora qualitativa da inflação, criando condições para o início do ciclo de cortes de juros.
+- Esperamos adiamento do início do ciclo de corte de juros para março (corte -25p.b.; antes projetado para janeiro).
+- Projetamos IPCA em 4,0% para 2026, refletindo desaceleração nos preços de bens e serviços, enquanto alimentos devem apresentar alta (ciclo de proteínas).
+- Política monetária: perto de iniciar ciclo de corte de juros 7.
 
 ### Inflação
-- Também ajustamos marginalmente para cima a projeção para a indústria, movimento que é, em grande parte, compensado por uma pequena revisão baixista na expectativa para o setor de serviços.
-- A queda dos IGPs, especialmente nos componentes de bens de consumo final, já vem sendo repassada ao IPCA, reforçando a tendência de desinflação de bens industriais.
-- O cenário evoluiu de forma favorável ao longo dos últimos meses, com sinais de desaceleração da atividade, incipientes de desaquecimento do mercado de trabalho e melhora qualitativa da inflação.
-- Esse processo é ampliado pelos estoques acima da média histórica e pela demanda mais fraca por bens sensíveis ao crédito, fatores que devem sustentar a continuidade da desinflação de bens em 2026.
+- Para 2027, também projetamos IPCA em 4,0% com mercado de trabalho ainda resiliente mantendo serviços pressionados.
+- Apesar destes riscos baixistas em comercializáveis, a inflação de serviços deve continuar pressionando o IPCA em 2026.
+- No entanto, a imposição de limites para importação chinesa da carne brasileira pode compensar este quadro de oferta mais restrita, o que teria impacto baixista na nossa projeção de inflação (até -20p.b.), principalmente no segundo semestre do ano.
+- Industriais: desinflação puxada por estoques elevados e BRL mais apreciado (em média).
 
 ### Atividade e trabalho
-- A projeção nesse horizonte ainda é superior à média histórica, próxima de 2,2% do PIB, mas aponta para uma trajetória de convergência gradual, em linha com a esperada desaceleração da atividade econômica nos próximos anos.
-- Para 2027, projetamos crescimento de 1,7% do PIB, com o menor impulso fiscal sendo contrabalançado pela redução na intensidade contracionista da política monetária.
-- Mantivemos nossa projeção para déficit em conta corrente de US$ 78 bilhões (3,5% do PIB) em 2025 e US$ 77 bilhões (3,1% do PIB) em 2026.
-- Para 2027 projetamos déficit de US$ 71 bilhões (2,8% PIB).
+- Com isso, a projeção de déficit em conta corrente também foi revisada para US$ 70 bilhões em 2026 (de US$ 77 bi) e US$ 68 bilhões em 2027 (de US$ 71 bi), equivalente a 2,9% e 2,7% do PIB, respectivamente, ainda acima da média histórica.
+- Não projetamos piora adicional para 2026, mas melhora será gradual: (i) moderação da atividade; mas (ii) deterioração estrutural da conta corrente (itens com pouca correlação com ciclo econômico e BRL) tornam mais lenta a trajetória de melhora.
+- Gastos com transferências incluem despesas com previdência, abono e seguro desemprego, LOAS e RMV, Bolsa família e crédito extraordinário.
+- Estímulos de demanda adicionais são o principal risco fiscal em 2026 Esperamos resultado primário de -0,8% do PIB em 2026 e desafio de 0,3% do PIB para cumprimento do limite inferior efetivo da meta.
 
 ### Fiscal
-- Para o ano que vem, o principal risco segue sendo a adoção de medidas que enfraqueçam, direta ou indiretamente, as restrições impostas pelo arcabouço fiscal, regra que em seu formato atual já se mostra insuficiente para garantir trajetória de superávits capaz de estabilizar a dívida pública.
+- Apesar do impulso fiscal esperado (considerando a isenção de IR) se aproximar do histórico de anos eleitorais, o principal risco continua sendo a execução de despesas acima do limite do arcabouço (explicitamente, através de exceções ou flexibilizações às regras vigentes).
+- Menor impulso fiscal sendo contrabalanceado pela política monetária menos restritiva.
+- Governo eleito irá sinalizar ajuste fiscal no próximo mandato?
+- Apesar da necessidade de realizar um ajuste fiscal relevante para estabilizar a dívida pública (cerca de 4p.p.
 
 ### Câmbio e externo
-- O aumento do prêmio de risco tipicamente observado em anos eleitorais limita o potencial de valorização do real, compensando a expectativa de um ambiente externo mais favorável no próximo ano.
-- Na margem, esses fluxos têm mais do que compensado o déficit em conta corrente e as saídas de capitais brasileiros para o exterior, sustentando uma posição externa um pouco mais confortável do que a observada ao longo deste ano.
+- Revisamos a nossa projeção da balança comercial para US$ 74 bilhões em 2026 (de US$ 65 bi) e US$ 75 bilhões em 2027 (de US$ 70 bi).
+- Em 2025, déficit em conta corrente maior do que investimento estrangeiro direto (IED) limitou apreciação do BRL.
 
 ### Outros
-- O balanço de riscos para a projeção segue assimétrico para baixo em itens comercializáveis.
-- A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- Eleições: processo será competitivo Enquanto a avaliação do governo encontra-se abaixo do necessário historicamente para reeleição, pesquisas públicas e mercados de aposta indicam cerca de 50% de chance de reeleição.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
 
 Fonte (download): Itaú BBA (2026-01-23)
