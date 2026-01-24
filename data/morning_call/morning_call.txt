@@ -1,25 +1,25 @@
-Principais Notícias desta Sexta-feira
-23 de janeiro de 2026
+Principais Notícias desta Sábado
+24 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 2,20% e fechou aos 175.589 pontos (22/01/2026). O dólar (PTAX) caiu 0,47%, cotado a R$ 5,3112 (22/01/2026).
-Na curva de juros, DI1N27 em 13,24% (+0,00 p.p. no dia); DI1N29 em 13,14% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,05% e 5 anos em 13,62% (base 22/01/2026).
+Na curva de juros, DI1N27 em 13,21% (-0,03 p.p. no dia); DI1N29 em 13,12% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,04% e 5 anos em 13,56% (base 23/01/2026).
 No Boletim Focus (16/01/2026), a mediana apontou IPCA 2026 em 4,02% (vs 4,01% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
-As bolsas da Ásia fecharam em alta nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam em alta nesta sábado, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei subiu 0,29%, a 53846,87 pontos, enquanto o sul-coreano Kospi subiu 0,76%, a 4990,07 pontos.
 Em Hong Kong, o Hang Seng subiu 0,45%, a 26749,51 pontos, e em Taiwan o Taiex subiu 0,68%, a 31961,51 pontos.
 Na China continental, o Xangai Composto subiu 0,33%, a 4136,16 pontos.
 Na Oceania, o All Ordinaries, de Sydney, subiu 0,19%, a 9189,90 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +1,12% (a 60,28)
-DAX (Alemanha): +0,01%
+DAX (Alemanha): +0,18%
 FTSE 100 (Reino Unido): -0,07%
 CAC 40 (França): -0,07%
 FTSE MIB (Itália): -0,58%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,89%
 S&P 500 Futuro: -0,29%
@@ -32,20 +32,18 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, +0,80%, a US$ 4975,41 por onça
+Ouro, +0,93%, a US$ 4981,83 por onça
 Petróleo em alta
 Petróleo WTI, +1,52%, a US$ 60,30 o barril
 Petróleo Brent, +1,15%, a US$ 67,68 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,07%.
-O euro era negociado a 1,1796 dólar(es), a libra a 1,3610 dólar(es), o iene a 156,06 ienes por dólar e o yuan a 6,9609 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,60%, os de 5 anos em 3,83%, os de 10 anos em 4,26% e os de 30 anos em 4,87%.
+O euro era negociado a 1,1821 dólar(es), a libra a 1,3637 dólar(es), o iene a 155,82 ienes por dólar e o yuan a 6,9609 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,61%, os de 5 anos em 3,85%, os de 10 anos em 4,26% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-23/01 [US] EUA: PIB (BEA) (https://www.bea.gov/news/schedule)
 26/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-27/01 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/01 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 27/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 28/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
@@ -54,3 +52,5 @@ AGENDA (PRÓXIMOS DIAS)
 30/01 [CN] China: receita do setor cultural (trimestral) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 30/01 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 30/01 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+30/01 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
+31/01 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
