@@ -20,10 +20,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-25,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,,True,False,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-01-25,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,,True,False,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-01-25,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,,True,False,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-01-25,mundo,mercados_globais.csv:wti_usd,preco_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:wti_var_pct,var_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:brent_usd,preco_brent,67.68,False,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1507995815274397,False,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:wti_usd,preco_wti,60.3,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.5151515151515138,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:brent_usd,preco_brent,67.68,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1507995815274397,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-25,mundo,mercados_globais.csv:ouro_usd,preco_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5863636363636,False,True,True,Minério de ferro,Aparece se preço+var existirem

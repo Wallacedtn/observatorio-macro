@@ -26,9 +26,9 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Petróleo em alta
+Petróleo WTI, +1,52%, a US$ 60,30 o barril
+Petróleo Brent, +1,15%, a US$ 67,68 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,07%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
