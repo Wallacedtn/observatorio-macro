@@ -1,29 +1,29 @@
 data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no_csv,rotulo_no_texto,observacao
-2026-01-25,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,53846.87,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,0.2942508217249395,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,4990.07,False,True,True,Kospi,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,0.7579964179924126,False,True,True,Kospi,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,26749.51,False,True,True,Hang Seng,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,0.4489304527682369,False,True,True,Hang Seng,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,31961.51,False,True,True,Taiex,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,0.6786034685227094,False,True,True,Taiex,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,4136.1642,False,True,True,Xangai,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,0.3296045967375871,False,True,True,Xangai,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:asx_nivel,nivel_asx,9189.9,False,True,True,All Ordinaries,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:asx_var_pct,var_asx,0.1893916268230544,False,True,True,All Ordinaries,Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,60.28,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,1.1239724878376212,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
-2026-01-25,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.1779818292782398,False,True,True,DAX,Aparece se var existir
-2026-01-25,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.0651228319072161,False,True,True,FTSE 100,Aparece se var existir
-2026-01-25,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-0.0716662023907521,False,True,True,CAC 40,Aparece se var existir
-2026-01-25,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-0.5757882408619297,False,True,True,FTSE MIB,Aparece se var existir
+2026-01-25,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:asx_nivel,nivel_asx,,True,False,True,All Ordinaries,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:asx_var_pct,var_asx,,True,False,True,All Ordinaries,Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,,True,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,,True,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
+2026-01-25,mundo,mercados_globais.csv:dax_var_pct,var_dax,,True,False,True,DAX,Aparece se var existir
+2026-01-25,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,,True,False,True,FTSE 100,Aparece se var existir
+2026-01-25,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,,True,False,True,CAC 40,Aparece se var existir
+2026-01-25,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,,True,False,True,FTSE MIB,Aparece se var existir
 2026-01-25,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,,True,False,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-01-25,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,,True,False,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-01-25,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,,True,False,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-01-25,mundo,mercados_globais.csv:wti_usd,preco_wti,60.3,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.5151515151515138,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:brent_usd,preco_brent,67.68,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1507995815274397,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:wti_usd,preco_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:wti_var_pct,var_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:brent_usd,preco_brent,67.68,False,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-01-25,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1507995815274397,False,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-25,mundo,mercados_globais.csv:ouro_usd,preco_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5863636363636,False,True,True,Minério de ferro,Aparece se preço+var existirem
