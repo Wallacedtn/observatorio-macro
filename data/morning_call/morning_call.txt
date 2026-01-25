@@ -18,13 +18,10 @@ FTSE 100 (Reino Unido): -0,07%
 CAC 40 (França): -0,07%
 FTSE MIB (Itália): -0,58%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,89%
-S&P 500 Futuro: -0,29%
-Nasdaq Futuro: -0,46%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta domingo, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 27/01/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,2% (TRI ATÉ NOV/2025).
@@ -32,19 +29,17 @@ No fiscal, a dívida bruta do governo geral estava em 79,0% do PIB (11/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, +0,93%, a US$ 4981,83 por onça
 Petróleo em alta
 Petróleo WTI, +1,52%, a US$ 60,30 o barril
 Petróleo Brent, +1,15%, a US$ 67,68 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,07%.
-O euro era negociado a 1,1821 dólar(es), a libra a 1,3637 dólar(es), o iene a 155,82 ienes por dólar e o yuan a 6,9609 yuans por dólar.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,61%, os de 5 anos em 3,85%, os de 10 anos em 4,26% e os de 30 anos em 4,84%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 26/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-27/01 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/01 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 27/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 28/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
@@ -54,3 +49,4 @@ AGENDA (PRÓXIMOS DIAS)
 30/01 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 30/01 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 30/01 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
+31/01 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)

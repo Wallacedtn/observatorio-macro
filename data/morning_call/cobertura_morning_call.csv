@@ -17,21 +17,21 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-01-25,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.0651228319072161,False,True,True,FTSE 100,Aparece se var existir
 2026-01-25,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-0.0716662023907521,False,True,True,CAC 40,Aparece se var existir
 2026-01-25,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-0.5757882408619297,False,True,True,FTSE MIB,Aparece se var existir
-2026-01-25,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.8858307437749735,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
-2026-01-25,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.2915766738660896,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
-2026-01-25,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.4598910681749557,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
+2026-01-25,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,,True,False,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2026-01-25,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,,True,False,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
+2026-01-25,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,,True,False,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
 2026-01-25,mundo,mercados_globais.csv:wti_usd,preco_wti,60.3,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-01-25,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.5151515151515138,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-01-25,mundo,mercados_globais.csv:brent_usd,preco_brent,67.68,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-01-25,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.1507995815274397,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-01-25,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4981.83,False,True,True,Ouro,Aparece se preço+var existirem
-2026-01-25,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.9252131211305858,False,True,True,Ouro,Aparece se preço+var existirem
+2026-01-25,mundo,mercados_globais.csv:ouro_usd,preco_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
+2026-01-25,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5863636363636,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-01-25,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,1.2768178822965215,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2026-01-25,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.18213,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-01-25,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.3637,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-01-25,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,155.8175,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-01-25,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.96087,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-01-25,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-01-25,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-01-25,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-01-25,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-01-25,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,0.0705366853075206,False,True,True,índice do dólar,Aparece se var existir
 2026-01-25,mundo,mercados_globais.csv:ust_2y,yield_2y,3.61,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-01-25,mundo,mercados_globais.csv:ust_5y,yield_5y,3.85,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
