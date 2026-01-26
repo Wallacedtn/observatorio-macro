@@ -1,42 +1,39 @@
 CALL SEMANAL
-Semana: 12/01/2026–16/01/2026
+Semana: 19/01/2026–23/01/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 1,01% na semana e fechou aos 164.800 pontos (na sexta-feira, 16/01/2026), vindo de 163.150 (na segunda-feira, 12/01/2026). No câmbio, o dólar (PTAX) andou de lado 0,07% e terminou em R$ 5,3792 (na sexta-feira, 16/01/2026), partindo de R$ 5,3754 (na segunda-feira, 12/01/2026). A divulgação do Boletim Focus (16/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,11% (estável vs. 4,11%). para 2027, a mediana subiu de 3,89% para 3,90%. Destaque na semana: O Banco Central (BC) desistiu nesta terça-feira (13) dos embargos de declaração apresentados contra a decisão do ministro Jhonatan de Jesus, do Tribunal de Contas da União (TCU), que autorizou a inspeção de documentos relacionados à liquidação do Banco Master . (Fonte: Agência Brasil (13/01/2026)).
-No ouro, o metal caiu 0,51% na semana e encerrou em US$ 4587,34 (16/01/2026). Destaque no exterior: Os Estados Unidos (EUA) suspenderam a concessão de vistos para imigrantes de 75 países, o que incluiria o Brasil, além de Rússia, Irã, Somália, Afeganistão, Nigéria, Tailândia, entre outros. (Fonte: Agência Brasil (14/01/2026)).
+No Brasil, o Ibovespa subiu 8,50% na semana e fechou aos 178.859 pontos (na sexta-feira, 23/01/2026), vindo de 164.849 (na segunda-feira, 19/01/2026). No câmbio, o dólar (PTAX) caiu 1,44% e terminou em R$ 5,2872 (na sexta-feira, 23/01/2026), partindo de R$ 5,3647 (na segunda-feira, 19/01/2026). A divulgação do Boletim Focus (23/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,08% (estável vs. 4,08%). para 2027, a mediana subiu de 3,82% para 3,87%. Destaque na semana: O Banco Central (BC) decretou a liquidação extrajudicial da Will Financeira S.A. O Banco Central, então, identificou seis fundos da Reag suspeitos, com patrimônio conjunto de R$ 102,4 bilhões – dinheiro que circulava entre fundos ligados aos mesmos intermediários, até chegar aos beneficiários finais. (Fonte: Agência Brasil (21/01/2026)).
+No ouro, o metal subiu 6,43% na semana e encerrou em US$ 4975,41 (23/01/2026). Destaque no exterior: O presidente dos Estados Unidos, Donald Trump, voltou a repetir nesta quarta-feira (21) que os EUA querem comprar a Groenlândia, a exemplo do que outros países europeus já fizeram para ampliar seus territórios. Se não fosse os EUA, eles estariam falando alemão ou japonês hoje em dia. (Fonte: Agência Brasil (21/01/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 0,51% na semana e encerrou em US$ 4587,34 (16/01/2026).
+No ouro, o metal subiu 6,43% na semana e encerrou em US$ 4975,41 (23/01/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (14/01/2026): Os Estados Unidos (EUA) suspenderam a concessão de vistos para imigrantes de 75 países, o que incluiria o Brasil, além de Rússia, Irã, Somália, Afeganistão, Nigéria, Tailândia, entre outros.
-- Agência Brasil (16/01/2026): Depois que os EUA capturaram o líder venezuelano de longa data Nicolás Maduro, figuras da oposição, membros da diáspora venezuelana e políticos dos EUA e da América Latina expressaram esperança de que a Venezuela inicie o processo de democratização.
-FISCAL E POLÍTICA
-- Agência Brasil (14/01/2026): Agentes do FBI revistaram a casa de uma repórter do Washington Post nesta quarta-feira (14), quando as autoridades disseram que uma investigação sobre o possível compartilhamento de segredos do governo continua, informou o New York Times, citando pessoas familiarizadas com o assunto.
-- Agência Brasil (15/01/2026): No dia 3, o presidente Nicolás Maduro e a primeira-dama Cília Flores foram levados por militares estadunidenses, sob ordem do governo de Donald Trump, e estão presos em Nova York. Mas, na última semana, o governo venezuelano anunciou que retomaria a agenda de conversas diplomáticas com os Estados Unidos.
+- Agência Brasil (21/01/2026): O presidente dos Estados Unidos, Donald Trump, voltou a repetir nesta quarta-feira (21) que os EUA querem comprar a Groenlândia, a exemplo do que outros países europeus já fizeram para ampliar seus territórios. Se não fosse os EUA, eles estariam falando alemão ou japonês hoje em dia.
+- Agência Brasil (23/01/2026): O presidente Luiz Inácio Lula da Silva anunciou que concederá isenção de algumas categorias de vistos de curta duração a cidadãos chineses, em reciprocidade à medida de isenção adotada pela China desde 2025 .
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 1,01% na semana e fechou aos 164.800 pontos (na sexta-feira, 16/01/2026), vindo de 163.150 (na segunda-feira, 12/01/2026). No câmbio, o dólar (PTAX) andou de lado 0,07% e terminou em R$ 5,3792 (na sexta-feira, 16/01/2026), partindo de R$ 5,3754 (na segunda-feira, 12/01/2026).
-No mercado doméstico, destaque para Bolsa volta a bater recorde com redução de tensões externas — Agência Brasil - Num dia de alívio no mercado financeiro, a bolsa voltou a bater recorde e aproximou-se dos mil pontos. Também chamou atenção: Bolsa bate recorde e fecha pela primeira vez acima dos 165 mil pontos — Agência Brasil - Num dia misto no mercado financeiro, a bolsa de valores bateu recorde e fechou, pela primeira vez, acima dos mil pontos.
-A divulgação do Boletim Focus (16/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,11% (estável vs. 4,11%). para 2027, a mediana subiu de 3,89% para 3,90%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado reduz para expectativas da inflação para 2026 — Agência Brasil - De acordo com o Boletim Focus, divulgado nesta segunda-feira (12) pelo Banco Central (BC), o ano fechará com o Índice de Preços ao Consumidor Amplo (IPCA).
+O Ibovespa subiu 8,50% na semana e fechou aos 178.859 pontos (na sexta-feira, 23/01/2026), vindo de 164.849 (na segunda-feira, 19/01/2026). No câmbio, o dólar (PTAX) caiu 1,44% e terminou em R$ 5,2872 (na sexta-feira, 23/01/2026), partindo de R$ 5,3647 (na segunda-feira, 19/01/2026).
+No mercado doméstico, destaque para Bolsa supera 178 mil pontos e tem melhor semana desde abril de 2020 — Agência Brasil - Mais uma vez, o mercado global assiste a uma fuga de capitais dos Estados Unidos que beneficia países emergentes, como o Brasil. Também chamou atenção: Bolsa bate recorde e fecha acima dos 166 mil pontos pela primeira vez — Agência Brasil - O indicador, no entanto, reagiu nos minutos finais de negociação, impulsionado por ações de mineradoras, de bancos e de petroleiras, setores. Além disso, no câmbio, destaque para Bolsa sobe mais de e encosta nos 172 mil pontos com recuos de Trump — Agência Brasil - Além do enfraquecimento do dólar em relação a divisas emergentes, o fluxo positivo de capitais para o Brasil tem ajudado o mercado financeiro.
+A divulgação do Boletim Focus (23/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,08% (estável vs. 4,08%). para 2027, a mediana subiu de 3,82% para 3,87%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro reduz para projeção de inflação para 2026 — Agência Brasil - O IPCA é o índice que serve de referência para a inflação oficial do país. Também chamou atenção: Juros altos travam crédito para das indústrias, revela pesquisa — Agência Brasil - Elas apontam os juros elevados como o principal obstáculo ao financiamento no país.
 INFLAÇÃO E JUROS
-- Agência Brasil (13/01/2026): O Banco Central (BC) desistiu nesta terça-feira (13) dos embargos de declaração apresentados contra a decisão do ministro Jhonatan de Jesus, do Tribunal de Contas da União (TCU), que autorizou a inspeção de documentos relacionados à liquidação do Banco Master .
-- Agência Brasil (12/01/2026): O mercado financeiro reviu para baixo as expectativas de inflação para o ano de 2026. De acordo com o Boletim Focus, divulgado nesta segunda-feira (12) pelo Banco Central (BC), o ano fechará com o Índice de Preços ao Consumidor Amplo (IPCA) em 4,05%.
+- Agência Brasil (21/01/2026): O Banco Central (BC) decretou a liquidação extrajudicial da Will Financeira S.A. O Banco Central, então, identificou seis fundos da Reag suspeitos, com patrimônio conjunto de R$ 102,4 bilhões – dinheiro que circulava entre fundos ligados aos mesmos intermediários, até chegar aos beneficiários finais.
+- Agência Brasil (20/01/2026): A diferença entre os juros brasileiros e estadunidenses ajudou a segurar as tensões sobre o mercado financeiro no Brasil. Os investidores que fugiram das bolsas estadunidenses, que fecharam em forte queda, foram atraídos pelas altas taxas de juros no Brasil, o que reduziu a pressão sobre o dólar e a bolsa.
 ATIVIDADE E EMPREGO
-- Agência Brasil (12/01/2026): Entre as 5,88 milhões de admissões formais no período, segundo dados do Cadastro Geral de Empregados e Desempregados (Caged), a participação desses trabalhadores foi de 9%. No comércio, o varejo tem 55% das contratações ocupadas por mulheres.
-- Agência Brasil (12/01/2026): A partir desta segunda-feira (12), o trabalhador demitido sem justa causa está recebendo mais seguro-desemprego.
+- Agência Brasil (19/01/2026): Dados dos Indicadores Industriais, divulgados nesta segunda-feira (19) pela Confederação Nacional da Indústria (CNI), mostram que o emprego industrial caiu pelo terceiro mês consecutivo, mesmo com a recuperação pontual da atividade .
+- Agência Brasil (20/01/2026): Somente no estaleiro de Rio Grande, é esperada a geração de 7 mil novos empregos diretos e indiretos, que demandarão qualificação especializada. Ainda segundo Magda, o setor naval ampliou de 18 mil empregos, em 2022, para 50 mil empregos no fim do ano passado.
 FISCAL E POLÍTICA
-- Agência Brasil (15/01/2026): Os dados estão no Relatório de Garantias Honradas pela União em Operações de Crédito, divulgado nesta quinta-feira (15), em Brasília, pela Secretaria do Tesouro Nacional. Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
-- Agência Brasil (13/01/2026): Pelas regras do arcabouço fiscal, em vigor desde 2023, o resultado primário, que são as receitas e despesas, sem os juros da dívida pública, pode variar dentro da banda de tolerância em até 0,25 ponto percentual do PIB sem caracterizar descumprimento da meta.
+- Agência Brasil (22/01/2026): Os dados sobre a arrecadação estão disponíveis no site da Receita Federal.
+- Agência Brasil (20/01/2026): A operação foi realizada sob forte pressão do governo dos Estados Unidos e remete ao primeiro mandato de Trump, sendo um dos temas recorrentes em sua segunda campanha à Casa Branca. O governo chinês se posicionou assumindo o negócio como uma forma de manter as boas relações comerciais.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 19/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 19/01/2026 10:00 | China: China: atividade (desempenho econômico)
-- 19/01/2026 10:00 | China: China: investimento em ativos fixos
-- 19/01/2026 10:00 | China: China: investimento imobiliário
-- 19/01/2026 10:00 | China: China: produção de energia
-- 19/01/2026 10:00 | China: China: produção industrial
-- 19/01/2026 10:00 | China: China: utilização de capacidade (trimestral)
-- 19/01/2026 10:00 | China: China: vendas no varejo
-- 19/01/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
-- 19/01/2026 10:00 | China: Quarterly Report on Households’ Income and Consumption Expenditure
+- 26/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 27/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 27/01/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
+- 27/01/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 28/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 28/01/2026 14:00 | EUA: EUA: FOMC (decisão de juros)
+- 29/01/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+- 30/01/2026 9:30 | China: China: receita do setor cultural (trimestral)
+- 30/01/2026 12:00 | Europa: Europa: PIB (Eurostat)
+- 30/01/2026 12:00 | Europa: Europa: desemprego (Eurostat)
