@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 26 de janeiro de 2026
 BRASIL
 O Ibovespa subiu 1,86% e fechou aos 178.859 pontos (23/01/2026). O dólar (PTAX) caiu 0,45%, cotado a R$ 5,2872 (23/01/2026).
-Na curva de juros, DI1N27 em 13,22% (+0,01 p.p. no dia); DI1N29 em 13,13% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,04% e 5 anos em 13,56% (base 23/01/2026).
+Na curva de juros, DI1N27 em 13,21% (-0,00 p.p. no dia); DI1N29 em 13,09% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,04% e 5 anos em 13,56% (base 23/01/2026).
 No Boletim Focus (23/01/2026), a mediana apontou IPCA 2026 em 3,99% (vs 3,99% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -37,6 +37,7 @@ Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 26/01 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+27/01 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/01 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 27/01 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 28/01 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
@@ -46,4 +47,3 @@ AGENDA (PRÓXIMOS DIAS)
 30/01 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 30/01 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 30/01 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
-31/01 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)

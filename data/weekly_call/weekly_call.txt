@@ -29,6 +29,7 @@ FISCAL E POLÍTICA
 DESTAQUES DA PRÓXIMA SEMANA
 - 26/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
 - 27/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 27/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
 - 27/01/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
 - 27/01/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
 - 28/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
@@ -36,4 +37,3 @@ DESTAQUES DA PRÓXIMA SEMANA
 - 29/01/2026 08:30 | EUA: EUA: comércio internacional (BEA)
 - 30/01/2026 9:30 | China: China: receita do setor cultural (trimestral)
 - 30/01/2026 12:00 | Europa: Europa: PIB (Eurostat)
-- 30/01/2026 12:00 | Europa: Europa: desemprego (Eurostat)
