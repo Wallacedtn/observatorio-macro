@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-01-26T17:03:21
+Gerado em: 2026-01-27T00:05:08
 
 RESUMO (EXTRATIVO)
 
@@ -37,4 +37,4 @@ RESUMO (EXTRATIVO)
 - Com isso, o cálculo do IDAT-Imob consiste em duas etapas: a primeira é calcular as variações de preços no nível de cada prédio; e a segunda consiste na agregação das variações para formar um índice mensal, cuja base é o 4º trimestre de 2019 (=100).
 - A Tabela 2 exemplifica o cálculo da variação de preços.
 
-Fonte: Itaú BBA (2026-01-26)
+Fonte: Itaú BBA (2026-01-27)
