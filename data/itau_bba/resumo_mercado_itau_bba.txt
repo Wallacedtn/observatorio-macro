@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-01-27T00:05:08
+Gerado em: 2026-02-04T00:05:19
 
 RESUMO (EXTRATIVO)
 
@@ -12,8 +12,8 @@ RESUMO (EXTRATIVO)
 ### Inflação
 - Para 2027, também projetamos IPCA em 4,0% com mercado de trabalho ainda resiliente mantendo serviços pressionados.
 - Apesar destes riscos baixistas em comercializáveis, a inflação de serviços deve continuar pressionando o IPCA em 2026.
-- Essa dinâmica foi na contramão da inflação geral (medida pelo IPCA, linha azul da Figura 17), que chegou a 10,4% a/a em 2016.
 - No entanto, a imposição de limites para importação chinesa da carne brasileira pode compensar este quadro de oferta mais restrita, o que teria impacto baixista na nossa projeção de inflação (até -20p.b.), principalmente no segundo semestre do ano.
+- Industriais: desinflação puxada por estoques elevados e BRL mais apreciado (em média).
 
 ### Atividade e trabalho
 - Com isso, a projeção de déficit em conta corrente também foi revisada para US$ 70 bilhões em 2026 (de US$ 77 bi) e US$ 68 bilhões em 2027 (de US$ 71 bi), equivalente a 2,9% e 2,7% do PIB, respectivamente, ainda acima da média histórica.
@@ -34,7 +34,5 @@ RESUMO (EXTRATIVO)
 ### Outros
 - Eleições: processo será competitivo Enquanto a avaliação do governo encontra-se abaixo do necessário historicamente para reeleição, pesquisas públicas e mercados de aposta indicam cerca de 50% de chance de reeleição.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
-- Com isso, o cálculo do IDAT-Imob consiste em duas etapas: a primeira é calcular as variações de preços no nível de cada prédio; e a segunda consiste na agregação das variações para formar um índice mensal, cuja base é o 4º trimestre de 2019 (=100).
-- A Tabela 2 exemplifica o cálculo da variação de preços.
 
-Fonte: Itaú BBA (2026-01-27)
+Fonte: Itaú BBA (2026-02-04)

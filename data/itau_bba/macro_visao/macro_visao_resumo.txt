@@ -1,23 +1,8 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: IDAT-Imob: O novo índice de preços imobiliários (22/12/2025)
-Extraído em: 2026-01-27T00:05:08
+Referência: Lições e possíveis propostas fiscais para 2027 (28/01/2026)
+Extraído em: 2026-02-04T00:05:19
 
 RESUMO (EXTRATIVO)
+- Não foi possível extrair texto suficiente do PDF para resumir.
 
-### Juros e política monetária
-- (IV) 2019-2021 - reaquecimento do mercado: fase de forte retomada dos preços de imóveis, principalmente devido à queda de juros em decorrência da crise sanitária da pandemia do COVID-19 (SELIC chega 2% a.a.
-- (III) 2016-2018 - preços estagnados: nesse período de forte recessão/estagnação econômica e manutenção de juros elevados, o IDAT-Imob permaneceu próximo de 0% a/a, refletindo a estagnação nominal de preços dos imóveis.
-- (II) 2014-2015 - forte desaceleração: aguda desaceleração dos preços de imóveis, fortemente correlacionado com a desaceleração e crise econômica do período, impulsionado também pela mudança para um regime restritivo de juros.
-- (V) 2022-atual - desaceleração recente: Os anos mais recentes marcam uma nova desaceleração dos preços, mediante a patamares de juros a níveis contracionistas.
-
-### Inflação
-- Essa dinâmica foi na contramão da inflação geral (medida pelo IPCA, linha azul da Figura 17), que chegou a 10,4% a/a em 2016.
-- Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
-
-### Outros
-- Macro Visão 22 de dezembro de 2025 Não Corporativo A última página deste relatório contém informações importantes sobre o seu conteúdo.
-- Com isso, o cálculo do IDAT-Imob consiste em duas etapas: a primeira é calcular as variações de preços no nível de cada prédio; e a segunda consiste na agregação das variações para formar um índice mensal, cuja base é o 4º trimestre de 2019 (=100).
-- A Tabela 2 exemplifica o cálculo da variação de preços.
-- Tabela 5: IDAT-Imob por idade de imóveis em Out/2025 Fonte: Itaú Out/2025 var.
-
-Fonte (download): Itaú BBA (2026-01-27)
+Fonte (download): Itaú BBA (2026-02-04)
