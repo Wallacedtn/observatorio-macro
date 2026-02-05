@@ -2,7 +2,7 @@ Principais Notícias desta Quinta-feira
 5 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 2,14% e fechou aos 181.708 pontos (04/02/2026). O dólar (PTAX) subiu 0,24%, cotado a R$ 5,2353 (04/02/2026).
-Na curva de juros, DI1N27 em 12,90% (-0,01 p.p. no dia); DI1N29 em 12,88% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,73% e 5 anos em 13,37% (base 04/02/2026).
+Na curva de juros, DI1N27 em 12,88% (-0,03 p.p. no dia); DI1N29 em 12,84% (-0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,73% e 5 anos em 13,37% (base 04/02/2026).
 No Boletim Focus (30/01/2026), a mediana apontou IPCA 2026 em 3,95% (vs 4,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,17 +13,17 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,54%, a 9154,90 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,05% (a 61,19)
-DAX (Alemanha): -0,10%
-FTSE 100 (Reino Unido): -0,14%
-CAC 40 (França): +0,22%
-FTSE MIB (Itália): -0,23%
+DAX (Alemanha): -0,54%
+FTSE 100 (Reino Unido): -0,73%
+CAC 40 (França): -0,35%
+FTSE MIB (Itália): -1,85%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,36%
-S&P 500 Futuro: -0,26%
-Nasdaq Futuro: -0,33%
+Dow Jones Futuro: -0,71%
+S&P 500 Futuro: -1,07%
+Nasdaq Futuro: -1,37%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
@@ -32,17 +32,19 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, -2,49%, a US$ 4841,60 por onça
+Ouro, -2,81%, a US$ 4825,31 por onça
 Petróleo em queda
 Petróleo WTI, -4,50%, a US$ 61,60 o barril
 Petróleo Brent, -6,27%, a US$ 67,72 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,39%.
-O euro era negociado a 1,1795 dólar(es), a libra a 1,3568 dólar(es), o iene a 157,20 ienes por dólar e o yuan a 6,9405 yuans por dólar.
+O euro era negociado a 1,1802 dólar(es), a libra a 1,3540 dólar(es), o iene a 156,84 ienes por dólar e o yuan a 6,9405 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,57%, os de 5 anos em 3,83%, os de 10 anos em 4,28% e os de 30 anos em 4,90%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 05/02 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
+05/02 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+05/02 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/02 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 05/02 [US] EUA: PIB (BEA) (https://www.bea.gov/news/schedule)
 09/02 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
@@ -52,5 +54,3 @@ AGENDA (PRÓXIMOS DIAS)
 10/02 [US] EUA: ECI (custo do trabalho) (https://www.bls.gov/schedule/)
 10/02 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 11/02 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-11/02 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-11/02 [US] EUA: Relatório de emprego (Payroll) (https://www.bls.gov/schedule/)
