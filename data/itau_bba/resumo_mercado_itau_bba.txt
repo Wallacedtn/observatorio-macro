@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-02-05T12:07:40
+Gerado em: 2026-02-05T16:10:00
 
 RESUMO (EXTRATIVO)
 
@@ -19,7 +19,7 @@ RESUMO (EXTRATIVO)
 - Com isso, a projeção de déficit em conta corrente também foi revisada para US$ 70 bilhões em 2026 (de US$ 77 bi) e US$ 68 bilhões em 2027 (de US$ 71 bi), equivalente a 2,9% e 2,7% do PIB, respectivamente, ainda acima da média histórica.
 - Não projetamos piora adicional para 2026, mas melhora será gradual: (i) moderação da atividade; mas (ii) deterioração estrutural da conta corrente (itens com pouca correlação com ciclo econômico e BRL) tornam mais lenta a trajetória de melhora.
 - Gastos com transferências incluem despesas com previdência, abono e seguro desemprego, LOAS e RMV, Bolsa família e crédito extraordinário.
-- Estímulos de demanda adicionais são o principal risco fiscal em 2026 Esperamos resultado primário de -0,8% do PIB em 2026 e desafio de 0,3% do PIB para cumprimento do limite inferior efetivo da meta.
+- Componentes estruturais justificam uma taxa de desemprego de equilíbrio (NAIRU) mais baixa (recuando de 10% para mais perto de 7.5%-8.0%), mas desemprego abaixo de 6% ainda indica mercado de trabalho aquecido.
 
 ### Fiscal
 - Apesar do impulso fiscal esperado (considerando a isenção de IR) se aproximar do histórico de anos eleitorais, o principal risco continua sendo a execução de despesas acima do limite do arcabouço (explicitamente, através de exceções ou flexibilizações às regras vigentes).
@@ -34,5 +34,6 @@ RESUMO (EXTRATIVO)
 ### Outros
 - Eleições: processo será competitivo Enquanto a avaliação do governo encontra-se abaixo do necessário historicamente para reeleição, pesquisas públicas e mercados de aposta indicam cerca de 50% de chance de reeleição.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
+- Baixe e venha conhecer o App Itaú Macro Informações Relevantes 1.
 
 Fonte: Itaú BBA (2026-02-05)
