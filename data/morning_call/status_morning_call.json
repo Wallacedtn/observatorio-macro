@@ -1,12 +1,10 @@
 {
-  "ok": false,
-  "data_ref": "2026-02-07",
-  "missing_required": [
-    "Brent"
-  ],
-  "missing_required_count": 1,
-  "missing_optional_count": 5,
-  "gerado_em": "2026-02-07T16:08:13",
+  "ok": true,
+  "data_ref": "2026-02-08",
+  "missing_required": [],
+  "missing_required_count": 0,
+  "missing_optional_count": 0,
+  "gerado_em": "2026-02-08T00:04:16",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
