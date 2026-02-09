@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 9 de fevereiro de 2026
 BRASIL
 O Ibovespa subiu 0,45% e fechou aos 182.950 pontos (06/02/2026). O dólar (PTAX) caiu 0,45%, cotado a R$ 5,2335 (06/02/2026).
-Na curva de juros, DI1N27 em 12,86% (+0,01 p.p. no dia); DI1N29 em 12,81% (-0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,70% e 5 anos em 13,42% (base 06/02/2026).
+Na curva de juros, DI1N27 em 12,86% (+0,01 p.p. no dia); DI1N29 em 12,82% (-0,06 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,70% e 5 anos em 13,42% (base 06/02/2026).
 No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,10 +13,10 @@ Na Oceania, o All Ordinaries, de Sydney, subiu 1,97%, a 9131,10 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,84% (a 61,13)
-DAX (Alemanha): +0,41%
-FTSE 100 (Reino Unido): -0,14%
-CAC 40 (França): +0,05%
-FTSE MIB (Itália): +1,72%
+DAX (Alemanha): +1,15%
+FTSE 100 (Reino Unido): +0,16%
+CAC 40 (França): +0,60%
+FTSE MIB (Itália): +2,06%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
@@ -32,24 +32,25 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, +1,69%, a US$ 5036,70 por onça
+Ouro, +2,27%, a US$ 5065,30 por onça
 Petróleo em queda
 Petróleo WTI, -4,50%, a US$ 61,60 o barril
 Petróleo Brent, -6,27%, a US$ 67,72 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,39%.
-O euro era negociado a 1,1918 dólar(es), a libra a 1,3659 dólar(es), o iene a 155,68 ienes por dólar e o yuan a 6,9218 yuans por dólar.
+O euro era negociado a 1,1915 dólar(es), a libra a 1,3687 dólar(es), o iene a 155,89 ienes por dólar e o yuan a 6,9218 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,74%, os de 10 anos em 4,21% e os de 30 anos em 4,85%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 09/02 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+10/02 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
+10/02 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
+10/02 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
 10/02 [US] EUA: ECI (custo do trabalho) (https://www.bls.gov/schedule/)
 10/02 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 11/02 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 11/02 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 11/02 [US] EUA: Relatório de emprego (Payroll) (https://www.bls.gov/schedule/)
+12/02 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+12/02 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
 13/02 [CN] Monthly Report on Sales Price Index of Commercial Residential Buildings (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-13/02 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-13/02 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-13/02 [US] EUA: CPI (inflação ao consumidor) (https://www.bls.gov/schedule/)
-16/02 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
