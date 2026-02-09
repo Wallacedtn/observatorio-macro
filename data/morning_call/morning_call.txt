@@ -1,30 +1,30 @@
 Principais Notícias desta Segunda-feira
 9 de fevereiro de 2026
 BRASIL
-O Ibovespa subiu 0,23% e fechou aos 182.127 pontos (05/02/2026). O dólar (PTAX) subiu 0,42%, cotado a R$ 5,2574 (05/02/2026).
-Na curva de juros, DI1N27 em 12,85% (+0,00 p.p. no dia); DI1N29 em 12,88% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,70% e 5 anos em 13,42% (base 06/02/2026).
-No Boletim Focus (30/01/2026), a mediana apontou IPCA 2026 em 3,95% (vs 4,00% no relatório anterior).
+O Ibovespa subiu 0,45% e fechou aos 182.950 pontos (06/02/2026). O dólar (PTAX) caiu 0,45%, cotado a R$ 5,2335 (06/02/2026).
+Na curva de juros, DI1N27 em 12,85% (-0,00 p.p. no dia); DI1N29 em 12,88% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,70% e 5 anos em 13,42% (base 06/02/2026).
+No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 4,44%, a 56663,85 pontos, enquanto o sul-coreano Kospi subiu 4,45%, a 5315,46 pontos.
-Em Hong Kong, o Hang Seng subiu 1,51%, a 26960,09 pontos, e em Taiwan o Taiex subiu 2,47%, a 32566,63 pontos.
-Na China continental, o Xangai Composto subiu 1,16%, a 4112,84 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 1,96%, a 9130,00 pontos.
+O índice japonês Nikkei subiu 3,89%, a 56363,94 pontos, enquanto o sul-coreano Kospi subiu 4,10%, a 5298,04 pontos.
+Em Hong Kong, o Hang Seng subiu 1,76%, a 27027,16 pontos, e em Taiwan o Taiex subiu 1,96%, a 32404,62 pontos.
+Na China continental, o Xangai Composto subiu 1,41%, a 4123,09 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 1,97%, a 9131,10 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,84% (a 61,13)
-DAX (Alemanha): +0,94%
-FTSE 100 (Reino Unido): +0,59%
-CAC 40 (França): +0,43%
-FTSE MIB (Itália): +0,13%
+DAX (Alemanha): +0,34%
+FTSE 100 (Reino Unido): -0,07%
+CAC 40 (França): +0,05%
+FTSE MIB (Itália): +1,23%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA EM ALTA
-Os contratos futuros de ações em Nova York operam em alta nesta segunda-feira, antes da abertura do mercado à vista.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: +0,10%
-S&P 500 Futuro: +0,08%
-Nasdaq Futuro: +0,04%
-O tom lá fora é de apetite a risco, com alta nos principais ativos.
+Dow Jones Futuro: -0,22%
+S&P 500 Futuro: -0,46%
+Nasdaq Futuro: -0,77%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 12/2025 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,1% (TRI ATÉ DEZ/2025).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, +1,33%, a US$ 5019,07 por onça
+Ouro, +1,26%, a US$ 5015,24 por onça
 Petróleo em queda
 Petróleo WTI, -4,50%, a US$ 61,60 o barril
 Petróleo Brent, -6,27%, a US$ 67,72 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,39%.
-O euro era negociado a 1,1822 dólar(es), a libra a 1,3606 dólar(es), o iene a 156,88 ienes por dólar e o yuan a 6,9321 yuans por dólar.
+O euro era negociado a 1,1875 dólar(es), a libra a 1,3644 dólar(es), o iene a 156,45 ienes por dólar e o yuan a 6,9218 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,74%, os de 10 anos em 4,21% e os de 30 anos em 4,85%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)

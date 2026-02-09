@@ -1,37 +1,41 @@
 CALL SEMANAL
-Semana: 26/01/2026–30/01/2026
+Semana: 02/02/2026–06/02/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 1,48% na semana e fechou aos 181.364 pontos (na sexta-feira, 30/01/2026), vindo de 178.721 (na segunda-feira, 26/01/2026). No câmbio, o dólar (PTAX) caiu 0,87% e terminou em R$ 5,2295 (na sexta-feira, 30/01/2026), partindo de R$ 5,2754 (na segunda-feira, 26/01/2026). A divulgação do Boletim Focus (30/01/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 4,08% para 3,95%. para 2027, a mediana caiu de 3,87% para 3,85%. Destaque na semana: Apesar do recuo da inflação e do dólar, o Banco Central (BC) não mexeu nos juros. No comunicado, o Copom confirmou que deverá começar a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (28/01/2026)).
-No ouro, no último período disponível no CSV (27/01/2026–27/01/2026), o metal andou de lado 0,00% e encerrou em US$ 5068,89 (27/01/2026). Destaque no exterior: Os dois países também trataram da atualização do acordo de serviços aéreos, para dar maior segurança jurídica ao transporte de cargas e nas tratativas sobre o acordo de preferências tarifárias que o Brasil apoia firmar, com amparo na adesão do Panamá como Estado Associado do Mercosul. (Fonte: Agência Brasil (28/01/2026)).
+No Brasil, o Ibovespa andou de lado 0,09% na semana e fechou aos 182.950 pontos (na sexta-feira, 06/02/2026), vindo de 182.793 (na segunda-feira, 02/02/2026). No câmbio, o dólar (PTAX) caiu 0,47% e terminou em R$ 5,2335 (na sexta-feira, 06/02/2026), partindo de R$ 5,2581 (na segunda-feira, 02/02/2026). A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%. Destaque na semana: O Banco Central (BC) confirmou que começará a reduzir os juros na próxima reunião do Comitê de Política Monetária (Copom), em março. Sobre o ambiente doméstico, a ata do Copom afirma que a saúde das contas públicas também é fator determinante para o sucesso do controle da inflação. (Fonte: Agência Brasil (03/02/2026)).
+No ouro, no último período disponível no CSV (04/02/2026–06/02/2026), o metal subiu 0,56% e encerrou em US$ 4957,67 (06/02/2026). Destaque no exterior: Especialistas em segurança dizem que o fim do acordo leva ao risco de nova corrida armamentista, que também será alimentada pelo rápido aumento nuclear da China. (Fonte: Agência Brasil (05/02/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (27/01/2026–27/01/2026), o metal andou de lado 0,00% e encerrou em US$ 5068,89 (27/01/2026).
+No ouro, no último período disponível no CSV (04/02/2026–06/02/2026), o metal subiu 0,56% e encerrou em US$ 4957,67 (06/02/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (28/01/2026): Os dois países também trataram da atualização do acordo de serviços aéreos, para dar maior segurança jurídica ao transporte de cargas e nas tratativas sobre o acordo de preferências tarifárias que o Brasil apoia firmar, com amparo na adesão do Panamá como Estado Associado do Mercosul.
-- Agência Brasil (30/01/2026): Além de anunciar a reativação dos voos, o governo Trump emitiu uma licença geral que suspende as sanções a algumas transações comerciais com o governo venezuelano e com a companhia Petróleos de Venezuela S.A.
-FISCAL E POLÍTICA
-- Agência Brasil (26/01/2026): Obama e Michelle, em seu texto, descrevem alguns dos acontecimentos das últimas semanas e dizem que o governo de Trump desinforma sobre as ações do ICE e escala a situação divulgando mentiras sobre as mortes tanto de Renee Good quanto de Alex Pretti.
-- Agência Brasil (30/01/2026): As divulgações anteriores foram fortemente editadas, atraindo críticas de alguns membros do Congresso.
+- Agência Brasil (05/02/2026): Especialistas em segurança dizem que o fim do acordo leva ao risco de nova corrida armamentista, que também será alimentada pelo rápido aumento nuclear da China.
+- Agência Brasil (04/02/2026): A organização não-governamental Human Rights Watch (HRWE) alerta para o aumento do autoritarismo e o retrocesso da democracia em mais de 100 países, apontando sobretudo o caso dos EUA, mas também Rússia e China.
+INFLAÇÃO E JUROS
+- Agência Brasil (04/02/2026): A expectativa era de que cerca de 50 palestinos entrassem no enclave na segunda-feira, mas ao anoitecer apenas três mulheres e nove crianças haviam sido autorizadas a passar, segundo fontes palestinas e egípcias, com outras 38 retidas aguardando para passar pela segurança.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 1,48% na semana e fechou aos 181.364 pontos (na sexta-feira, 30/01/2026), vindo de 178.721 (na segunda-feira, 26/01/2026). No câmbio, o dólar (PTAX) caiu 0,87% e terminou em R$ 5,2295 (na sexta-feira, 30/01/2026), partindo de R$ 5,2754 (na segunda-feira, 26/01/2026).
-No mercado doméstico, destaque para Bolsa renova recorde e supera os 184 mil pontos — Agência Brasil - Em mais um dia de euforia no mercado financeiro, a bolsa de valores voltou a bater recorde e superou os mil pontos. Também chamou atenção: Dólar cai para R$ 5,19 e continua no menor valor em 20 meses — Agência Brasil - Afetada pela piora no mercado externo, a bolsa de valores interrompeu a sequência de recordes. Além disso, no câmbio, destaque para Dólar cai para R$ 5,20 e atinge menor valor em 20 meses — Agência Brasil - Em um dia de euforia no mercado financeiro, o dólar teve forte queda e atingiu o menor valor em meses.
-A divulgação do Boletim Focus (30/01/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 4,08% para 3,95%. para 2027, a mediana caiu de 3,87% para 3,85%.
-Além disso, na cobertura de inflação e juros, destaque para Com quórum desfalcado, Copom decide se mantém Taxa Selic — Agência Brasil - Na ata da última reunião, em dezembro, o Copom informou que a Selic será mantida em 15% ao ano por tempo prolongado. Também chamou atenção: Marinho diz que juros pesaram mais que tarifaço no emprego em 2025 — Agência Brasil - “O tarifaço impactou, claro, mas acho que o impacto dos juros foi maior que o do tarifaço.
+O Ibovespa andou de lado 0,09% na semana e fechou aos 182.950 pontos (na sexta-feira, 06/02/2026), vindo de 182.793 (na segunda-feira, 02/02/2026). No câmbio, o dólar (PTAX) caiu 0,47% e terminou em R$ 5,2335 (na sexta-feira, 06/02/2026), partindo de R$ 5,2581 (na segunda-feira, 02/02/2026).
+No mercado doméstico, destaque para Investimentos institucionais em ações foram de R$ 1,7 trilhão em 2025 — Agência Brasil - As ações mais visadas por esse tipo de investidor, em , foram as de empresas de energia, bancos e mineração. Também chamou atenção: Bolsa bate recorde e aproxima-se dos 186 mil pontos — Agência Brasil - Em mais um dia de otimismo, a bolsa brasileira bateu mais uma vez recorde e aproximou-se da marca inédita de mil pontos. Além disso, no câmbio, destaque para Dólar cai para R$ 5,22, em linha com o mercado externo — Agência Brasil - Sem grandes notícias no cenário interno, o mercado financeiro foi dominado por fatores externos. Também chamou atenção: Mercado reduz previsão da inflação para este ano — Agência Brasil - Apesar do recuo da inflação e do dólar, o colegiado não mexeu nos juros pela quinta vez seguida na última reunião.
+A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%.
+Além disso, na cobertura de inflação e juros, destaque para BC confirma corte da Selic em março, mas manterá juros restritivos — Agência Brasil - “Em ambiente de inflação menor e transmissão da política monetária [impacto da Selic. Também chamou atenção: CNI aponta juros como responsáveis por desaceleração da indústria — Agência Brasil - O alto nível da Taxa Selic - juros básicos da economia - foi o principal responsável pela estagnação da indústria no fim de 2025.
 INFLAÇÃO E JUROS
-- Agência Brasil (28/01/2026): Apesar do recuo da inflação e do dólar, o Banco Central (BC) não mexeu nos juros. No comunicado, o Copom confirmou que deverá começar a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
-- Agência Brasil (27/01/2026): No caso da gasolina, o impacto representou 0,05 p.p., o maior de todo o IPCA-15.
+- Agência Brasil (03/02/2026): O Banco Central (BC) confirmou que começará a reduzir os juros na próxima reunião do Comitê de Política Monetária (Copom), em março. Sobre o ambiente doméstico, a ata do Copom afirma que a saúde das contas públicas também é fator determinante para o sucesso do controle da inflação.
+- Agência Brasil (03/02/2026): De acordo com o gerente da pesquisa, André Macedo, o motivo para a indústria patinar no fim do ano é a política monetária restritiva, ou seja, o patamar elevado da taxa básica de juros da economia, a Selic.
 ATIVIDADE E EMPREGO
-- Agência Brasil (29/01/2026): Em relação ao Imposto sobre Produtos Industrializados (IPI), não é permitido o aproveitamento de créditos na compra de insumos, apesar da isenção na venda de recicláveis.
-- Agência Brasil (26/01/2026): O valor representa 3,02% do Produto Interno Bruto (PIB, a soma dos bens e serviços produzidos no país), o que, segundo o BC, é similar ao resultado do ano anterior considerando a magnitude da economia brasileira.
+- Agência Brasil (06/02/2026): Os dados constam dos Indicadores Industriais divulgados nesta sexta-feira (6) pela Confederação Nacional da Indústria (CNI). Outros indicadores recentes, como horas trabalhadas na produção e Utilização da Capacidade Instalada (UCI), também apontam perda de fôlego da atividade.
+- Agência Brasil (02/02/2026): De acordo com o Ministério do Trabalho e Emprego, o pagamento desses saldos remanescentes nesta segunda etapa beneficiará 822,6 mil pessoas.
 FISCAL E POLÍTICA
-- Agência Brasil (30/01/2026): Os estudantes beneficiários do Pé-de-Meia poderão escolher como investir o recurso que recebem do programa: o valor poderá ser mantido na poupança ou ser aplicado no Tesouro Selic.
-- Agência Brasil (28/01/2026): Os números foram divulgados nesta quarta-feira (28) pelo Tesouro Nacional, que apresentou o Plano Anual de Financiamento (PAF) da dívida pública para 2026.
+- Agência Brasil (05/02/2026): O líder do governo no Congresso, senador Randolfe Rodrigues (PT-PE), destacou na sessão que o acordo de cooperação técnica do Master com o INSS para empréstimos consignados foi firmado no governo anterior, em 17 de setembro de 2020.
+- Agência Brasil (04/02/2026): Na mensagem enviada ao Congresso Nacional, na última segunda-feira (2), o presidente Luiz Inácio Lula da Silva colocou o tema entre as prioridades do governo para o semestre. Ao todo, há sete proposições em tramitação no Congresso, quatro na Câmara e três no Senado.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 02/02/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 03/02/2026 08:00 | Brasil: Brasil: Copom (ata/comunicado)
-- 03/02/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
-- 05/02/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
-- 05/02/2026 08:30 | EUA: EUA: PIB (BEA)
+- 09/02/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 10/02/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
+- 10/02/2026 | Brasil: Índice Nacional de Preços ao Consumidor
+- 10/02/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
+- 10/02/2026 08:30 | EUA: EUA: ECI (custo do trabalho)
+- 10/02/2026 08:30 | EUA: EUA: preços de importação e exportação
+- 11/02/2026 9:30 | China: China: CPI (inflação ao consumidor)
+- 11/02/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 11/02/2026 08:30 | EUA: EUA: Relatório de emprego (Payroll)
+- 12/02/2026 | Brasil: Pesquisa Mensal de Comércio
