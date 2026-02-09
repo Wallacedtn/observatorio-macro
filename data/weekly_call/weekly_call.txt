@@ -1,39 +1,37 @@
 CALL SEMANAL
-Semana: 19/01/2026–23/01/2026
+Semana: 26/01/2026–30/01/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 8,50% na semana e fechou aos 178.859 pontos (na sexta-feira, 23/01/2026), vindo de 164.849 (na segunda-feira, 19/01/2026). No câmbio, o dólar (PTAX) caiu 1,44% e terminou em R$ 5,2872 (na sexta-feira, 23/01/2026), partindo de R$ 5,3647 (na segunda-feira, 19/01/2026). A divulgação do Boletim Focus (23/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,08% (estável vs. 4,08%). para 2027, a mediana subiu de 3,82% para 3,87%. Destaque na semana: O Banco Central (BC) decretou a liquidação extrajudicial da Will Financeira S.A. O Banco Central, então, identificou seis fundos da Reag suspeitos, com patrimônio conjunto de R$ 102,4 bilhões – dinheiro que circulava entre fundos ligados aos mesmos intermediários, até chegar aos beneficiários finais. (Fonte: Agência Brasil (21/01/2026)).
-No ouro, o metal subiu 6,43% na semana e encerrou em US$ 4975,41 (23/01/2026). Destaque no exterior: O presidente dos Estados Unidos, Donald Trump, voltou a repetir nesta quarta-feira (21) que os EUA querem comprar a Groenlândia, a exemplo do que outros países europeus já fizeram para ampliar seus territórios. Se não fosse os EUA, eles estariam falando alemão ou japonês hoje em dia. (Fonte: Agência Brasil (21/01/2026)).
+No Brasil, o Ibovespa subiu 1,48% na semana e fechou aos 181.364 pontos (na sexta-feira, 30/01/2026), vindo de 178.721 (na segunda-feira, 26/01/2026). No câmbio, o dólar (PTAX) caiu 0,87% e terminou em R$ 5,2295 (na sexta-feira, 30/01/2026), partindo de R$ 5,2754 (na segunda-feira, 26/01/2026). A divulgação do Boletim Focus (30/01/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 4,08% para 3,95%. para 2027, a mediana caiu de 3,87% para 3,85%. Destaque na semana: Apesar do recuo da inflação e do dólar, o Banco Central (BC) não mexeu nos juros. No comunicado, o Copom confirmou que deverá começar a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (28/01/2026)).
+No ouro, no último período disponível no CSV (27/01/2026–27/01/2026), o metal andou de lado 0,00% e encerrou em US$ 5068,89 (27/01/2026). Destaque no exterior: Os dois países também trataram da atualização do acordo de serviços aéreos, para dar maior segurança jurídica ao transporte de cargas e nas tratativas sobre o acordo de preferências tarifárias que o Brasil apoia firmar, com amparo na adesão do Panamá como Estado Associado do Mercosul. (Fonte: Agência Brasil (28/01/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 6,43% na semana e encerrou em US$ 4975,41 (23/01/2026).
+No ouro, no último período disponível no CSV (27/01/2026–27/01/2026), o metal andou de lado 0,00% e encerrou em US$ 5068,89 (27/01/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (21/01/2026): O presidente dos Estados Unidos, Donald Trump, voltou a repetir nesta quarta-feira (21) que os EUA querem comprar a Groenlândia, a exemplo do que outros países europeus já fizeram para ampliar seus territórios. Se não fosse os EUA, eles estariam falando alemão ou japonês hoje em dia.
-- Agência Brasil (23/01/2026): O presidente Luiz Inácio Lula da Silva anunciou que concederá isenção de algumas categorias de vistos de curta duração a cidadãos chineses, em reciprocidade à medida de isenção adotada pela China desde 2025 .
+- Agência Brasil (28/01/2026): Os dois países também trataram da atualização do acordo de serviços aéreos, para dar maior segurança jurídica ao transporte de cargas e nas tratativas sobre o acordo de preferências tarifárias que o Brasil apoia firmar, com amparo na adesão do Panamá como Estado Associado do Mercosul.
+- Agência Brasil (30/01/2026): Além de anunciar a reativação dos voos, o governo Trump emitiu uma licença geral que suspende as sanções a algumas transações comerciais com o governo venezuelano e com a companhia Petróleos de Venezuela S.A.
+FISCAL E POLÍTICA
+- Agência Brasil (26/01/2026): Obama e Michelle, em seu texto, descrevem alguns dos acontecimentos das últimas semanas e dizem que o governo de Trump desinforma sobre as ações do ICE e escala a situação divulgando mentiras sobre as mortes tanto de Renee Good quanto de Alex Pretti.
+- Agência Brasil (30/01/2026): As divulgações anteriores foram fortemente editadas, atraindo críticas de alguns membros do Congresso.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 8,50% na semana e fechou aos 178.859 pontos (na sexta-feira, 23/01/2026), vindo de 164.849 (na segunda-feira, 19/01/2026). No câmbio, o dólar (PTAX) caiu 1,44% e terminou em R$ 5,2872 (na sexta-feira, 23/01/2026), partindo de R$ 5,3647 (na segunda-feira, 19/01/2026).
-No mercado doméstico, destaque para Bolsa supera 178 mil pontos e tem melhor semana desde abril de 2020 — Agência Brasil - Mais uma vez, o mercado global assiste a uma fuga de capitais dos Estados Unidos que beneficia países emergentes, como o Brasil. Também chamou atenção: Bolsa bate recorde e fecha acima dos 166 mil pontos pela primeira vez — Agência Brasil - O indicador, no entanto, reagiu nos minutos finais de negociação, impulsionado por ações de mineradoras, de bancos e de petroleiras, setores. Além disso, no câmbio, destaque para Bolsa sobe mais de e encosta nos 172 mil pontos com recuos de Trump — Agência Brasil - Além do enfraquecimento do dólar em relação a divisas emergentes, o fluxo positivo de capitais para o Brasil tem ajudado o mercado financeiro.
-A divulgação do Boletim Focus (23/01/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,08% (estável vs. 4,08%). para 2027, a mediana subiu de 3,82% para 3,87%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro reduz para projeção de inflação para 2026 — Agência Brasil - O IPCA é o índice que serve de referência para a inflação oficial do país. Também chamou atenção: Juros altos travam crédito para das indústrias, revela pesquisa — Agência Brasil - Elas apontam os juros elevados como o principal obstáculo ao financiamento no país.
+O Ibovespa subiu 1,48% na semana e fechou aos 181.364 pontos (na sexta-feira, 30/01/2026), vindo de 178.721 (na segunda-feira, 26/01/2026). No câmbio, o dólar (PTAX) caiu 0,87% e terminou em R$ 5,2295 (na sexta-feira, 30/01/2026), partindo de R$ 5,2754 (na segunda-feira, 26/01/2026).
+No mercado doméstico, destaque para Bolsa renova recorde e supera os 184 mil pontos — Agência Brasil - Em mais um dia de euforia no mercado financeiro, a bolsa de valores voltou a bater recorde e superou os mil pontos. Também chamou atenção: Dólar cai para R$ 5,19 e continua no menor valor em 20 meses — Agência Brasil - Afetada pela piora no mercado externo, a bolsa de valores interrompeu a sequência de recordes. Além disso, no câmbio, destaque para Dólar cai para R$ 5,20 e atinge menor valor em 20 meses — Agência Brasil - Em um dia de euforia no mercado financeiro, o dólar teve forte queda e atingiu o menor valor em meses.
+A divulgação do Boletim Focus (30/01/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 4,08% para 3,95%. para 2027, a mediana caiu de 3,87% para 3,85%.
+Além disso, na cobertura de inflação e juros, destaque para Com quórum desfalcado, Copom decide se mantém Taxa Selic — Agência Brasil - Na ata da última reunião, em dezembro, o Copom informou que a Selic será mantida em 15% ao ano por tempo prolongado. Também chamou atenção: Marinho diz que juros pesaram mais que tarifaço no emprego em 2025 — Agência Brasil - “O tarifaço impactou, claro, mas acho que o impacto dos juros foi maior que o do tarifaço.
 INFLAÇÃO E JUROS
-- Agência Brasil (21/01/2026): O Banco Central (BC) decretou a liquidação extrajudicial da Will Financeira S.A. O Banco Central, então, identificou seis fundos da Reag suspeitos, com patrimônio conjunto de R$ 102,4 bilhões – dinheiro que circulava entre fundos ligados aos mesmos intermediários, até chegar aos beneficiários finais.
-- Agência Brasil (20/01/2026): A diferença entre os juros brasileiros e estadunidenses ajudou a segurar as tensões sobre o mercado financeiro no Brasil. Os investidores que fugiram das bolsas estadunidenses, que fecharam em forte queda, foram atraídos pelas altas taxas de juros no Brasil, o que reduziu a pressão sobre o dólar e a bolsa.
+- Agência Brasil (28/01/2026): Apesar do recuo da inflação e do dólar, o Banco Central (BC) não mexeu nos juros. No comunicado, o Copom confirmou que deverá começar a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
+- Agência Brasil (27/01/2026): No caso da gasolina, o impacto representou 0,05 p.p., o maior de todo o IPCA-15.
 ATIVIDADE E EMPREGO
-- Agência Brasil (19/01/2026): Dados dos Indicadores Industriais, divulgados nesta segunda-feira (19) pela Confederação Nacional da Indústria (CNI), mostram que o emprego industrial caiu pelo terceiro mês consecutivo, mesmo com a recuperação pontual da atividade .
-- Agência Brasil (20/01/2026): Somente no estaleiro de Rio Grande, é esperada a geração de 7 mil novos empregos diretos e indiretos, que demandarão qualificação especializada. Ainda segundo Magda, o setor naval ampliou de 18 mil empregos, em 2022, para 50 mil empregos no fim do ano passado.
+- Agência Brasil (29/01/2026): Em relação ao Imposto sobre Produtos Industrializados (IPI), não é permitido o aproveitamento de créditos na compra de insumos, apesar da isenção na venda de recicláveis.
+- Agência Brasil (26/01/2026): O valor representa 3,02% do Produto Interno Bruto (PIB, a soma dos bens e serviços produzidos no país), o que, segundo o BC, é similar ao resultado do ano anterior considerando a magnitude da economia brasileira.
 FISCAL E POLÍTICA
-- Agência Brasil (22/01/2026): Os dados sobre a arrecadação estão disponíveis no site da Receita Federal.
-- Agência Brasil (20/01/2026): A operação foi realizada sob forte pressão do governo dos Estados Unidos e remete ao primeiro mandato de Trump, sendo um dos temas recorrentes em sua segunda campanha à Casa Branca. O governo chinês se posicionou assumindo o negócio como uma forma de manter as boas relações comerciais.
+- Agência Brasil (30/01/2026): Os estudantes beneficiários do Pé-de-Meia poderão escolher como investir o recurso que recebem do programa: o valor poderá ser mantido na poupança ou ser aplicado no Tesouro Selic.
+- Agência Brasil (28/01/2026): Os números foram divulgados nesta quarta-feira (28) pelo Tesouro Nacional, que apresentou o Plano Anual de Financiamento (PAF) da dívida pública para 2026.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 26/01/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 27/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
-- 27/01/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
-- 27/01/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
-- 27/01/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
-- 28/01/2026 00:00 | Brasil: Brasil: Copom (reunião)
-- 28/01/2026 14:00 | EUA: EUA: FOMC (decisão de juros)
-- 29/01/2026 08:30 | EUA: EUA: comércio internacional (BEA)
-- 30/01/2026 9:30 | China: China: receita do setor cultural (trimestral)
-- 30/01/2026 12:00 | Europa: Europa: PIB (Eurostat)
+- 02/02/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 03/02/2026 08:00 | Brasil: Brasil: Copom (ata/comunicado)
+- 03/02/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
+- 05/02/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 05/02/2026 08:30 | EUA: EUA: PIB (BEA)
