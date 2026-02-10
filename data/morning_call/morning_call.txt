@@ -1,44 +1,44 @@
 Principais Notícias desta Terça-feira
 10 de fevereiro de 2026
 BRASIL
-O Ibovespa subiu 0,45% e fechou aos 182.950 pontos (06/02/2026). O dólar (PTAX) caiu 0,45%, cotado a R$ 5,2335 (06/02/2026).
-Na curva de juros, DI1N27 em 12,82% (-0,04 p.p. no dia); DI1N29 em 12,79% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,66% e 5 anos em 13,34% (base 09/02/2026).
+O Ibovespa subiu 1,80% e fechou aos 186.241 pontos (09/02/2026). O dólar (PTAX) caiu 0,76%, cotado a R$ 5,1937 (09/02/2026).
+Na curva de juros, DI1N27 em 12,85% (-0,01 p.p. no dia); DI1N29 em 12,81% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,66% e 5 anos em 13,34% (base 09/02/2026).
 No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 2,77%, a 57926,07 pontos, enquanto o sul-coreano Kospi subiu 0,26%, a 5312,03 pontos.
-Em Hong Kong, o Hang Seng subiu 0,73%, a 27225,08 pontos, e em Taiwan o Taiex subiu 1,52%, a 32895,80 pontos.
-Na China continental, o Xangai Composto subiu 0,03%, a 4124,32 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,25%, a 9153,50 pontos.
+O índice japonês Nikkei subiu 2,28%, a 57650,54 pontos, enquanto o sul-coreano Kospi subiu 0,07%, a 5301,69 pontos.
+Em Hong Kong, o Hang Seng subiu 0,58%, a 27183,15 pontos, e em Taiwan o Taiex subiu 2,06%, a 33072,97 pontos.
+Na China continental, o Xangai Composto subiu 0,13%, a 4128,37 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 0,10%, a 9139,90 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,69% (a 61,55)
-DAX (Alemanha): +1,19%
-FTSE 100 (Reino Unido): +0,16%
-CAC 40 (França): +0,60%
-FTSE MIB (Itália): +2,06%
+DAX (Alemanha): +0,04%
+FTSE 100 (Reino Unido): -0,23%
+CAC 40 (França): +0,32%
+FTSE MIB (Itália): +0,26%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,06%
+Dow Jones Futuro: -0,11%
 S&P 500 Futuro: -0,16%
-Nasdaq Futuro: -0,29%
+Nasdaq Futuro: -0,30%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
-Na inflação, o IPCA de 12/2025 foi de 0,33%.
+Na inflação, o IPCA de 01/2026 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,1% (TRI ATÉ DEZ/2025).
 No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +1,28%, a US$ 107,59 por tonelada
-Ouro, -0,43%, a US$ 5036,77 por onça
+Ouro, -0,25%, a US$ 5046,03 por onça
 Petróleo em queda
 Petróleo WTI, -4,50%, a US$ 61,60 o barril
 Petróleo Brent, -6,27%, a US$ 67,72 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,22%.
-O euro era negociado a 1,1916 dólar(es), a libra a 1,3695 dólar(es), o iene a 155,26 ienes por dólar e o yuan a 6,9057 yuans por dólar.
+O euro era negociado a 1,1907 dólar(es), a libra a 1,3675 dólar(es), o iene a 155,19 ienes por dólar e o yuan a 6,9099 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,50%, os de 5 anos em 3,76%, os de 10 anos em 4,22% e os de 30 anos em 4,85%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
