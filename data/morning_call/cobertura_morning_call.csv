@@ -33,10 +33,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-02-14,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,152.7595,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-02-14,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.90645,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-02-14,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,-0.2216814032339975,False,True,True,índice do dólar,Aparece se var existir
-2026-02-14,mundo,mercados_globais.csv:ust_2y,yield_2y,3.47,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-02-14,mundo,mercados_globais.csv:ust_5y,yield_5y,3.67,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-02-14,mundo,mercados_globais.csv:ust_10y,yield_10y,4.09,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-02-14,mundo,mercados_globais.csv:ust_30y,yield_30y,4.72,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-02-14,mundo,mercados_globais.csv:ust_2y,yield_2y,3.47,False,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-02-14,mundo,mercados_globais.csv:ust_5y,yield_5y,3.67,False,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-02-14,mundo,mercados_globais.csv:ust_10y,yield_10y,4.09,False,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-02-14,mundo,mercados_globais.csv:ust_30y,yield_30y,,True,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-02-14,brasil,dados_curto_prazo_br,selic_meta,15.0,False,False,,Selic,Aparece no parágrafo Brasil
 2026-02-14,brasil,dados_curto_prazo_br,ptax_fechamento,5.1668,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
 2026-02-14,brasil,dados_curto_prazo_br,ptax_variacao_dia,-0.3125602932664395,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
