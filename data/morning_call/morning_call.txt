@@ -1,17 +1,17 @@
-Principais Notícias desta Sábado
-14 de fevereiro de 2026
+Principais Notícias desta Domingo
+15 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 1,02% e fechou aos 187.766 pontos (12/02/2026). O dólar (PTAX) caiu 0,31%, cotado a R$ 5,1668 (12/02/2026).
-Na curva de juros, DI1N27 em 12,82% (-0,01 p.p. no dia); DI1N29 em 12,79% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,65% e 5 anos em 13,32% (base 13/02/2026).
+Na curva de juros, DI1N27 em 12,82% (+0,00 p.p. no dia); DI1N29 em 12,79% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,65% e 5 anos em 13,32% (base 13/02/2026).
 No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei caiu 1,21%, a 56941,97 pontos, enquanto o sul-coreano Kospi caiu 0,28%, a 5507,01 pontos.
 Em Hong Kong, o Hang Seng caiu 1,72%, a 26567,12 pontos, e em Taiwan o Taiex subiu 1,61%, a 33605,71 pontos.
 Na China continental, o Xangai Composto caiu 1,26%, a 4082,07 pontos.
 Na Oceania, o All Ordinaries, de Sydney, caiu 1,54%, a 9138,80 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em baixa na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,13% (a 61,24)
 DAX (Alemanha): +0,25%
 FTSE 100 (Reino Unido): +0,42%
@@ -19,7 +19,7 @@ CAC 40 (França): -0,35%
 FTSE MIB (Itália): -1,71%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,74%
 S&P 500 Futuro: -0,62%
@@ -33,13 +33,13 @@ COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
 Ouro, +2,25%, a US$ 5032,91 por onça
-Petróleo em alta
-Petróleo WTI, +1,19%, a US$ 64,53 o barril
-Petróleo Brent, +1,05%, a US$ 71,19 o barril
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,22%.
 O euro era negociado a 1,1874 dólar(es), a libra a 1,3656 dólar(es), o iene a 152,76 ienes por dólar e o yuan a 6,9065 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,67%, os de 10 anos em 4,09% e os de 30 anos em 4,72%.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 16/02 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
