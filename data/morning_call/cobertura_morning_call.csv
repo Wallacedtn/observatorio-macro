@@ -26,13 +26,13 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-02-15,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.050390347764374,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-02-15,mundo,mercados_globais.csv:ouro_usd,preco_ouro,5032.915,False,True,True,Ouro,Aparece se preço+var existirem
 2026-02-15,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,2.2542848783817737,False,True,True,Ouro,Aparece se preço+var existirem
-2026-02-15,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.4454545454545,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2026-02-15,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-0.1309730026617273,False,True,True,Minério de ferro,Aparece se preço+var existirem
+2026-02-15,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,,True,False,True,Minério de ferro,Aparece se preço+var existirem
+2026-02-15,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,,True,False,True,Minério de ferro,Aparece se preço+var existirem
 2026-02-15,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.18744,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-02-15,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.36564,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-02-15,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,152.7595,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-02-15,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.90645,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-02-15,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,-0.2216814032339975,False,True,True,índice do dólar,Aparece se var existir
+2026-02-15,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,,True,False,True,índice do dólar,Aparece se var existir
 2026-02-15,mundo,mercados_globais.csv:ust_2y,yield_2y,3.47,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-02-15,mundo,mercados_globais.csv:ust_5y,yield_5y,3.67,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-02-15,mundo,mercados_globais.csv:ust_10y,yield_10y,4.09,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
