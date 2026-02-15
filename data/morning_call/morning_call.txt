@@ -33,13 +33,13 @@ COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
 Ouro, +2,25%, a US$ 5032,91 por onça
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Petróleo em alta
+Petróleo WTI, +1,19%, a US$ 64,53 o barril
+Petróleo Brent, +1,05%, a US$ 71,19 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,22%.
 O euro era negociado a 1,1874 dólar(es), a libra a 1,3656 dólar(es), o iene a 152,76 ienes por dólar e o yuan a 6,9065 yuans por dólar.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,67%, os de 10 anos em 4,09% e os de 30 anos em 4,72%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 16/02 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
