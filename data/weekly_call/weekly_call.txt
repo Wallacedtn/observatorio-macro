@@ -1,41 +1,39 @@
 CALL SEMANAL
-Semana: 02/02/2026–06/02/2026
+Semana: 09/02/2026–13/02/2026
 
 RESUMO
-No Brasil, o Ibovespa andou de lado 0,09% na semana e fechou aos 182.950 pontos (na sexta-feira, 06/02/2026), vindo de 182.793 (na segunda-feira, 02/02/2026). No câmbio, o dólar (PTAX) caiu 0,47% e terminou em R$ 5,2335 (na sexta-feira, 06/02/2026), partindo de R$ 5,2581 (na segunda-feira, 02/02/2026). A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%. Destaque na semana: O Banco Central (BC) confirmou que começará a reduzir os juros na próxima reunião do Comitê de Política Monetária (Copom), em março. Sobre o ambiente doméstico, a ata do Copom afirma que a saúde das contas públicas também é fator determinante para o sucesso do controle da inflação. (Fonte: Agência Brasil (03/02/2026)).
-No ouro, no último período disponível no CSV (04/02/2026–06/02/2026), o metal subiu 0,56% e encerrou em US$ 4957,67 (06/02/2026). Destaque no exterior: Especialistas em segurança dizem que o fim do acordo leva ao risco de nova corrida armamentista, que também será alimentada pelo rápido aumento nuclear da China. (Fonte: Agência Brasil (05/02/2026)).
+No Brasil, o Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026). A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%. Destaque na semana: Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (09/02/2026)).
+No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026). Destaque no exterior: Oficialmente, é um território que pertence aos Estados Unidos (EUA) no meio do Caribe com cerca de 3,2 milhões de habitantes onde predominam o idioma espanhol e a cultura latino-americana. Apesar dos porto-riquenhos terem livre trânsito nos EUA e poderem eleger o governador da ilha, Porto Rico não é um estado dos EUA. (Fonte: Agência Brasil (09/02/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (04/02/2026–06/02/2026), o metal subiu 0,56% e encerrou em US$ 4957,67 (06/02/2026).
+No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (05/02/2026): Especialistas em segurança dizem que o fim do acordo leva ao risco de nova corrida armamentista, que também será alimentada pelo rápido aumento nuclear da China.
-- Agência Brasil (04/02/2026): A organização não-governamental Human Rights Watch (HRWE) alerta para o aumento do autoritarismo e o retrocesso da democracia em mais de 100 países, apontando sobretudo o caso dos EUA, mas também Rússia e China.
-INFLAÇÃO E JUROS
-- Agência Brasil (04/02/2026): A expectativa era de que cerca de 50 palestinos entrassem no enclave na segunda-feira, mas ao anoitecer apenas três mulheres e nove crianças haviam sido autorizadas a passar, segundo fontes palestinas e egípcias, com outras 38 retidas aguardando para passar pela segurança.
+- Agência Brasil (09/02/2026): Oficialmente, é um território que pertence aos Estados Unidos (EUA) no meio do Caribe com cerca de 3,2 milhões de habitantes onde predominam o idioma espanhol e a cultura latino-americana. Apesar dos porto-riquenhos terem livre trânsito nos EUA e poderem eleger o governador da ilha, Porto Rico não é um estado dos EUA.
+- Agência Brasil (11/02/2026): O Departamento de Tesouro dos Estados Unidos (EUA) emitiu nova licença que facilita a exploração de petróleo e gás na Venezuela, mas exclui empresas e pessoas da China, Rússia, Coreia do Norte, Cuba e Irã de participarem dos negócios envolvendo a indústria petroleira do país sul-americano.
+FISCAL E POLÍTICA
+- Agência Brasil (11/02/2026): O Ministério das Relações Exteriores (MRE) do Brasil condenou, por meio de nota , as medidas aprovadas pelo governo de Israel que facilitam a tomada de terras palestinas na Cisjordânia por cidadãos israelenses.
+- Agência Brasil (12/02/2026): Alguns pares republicanos de Trump também criticaram a forma como o aumento das deportações foi realizado e como o governo lidou com os assassinatos de dois norte-americanos, Renee Good e Alex Pretti.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa andou de lado 0,09% na semana e fechou aos 182.950 pontos (na sexta-feira, 06/02/2026), vindo de 182.793 (na segunda-feira, 02/02/2026). No câmbio, o dólar (PTAX) caiu 0,47% e terminou em R$ 5,2335 (na sexta-feira, 06/02/2026), partindo de R$ 5,2581 (na segunda-feira, 02/02/2026).
-No mercado doméstico, destaque para Investimentos institucionais em ações foram de R$ 1,7 trilhão em 2025 — Agência Brasil - As ações mais visadas por esse tipo de investidor, em , foram as de empresas de energia, bancos e mineração. Também chamou atenção: Bolsa bate recorde e aproxima-se dos 186 mil pontos — Agência Brasil - Em mais um dia de otimismo, a bolsa brasileira bateu mais uma vez recorde e aproximou-se da marca inédita de mil pontos. Além disso, no câmbio, destaque para Dólar cai para R$ 5,22, em linha com o mercado externo — Agência Brasil - Sem grandes notícias no cenário interno, o mercado financeiro foi dominado por fatores externos. Também chamou atenção: Mercado reduz previsão da inflação para este ano — Agência Brasil - Apesar do recuo da inflação e do dólar, o colegiado não mexeu nos juros pela quinta vez seguida na última reunião.
+O Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026).
+No mercado doméstico, destaque para Bolsa volta a bater recorde e encosta nos 190 mil pontos — Agência Brasil - Em mais um dia de euforia no mercado financeiro, a Bolsa de Valores de São Paulo voltou a bater recorde. Também chamou atenção: Dólar cai para o menor valor em 21 meses, e bolsa bate recorde — Agência Brasil - A bolsa de valores teve forte alta e bateu recorde, superando os mil pontos.
 A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%.
-Além disso, na cobertura de inflação e juros, destaque para BC confirma corte da Selic em março, mas manterá juros restritivos — Agência Brasil - “Em ambiente de inflação menor e transmissão da política monetária [impacto da Selic. Também chamou atenção: CNI aponta juros como responsáveis por desaceleração da indústria — Agência Brasil - O alto nível da Taxa Selic - juros básicos da economia - foi o principal responsável pela estagnação da indústria no fim de 2025.
+Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas. Também chamou atenção: Inflação oficial de janeiro fica em e se mantém dentro da meta — Agência Brasil - Instituições financeiras ouvidas pelo Boletim Focus, do Banco Central , estimam que o IPCA deve terminar o ano em 3,97%.
 INFLAÇÃO E JUROS
-- Agência Brasil (03/02/2026): O Banco Central (BC) confirmou que começará a reduzir os juros na próxima reunião do Comitê de Política Monetária (Copom), em março. Sobre o ambiente doméstico, a ata do Copom afirma que a saúde das contas públicas também é fator determinante para o sucesso do controle da inflação.
-- Agência Brasil (03/02/2026): De acordo com o gerente da pesquisa, André Macedo, o motivo para a indústria patinar no fim do ano é a política monetária restritiva, ou seja, o patamar elevado da taxa básica de juros da economia, a Selic.
+- Agência Brasil (09/02/2026): Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
+- Agência Brasil (10/02/2026): Outra alternativa em discussão no setor é a destinação de parte dos recursos do compulsório de depósitos à vista, reservas que os bancos são obrigados a manter no Banco Central (BC), para reforçar o caixa do FGC.
 ATIVIDADE E EMPREGO
-- Agência Brasil (06/02/2026): Os dados constam dos Indicadores Industriais divulgados nesta sexta-feira (6) pela Confederação Nacional da Indústria (CNI). Outros indicadores recentes, como horas trabalhadas na produção e Utilização da Capacidade Instalada (UCI), também apontam perda de fôlego da atividade.
-- Agência Brasil (02/02/2026): De acordo com o Ministério do Trabalho e Emprego, o pagamento desses saldos remanescentes nesta segunda etapa beneficiará 822,6 mil pessoas.
+- Agência Brasil (12/02/2026): Em relação às exportações brasileiras, o crescimento foi puxado principalmente pelos bens, cujas vendas aumentaram 15,4%, com destaque para bebidas e tabaco, carnes e produtos cárneos e máquinas e equipamentos industriais intermediários.
+- Agência Brasil (10/02/2026): A Rais é uma declaração obrigatória na qual empresas brasileiras informam ao Ministério do Trabalho dados sobre seus funcionários, vínculos empregatícios e salários.
 FISCAL E POLÍTICA
-- Agência Brasil (04/02/2026): O governo federal oficializou, nesta semana, a criação do Programa Rotas de Integração Sul-Americana. Entre os argumentos do governo, está o fato que o Brasil privilegiou, ao longo do tempo, o comércio com países da Europa e os Estados Unidos via Atlântico.
-- Agência Brasil (03/02/2026): O governo federal informou que irá revogar a decisão que flexibilizava as restrições operacionais do Aeroporto Santos Dumont , localizado no centro da cidade do Rio de Janeiro.
+- Agência Brasil (09/02/2026): O ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) e a Caixa Econômica Federal lançaram hoje (9), na capital paulista, a oportunidade de microcrédito
+- Agência Brasil (12/02/2026): O decreto cumpre o Orçamento aprovado pelo Congresso, sem contingenciamentos nem bloqueios de verbas. Por enquanto, os limites de empenho seguem o Orçamento original aprovado pelo Congresso.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 09/02/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 10/02/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
-- 10/02/2026 | Brasil: Índice Nacional de Preços ao Consumidor
-- 10/02/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
-- 10/02/2026 08:30 | EUA: EUA: ECI (custo do trabalho)
-- 10/02/2026 08:30 | EUA: EUA: preços de importação e exportação
-- 11/02/2026 9:30 | China: China: CPI (inflação ao consumidor)
-- 11/02/2026 9:30 | China: China: PPI (inflação ao produtor)
-- 11/02/2026 08:30 | EUA: EUA: Relatório de emprego (Payroll)
-- 12/02/2026 | Brasil: Pesquisa Mensal de Comércio
+- 16/02/2026 12:00 | Europa: Europa: produção industrial (Eurostat)
+- 18/02/2026 14:00 | Brasil: Brasil: Focus (expectativas)
+- 19/02/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
+- 19/02/2026 12:00 | Europa: Europa: balanço de pagamentos / conta corrente (Eurostat)
+- 19/02/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
+- 19/02/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+- 20/02/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
