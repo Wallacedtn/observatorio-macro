@@ -6,24 +6,24 @@ Na curva de juros, DI1N27 em 12,82% (+0,00 p.p. no dia); DI1N29 em 12,79% (+0,00
 No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,80%, a 56354,55 pontos, enquanto o sul-coreano Kospi caiu 0,28%, a 5507,01 pontos.
+O índice japonês Nikkei caiu 0,42%, a 56566,49 pontos, enquanto o sul-coreano Kospi caiu 0,28%, a 5507,01 pontos.
 Em Hong Kong, o Hang Seng subiu 0,52%, a 26705,94 pontos, e em Taiwan o Taiex subiu 1,61%, a 33605,71 pontos.
 Na China continental, o Xangai Composto caiu 1,26%, a 4082,07 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,26%, a 9187,70 pontos.
-BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,13% (a 61,24)
-DAX (Alemanha): -0,46%
-FTSE 100 (Reino Unido): +0,26%
-CAC 40 (França): +0,06%
-FTSE MIB (Itália): -0,03%
+Na Oceania, o All Ordinaries, de Sydney, subiu 0,20%, a 9182,50 pontos.
+BOLSAS NA EUROPA OPERAM EM ALTA
+Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): +0,15% (a 61,33)
+DAX (Alemanha): +0,26%
+FTSE 100 (Reino Unido): +0,38%
+CAC 40 (França): +0,13%
+FTSE MIB (Itália): +0,66%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,41%
-S&P 500 Futuro: -0,46%
-Nasdaq Futuro: -0,52%
+Dow Jones Futuro: -0,50%
+S&P 500 Futuro: -0,65%
+Nasdaq Futuro: -0,75%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, -0,55%, a US$ 4964,95 por onça
+Ouro, -1,05%, a US$ 4940,23 por onça
 Petróleo em alta
 Petróleo WTI, +1,19%, a US$ 64,53 o barril
 Petróleo Brent, +1,05%, a US$ 71,19 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,22%.
-O euro era negociado a 1,1840 dólar(es), a libra a 1,3611 dólar(es), o iene a 153,10 ienes por dólar e o yuan a 6,8871 yuans por dólar.
+O euro era negociado a 1,1835 dólar(es), a libra a 1,3569 dólar(es), o iene a 153,10 ienes por dólar e o yuan a 6,8825 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,67%, os de 10 anos em 4,09% e os de 30 anos em 4,72%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
