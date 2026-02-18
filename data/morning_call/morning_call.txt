@@ -6,23 +6,23 @@ Na curva de juros, DI1N27 em 12,82% (+0,00 p.p. no dia); DI1N29 em 12,79% (+0,00
 No Boletim Focus (06/02/2026), a mediana apontou IPCA 2026 em 3,96% (vs 3,96% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 1,21%, a 57253,46 pontos, enquanto o sul-coreano Kospi caiu 0,28%, a 5507,01 pontos.
+O índice japonês Nikkei subiu 1,02%, a 57143,84 pontos, enquanto o sul-coreano Kospi caiu 0,28%, a 5507,01 pontos.
 Em Hong Kong, o Hang Seng subiu 0,52%, a 26705,94 pontos, e em Taiwan o Taiex subiu 1,61%, a 33605,71 pontos.
 Na China continental, o Xangai Composto caiu 1,26%, a 4082,07 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,48%, a 9226,60 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 0,61%, a 9238,70 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +0,15% (a 61,33)
-DAX (Alemanha): +0,80%
-FTSE 100 (Reino Unido): +0,79%
-CAC 40 (França): +0,54%
-FTSE MIB (Itália): +0,76%
+Europa (ETF que replica o STOXX Europe 600): +0,54% (a 61,66)
+DAX (Alemanha): +0,82%
+FTSE 100 (Reino Unido): +1,07%
+CAC 40 (França): +0,53%
+FTSE MIB (Itália): +1,36%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,17%
-S&P 500 Futuro: -0,19%
+Dow Jones Futuro: -0,14%
+S&P 500 Futuro: -0,17%
 Nasdaq Futuro: -0,26%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
@@ -32,14 +32,14 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +0,75%, a US$ 4913,93 por onça
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Ouro, +0,96%, a US$ 4924,39 por onça
+Petróleo em alta
+Petróleo WTI, +1,19%, a US$ 64,53 o barril
+Petróleo Brent, +1,05%, a US$ 71,19 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,01%.
-O euro era negociado a 1,1846 dólar(es), a libra a 1,3556 dólar(es), o iene a 153,49 ienes por dólar e o yuan a 6,8872 yuans por dólar.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+O euro era negociado a 1,1839 dólar(es), a libra a 1,3578 dólar(es), o iene a 153,74 ienes por dólar e o yuan a 6,8844 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,40%, os de 5 anos em 3,61%, os de 10 anos em 4,04% e os de 30 anos em 4,69%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 18/02 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
