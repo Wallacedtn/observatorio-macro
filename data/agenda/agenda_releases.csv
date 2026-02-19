@@ -839,7 +839,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-03-04,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-03-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-03-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2026: To Be Rescheduled",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-03-05,08:30,US/Eastern,US,EUA,EUA: preços de importação e exportação,U.S. Import and Export Price Indexes,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-03-06,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-06,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
