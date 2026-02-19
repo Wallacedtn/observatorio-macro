@@ -839,7 +839,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-03-04,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-03-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2026: To Be Rescheduled",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-03-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"To Be Rescheduled: U.S. International Trade in Goods and Services, January 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-03-05,08:30,US/Eastern,US,EUA,EUA: preços de importação e exportação,U.S. Import and Export Price Indexes,inflação,média,BLS,https://www.bls.gov/schedule/
 2026-03-06,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-03-06,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
@@ -885,7 +885,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-04-08,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-08,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
@@ -999,7 +999,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-07-02,08:30,US/Eastern,US,EUA,EUA: Relatório de emprego (Payroll),Employment Situation,trabalho,alta,BLS,https://www.bls.gov/schedule/
 2026-07-03,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-07-07,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, May 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-07-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
