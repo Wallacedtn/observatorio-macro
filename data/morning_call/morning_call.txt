@@ -2,21 +2,18 @@ Principais Notícias desta Sexta-feira
 20 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 0,69% e fechou aos 186.464 pontos (13/02/2026). O dólar (PTAX) subiu 1,19%, cotado a R$ 5,2282 (13/02/2026).
-Na curva de juros, DI1N27 em 12,81% (-0,01 p.p. no dia); DI1N29 em 12,81% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,35% (base 19/02/2026).
+Na curva de juros, DI1N27 em 12,79% (-0,04 p.p. no dia); DI1N29 em 12,80% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,35% (base 19/02/2026).
 No Boletim Focus (13/02/2026), a mediana apontou IPCA 2026 em 3,94% (vs 3,94% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,12%, a 56825,70 pontos, enquanto o sul-coreano Kospi subiu 2,31%, a 5808,53 pontos.
-Em Hong Kong, o Hang Seng caiu 1,10%, a 26413,35 pontos, e em Taiwan o Taiex subiu 1,61%, a 33605,71 pontos.
-Na China continental, o Xangai Composto caiu 1,26%, a 4082,07 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,14%, a 9303,20 pontos.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,50% (a 62,06)
-DAX (Alemanha): +0,22%
-FTSE 100 (Reino Unido): +0,48%
-CAC 40 (França): +0,78%
-FTSE MIB (Itália): +1,01%
+Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
@@ -42,4 +39,5 @@ AGENDA (PRÓXIMOS DIAS)
 23/02 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 25/02 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
 25/02 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+27/02 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/02 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
