@@ -1,50 +1,38 @@
-Principais Notícias desta Domingo
-22 de fevereiro de 2026
+Principais Notícias desta Segunda-feira
+23 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 0,69% e fechou aos 186.464 pontos (13/02/2026). O dólar (PTAX) subiu 1,19%, cotado a R$ 5,2282 (13/02/2026).
 Na curva de juros, DI1N27 em 12,74% (+0,00 p.p. no dia); DI1N29 em 12,73% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,57% e 5 anos em 13,28% (base 20/02/2026).
 No Boletim Focus (13/02/2026), a mediana apontou IPCA 2026 em 3,94% (vs 3,94% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,12%, a 56825,70 pontos, enquanto o sul-coreano Kospi subiu 2,31%, a 5808,53 pontos.
-Em Hong Kong, o Hang Seng caiu 1,10%, a 26413,35 pontos, e em Taiwan o Taiex subiu 1,61%, a 33605,71 pontos.
-Na China continental, o Xangai Composto caiu 1,26%, a 4082,07 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,14%, a 9303,20 pontos.
-BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +0,90% (a 62,62)
-DAX (Alemanha): +0,87%
-FTSE 100 (Reino Unido): +0,56%
-CAC 40 (França): +1,39%
-FTSE MIB (Itália): +1,48%
+As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+BOLSAS NA EUROPA OPERAM MISTAS
+Os mercados europeus operam mistas na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,51%
-S&P 500 Futuro: -0,43%
-Nasdaq Futuro: -0,73%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
-No radar, a próxima reunião do Copom está marcada para 17/03/2026.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+No radar, a próxima reunião do Copom está marcada para 18/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,1% (TRI ATÉ DEZ/2025).
 No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
-Minério de ferro em queda
-Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +2,02%, a US$ 5097,44 por onça
-Petróleo em queda
-Petróleo WTI, -0,82%, a US$ 62,53 o barril
-Petróleo Brent, -1,47%, a US$ 69,77 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,01%.
-O euro era negociado a 1,1786 dólar(es), a libra a 1,3489 dólar(es), o iene a 155,07 ienes por dólar e o yuan a 6,9026 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,65%, os de 10 anos em 4,08% e os de 30 anos em 4,70%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-23/02 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-25/02 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-25/02 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-27/02 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-27/02 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
-28/02 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+Sem agenda consolidada no CSV offline no momento.

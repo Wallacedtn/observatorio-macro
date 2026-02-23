@@ -2,22 +2,17 @@ CALL SEMANAL
 Semana: 09/02/2026–13/02/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026). A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%. Destaque na semana: Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (09/02/2026)).
-No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026). Destaque no exterior: Oficialmente, é um território que pertence aos Estados Unidos (EUA) no meio do Caribe com cerca de 3,2 milhões de habitantes onde predominam o idioma espanhol e a cultura latino-americana. Apesar dos porto-riquenhos terem livre trânsito nos EUA e poderem eleger o governador da ilha, Porto Rico não é um estado dos EUA. (Fonte: Agência Brasil (09/02/2026)).
+No Brasil, o Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026). A divulgação do Boletim Focus (13/02/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 3,94% (estável vs. 3,94%). para 2027, a mediana ficou em 3,85% (estável vs. 3,85%). Destaque na semana: Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (09/02/2026)).
+No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026).
 
 CENÁRIO INTERNACIONAL
 No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026).
-EXTERIOR E COMMODITIES
-- Agência Brasil (09/02/2026): Oficialmente, é um território que pertence aos Estados Unidos (EUA) no meio do Caribe com cerca de 3,2 milhões de habitantes onde predominam o idioma espanhol e a cultura latino-americana. Apesar dos porto-riquenhos terem livre trânsito nos EUA e poderem eleger o governador da ilha, Porto Rico não é um estado dos EUA.
-- Agência Brasil (11/02/2026): O Departamento de Tesouro dos Estados Unidos (EUA) emitiu nova licença que facilita a exploração de petróleo e gás na Venezuela, mas exclui empresas e pessoas da China, Rússia, Coreia do Norte, Cuba e Irã de participarem dos negócios envolvendo a indústria petroleira do país sul-americano.
-FISCAL E POLÍTICA
-- Agência Brasil (11/02/2026): O Ministério das Relações Exteriores (MRE) do Brasil condenou, por meio de nota , as medidas aprovadas pelo governo de Israel que facilitam a tomada de terras palestinas na Cisjordânia por cidadãos israelenses.
-- Agência Brasil (12/02/2026): Alguns pares republicanos de Trump também criticaram a forma como o aumento das deportações foi realizado e como o governo lidou com os assassinatos de dois norte-americanos, Renee Good e Alex Pretti.
+Sem notícias globais suficientes no recorte para compor um resumo macro.
 
 ENQUANTO ISSO, NO BRASIL…
 O Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026).
 No mercado doméstico, destaque para Bolsa volta a bater recorde e encosta nos 190 mil pontos — Agência Brasil - Em mais um dia de euforia no mercado financeiro, a Bolsa de Valores de São Paulo voltou a bater recorde. Também chamou atenção: Dólar cai para o menor valor em 21 meses, e bolsa bate recorde — Agência Brasil - A bolsa de valores teve forte alta e bateu recorde, superando os mil pontos.
-A divulgação do Boletim Focus (06/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,02% para 4,03%. para 2027, a mediana subiu de 3,81% para 3,81%.
+A divulgação do Boletim Focus (13/02/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 3,94% (estável vs. 3,94%). para 2027, a mediana ficou em 3,85% (estável vs. 3,85%).
 Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas. Também chamou atenção: Inflação oficial de janeiro fica em e se mantém dentro da meta — Agência Brasil - Instituições financeiras ouvidas pelo Boletim Focus, do Banco Central , estimam que o IPCA deve terminar o ano em 3,97%.
 INFLAÇÃO E JUROS
 - Agência Brasil (09/02/2026): Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
@@ -30,10 +25,4 @@ FISCAL E POLÍTICA
 - Agência Brasil (12/02/2026): O decreto cumpre o Orçamento aprovado pelo Congresso, sem contingenciamentos nem bloqueios de verbas. Por enquanto, os limites de empenho seguem o Orçamento original aprovado pelo Congresso.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 16/02/2026 12:00 | Europa: Europa: produção industrial (Eurostat)
-- 18/02/2026 14:00 | Brasil: Brasil: Focus (expectativas)
-- 19/02/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
-- 19/02/2026 12:00 | Europa: Europa: balanço de pagamentos / conta corrente (Eurostat)
-- 19/02/2026 10:00 | EUA: EUA: JOLTS (vagas e rotatividade)
-- 19/02/2026 08:30 | EUA: EUA: comércio internacional (BEA)
-- 20/02/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
+Sem eventos relevantes no calendário offline para a semana seguinte.
