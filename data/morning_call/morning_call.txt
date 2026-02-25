@@ -1,29 +1,29 @@
-Principais Notícias desta Terça-feira
-24 de fevereiro de 2026
+Principais Notícias desta Quarta-feira
+25 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 0,69% e fechou aos 186.464 pontos (13/02/2026). O dólar (PTAX) subiu 1,19%, cotado a R$ 5,2282 (13/02/2026).
-Na curva de juros, DI1N27 em 12,71% (-0,03 p.p. no dia); DI1N29 em 12,69% (-0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,56% e 5 anos em 13,29% (base 23/02/2026).
+Na curva de juros, DI1N27 em 12,73% (+0,02 p.p. no dia); DI1N29 em 12,70% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,54% e 5 anos em 13,24% (base 24/02/2026).
 No Boletim Focus (20/02/2026), a mediana apontou IPCA 2026 em 3,89% (vs 3,92% no relatório anterior).
-BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,87%, a 57321,09 pontos, enquanto o sul-coreano Kospi subiu 2,11%, a 5969,64 pontos.
-Em Hong Kong, o Hang Seng caiu 1,82%, a 26590,32 pontos, e em Taiwan o Taiex subiu 2,75%, a 34700,82 pontos.
-Na China continental, o Xangai Composto subiu 0,87%, a 4117,41 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,08%, a 9244,30 pontos.
+BOLSAS DA ÁSIA FECHAM EM ALTA
+As bolsas da Ásia fecharam em alta nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei subiu 1,44%, a 58145,08 pontos, enquanto o sul-coreano Kospi subiu 2,32%, a 6108,05 pontos.
+Em Hong Kong, o Hang Seng subiu 0,76%, a 26792,69 pontos, e em Taiwan o Taiex subiu 2,33%, a 35507,87 pontos.
+Na China continental, o Xangai Composto subiu 1,04%, a 4160,21 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 1,09%, a 9345,40 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,54% (a 62,28)
-DAX (Alemanha): +0,12%
+DAX (Alemanha): -0,02%
 FTSE 100 (Reino Unido): -0,04%
 CAC 40 (França): +0,26%
 FTSE MIB (Itália): -0,10%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,08%
-S&P 500 Futuro: -0,33%
-Nasdaq Futuro: -0,26%
+Dow Jones Futuro: -0,03%
+S&P 500 Futuro: -0,06%
+Nasdaq Futuro: -0,09%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,14 +32,14 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, -1,50%, a US$ 5149,41 por onça
+Ouro, +0,83%, a US$ 5186,61 por onça
 Petróleo em queda
 Petróleo WTI, -0,82%, a US$ 62,53 o barril
 Petróleo Brent, -1,47%, a US$ 69,77 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,21%.
-O euro era negociado a 1,1777 dólar(es), a libra a 1,3499 dólar(es), o iene a 155,81 ienes por dólar e o yuan a 6,8753 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,48%, os de 5 anos em 3,65%, os de 10 anos em 4,08% e os de 30 anos em 4,72%.
+O euro era negociado a 1,1791 dólar(es), a libra a 1,3517 dólar(es), o iene a 155,50 ienes por dólar e o yuan a 6,8685 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,43%, os de 5 anos em 3,59%, os de 10 anos em 4,03% e os de 30 anos em 4,70%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 25/02 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
@@ -49,3 +49,6 @@ AGENDA (PRÓXIMOS DIAS)
 28/02 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 02/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 03/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+04/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+04/03 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+04/03 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
