@@ -2,7 +2,7 @@ Principais Notícias desta Quinta-feira
 26 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 0,69% e fechou aos 186.464 pontos (13/02/2026). O dólar (PTAX) subiu 1,19%, cotado a R$ 5,2282 (13/02/2026).
-Na curva de juros, DI1N27 em 12,74% (-0,00 p.p. no dia); DI1N29 em 12,70% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,56% e 5 anos em 13,22% (base 25/02/2026).
+Na curva de juros, DI1N27 em 12,71% (-0,03 p.p. no dia); DI1N29 em 12,68% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,56% e 5 anos em 13,22% (base 25/02/2026).
 No Boletim Focus (20/02/2026), a mediana apontou IPCA 2026 em 3,89% (vs 3,92% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,17 +13,17 @@ Na Oceania, o All Ordinaries, de Sydney, subiu 0,53%, a 9408,70 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,75% (a 62,90)
-DAX (Alemanha): +0,44%
-FTSE 100 (Reino Unido): +0,17%
-CAC 40 (França): +0,88%
-FTSE MIB (Itália): +0,30%
+DAX (Alemanha): +0,41%
+FTSE 100 (Reino Unido): +0,01%
+CAC 40 (França): +0,69%
+FTSE MIB (Itália): +0,32%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,27%
-S&P 500 Futuro: -0,26%
-Nasdaq Futuro: -0,46%
+S&P 500 Futuro: -0,37%
+Nasdaq Futuro: -0,76%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +0,08%, a US$ 5169,11 por onça
+Ouro, +0,07%, a US$ 5168,85 por onça
 Petróleo em queda
 Petróleo WTI, -0,49%, a US$ 66,36 o barril
 Petróleo Brent, -1,17%, a US$ 71,90 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,21%.
-O euro era negociado a 1,1806 dólar(es), a libra a 1,3541 dólar(es), o iene a 156,03 ienes por dólar e o yuan a 6,8366 yuans por dólar.
+O euro era negociado a 1,1811 dólar(es), a libra a 1,3545 dólar(es), o iene a 155,99 ienes por dólar e o yuan a 6,8366 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,43%, os de 5 anos em 3,61%, os de 10 anos em 4,04% e os de 30 anos em 4,70%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
