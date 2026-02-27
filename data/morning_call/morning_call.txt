@@ -1,29 +1,29 @@
-Principais Notícias desta Quinta-feira
-26 de fevereiro de 2026
+Principais Notícias desta Sexta-feira
+27 de fevereiro de 2026
 BRASIL
 O Ibovespa caiu 0,13% e fechou aos 191.248 pontos (25/02/2026). O dólar (PTAX) caiu 0,47%, cotado a R$ 5,1434 (25/02/2026).
-Na curva de juros, DI1N27 em 12,69% (-0,05 p.p. no dia); DI1N29 em 12,66% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,56% e 5 anos em 13,22% (base 25/02/2026).
+Na curva de juros, DI1N27 em 12,68% (-0,01 p.p. no dia); DI1N29 em 12,66% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,51% e 5 anos em 13,20% (base 26/02/2026).
 No Boletim Focus (20/02/2026), a mediana apontou IPCA 2026 em 3,89% (vs 3,92% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,29%, a 58753,39 pontos, enquanto o sul-coreano Kospi subiu 3,67%, a 6307,27 pontos.
-Em Hong Kong, o Hang Seng caiu 1,44%, a 26381,02 pontos, e em Taiwan o Taiex subiu 0,00%, a 35414,49 pontos.
-Na China continental, o Xangai Composto caiu 0,01%, a 4146,63 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,53%, a 9408,70 pontos.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 0,38%, a 58528,09 pontos, enquanto o sul-coreano Kospi caiu 1,01%, a 6243,66 pontos.
+Em Hong Kong, o Hang Seng subiu 0,71%, a 26568,23 pontos, e em Taiwan o Taiex subiu 0,00%, a 35414,49 pontos.
+Na China continental, o Xangai Composto subiu 0,08%, a 4150,10 pontos.
+Na Oceania, o All Ordinaries, de Sydney, subiu 0,04%, a 9412,10 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,75% (a 62,90)
-DAX (Alemanha): +0,40%
+DAX (Alemanha): +0,45%
 FTSE 100 (Reino Unido): +0,37%
 CAC 40 (França): +0,72%
 FTSE MIB (Itália): +0,54%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,54%
-S&P 500 Futuro: -1,27%
-Nasdaq Futuro: -2,03%
+Dow Jones Futuro: -0,30%
+S&P 500 Futuro: -0,30%
+Nasdaq Futuro: -0,29%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,14 +32,14 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (12/2025).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +0,42%, a US$ 5186,60 por onça
+Ouro, -0,04%, a US$ 5183,43 por onça
 Petróleo em queda
 Petróleo WTI, -0,49%, a US$ 66,36 o barril
 Petróleo Brent, -1,17%, a US$ 71,90 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,21%.
-O euro era negociado a 1,1786 dólar(es), a libra a 1,3471 dólar(es), o iene a 156,35 ienes por dólar e o yuan a 6,8366 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,43%, os de 5 anos em 3,61%, os de 10 anos em 4,04% e os de 30 anos em 4,70%.
+O euro era negociado a 1,1801 dólar(es), a libra a 1,3489 dólar(es), o iene a 155,81 ienes por dólar e o yuan a 6,8537 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,45%, os de 5 anos em 3,61%, os de 10 anos em 4,05% e os de 30 anos em 4,70%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 27/02 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
@@ -53,3 +53,4 @@ AGENDA (PRÓXIMOS DIAS)
 05/03 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/03 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/03 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
+06/03 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
