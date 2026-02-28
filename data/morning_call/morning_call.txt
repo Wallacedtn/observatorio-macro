@@ -42,8 +42,10 @@ O euro era negociado a 1,1816 dólar(es), a libra a 1,3478 dólar(es), o iene a 
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,42%, os de 5 anos em 3,57%, os de 10 anos em 4,02% e os de 30 anos em 4,67%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
+28/02 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 02/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 03/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+04/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 04/03 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 04/03 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/03 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
