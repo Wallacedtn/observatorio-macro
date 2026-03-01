@@ -1,17 +1,17 @@
-Principais Notícias desta Sábado
-28 de fevereiro de 2026
+Principais Notícias desta Domingo
+1 de março de 2026
 BRASIL
 O Ibovespa caiu 0,13% e fechou aos 191.005 pontos (26/02/2026). O dólar (PTAX) caiu 0,11%, cotado a R$ 5,1376 (26/02/2026).
-Na curva de juros, DI1N27 em 12,82% (-0,01 p.p. no dia); DI1N29 em 12,77% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,25% (base 27/02/2026).
+Na curva de juros, DI1Q27 em 12,78% (+0,00 p.p. no dia); DI1N29 em 12,77% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,25% (base 27/02/2026).
 No Boletim Focus (20/02/2026), a mediana apontou IPCA 2026 em 3,89% (vs 3,92% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei subiu 0,16%, a 58850,27 pontos, enquanto o sul-coreano Kospi caiu 1,00%, a 6244,13 pontos.
 Em Hong Kong, o Hang Seng subiu 0,95%, a 26630,54 pontos, e em Taiwan o Taiex subiu 0,00%, a 35414,49 pontos.
 Na China continental, o Xangai Composto subiu 0,39%, a 4162,88 pontos.
 Na Oceania, o All Ordinaries, de Sydney, subiu 0,29%, a 9435,60 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,06% (a 62,87)
 DAX (Alemanha): -0,02%
 FTSE 100 (Reino Unido): +0,59%
@@ -19,7 +19,7 @@ CAC 40 (França): -0,47%
 FTSE MIB (Itália): -0,46%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -1,68%
 S&P 500 Futuro: -1,13%
@@ -42,8 +42,8 @@ O euro era negociado a 1,1816 dólar(es), a libra a 1,3478 dólar(es), o iene a 
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,42%, os de 5 anos em 3,57%, os de 10 anos em 4,02% e os de 30 anos em 4,67%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-28/02 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 02/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+03/03 [BR] Sistema de Contas Nacionais Trimestrais (https://www.ibge.gov.br/estatisticas/economicas/industria/9300-contas-nacionais-trimestrais.html)
 03/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 04/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 04/03 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
@@ -51,5 +51,6 @@ AGENDA (PRÓXIMOS DIAS)
 05/03 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/03 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/03 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
+06/03 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
 06/03 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 06/03 [US] EUA: Relatório de emprego (Payroll) (https://www.bls.gov/schedule/)
