@@ -1,20 +1,31 @@
 CALL SEMANAL
-Semana: 09/02/2026–13/02/2026
+Semana: 16/02/2026–20/02/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026). A divulgação do Boletim Focus (13/02/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 3,94% (estável vs. 3,94%). para 2027, a mediana ficou em 3,85% (estável vs. 3,85%).
-No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026).
+No Brasil, o Ibovespa subiu 2,43% na semana e fechou aos 190.534 pontos (na sexta-feira, 20/02/2026), vindo de 186.016 (no primeiro dado da semana, 18/02/2026). No câmbio, o dólar (PTAX) caiu 0,66% e terminou em R$ 5,2000 (na sexta-feira, 20/02/2026), partindo de R$ 5,2343 (no primeiro dado da semana, 18/02/2026). A divulgação do Boletim Focus (20/02/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 3,92% para 3,78%. para 2027, a mediana ficou em 3,84% (estável vs. 3,83%). Destaque na semana: Apesar do recuo da inflação e do dólar, o colegiado não mexeu nos juros pela quinta vez seguida na última reunião, no fim de janeiro. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (18/02/2026)).
+No ouro, no último período disponível no CSV (16/02/2026–19/02/2026), o metal caiu 0,15% e encerrou em US$ 4988,2 (19/02/2026). Destaque no exterior: A decisão de Trump de recorrer a outras medidas, incluindo a Seção 122, enquanto inicia novas investigações sob a Seção 301, era amplamente esperada, mas as tarifas de 10% que ele anunciou nesta sexta-feira só podem permanecer em vigor por 150 dias, e as investigações da Seção 301 geralmente levam meses (Fonte: Agência Brasil (20/02/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 0,55% na semana e encerrou em US$ 5037,56 (13/02/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, no último período disponível no CSV (16/02/2026–19/02/2026), o metal caiu 0,15% e encerrou em US$ 4988,2 (19/02/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (20/02/2026): A decisão de Trump de recorrer a outras medidas, incluindo a Seção 122, enquanto inicia novas investigações sob a Seção 301, era amplamente esperada, mas as tarifas de 10% que ele anunciou nesta sexta-feira só podem permanecer em vigor por 150 dias, e as investigações da Seção 301 geralmente levam meses
+ATIVIDADE E EMPREGO
+- Agência Brasil (20/02/2026): No caso de uma greve em serviços essenciais, pelo menos 75% da atividade normal deve ser garantida. Não só eles continuam em sua atual situação precária, como também fica difícil para esses trabalhadores reivindicarem a existência de uma relação de emprego e, portanto, seus direitos trabalhistas.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 0,12% na semana e fechou aos 186.464 pontos (na sexta-feira, 13/02/2026), vindo de 186.241 (na segunda-feira, 09/02/2026). No câmbio, o dólar (PTAX) subiu 0,66% e terminou em R$ 5,2282 (na sexta-feira, 13/02/2026), partindo de R$ 5,1937 (na segunda-feira, 09/02/2026).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (13/02/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 3,94% (estável vs. 3,94%). para 2027, a mediana ficou em 3,85% (estável vs. 3,85%).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
-Sem notícias suficientes no recorte para compor um resumo macro Brasil.
+O Ibovespa subiu 2,43% na semana e fechou aos 190.534 pontos (na sexta-feira, 20/02/2026), vindo de 186.016 (no primeiro dado da semana, 18/02/2026). No câmbio, o dólar (PTAX) caiu 0,66% e terminou em R$ 5,2000 (na sexta-feira, 20/02/2026), partindo de R$ 5,2343 (no primeiro dado da semana, 18/02/2026).
+No mercado doméstico, destaque para Bolsa bate recorde e dólar cai para R$ 5,17 com fim de tarifaço — Agência Brasil - A decisão de Suprema Corte dos Estados Unidos de derrubar a maior parte do tarifaço do governo de Donald Trump provocou uma onda de euforia no mercado. Também chamou atenção: Dólar sobe para R$ 5,24 em meio a tensões entre EUA e Irã — Agência Brasil - Esse foi o terceiro pregão consecutivo de queda na bolsa.
+A divulgação do Boletim Focus (20/02/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 3,92% para 3,78%. para 2027, a mediana ficou em 3,84% (estável vs. 3,83%).
+Além disso, na cobertura de inflação e juros, destaque para Mercado reduz previsão da inflação para este ano — Agência Brasil - Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas.
+INFLAÇÃO E JUROS
+- Agência Brasil (18/02/2026): Apesar do recuo da inflação e do dólar, o colegiado não mexeu nos juros pela quinta vez seguida na última reunião, no fim de janeiro. Em comunicado, o Copom confirmou que começará a reduzir os juros na reunião de março , caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
+- Agência Brasil (18/02/2026): O Banco Central decretou a liquidação extrajudicial do Banco Pleno.
+ATIVIDADE E EMPREGO
+- Agência Brasil (20/02/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+FISCAL E POLÍTICA
+- Agência Brasil (19/02/2026): Além do relatório mensal, o Tesouro Nacional disponibiliza os dados no Painel de Garantias Honradas . Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
+- Agência Brasil (20/02/2026): Segundo a Azul, o processo resultou na redução da dívida de empréstimos e financiamentos em aproximadamente US$1,1 bilhão; queda da dívida de arrendamentos de aeronaves em quase 40%; e diminuição estimada dos pagamentos anuais de juros em mais de 50% em comparação aos níveis anteriores.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 23/02/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 27/02/2026 08:30 | EUA: EUA: PPI (inflação ao produtor)
