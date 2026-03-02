@@ -2,19 +2,41 @@ CALL SEMANAL
 Semana: 23/02/2026–27/02/2026
 
 RESUMO
-No Brasil, o Ibovespa andou de lado 0,04% na semana e fechou aos 188.787 pontos (na sexta-feira, 27/02/2026), vindo de 188.854 (na segunda-feira, 23/02/2026). No câmbio, o dólar (PTAX) caiu 0,27% e terminou em R$ 5,1489 (na sexta-feira, 27/02/2026), partindo de R$ 5,1629 (na segunda-feira, 23/02/2026). A divulgação do Boletim Focus (27/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,77% para 3,84%. para 2027, a mediana caiu de 3,83% para 3,83%.
-No ouro, no último período disponível no CSV (24/02/2026–27/02/2026), o metal subiu 1,95% e encerrou em US$ 5249,69 (27/02/2026).
+No Brasil, o Ibovespa andou de lado 0,04% na semana e fechou aos 188.787 pontos (na sexta-feira, 27/02/2026), vindo de 188.854 (na segunda-feira, 23/02/2026). No câmbio, o dólar (PTAX) caiu 0,27% e terminou em R$ 5,1489 (na sexta-feira, 27/02/2026), partindo de R$ 5,1629 (na segunda-feira, 23/02/2026). A divulgação do Boletim Focus (27/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,77% para 3,84%. para 2027, a mediana caiu de 3,83% para 3,83%. Destaque na semana: Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida na última reunião, no fim de janeiro. Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (23/02/2026)).
+No ouro, no último período disponível no CSV (24/02/2026–27/02/2026), o metal subiu 1,95% e encerrou em US$ 5249,69 (27/02/2026). Destaque no exterior: Ele reiterou que a Ucrânia não possui armas nucleares e pediu aos EUA que reagissem ao que descreveu como uma retórica russa perigosa. (Fonte: Agência Brasil (26/02/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, no último período disponível no CSV (24/02/2026–27/02/2026), o metal subiu 1,95% e encerrou em US$ 5249,69 (27/02/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+EXTERIOR E COMMODITIES
+- Agência Brasil (26/02/2026): Ele reiterou que a Ucrânia não possui armas nucleares e pediu aos EUA que reagissem ao que descreveu como uma retórica russa perigosa.
+- Agência Brasil (27/02/2026): O acordo com a Argentina, o Brasil, o Paraguai e o Uruguai foi concluído em janeiro após 25 anos de negociações e pode eliminar cerca de 4 bilhões de euros em tarifas sobre as exportações de produtos da UE, tornando-o o maior acordo de livre comércio do bloco em termos de reduções tarifárias potenciais.
+ATIVIDADE E EMPREGO
+- Agência Brasil (23/02/2026): O principal dele, segundo o presidente, é um acordo de cooperação comercial e integração produtiva, com foco no fortalecimento da cooperação industrial, tecnológica e agrícola. Segundo ele, nos anos 1960, o PIB per capita coreano equivalia a menos da metade do brasileiro e, hoje, é três vezes maior que o brasileiro.
+- Agência Brasil (24/02/2026): Eles costumam ser recrutados por meio de redes sociais com falsas promessas de emprego em call centers ou supostas empresas de tecnologia.
 
 ENQUANTO ISSO, NO BRASIL…
 O Ibovespa andou de lado 0,04% na semana e fechou aos 188.787 pontos (na sexta-feira, 27/02/2026), vindo de 188.854 (na segunda-feira, 23/02/2026). No câmbio, o dólar (PTAX) caiu 0,27% e terminou em R$ 5,1489 (na sexta-feira, 27/02/2026), partindo de R$ 5,1629 (na segunda-feira, 23/02/2026).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
+No mercado doméstico, destaque para Bolsa bate recorde e supera os 191 mil pontos com capital externo — Agência Brasil - Num dia de euforia no mercado financeiro, a bolsa superou a marca de mil pontos e bateu o 13º recorde do ano. Também chamou atenção: Dólar cai para R$ 5,12 e atinge menor valor em 21 meses — Agência Brasil - A bolsa de valores teve um pequeno recuo, com investidores vendendo ações para embolsarem os lucros um dia após bater recorde. Além disso, no câmbio, destaque para Dólar fecha em R$ 5,16 e atinge menor valor em 20 meses — Agência Brasil - Em meio à cautela dos investidores com a política tarifária do presidente Donald Trump, o dólar voltou a cair e a fechar no menor valor em meses. Também chamou atenção: Mercado reduz previsão da inflação para este ano — Agência Brasil - Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida na última reunião, no fim de janeiro.
 A divulgação do Boletim Focus (27/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,77% para 3,84%. para 2027, a mediana caiu de 3,83% para 3,83%.
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
-Sem notícias suficientes no recorte para compor um resumo macro Brasil.
+Além disso, na cobertura de inflação e juros, destaque para Prévia da inflação de fevereiro atinge , diz IBGE — Agência Brasil - A metodologia utilizada é a mesma do IPCA, a diferença está no período de coleta dos preços e na abrangência geográfica. Também chamou atenção: Inflação do aluguel cai em fevereiro — Agência Brasil - O grupo Materiais e Equipamentos recuou de 0,35% para 0,30%; o grupo Serviços aumentou de 0,25% para 0,36%; e o grupo Mão de Obra diminuiu de 1,03% para 0,39%.
+INFLAÇÃO E JUROS
+- Agência Brasil (23/02/2026): Apesar do recuo da inflação e do dólar , o colegiado não mexeu nos juros pela quinta vez seguida na última reunião, no fim de janeiro. Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
+- Agência Brasil (27/02/2026): De acordo com o IBGE, para o cálculo do IPCA-15 de fevereiro, foram analisados os preços coletados no período de 15 de janeiro de 2026 a 12 de fevereiro de 2026 (referência) e comparados com aqueles vigentes de 13 de dezembro de 2025 a 14 de janeiro de 2026 (base).
+ATIVIDADE E EMPREGO
+- Agência Brasil (27/02/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+- Agência Brasil (24/02/2026): Nos 12 meses encerrados em janeiro, o déficit em transações correntes somou US$ 67,551 bilhões, o que corresponde a 2,92% do Produto Interno Bruto (PIB), indicador da soma dos bens e serviços produzidos no país.
+FISCAL E POLÍTICA
+- Agência Brasil (25/02/2026): Por meio da apropriação de juros, o governo reconhece, mês a mês, a correção dos juros que incide sobre os títulos e incorpora o valor ao estoque da dívida pública. A dívida cambial é composta por antigos títulos da dívida interna corrigidos em dólar e pela dívida externa.
+- Agência Brasil (25/02/2026): Com arrecadação recorde , o Governo Central – Tesouro Nacional, Previdência Social e Banco Central – teve superávit primário de R$ 86,9 bilhões em janeiro deste ano, ante ao resultado positivo de R$ 85,1 bilhões em janeiro de 2025.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 02/03/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 03/03/2026 | Brasil: Sistema de Contas Nacionais Trimestrais
+- 03/03/2026 12:00 | Europa: Europa: inflação (HICP) (Eurostat)
+- 04/03/2026 9:30 | China: China: PMI (atividade)
+- 04/03/2026 12:00 | Europa: Europa: desemprego (Eurostat)
+- 04/03/2026 12:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
+- 05/03/2026 12:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
+- 05/03/2026 12:00 | Europa: Europa: vendas no varejo (Eurostat)
+- 05/03/2026 08:30 | EUA: EUA: preços de importação e exportação
+- 06/03/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
