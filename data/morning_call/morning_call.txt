@@ -1,29 +1,29 @@
 Principais Notícias desta Segunda-feira
 2 de março de 2026
 BRASIL
-O Ibovespa caiu 0,13% e fechou aos 191.005 pontos (26/02/2026). O dólar (PTAX) caiu 0,11%, cotado a R$ 5,1376 (26/02/2026).
-Na curva de juros, DI1Q27 em 12,78% (+0,00 p.p. no dia); DI1N29 em 12,77% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,25% (base 27/02/2026).
-No Boletim Focus (20/02/2026), a mediana apontou IPCA 2026 em 3,89% (vs 3,92% no relatório anterior).
+O Ibovespa caiu 1,16% e fechou aos 188.787 pontos (27/02/2026). O dólar (PTAX) subiu 0,22%, cotado a R$ 5,1489 (27/02/2026).
+Na curva de juros, DI1Q27 em 12,77% (-0,01 p.p. no dia); DI1N29 em 12,76% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,64% e 5 anos em 13,25% (base 27/02/2026).
+No Boletim Focus (27/02/2026), a mediana apontou IPCA 2026 em 3,91% (vs 3,88% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,53%, a 57950,76 pontos, enquanto o sul-coreano Kospi caiu 1,00%, a 6244,13 pontos.
-Em Hong Kong, o Hang Seng caiu 2,31%, a 26016,07 pontos, e em Taiwan o Taiex caiu 0,44%, a 35257,62 pontos.
-Na China continental, o Xangai Composto caiu 0,10%, a 4158,68 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,43%, a 9394,80 pontos.
+As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,35%, a 58057,24 pontos, enquanto o sul-coreano Kospi caiu 1,00%, a 6244,13 pontos.
+Em Hong Kong, o Hang Seng caiu 2,14%, a 26059,85 pontos, e em Taiwan o Taiex caiu 0,90%, a 35095,09 pontos.
+Na China continental, o Xangai Composto subiu 0,47%, a 4182,59 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,05%, a 9430,60 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,06% (a 62,87)
-DAX (Alemanha): -0,02%
-FTSE 100 (Reino Unido): +0,59%
-CAC 40 (França): -0,47%
-FTSE MIB (Itália): -0,46%
+DAX (Alemanha): -1,93%
+FTSE 100 (Reino Unido): -1,05%
+CAC 40 (França): -1,71%
+FTSE MIB (Itália): -1,81%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,23%
-S&P 500 Futuro: -1,15%
-Nasdaq Futuro: -1,28%
+Dow Jones Futuro: -1,69%
+S&P 500 Futuro: -1,72%
+Nasdaq Futuro: -2,11%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 78,8% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +1,65%, a US$ 5350,74 por onça
+Ouro, +2,37%, a US$ 5388,70 por onça
 Petróleo em queda
 Petróleo WTI, -0,49%, a US$ 66,36 o barril
 Petróleo Brent, -1,17%, a US$ 71,90 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,21%.
-O euro era negociado a 1,1790 dólar(es), a libra a 1,3448 dólar(es), o iene a 156,25 ienes por dólar e o yuan a 6,8677 yuans por dólar.
+O euro era negociado a 1,1726 dólar(es), a libra a 1,3406 dólar(es), o iene a 157,13 ienes por dólar e o yuan a 6,8811 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,42%, os de 5 anos em 3,57%, os de 10 anos em 4,02% e os de 30 anos em 4,67%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
