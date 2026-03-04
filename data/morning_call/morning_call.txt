@@ -1,29 +1,29 @@
 Principais Notícias desta Quarta-feira
 4 de março de 2026
 BRASIL
-O Ibovespa subiu 0,28% e fechou aos 189.307 pontos (02/03/2026). O dólar (PTAX) subiu 0,98%, cotado a R$ 5,1995 (02/03/2026).
-Na curva de juros, DI1Q27 em 12,96% (-0,06 p.p. no dia); DI1N29 em 13,09% (+0,08 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,90% e 5 anos em 13,52% (base 03/03/2026).
+O Ibovespa caiu 3,28% e fechou aos 183.105 pontos (03/03/2026). O dólar (PTAX) subiu 1,67%, cotado a R$ 5,2864 (03/03/2026).
+Na curva de juros, DI1Q27 em 12,99% (-0,04 p.p. no dia); DI1N29 em 13,05% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 12,90% e 5 anos em 13,52% (base 03/03/2026).
 No Boletim Focus (27/02/2026), a mediana apontou IPCA 2026 em 3,91% (vs 3,88% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam em baixa nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 3,89%, a 54090,11 pontos, enquanto o sul-coreano Kospi caiu 8,10%, a 5322,93 pontos.
-Em Hong Kong, o Hang Seng caiu 2,72%, a 25067,64 pontos, e em Taiwan o Taiex caiu 3,53%, a 33113,06 pontos.
-Na China continental, o Xangai Composto caiu 1,22%, a 4072,41 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 2,02%, a 9109,70 pontos.
+O índice japonês Nikkei caiu 3,61%, a 54245,54 pontos, enquanto o sul-coreano Kospi caiu 12,06%, a 5093,54 pontos.
+Em Hong Kong, o Hang Seng caiu 2,01%, a 25249,48 pontos, e em Taiwan o Taiex caiu 4,35%, a 32828,88 pontos.
+Na China continental, o Xangai Composto caiu 0,98%, a 4082,47 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 1,94%, a 9117,10 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -2,99% (a 60,00)
-DAX (Alemanha): -3,44%
-FTSE 100 (Reino Unido): -2,75%
-CAC 40 (França): -3,46%
-FTSE MIB (Itália): -3,92%
+DAX (Alemanha): +1,47%
+FTSE 100 (Reino Unido): +0,72%
+CAC 40 (França): +1,00%
+FTSE MIB (Itália): +1,52%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,35%
-S&P 500 Futuro: -0,39%
-Nasdaq Futuro: -0,48%
+Dow Jones Futuro: -0,61%
+S&P 500 Futuro: -0,74%
+Nasdaq Futuro: -1,03%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
@@ -32,14 +32,14 @@ No fiscal, a dívida bruta do governo geral estava em 78,8% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +1,12%, a US$ 5145,30 por onça
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Ouro, +2,08%, a US$ 5194,35 por onça
+Petróleo em queda
+Petróleo WTI, -0,49%, a US$ 66,36 o barril
+Petróleo Brent, -1,17%, a US$ 71,90 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-O euro era negociado a 1,1596 dólar(es), a libra a 1,3324 dólar(es), o iene a 157,61 ienes por dólar e o yuan a 6,9216 yuans por dólar.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
+O euro era negociado a 1,1648 dólar(es), a libra a 1,3388 dólar(es), o iene a 157,05 ienes por dólar e o yuan a 6,9070 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,47%, os de 5 anos em 3,62%, os de 10 anos em 4,05% e os de 30 anos em 4,70%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 04/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
