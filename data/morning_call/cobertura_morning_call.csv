@@ -13,24 +13,24 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-03-05,mundo,mercados_globais.csv:asx_var_pct,var_asx,0.5242895218874333,False,True,True,All Ordinaries,Aparece se nível+var existirem
 2026-03-05,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,60.77,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-03-05,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,1.2833333333333474,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
-2026-03-05,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.1279055548027319,False,True,True,DAX,Aparece se var existir
-2026-03-05,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,0.0222376781971345,False,True,True,FTSE 100,Aparece se var existir
-2026-03-05,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,0.0726027917181459,False,True,True,CAC 40,Aparece se var existir
-2026-03-05,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,0.1244902604678577,False,True,True,FTSE MIB,Aparece se var existir
-2026-03-05,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.6455447167800665,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
-2026-03-05,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.5090168702734155,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
-2026-03-05,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.6168356332016733,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
+2026-03-05,mundo,mercados_globais.csv:dax_var_pct,var_dax,-0.7760264668651873,False,True,True,DAX,Aparece se var existir
+2026-03-05,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.5313385662848336,False,True,True,FTSE 100,Aparece se var existir
+2026-03-05,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-0.7710832752796604,False,True,True,CAC 40,Aparece se var existir
+2026-03-05,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-0.4870207213200306,False,True,True,FTSE MIB,Aparece se var existir
+2026-03-05,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-1.006230018854004,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2026-03-05,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.5817335660267653,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
+2026-03-05,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.6586212728701746,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
 2026-03-05,mundo,mercados_globais.csv:wti_usd,preco_wti,71.13,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-03-05,mundo,mercados_globais.csv:wti_var_pct,var_wti,6.227598566308257,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-03-05,mundo,mercados_globais.csv:brent_usd,preco_brent,77.24,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-03-05,mundo,mercados_globais.csv:brent_var_pct,var_brent,8.300616937745374,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-03-05,mundo,mercados_globais.csv:ouro_usd,preco_ouro,5167.965,False,True,True,Ouro,Aparece se preço+var existirem
-2026-03-05,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,0.5167858139668358,False,True,True,Ouro,Aparece se preço+var existirem
+2026-03-05,mundo,mercados_globais.csv:ouro_usd,preco_ouro,5100.135,False,True,True,Ouro,Aparece se preço+var existirem
+2026-03-05,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,-0.8025059346733809,False,True,True,Ouro,Aparece se preço+var existirem
 2026-03-05,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.4454545454545,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-03-05,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-0.1309730026617273,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2026-03-05,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.16091,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-03-05,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.33536,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-03-05,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,157.4145,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-03-05,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.16065,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-03-05,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.3348,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-03-05,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,157.4375,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-03-05,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.89363,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-03-05,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,-0.0694631743398455,False,True,True,índice do dólar,Aparece se var existir
 2026-03-05,mundo,mercados_globais.csv:ust_2y,yield_2y,3.51,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
@@ -46,8 +46,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-03-05,brasil,dados_curto_prazo_br,ibov_var_ano,15.46477802901476,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-03-05,brasil,dados_curto_prazo_br,di_2_anos_taxa,12.913,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-03-05,brasil,dados_curto_prazo_br,di_2_anos_delta,0.0030000000000001137,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-03-05,brasil,dados_curto_prazo_br,di_5_anos_taxa,12.953,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-03-05,brasil,dados_curto_prazo_br,di_5_anos_delta,0.0129999999999999,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-03-05,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.1,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-03-05,brasil,dados_curto_prazo_br,di_5_anos_delta,0.16000000000000014,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-03-05,brasil,dados_curto_prazo_br,pre_2_anos,12.8129,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-03-05,brasil,dados_curto_prazo_br,pre_5_anos,13.4168,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-03-05,brasil,dados_curto_prazo_br,data_curva_anbima,04/03/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
