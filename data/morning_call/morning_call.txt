@@ -1,38 +1,56 @@
 Principais Notícias desta Sexta-feira
 6 de março de 2026
 BRASIL
-O Ibovespa subiu 1,23% e fechou aos 185.366 pontos (04/03/2026). O dólar (PTAX) caiu 1,47%, cotado a R$ 5,2085 (04/03/2026).
-Na curva de juros, DI1Q27 em 13,09% (+0,08 p.p. no dia); DI1V29 em 13,26% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,02% e 5 anos em 13,68% (base 05/03/2026).
+O Ibovespa caiu 2,64% e fechou aos 180.464 pontos (05/03/2026). O dólar (PTAX) subiu 0,68%, cotado a R$ 5,2441 (05/03/2026).
+Na curva de juros, DI1Q27 em 13,31% (+0,30 p.p. no dia); DI1V29 em 13,51% (+0,29 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,02% e 5 anos em 13,68% (base 05/03/2026).
 No Boletim Focus (27/02/2026), a mediana apontou IPCA 2026 em 3,91% (vs 3,88% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+O índice japonês Nikkei subiu 0,62%, a 55620,84 pontos, enquanto o sul-coreano Kospi subiu 0,02%, a 5584,87 pontos.
+Em Hong Kong, o Hang Seng subiu 1,72%, a 25757,29 pontos, e em Taiwan o Taiex caiu 0,22%, a 33599,54 pontos.
+Na China continental, o Xangai Composto subiu 0,38%, a 4124,19 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,87%, a 9085,10 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -1,37% (a 59,94)
+DAX (Alemanha): -1,29%
+FTSE 100 (Reino Unido): -1,35%
+CAC 40 (França): -1,12%
+FTSE MIB (Itália): -1,26%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 18/03/2026.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -1,99%
+S&P 500 Futuro: -1,74%
+Nasdaq Futuro: -1,73%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 01/2026 foi de 0,33%.
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ JAN/2026).
 No fiscal, a dívida bruta do governo geral estava em 78,8% do PIB (01/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em queda
+Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
+Ouro, +1,46%, a US$ 5155,28 por onça
+Petróleo em alta
+Petróleo WTI, +6,23%, a US$ 71,13 o barril
+Petróleo Brent, +8,30%, a US$ 77,24 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
+O euro era negociado a 1,1582 dólar(es), a libra a 1,3360 dólar(es), o iene a 157,70 ienes por dólar e o yuan a 6,9171 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,54%, os de 5 anos em 3,67%, os de 10 anos em 4,09% e os de 30 anos em 4,72%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+06/03 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
+06/03 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+06/03 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+06/03 [US] EUA: Relatório de emprego (Payroll) (https://www.bls.gov/schedule/)
+09/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+09/03 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+09/03 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+11/03 [US] EUA: CPI (inflação ao consumidor) (https://www.bls.gov/schedule/)
+12/03 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
+12/03 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
+12/03 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
+13/03 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
