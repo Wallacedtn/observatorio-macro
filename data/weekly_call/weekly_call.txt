@@ -1,28 +1,39 @@
 CALL SEMANAL
-Semana: 23/02/2026–27/02/2026
+Semana: 02/03/2026–06/03/2026
 
 RESUMO
-No Brasil, o Ibovespa andou de lado 0,04% na semana e fechou aos 188.787 pontos (na sexta-feira, 27/02/2026), vindo de 188.854 (na segunda-feira, 23/02/2026). No câmbio, o dólar (PTAX) caiu 0,27% e terminou em R$ 5,1489 (na sexta-feira, 27/02/2026), partindo de R$ 5,1629 (na segunda-feira, 23/02/2026). A divulgação do Boletim Focus (27/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,77% para 3,84%. para 2027, a mediana caiu de 3,83% para 3,83%. Destaque na semana: Prejuízo cambial será absorvido por uma reserva do Banco Central, formada por lucros anteriores e que cobre eventuais perdas nos anos seguintes. (Fonte: Agência Brasil (26/02/2026)).
-No ouro, no último período disponível no CSV (24/02/2026–27/02/2026), o metal subiu 1,95% e encerrou em US$ 5249,69 (27/02/2026).
+No Brasil, o Ibovespa caiu 5,25% na semana e fechou aos 179.365 pontos (na sexta-feira, 06/03/2026), vindo de 189.307 (na segunda-feira, 02/03/2026). No câmbio, o dólar (PTAX) subiu 1,69% e terminou em R$ 5,2872 (na sexta-feira, 06/03/2026), partindo de R$ 5,1995 (na segunda-feira, 02/03/2026). A divulgação do Boletim Focus (06/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,84% para 3,90%. para 2027, a mediana subiu de 3,83% para 3,84%. Destaque na semana: A pesquisa com instituições financeiras é divulgada semanalmente pelo Banco Central (BC). Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico. (Fonte: Agência Brasil (02/03/2026)).
+No ouro, o metal caiu 3,18% na semana e encerrou em US$ 5155,28 (06/03/2026). Destaque no exterior: Em resposta ao ataque violento, drones iranianos atacaram a embaixada dos EUA na Arábia Saudita, após terem atingido anteriormente a missão no Kuweit. O transporte aéreo global também está em caos, com os hubs aéreos do Oriente Médio que ligam a Ásia, Europa e África fechados. (Fonte: Agência Brasil (03/03/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (24/02/2026–27/02/2026), o metal subiu 1,95% e encerrou em US$ 5249,69 (27/02/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, o metal caiu 3,18% na semana e encerrou em US$ 5155,28 (06/03/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (03/03/2026): Em resposta ao ataque violento, drones iranianos atacaram a embaixada dos EUA na Arábia Saudita, após terem atingido anteriormente a missão no Kuweit. O transporte aéreo global também está em caos, com os hubs aéreos do Oriente Médio que ligam a Ásia, Europa e África fechados.
+- Agência Brasil (05/03/2026): Em resposta ao apoio europeu à guerra, a Guarda Revolucionária do Irã afirma que navios dos EUA, Israel e de países europeus não devem cruzar o Estreito de Ormuz, por onde passa boa parte do comércio mundial de petróleo.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa andou de lado 0,04% na semana e fechou aos 188.787 pontos (na sexta-feira, 27/02/2026), vindo de 188.854 (na segunda-feira, 23/02/2026). No câmbio, o dólar (PTAX) caiu 0,27% e terminou em R$ 5,1489 (na sexta-feira, 27/02/2026), partindo de R$ 5,1629 (na segunda-feira, 23/02/2026).
-No mercado doméstico, destaque para Bolsa bate recorde e supera os 191 mil pontos com capital externo — Agência Brasil. Também chamou atenção: Dólar cai para R$ 5,12 e atinge menor valor em 21 meses — Agência Brasil - Bolsa de valores teve recuo de , com investidores vendendo ações para embolsarem os lucros um dia após bater recorde.
-A divulgação do Boletim Focus (27/02/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,77% para 3,84%. para 2027, a mediana caiu de 3,83% para 3,83%.
-Além disso, na cobertura de inflação e juros, destaque para Prévia da inflação de fevereiro atinge , diz IBGE — Agência Brasil - Explicação para aumento no índice está nos reajustes das mensalidades escolares, que ocorreram no início do ano letivo. Também chamou atenção: Inflação do aluguel cai em fevereiro — Agência Brasil.
+O Ibovespa caiu 5,25% na semana e fechou aos 179.365 pontos (na sexta-feira, 06/03/2026), vindo de 189.307 (na segunda-feira, 02/03/2026). No câmbio, o dólar (PTAX) subiu 1,69% e terminou em R$ 5,2872 (na sexta-feira, 06/03/2026), partindo de R$ 5,1995 (na segunda-feira, 02/03/2026).
+No mercado doméstico, destaque para Dólar salta a R$ 5,26, e Bolsa cai com escalada no Oriente Médio — Agência Brasil - O mau-humor foi generalizado no mercado global. Também chamou atenção: Dólar sobe para R$ 5,16 após escalada de conflito no Oriente Médio — Agência Brasil - A bolsa de valores subiu, sustentada por ações de petroleiras, que se beneficiaram da disparada do petróleo. Além disso, no câmbio, destaque para Dólar fecha em R$ 5,28 com preocupações sobre Oriente Médio — Agência Brasil - Após uma trégua na quarta-feira , o mercado financeiro teve uma sessão turbulenta nesta quinta , em meio às preocupações sobre o conflito no Oriente Médio. Também chamou atenção: Dólar cai para R$ 5,21 em dia de correção no mercado — Agência Brasil - A estabilidade na cotação do petróleo ajudou a reverter parcialmente a alta do dólar nos últimos dias.
+A divulgação do Boletim Focus (06/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,84% para 3,90%. para 2027, a mediana subiu de 3,83% para 3,84%.
+Além disso, na cobertura de inflação e juros, destaque para Conflito Oriente Médio não impactará redução dos juros, diz Haddad — Agência Brasil - Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário. Também chamou atenção: Estimativas do mercado para inflação e PIB ficam estáveis — Agência Brasil - Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário.
 INFLAÇÃO E JUROS
-- Agência Brasil (26/02/2026): Prejuízo cambial será absorvido por uma reserva do Banco Central, formada por lucros anteriores e que cobre eventuais perdas nos anos seguintes.
-- Agência Brasil (26/02/2026): A expectativa é de que o encontro bilateral ocorra entre os dias 15 e 20 de março, embora ainda não haja confirmação oficial.
+- Agência Brasil (02/03/2026): A pesquisa com instituições financeiras é divulgada semanalmente pelo Banco Central (BC). Em ata, o Copom confirmou que começará a reduzir os juros na reunião de março, caso a inflação se mantenha sob controle e não haja surpresas no cenário econômico.
+- Agência Brasil (03/03/2026): Os bancos poderão descontar os valores que terão de antecipar ao Fundo Garantidor de Créditos (FGC) do compulsório, dinheiro que são obrigados a manter parado no Banco Central (BC). Por meio do compulsório, os bancos são obrigados a manter parte do dinheiro dos clientes depositada no Banco Central.
 ATIVIDADE E EMPREGO
-- Agência Brasil (27/02/2026): Nova Indústria Brasil é uma política industrial lançada pelo governo federal em janeiro de 2024, com o objetivo de impulsionar o desenvolvimento da indústria nacional até 2033.
-- Agência Brasil (27/02/2026): Uma das soluções apontadas é que o montante anual global autorizado para novas operações seja equivalente ao valor da dívida a vencer no ano, como proporção do PIB.
+- Agência Brasil (06/03/2026): Olhando em detalhes, na atividade de químicos, o destaque foi para a produção de adubos e fertilizantes, herbicidas e fungicidas – produtos ligados ao setor agrícola. A atividade industrial registrou queda em seis atividades.
+- Agência Brasil (03/03/2026): Em janeiro, o Brasil apresentou saldo positivo de 112.334 mil novos postos de trabalho com carteira assinada, segundo o Caged. Segundo o Caged, quatro setores tiveram um desempenho positivo em janeiro, com destaque para o da indústria, que teve um saldo positivo de 54.991 postos de trabalho.
 FISCAL E POLÍTICA
-- Agência Brasil (25/02/2026): Por meio da dívida pública, o governo pega dinheiro emprestado dos investidores para honrar compromissos financeiros e compromete-se a devolver os recursos com alguma correção.
-- Agência Brasil (25/02/2026): De acordo com a pesquisa Prisma Fiscal, divulgada todos os meses pelo Ministério da Fazenda, os analistas de mercado esperavam resultado positivo de R$ 84,7 bilhões no mês.
+- Agência Brasil (04/03/2026): O presidente Luiz Inácio Lula da Silva propôs, na noite desta terça-feira (3), que a proposta de lei para o fim da escala 6x1 seja construída, em conjunto, por empregados, patrões e o governo.
+- Agência Brasil (05/03/2026): O vice-presidente e ministro comentou a aprovação do acordo comercial entre o Mercosul e a União Europeia e reafirmou que a expectativa do governo é que o tratado entre em vigor em maio .
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 09/03/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 09/03/2026 9:30 | China: China: CPI (inflação ao consumidor)
+- 09/03/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 11/03/2026 | Brasil: Pesquisa Mensal de Comércio
+- 11/03/2026 08:30 | EUA: EUA: CPI (inflação ao consumidor)
+- 12/03/2026 | Brasil: Índice Nacional de Preços ao Consumidor
+- 12/03/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
+- 12/03/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+- 13/03/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
+- 13/03/2026 | Brasil: Pesquisa Mensal de Serviços
