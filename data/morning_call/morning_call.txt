@@ -5,18 +5,15 @@ O Ibovespa subiu 0,28% e fechou aos 183.969 pontos (11/03/2026). O dólar (PTAX)
 Na curva de juros, DI1Q27 em 13,55% (+0,03 p.p. no dia); DI1V29 em 13,58% (+0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,45% e 5 anos em 13,89% (base 12/03/2026).
 No Boletim Focus (06/03/2026), a mediana apontou IPCA 2026 em 3,92% (vs 3,92% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,16%, a 53819,61 pontos, enquanto o sul-coreano Kospi caiu 1,72%, a 5487,24 pontos.
-Em Hong Kong, o Hang Seng caiu 0,98%, a 25465,60 pontos, e em Taiwan o Taiex caiu 0,54%, a 33400,32 pontos.
-Na China continental, o Xangai Composto caiu 0,82%, a 4095,45 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,14%, a 8839,10 pontos.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,59% (a 59,46)
-DAX (Alemanha): +0,08%
-FTSE 100 (Reino Unido): +0,16%
-CAC 40 (França): +0,07%
-FTSE MIB (Itália): +0,49%
+Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
@@ -25,7 +22,7 @@ O tom lá fora segue sem direção única, com mercado alternando entre risco e 
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ JAN/2026).
-No fiscal, a dívida bruta do governo geral estava em 78,8% do PIB (01/2026).
+No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
