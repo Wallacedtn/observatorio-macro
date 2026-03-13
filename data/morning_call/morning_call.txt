@@ -2,29 +2,26 @@ Principais Notícias desta Sexta-feira
 13 de março de 2026
 BRASIL
 O Ibovespa subiu 0,28% e fechou aos 183.969 pontos (11/03/2026). O dólar (PTAX) caiu 0,05%, cotado a R$ 5,1590 (11/03/2026).
-Na curva de juros, DI1Q27 em 13,57% (+0,05 p.p. no dia); DI1V29 em 13,56% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,45% e 5 anos em 13,89% (base 12/03/2026).
+Na curva de juros, DI1Q27 em 13,55% (+0,03 p.p. no dia); DI1V29 em 13,58% (+0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,45% e 5 anos em 13,89% (base 12/03/2026).
 No Boletim Focus (06/03/2026), a mediana apontou IPCA 2026 em 3,92% (vs 3,92% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,22%, a 53786,40 pontos, enquanto o sul-coreano Kospi caiu 1,49%, a 5499,90 pontos.
-Em Hong Kong, o Hang Seng caiu 0,21%, a 25663,14 pontos, e em Taiwan o Taiex caiu 0,28%, a 33489,45 pontos.
-Na China continental, o Xangai Composto caiu 0,02%, a 4128,42 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,14%, a 8863,40 pontos.
+As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,16%, a 53819,61 pontos, enquanto o sul-coreano Kospi caiu 1,72%, a 5487,24 pontos.
+Em Hong Kong, o Hang Seng caiu 0,98%, a 25465,60 pontos, e em Taiwan o Taiex caiu 0,54%, a 33400,32 pontos.
+Na China continental, o Xangai Composto caiu 0,82%, a 4095,45 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,14%, a 8839,10 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,59% (a 59,46)
-DAX (Alemanha): -0,21%
-FTSE 100 (Reino Unido): -0,47%
-CAC 40 (França): -0,71%
-FTSE MIB (Itália): -0,71%
+DAX (Alemanha): +0,08%
+FTSE 100 (Reino Unido): +0,16%
+CAC 40 (França): +0,07%
+FTSE MIB (Itália): +0,49%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,20%
-S&P 500 Futuro: -0,28%
-Nasdaq Futuro: -0,37%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 17/03/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ JAN/2026).
@@ -32,13 +29,12 @@ No fiscal, a dívida bruta do governo geral estava em 78,8% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, +0,67%, a US$ 5112,38 por onça
 Petróleo em alta
 Petróleo WTI, +4,27%, a US$ 94,65 o barril
 Petróleo Brent, -1,45%, a US$ 94,35 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,06%.
-O euro era negociado a 1,1511 dólar(es), a libra a 1,3349 dólar(es), o iene a 159,33 ienes por dólar e o yuan a 6,8887 yuans por dólar.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,64%, os de 5 anos em 3,79%, os de 10 anos em 4,21% e os de 30 anos em 4,86%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
