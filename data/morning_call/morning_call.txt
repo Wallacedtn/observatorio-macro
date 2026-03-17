@@ -6,51 +6,33 @@ Na curva de juros, DI1Q27 em 13,73% (+0,18 p.p. no dia); DI1V29 em 13,65% (-0,36
 No Boletim Focus (13/03/2026), a mediana apontou IPCA 2026 em 4,11% (vs 4,04% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,09%, a 53700,39 pontos, enquanto o sul-coreano Kospi subiu 1,63%, a 5640,48 pontos.
-Em Hong Kong, o Hang Seng subiu 0,13%, a 25868,54 pontos, e em Taiwan o Taiex subiu 1,48%, a 33836,57 pontos.
-Na China continental, o Xangai Composto caiu 0,85%, a 4049,91 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,30%, a 8819,40 pontos.
-BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +0,19% (a 59,24)
-DAX (Alemanha): +0,20%
-FTSE 100 (Reino Unido): +0,78%
-CAC 40 (França): +0,58%
-FTSE MIB (Itália): +1,14%
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+BOLSAS NA EUROPA OPERAM MISTAS
+Os mercados europeus operam mistas na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,60%
-S&P 500 Futuro: -0,59%
-Nasdaq Futuro: -0,65%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 18/03/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,4% (TRI ATÉ JAN/2026).
 No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
-Minério de ferro em queda
-Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, -0,02%, a US$ 5009,45 por onça
-Petróleo em alta
-Petróleo WTI, +4,27%, a US$ 94,65 o barril
-Petróleo Brent, -1,45%, a US$ 94,35 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,61%.
-O euro era negociado a 1,1518 dólar(es), a libra a 1,3330 dólar(es), o iene a 159,02 ienes por dólar e o yuan a 6,8885 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,73%, os de 5 anos em 3,87%, os de 10 anos em 4,28% e os de 30 anos em 4,90%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-17/03 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-18/03 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-18/03 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-18/03 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-18/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-18/03 [US] EUA: FOMC (decisão de juros) (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
-18/03 [US] EUA: PPI (inflação ao produtor) (https://www.bls.gov/schedule/)
-19/03 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-20/03 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-20/03 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-23/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-24/03 [BR] Brasil: Copom (ata/comunicado) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+Sem agenda consolidada no CSV offline no momento.
