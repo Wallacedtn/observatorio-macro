@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "gerado_em": "2026-03-17T16:11:35",
-  "eventos_total": 1052,
-  "eventos_proximos_60d": 62,
+  "gerado_em": "2026-03-18T00:42:33",
+  "eventos_total": 1198,
+  "eventos_proximos_60d": 80,
   "fontes": {
     "BLS_ics": 129,
     "BEA_ics": 78,
@@ -11,9 +11,9 @@
     "BCB_ics": 750,
     "ECB_html": 7,
     "Eurostat_html": 75,
-    "NBS_html": 0,
+    "NBS_html": 142,
     "GACC_html": 0,
-    "CN": 0
+    "CN": 142
   },
-  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB). China falhou ao obter NBS/GACC."
+  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
