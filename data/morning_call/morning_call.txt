@@ -1,29 +1,29 @@
-Principais Notícias desta Quinta-feira
-19 de março de 2026
+Principais Notícias desta Sexta-feira
+20 de março de 2026
 BRASIL
 O Ibovespa subiu 1,25% e fechou aos 179.875 pontos (16/03/2026). O dólar (PTAX) subiu 0,20%, cotado a R$ 5,2641 (16/03/2026).
 Na curva de juros, DI1Q27 em 13,73% (-0,10 p.p. no dia); DI1V29 em 13,74% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,61% e 5 anos em 13,91% (base 19/03/2026).
 No Boletim Focus (13/03/2026), a mediana apontou IPCA 2026 em 4,11% (vs 4,04% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 3,38%, a 53372,53 pontos, enquanto o sul-coreano Kospi caiu 2,73%, a 5763,22 pontos.
-Em Hong Kong, o Hang Seng caiu 2,02%, a 25500,58 pontos, e em Taiwan o Taiex caiu 1,92%, a 33689,68 pontos.
-Na China continental, o Xangai Composto caiu 1,39%, a 4006,55 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 1,77%, a 8690,70 pontos.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 3,38%, a 53372,53 pontos, enquanto o sul-coreano Kospi subiu 0,65%, a 5800,75 pontos.
+Em Hong Kong, o Hang Seng caiu 0,67%, a 25328,74 pontos, e em Taiwan o Taiex subiu 0,26%, a 33776,95 pontos.
+Na China continental, o Xangai Composto caiu 0,41%, a 3990,31 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,44%, a 8652,50 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,75% (a 59,19)
-DAX (Alemanha): -2,76%
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -2,48% (a 57,72)
+DAX (Alemanha): -2,82%
 FTSE 100 (Reino Unido): -2,35%
 CAC 40 (França): -2,03%
 FTSE MIB (Itália): -2,32%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,06%
-S&P 500 Futuro: -0,94%
-Nasdaq Futuro: -1,31%
+Dow Jones Futuro: -0,09%
+S&P 500 Futuro: -0,13%
+Nasdaq Futuro: -0,19%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
@@ -32,17 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -0,13%, a US$ 107,45 por tonelada
-Ouro, -3,75%, a US$ 4655,29 por onça
+Ouro, +1,35%, a US$ 4718,28 por onça
 Petróleo em queda
 Petróleo WTI, -5,17%, a US$ 93,39 o barril
 Petróleo Brent, -2,12%, a US$ 101,04 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,61%.
-O euro era negociado a 1,1586 dólar(es), a libra a 1,3435 dólar(es), o iene a 157,77 ienes por dólar e o yuan a 6,8978 yuans por dólar.
+O euro era negociado a 1,1562 dólar(es), a libra a 1,3409 dólar(es), o iene a 158,33 ienes por dólar e o yuan a 6,8957 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,76%, os de 5 anos em 3,87%, os de 10 anos em 4,26% e os de 30 anos em 4,88%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-19/03 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
 20/03 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 20/03 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 23/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
@@ -52,3 +51,4 @@ AGENDA (PRÓXIMOS DIAS)
 26/03 [BR] Brasil: Relatório de Política Monetária (BCB) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 26/03 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 26/03 [BR] Índice Nacional de Preços ao Consumidor Amplo Especial (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-especial.html)
+27/03 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
