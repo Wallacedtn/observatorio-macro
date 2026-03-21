@@ -14,7 +14,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-03-21,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,56.7,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-03-21,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,-1.7671517671517645,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-03-21,mundo,mercados_globais.csv:dax_var_pct,var_dax,-2.01129093555219,False,True,True,DAX,Aparece se var existir
-2026-03-21,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-1.442539871813986,False,True,True,FTSE 100,Aparece se var existir
+2026-03-21,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-1.4686739206041577,False,True,True,FTSE 100,Aparece se var existir
 2026-03-21,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-1.8218797187965483,False,True,True,CAC 40,Aparece se var existir
 2026-03-21,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-1.968999605962096,False,True,True,FTSE MIB,Aparece se var existir
 2026-03-21,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-1.45659351330355,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
