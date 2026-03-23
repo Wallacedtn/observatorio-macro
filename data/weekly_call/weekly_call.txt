@@ -1,18 +1,18 @@
 CALL SEMANAL
-Semana: 02/03/2026–06/03/2026
+Semana: 09/03/2026–13/03/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 5,25% na semana e fechou aos 179.365 pontos (na sexta-feira, 06/03/2026), vindo de 189.307 (na segunda-feira, 02/03/2026). No câmbio, o dólar (PTAX) subiu 1,69% e terminou em R$ 5,2872 (na sexta-feira, 06/03/2026), partindo de R$ 5,1995 (na segunda-feira, 02/03/2026). A divulgação do Boletim Focus (06/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,84% para 3,90%. para 2027, a mediana subiu de 3,83% para 3,84%.
-No ouro, o metal caiu 3,18% na semana e encerrou em US$ 5155,28 (06/03/2026).
+No Brasil, o Ibovespa caiu 1,80% na semana e fechou aos 177.653 pontos (na sexta-feira, 13/03/2026), vindo de 180.915 (na segunda-feira, 09/03/2026). No câmbio, o dólar (PTAX) subiu 0,77% e terminou em R$ 5,2535 (na sexta-feira, 13/03/2026), partindo de R$ 5,2133 (na segunda-feira, 09/03/2026). A divulgação do Boletim Focus (13/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,94% para 3,99%. para 2027, a mediana subiu de 3,81% para 3,84%.
+No ouro, no último período disponível no CSV (09/03/2026–12/03/2026), o metal caiu 0,85% e encerrou em US$ 5090,47 (12/03/2026).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 3,18% na semana e encerrou em US$ 5155,28 (06/03/2026).
+No ouro, no último período disponível no CSV (09/03/2026–12/03/2026), o metal caiu 0,85% e encerrou em US$ 5090,47 (12/03/2026).
 Sem notícias globais suficientes no recorte para compor um resumo macro.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 5,25% na semana e fechou aos 179.365 pontos (na sexta-feira, 06/03/2026), vindo de 189.307 (na segunda-feira, 02/03/2026). No câmbio, o dólar (PTAX) subiu 1,69% e terminou em R$ 5,2872 (na sexta-feira, 06/03/2026), partindo de R$ 5,1995 (na segunda-feira, 02/03/2026).
+O Ibovespa caiu 1,80% na semana e fechou aos 177.653 pontos (na sexta-feira, 13/03/2026), vindo de 180.915 (na segunda-feira, 09/03/2026). No câmbio, o dólar (PTAX) subiu 0,77% e terminou em R$ 5,2535 (na sexta-feira, 13/03/2026), partindo de R$ 5,2133 (na segunda-feira, 09/03/2026).
 Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (06/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,84% para 3,90%. para 2027, a mediana subiu de 3,83% para 3,84%.
+A divulgação do Boletim Focus (13/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,94% para 3,99%. para 2027, a mediana subiu de 3,81% para 3,84%.
 Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
 Sem notícias suficientes no recorte para compor um resumo macro Brasil.
 
