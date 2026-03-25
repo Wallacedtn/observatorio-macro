@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 25 de março de 2026
 BRASIL
 O Ibovespa subiu 0,32% e fechou aos 182.509 pontos (24/03/2026). O dólar (PTAX) subiu 0,30%, cotado a R$ 5,2593 (24/03/2026).
-Na curva de juros, DI1Q27 em 14,00% (-0,01 p.p. no dia); DI1V29 em 13,93% (-0,06 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,90% e 5 anos em 14,16% (base 24/03/2026).
+Na curva de juros, DI1Q27 em 13,96% (-0,04 p.p. no dia); DI1V29 em 13,85% (-0,14 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,90% e 5 anos em 14,16% (base 24/03/2026).
 No Boletim Focus (20/03/2026), a mediana apontou IPCA 2026 em 4,19% (vs 4,13% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,16 +13,16 @@ Na Oceania, o All Ordinaries, de Sydney, subiu 2,03%, a 8745,30 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,32% (a 57,32)
-DAX (Alemanha): +1,77%
-FTSE 100 (Reino Unido): +1,25%
-CAC 40 (França): +1,69%
-FTSE MIB (Itália): +1,71%
+DAX (Alemanha): +1,72%
+FTSE 100 (Reino Unido): +1,16%
+CAC 40 (França): +1,44%
+FTSE MIB (Itália): +1,40%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA EM ALTA
 Os contratos futuros de ações em Nova York operam em alta nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: +0,55%
-S&P 500 Futuro: +0,44%
+Dow Jones Futuro: +0,42%
+S&P 500 Futuro: +0,39%
 Nasdaq Futuro: +0,45%
 O tom lá fora é de apetite a risco, com alta nos principais ativos.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
@@ -32,17 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
-Ouro, +2,14%, a US$ 4566,88 por onça
+Ouro, +1,85%, a US$ 4554,07 por onça
 Petróleo em queda
 Petróleo WTI, -5,17%, a US$ 93,39 o barril
 Petróleo Brent, -2,12%, a US$ 101,04 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,08%.
-O euro era negociado a 1,1597 dólar(es), a libra a 1,3398 dólar(es), o iene a 158,93 ienes por dólar e o yuan a 6,9023 yuans por dólar.
+O euro era negociado a 1,1584 dólar(es), a libra a 1,3389 dólar(es), o iene a 159,09 ienes por dólar e o yuan a 6,9023 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,83%, os de 5 anos em 3,95%, os de 10 anos em 4,34% e os de 30 anos em 4,91%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-25/03 [US] EUA: preços de importação e exportação (https://www.bls.gov/schedule/)
 25/03 [US] EUA: transações internacionais (BEA) (https://www.bea.gov/news/schedule)
 26/03 [BR] Brasil: Relatório de Política Monetária (BCB) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 26/03 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
@@ -51,5 +50,4 @@ AGENDA (PRÓXIMOS DIAS)
 30/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 31/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 31/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-31/03 [US] EUA: JOLTS (vagas e rotatividade) (https://www.bls.gov/schedule/)
 01/04 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-03-25T09:19:08",
+  "gerado_em": "2026-03-25T12:09:49",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/a9e3f5a3-18da-4bdd-951b-4288fd2f2828/CenarioMacro-BRASIL_Fev26.pdf",
         "pdf_filename": "CenarioMacro-BRASIL_Fev26.pdf",
         "sha256": "0159dc7b4fb9fba4b6729fc620174ecab5564d5be24b10a10a4837704e15ec9e",
-        "extraido_em": "2026-03-25T09:19:00",
+        "extraido_em": "2026-03-25T12:09:41",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 16556,
         "texto_lines": 2,
@@ -35,7 +35,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/5fcea85b-14f8-4d8c-9742-73703da5d0d7/05022026_MACRO_VISAO_Mercado_de_Trabalho.pdf",
         "pdf_filename": "05022026_MACRO_VISAO_Mercado_de_Trabalho.pdf",
         "sha256": "e1597e3b5c1a3d6abc9e1d41452004f45aca69f674df70a46c8be0dbb5152f44",
-        "extraido_em": "2026-03-25T09:19:08",
+        "extraido_em": "2026-03-25T12:09:49",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 30260,
         "texto_lines": 2,
