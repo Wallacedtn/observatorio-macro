@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "gerado_em": "2026-03-24T20:07:11",
+  "gerado_em": "2026-03-25T00:58:43",
   "eventos_total": 1203,
-  "eventos_proximos_60d": 86,
+  "eventos_proximos_60d": 85,
   "fontes": {
     "BLS_ics": 139,
     "BEA_ics": 78,
@@ -10,7 +10,7 @@
     "IBGE_html": 9,
     "BCB_ics": 750,
     "ECB_html": 6,
-    "Eurostat_html": 71,
+    "Eurostat_html": 69,
     "NBS_html": 142,
     "GACC_html": 0,
     "CN": 142
