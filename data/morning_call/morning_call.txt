@@ -1,29 +1,29 @@
-Principais Notícias desta Quinta-feira
-26 de março de 2026
+Principais Notícias desta Sexta-feira
+27 de março de 2026
 BRASIL
 O Ibovespa subiu 1,60% e fechou aos 185.424 pontos (25/03/2026). O dólar (PTAX) caiu 0,62%, cotado a R$ 5,2269 (25/03/2026).
-Na curva de juros, DI1Q27 em 14,21% (+0,36 p.p. no dia); DI1V29 em 14,07% (+0,28 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,80% e 5 anos em 14,11% (base 25/03/2026).
+Na curva de juros, DI1Q27 em 14,23% (+0,02 p.p. no dia); DI1V29 em 14,12% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,10% e 5 anos em 14,30% (base 26/03/2026).
 No Boletim Focus (20/03/2026), a mediana apontou IPCA 2026 em 4,19% (vs 4,13% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,27%, a 53603,65 pontos, enquanto o sul-coreano Kospi caiu 3,22%, a 5460,46 pontos.
-Em Hong Kong, o Hang Seng caiu 1,89%, a 24856,43 pontos, e em Taiwan o Taiex caiu 0,30%, a 33337,62 pontos.
-Na China continental, o Xangai Composto caiu 1,09%, a 3889,08 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,21%, a 8726,50 pontos.
-BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): +1,69% (a 58,29)
-DAX (Alemanha): -1,64%
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 0,86%, a 53145,33 pontos, enquanto o sul-coreano Kospi caiu 2,63%, a 5316,77 pontos.
+Em Hong Kong, o Hang Seng subiu 0,21%, a 24908,40 pontos, e em Taiwan o Taiex caiu 1,37%, a 32880,60 pontos.
+Na China continental, o Xangai Composto subiu 0,08%, a 3892,10 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,50%, a 8682,80 pontos.
+BOLSAS NA EUROPA OPERAM MISTAS
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -1,24% (a 57,57)
+DAX (Alemanha): -1,50%
 FTSE 100 (Reino Unido): -1,33%
 CAC 40 (França): -0,98%
 FTSE MIB (Itália): -0,71%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,04%
-S&P 500 Futuro: -1,57%
-Nasdaq Futuro: -2,14%
+Dow Jones Futuro: -0,18%
+S&P 500 Futuro: -0,19%
+Nasdaq Futuro: -0,26%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
@@ -32,19 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
-Ouro, -2,85%, a US$ 4387,22 por onça
+Ouro, +0,79%, a US$ 4421,57 por onça
 Petróleo em queda
 Petróleo WTI, -9,50%, a US$ 89,33 o barril
 Petróleo Brent, -12,35%, a US$ 103,79 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,08%.
-O euro era negociado a 1,1530 dólar(es), a libra a 1,3327 dólar(es), o iene a 159,78 ienes por dólar e o yuan a 6,9125 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,90%, os de 5 anos em 4,03%, os de 10 anos em 4,39% e os de 30 anos em 4,94%.
+O euro era negociado a 1,1538 dólar(es), a libra a 1,3340 dólar(es), o iene a 159,52 ienes por dólar e o yuan a 6,9183 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,84%, os de 5 anos em 3,96%, os de 10 anos em 4,33% e os de 30 anos em 4,89%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-26/03 [BR] Brasil: Relatório de Política Monetária (BCB) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-26/03 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-26/03 [BR] Índice Nacional de Preços ao Consumidor Amplo Especial (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-especial.html)
 27/03 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 30/03 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 31/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
