@@ -20,10 +20,7 @@ FTSE MIB (Itália): -1,60%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -2,07%
-S&P 500 Futuro: -2,07%
-Nasdaq Futuro: -2,36%
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
@@ -32,13 +29,12 @@ No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
-Ouro, -0,24%, a US$ 4376,46 por onça
 Petróleo em queda
 Petróleo WTI, -9,50%, a US$ 89,33 o barril
 Petróleo Brent, -12,35%, a US$ 103,79 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,08%.
-O euro era negociado a 1,1502 dólar(es), a libra a 1,3260 dólar(es), o iene a 159,46 ienes por dólar e o yuan a 6,9143 yuans por dólar.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,96%, os de 5 anos em 4,08%, os de 10 anos em 4,42% e os de 30 anos em 4,93%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)

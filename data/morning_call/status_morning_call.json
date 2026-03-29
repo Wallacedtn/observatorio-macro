@@ -1,10 +1,15 @@
 {
-  "ok": true,
+  "ok": false,
   "data_ref": "2026-03-29",
-  "missing_required": [],
-  "missing_required_count": 0,
-  "missing_optional_count": 0,
-  "gerado_em": "2026-03-29T12:08:04",
+  "missing_required": [
+    "EURUSD",
+    "USDJPY",
+    "USDCNY",
+    "Ouro"
+  ],
+  "missing_required_count": 4,
+  "missing_optional_count": 8,
+  "gerado_em": "2026-03-29T16:35:48",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
