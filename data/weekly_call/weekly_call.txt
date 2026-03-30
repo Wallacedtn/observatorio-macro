@@ -1,20 +1,32 @@
 CALL SEMANAL
-Semana: 09/03/2026–13/03/2026
+Semana: 16/03/2026–20/03/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 1,80% na semana e fechou aos 177.653 pontos (na sexta-feira, 13/03/2026), vindo de 180.915 (na segunda-feira, 09/03/2026). No câmbio, o dólar (PTAX) subiu 0,77% e terminou em R$ 5,2535 (na sexta-feira, 13/03/2026), partindo de R$ 5,2133 (na segunda-feira, 09/03/2026). A divulgação do Boletim Focus (13/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,94% para 3,99%. para 2027, a mediana subiu de 3,81% para 3,84%.
-No ouro, no último período disponível no CSV (09/03/2026–12/03/2026), o metal caiu 0,85% e encerrou em US$ 5090,47 (12/03/2026).
+No Brasil, o Ibovespa caiu 2,03% na semana e fechou aos 176.219 pontos (na sexta-feira, 20/03/2026), vindo de 179.875 (na segunda-feira, 16/03/2026). No câmbio, o dólar (PTAX) subiu 0,29% e terminou em R$ 5,2793 (na sexta-feira, 20/03/2026), partindo de R$ 5,2641 (na segunda-feira, 16/03/2026). A divulgação do Boletim Focus (20/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,99% para 4,18%. para 2027, a mediana subiu de 3,84% para 3,87%. Destaque na semana: Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela primeira vez em quase dois anos. A taxa básica de juros é usada nas negociações de títulos públicos no Sistema Especial de Liquidação e Custódia (Selic) e serve de referência para as demais taxas de juros da economia. (Fonte: Agência Brasil (18/03/2026)).
+No ouro, no último período disponível no CSV (17/03/2026–20/03/2026), o metal caiu 10,06% e encerrou em US$ 4500,09 (20/03/2026). Destaque no exterior: O enorme campo de gás Pars, no Irã, foi atingido nessa quarta-feira (18), em uma grande escalada na guerra dos Estados Unidos (EUA) e de Israel contra o Irã, que fez os preços do petróleo dispararem. (Fonte: Agência Brasil (19/03/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (09/03/2026–12/03/2026), o metal caiu 0,85% e encerrou em US$ 5090,47 (12/03/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, no último período disponível no CSV (17/03/2026–20/03/2026), o metal caiu 10,06% e encerrou em US$ 4500,09 (20/03/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (19/03/2026): O enorme campo de gás Pars, no Irã, foi atingido nessa quarta-feira (18), em uma grande escalada na guerra dos Estados Unidos (EUA) e de Israel contra o Irã, que fez os preços do petróleo dispararem.
+- Agência Brasil (16/03/2026): Os preços do petróleo cru, atualmente voláteis, estão sendo afetados pela expectativa de que a guerra do petróleo dure mais tempo do que o previsto e pelos problemas no Estreito de Ormuz, onde já foram atacados vários petroleiros.
+FISCAL E POLÍTICA
+- Agência Brasil (17/03/2026): Seu governo lançou operações na noite de domingo contra gangues criminosas em todo o país, mas não informou sobre o progresso das operações militares na fronteira. O governo equatoriano não respondeu imediatamente a um pedido de comentário sobre os corpos carbonizados.
+- Agência Brasil (20/03/2026): Até o momento, Israel rejeitou uma oferta de conversações diretas de Beirute, considerando-a insuficiente e tardia por parte de um governo que compartilha o objetivo de desarmar o Hezbollah, mas teme que agir contra ele possa causar uma guerra civil, segundo fontes familiarizadas com a situação.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 1,80% na semana e fechou aos 177.653 pontos (na sexta-feira, 13/03/2026), vindo de 180.915 (na segunda-feira, 09/03/2026). No câmbio, o dólar (PTAX) subiu 0,77% e terminou em R$ 5,2535 (na sexta-feira, 13/03/2026), partindo de R$ 5,2133 (na segunda-feira, 09/03/2026).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (13/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,94% para 3,99%. para 2027, a mediana subiu de 3,81% para 3,84%.
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
-Sem notícias suficientes no recorte para compor um resumo macro Brasil.
+O Ibovespa caiu 2,03% na semana e fechou aos 176.219 pontos (na sexta-feira, 20/03/2026), vindo de 179.875 (na segunda-feira, 16/03/2026). No câmbio, o dólar (PTAX) subiu 0,29% e terminou em R$ 5,2793 (na sexta-feira, 20/03/2026), partindo de R$ 5,2641 (na segunda-feira, 16/03/2026).
+No mercado doméstico, destaque para Dólar sobe a R$ 5,30, e Ibovespa cai com tensão global — Agência Brasil - A alta dos juros globais e a incerteza externa também impactaram a bolsa brasileira, com queda disseminada entre ações sensíveis ao ciclo econômico e ao crédito. Também chamou atenção: Governo endurece fiscalização contra reajuste indevido de combustíveis — Agência Brasil - Em pronunciamento a jornalistas durante o Leilão de Reserva de Capacidade de Energia.
+A divulgação do Boletim Focus (20/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 3,99% para 4,18%. para 2027, a mediana subiu de 3,84% para 3,87%.
+Além disso, na cobertura de inflação e juros, destaque para Lula questiona BC sobre corte da Selic: "esperava pelo menos " — Agência Brasil - O presidente Luiz Inácio Lula da Silva contestou, nesta quinta-feira (19), o corte de 0,25 ponto percentual na Taxa Selic, juros básicos da economia. Também chamou atenção: Indústria, comércio e sindicatos pedem queda mais forte da Selic — Agência Brasil - A inflação acumulada em 12 meses desacelerou e as projeções seguem dentro da meta.
+INFLAÇÃO E JUROS
+- Agência Brasil (18/03/2026): Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela primeira vez em quase dois anos. A taxa básica de juros é usada nas negociações de títulos públicos no Sistema Especial de Liquidação e Custódia (Selic) e serve de referência para as demais taxas de juros da economia.
+- Agência Brasil (18/03/2026): A inflação acumulada em 12 meses desacelerou e as projeções seguem dentro da meta, enquanto a taxa de juros real permanece elevada, acima do nível considerado neutro. Na avaliação da Associação Comercial de São Paulo (ACSP), o Banco Central adotou uma postura prudente diante desse ambiente.
+ATIVIDADE E EMPREGO
+- Agência Brasil (19/03/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+FISCAL E POLÍTICA
+- Agência Brasil (20/03/2026): Entre elas, citou o reforço na fiscalização, ajustes na tabela de frete e a desoneração de tributos federais como PIS/Cofins sobre o diesel. Entre as prioridades, Durigan destacou o avanço do ajuste fiscal, a revisão de benefícios tributários e a melhoria da eficiência do gasto público.
+- Agência Brasil (19/03/2026): A lei tem caráter transitório para evitar descontinuidade abrupta do regime fiscal especial previamente instituído, preservando a previsibilidade regulatória e a estabilidade econômica do segmento durante o período de transição.
 
 DESTAQUES DA PRÓXIMA SEMANA
 Sem eventos relevantes no calendário offline para a semana seguinte.
