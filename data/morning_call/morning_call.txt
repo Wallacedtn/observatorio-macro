@@ -1,38 +1,50 @@
 Principais Notícias desta Terça-feira
 31 de março de 2026
 BRASIL
-O Ibovespa caiu 0,64% e fechou aos 181.557 pontos (27/03/2026). O dólar (PTAX) subiu 0,13%, cotado a R$ 5,2370 (27/03/2026).
-Na curva de juros, DI1Q27 em 14,18% (+0,00 p.p. no dia); DI1V29 em 14,05% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,09% e 5 anos em 14,26% (base 30/03/2026).
+O Ibovespa subiu 0,53% e fechou aos 182.514 pontos (30/03/2026). O dólar (PTAX) caiu 0,04%, cotado a R$ 5,2347 (30/03/2026).
+Na curva de juros, DI1Q27 em 14,18% (+0,01 p.p. no dia); DI1V29 em 14,08% (+0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,09% e 5 anos em 14,26% (base 30/03/2026).
 No Boletim Focus (27/03/2026), a mediana apontou IPCA 2026 em 4,39% (vs 4,23% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+As bolsas da Ásia fecharam em baixa nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 2,56%, a 50558,91 pontos, enquanto o sul-coreano Kospi caiu 4,44%, a 5043,03 pontos.
+Em Hong Kong, o Hang Seng caiu 0,77%, a 24559,71 pontos, e em Taiwan o Taiex caiu 2,49%, a 31707,32 pontos.
+Na China continental, o Xangai Composto caiu 0,80%, a 3891,86 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,61%, a 8604,40 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -0,19% (a 56,94)
+DAX (Alemanha): -0,31%
+FTSE 100 (Reino Unido): -0,08%
+CAC 40 (França): -0,27%
+FTSE MIB (Itália): -0,40%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 29/04/2026.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -0,37%
+S&P 500 Futuro: -0,52%
+Nasdaq Futuro: -0,75%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
-No fiscal, a dívida bruta do governo geral estava em 78,7% do PIB (01/2026).
+No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em queda
+Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
+Ouro, -0,63%, a US$ 4482,87 por onça
+Petróleo em queda
+Petróleo WTI, -9,50%, a US$ 89,33 o barril
+Petróleo Brent, -12,35%, a US$ 103,79 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,41%.
+O euro era negociado a 1,1448 dólar(es), a libra a 1,3159 dólar(es), o iene a 159,37 ienes por dólar e o yuan a 6,9059 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,88%, os de 5 anos em 4,06%, os de 10 anos em 4,44% e os de 30 anos em 4,98%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+31/03 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+31/03 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+01/04 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+02/04 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
+06/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+07/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
