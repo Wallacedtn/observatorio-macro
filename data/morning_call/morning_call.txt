@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 1 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,53% e fechou aos 182.514 pontos (30/03/2026). O dólar (PTAX) caiu 0,04%, cotado a R$ 5,2347 (30/03/2026).
-Na curva de juros, DI1Q27 em 13,80% (-0,16 p.p. no dia); DI1V29 em 13,74% (-0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,74% e 5 anos em 14,00% (base 31/03/2026).
+Na curva de juros, DI1Q27 em 13,80% (-0,16 p.p. no dia); DI1V29 em 13,71% (-0,10 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,74% e 5 anos em 14,00% (base 31/03/2026).
 No Boletim Focus (27/03/2026), a mediana apontou IPCA 2026 em 4,39% (vs 4,23% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -33,9 +33,9 @@ COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
 Ouro, -0,11%, a US$ 4662,23 por onça
-Petróleo em queda
-Petróleo WTI, -9,50%, a US$ 89,33 o barril
-Petróleo Brent, -12,35%, a US$ 103,79 o barril
+Petróleo em alta
+Petróleo WTI, +3,39%, a US$ 104,69 o barril
+Petróleo Brent, +0,34%, a US$ 121,88 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,41%.
 O euro era negociado a 1,1553 dólar(es), a libra a 1,3220 dólar(es), o iene a 158,28 ienes por dólar e o yuan a 6,8731 yuans por dólar.
@@ -43,7 +43,6 @@ Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,82%, os de 5 anos e
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 01/04 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-02/04 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
 02/04 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
 06/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 07/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)

@@ -766,23 +766,17 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-03-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-03-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-04-02,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Brasil,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html
 2026-04-02,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, February 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-04-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-04-07,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2026-04-08,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-08,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-04-09,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Regional,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html
 2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-09,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
-2026-04-10,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html
-2026-04-10,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2026-04-14,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Serviços,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html
-2026-04-15,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Comércio,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html
 2026-04-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-04-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-04-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
@@ -803,7 +797,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-04-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-04-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2026-04-28,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo 15,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html
 2026-04-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-04-29,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-04-29,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
