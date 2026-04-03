@@ -23,7 +23,7 @@ Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, 
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,31%
 S&P 500 Futuro: -0,36%
-Nasdaq Futuro: -0,43%
+Nasdaq Futuro: -0,45%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
@@ -38,7 +38,7 @@ Petróleo WTI, +3,39%, a US$ 104,69 o barril
 Petróleo Brent, +0,34%, a US$ 121,88 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,41%.
-O euro era negociado a 1,1529 dólar(es), a libra a 1,3222 dólar(es), o iene a 159,43 ienes por dólar e o yuan a 6,8787 yuans por dólar.
+O euro era negociado a 1,1522 dólar(es), a libra a 1,3203 dólar(es), o iene a 159,43 ienes por dólar e o yuan a 6,8787 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,81%, os de 5 anos em 3,97%, os de 10 anos em 4,33% e os de 30 anos em 4,91%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
