@@ -18,13 +18,13 @@ ENQUANTO ISSO, NO BRASIL…
 O Ibovespa caiu 0,21% na semana e fechou aos 181.557 pontos (na sexta-feira, 27/03/2026), vindo de 181.932 (na segunda-feira, 23/03/2026). No câmbio, o dólar (PTAX) caiu 0,12% e terminou em R$ 5,2370 (na sexta-feira, 27/03/2026), partindo de R$ 5,2434 (na segunda-feira, 23/03/2026).
 No mercado doméstico, destaque para Apesar de guerra, dólar cai , e bolsa sobe na semana — Agência Brasil - Nesta sexta-feira , a moeda estadunidense perdeu força no Brasil, enquanto o mercado acionário conseguiu sustentar ganhos no acumulado da semana, apesar. Também chamou atenção: Dólar cai para R$ 5,22, e bolsa sobe com alívio no Oriente Médio — Agência Brasil - A expectativa de um possível acordo entre Estados Unidos e Irã fez o mercado financeiro ter um dia de alívio.
 A divulgação do Boletim Focus (27/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,22% para 4,30%. para 2027, a mediana subiu de 3,89% para 3,93%.
-Além disso, na cobertura de inflação e juros, destaque para Ata do Copom: BC não indica mais cortes na taxa de juros — Agência Brasil - A última vez em que o Copom reduziu os juros foi em maio de 2024, quando a Selic passou de 10,75% para 10,5% ao ano. Também chamou atenção: Mercado eleva previsão da inflação para este ano — Agência Brasil - A estimativa dos analistas de mercado para a taxa básica foi elevada nesta edição do boletim Focus - de 12,25% ao ano para 12,5% ao ano até o final de 2026.
+Além disso, na cobertura de inflação e juros, destaque para Ata do Copom: BC não indica mais cortes na taxa de juros — Agência Brasil - A última vez em que o Copom reduziu os juros foi em maio de 2024, quando a Selic passou de 10,75% para 10,5% ao ano. Também chamou atenção: CMN reduz juros de financiamentos a cooperativas rurais pelo Pronaf — Agência Brasil - As cooperativas da agricultura familiar terão acesso a juros mais baixos nos financiamentos à bovinocultura.
 INFLAÇÃO E JUROS
 - Agência Brasil (24/03/2026): Para este ano, a previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA) - referência oficial da inflação no país – subiu para 4,17%, de acordo com o último boletim do BC.
 - Agência Brasil (26/03/2026): O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base para a política de meta de inflação do governo: 3% no acumulado em 12 meses, com margem de tolerância de 1,5 p.p.
 ATIVIDADE E EMPREGO
 - Agência Brasil (24/03/2026): O pagamento do sexto lote do seguro-defeso será feito nesta terça-feira (24) pelo Ministério do Trabalho e Emprego (MTE). Também é necessário comprovar o empenho da atividade por meio do Relatório do Exercício da Atividade Pesqueira (REAP), estar com registro de pesca regular e ter inscrição no CadÚnico.
-- Agência Brasil (27/03/2026): As pessoas físicas que receberam rendimentos tributáveis acima de R$ 35.584, assim como aquelas que obtiveram receita bruta da atividade rural acima de R$ 177.920, são obrigadas a declarar.
+- Agência Brasil (27/03/2026): Já a redução das importações é resultado da desaceleração da atividade econômica doméstica , em linha com a política monetária de aumento de juros.
 FISCAL E POLÍTICA
 - Agência Brasil (25/03/2026): O documento, que orienta a execução do Orçamento federal, foi enviado na terça-feira (24) ao Congresso Nacional. O resultado primário representa a diferença entre receitas e despesas nas contas do governo sem os juros da dívida pública.
 - Agência Brasil (26/03/2026): Com o novo limite, o governo pretende absorver essa demanda reprimida, além de garantir maior previsibilidade e continuidade ao financiamento de projetos de inovação.
@@ -32,6 +32,5 @@ FISCAL E POLÍTICA
 DESTAQUES DA PRÓXIMA SEMANA
 - 30/03/2026 08:30 | Brasil: Brasil: Focus (expectativas)
 - 31/03/2026 9:30 | China: China: PMI (atividade)
-- 31/03/2026 13:00 | Europa: Europa: inflação (HICP) (Eurostat)
-- 01/04/2026 13:00 | Europa: Europa: desemprego (Eurostat)
+- 02/04/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
 - 02/04/2026 08:30 | EUA: EUA: comércio internacional (BEA)
