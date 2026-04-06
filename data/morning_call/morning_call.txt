@@ -2,11 +2,11 @@ Principais Notícias desta Segunda-feira
 6 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,05% e fechou aos 188.052 pontos (02/04/2026). O dólar (PTAX) subiu 0,09%, cotado a R$ 5,1649 (02/04/2026).
-Na curva de juros, DI1Q27 em 13,87% (+0,00 p.p. no dia); DI1V29 em 13,69% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,71% e 5 anos em 13,96% (base 02/04/2026).
-No Boletim Focus (27/03/2026), a mediana apontou IPCA 2026 em 4,39% (vs 4,23% no relatório anterior).
+Na curva de juros, DI1Q27 em 13,84% (-0,02 p.p. no dia); DI1V29 em 13,72% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,71% e 5 anos em 13,96% (base 02/04/2026).
+No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,16%, a 53205,93 pontos, enquanto o sul-coreano Kospi subiu 0,65%, a 5412,04 pontos.
+O índice japonês Nikkei subiu 0,16%, a 53205,93 pontos, enquanto o sul-coreano Kospi subiu 0,51%, a 5404,91 pontos.
 Em Hong Kong, o Hang Seng caiu 1,54%, a 24904,19 pontos, e em Taiwan o Taiex caiu 1,98%, a 32516,94 pontos.
 Na China continental, o Xangai Composto caiu 1,22%, a 3871,30 pontos.
 Na Oceania, o All Ordinaries, de Sydney, caiu 1,39%, a 8762,00 pontos.
@@ -38,7 +38,7 @@ Petróleo WTI, +3,39%, a US$ 104,69 o barril
 Petróleo Brent, +0,34%, a US$ 121,88 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,41%.
-O euro era negociado a 1,1506 dólar(es), a libra a 1,3179 dólar(es), o iene a 159,53 ienes por dólar e o yuan a 6,8798 yuans por dólar.
+O euro era negociado a 1,1506 dólar(es), a libra a 1,3179 dólar(es), o iene a 159,31 ienes por dólar e o yuan a 6,8741 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,79%, os de 5 anos em 3,94%, os de 10 anos em 4,31% e os de 30 anos em 4,88%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
