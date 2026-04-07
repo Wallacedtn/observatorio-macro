@@ -1,56 +1,38 @@
-Principais Notícias desta Segunda-feira
-6 de abril de 2026
+Principais Notícias desta Terça-feira
+7 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,05% e fechou aos 188.052 pontos (02/04/2026). O dólar (PTAX) subiu 0,09%, cotado a R$ 5,1649 (02/04/2026).
-Na curva de juros, DI1Q27 em 13,84% (-0,03 p.p. no dia); DI1V29 em 13,70% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,71% e 5 anos em 13,96% (base 02/04/2026).
+Na curva de juros, DI1Q27 em 13,84% (+0,00 p.p. no dia); DI1V29 em 13,75% (+0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,78% e 5 anos em 13,93% (base 06/04/2026).
 No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,16%, a 53205,93 pontos, enquanto o sul-coreano Kospi subiu 0,51%, a 5404,91 pontos.
-Em Hong Kong, o Hang Seng caiu 1,54%, a 24904,19 pontos, e em Taiwan o Taiex caiu 1,98%, a 32516,94 pontos.
-Na China continental, o Xangai Composto caiu 1,22%, a 3871,30 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 1,39%, a 8762,00 pontos.
+As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -1,62% (a 58,40)
-DAX (Alemanha): -2,67%
-FTSE 100 (Reino Unido): -0,74%
-CAC 40 (França): -1,56%
-FTSE MIB (Itália): -2,05%
+Os mercados europeus operam mistas na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,57%
-S&P 500 Futuro: -0,55%
-Nasdaq Futuro: -0,61%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
-No radar, a próxima reunião do Copom está marcada para 28/04/2026.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+No radar, a próxima reunião do Copom está marcada para 29/04/2026.
 Na inflação, o IPCA de 02/2026 foi de 0,70% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro em queda
-Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
-Ouro, -1,61%, a US$ 4601,22 por onça
-Petróleo em alta
-Petróleo WTI, +3,39%, a US$ 104,69 o barril
-Petróleo Brent, +0,34%, a US$ 121,88 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,41%.
-O euro era negociado a 1,1506 dólar(es), a libra a 1,3179 dólar(es), o iene a 159,31 ienes por dólar e o yuan a 6,8741 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,79%, os de 5 anos em 3,94%, os de 10 anos em 4,31% e os de 30 anos em 4,88%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-06/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-07/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-08/04 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-08/04 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-09/04 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
-09/04 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-09/04 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-09/04 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
-10/04 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
-10/04 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
-10/04 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-10/04 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+Sem agenda consolidada no CSV offline no momento.
