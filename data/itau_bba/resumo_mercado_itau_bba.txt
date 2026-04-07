@@ -1,24 +1,24 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-04-07T11:11:31
+Gerado em: 2026-04-07T12:54:36
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
+- Simulações do modelo de inflação do Banco Central indicam que, caso a curva de petróleo se mantenha no patamar atual e não haja deterioração adicional das expectativas, ainda há espaço para um ciclo de corte de juros pequeno (de aproximadamente 1p.p., menor do que os 2,5p.p pré- choque).
 - Política monetária: menos espaço para corte de juros O Copom iniciou o ciclo de flexibilização na última reunião, com um ritmo moderado diante do aumento de incerteza.
+- Se usamos como hipótese um nível de petróleo Brent permanentemente a 100 USD/bbl (caixa laranja) ou a 130 USD/bbl (caixa vermelha), a inflação do Core PCE sobe acima de 3.0% e, apesar de gerar aumentos do desemprego, passa a indicar a necessidade de mais de um aumento de juros para cumprir a meta de 2.0%, se esse for de fato o objetivo final.
 - Para 2027, mantemos a expectativa de continuação da flexibilização monetária, com a Selic convergindo para 12,00% (ante 11,25%).
-- O Copom iniciou um ciclo de flexibilização gradual e de calibração, buscando reduzir o grau de restrição monetária.
-- Diante do choque do petróleo e da piora do cenário inflacionário, revisamos a taxa Selic para 13,00% ao final de 2026 (de 12,25%).
 
 ### Inflação
+- Apesar de o cenário atual ser diferente de 2022, boa parte dos países ainda apresenta inflação acima da meta, as expectativas de inflação estão acima do pré-pandemia e os fundamentos para a atividade econômica, como política fiscal expansionista e condições financeiras, continuam fortes.
 - Revisamos a projeção de inflação medida pelo IPCA para 4,5% (de 3,8%) em 2026, refletindo as últimas leituras mais pressionadas e aumento de combustíveis diante de um preço de equilíbrio do petróleo mais alto mesmo com a resolução do conflito nos próximos meses.
-- O balanço de riscos também é altista e decorre de uma inércia inflacionária mais elevada herdada de 2026, além do aumento de preços de fertilizantes, caso haja prolongamento da guerra, que pode pressionar os custos de produção agrícola, impactando a inflação de alimentos.
-- Segundo dados divulgados pelo IBGE, o avanço do mês foi relativamente disseminado entre os setores, com destaque para indústria de transformação e comércio, enquanto serviços também contribuíram, ainda que com composição mais heterogênea.
-- Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
+- Um cenário global de forte suporte à atividade econômica com política fiscal e monetária expansionistas após a pandemia criou as bases do choque inflacionário de 2021, que foi exacerbado pelo choque de energia após a invasão da Ucrânia no ano seguinte.
+- Apesar do núcleo ainda pressionado, até pouco antes do choque a expectativa era de que a inflação cheia convergisse para 2,0% já no próximo trimestre, puxada por custos de energia mais baixos (caixa verde na tabela abaixo).
 
 ### Atividade e trabalho
+- Apesar do crescimento do emprego ter desacelerado para próximo de zero, esse cenário de atividade sólida tende a estabilizar o desemprego sem aumento de demissões.
 - (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 6 Informações Relevantes 1.
-- Componentes estruturais justificam uma taxa de desemprego de equilíbrio (NAIRU) mais baixa (recuando de 10% para mais perto de 7.5%-8.0%), mas desemprego abaixo de 6% ainda indica mercado de trabalho aquecido.
-- Há sinais incipientes de desaquecimento 24 3 recuos consecutivos da PO formal entre ago-out/25, mas alguma reaceleração em nov-dez/25 Redução da PEA nos últimos 6 meses contribuiu para manter o desemprego 0.4/0.5p.p.
+- Para o Brasil, a sincronia com outros bancos centrais não é mecânica, mas os choques de oferta tendem a ser amplificados em ambiente de expectativas desancoradas e atividade resiliente.
 - do PIB na arrecadação vinculada ao petróleo, assumimos que o governo irá utilizar cerca de 0,2p.p.
 
 ### Fiscal
