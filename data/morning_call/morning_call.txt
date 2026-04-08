@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 8 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,05% e fechou aos 188.259 pontos (07/04/2026). O dólar (PTAX) subiu 0,18%, cotado a R$ 5,1619 (07/04/2026).
-Na curva de juros, DI1Q27 em 14,06% (-0,00 p.p. no dia); DI1V29 em 13,41% (-0,43 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,89% e 5 anos em 14,03% (base 07/04/2026).
+Na curva de juros, DI1Q27 em 13,59% (-0,48 p.p. no dia); DI1V29 em 13,40% (-0,44 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,89% e 5 anos em 14,03% (base 07/04/2026).
 No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -32,10 +32,10 @@ No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
-Ouro, +0,29%, a US$ 4719,27 por onça
+Ouro, -0,11%, a US$ 4700,52 por onça
 Petróleo em alta
-Petróleo WTI, +3,39%, a US$ 104,69 o barril
-Petróleo Brent, +0,34%, a US$ 121,88 o barril
+Petróleo WTI, +0,69%, a US$ 114,01 o barril
+Petróleo Brent, +6,73%, a US$ 127,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,13%.
 O euro era negociado a 1,1595 dólar(es), a libra a 1,3295 dólar(es), o iene a 157,89 ienes por dólar e o yuan a 6,8216 yuans por dólar.
