@@ -1,10 +1,10 @@
 data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no_csv,rotulo_no_texto,observacao
-2026-04-09,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,55763.74,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-04-09,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,-0.9673153677549506,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-04-09,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,5757.71,False,True,True,Kospi,Aparece se nível+var existirem
-2026-04-09,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,-1.9520327501473036,False,True,True,Kospi,Aparece se nível+var existirem
-2026-04-09,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,25655.6,False,True,True,Hang Seng,Aparece se nível+var existirem
-2026-04-09,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,-0.9169266466406812,False,True,True,Hang Seng,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
+2026-04-09,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
 2026-04-09,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
 2026-04-09,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
 2026-04-09,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
@@ -46,8 +46,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-04-09,brasil,dados_curto_prazo_br,ibov_var_ano,19.72231046661559,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-09,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.621,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-09,brasil,dados_curto_prazo_br,di_2_anos_delta,0.03599999999999959,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-04-09,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.412,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-04-09,brasil,dados_curto_prazo_br,di_5_anos_delta,0.0070000000000014495,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-04-09,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.48,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-04-09,brasil,dados_curto_prazo_br,di_5_anos_delta,0.07500000000000107,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-09,brasil,dados_curto_prazo_br,pre_2_anos,13.4168,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-09,brasil,dados_curto_prazo_br,pre_5_anos,13.6748,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-09,brasil,dados_curto_prazo_br,data_curva_anbima,08/04/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
