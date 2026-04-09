@@ -1,30 +1,24 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: Choque do petróleo e reação dos bancos centrais (06/04/2026)
-Extraído em: 2026-04-08T16:09:36
+Referência: Perguntas sobre o mercado de trabalho (05/02/2026)
+Extraído em: 2026-04-09T10:07:31
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Simulações do modelo de inflação do Banco Central indicam que, caso a curva de petróleo se mantenha no patamar atual e não haja deterioração adicional das expectativas, ainda há espaço para um ciclo de corte de juros pequeno (de aproximadamente 1p.p., menor do que os 2,5p.p pré- choque).
-- Se usamos como hipótese um nível de petróleo Brent permanentemente a 100 USD/bbl (caixa laranja) ou a 130 USD/bbl (caixa vermelha), a inflação do Core PCE sobe acima de 3.0% e, apesar de gerar aumentos do desemprego, passa a indicar a necessidade de mais de um aumento de juros para cumprir a meta de 2.0%, se esse for de fato o objetivo final.
-- Em certas economias desenvolvidas, como Estados Unidos e Reino Unido, com inflação de partida mais alta, o choque atual já é suficiente para não haver cortes de juros esse ano.
-- No caso do BCE, o cenário é mais benigno, com inflação próxima da meta, atividade moderada e juros ao redor do neutro.
+- no desemprego (desde 2014), com leve alta da TP compensada pela alta da PO 20 RPM set/25: Estrutura da população (sexo-idade-escolaridade) em idade de trabalhar constante desde o início de 2014, mas a TP e PO de cada grupo evoluíram conforme os dados.
 
 ### Inflação
-- Apesar de o cenário atual ser diferente de 2022, boa parte dos países ainda apresenta inflação acima da meta, as expectativas de inflação estão acima do pré-pandemia e os fundamentos para a atividade econômica, como política fiscal expansionista e condições financeiras, continuam fortes.
-- Um cenário global de forte suporte à atividade econômica com política fiscal e monetária expansionistas após a pandemia criou as bases do choque inflacionário de 2021, que foi exacerbado pelo choque de energia após a invasão da Ucrânia no ano seguinte.
-- Apesar do núcleo ainda pressionado, até pouco antes do choque a expectativa era de que a inflação cheia convergisse para 2,0% já no próximo trimestre, puxada por custos de energia mais baixos (caixa verde na tabela abaixo).
-- Teoricamente, uma autoridade monetária deve concentrar os esforços nos efeitos secundários de um choque de oferta, como, por exemplo, o contágio da inflação em itens com maior inércia e nas expectativas de prazos mais longos.
+- Há alguma evidência de escassez de mão-de-obra no setor de construção, mas não no setor de serviços.
+- Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
 
 ### Atividade e trabalho
-- Apesar do crescimento do emprego ter desacelerado para próximo de zero, esse cenário de atividade sólida tende a estabilizar o desemprego sem aumento de demissões.
-- Para o Brasil, a sincronia com outros bancos centrais não é mecânica, mas os choques de oferta tendem a ser amplificados em ambiente de expectativas desancoradas e atividade resiliente.
-- Cabe registrar, contudo, que o PIB mundial era sensivelmente mais intensivo em petróleo quando ocorreram choques anteriores do que atualmente.
-- de redução da atividade), assim como as especificações de regra de Taylor descritas em seus documentos, mostramos na tabela abaixo simulações de cenário para o choque do petróleo.
+- Componentes estruturais justificam uma taxa de desemprego de equilíbrio (NAIRU) mais baixa (recuando de 10% para mais perto de 7.5%-8.0%), mas desemprego abaixo de 6% ainda indica mercado de trabalho aquecido.
+- Há sinais incipientes de desaquecimento 24 3 recuos consecutivos da PO formal entre ago-out/25, mas alguma reaceleração em nov-dez/25 Redução da PEA nos últimos 6 meses contribuiu para manter o desemprego 0.4/0.5p.p.
+- Variação PO formal Variação da PEA Variação PO informal Variação mensal do desemprego Taxa de desemprego vai continuar nas mínimas?
+- Com moderação na atividade, crescimento da população ocupada deve desacelerar (via componentes conjunturais), mas reversão pode demorar (especialmente via taxa de participação).
 
 ### Outros
-- Macro Visão 6 de abril de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
-- Os países desenvolvidos anunciaram a liberação de 300-400mb em reservas estratégicas.
+- Baixe e venha conhecer o App Itaú Macro Informações Relevantes 1.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
 
-Fonte (download): Itaú BBA (2026-04-08)
+Fonte (download): Itaú BBA (2026-04-09)
