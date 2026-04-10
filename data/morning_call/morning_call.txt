@@ -2,23 +2,29 @@ Principais Notícias desta Sexta-feira
 10 de abril de 2026
 BRASIL
 O Ibovespa subiu 1,52% e fechou aos 195.129 pontos (09/04/2026). O dólar (PTAX) caiu 0,15%, cotado a R$ 5,0815 (09/04/2026).
-Na curva de juros, DI1Q27 em 13,62% (+0,05 p.p. no dia); DI1V29 em 13,38% (+0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,36% e 5 anos em 13,65% (base 09/04/2026).
+Na curva de juros, DI1Q27 em 13,71% (+0,14 p.p. no dia); DI1V29 em 13,40% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,36% e 5 anos em 13,65% (base 09/04/2026).
 No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+O índice japonês Nikkei subiu 0,65%, a 56257,14 pontos, enquanto o sul-coreano Kospi subiu 1,26%, a 5850,83 pontos.
+Em Hong Kong, o Hang Seng subiu 0,00%, a 25752,40 pontos, e em Taiwan o Taiex subiu 0,26%, a 34950,87 pontos.
+Na China continental, o Xangai Composto subiu 0,34%, a 3979,81 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,76%, a 9098,90 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -0,77% (a 60,54)
+DAX (Alemanha): -0,16%
+FTSE 100 (Reino Unido): -0,26%
+CAC 40 (França): -0,04%
+FTSE MIB (Itália): -0,09%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -0,70%
+S&P 500 Futuro: -0,25%
+Nasdaq Futuro: -0,22%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
@@ -26,12 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
 Minério de ferro em queda
 Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
+Ouro, -0,71%, a US$ 4731,85 por onça
 Petróleo em alta
 Petróleo WTI, +0,69%, a US$ 114,01 o barril
 Petróleo Brent, +6,73%, a US$ 127,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,13%.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+O euro era negociado a 1,1678 dólar(es), a libra a 1,3411 dólar(es), o iene a 158,95 ienes por dólar e o yuan a 6,8270 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,79%, os de 5 anos em 3,92%, os de 10 anos em 4,29% e os de 30 anos em 4,89%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
