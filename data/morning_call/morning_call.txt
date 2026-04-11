@@ -6,33 +6,51 @@ Na curva de juros, DI1Q27 em 13,71% (+0,00 p.p. no dia); DI1V29 em 13,39% (-0,01
 No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
-BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+O índice japonês Nikkei subiu 0,64%, a 56251,18 pontos, enquanto o sul-coreano Kospi subiu 1,26%, a 5850,83 pontos.
+Em Hong Kong, o Hang Seng subiu 0,00%, a 25752,40 pontos, e em Taiwan o Taiex subiu 0,26%, a 34950,87 pontos.
+Na China continental, o Xangai Composto subiu 0,34%, a 3979,81 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,76%, a 9098,90 pontos.
+BOLSAS NA EUROPA OPERAM EM ALTA
+Os mercados europeus operam em alta na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): +0,10% (a 61,01)
+DAX (Alemanha): -0,16%
+FTSE 100 (Reino Unido): -0,26%
+CAC 40 (França): -0,04%
+FTSE MIB (Itália): -0,09%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 29/04/2026.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -0,71%
+S&P 500 Futuro: -0,25%
+Nasdaq Futuro: -0,22%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em queda
+Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
+Ouro, -0,71%, a US$ 4731,85 por onça
+Petróleo em alta
+Petróleo WTI, +0,69%, a US$ 114,01 o barril
+Petróleo Brent, +6,73%, a US$ 127,61 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,13%.
+O euro era negociado a 1,1678 dólar(es), a libra a 1,3411 dólar(es), o iene a 158,95 ienes por dólar e o yuan a 6,8270 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,78%, os de 5 anos em 3,91%, os de 10 anos em 4,29% e os de 30 anos em 4,90%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+13/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+14/04 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
+15/04 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+15/04 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+16/04 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+16/04 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: produção de energia (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: produção industrial (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: utilização de capacidade (trimestral) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: vendas no varejo (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
