@@ -1,36 +1,20 @@
 CALL SEMANAL
-Semana: 23/03/2026–27/03/2026
+Semana: 30/03/2026–03/04/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 0,21% na semana e fechou aos 181.557 pontos (na sexta-feira, 27/03/2026), vindo de 181.932 (na segunda-feira, 23/03/2026). No câmbio, o dólar (PTAX) caiu 0,12% e terminou em R$ 5,2370 (na sexta-feira, 27/03/2026), partindo de R$ 5,2434 (na segunda-feira, 23/03/2026). A divulgação do Boletim Focus (27/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,22% para 4,30%. para 2027, a mediana subiu de 3,89% para 3,93%. Destaque na semana: Para este ano, a previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA) - referência oficial da inflação no país – subiu para 4,17%, de acordo com o último boletim do BC. (Fonte: Agência Brasil (24/03/2026)).
-No ouro, no último período disponível no CSV (24/03/2026–27/03/2026), o metal subiu 0,57% e encerrou em US$ 4508,34 (27/03/2026). Destaque no exterior: Confira mais informações sobre o conflito no Oriente Médio no Repórter Brasil, da TV Brasil Trump sugeriu nesta quinta-feira que o Irã deixou 10 navios petroleiros navegarem pelo Estreito de Ormuz como um gesto de boa vontade nas negociações, incluindo alguns navios com bandeira do Paquistão. (Fonte: Agência Brasil (26/03/2026)).
+No Brasil, o Ibovespa subiu 3,03% na semana e fechou aos 188.052 pontos (no último dado da semana, 02/04/2026), vindo de 182.514 (na segunda-feira, 30/03/2026). No câmbio, o dólar (PTAX) caiu 1,33% e terminou em R$ 5,1649 (no último dado da semana, 02/04/2026), partindo de R$ 5,2347 (na segunda-feira, 30/03/2026). A divulgação do Boletim Focus (02/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,31% para 4,36%. para 2027, a mediana subiu de 3,92% para 3,93%.
+No ouro, o metal subiu 4,04% na semana e encerrou em US$ 4676,3 (03/04/2026).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (24/03/2026–27/03/2026), o metal subiu 0,57% e encerrou em US$ 4508,34 (27/03/2026).
-EXTERIOR E COMMODITIES
-- Agência Brasil (26/03/2026): Confira mais informações sobre o conflito no Oriente Médio no Repórter Brasil, da TV Brasil Trump sugeriu nesta quinta-feira que o Irã deixou 10 navios petroleiros navegarem pelo Estreito de Ormuz como um gesto de boa vontade nas negociações, incluindo alguns navios com bandeira do Paquistão.
-- Agência Brasil (24/03/2026): Mais recentemente, o país modernizou alguns C-130 mais antigos com modelos mais novos enviados pelos EUA, de acordo com uma lei que permite a transferência de equipamentos militares usados ou excedentes.
-INFLAÇÃO E JUROS
-- Agência Brasil (26/03/2026): O Banco Central (BC) chegou a atuar no câmbio com leilões de linha. A prévia da inflação oficial pelo Índice Nacional de Preços ao Consumidor Amplo-15 (IPCA-15) de março subiu 0,44%.
-- Agência Brasil (26/03/2026): A expectativa de Fábio Pagnozzi, é que esse processo se estenda por um período considerável.
+No ouro, o metal subiu 4,04% na semana e encerrou em US$ 4676,3 (03/04/2026).
+Sem notícias globais suficientes no recorte para compor um resumo macro.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 0,21% na semana e fechou aos 181.557 pontos (na sexta-feira, 27/03/2026), vindo de 181.932 (na segunda-feira, 23/03/2026). No câmbio, o dólar (PTAX) caiu 0,12% e terminou em R$ 5,2370 (na sexta-feira, 27/03/2026), partindo de R$ 5,2434 (na segunda-feira, 23/03/2026).
-No mercado doméstico, destaque para Apesar de guerra, dólar cai , e bolsa sobe na semana — Agência Brasil - Nesta sexta-feira , a moeda estadunidense perdeu força no Brasil, enquanto o mercado acionário conseguiu sustentar ganhos no acumulado da semana, apesar. Também chamou atenção: Dólar cai para R$ 5,22, e bolsa sobe com alívio no Oriente Médio — Agência Brasil - A expectativa de um possível acordo entre Estados Unidos e Irã fez o mercado financeiro ter um dia de alívio.
-A divulgação do Boletim Focus (27/03/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,22% para 4,30%. para 2027, a mediana subiu de 3,89% para 3,93%.
-Além disso, na cobertura de inflação e juros, destaque para Ata do Copom: BC não indica mais cortes na taxa de juros — Agência Brasil - A última vez em que o Copom reduziu os juros foi em maio de 2024, quando a Selic passou de 10,75% para 10,5% ao ano. Também chamou atenção: CMN reduz juros de financiamentos a cooperativas rurais pelo Pronaf — Agência Brasil - As cooperativas da agricultura familiar terão acesso a juros mais baixos nos financiamentos à bovinocultura.
-INFLAÇÃO E JUROS
-- Agência Brasil (24/03/2026): Para este ano, a previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA) - referência oficial da inflação no país – subiu para 4,17%, de acordo com o último boletim do BC.
-- Agência Brasil (26/03/2026): O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base para a política de meta de inflação do governo: 3% no acumulado em 12 meses, com margem de tolerância de 1,5 p.p.
-ATIVIDADE E EMPREGO
-- Agência Brasil (24/03/2026): O pagamento do sexto lote do seguro-defeso será feito nesta terça-feira (24) pelo Ministério do Trabalho e Emprego (MTE). Também é necessário comprovar o empenho da atividade por meio do Relatório do Exercício da Atividade Pesqueira (REAP), estar com registro de pesca regular e ter inscrição no CadÚnico.
-- Agência Brasil (27/03/2026): Já a redução das importações é resultado da desaceleração da atividade econômica doméstica , em linha com a política monetária de aumento de juros.
-FISCAL E POLÍTICA
-- Agência Brasil (25/03/2026): O documento, que orienta a execução do Orçamento federal, foi enviado na terça-feira (24) ao Congresso Nacional. O resultado primário representa a diferença entre receitas e despesas nas contas do governo sem os juros da dívida pública.
-- Agência Brasil (26/03/2026): Com o novo limite, o governo pretende absorver essa demanda reprimida, além de garantir maior previsibilidade e continuidade ao financiamento de projetos de inovação.
+O Ibovespa subiu 3,03% na semana e fechou aos 188.052 pontos (no último dado da semana, 02/04/2026), vindo de 182.514 (na segunda-feira, 30/03/2026). No câmbio, o dólar (PTAX) caiu 1,33% e terminou em R$ 5,1649 (no último dado da semana, 02/04/2026), partindo de R$ 5,2347 (na segunda-feira, 30/03/2026).
+Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
+A divulgação do Boletim Focus (02/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,31% para 4,36%. para 2027, a mediana subiu de 3,92% para 3,93%.
+Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
+Sem notícias suficientes no recorte para compor um resumo macro Brasil.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 30/03/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 31/03/2026 9:30 | China: China: PMI (atividade)
-- 02/04/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
-- 02/04/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+Sem eventos relevantes no calendário offline para a semana seguinte.
