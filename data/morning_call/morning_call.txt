@@ -1,38 +1,56 @@
 Principais Notícias desta Segunda-feira
 13 de abril de 2026
 BRASIL
-O Ibovespa subiu 1,52% e fechou aos 195.129 pontos (09/04/2026). O dólar (PTAX) caiu 0,15%, cotado a R$ 5,0815 (09/04/2026).
-Na curva de juros, DI1Q27 em 13,71% (+0,00 p.p. no dia); DI1V29 em 13,39% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,48% e 5 anos em 13,58% (base 10/04/2026).
-No Boletim Focus (02/04/2026), a mediana apontou IPCA 2026 em 4,43% (vs 4,41% no relatório anterior).
+O Ibovespa subiu 1,12% e fechou aos 197.324 pontos (10/04/2026). O dólar (PTAX) caiu 1,17%, cotado a R$ 5,0223 (10/04/2026).
+Na curva de juros, DI1Q27 em 13,71% (-0,00 p.p. no dia); DI1V29 em 13,38% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,48% e 5 anos em 13,58% (base 10/04/2026).
+No Boletim Focus (10/04/2026), a mediana apontou IPCA 2026 em 4,72% (vs 4,45% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
-BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+As bolsas da Ásia fecharam em baixa nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,21%, a 56232,78 pontos, enquanto o sul-coreano Kospi caiu 2,20%, a 5730,23 pontos.
+Em Hong Kong, o Hang Seng caiu 1,48%, a 25510,65 pontos, e em Taiwan o Taiex caiu 0,44%, a 35261,73 pontos.
+Na China continental, o Xangai Composto caiu 0,50%, a 3966,20 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,86%, a 9076,70 pontos.
+BOLSAS NA EUROPA OPERAM EM ALTA
+Os mercados europeus operam em alta na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): +0,10% (a 61,01)
+DAX (Alemanha): -1,34%
+FTSE 100 (Reino Unido): -0,67%
+CAC 40 (França): -1,16%
+FTSE MIB (Itália): -1,11%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 29/04/2026.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -1,23%
+S&P 500 Futuro: -1,28%
+Nasdaq Futuro: -1,59%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em queda
+Minério de ferro (proxy Singapura), -6,03%, a US$ 100,97 por tonelada
+Ouro, -2,41%, a US$ 4644,97 por onça
+Petróleo em alta
+Petróleo WTI, +0,69%, a US$ 114,01 o barril
+Petróleo Brent, +6,73%, a US$ 127,61 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,13%.
+O euro era negociado a 1,1664 dólar(es), a libra a 1,3381 dólar(es), o iene a 159,57 ienes por dólar e o yuan a 6,8288 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,78%, os de 5 anos em 3,91%, os de 10 anos em 4,29% e os de 30 anos em 4,90%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+13/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+14/04 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
+15/04 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+15/04 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+16/04 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+16/04 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: produção de energia (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: produção industrial (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: utilização de capacidade (trimestral) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+16/04 [CN] China: vendas no varejo (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)

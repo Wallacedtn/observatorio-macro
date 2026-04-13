@@ -1,20 +1,39 @@
 CALL SEMANAL
-Semana: 30/03/2026–03/04/2026
+Semana: 06/04/2026–10/04/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 3,03% na semana e fechou aos 188.052 pontos (no último dado da semana, 02/04/2026), vindo de 182.514 (na segunda-feira, 30/03/2026). No câmbio, o dólar (PTAX) caiu 1,33% e terminou em R$ 5,1649 (no último dado da semana, 02/04/2026), partindo de R$ 5,2347 (na segunda-feira, 30/03/2026). A divulgação do Boletim Focus (02/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,31% para 4,36%. para 2027, a mediana subiu de 3,92% para 3,93%.
-No ouro, o metal subiu 4,04% na semana e encerrou em US$ 4676,3 (03/04/2026).
+No Brasil, o Ibovespa subiu 4,87% na semana e fechou aos 197.324 pontos (na sexta-feira, 10/04/2026), vindo de 188.162 (na segunda-feira, 06/04/2026). No câmbio, o dólar (PTAX) caiu 2,53% e terminou em R$ 5,0223 (na sexta-feira, 10/04/2026), partindo de R$ 5,1526 (na segunda-feira, 06/04/2026). A divulgação do Boletim Focus (10/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,44% para 4,80%. para 2027, a mediana subiu de 3,85% para 3,93%. Destaque na semana: Antes da escalada do conflito no Irã, a expectativa predominante era de um corte de 0,5 ponto. O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril. (Fonte: Agência Brasil (06/04/2026)).
+No ouro, o metal subiu 2,84% na semana e encerrou em US$ 4731,85 (10/04/2026). Destaque no exterior: Quatro navios graneleiros - incluindo um que carregava minério de ferro do Irã com destino à China -- também navegaram no último dia, segundo os dados . Israel e Estados Unidos dizem que o Líbano não está coberto pelo cessar-fogo entre os EUA e o Irã. (Fonte: Agência Brasil (10/04/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 4,04% na semana e encerrou em US$ 4676,3 (03/04/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, o metal subiu 2,84% na semana e encerrou em US$ 4731,85 (10/04/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (10/04/2026): Quatro navios graneleiros - incluindo um que carregava minério de ferro do Irã com destino à China -- também navegaram no último dia, segundo os dados . Israel e Estados Unidos dizem que o Líbano não está coberto pelo cessar-fogo entre os EUA e o Irã.
+- Agência Brasil (08/04/2026): Os preços do gás na Europa caíram nessa terça-feira (7) cerca de 20% na abertura do mercado, acompanhando a queda dos preços do petróleo, depois do acordo para um cessar-fogo temporário.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 3,03% na semana e fechou aos 188.052 pontos (no último dado da semana, 02/04/2026), vindo de 182.514 (na segunda-feira, 30/03/2026). No câmbio, o dólar (PTAX) caiu 1,33% e terminou em R$ 5,1649 (no último dado da semana, 02/04/2026), partindo de R$ 5,2347 (na segunda-feira, 30/03/2026).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (02/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,31% para 4,36%. para 2027, a mediana subiu de 3,92% para 3,93%.
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
-Sem notícias suficientes no recorte para compor um resumo macro Brasil.
+O Ibovespa subiu 4,87% na semana e fechou aos 197.324 pontos (na sexta-feira, 10/04/2026), vindo de 188.162 (na segunda-feira, 06/04/2026). No câmbio, o dólar (PTAX) caiu 2,53% e terminou em R$ 5,0223 (na sexta-feira, 10/04/2026), partindo de R$ 5,1526 (na segunda-feira, 06/04/2026).
+No mercado doméstico, destaque para Dólar cai para R$ 5,01, e bolsa renova recorde com ajuda do exterior — Agência Brasil - A bolsa brasileira renovou recordes nesta sexta-feira , em um dia de maior apetite por risco no mercado global. Também chamou atenção: Dólar cai a R$ 5,06, e bolsa bate recorde com alívio no Oriente Médio — Agência Brasil - O Ibovespa acompanhou o cenário externo positivo e atingiu, pela primeira vez, o patamar dos mil pontos.
+A divulgação do Boletim Focus (10/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,44% para 4,80%. para 2027, a mediana subiu de 3,85% para 3,93%.
+Além disso, na cobertura de inflação e juros, destaque para Inflação oficial chega a em março, diz IBGE — Agência Brasil - A inflação oficial, medida pelo Índice Nacional de Preços ao Consumidor Amplo (IPCA), atingiu 0,88%. Também chamou atenção: Mercado eleva previsão da inflação para este ano — Agência Brasil - O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril.
+INFLAÇÃO E JUROS
+- Agência Brasil (06/04/2026): Antes da escalada do conflito no Irã, a expectativa predominante era de um corte de 0,5 ponto. O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril.
+- Agência Brasil (10/04/2026): Conforme o IBGE, os nove grupos de produtos e serviços do IPCA apresentaram elevações em março. Para o gerente do IPCA, Fernando Gonçalves, já é possível verificar o efeito das incertezas no cenário internacional em alguns subitens, principalmente nos combustíveis.
+ATIVIDADE E EMPREGO
+- Agência Brasil (08/04/2026): O faturamento real da indústria de transformação cresceu 4,9% em fevereiro, segundo os Indicadores Industriais divulgados pela Confederação Nacional da Indústria (CNI) nesta quarta-feira (8). Os indicadores do mercado de trabalho industrial permaneceram praticamente estáveis.
+- Agência Brasil (08/04/2026): Juntas, as duas entidades reúnem 16 fabricantes de biodiesel com 33 usinas em atividade, segundo os associados, isso equivalente a 63,7% do parque industrial brasileiro na produção de biodiesel.
+FISCAL E POLÍTICA
+- Agência Brasil (10/04/2026): O governo federal ainda zerou os impostos PIS e Cofins e disponibilizou uma linha de crédito para as companhias aéreas. Chagas finalizou dizendo que o governo aguarda a adesão das companhias aéreas às medidas do governo, o que deve acontecer rapidamente, segundo ele.
+- Agência Brasil (06/04/2026): O imposto sobre cigarros subirá para compensar a perda de arrecadação com a isenção de tributos sobre o biodiesel e o querosene de aviação (QAV), combustível utilizado no transporte aéreo. O resultado primário representa o déficit ou superávit das contas do governo sem os juros da dívida pública.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 13/04/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 14/04/2026 | Brasil: Pesquisa Mensal de Serviços
+- 15/04/2026 | Brasil: Pesquisa Mensal de Comércio
+- 15/04/2026 13:00 | Europa: Europa: produção industrial (Eurostat)
+- 16/04/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
+- 16/04/2026 10:00 | China: China: atividade (desempenho econômico)
+- 16/04/2026 10:00 | China: China: investimento em ativos fixos
+- 16/04/2026 10:00 | China: China: investimento imobiliário
+- 16/04/2026 10:00 | China: China: produção de energia
+- 16/04/2026 10:00 | China: China: produção industrial

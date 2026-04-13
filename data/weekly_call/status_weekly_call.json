@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "week_start": "30/03/2026",
-  "week_end": "03/04/2026",
-  "gerado_em": "2026-04-13T00:20:22",
+  "week_start": "06/04/2026",
+  "week_end": "10/04/2026",
+  "gerado_em": "2026-04-13T09:21:21",
   "missing_required": [],
   "missing_required_count": 0,
-  "focus_last_date": "02/04/2026",
-  "focus_days_behind_week_end": 1,
+  "focus_last_date": "10/04/2026",
+  "focus_days_behind_week_end": 0,
   "out_path": "C:\\Dev\\tesouro\\data\\weekly_call\\weekly_call.txt"
 }
