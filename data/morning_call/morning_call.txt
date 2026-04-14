@@ -2,14 +2,14 @@ Principais Notícias desta Terça-feira
 14 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,34% e fechou aos 198.001 pontos (13/04/2026). O dólar (PTAX) subiu 0,03%, cotado a R$ 5,0238 (13/04/2026).
-Na curva de juros, DI1Q27 em 13,71% (-0,03 p.p. no dia); DI1V29 em 13,29% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,49% (base 13/04/2026).
+Na curva de juros, DI1Q27 em 13,61% (-0,14 p.p. no dia); DI1V29 em 13,23% (-0,09 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,49% (base 13/04/2026).
 No Boletim Focus (10/04/2026), a mediana apontou IPCA 2026 em 4,72% (vs 4,45% no relatório anterior).
-BOLSAS DA ÁSIA FECHAM EM ALTA
-As bolsas da Ásia fecharam em alta nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+BOLSAS DA ÁSIA FECHAM MISTAS
+As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei subiu 0,91%, a 57018,84 pontos, enquanto o sul-coreano Kospi subiu 2,30%, a 5942,10 pontos.
 Em Hong Kong, o Hang Seng subiu 0,00%, a 25660,85 pontos, e em Taiwan o Taiex subiu 0,36%, a 35584,09 pontos.
 Na China continental, o Xangai Composto subiu 0,10%, a 3992,41 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,00%, a 9113,40 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,00%, a 9113,40 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -1,00% (a 60,53)
