@@ -30,7 +30,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-04-14,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,-6.031390134529103,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-04-14,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17563,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-04-14,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.35035,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-04-14,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,158.722,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-04-14,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,158.605,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-04-14,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.81076,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-04-14,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,-0.0375105761321714,False,True,True,índice do dólar,Aparece se var existir
 2026-04-14,mundo,mercados_globais.csv:ust_2y,yield_2y,3.81,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
@@ -46,8 +46,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-04-14,brasil,dados_curto_prazo_br,ibov_var_ano,23.33513974797401,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-14,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.711,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-14,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.03399999999999892,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-04-14,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.311,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-04-14,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.013999999999999346,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-04-14,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.295,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-04-14,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.02999999999999936,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-14,brasil,dados_curto_prazo_br,pre_2_anos,13.4425,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-14,brasil,dados_curto_prazo_br,pre_5_anos,13.4885,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-04-14,brasil,dados_curto_prazo_br,data_curva_anbima,13/04/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)

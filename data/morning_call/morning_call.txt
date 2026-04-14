@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 14 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,34% e fechou aos 198.001 pontos (13/04/2026). O dólar (PTAX) subiu 0,03%, cotado a R$ 5,0238 (13/04/2026).
-Na curva de juros, DI1Q27 em 13,71% (-0,03 p.p. no dia); DI1V29 em 13,31% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,49% (base 13/04/2026).
+Na curva de juros, DI1Q27 em 13,71% (-0,03 p.p. no dia); DI1V29 em 13,29% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,49% (base 13/04/2026).
 No Boletim Focus (10/04/2026), a mediana apontou IPCA 2026 em 4,72% (vs 4,45% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM EM ALTA
 As bolsas da Ásia fecharam em alta nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -38,7 +38,7 @@ Petróleo WTI, +0,69%, a US$ 114,01 o barril
 Petróleo Brent, +6,73%, a US$ 127,61 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,04%.
-O euro era negociado a 1,1756 dólar(es), a libra a 1,3503 dólar(es), o iene a 158,72 ienes por dólar e o yuan a 6,8108 yuans por dólar.
+O euro era negociado a 1,1756 dólar(es), a libra a 1,3503 dólar(es), o iene a 158,60 ienes por dólar e o yuan a 6,8108 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,81%, os de 5 anos em 3,94%, os de 10 anos em 4,31% e os de 30 anos em 4,91%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
