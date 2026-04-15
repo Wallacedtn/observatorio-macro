@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 15 de abril de 2026
 BRASIL
 O Ibovespa subiu 0,33% e fechou aos 198.657 pontos (14/04/2026). O dólar (PTAX) caiu 0,87%, cotado a R$ 4,9800 (14/04/2026).
-Na curva de juros, DI1V27 em 13,53% (+0,01 p.p. no dia); DI1V29 em 13,29% (+0,06 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,32% e 5 anos em 13,47% (base 14/04/2026).
+Na curva de juros, DI1V27 em 13,49% (-0,03 p.p. no dia); DI1V29 em 13,28% (+0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,32% e 5 anos em 13,47% (base 14/04/2026).
 No Boletim Focus (10/04/2026), a mediana apontou IPCA 2026 em 4,72% (vs 4,45% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -14,14 +14,14 @@ BOLSAS NA EUROPA OPERAM EM ALTA
 Os mercados europeus operam em alta na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,49% (a 61,34)
 DAX (Alemanha): -0,19%
-FTSE 100 (Reino Unido): -0,33%
+FTSE 100 (Reino Unido): -0,47%
 CAC 40 (França): -0,84%
 FTSE MIB (Itália): -0,34%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,45%
+Dow Jones Futuro: -0,56%
 S&P 500 Futuro: -0,17%
 Nasdaq Futuro: -0,23%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
@@ -32,10 +32,10 @@ No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -1,09%, a US$ 4788,99 por onça
+Ouro, -1,12%, a US$ 4787,68 por onça
 Petróleo em alta
-Petróleo WTI, +0,69%, a US$ 114,01 o barril
-Petróleo Brent, +6,73%, a US$ 127,61 o barril
+Petróleo WTI, +2,42%, a US$ 100,72 o barril
+Petróleo Brent, +3,54%, a US$ 123,28 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,04%.
 O euro era negociado a 1,1772 dólar(es), a libra a 1,3543 dólar(es), o iene a 158,65 ienes por dólar e o yuan a 6,8086 yuans por dólar.
