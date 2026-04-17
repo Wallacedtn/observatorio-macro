@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-04-17T12:01:30",
+  "gerado_em": "2026-04-17T16:14:45",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/db0a4290-6393-44e5-9a84-28c088d5d030/CenarioMacro-BRASIL_Mar26.pdf",
         "pdf_filename": "CenarioMacro-BRASIL_Mar26.pdf",
         "sha256": "6eed389e51cb8f2db60210d737bc320b3877398d1536d5567a421522105a76a2",
-        "extraido_em": "2026-04-17T09:19:46",
+        "extraido_em": "2026-04-17T16:14:41",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 19385,
         "texto_lines": 2,
@@ -30,31 +30,31 @@
     "macro_visao": {
       "ok": true,
       "meta": {
-        "titulo": "Perguntas sobre o mercado de trabalho",
-        "periodo": "05/02/2026",
-        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/5fcea85b-14f8-4d8c-9742-73703da5d0d7/05022026_MACRO_VISAO_Mercado_de_Trabalho.pdf",
-        "pdf_filename": "05022026_MACRO_VISAO_Mercado_de_Trabalho.pdf",
-        "sha256": "e1597e3b5c1a3d6abc9e1d41452004f45aca69f674df70a46c8be0dbb5152f44",
-        "extraido_em": "2026-04-17T09:19:53",
+        "titulo": "Orange Book Brasil",
+        "periodo": "15/04/2026",
+        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/2f75d1eb-d68b-468d-885c-f01ff6daa5c1/15042026_port_Orange_Book_guerra.pdf",
+        "pdf_filename": "15042026_port_Orange_Book_guerra.pdf",
+        "sha256": "f5d24849f09c89a5aeb5ecdcfa8fe5696560ebee7dded6f2ecefa20939b53857",
+        "extraido_em": "2026-04-17T16:14:45",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
-        "texto_chars": 30260,
+        "texto_chars": 15519,
         "texto_lines": 2,
         "resumo_sections": true,
-        "resumo_lines": 16,
+        "resumo_lines": 11,
         "extract": {
           "extractor": "pymupdf",
-          "pdf_pages": 40,
-          "pages_with_text": 40,
-          "raw_chars": 30516,
-          "score": 19631,
+          "pdf_pages": 8,
+          "pages_with_text": 8,
+          "raw_chars": 15870,
+          "score": 12802,
           "best_label": "pymupdf",
-          "reflow_chars": 30260,
+          "reflow_chars": 15519,
           "reflow_lines": 2
         }
       }
     }
   },
   "resumo_sections": true,
-  "resumo_lines": 34,
-  "combined_chars": 49605
+  "resumo_lines": 35,
+  "combined_chars": 34864
 }

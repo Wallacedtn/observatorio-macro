@@ -2,37 +2,45 @@ Principais Notícias desta Sexta-feira
 17 de abril de 2026
 BRASIL
 O Ibovespa caiu 0,46% e fechou aos 196.819 pontos (16/04/2026). O dólar (PTAX) subiu 0,16%, cotado a R$ 5,0001 (16/04/2026).
-Na curva de juros, DI1V27 em 13,31% (-0,28 p.p. no dia); DI1V29 em 13,10% (-0,26 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,60% (base 16/04/2026).
+Na curva de juros, DI1V27 em 13,37% (-0,22 p.p. no dia); DI1V29 em 13,20% (-0,16 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,44% e 5 anos em 13,60% (base 16/04/2026).
 No Boletim Focus (10/04/2026), a mediana apontou IPCA 2026 em 4,72% (vs 4,45% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,75%, a 58475,90 pontos, enquanto o sul-coreano Kospi caiu 1,06%, a 6159,88 pontos.
+Em Hong Kong, o Hang Seng caiu 1,43%, a 26016,48 pontos, e em Taiwan o Taiex caiu 0,96%, a 36776,28 pontos.
+Na China continental, o Xangai Composto caiu 0,42%, a 4038,43 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,53%, a 9125,40 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -0,15% (a 61,31)
+DAX (Alemanha): -0,02%
+FTSE 100 (Reino Unido): -0,39%
+CAC 40 (França): +0,03%
+FTSE MIB (Itália): +0,04%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: +0,08%
+S&P 500 Futuro: -0,02%
+Nasdaq Futuro: -0,17%
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 29/04/2026.
+No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em alta
+Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Ouro, -0,47%, a US$ 4768,43 por onça
+Petróleo em alta
+Petróleo WTI, +2,42%, a US$ 100,72 o barril
+Petróleo Brent, +3,54%, a US$ 123,28 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,04%.
+O euro era negociado a 1,1772 dólar(es), a libra a 1,3505 dólar(es), o iene a 157,60 ienes por dólar e o yuan a 6,8206 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,76%, os de 5 anos em 3,90%, os de 10 anos em 4,29% e os de 30 anos em 4,89%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+20/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+23/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)

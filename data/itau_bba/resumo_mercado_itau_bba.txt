@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-04-17T12:01:30
+Gerado em: 2026-04-17T16:14:45
 
 RESUMO (EXTRATIVO)
 
@@ -17,9 +17,9 @@ RESUMO (EXTRATIVO)
 
 ### Atividade e trabalho
 - (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 6 Informações Relevantes 1.
-- Componentes estruturais justificam uma taxa de desemprego de equilíbrio (NAIRU) mais baixa (recuando de 10% para mais perto de 7.5%-8.0%), mas desemprego abaixo de 6% ainda indica mercado de trabalho aquecido.
-- Há sinais incipientes de desaquecimento 24 3 recuos consecutivos da PO formal entre ago-out/25, mas alguma reaceleração em nov-dez/25 Redução da PEA nos últimos 6 meses contribuiu para manter o desemprego 0.4/0.5p.p.
 - do PIB na arrecadação vinculada ao petróleo, assumimos que o governo irá utilizar cerca de 0,2p.p.
+- Com isso, avaliamos que o governo se encontra bem próximo de cumprir a meta efetiva de -0,5% do PIB (considerando limite inferior e abatimentos), embora sua concretização permaneça sensível à evolução do cenário externo, às respostas ao choque de petróleo e ao cumprimento do arcabouço fiscal.
+- Em um cenário no qual o preço médio do petróleo no ano se encontra cerca de 23% acima do anteriormente esperado (USD 80/barril em média no ano vs USD 65/barril anteriormente), incorporamos cerca de 0,4% do PIB de novas receitas ao resultado primário.
 
 ### Fiscal
 - A desaceleração do impulso fiscal deverá ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
@@ -31,6 +31,7 @@ RESUMO (EXTRATIVO)
 
 ### Mercados globais
 - A mudança reflete a expectativa de estabilização dos preços de petróleo em patamares mais elevados.
+- Sinalização à frente Sim, especialmente via custo de gás na Europa, com menções a elevações superiores a 100% em alguns países, pressionando fornecedores.
 
 ### Outros
 - Revisamos a nossa projeção de superávit comercial para US$ 80 bilhões em 2026 (ante US$ 74 bilhões no cenário anterior), e mantivemos a estimativa para 2027 inalterada em US$ 75 bilhões.

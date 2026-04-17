@@ -1,24 +1,19 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: Perguntas sobre o mercado de trabalho (05/02/2026)
-Extraído em: 2026-04-17T09:19:53
+Referência: Orange Book Brasil (15/04/2026)
+Extraído em: 2026-04-17T16:14:45
 
 RESUMO (EXTRATIVO)
 
-### Juros e política monetária
-- no desemprego (desde 2014), com leve alta da TP compensada pela alta da PO 20 RPM set/25: Estrutura da população (sexo-idade-escolaridade) em idade de trabalhar constante desde o início de 2014, mas a TP e PO de cada grupo evoluíram conforme os dados.
-
 ### Inflação
-- Há alguma evidência de escassez de mão-de-obra no setor de construção, mas não no setor de serviços.
+- Aumentos relevantes em concreto, cimento, PVC, impermeabilização, aço e serviços intensivos em frete.
+- A sua empresa e/ou algum fornecedor já reajustou preço de produto/serviço em função da guerra?
 - Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
 
-### Atividade e trabalho
-- Componentes estruturais justificam uma taxa de desemprego de equilíbrio (NAIRU) mais baixa (recuando de 10% para mais perto de 7.5%-8.0%), mas desemprego abaixo de 6% ainda indica mercado de trabalho aquecido.
-- Há sinais incipientes de desaquecimento 24 3 recuos consecutivos da PO formal entre ago-out/25, mas alguma reaceleração em nov-dez/25 Redução da PEA nos últimos 6 meses contribuiu para manter o desemprego 0.4/0.5p.p.
-- Variação PO formal Variação da PEA Variação PO informal Variação mensal do desemprego Taxa de desemprego vai continuar nas mínimas?
-- Com moderação na atividade, crescimento da população ocupada deve desacelerar (via componentes conjunturais), mas reversão pode demorar (especialmente via taxa de participação).
+### Mercados globais
+- Sinalização à frente Sim, especialmente via custo de gás na Europa, com menções a elevações superiores a 100% em alguns países, pressionando fornecedores.
 
 ### Outros
-- Baixe e venha conhecer o App Itaú Macro Informações Relevantes 1.
+- Orange Book Brasil 15 de abril de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
 
 Fonte (download): Itaú BBA (2026-04-17)
