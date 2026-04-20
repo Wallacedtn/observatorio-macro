@@ -5,14 +5,11 @@
     "EURUSD",
     "USDJPY",
     "USDCNY",
-    "Treasury 10y",
-    "Brent",
-    "Ouro",
-    "Minério (Singapura)"
+    "Ouro"
   ],
-  "missing_required_count": 7,
-  "missing_optional_count": 38,
-  "gerado_em": "2026-04-20T00:31:53",
+  "missing_required_count": 4,
+  "missing_optional_count": 27,
+  "gerado_em": "2026-04-20T10:14:39",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
