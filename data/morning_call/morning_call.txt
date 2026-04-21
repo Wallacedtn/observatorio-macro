@@ -1,12 +1,12 @@
 Principais Notícias desta Terça-feira
 21 de abril de 2026
 BRASIL
-O Ibovespa caiu 0,55% e fechou aos 195.734 pontos (17/04/2026). O dólar (PTAX) caiu 0,62%, cotado a R$ 4,9689 (17/04/2026).
+O Ibovespa subiu 0,20% e fechou aos 196.132 pontos (20/04/2026). O dólar (PTAX) subiu 0,30%, cotado a R$ 4,9838 (20/04/2026).
 Na curva de juros, DI1V27 em 13,44% (-0,01 p.p. no dia); DI1V29 em 13,20% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,26% e 5 anos em 13,44% (base 20/04/2026).
 No Boletim Focus (17/04/2026), a mediana apontou IPCA 2026 em 4,82% (vs 4,77% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+O índice japonês Nikkei subiu 0,31%, a 59004,76 pontos, enquanto o sul-coreano Kospi subiu 1,34%, a 6302,54 pontos.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
@@ -19,20 +19,24 @@ FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 29/04/2026.
+No radar, a próxima reunião do Copom está marcada para 28/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em alta
+Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Petróleo em alta
+Petróleo WTI, +2,42%, a US$ 100,72 o barril
+Petróleo Brent, +3,54%, a US$ 123,28 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,24%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,71%, os de 5 anos em 3,84%, os de 10 anos em 4,26% e os de 30 anos em 4,88%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+23/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
+27/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+27/04 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+28/04 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+28/04 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
