@@ -1,10 +1,10 @@
 data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no_csv,rotulo_no_texto,observacao
-2026-04-21,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,59004.76,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-04-21,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,0.3057719274953241,False,True,True,Nikkei,Aparece se nível+var existirem
-2026-04-21,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,6302.54,False,True,True,Kospi,Aparece se nível+var existirem
-2026-04-21,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,1.3418361850367155,False,True,True,Kospi,Aparece se nível+var existirem
-2026-04-21,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,26343.14,False,True,True,Hang Seng,Aparece se nível+var existirem
-2026-04-21,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,-0.0680169659274088,False,True,True,Hang Seng,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:nikkei_nivel,nivel_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:nikkei_var_pct,var_nikkei,,True,False,True,Nikkei,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:kospi_nivel,nivel_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:kospi_var_pct,var_kospi,,True,False,True,Kospi,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:hang_seng_nivel,nivel_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
+2026-04-21,mundo,mercados_globais.csv:hang_seng_var_pct,var_hang_seng,,True,False,True,Hang Seng,Aparece se nível+var existirem
 2026-04-21,mundo,mercados_globais.csv:taiex_nivel,nivel_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
 2026-04-21,mundo,mercados_globais.csv:taiex_var_pct,var_taiex,,True,False,True,Taiex,Aparece se nível+var existirem
 2026-04-21,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,,True,False,True,Xangai,Aparece se nível+var existirem
