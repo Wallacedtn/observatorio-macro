@@ -1,6 +1,6 @@
 ITAÚ BBA — CENÁRIO BRASIL
 Referência: Cenário | Março, 2026 (Março, 2026)
-Extraído em: 2026-04-21T17:04:27
+Extraído em: 2026-04-22T12:08:45
 
 RESUMO (EXTRATIVO)
 
@@ -36,4 +36,4 @@ RESUMO (EXTRATIVO)
 ### Outros
 - Revisamos a nossa projeção de superávit comercial para US$ 80 bilhões em 2026 (ante US$ 74 bilhões no cenário anterior), e mantivemos a estimativa para 2027 inalterada em US$ 75 bilhões.
 
-Fonte (download): Itaú BBA (2026-04-21)
+Fonte (download): Itaú BBA (2026-04-22)
