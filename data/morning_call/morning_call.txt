@@ -1,56 +1,38 @@
-Principais Notícias desta Sexta-feira
-24 de abril de 2026
+Principais Notícias desta Sábado
+25 de abril de 2026
 BRASIL
 O Ibovespa caiu 0,78% e fechou aos 191.378 pontos (23/04/2026). O dólar (PTAX) caiu 0,23%, cotado a R$ 4,9533 (23/04/2026).
-Na curva de juros, DI1V27 em 13,77% (+0,00 p.p. no dia); DI1V29 em 13,53% (+0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,63% e 5 anos em 13,76% (base 23/04/2026).
+Na curva de juros, DI1V27 em 13,74% (-0,03 p.p. no dia); DI1V29 em 13,49% (-0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,57% e 5 anos em 13,69% (base 24/04/2026).
 No Boletim Focus (17/04/2026), a mediana apontou IPCA 2026 em 4,82% (vs 4,77% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,14%, a 59225,37 pontos, enquanto o sul-coreano Kospi caiu 1,11%, a 6404,02 pontos.
-Em Hong Kong, o Hang Seng caiu 1,05%, a 25642,92 pontos, e em Taiwan o Taiex subiu 0,39%, a 37862,65 pontos.
-Na China continental, o Xangai Composto caiu 0,78%, a 4061,14 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,68%, a 8962,40 pontos.
+As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,59% (a 60,80)
-DAX (Alemanha): -0,64%
-FTSE 100 (Reino Unido): -0,87%
-CAC 40 (França): -1,34%
-FTSE MIB (Itália): -1,16%
+Os mercados europeus operam mistas na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,49%
-S&P 500 Futuro: -0,10%
-Nasdaq Futuro: +0,26%
+Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 28/04/2026.
+No radar, a próxima reunião do Copom está marcada para 29/04/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ FEV/2026).
 No fiscal, a dívida bruta do governo geral estava em 79,2% do PIB (02/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -0,77%, a US$ 4658,70 por onça
-Petróleo em alta
-Petróleo WTI, +5,99%, a US$ 91,06 o barril
-Petróleo Brent, +4,84%, a US$ 103,40 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,24%.
-O euro era negociado a 1,1673 dólar(es), a libra a 1,3454 dólar(es), o iene a 159,31 ienes por dólar e o yuan a 6,8328 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,79%, os de 5 anos em 3,91%, os de 10 anos em 4,30% e os de 30 anos em 4,90%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-27/04 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-27/04 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-28/04 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-28/04 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-29/04 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-29/04 [CN] China: receita do setor cultural (trimestral) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-29/04 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-29/04 [US] EUA: FOMC (decisão de juros) (https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)
-30/04 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-30/04 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-30/04 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-30/04 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+Sem agenda consolidada no CSV offline no momento.
