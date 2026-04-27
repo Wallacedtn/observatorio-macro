@@ -1,28 +1,41 @@
 CALL SEMANAL
-Semana: 13/04/2026–17/04/2026
+Semana: 20/04/2026–24/04/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 1,14% na semana e fechou aos 195.734 pontos (na sexta-feira, 17/04/2026), vindo de 198.001 (na segunda-feira, 13/04/2026). No câmbio, o dólar (PTAX) caiu 1,09% e terminou em R$ 4,9689 (na sexta-feira, 17/04/2026), partindo de R$ 5,0238 (na segunda-feira, 13/04/2026). A divulgação do Boletim Focus (17/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,86% para 4,89%. para 2027, a mediana subiu de 3,98% para 4,02%. Destaque na semana: Antes da escalada do conflito no Irã, a expectativa predominante era de um corte de 0,5 ponto. O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril. (Fonte: Agência Brasil (13/04/2026)).
-No ouro, o metal subiu 2,66% na semana e encerrou em US$ 4768,43 (17/04/2026).
+No Brasil, o Ibovespa caiu 2,75% na semana e fechou aos 190.745 pontos (na sexta-feira, 24/04/2026), vindo de 196.132 (na segunda-feira, 20/04/2026). No câmbio, o dólar (PTAX) subiu 0,48% e terminou em R$ 5,0077 (na sexta-feira, 24/04/2026), partindo de R$ 4,9838 (na segunda-feira, 20/04/2026). A divulgação do Boletim Focus (24/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,88% para 4,94%. para 2027, a mediana subiu de 4,01% para 4,05%. Destaque na semana: A expectativa dos dirigentes do BRB é que, com a emissão de ações, o capital social do banco passe dos atuais R$ 2,344 bilhões para, no mínimo, R$ 2,88 bilhões. A negociação ainda precisa ser analisada pelo Banco Central (BC). (Fonte: Agência Brasil (22/04/2026)).
+No ouro, no último período disponível no CSV (22/04/2026–24/04/2026), o metal caiu 1,21% e encerrou em US$ 4658,7 (24/04/2026). Destaque no exterior: O Irã apreendeu dois navios no Estreito de Ormuz, ao reforçar seu controle sobre a hidrovia estratégica, depois que o presidente dos Estados Unidos (EUA), Donald Trump, anunciou que estava suspendendo os ataques por tempo indeterminado, sem sinal de retomada das negociações de paz. (Fonte: Agência Brasil (23/04/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 2,66% na semana e encerrou em US$ 4768,43 (17/04/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, no último período disponível no CSV (22/04/2026–24/04/2026), o metal caiu 1,21% e encerrou em US$ 4658,7 (24/04/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (23/04/2026): O Irã apreendeu dois navios no Estreito de Ormuz, ao reforçar seu controle sobre a hidrovia estratégica, depois que o presidente dos Estados Unidos (EUA), Donald Trump, anunciou que estava suspendendo os ataques por tempo indeterminado, sem sinal de retomada das negociações de paz.
+- Agência Brasil (24/04/2026): Trump recebeu o embaixador de Israel em Washington, Yechiel Leiter, e a embaixadora do Líbano nos EUA, Nada Moawad, no Salão Oval para uma segunda rodada de negociações facilitadas pelos EUA, um dia após ataques israelenses matarem pelo menos cinco pessoas, incluindo uma jornalista.
+ATIVIDADE E EMPREGO
+- Agência Brasil (22/04/2026): Embora o México tenha muitos incidentes de tiroteio devido à atividade dos cartéis, a violência em atrações turísticas é rara.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 1,14% na semana e fechou aos 195.734 pontos (na sexta-feira, 17/04/2026), vindo de 198.001 (na segunda-feira, 13/04/2026). No câmbio, o dólar (PTAX) caiu 1,09% e terminou em R$ 4,9689 (na sexta-feira, 17/04/2026), partindo de R$ 5,0238 (na segunda-feira, 13/04/2026).
-No mercado doméstico, destaque para Bolsa interrompe sequência de 11 altas e cai — Agência Brasil - Num dia de cautela no mercado financeiro, a bolsa de valores interrompeu uma sequência altas e teve leve queda. Também chamou atenção: Bolsa bate 18º recorde do ano e aproxima-se dos 200 mil pontos — Agência Brasil - O Ibovespa subiu apesar do recuo nas ações de petroleiras, afetada pela queda no preço internacional do petróleo. Além disso, no câmbio, destaque para Dólar fecha abaixo de R$ 5 e mercado aguarda fim da guerra — Agência Brasil - O dólar fechou esta quinta-feira estável em um dia de espera pelo desfecho do conflito no Oriente Médio. Também chamou atenção: Dólar fecha abaixo de R$ 5 pela primeira vez em mais de dois anos — Agência Brasil - Após subir no início do dia, refletindo as tensões no Oriente Médio, o dólar perdeu força ao longo da tarde.
-A divulgação do Boletim Focus (17/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,86% para 4,89%. para 2027, a mediana subiu de 3,98% para 4,02%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado eleva previsão da inflação para este ano — Agência Brasil - O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril. Também chamou atenção: Emendas parlamentares e juros da dívida apertam investimentos públicos — Agência Brasil - "A disputa em torno da política monetária e dos juros se estabelece em torno da narrativa do controle da inflação.
+O Ibovespa caiu 2,75% na semana e fechou aos 190.745 pontos (na sexta-feira, 24/04/2026), vindo de 196.132 (na segunda-feira, 20/04/2026). No câmbio, o dólar (PTAX) subiu 0,48% e terminou em R$ 5,0077 (na sexta-feira, 24/04/2026), partindo de R$ 4,9838 (na segunda-feira, 20/04/2026).
+No mercado doméstico, destaque para Dólar volta a R$ 5, e bolsa cai com tensão no Oriente Médio — Agência Brasil - O ambiente de maior risco foi intensificado após ações militares e estratégicas envolvendo o Estreito de Ormuz, região vital. Também chamou atenção: Ibovespa cai e dólar fecha estável em dia de tensão externa — Agência Brasil - Investidores reagiram à realização de lucros (venda de ações. Além disso, no câmbio, destaque para Dólar fecha perto da estabilidade com EUA e Irã no foco das atenções — Agência Brasil - Nas idas e vindas de EUA e Irã, o dólar sustentava perdas firmes ante outras moedas fortes, como o euro e a libra, mas exibia no fim da tarde sinais mistos.
+A divulgação do Boletim Focus (24/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,88% para 4,94%. para 2027, a mediana subiu de 4,01% para 4,05%.
+Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
 INFLAÇÃO E JUROS
-- Agência Brasil (13/04/2026): Antes da escalada do conflito no Irã, a expectativa predominante era de um corte de 0,5 ponto. O próximo encontro do Copom para definir a Selic será nos dias 28 e 29 de abril.
-- Agência Brasil (16/04/2026): ​O Banco Central (BC) decretou, nesta quinta-feira (16), a liquidação extrajudicial da Cooperativa de Crédito, Poupança e Serviços Financeiros - Creditag.
+- Agência Brasil (22/04/2026): A expectativa dos dirigentes do BRB é que, com a emissão de ações, o capital social do banco passe dos atuais R$ 2,344 bilhões para, no mínimo, R$ 2,88 bilhões. A negociação ainda precisa ser analisada pelo Banco Central (BC).
+- Agência Brasil (23/04/2026): Todos os dados foram deflacionados pelo Índice Nacional de Preços ao Consumidor Amplo (IPCA/IBGE) e abrangem todos os formatos de supermercados. A expectativa é que sejam pagos R$ 78,2 bilhões, com depósitos a partir de 24 de abril para cerca de 35,2 milhões de segurados.
 ATIVIDADE E EMPREGO
-- Agência Brasil (17/04/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
-- Agência Brasil (16/04/2026): No primeiro segmento, estão as empresas exportadoras de bem industriais e seus fornecedores afetados pelas medidas tarifárias impostas dos Estados Unidos, cujo faturamento bruto com exportações representou 5% ou mais do valor apurado no período de doze meses entre 1º de agosto de 2024 a 31 de julho de 2025.
+- Agência Brasil (24/04/2026): Após três meses seguidos de redução no déficit, com aumento no mês passado , o resultado negativo nas transações correntes somou US$ 64,274 bilhões nos 12 meses encerrados em março, o que corresponde a 2,71% do Produto Interno Bruto (PIB), indicador da soma dos bens e serviços produzidos no país.
+- Agência Brasil (22/04/2026): Segundo a entidade empresarial, a medida ajudou a conter importações, preservou mais de 100 mil empregos e movimentou a economia brasileira. Para a indústria, informou a CNI, o principal efeito é a proteção da produção nacional, com manutenção de empregos e geração de renda no país.
 FISCAL E POLÍTICA
-- Agência Brasil (15/04/2026): O superávit primário representa o resultado das contas do governo sem os juros da dívida pública. A exclusão de gastos do cálculo fiscal tem sido recorrente desde o início do atual governo, período em que as contas ficaram no vermelho entre 2023 e 2025, com previsão de novo déficit em 2026.
-- Agência Brasil (15/04/2026): Os gastos com juros da dívida interna seguem priorizado pelo governo. Nos juros da dívida existe muito dessa narrativa, ligada ao mercado financeiro e a esse processo de financeirização.
+- Agência Brasil (24/04/2026): O ministro entende que o acordo que o governo goiano firmou não produz nenhuma obrigação legal e não há nenhum risco de o país sofrer qualquer sanção se o descumprir.
+- Agência Brasil (23/04/2026): A linha de crédito tem regras específicas: Segundo o Ministério da Fazenda, esse modelo dá um fôlego financeiro às empresas, permitindo que enfrentem dificuldades no curto prazo antes de começar a quitar a dívida. Esses empréstimos não terão garantia do governo.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 27/04/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 27/04/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
+- 28/04/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 28/04/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
+- 29/04/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 29/04/2026 9:30 | China: China: receita do setor cultural (trimestral)
+- 29/04/2026 | Europa: ECB: reunião de política monetária (dia 2) + coletiva
+- 29/04/2026 14:00 | EUA: EUA: FOMC (decisão de juros)
+- 30/04/2026 9:30 | China: China: PMI (atividade)
+- 30/04/2026 13:00 | Europa: Europa: PIB (Eurostat)
