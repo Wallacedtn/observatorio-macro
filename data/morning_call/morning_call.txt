@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 29 de abril de 2026
 BRASIL
 O Ibovespa caiu 0,51% e fechou aos 188.619 pontos (28/04/2026). O dólar (PTAX) subiu 0,36%, cotado a R$ 4,9872 (28/04/2026).
-Na curva de juros, DI1V27 em 13,95% (+0,10 p.p. no dia); DI1V29 em 13,73% (+0,14 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,68% e 5 anos em 13,77% (base 28/04/2026).
+Na curva de juros, DI1V27 em 14,04% (+0,19 p.p. no dia); DI1V29 em 13,86% (+0,27 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,68% e 5 anos em 13,77% (base 28/04/2026).
 No Boletim Focus (24/04/2026), a mediana apontou IPCA 2026 em 4,88% (vs 4,82% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam em baixa nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -14,15 +14,15 @@ BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,71% (a 60,28)
 DAX (Alemanha): -0,57%
-FTSE 100 (Reino Unido): -1,31%
+FTSE 100 (Reino Unido): -1,39%
 CAC 40 (França): -0,83%
 FTSE MIB (Itália): -0,74%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,61%
-S&P 500 Futuro: -0,29%
+Dow Jones Futuro: -0,91%
+S&P 500 Futuro: -0,46%
 Nasdaq Futuro: -0,15%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
@@ -34,11 +34,11 @@ Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
 Ouro, -1,89%, a US$ 4510,47 por onça
 Petróleo em alta
-Petróleo WTI, +5,99%, a US$ 91,06 o barril
-Petróleo Brent, +4,84%, a US$ 103,40 o barril
+Petróleo WTI, +1,49%, a US$ 99,89 o barril
+Petróleo Brent, +1,81%, a US$ 113,89 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,01%.
-O euro era negociado a 1,1683 dólar(es), a libra a 1,3472 dólar(es), o iene a 159,52 ienes por dólar e o yuan a 6,8313 yuans por dólar.
+O euro era negociado a 1,1661 dólar(es), a libra a 1,3458 dólar(es), o iene a 159,52 ienes por dólar e o yuan a 6,8313 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,78%, os de 5 anos em 3,94%, os de 10 anos em 4,35% e os de 30 anos em 4,94%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
