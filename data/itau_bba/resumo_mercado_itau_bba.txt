@@ -1,42 +1,42 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-04-30T00:33:17
+Gerado em: 2026-04-30T09:21:40
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Política monetária: menos espaço para corte de juros O Copom iniciou o ciclo de flexibilização na última reunião, com um ritmo moderado diante do aumento de incerteza.
-- Para 2027, mantemos a expectativa de continuação da flexibilização monetária, com a Selic convergindo para 12,00% (ante 11,25%).
-- O Copom iniciou um ciclo de flexibilização gradual e de calibração, buscando reduzir o grau de restrição monetária.
-- Diante do choque do petróleo e da piora do cenário inflacionário, revisamos a taxa Selic para 13,00% ao final de 2026 (de 12,25%).
+- Política monetária: ainda menos espaço para corte de juros O Copom continuou o ciclo de flexibilização monetária com novo corte de 25 p.b diante da incerteza ainda elevada.
+- A deterioração do cenário inflacionário, a piora das expectativas Focus e do balanço de riscos, indica menor espaço para corte de juros, mesmo com câmbio mais apreciado.
+- Para 2027, mantemos a expectativa de continuação da flexibilização monetária, com a Selic convergindo para 12,25%.
+- Diante da nova piora do cenário inflacionário, nova rodada de deterioração de expectativas e piora do balanço de riscos, revisamos a taxa Selic para 13,25% em 2026 (de 13,00%).
 
 ### Inflação
-- Revisamos a projeção de inflação medida pelo IPCA para 4,5% (de 3,8%) em 2026, refletindo as últimas leituras mais pressionadas e aumento de combustíveis diante de um preço de equilíbrio do petróleo mais alto mesmo com a resolução do conflito nos próximos meses.
-- O balanço de riscos também é altista e decorre de uma inércia inflacionária mais elevada herdada de 2026, além do aumento de preços de fertilizantes, caso haja prolongamento da guerra, que pode pressionar os custos de produção agrícola, impactando a inflação de alimentos.
-- Segundo dados divulgados pelo IBGE, o avanço do mês foi relativamente disseminado entre os setores, com destaque para indústria de transformação e comércio, enquanto serviços também contribuíram, ainda que com composição mais heterogênea.
+- Revisamos a projeção de IPCA em 2026 para 5,2% (ante 4,5%), refletindo leituras de curto prazo mais pressionadas, sobretudo por combustíveis, e por uma inflação de alimentos mais elevada, em função dos efeitos do El Niño sobre produtos in natura e da redução da oferta de leite.
+- O balanço de riscos permanece altista e está associado, sobretudo, à elevação dos preços de fertilizantes, além da possibilidade de um El Niño mais intenso, fatores que tendem a pressionar os custos de produção agrícola e, consequentemente, a inflação de alimentos.
 - Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
+- Aumentos relevantes em concreto, cimento, PVC, impermeabilização, aço e serviços intensivos em frete.
 
 ### Atividade e trabalho
-- (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 6 Informações Relevantes 1.
-- do PIB na arrecadação vinculada ao petróleo, assumimos que o governo irá utilizar cerca de 0,2p.p.
-- Com isso, avaliamos que o governo se encontra bem próximo de cumprir a meta efetiva de -0,5% do PIB (considerando limite inferior e abatimentos), embora sua concretização permaneça sensível à evolução do cenário externo, às respostas ao choque de petróleo e ao cumprimento do arcabouço fiscal.
-- Em um cenário no qual o preço médio do petróleo no ano se encontra cerca de 23% acima do anteriormente esperado (USD 80/barril em média no ano vs USD 65/barril anteriormente), incorporamos cerca de 0,4% do PIB de novas receitas ao resultado primário.
+- (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 5 Informações Relevantes 1.
+- Atividade econômica estável Os dados de atividade indicam um 1T um pouco mais forte na margem, mas ainda com crescimento interanual semelhante ao observado no 2º semestre do ano passado.
+- Nesse cenário, a revisão do preço do petróleo foi compensada pela revisão para baixo do PIB global.
+- do PIB, será crescente e de magnitudes ainda mais expressivas.
 
 ### Fiscal
-- A desaceleração do impulso fiscal deverá ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
+- A perda de fôlego do impulso fiscal deve ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
 
 ### Câmbio e externo
-- Diante disso, revisamos também a projeção de déficit em conta corrente para US$ 66 bilhões em 2026 (de Mantivemos nossas projeções para a taxa de câmbio em R$/US$ 5,40 em 2026 e R$/US$ 5,60 em 2027.
-- Revisamos nossa projeção de déficit em conta corrente para US$ 66 bilhões (de US$ 70 bilhões) em 2026, incorporando a perspectiva de um saldo comercial mais elevado neste ano (US$ 80 bilhões, de US$ 74 bilhões).
-- A revisão reflete um desempenho mais forte do que o esperado no início deste ano, impulsionado principalmente por ganhos de quantum, além da melhora projetada dos termos de troca à frente, em um contexto de preços de commodities mais elevados.
+- 2 Revisamos a nossa projeção de déficit em conta corrente para US$ 69 bilhões em 2026 (de US$ 66 bilhões) e para US$ 77 bilhões para 2027 (de US$ 68 bilhões).
+- Mantivemos as projeções de superávit comercial em US$ 80 bilhões em 2026 e US$ 75 bilhões em 2027, uma vez que os efeitos negativos do câmbio foram compensados por outros fatores, em especial o preço de petróleo mais alto.
 
 ### Mercados globais
-- A mudança reflete a expectativa de estabilização dos preços de petróleo em patamares mais elevados.
+- Nosso novo cenário é de preços médios do petróleo ainda mais elevados (USD 84/barril em média, ante USD 80/barril anteriormente).
+- No curto prazo, com as cotações internacionais de petróleo ainda em níveis elevados, a pressão tende a ser por reajustes adicionais em gasolina, dada a defasagem entre os preços domésticos e 3 externos.
 - Sinalização à frente Sim, especialmente via custo de gás na Europa, com menções a elevações superiores a 100% em alguns países, pressionando fornecedores.
 
 ### Outros
-- Revisamos a nossa projeção de superávit comercial para US$ 80 bilhões em 2026 (ante US$ 74 bilhões no cenário anterior), e mantivemos a estimativa para 2027 inalterada em US$ 75 bilhões.
-- O balanço de riscos para a projeção tornou-se altista, depois de vários meses de assimetria baixista.
+- Ainda assim, nossa projeção segue incorporando alguma depreciação da moeda ao longo do ano, em função da maior volatilidade e aumento do prêmio de risco à medida que o ciclo eleitoral avança.
+- Nosso tracking para o período tem permanecido ligeiramente acima dessa projeção, o que sugere um leve viés altista para o resultado do trimestre, embora sem impacto relevante sobre a projeção para o ano fechado.
+- Além disso, projetamos preços de leite mais pressionados, em decorrência da redução de oferta este ano.
 - A última página deste relatório contém informações importantes sobre o seu conteúdo.
-- 2 US$ 70 bilhões) e mantivemos a estimativa de US$ 68 bilhões para 2027, incorporando a perspectiva de um saldo comercial mais forte neste ano.
 
 Fonte: Itaú BBA (2026-04-30)
