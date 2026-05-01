@@ -17,7 +17,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-01,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.8141596330982437,False,True,True,FTSE 100,Aparece se var existir
 2026-05-01,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-1.41598314199598,False,True,True,CAC 40,Aparece se var existir
 2026-05-01,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-1.4143852533358925,False,True,True,FTSE MIB,Aparece se var existir
-2026-05-01,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,0.0521721681549181,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2026-05-01,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.3050065215210229,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-05-01,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,0.0379637618636685,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-05-01,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.2156109581098686,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
 2026-05-01,mundo,mercados_globais.csv:wti_usd,preco_wti,99.89,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
@@ -29,7 +29,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-01,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5772727272727,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-05-01,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,6.549074161613122,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-05-01,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.17189,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-05-01,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.35876,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-05-01,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.35755,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-01,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,155.505,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-01,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.82871,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-01,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,0.0117086648331543,False,True,True,índice do dólar,Aparece se var existir
