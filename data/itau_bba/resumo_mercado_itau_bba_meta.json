@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-05-01T09:19:24",
+  "gerado_em": "2026-05-01T12:08:37",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/e2357c16-e773-4d0e-941b-e702627b53fc/CenarioMacro-BRASIL_Abr26.pdf",
         "pdf_filename": "CenarioMacro-BRASIL_Abr26.pdf",
         "sha256": "7db8eb4120b0b572f7e9e5be46d69087d7474482db0fe41df9d5dbe03bd9f10f",
-        "extraido_em": "2026-05-01T09:19:22",
+        "extraido_em": "2026-05-01T12:08:35",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 15256,
         "texto_lines": 2,
@@ -35,7 +35,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/2f75d1eb-d68b-468d-885c-f01ff6daa5c1/15042026_port_Orange_Book_guerra.pdf",
         "pdf_filename": "15042026_port_Orange_Book_guerra.pdf",
         "sha256": "f5d24849f09c89a5aeb5ecdcfa8fe5696560ebee7dded6f2ecefa20939b53857",
-        "extraido_em": "2026-05-01T09:19:24",
+        "extraido_em": "2026-05-01T12:08:37",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 15519,
         "texto_lines": 2,
