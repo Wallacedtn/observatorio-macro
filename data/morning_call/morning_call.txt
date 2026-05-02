@@ -1,28 +1,28 @@
-Principais Notícias desta Sexta-feira
-1 de maio de 2026
+Principais Notícias desta Sábado
+2 de maio de 2026
 BRASIL
 O Ibovespa caiu 2,05% e fechou aos 184.750 pontos (29/04/2026). O dólar (PTAX) subiu 0,21%, cotado a R$ 4,9979 (29/04/2026).
-Na curva de juros, DI1V27 em 13,91% (+0,02 p.p. no dia); DI1V29 em 13,70% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
+Na curva de juros, DI1V27 em 13,91% (+0,00 p.p. no dia); DI1V29 em 13,70% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
 No Boletim Focus (24/04/2026), a mediana apontou IPCA 2026 em 4,88% (vs 4,82% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,00%, a 59283,00 pontos, enquanto o sul-coreano Kospi caiu 1,38%, a 6598,87 pontos.
+As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 0,04%, a 59263,50 pontos, enquanto o sul-coreano Kospi caiu 1,38%, a 6598,87 pontos.
 Em Hong Kong, o Hang Seng caiu 1,45%, a 25734,16 pontos, e em Taiwan o Taiex caiu 0,96%, a 38926,63 pontos.
 Na China continental, o Xangai Composto caiu 0,16%, a 4100,97 pontos.
 Na Oceania, o All Ordinaries, de Sydney, subiu 0,00%, a 8887,70 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em baixa na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,60% (a 59,81)
 DAX (Alemanha): -1,00%
-FTSE 100 (Reino Unido): -0,81%
+FTSE 100 (Reino Unido): -0,82%
 CAC 40 (França): -1,42%
 FTSE MIB (Itália): -1,41%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,31%
-S&P 500 Futuro: +0,04%
+Dow Jones Futuro: -0,51%
+S&P 500 Futuro: +0,01%
 Nasdaq Futuro: -0,22%
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
@@ -38,8 +38,8 @@ Petróleo WTI, +1,49%, a US$ 99,89 o barril
 Petróleo Brent, +1,81%, a US$ 113,89 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,01%.
-O euro era negociado a 1,1719 dólar(es), a libra a 1,3576 dólar(es), o iene a 155,50 ienes por dólar e o yuan a 6,8287 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,92%, os de 5 anos em 4,05%, os de 10 anos em 4,42% e os de 30 anos em 4,98%.
+O euro era negociado a 1,1718 dólar(es), a libra a 1,3573 dólar(es), o iene a 155,50 ienes por dólar e o yuan a 6,8287 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,88%, os de 5 anos em 4,02%, os de 10 anos em 4,40% e os de 30 anos em 4,98%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 04/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
