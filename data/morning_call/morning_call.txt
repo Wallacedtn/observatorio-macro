@@ -18,13 +18,13 @@ FTSE 100 (Reino Unido): -0,82%
 CAC 40 (França): -1,42%
 FTSE MIB (Itália): -1,41%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sábado, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,51%
-S&P 500 Futuro: +0,01%
+Dow Jones Futuro: -0,55%
+S&P 500 Futuro: -0,04%
 Nasdaq Futuro: -0,22%
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).

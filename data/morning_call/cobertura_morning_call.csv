@@ -17,9 +17,9 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-02,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-0.8151231356225974,False,True,True,FTSE 100,Aparece se var existir
 2026-05-02,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-1.41598314199598,False,True,True,CAC 40,Aparece se var existir
 2026-05-02,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,-1.4143852533358925,False,True,True,FTSE MIB,Aparece se var existir
-2026-05-02,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.513695194140662,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
-2026-05-02,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,0.0138050043140713,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
-2026-05-02,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.2156109581098686,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
+2026-05-02,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.5498143874786754,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
+2026-05-02,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,-0.0414150129421919,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
+2026-05-02,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,-0.2165168865052913,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
 2026-05-02,mundo,mercados_globais.csv:wti_usd,preco_wti,99.89,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-05-02,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.493598862019918,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-05-02,mundo,mercados_globais.csv:brent_usd,preco_brent,113.89,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
