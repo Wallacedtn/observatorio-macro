@@ -1,8 +1,8 @@
 Principais Notícias desta Segunda-feira
 4 de maio de 2026
 BRASIL
-O Ibovespa caiu 2,05% e fechou aos 184.750 pontos (29/04/2026). O dólar (PTAX) subiu 0,21%, cotado a R$ 4,9979 (29/04/2026).
-Na curva de juros, DI1V27 em 13,89% (-0,02 p.p. no dia); DI1V29 em 13,68% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
+O Ibovespa subiu 1,39% e fechou aos 187.318 pontos (30/04/2026). O dólar (PTAX) caiu 0,20%, cotado a R$ 4,9880 (30/04/2026).
+Na curva de juros, DI1V27 em 13,96% (+0,04 p.p. no dia); DI1V29 em 13,75% (+0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
 No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -46,7 +46,6 @@ AGENDA (PRÓXIMOS DIAS)
 05/05 [BR] Brasil: Copom (ata/comunicado) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 05/05 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
 06/05 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-07/05 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
 07/05 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 07/05 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 11/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
