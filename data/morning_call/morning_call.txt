@@ -2,8 +2,8 @@ Principais Notícias desta Segunda-feira
 4 de maio de 2026
 BRASIL
 O Ibovespa caiu 2,05% e fechou aos 184.750 pontos (29/04/2026). O dólar (PTAX) subiu 0,21%, cotado a R$ 4,9979 (29/04/2026).
-Na curva de juros, DI1V27 em 13,91% (+0,00 p.p. no dia); DI1V29 em 13,70% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
-No Boletim Focus (24/04/2026), a mediana apontou IPCA 2026 em 4,88% (vs 4,82% no relatório anterior).
+Na curva de juros, DI1V27 em 13,89% (-0,02 p.p. no dia); DI1V29 em 13,68% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,73% e 5 anos em 13,85% (base 30/04/2026).
+No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei caiu 0,04%, a 59263,50 pontos, enquanto o sul-coreano Kospi subiu 2,16%, a 6741,63 pontos.
@@ -13,17 +13,17 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 0,54%, a 8906,60 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,60% (a 59,81)
-DAX (Alemanha): -1,00%
+DAX (Alemanha): -0,90%
 FTSE 100 (Reino Unido): -0,82%
-CAC 40 (França): -1,42%
-FTSE MIB (Itália): -1,41%
+CAC 40 (França): -1,56%
+FTSE MIB (Itália): -1,48%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,14%
-S&P 500 Futuro: -0,04%
-Nasdaq Futuro: -0,12%
+Dow Jones Futuro: -0,85%
+S&P 500 Futuro: -0,61%
+Nasdaq Futuro: -0,61%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 80,1% do PIB (03/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -0,40%, a US$ 4591,36 por onça
+Ouro, -1,79%, a US$ 4527,40 por onça
 Petróleo em alta
 Petróleo WTI, +1,49%, a US$ 99,89 o barril
 Petróleo Brent, +1,81%, a US$ 113,89 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,01%.
-O euro era negociado a 1,1720 dólar(es), a libra a 1,3575 dólar(es), o iene a 156,67 ienes por dólar e o yuan a 6,8209 yuans por dólar.
+O euro era negociado a 1,1689 dólar(es), a libra a 1,3524 dólar(es), o iene a 155,74 ienes por dólar e o yuan a 6,8157 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,88%, os de 5 anos em 4,02%, os de 10 anos em 4,40% e os de 30 anos em 4,98%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
