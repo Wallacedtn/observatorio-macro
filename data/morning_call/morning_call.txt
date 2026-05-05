@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 5 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,92% e fechou aos 185.600 pontos (04/05/2026). O dólar (PTAX) caiu 0,60%, cotado a R$ 4,9581 (04/05/2026).
-Na curva de juros, DI1V27 em 13,98% (-0,07 p.p. no dia); DI1V29 em 13,80% (-0,10 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,91% e 5 anos em 14,06% (base 04/05/2026).
+Na curva de juros, DI1V27 em 13,94% (-0,12 p.p. no dia); DI1V29 em 13,77% (-0,13 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,91% e 5 anos em 14,06% (base 04/05/2026).
 No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -14,7 +14,7 @@ BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -1,28% (a 60,27)
 DAX (Alemanha): +0,00%
-FTSE 100 (Reino Unido): -1,46%
+FTSE 100 (Reino Unido): -1,92%
 CAC 40 (França): -0,25%
 FTSE MIB (Itália): +0,50%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.

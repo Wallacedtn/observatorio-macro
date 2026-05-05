@@ -14,7 +14,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-05,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,60.27,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-05-05,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,-1.2776412776412729,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-05-05,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.0039597737010232,False,True,True,DAX,Aparece se var existir
-2026-05-05,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-1.4569804803211128,False,True,True,FTSE 100,Aparece se var existir
+2026-05-05,mundo,mercados_globais.csv:ftse100_var_pct,var_ftse100,-1.9249510319474303,False,True,True,FTSE 100,Aparece se var existir
 2026-05-05,mundo,mercados_globais.csv:cac40_var_pct,var_cac40,-0.2517514781623098,False,True,True,CAC 40,Aparece se var existir
 2026-05-05,mundo,mercados_globais.csv:ftse_mib_var_pct,var_ftse_mib,0.497808148720269,False,True,True,FTSE MIB,Aparece se var existir
 2026-05-05,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.0387130952138381,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
@@ -44,10 +44,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-05,brasil,dados_curto_prazo_br,ibov_var_dia,-0.9171569203173191,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-05-05,brasil,dados_curto_prazo_br,ibov_var_mes,0.0,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-05,brasil,dados_curto_prazo_br,ibov_var_ano,15.61053700346957,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-05,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.985,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-05,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.07000000000000028,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-05,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.805,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-05,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.09500000000000064,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-05,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.94,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-05,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.11500000000000021,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-05,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.77,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-05,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.13000000000000078,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-05,brasil,dados_curto_prazo_br,pre_2_anos,13.9084,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-05,brasil,dados_curto_prazo_br,pre_5_anos,14.0557,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-05,brasil,dados_curto_prazo_br,data_curva_anbima,04/05/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
