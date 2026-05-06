@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 6 de maio de 2026
 BRASIL
 O Ibovespa subiu 0,62% e fechou aos 186.754 pontos (05/05/2026). O dólar (PTAX) caiu 0,70%, cotado a R$ 4,9236 (05/05/2026).
-Na curva de juros, DI1V27 em 13,71% (-0,21 p.p. no dia); DI1X29 em 13,58% (-0,30 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,77% e 5 anos em 13,99% (base 05/05/2026).
+Na curva de juros, DI1V27 em 13,71% (-0,20 p.p. no dia); DI1X29 em 13,54% (-0,33 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,77% e 5 anos em 13,99% (base 05/05/2026).
 No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -33,9 +33,9 @@ COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
 Ouro, -0,24%, a US$ 4546,48 por onça
-Petróleo em alta
-Petróleo WTI, +1,49%, a US$ 99,89 o barril
-Petróleo Brent, +1,81%, a US$ 113,89 o barril
+Petróleo em queda
+Petróleo WTI, +4,16%, a US$ 109,76 o barril
+Petróleo Brent, -4,81%, a US$ 118,26 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,23%.
 O euro era negociado a 1,1692 dólar(es), a libra a 1,3539 dólar(es), o iene a 155,05 ienes por dólar e o yuan a 6,8070 yuans por dólar.

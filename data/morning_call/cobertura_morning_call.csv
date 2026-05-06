@@ -20,10 +20,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-06,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,-0.1234442982899874,False,True,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-05-06,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,0.0891968849703328,False,True,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-05-06,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,0.3989550753483062,False,True,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-05-06,mundo,mercados_globais.csv:wti_usd,preco_wti,99.89,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-05-06,mundo,mercados_globais.csv:wti_var_pct,var_wti,1.493598862019918,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-05-06,mundo,mercados_globais.csv:brent_usd,preco_brent,113.89,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-05-06,mundo,mercados_globais.csv:brent_var_pct,var_brent,1.8147684605757108,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-05-06,mundo,mercados_globais.csv:wti_usd,preco_wti,109.76,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-05-06,mundo,mercados_globais.csv:wti_var_pct,var_wti,4.156386411083712,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-05-06,mundo,mercados_globais.csv:brent_usd,preco_brent,118.26,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-05-06,mundo,mercados_globais.csv:brent_var_pct,var_brent,-4.813264649066317,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-05-06,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4546.48,False,True,True,Ouro,Aparece se preço+var existirem
 2026-05-06,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,-0.244425818738736,False,True,True,Ouro,Aparece se preço+var existirem
 2026-05-06,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5772727272727,False,True,True,Minério de ferro,Aparece se preço+var existirem
@@ -44,10 +44,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-06,brasil,dados_curto_prazo_br,ibov_var_dia,0.6217672413793007,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-05-06,brasil,dados_curto_prazo_br,ibov_var_mes,0.6217672413793007,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-06,brasil,dados_curto_prazo_br,ibov_var_ano,16.329365450139832,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-06,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.705,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-06,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.20999999999999908,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-06,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.58,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-06,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.2970000000000006,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-06,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.715,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-06,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.1999999999999993,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-06,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.545,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-06,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.33200000000000074,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-06,brasil,dados_curto_prazo_br,pre_2_anos,13.7721,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-06,brasil,dados_curto_prazo_br,pre_5_anos,13.9892,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-06,brasil,dados_curto_prazo_br,data_curva_anbima,05/05/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
