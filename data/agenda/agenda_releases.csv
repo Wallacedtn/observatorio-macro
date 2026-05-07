@@ -1,1 +1,1081 @@
-
+data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,url
+2018-12-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-11,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-12,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-18,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-20,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2018-12-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-01-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-01-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-01-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-01-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-01-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-06,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-12,09:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-15,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-02-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-06,12:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-20,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-03-28,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-04-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-04-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-04-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-04-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),​​Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-04-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),​​Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-07,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-08,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-14,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-05-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-06-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-30,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-07-31,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-06,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-08-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-09-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-10-30,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-11-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-11-05,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-11-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-11-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-11-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-10,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-19,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2019-12-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-01-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-04,07:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-05,07:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-02-26,12:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-26,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-03-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-04-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-04-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-04-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-04-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-04-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-06,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-12,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-05-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-06-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-07-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-07-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-07-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-07-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-07-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-05,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-08-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-15,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-09-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-10-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-11-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-08,07:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-09,07:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2020-12-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-01-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-01-19,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-01-20,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-01-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-01-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-02-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-02-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-02-12,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-02-17,12:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-02-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-05,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-16,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-03-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-04-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-04-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-04-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-04-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-04-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-05,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-27,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-05-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-16,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-06-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-07-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-07-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-07-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-07-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-07-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-10,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-26,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-08-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-21,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-28,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-09-30,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-10-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-24,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-11-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-07,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-08,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-14,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-16,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2021-12-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-01-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-01,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-02,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-08,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-11,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-02-22,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-02,14:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-16,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-03-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-04-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-04-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-04-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-04-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-02,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-10,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-05-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-14,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-21,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-06-30,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-07,16:30,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-07-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-02,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-09,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-11,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-08-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-02,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-20,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-21,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-09-29,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-10-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-01,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-11-29,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-06,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-07,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-13,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2022-12-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-01-31,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-01,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-07,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-22,14:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-02-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-09,10:00,America/Sao_Paulo,BR,Brasil,Brasil: Boletim Regional (BCB),Boletim Regional,atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-21,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-22,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-28,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-03-30,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-04-28,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-02,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-03,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-09,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-05-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-20,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-21,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-06-29,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-07-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-01,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-02,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-08,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-08-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-20,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-09-28,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-20,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-10-31,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-01,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-07,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-11-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-12,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-13,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-19,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-20,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-21,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2023-12-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-30,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-01-31,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-06,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-02-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-20,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-03-28,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-04-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-07,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-08,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-14,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-05-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-06-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-30,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-07-31,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-06,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-08-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-09-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-10-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-10-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-10-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-10-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-10-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-06,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-12,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-11-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-10,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-11,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-19,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Inflação,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2024-12-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-07,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, November 2024",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-01-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-01-30,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 4th Quarter and Year 2024 (Advance Estimate)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-01-31,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, December 2024",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-02-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, December and Annual 2024",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-02-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-02-27,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 4th Quarter and Year 2024 (Second Estimate)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-02-28,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, January 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-03-05,14:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-06,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-03-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-20,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions, 4th Quarter and Year 2024",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-03-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-26,08:30,US/Eastern,US,EUA,EUA: posição de investimento internacional (BEA),"U.S. International Investment Position, 4th Quarter and Year 2024",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-03-27,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-03-27,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 4th Quarter and Year 2024 (Third Estimate), GDP by Industry, and Corporate Profits",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-03-28,10:00,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product by State and Personal Income by State, 4th Quarter 2024 and Year 2024 (Preliminary)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-03-28,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-03-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-03,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, February 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-04-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-11,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Estabilidade Financeira (BCB),Relatório de Estabilidade Financeira,estabilidade financeira,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-04-30,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 1st Quarter 2025 (Advance Estimate)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-04-30,10:00,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, March 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-05-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-06,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-06,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, March 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-05-07,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-13,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-05-29,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 1st Quarter 2025 (Second Estimate) and Corporate Profits (Preliminary)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-05-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, April 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-06-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, Annual Update",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-06-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-24,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions, 1st Quarter 2025 and Annual Update",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-06-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-26,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 1st Quarter 2025 (Third Estimate), GDP by Industry, and Corporate Profits (Revised)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-06-27,10:00,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product by State and Personal Income by State, 1st quarter 2025",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-06-27,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, May 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-06-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-06-30,08:30,US/Eastern,US,EUA,EUA: posição de investimento internacional (BEA),"U.S. International Investment Position, 1st Quarter 2025 and Annual Update",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-07-03,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, May 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-07-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-14,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-30,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-07-30,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 2nd Quarter 2025 (Advance Estimate)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-07-31,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, June 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-08-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-05,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, June 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-08-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-08-28,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 2nd Quarter 2025 (Second Estimate) and Corporate Profits (Preliminary)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-08-29,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, July 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-09-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-04,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, July 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-09-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-16,10:00,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product for Puerto Rico, 2023",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-09-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-23,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions, 2nd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-09-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-25,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 2nd Quarter 2025 (Third Estimate), GDP by Industry, Corporate Profits (Revised), and Annual Update",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-09-26,10:00,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product by State and Personal Income by State, 2nd quarter 2025 and Personal Consumption Expenditures by State, 2024",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-09-26,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, August 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-09-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-09-29,08:30,US/Eastern,US,EUA,EUA: posição de investimento internacional (BEA),"U.S. International Investment Position, 2nd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2025-10-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-10-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-10-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-10-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-10-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-11-19,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, August 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-11-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-05,10:00,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, September 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2025-12-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-09,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-10,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-11,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, September 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2025-12-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-16,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-18,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2025-12-23,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 3rd Quarter 2025 (Initial Estimate) and Corporate Profits (Preliminary)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2025-12-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-08,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, October 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-01-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-12,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-14,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions, 3rd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-01-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-16,10:00,US/Eastern,US,EUA,EUA: posição de investimento internacional (BEA),"U.S. International Investment Position, 3rd Quarter 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-01-19,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: utilização de capacidade (trimestral),Quarterly Report on Industrial Capacity Utilization Rate,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-19,10:00,Asia/Shanghai,CN,China,Quarterly Report on Households’ Income and Consumption Expenditure,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-20,9:30,Asia/Shanghai,CN,China,Preliminary Accounting Report on Quarterly Value Added of Major Industries,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-22,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product, 3rd Quarter 2025 (Updated Estimate), GDP by Industry, and Corporate Profits (Revised)",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2026-01-22,10:00,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, October and November 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-01-23,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product by State and Personal Income by State, 3rd quarter 2025",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2026-01-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-01-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-01-29,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, November 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-01-30,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-01-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-02-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-03,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-05,08:30,US/Eastern,US,EUA,EUA: PIB (BEA),"Gross Domestic Product by County and Metropolitan Area and Personal Income by County and Metropolitan Area, 2024",atividade,alta,BEA,https://www.bea.gov/news/schedule
+2026-02-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-11,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-02-11,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-02-13,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-02-18,14:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-19,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, December and Annual 2025",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-02-20,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, December 2025",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-02-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-02-28,9:30,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),Statistical Communiqué on the 2025 National Economic and Social Development,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-02,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-04,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-12,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-03-13,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, January 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-03-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-16,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-18,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-18,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-03-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-25,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 4th Quarter and Year 2025",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-03-26,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-03-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-03-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-02,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, February 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-04-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-09,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-04-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: utilização de capacidade (trimestral),Quarterly Report on Industrial Capacity Utilization Rate,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-16,10:00,Asia/Shanghai,CN,China,Quarterly Report on Households’ Income and Consumption Expenditure,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-17,9:30,Asia/Shanghai,CN,China,Preliminary Accounting Report on Quarterly Value Added of Major Industries,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-29,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-04-29,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-29,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-04-30,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-04-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, March 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-05-04,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-05,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, March 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-05-07,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Brasil,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html
+2026-05-07,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-07,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-11,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-11,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-11,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-12,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html
+2026-05-12,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+2026-05-13,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Regional,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html
+2026-05-13,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Comércio,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html
+2026-05-13,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-13,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-15,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Serviços,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html
+2026-05-18,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-18,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-19,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-20,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2026-05-20,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-21,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-05-25,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-05-27,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo 15,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html
+2026-05-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-05-28,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, April 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-05-29,,America/Sao_Paulo,BR,Brasil,Sistema de Contas Nacionais Trimestrais,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9300-contas-nacionais-trimestrais.html
+2026-05-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-01,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-02,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-03,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-04,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-04,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-05,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-09,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, Annual Update",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-06-10,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-10,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-15,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-15,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-16,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-17,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-17,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-06-18,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-22,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-24,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 1st Quarter 2026 and Annual Update",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-06-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-25,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, May 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-06-26,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Main GDP and employment aggregates (expressed in PPS),atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-06-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-06-29,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-06-30,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-01,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-02,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-03,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-06,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-07,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, May 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-07-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: utilização de capacidade (trimestral),Quarterly Report on Industrial Capacity Utilization Rate,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,10:00,Asia/Shanghai,CN,China,Quarterly Report on Households’ Income and Consumption Expenditure,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-16,9:30,Asia/Shanghai,CN,China,Preliminary Accounting Report on Quarterly Value Added of Major Industries,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-16,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-07-17,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-17,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-20,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-07-20,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-22,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2026-07-24,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production - PRODCOM,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-27,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-07-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-29,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-07-30,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-30,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-30,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-07-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, June 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-07-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-07-31,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-04,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, June 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-08-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-05,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-13,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-14,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-14,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-17,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-19,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-19,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-08-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-26,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, July 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-08-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-08-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-01,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-03,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-03,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, July 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-09-04,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-04,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-07,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-09,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2026-09-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-15,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-15,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-16,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-16,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-09-17,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-18,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-09-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-24,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 2nd Quarter 2026",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-09-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-09-28,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-30,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-09-30,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2026-09-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, August 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-10-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-02,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-02,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-05,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-10-05,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-06,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, August 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-10-13,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-10-14,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-14,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-10-16,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-16,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-19,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: utilização de capacidade (trimestral),Quarterly Report on Industrial Capacity Utilization Rate,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-19,10:00,Asia/Shanghai,CN,China,Quarterly Report on Households’ Income and Consumption Expenditure,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-20,9:30,Asia/Shanghai,CN,China,Preliminary Accounting Report on Quarterly Value Added of Major Industries,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-20,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-20,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-26,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-10-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-10-29,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, September 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-10-30,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-10-30,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-30,12:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-10-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-03,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-04,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-11-04,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, September 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-11-05,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-11-06,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-11-06,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2026-11-09,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-10,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-16,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-16,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-23,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-25,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2026-11-25,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, October 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-11-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-11-30,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-11-30,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-07,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-08,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-08,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, October 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2026-12-09,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-09,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2026-12-11,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-15,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: investimento em ativos fixos,Monthly Report on Investment in Fixed Assets (Excluding Rural Households),macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: investimento imobiliário,Monthly Report on Real Estate Development and Sales,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: produção de energia,Monthly Report on Energy Production,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-15,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-18,08:30,US/Eastern,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 3rd Quarter 2026",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
+2026-12-21,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-23,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, November 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
+2026-12-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2026-12-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-12-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
+2027-01-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-01-27,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-02-03,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-02-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-02-24,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-03-17,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-04-07,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-04-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-05-19,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-06-09,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-06-23,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-07-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-09-08,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-09-15,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-09-29,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-10-27,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-11-24,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-12-08,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2028-02-02,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-02-23,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-04-05,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-05-24,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-06-21,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-09-06,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-09-27,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2028-11-22,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
