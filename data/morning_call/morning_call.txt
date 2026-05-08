@@ -2,7 +2,7 @@ Principais Notícias desta Sexta-feira
 8 de maio de 2026
 BRASIL
 O Ibovespa caiu 2,38% e fechou aos 183.218 pontos (07/05/2026). O dólar (PTAX) caiu 0,21%, cotado a R$ 4,9164 (07/05/2026).
-Na curva de juros, DI1V27 em 13,75% (-0,03 p.p. no dia); DI1X29 em 13,62% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,59% e 5 anos em 13,87% (base 07/05/2026).
+Na curva de juros, DI1V27 em 13,71% (-0,06 p.p. no dia); DI1X29 em 13,62% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,59% e 5 anos em 13,87% (base 07/05/2026).
 No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -13,9 +13,9 @@ Na Oceania, o All Ordinaries, de Sydney, caiu 1,69%, a 8952,70 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -1,19% (a 61,58)
-DAX (Alemanha): -1,04%
+DAX (Alemanha): -1,31%
 FTSE 100 (Reino Unido): -0,88%
-CAC 40 (França): -0,97%
+CAC 40 (França): -1,11%
 FTSE MIB (Itália): -0,69%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
@@ -38,7 +38,7 @@ Petróleo WTI, +4,16%, a US$ 109,76 o barril
 Petróleo Brent, -4,81%, a US$ 118,26 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,23%.
-O euro era negociado a 1,1723 dólar(es), a libra a 1,3547 dólar(es), o iene a 156,63 ienes por dólar e o yuan a 6,7996 yuans por dólar.
+O euro era negociado a 1,1723 dólar(es), a libra a 1,3547 dólar(es), o iene a 156,44 ienes por dólar e o yuan a 6,7996 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,87%, os de 5 anos em 3,99%, os de 10 anos em 4,36% e os de 30 anos em 4,94%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
