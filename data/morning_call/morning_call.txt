@@ -1,38 +1,54 @@
 Principais Notícias desta Sexta-feira
 8 de maio de 2026
 BRASIL
-O Ibovespa subiu 0,50% e fechou aos 187.691 pontos (06/05/2026). O dólar (PTAX) subiu 0,06%, cotado a R$ 4,9268 (06/05/2026).
-Na curva de juros, DI1V27 em 13,80% (+0,03 p.p. no dia); DI1X29 em 13,61% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,59% e 5 anos em 13,87% (base 07/05/2026).
+O Ibovespa caiu 2,38% e fechou aos 183.218 pontos (07/05/2026). O dólar (PTAX) caiu 0,21%, cotado a R$ 4,9164 (07/05/2026).
+Na curva de juros, DI1V27 em 13,75% (-0,03 p.p. no dia); DI1X29 em 13,62% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,59% e 5 anos em 13,87% (base 07/05/2026).
 No Boletim Focus (30/04/2026), a mediana apontou IPCA 2026 em 4,90% (vs 4,89% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
-Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
+As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,11%, a 62137,95 pontos, enquanto o sul-coreano Kospi caiu 2,28%, a 7318,96 pontos.
+Em Hong Kong, o Hang Seng caiu 1,31%, a 26276,47 pontos, e em Taiwan o Taiex caiu 1,90%, a 41137,76 pontos.
+Na China continental, o Xangai Composto caiu 0,62%, a 4154,25 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 1,69%, a 8952,70 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -1,19% (a 61,58)
+DAX (Alemanha): -1,04%
+FTSE 100 (Reino Unido): -0,88%
+CAC 40 (França): -0,97%
+FTSE MIB (Itália): -0,69%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
-O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 17/06/2026.
+FUTUROS NOS EUA MISTOS
+Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: -0,18%
+S&P 500 Futuro: -0,34%
+Nasdaq Futuro: -0,44%
+O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,1% do PIB (03/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em alta
+Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Ouro, -0,16%, a US$ 4679,66 por onça
+Petróleo em queda
+Petróleo WTI, +4,16%, a US$ 109,76 o barril
+Petróleo Brent, -4,81%, a US$ 118,26 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,23%.
+O euro era negociado a 1,1723 dólar(es), a libra a 1,3547 dólar(es), o iene a 156,63 ienes por dólar e o yuan a 6,7996 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,87%, os de 5 anos em 3,99%, os de 10 anos em 4,36% e os de 30 anos em 4,94%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+11/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+11/05 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+11/05 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+12/05 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
+12/05 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
+13/05 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
+13/05 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+13/05 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+13/05 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+15/05 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
