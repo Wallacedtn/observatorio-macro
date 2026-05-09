@@ -19,20 +19,29 @@ FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 17/06/2026.
+No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 03/2026 foi de 0,88% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,1% do PIB (03/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em alta
+Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Petróleo em queda
+Petróleo WTI, +4,16%, a US$ 109,76 o barril
+Petróleo Brent, -4,81%, a US$ 118,26 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,23%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,92%, os de 5 anos em 4,04%, os de 10 anos em 4,41% e os de 30 anos em 4,97%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+11/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+11/05 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+11/05 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+12/05 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
+12/05 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
+13/05 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
+13/05 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
+13/05 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+13/05 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+15/05 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
