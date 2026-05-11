@@ -1,28 +1,42 @@
 CALL SEMANAL
-Semana: 27/04/2026–01/05/2026
+Semana: 04/05/2026–08/05/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 1,19% na semana e fechou aos 187.318 pontos (no último dado da semana, 30/04/2026), vindo de 189.579 (na segunda-feira, 27/04/2026). No câmbio, o dólar (PTAX) subiu 0,37% e terminou em R$ 4,9880 (no último dado da semana, 30/04/2026), partindo de R$ 4,9694 (na segunda-feira, 27/04/2026). A divulgação do Boletim Focus (30/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,94% para 4,95%. para 2027, a mediana ficou em 4,05% (estável vs. 4,05%). Destaque na semana: Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela segunda vez seguida. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (29/04/2026)).
-No ouro, o metal caiu 2,29% na semana e encerrou em US$ 4560,73 (01/05/2026).
+No Brasil, o Ibovespa caiu 0,80% na semana e fechou aos 184.108 pontos (na sexta-feira, 08/05/2026), vindo de 185.600 (na segunda-feira, 04/05/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 4,8993 (na sexta-feira, 08/05/2026), partindo de R$ 4,9581 (na segunda-feira, 04/05/2026). A divulgação do Boletim Focus (08/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,98% (estável vs. 4,98%). para 2027, a mediana caiu de 4,03% para 4,01%. Destaque na semana: O Copom não deu pistas sobre a evolução dos juros e informou que está monitorando o conflito e os efeitos de um possível prolongamento sobre a inflação. O Copom voltou a cortar os juros na reunião de março, num cenário de queda da inflação. (Fonte: Agência Brasil (05/05/2026)).
+No ouro, o metal subiu 3,94% na semana e encerrou em US$ 4679,66 (08/05/2026). Destaque no exterior: O Brasil voltou a defender o encerramento da apuração aberta com base na Seção 301 da Lei de Comércio dos EUA. No procedimento, os EUA acusam o Brasil de concorrência desleal, mencionando o Pix, tarifas sobre etanol, desmatamento ilegal e proteção de propriedade intelectual. (Fonte: Agência Brasil (07/05/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 2,29% na semana e encerrou em US$ 4560,73 (01/05/2026).
-Sem notícias globais suficientes no recorte para compor um resumo macro.
+No ouro, o metal subiu 3,94% na semana e encerrou em US$ 4679,66 (08/05/2026).
+EXTERIOR E COMMODITIES
+- Agência Brasil (07/05/2026): O Brasil voltou a defender o encerramento da apuração aberta com base na Seção 301 da Lei de Comércio dos EUA. No procedimento, os EUA acusam o Brasil de concorrência desleal, mencionando o Pix, tarifas sobre etanol, desmatamento ilegal e proteção de propriedade intelectual.
+- Agência Brasil (04/05/2026): A Marinha da Guarda Revolucionária do Irã negou, nesta segunda-feira (4), informação divulgada pelos Estados Unidos (EUA) de que navios comerciais, com bandeira estadunidense, tenham passado pelo Estreito de Ormuz com ajuda de navios de guerra dos EUA.
+ATIVIDADE E EMPREGO
+- Agência Brasil (07/05/2026): De acordo com o Parlamento Europeu, a nova proibição visa sistemas que possam criar imagens, vídeos e sons de natureza pornográfica com crianças, ou representações das partes íntimas de uma pessoa identificável, ou imagens dessa pessoa envolvida em atividade sexual, sem o seu consentimento.
+- Agência Brasil (05/05/2026): Segundo a Cubadebate, a contribuição europeia surge em um contexto econômico particularmente complexo para Cuba, agravado na região oriental do país por uma sucessão de eventos como furacões, secas prolongadas, inundações e atividade sísmica recente.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 1,19% na semana e fechou aos 187.318 pontos (no último dado da semana, 30/04/2026), vindo de 189.579 (na segunda-feira, 27/04/2026). No câmbio, o dólar (PTAX) subiu 0,37% e terminou em R$ 4,9880 (no último dado da semana, 30/04/2026), partindo de R$ 4,9694 (na segunda-feira, 27/04/2026).
-No mercado doméstico, destaque para Dólar sobe a R$ 5 e bolsa cai em dia de tensão global — Agência Brasil - A Bolsa brasileira teve forte queda e atingiu o menor nível desde de março, ampliando a sequência negativa recente. Também chamou atenção: Dólar cai para R$ 4,95 e fecha no menor valor em dois anos — Agência Brasil - A bolsa subiu após seis quedas seguidas, em meio ao apetite global por risco que favoreceu países emergentes como o Brasil.
-A divulgação do Boletim Focus (30/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,94% para 4,95%. para 2027, a mediana ficou em 4,05% (estável vs. 4,05%).
-Além disso, na cobertura de inflação e juros, destaque para Copom decide Selic em meio a guerra e inflação acelerando — Agência Brasil - Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação. Também chamou atenção: Banco Central reduz juros básicos para ao ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+O Ibovespa caiu 0,80% na semana e fechou aos 184.108 pontos (na sexta-feira, 08/05/2026), vindo de 185.600 (na segunda-feira, 04/05/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 4,8993 (na sexta-feira, 08/05/2026), partindo de R$ 4,9581 (na segunda-feira, 04/05/2026).
+No mercado doméstico, destaque para Dólar sobe para R$ 4,92, e bolsa avança por segundo dia consecutivo — Agência Brasil - As ações da estatal são as mais negociadas no Ibovespa. Também chamou atenção: Bolsa cai mais de e atinge menor nível desde o fim de março — Agência Brasil - O recuo do petróleo no mercado internacional também pressionou papéis da Petrobras, com o maior peso na composição do Ibovespa, e de outras petrolíferas. Além disso, no câmbio, destaque para Dólar fecha abaixo de R$ 4,90 pela primeira vez em 28 meses — Agência Brasil - O mercado financeiro teve um dia de euforia nesta sexta-feira.
+A divulgação do Boletim Focus (08/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,98% (estável vs. 4,98%). para 2027, a mediana caiu de 4,03% para 4,01%.
+Além disso, na cobertura de inflação e juros, destaque para Copom adota cautela por tensões globais e expectativa da inflação — Agência Brasil - De acordo com o último Boletim Focus , a previsão do mercado financeiro. Também chamou atenção: Mercado eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
 INFLAÇÃO E JUROS
-- Agência Brasil (29/04/2026): Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela segunda vez seguida. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
-- Agência Brasil (29/04/2026): A Associação Paulista de Supermercados (APAS) também considera que o Banco Central poderia ter adotado uma redução mais significativa da taxa de juros. Segundo Queiroz, o atual patamar da Selic penaliza a atividade econômica.
+- Agência Brasil (05/05/2026): O Copom não deu pistas sobre a evolução dos juros e informou que está monitorando o conflito e os efeitos de um possível prolongamento sobre a inflação. O Copom voltou a cortar os juros na reunião de março, num cenário de queda da inflação.
+- Agência Brasil (05/05/2026): O programa funciona como uma linha de financiamento com juros reduzidos e condições especiais para quem precisa trocar ou modernizar a frota de veículos profissionais. O CMN regulamentou os juros cobrados pelos os fundos que fornecem recursos para o Move Brasil.
 ATIVIDADE E EMPREGO
-- Agência Brasil (01/05/2026): Mais do que colaborar para combater a sobrecarga de trabalho das mulheres, Márcia Lopes acredita que o fim da escala 6x1 é uma forma de melhorar a empregabilidade das mulheres e reduzir a desigualdade de gênero no mundo do trabalho.
-- Agência Brasil (30/04/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+- Agência Brasil (08/05/2026): Além de salários e bônus, entram na conta aposentadoria, pensão alimentícia, benefício social, bolsa de estudo, seguro-desemprego, aluguel e aplicações financeiras, por exemplo.
+- Agência Brasil (07/05/2026): Aprovado na Câmara, o PL que agora segue para análise do Senado cria um Fundo Garantidor da Atividade Mineral (FGAM) com recursos públicos da União, estimados em RS 2 bilhões, além de aportes de empresas privadas, o que poderia chegar, inicialmente, a R$ 5 bilhões, segundo estimativas.
 FISCAL E POLÍTICA
-- Agência Brasil (30/04/2026): A decisão preserva o acordo firmado entre governo e Congresso , apesar de a Corte ter considerado inconstitucional, por 8 votos a 2, a lei que prorrogava o benefício até 2027. O governo argumentou que a prorrogação aprovada em 2023 poderia causar perdas bilionárias de arrecadação sem compensação adequada.
-- Agência Brasil (30/04/2026): A tributação incide na emissão de nota fiscal de uma compra de bem ou de serviço de uma empresa, como no modelo atual. Hoje, o consumidor paga o valor total ao vendedor, que só posteriormente repassa o tributo ao governo.
+- Agência Brasil (06/05/2026): O governo prepara uma nova fase do programa Desenrola Brasil para pessoas adimplentes, mas que, apesar de manterem as contas em dia, sofrem com as altas taxas de juros do mercado. Então, é o momento de renegociar e pagar a dívida.
+- Agência Brasil (06/05/2026): O estado do Rio de Janeiro deu novo passo rumo a um modelo mais sustentável de pagamento da dívida com a União. Outra frente de trabalho é a avaliação dos ativos que poderão ser utilizados para o abatimento da dívida no momento da entrada no programa.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 11/05/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 11/05/2026 9:30 | China: China: CPI (inflação ao consumidor)
+- 11/05/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 12/05/2026 | Brasil: Índice Nacional de Preços ao Consumidor
+- 12/05/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
+- 13/05/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
+- 13/05/2026 | Brasil: Pesquisa Mensal de Comércio
+- 13/05/2026 13:00 | Europa: Europa: PIB (Eurostat)
+- 13/05/2026 13:00 | Europa: Europa: produção industrial (Eurostat)
+- 15/05/2026 | Brasil: Pesquisa Mensal de Serviços
