@@ -1,39 +1,28 @@
 CALL SEMANAL
-Semana: 20/04/2026–24/04/2026
+Semana: 27/04/2026–01/05/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 2,75% na semana e fechou aos 190.745 pontos (na sexta-feira, 24/04/2026), vindo de 196.132 (na segunda-feira, 20/04/2026). No câmbio, o dólar (PTAX) subiu 0,48% e terminou em R$ 5,0077 (na sexta-feira, 24/04/2026), partindo de R$ 4,9838 (na segunda-feira, 20/04/2026). A divulgação do Boletim Focus (24/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,88% para 4,94%. para 2027, a mediana subiu de 4,01% para 4,05%. Destaque na semana: A expectativa dos dirigentes do BRB é que, com a emissão de ações, o capital social do banco passe dos atuais R$ 2,344 bilhões para, no mínimo, R$ 2,88 bilhões. A negociação ainda precisa ser analisada pelo Banco Central (BC). (Fonte: Agência Brasil (22/04/2026)).
-No ouro, no último período disponível no CSV (22/04/2026–24/04/2026), o metal caiu 1,21% e encerrou em US$ 4658,7 (24/04/2026). Destaque no exterior: O Irã apreendeu dois navios no Estreito de Ormuz, ao reforçar seu controle sobre a hidrovia estratégica, depois que o presidente dos Estados Unidos (EUA), Donald Trump, anunciou que estava suspendendo os ataques por tempo indeterminado, sem sinal de retomada das negociações de paz. (Fonte: Agência Brasil (23/04/2026)).
+No Brasil, o Ibovespa caiu 1,19% na semana e fechou aos 187.318 pontos (no último dado da semana, 30/04/2026), vindo de 189.579 (na segunda-feira, 27/04/2026). No câmbio, o dólar (PTAX) subiu 0,37% e terminou em R$ 4,9880 (no último dado da semana, 30/04/2026), partindo de R$ 4,9694 (na segunda-feira, 27/04/2026). A divulgação do Boletim Focus (30/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,94% para 4,95%. para 2027, a mediana ficou em 4,05% (estável vs. 4,05%). Destaque na semana: Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela segunda vez seguida. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (29/04/2026)).
+No ouro, o metal caiu 2,29% na semana e encerrou em US$ 4560,73 (01/05/2026).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (22/04/2026–24/04/2026), o metal caiu 1,21% e encerrou em US$ 4658,7 (24/04/2026).
-EXTERIOR E COMMODITIES
-- Agência Brasil (23/04/2026): O Irã apreendeu dois navios no Estreito de Ormuz, ao reforçar seu controle sobre a hidrovia estratégica, depois que o presidente dos Estados Unidos (EUA), Donald Trump, anunciou que estava suspendendo os ataques por tempo indeterminado, sem sinal de retomada das negociações de paz.
-- Agência Brasil (24/04/2026): Trump recebeu o embaixador de Israel em Washington, Yechiel Leiter, e a embaixadora do Líbano nos EUA, Nada Moawad, no Salão Oval para uma segunda rodada de negociações facilitadas pelos EUA, um dia após ataques israelenses matarem pelo menos cinco pessoas, incluindo uma jornalista.
-ATIVIDADE E EMPREGO
-- Agência Brasil (22/04/2026): Embora o México tenha muitos incidentes de tiroteio devido à atividade dos cartéis, a violência em atrações turísticas é rara.
+No ouro, o metal caiu 2,29% na semana e encerrou em US$ 4560,73 (01/05/2026).
+Sem notícias globais suficientes no recorte para compor um resumo macro.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 2,75% na semana e fechou aos 190.745 pontos (na sexta-feira, 24/04/2026), vindo de 196.132 (na segunda-feira, 20/04/2026). No câmbio, o dólar (PTAX) subiu 0,48% e terminou em R$ 5,0077 (na sexta-feira, 24/04/2026), partindo de R$ 4,9838 (na segunda-feira, 20/04/2026).
-No mercado doméstico, destaque para Dólar volta a R$ 5, e bolsa cai com tensão no Oriente Médio — Agência Brasil - O ambiente de maior risco foi intensificado após ações militares e estratégicas envolvendo o Estreito de Ormuz, região vital. Também chamou atenção: Ibovespa cai e dólar fecha estável em dia de tensão externa — Agência Brasil - Investidores reagiram à realização de lucros (venda de ações. Além disso, no câmbio, destaque para Dólar fecha perto da estabilidade com EUA e Irã no foco das atenções — Agência Brasil - Nas idas e vindas de EUA e Irã, o dólar sustentava perdas firmes ante outras moedas fortes, como o euro e a libra, mas exibia no fim da tarde sinais mistos.
-A divulgação do Boletim Focus (24/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,88% para 4,94%. para 2027, a mediana subiu de 4,01% para 4,05%.
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
+O Ibovespa caiu 1,19% na semana e fechou aos 187.318 pontos (no último dado da semana, 30/04/2026), vindo de 189.579 (na segunda-feira, 27/04/2026). No câmbio, o dólar (PTAX) subiu 0,37% e terminou em R$ 4,9880 (no último dado da semana, 30/04/2026), partindo de R$ 4,9694 (na segunda-feira, 27/04/2026).
+No mercado doméstico, destaque para Dólar sobe a R$ 5 e bolsa cai em dia de tensão global — Agência Brasil - A Bolsa brasileira teve forte queda e atingiu o menor nível desde de março, ampliando a sequência negativa recente. Também chamou atenção: Dólar cai para R$ 4,95 e fecha no menor valor em dois anos — Agência Brasil - A bolsa subiu após seis quedas seguidas, em meio ao apetite global por risco que favoreceu países emergentes como o Brasil.
+A divulgação do Boletim Focus (30/04/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,94% para 4,95%. para 2027, a mediana ficou em 4,05% (estável vs. 4,05%).
+Além disso, na cobertura de inflação e juros, destaque para Copom decide Selic em meio a guerra e inflação acelerando — Agência Brasil - Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação. Também chamou atenção: Banco Central reduz juros básicos para ao ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
 INFLAÇÃO E JUROS
-- Agência Brasil (22/04/2026): A expectativa dos dirigentes do BRB é que, com a emissão de ações, o capital social do banco passe dos atuais R$ 2,344 bilhões para, no mínimo, R$ 2,88 bilhões. A negociação ainda precisa ser analisada pelo Banco Central (BC).
-- Agência Brasil (23/04/2026): Todos os dados foram deflacionados pelo Índice Nacional de Preços ao Consumidor Amplo (IPCA/IBGE) e abrangem todos os formatos de supermercados. A expectativa é que sejam pagos R$ 78,2 bilhões, com depósitos a partir de 24 de abril para cerca de 35,2 milhões de segurados.
+- Agência Brasil (29/04/2026): Apesar das tensões em torno da guerra no Oriente Médio, o Banco Central (BC) cortou os juros pela segunda vez seguida. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+- Agência Brasil (29/04/2026): A Associação Paulista de Supermercados (APAS) também considera que o Banco Central poderia ter adotado uma redução mais significativa da taxa de juros. Segundo Queiroz, o atual patamar da Selic penaliza a atividade econômica.
 ATIVIDADE E EMPREGO
-- Agência Brasil (24/04/2026): Após três meses seguidos de redução no déficit, com aumento no mês passado , o resultado negativo nas transações correntes somou US$ 64,274 bilhões nos 12 meses encerrados em março, o que corresponde a 2,71% do Produto Interno Bruto (PIB), indicador da soma dos bens e serviços produzidos no país.
-- Agência Brasil (22/04/2026): Segundo a entidade empresarial, a medida ajudou a conter importações, preservou mais de 100 mil empregos e movimentou a economia brasileira. Para a indústria, informou a CNI, o principal efeito é a proteção da produção nacional, com manutenção de empregos e geração de renda no país.
+- Agência Brasil (01/05/2026): Mais do que colaborar para combater a sobrecarga de trabalho das mulheres, Márcia Lopes acredita que o fim da escala 6x1 é uma forma de melhorar a empregabilidade das mulheres e reduzir a desigualdade de gênero no mundo do trabalho.
+- Agência Brasil (30/04/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
 FISCAL E POLÍTICA
-- Agência Brasil (23/04/2026): O governo federal enviou nesta quinta-feira (23) ao Congresso o Projeto de Lei Complementar 114 de 2026 , que cria um mecanismo para reduzir tributos sobre combustíveis caso haja aumento de arrecadação com receitas do petróleo.
-- Agência Brasil (23/04/2026): A linha de crédito tem regras específicas: Segundo o Ministério da Fazenda, esse modelo dá um fôlego financeiro às empresas, permitindo que enfrentem dificuldades no curto prazo antes de começar a quitar a dívida. Esses empréstimos não terão garantia do governo.
+- Agência Brasil (30/04/2026): A decisão preserva o acordo firmado entre governo e Congresso , apesar de a Corte ter considerado inconstitucional, por 8 votos a 2, a lei que prorrogava o benefício até 2027. O governo argumentou que a prorrogação aprovada em 2023 poderia causar perdas bilionárias de arrecadação sem compensação adequada.
+- Agência Brasil (30/04/2026): A tributação incide na emissão de nota fiscal de uma compra de bem ou de serviço de uma empresa, como no modelo atual. Hoje, o consumidor paga o valor total ao vendedor, que só posteriormente repassa o tributo ao governo.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 27/04/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 27/04/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
-- 28/04/2026 00:00 | Brasil: Brasil: Copom (reunião)
-- 29/04/2026 00:00 | Brasil: Brasil: Copom (reunião)
-- 29/04/2026 9:30 | China: China: receita do setor cultural (trimestral)
-- 29/04/2026 14:00 | EUA: EUA: FOMC (decisão de juros)
-- 30/04/2026 9:30 | China: China: PMI (atividade)
-- 30/04/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
+Sem eventos relevantes no calendário offline para a semana seguinte.
