@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-05-12T00:58:58
+Gerado em: 2026-05-12T10:55:44
 
 RESUMO (EXTRATIVO)
 
@@ -13,17 +13,16 @@ RESUMO (EXTRATIVO)
 - Revisamos a projeção de IPCA em 2026 para 5,2% (ante 4,5%), refletindo leituras de curto prazo mais pressionadas, sobretudo por combustíveis, e por uma inflação de alimentos mais elevada, em função dos efeitos do El Niño sobre produtos in natura e da redução da oferta de leite.
 - O balanço de riscos permanece altista e está associado, sobretudo, à elevação dos preços de fertilizantes, além da possibilidade de um El Niño mais intenso, fatores que tendem a pressionar os custos de produção agrícola e, consequentemente, a inflação de alimentos.
 - Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
-- As aberturas associadas a alimentação, combustível, farmácia, vestuário e serviços têm mostrado desempenho relativamente mais robusto, enquanto as categorias de bens duráveis e semiduráveis, tipicamente mais sensíveis ao crédito, exibem resultados mais fracos.
+- Nesse setor, o IDAT vinha sinalizando ritmo de crescimento mais acelerado que a pesquisa oficial, em parte refletindo o fato de alguns serviços de tecnologia (como IA e jogos) estarem sendo tratados na antiga classificação como bens de informática.
 
 ### Atividade e trabalho
 - (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 5 Informações Relevantes 1.
-- Conclusão Projetamos crescimento de 1,4% do consumo das famílias em 2026, apoiado pela perspectiva favorável para a renda, que tende a contrabalançar o ambiente de crédito menos favorável.
-- Assim, na ausência de deterioração adicional no mercado de crédito e/ou no mercado de trabalho, não vislumbramos viés negativo para a nossa projeção de crescimento do consumo neste ano.
 - Atividade econômica estável Os dados de atividade indicam um 1T um pouco mais forte na margem, mas ainda com crescimento interanual semelhante ao observado no 2º semestre do ano passado.
+- Nesse cenário, a revisão do preço do petróleo foi compensada pela revisão para baixo do PIB global.
+- do PIB, será crescente e de magnitudes ainda mais expressivas.
 
 ### Fiscal
 - A perda de fôlego do impulso fiscal deve ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
-- Em períodos de maior incerteza, os gastos das famílias tendem a desacelerar, seja por fatores domésticos, como a deterioração das contas públicas, seja por choques externos, como o ocorrido durante a pandemia.
 
 ### Câmbio e externo
 - 2 Revisamos a nossa projeção de déficit em conta corrente para US$ 69 bilhões em 2026 (de US$ 66 bilhões) e para US$ 77 bilhões para 2027 (de US$ 68 bilhões).

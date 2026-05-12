@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-05-12T00:58:58",
+  "gerado_em": "2026-05-12T10:55:44",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/e2357c16-e773-4d0e-941b-e702627b53fc/CenarioMacro-BRASIL_Abr26.pdf",
         "pdf_filename": "CenarioMacro-BRASIL_Abr26.pdf",
         "sha256": "7db8eb4120b0b572f7e9e5be46d69087d7474482db0fe41df9d5dbe03bd9f10f",
-        "extraido_em": "2026-05-11T16:07:49",
+        "extraido_em": "2026-05-12T10:55:41",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 15256,
         "texto_lines": 2,
@@ -30,31 +30,31 @@
     "macro_visao": {
       "ok": true,
       "meta": {
-        "titulo": "Por que o consumo descolou da renda?",
-        "periodo": "07/05/2026",
-        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/e7efa87c-5447-427e-bd93-5041cdccecc3/07052026_MACRO_VISAO_Cr%C3%A9dito_e_Ativ.pdf",
-        "pdf_filename": "07052026_MACRO_VISAO_Cr%C3%A9dito_e_Ativ.pdf",
-        "sha256": "d34d1f8c33f60dccb3ce688e5fdb73cf1884ab45f390710cc3464700cc78dd19",
-        "extraido_em": "2026-05-11T16:07:54",
+        "titulo": "IDAT-Atividade: Atualização",
+        "periodo": "11/05/2026",
+        "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/63491f0e-7fe7-4c28-89cc-f23cb86fd5ef/11052026_MACRO_VISAO_IDAT-Atividade_Atualizacao.pdf",
+        "pdf_filename": "11052026_MACRO_VISAO_IDAT-Atividade_Atualizacao.pdf",
+        "sha256": "55fb1d3daf33c986626e846c12e832fa8aff6dac6cd6aed8a8bb75a36d707991",
+        "extraido_em": "2026-05-12T10:55:44",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
-        "texto_chars": 24638,
+        "texto_chars": 11123,
         "texto_lines": 2,
         "resumo_sections": true,
-        "resumo_lines": 26,
+        "resumo_lines": 14,
         "extract": {
-          "extractor": "pymupdf",
+          "extractor": "pypdf",
           "pdf_pages": 10,
           "pages_with_text": 10,
-          "raw_chars": 25126,
-          "score": 18127,
-          "best_label": "pymupdf",
-          "reflow_chars": 24638,
+          "raw_chars": 11540,
+          "score": 9036,
+          "best_label": "pypdf",
+          "reflow_chars": 11123,
           "reflow_lines": 2
         }
       }
     }
   },
   "resumo_sections": true,
-  "resumo_lines": 35,
-  "combined_chars": 39854
+  "resumo_lines": 34,
+  "combined_chars": 26341
 }

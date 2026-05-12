@@ -1,34 +1,22 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: Por que o consumo descolou da renda? (07/05/2026)
-Extraído em: 2026-05-11T16:07:54
+Referência: IDAT-Atividade: Atualização (11/05/2026)
+Extraído em: 2026-05-12T10:55:44
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Além disso, as taxas de juros Core PF parecem ter atingido o pior momento e mesmo com a perspectiva a de um ciclo de afrouxamento monetário menor, a expectativa é de redução dos juros.
-- Ao excluir o cartão de crédito parcelado sem juros, cujo crescimento expressivo recente guarda relação com o aumento da bancarização e que opera, em muitos casos, como meio de pagamento, sem caracterizar endividamento efetivo, o CR se aproxima de 20%: patamar ainda elevado, porém marginalmente abaixo do pico observado em outubro de 2011 (20,1%).
-- 1 Renda Nacional Bruta Disponível das Famílias restrita (RNBDF) divulgada pelo Banco Central do Brasil (BCB).
-- Ao descontar juros e principal, podemos explicar boa parte do diferencial recente entre renda e consumo.
+- Refinamentos no IDAT Outros Setores (que engloba recortes que diferem das agregações do IBGE, mas possuem significado econômico relevante).
 
 ### Inflação
-- As aberturas associadas a alimentação, combustível, farmácia, vestuário e serviços têm mostrado desempenho relativamente mais robusto, enquanto as categorias de bens duráveis e semiduráveis, tipicamente mais sensíveis ao crédito, exibem resultados mais fracos.
-- Em conjunto, esses fatores ajudam a sustentar a capacidade de consumo e o serviço da dívida das famílias, mesmo em um ambiente de crédito mais restritivo.
-- Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
-- 4 Bens sensíveis ao crédito: móveis e eletrodomésticos, veículos, motos, partes e peças, material de construção, equip.
+- Nesse setor, o IDAT vinha sinalizando ritmo de crescimento mais acelerado que a pesquisa oficial, em parte refletindo o fato de alguns serviços de tecnologia (como IA e jogos) estarem sendo tratados na antiga classificação como bens de informática.
+- Ao acessar este material, você declara e co nfirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
 
 ### Atividade e trabalho
-- Conclusão Projetamos crescimento de 1,4% do consumo das famílias em 2026, apoiado pela perspectiva favorável para a renda, que tende a contrabalançar o ambiente de crédito menos favorável.
-- Assim, na ausência de deterioração adicional no mercado de crédito e/ou no mercado de trabalho, não vislumbramos viés negativo para a nossa projeção de crescimento do consumo neste ano.
-- Como reação à política monetária, as condições financeiras se tornaram um freio adicional ao crescimento do consumo em 2025: a desaceleração das concessões para pessoas físicas e o aumento do comprometimento de renda (CR) pressionaram os gastos.
-- Uma correlação simples indica que, em média, a elasticidade do crescimento do consumo ao crescimento da renda é de cerca de 70%.
-
-### Fiscal
-- Em períodos de maior incerteza, os gastos das famílias tendem a desacelerar, seja por fatores domésticos, como a deterioração das contas públicas, seja por choques externos, como o ocorrido durante a pandemia.
+- Mais especificamente, o tratamento individualizado de empresas no varejo realocou empresas de Outros Artigos de Uso Pessoal e Doméstico e Livros/Papelaria para Móveis e Eletro.
+- Além disso, trouxe para o setor de Hipermercados negócios que ficam numa zona cinzenta entre atacado e varejo, têm CNAE ligada a varejo, mas, como possuíam MCC de clube de atacado, ficavam de fora do setor.
 
 ### Outros
-- Macro Visão 7 de maio de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
-- Em 2023, a taxa voltou a subir de forma mais intensa, permanecendo próxima de 5,0% ao longo dos últimos dois anos, acima da média histórica de 3%.
-- 2 Core PF: Crédito consignado, empréstimo pessoal não consignado e veículos.
-- 3 As variações bruscas vistas em fevereiro e março se devem ao efeito do feriado móvel do carnaval na comparação interanual: o carnaval ocorreu em março de 2025 e em fevereiro de 2026.
+- Macro Visão 11 de maio de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
 
-Fonte (download): Itaú BBA (2026-05-11)
+Fonte (download): Itaú BBA (2026-05-12)
