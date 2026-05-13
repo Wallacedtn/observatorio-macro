@@ -44,8 +44,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-13,brasil,dados_curto_prazo_br,ibov_var_dia,-0.8614197208494323,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-05-13,brasil,dados_curto_prazo_br,ibov_var_mes,-2.8329741379310325,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-13,brasil,dados_curto_prazo_br,ibov_var_ano,12.335320389438076,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-13,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.919,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-13,brasil,dados_curto_prazo_br,di_2_anos_delta,0.004000000000001336,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-13,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.985,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-13,brasil,dados_curto_prazo_br,di_2_anos_delta,0.07000000000000028,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-13,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.8,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-13,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.019999999999999574,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-13,brasil,dados_curto_prazo_br,pre_2_anos,13.7728,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
