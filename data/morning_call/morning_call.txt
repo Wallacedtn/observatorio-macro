@@ -1,22 +1,22 @@
-Principais Notícias desta Terça-feira
-12 de maio de 2026
+Principais Notícias desta Quarta-feira
+13 de maio de 2026
 BRASIL
 O Ibovespa caiu 1,19% e fechou aos 181.909 pontos (11/05/2026). O dólar (PTAX) caiu 0,05%, cotado a R$ 4,8967 (11/05/2026).
-Na curva de juros, DI1V27 em 13,91% (+0,06 p.p. no dia); DI1X29 em 13,82% (+0,10 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,71% e 5 anos em 13,97% (base 11/05/2026).
+Na curva de juros, DI1V27 em 13,93% (+0,01 p.p. no dia); DI1X29 em 13,82% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,77% e 5 anos em 14,01% (base 12/05/2026).
 No Boletim Focus (08/05/2026), a mediana apontou IPCA 2026 em 4,93% (vs 4,93% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta quarta-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
@@ -35,8 +35,6 @@ Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento d
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,95%, os de 5 anos em 4,07%, os de 10 anos em 4,42% e os de 30 anos em 4,98%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-12/05 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
-12/05 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
 13/05 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
 13/05 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
 13/05 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
@@ -47,3 +45,5 @@ AGENDA (PRÓXIMOS DIAS)
 18/05 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 18/05 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 18/05 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+18/05 [CN] China: produção de energia (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+18/05 [CN] China: produção industrial (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
