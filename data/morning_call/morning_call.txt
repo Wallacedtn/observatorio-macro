@@ -2,22 +2,28 @@ Principais Notícias desta Quinta-feira
 14 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,86% e fechou aos 180.342 pontos (12/05/2026). O dólar (PTAX) subiu 0,01%, cotado a R$ 4,8971 (12/05/2026).
-Na curva de juros, DI1V27 em 14,12% (-0,01 p.p. no dia); DI1X29 em 14,10% (+0,30 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,03% e 5 anos em 14,31% (base 13/05/2026).
+Na curva de juros, DI1V27 em 14,01% (-0,12 p.p. no dia); DI1X29 em 14,03% (+0,22 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,03% e 5 anos em 14,31% (base 13/05/2026).
 No Boletim Focus (08/05/2026), a mediana apontou IPCA 2026 em 4,93% (vs 4,93% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 0,98%, a 62654,05 pontos, enquanto o sul-coreano Kospi caiu 0,01%, a 7843,42 pontos.
+As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
-BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
-Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
-Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
+BOLSAS NA EUROPA OPERAM ESTÁVEIS
+Os mercados europeus operam estáveis na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): +0,00% (a 60,74)
+DAX (Alemanha): +0,80%
+FTSE 100 (Reino Unido): -0,13%
+CAC 40 (França): +0,29%
+FTSE MIB (Itália): +0,27%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta quinta-feira, antes da abertura do mercado à vista.
-Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+Veja o desempenho dos mercados futuros:
+Dow Jones Futuro: +0,16%
+S&P 500 Futuro: +0,02%
+Nasdaq Futuro: -0,10%
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
@@ -26,12 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Ouro, -0,46%, a US$ 4667,28 por onça
 Petróleo em alta
 Petróleo WTI, +2,72%, a US$ 101,56 o barril
 Petróleo Brent, +2,54%, a US$ 106,11 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
-Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+O euro era negociado a 1,1672 dólar(es), a libra a 1,3476 dólar(es), o iene a 157,34 ienes por dólar e o yuan a 6,7817 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,00%, os de 5 anos em 4,12%, os de 10 anos em 4,46% e os de 30 anos em 5,03%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
