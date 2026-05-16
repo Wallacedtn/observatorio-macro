@@ -8,8 +8,8 @@
     "Ouro"
   ],
   "missing_required_count": 4,
-  "missing_optional_count": 26,
-  "gerado_em": "2026-05-16T11:23:20",
+  "missing_optional_count": 27,
+  "gerado_em": "2026-05-16T13:59:08",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
