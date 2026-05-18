@@ -1,49 +1,38 @@
-Principais Notícias desta Domingo
-17 de maio de 2026
+Principais Notícias desta Segunda-feira
+18 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,86% e fechou aos 180.342 pontos (12/05/2026). O dólar (PTAX) subiu 0,01%, cotado a R$ 4,8971 (12/05/2026).
 Na curva de juros, DI1V27 em 14,20% (+0,00 p.p. no dia); DI1X29 em 14,16% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,11% e 5 anos em 14,44% (base 15/05/2026).
 No Boletim Focus (08/05/2026), a mediana apontou IPCA 2026 em 4,93% (vs 4,93% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta domingo, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 16/06/2026.
+No radar, a próxima reunião do Copom está marcada para 17/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Petróleo em alta
-Petróleo WTI, +2,72%, a US$ 101,56 o barril
-Petróleo Brent, +2,54%, a US$ 106,11 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,02%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,00%, os de 5 anos em 4,13%, os de 10 anos em 4,47% e os de 30 anos em 5,02%.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-18/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-18/05 [BR] Brasil: IBC-Br (atividade) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-18/05 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] China: produção de energia (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] China: produção industrial (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] China: vendas no varejo (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-18/05 [CN] Monthly Report on Sales Price Index of Commercial Residential Buildings (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-19/05 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-20/05 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-20/05 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+Sem agenda consolidada no CSV offline no momento.
