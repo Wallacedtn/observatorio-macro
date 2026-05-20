@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 20 de maio de 2026
 BRASIL
 O Ibovespa caiu 1,52% e fechou aos 174.279 pontos (19/05/2026). O dólar (PTAX) subiu 0,57%, cotado a R$ 5,0372 (19/05/2026).
-Na curva de juros, DI1V27 em 14,10% (-0,01 p.p. no dia); DI1X29 em 14,22% (+0,08 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,06% e 5 anos em 14,50% (base 19/05/2026).
+Na curva de juros, DI1V27 em 14,01% (-0,10 p.p. no dia); DI1X29 em 14,22% (+0,08 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,06% e 5 anos em 14,50% (base 19/05/2026).
 No Boletim Focus (15/05/2026), a mediana apontou IPCA 2026 em 4,98% (vs 4,95% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam em baixa nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -38,7 +38,7 @@ Petróleo WTI, +2,72%, a US$ 101,56 o barril
 Petróleo Brent, +2,54%, a US$ 106,11 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,52%.
-O euro era negociado a 1,1584 dólar(es), a libra a 1,3375 dólar(es), o iene a 158,82 ienes por dólar e o yuan a 6,8039 yuans por dólar.
+O euro era negociado a 1,1583 dólar(es), a libra a 1,3375 dólar(es), o iene a 158,78 ienes por dólar e o yuan a 6,8039 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,07%, os de 5 anos em 4,27%, os de 10 anos em 4,61% e os de 30 anos em 5,14%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
