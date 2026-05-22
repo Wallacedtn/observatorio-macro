@@ -1,22 +1,26 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: IDAT-Atividade: Atualização (11/05/2026)
-Extraído em: 2026-05-22T09:21:13
+Referência: O repasse da alta do petróleo para a inflação (22/05/2026)
+Extraído em: 2026-05-22T12:08:37
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Refinamentos no IDAT Outros Setores (que engloba recortes que diferem das agregações do IBGE, mas possuem significado econômico relevante).
+- Esse quadro reforça um balanço de riscos altista para a inflação e tende a exigir maior cautela do Banco Central no ciclo de cortes à frente.
+- Macro Visão 22 de maio de 2026 Mapeando o repasse da alta do petróleo para inflação O aumento do preço do petróleo afeta a inflação por canais diretos, via combustíveis e energia, e indiretos, via custos intermediários de produção e de transporte.
+- Na Especificação 1, um choque de 10% no petróleo implica alta de cerca de 40 p.b.
 
 ### Inflação
-- Nesse setor, o IDAT vinha sinalizando ritmo de crescimento mais acelerado que a pesquisa oficial, em parte refletindo o fato de alguns serviços de tecnologia (como IA e jogos) estarem sendo tratados na antiga classificação como bens de informática.
-- Ao acessar este material, você declara e co nfirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
+- 1 Assim como no Box do RTI, testamos se o grau de ancoragem das expectativas de inflação também impacta o repasse do choque de petróleo, mas não houve significância estatística.
+- Peso indireto de derivados no IPCA Fonte:Itaú Nesse exercício, um choque de 10% no petróleo pode elevar a inflação de preços livres em aproximadamente 70 p.b.
+- As leituras recentes dos IGPs sugerem que o choque de petróleo já está pressionando itens industriais, em especial bens de consumo final, ou seja, componentes mais conectados ao IPCA.
+- no IPCA cheio, enquanto a abordagem via TRU aponta um potencial máximo maior, de aproximadamente 70 p.b.
 
 ### Atividade e trabalho
-- Mais especificamente, o tratamento individualizado de empresas no varejo realocou empresas de Outros Artigos de Uso Pessoal e Doméstico e Livros/Papelaria para Móveis e Eletro.
-- Além disso, trouxe para o setor de Hipermercados negócios que ficam numa zona cinzenta entre atacado e varejo, têm CNAE ligada a varejo, mas, como possuíam MCC de clube de atacado, ficavam de fora do setor.
+- O canal indireto reflete os custos ao longo das cadeias produtivas: transporte, logística, energia, embalagens e insumos industriais.
 
 ### Outros
-- Macro Visão 11 de maio de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- A decomposição sugere que aproximadamente um terço desse efeito vem do diesel (cerca de 20 p.b.), em linha com o canal de fretes e transporte, enquanto os demais derivados respondem pela maior parte do impacto (cerca de 50 p.b.), refletindo a difusão por múltiplos insumos ao longo das cadeias.
+- Frente nosso cenário pré-conflito no Oriente Médio, há um impacto de 110 p.b.
 - Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
 
 Fonte (download): Itaú BBA (2026-05-22)

@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-05-22T09:21:13
+Gerado em: 2026-05-22T12:08:37
 
 RESUMO (EXTRATIVO)
 
@@ -11,9 +11,9 @@ RESUMO (EXTRATIVO)
 
 ### Inflação
 - Revisamos a projeção de IPCA em 2026 para 5,2% (ante 4,5%), refletindo leituras de curto prazo mais pressionadas, sobretudo por combustíveis, e por uma inflação de alimentos mais elevada, em função dos efeitos do El Niño sobre produtos in natura e da redução da oferta de leite.
-- O balanço de riscos permanece altista e está associado, sobretudo, à elevação dos preços de fertilizantes, além da possibilidade de um El Niño mais intenso, fatores que tendem a pressionar os custos de produção agrícola e, consequentemente, a inflação de alimentos.
-- Ao acessar este material, você declara e confirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
-- Nesse setor, o IDAT vinha sinalizando ritmo de crescimento mais acelerado que a pesquisa oficial, em parte refletindo o fato de alguns serviços de tecnologia (como IA e jogos) estarem sendo tratados na antiga classificação como bens de informática.
+- 1 Assim como no Box do RTI, testamos se o grau de ancoragem das expectativas de inflação também impacta o repasse do choque de petróleo, mas não houve significância estatística.
+- Peso indireto de derivados no IPCA Fonte:Itaú Nesse exercício, um choque de 10% no petróleo pode elevar a inflação de preços livres em aproximadamente 70 p.b.
+- As leituras recentes dos IGPs sugerem que o choque de petróleo já está pressionando itens industriais, em especial bens de consumo final, ou seja, componentes mais conectados ao IPCA.
 
 ### Atividade e trabalho
 - (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 5 Informações Relevantes 1.

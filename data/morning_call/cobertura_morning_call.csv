@@ -24,11 +24,11 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-22,mundo,mercados_globais.csv:wti_var_pct,var_wti,2.9911001009266918,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
 2026-05-22,mundo,mercados_globais.csv:brent_usd,preco_brent,116.73,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-05-22,mundo,mercados_globais.csv:brent_var_pct,var_brent,2.430677430677441,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-05-22,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4507.64,False,True,True,Ouro,Aparece se preço+var existirem
-2026-05-22,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,-0.7844552834075702,False,True,True,Ouro,Aparece se preço+var existirem
+2026-05-22,mundo,mercados_globais.csv:ouro_usd,preco_ouro,4492.33,False,True,True,Ouro,Aparece se preço+var existirem
+2026-05-22,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,-1.121436495219308,False,True,True,Ouro,Aparece se preço+var existirem
 2026-05-22,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,107.5772727272727,False,True,True,Minério de ferro,Aparece se preço+var existirem
 2026-05-22,mundo,mercados_globais.csv:minerio_ferro_var_pct,var_minerio_singapura,6.549074161613122,False,True,True,Minério de ferro,Aparece se preço+var existirem
-2026-05-22,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.15935,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
+2026-05-22,mundo,mercados_globais.csv:eurusd,nivel_eur_usd,1.15884,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-22,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,1.34139,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-22,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,158.959,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-05-22,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,6.79555,False,True,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
@@ -44,8 +44,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-05-22,brasil,dados_curto_prazo_br,ibov_var_dia,1.7655598207471979,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-05-22,brasil,dados_curto_prazo_br,ibov_var_mes,-4.441810344827591,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-22,brasil,dados_curto_prazo_br,ibov_var_ano,10.47533621113872,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-22,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.874,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-05-22,brasil,dados_curto_prazo_br,di_2_anos_delta,0.009000000000000341,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-22,brasil,dados_curto_prazo_br,di_2_anos_taxa,13.95,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-05-22,brasil,dados_curto_prazo_br,di_2_anos_delta,0.08499999999999908,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-22,brasil,dados_curto_prazo_br,di_5_anos_taxa,13.942,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-22,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.05299999999999905,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-05-22,brasil,dados_curto_prazo_br,pre_2_anos,13.7905,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
