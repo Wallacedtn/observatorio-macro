@@ -1,50 +1,38 @@
-Principais Notícias desta Quinta-feira
-21 de maio de 2026
+Principais Notícias desta Sexta-feira
+22 de maio de 2026
 BRASIL
 O Ibovespa subiu 1,77% e fechou aos 177.356 pontos (20/05/2026). O dólar (PTAX) caiu 0,15%, cotado a R$ 5,0295 (20/05/2026).
-Na curva de juros, DI1V27 em 13,87% (-0,07 p.p. no dia); DI1X29 em 13,99% (-0,23 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,85% e 5 anos em 14,29% (base 20/05/2026).
+Na curva de juros, DI1V27 em 13,88% (+0,01 p.p. no dia); DI1X29 em 13,94% (-0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,79% e 5 anos em 14,23% (base 21/05/2026).
 No Boletim Focus (15/05/2026), a mediana apontou IPCA 2026 em 4,98% (vs 4,95% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,85%, a 60310,77 pontos, enquanto o sul-coreano Kospi subiu 3,85%, a 7486,37 pontos.
-Em Hong Kong, o Hang Seng caiu 1,19%, a 25344,91 pontos, e em Taiwan o Taiex subiu 2,45%, a 41001,46 pontos.
-Na China continental, o Xangai Composto caiu 2,11%, a 4074,22 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 1,26%, a 8826,70 pontos.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,13% (a 61,23)
-DAX (Alemanha): -0,81%
-FTSE 100 (Reino Unido): -0,73%
-CAC 40 (França): -0,73%
-FTSE MIB (Itália): -0,85%
+Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,62%
-S&P 500 Futuro: -0,59%
-Nasdaq Futuro: -0,93%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
-No radar, a próxima reunião do Copom está marcada para 16/06/2026.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
+No radar, a próxima reunião do Copom está marcada para 17/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -1,18%, a US$ 4490,17 por onça
-Petróleo em alta
-Petróleo WTI, +2,99%, a US$ 112,25 o barril
-Petróleo Brent, +2,43%, a US$ 116,73 o barril
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,52%.
-O euro era negociado a 1,1576 dólar(es), a libra a 1,3393 dólar(es), o iene a 158,82 ienes por dólar e o yuan a 6,7964 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,13%, os de 5 anos em 4,32%, os de 10 anos em 4,67% e os de 30 anos em 5,18%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-21/05 [BR] Brasil: Boletim Regional (BCB) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-21/05 [EU] Europa: balanço de pagamentos / conta corrente (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-25/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-27/05 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-27/05 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-28/05 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
+Sem agenda consolidada no CSV offline no momento.
