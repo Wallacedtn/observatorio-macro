@@ -42,7 +42,6 @@ O euro era negociado a 1,1588 dólar(es), a libra a 1,3414 dólar(es), o iene a 
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,08%, os de 5 anos em 4,25%, os de 10 anos em 4,57% e os de 30 anos em 5,10%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-25/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/05 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/05 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 28/05 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
