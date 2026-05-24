@@ -1,17 +1,17 @@
-Principais Notícias desta Sábado
-23 de maio de 2026
+Principais Notícias desta Domingo
+24 de maio de 2026
 BRASIL
 O Ibovespa subiu 0,17% e fechou aos 177.650 pontos (21/05/2026). O dólar (PTAX) caiu 0,45%, cotado a R$ 5,0071 (21/05/2026).
-Na curva de juros, DI1V27 em 13,91% (+0,00 p.p. no dia); DI1X29 em 13,93% (-0,02 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,81% e 5 anos em 14,18% (base 22/05/2026).
+Na curva de juros, DI1V27 em 13,91% (+0,00 p.p. no dia); DI1X29 em 13,93% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,81% e 5 anos em 14,18% (base 22/05/2026).
 No Boletim Focus (15/05/2026), a mediana apontou IPCA 2026 em 4,98% (vs 4,95% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta sábado, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
 O índice japonês Nikkei subiu 0,26%, a 61842,56 pontos, enquanto o sul-coreano Kospi caiu 0,45%, a 7780,13 pontos.
 Em Hong Kong, o Hang Seng subiu 0,00%, a 25386,52 pontos, e em Taiwan o Taiex subiu 0,19%, a 41447,92 pontos.
 Na China continental, o Xangai Composto caiu 0,23%, a 4067,75 pontos.
 Na Oceania, o All Ordinaries, de Sydney, subiu 0,24%, a 8861,60 pontos.
 BOLSAS NA EUROPA OPERAM EM ALTA
-Os mercados europeus operam em alta na manhã desta sábado, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam em alta na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,40% (a 62,58)
 DAX (Alemanha): +0,28%
 FTSE 100 (Reino Unido): -0,08%
@@ -19,7 +19,7 @@ CAC 40 (França): +0,12%
 FTSE MIB (Itália): +0,25%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta sábado, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta domingo, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: +0,05%
 S&P 500 Futuro: +0,03%
@@ -47,3 +47,4 @@ AGENDA (PRÓXIMOS DIAS)
 27/05 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 28/05 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
 29/05 [BR] Sistema de Contas Nacionais Trimestrais (https://www.ibge.gov.br/estatisticas/economicas/industria/9300-contas-nacionais-trimestrais.html)
+31/05 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
