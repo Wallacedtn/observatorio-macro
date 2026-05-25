@@ -1,41 +1,33 @@
 CALL SEMANAL
-Semana: 11/05/2026–15/05/2026
+Semana: 18/05/2026–22/05/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 2,54% na semana e fechou aos 177.284 pontos (na sexta-feira, 15/05/2026), vindo de 181.909 (na segunda-feira, 11/05/2026). No câmbio, o dólar (PTAX) subiu 3,43% e terminou em R$ 5,0648 (na sexta-feira, 15/05/2026), partindo de R$ 4,8967 (na segunda-feira, 11/05/2026). A divulgação do Boletim Focus (15/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,93% para 5,00%. para 2027, a mediana ficou em 4,04% (estável vs. 4,04%). Destaque na semana: A nova fase da iniciativa terá duração de 90 dias e prevê descontos de até 90%, juros reduzidos e a possibilidade de uso do FGTS para abatimento de débitos. (Fonte: Agência Brasil (15/05/2026)).
-No ouro, no último período disponível no CSV (11/05/2026–11/05/2026), o metal andou de lado 0,00% e encerrou em US$ 4648,2 (11/05/2026). Destaque no exterior: Teerã queria que o bloco de economias emergentes condenasse a guerra de Estados Unidos (EUA) e Israel contra o Irã e acusou os Emirados Árabes Unidos, aliados dos EUA, de envolvimento direto em operações militares contra o país. (Fonte: Agência Brasil (15/05/2026)).
+No Brasil, o Ibovespa caiu 0,43% na semana e fechou aos 176.210 pontos (na sexta-feira, 22/05/2026), vindo de 176.976 (na segunda-feira, 18/05/2026). No câmbio, o dólar (PTAX) andou de lado 0,09% e terminou em R$ 5,0134 (na sexta-feira, 22/05/2026), partindo de R$ 5,0087 (na segunda-feira, 18/05/2026). A divulgação do Boletim Focus (22/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,03% para 5,12%. para 2027, a mediana subiu de 4,05% para 4,09%. Destaque na semana: A expectativa do mercado financeiro para inflação e juros subiu na comparação com a semana passada. (Fonte: Agência Brasil (18/05/2026)).
+No ouro, no último período disponível no CSV (20/05/2026–22/05/2026), o metal subiu 0,86% e encerrou em US$ 4492,33 (22/05/2026). Destaque no exterior: O Irã exigiu indenização por danos de guerra, o fim do bloqueio dos EUA aos portos iranianos e o fim dos combates em todas as frentes, inclusive no Líbano, onde Israel está lutando contra a milícia Hezbollah, apoiada pelo Irã. (Fonte: Agência Brasil (18/05/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (11/05/2026–11/05/2026), o metal andou de lado 0,00% e encerrou em US$ 4648,2 (11/05/2026).
+No ouro, no último período disponível no CSV (20/05/2026–22/05/2026), o metal subiu 0,86% e encerrou em US$ 4492,33 (22/05/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (15/05/2026): Teerã queria que o bloco de economias emergentes condenasse a guerra de Estados Unidos (EUA) e Israel contra o Irã e acusou os Emirados Árabes Unidos, aliados dos EUA, de envolvimento direto em operações militares contra o país.
-- Agência Brasil (13/05/2026): Vista por Washington como ameaça à liderança econômica e tecnológica que os EUA tentam preservar no mundo, a China foi alvo prioritário da guerra tarifária iniciada por Trump logo no início do 2ª mandato, em abril de 2025.
-INFLAÇÃO E JUROS
-- Agência Brasil (12/05/2026): A mudança climática provocou incêndios recordes na África, na Ásia e em outros lugares neste ano, com a expectativa de que as condições piorem com a aproximação do verão no hemisfério norte e o início dos padrões climáticos do El Niño, alertaram os cientistas nesta terça-feira (12).
+- Agência Brasil (18/05/2026): O Irã exigiu indenização por danos de guerra, o fim do bloqueio dos EUA aos portos iranianos e o fim dos combates em todas as frentes, inclusive no Líbano, onde Israel está lutando contra a milícia Hezbollah, apoiada pelo Irã.
+- Agência Brasil (20/05/2026): O secretário de Estado dos Estados Unidos (EUA), Marco Rubio, ofereceu-se para criar novo relacionamento entre EUA e Cuba, nesta quarta-feira (20), em mensagem de vídeo ao povo cubano.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 2,54% na semana e fechou aos 177.284 pontos (na sexta-feira, 15/05/2026), vindo de 181.909 (na segunda-feira, 11/05/2026). No câmbio, o dólar (PTAX) subiu 3,43% e terminou em R$ 5,0648 (na sexta-feira, 15/05/2026), partindo de R$ 4,8967 (na segunda-feira, 11/05/2026).
-No mercado doméstico, destaque para Dólar supera R$ 5 e bolsa cai quase em dia de turbulência — Agência Brasil - O mercado financeiro brasileiro teve um dia de forte turbulência nesta quarta-feira. Também chamou atenção: Bolsa cai , e dólar fecha estável com tensão no Oriente Médio — Agência Brasil - O índice foi pressionado principalmente por ações sensíveis aos juros, diante do temor de que a alta do petróleo possa dificultar cortes na taxa Selic. Além disso, no câmbio, destaque para Dólar cai para R$ 4,98, e bolsa sobe em dia de alívio — Agência Brasil - O mercado financeiro operou em recuperação parcial após a instabilidade na véspera. Também chamou atenção: Com queda do dólar, comércio cresce em março e amplia recorde — Agência Brasil - “As empresas aproveitam para compor estoque com a redução do dólar e, depois, em momentos oportunos, fazem promoções.
-A divulgação do Boletim Focus (15/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,93% para 5,00%. para 2027, a mediana ficou em 4,04% (estável vs. 4,04%).
-Além disso, na cobertura de inflação e juros, destaque para Inflação usada para corrigir salários acumula em 12 meses — Agência Brasil - Já o IPCA, mede o índice para lares com renda de um a 40 salários mínimos. Também chamou atenção: Inflação desacelera e fecha abril em , pressionada por alimentos — Agência Brasil - Como o IPCA é um índice nacional, esses aumentos locais influenciam a inflação média do país, de acordo com o peso de cada localidade.
+O Ibovespa caiu 0,43% na semana e fechou aos 176.210 pontos (na sexta-feira, 22/05/2026), vindo de 176.976 (na segunda-feira, 18/05/2026). No câmbio, o dólar (PTAX) andou de lado 0,09% e terminou em R$ 5,0134 (na sexta-feira, 22/05/2026), partindo de R$ 5,0087 (na segunda-feira, 18/05/2026).
+No mercado doméstico, destaque para Dólar cai para R$ 5 e bolsa sobe com alívio no Oriente Médio — Agência Brasil - O desempenho positivo ocorreu mesmo com a forte queda das ações da Petrobras, com maior peso no Ibovespa. Também chamou atenção: Bolsa atinge menor nível desde janeiro com exterior e tensão política — Agência Brasil - O mercado brasileiro também foi impactado pela saída de investidores estrangeiros da Bolsa.
+A divulgação do Boletim Focus (22/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,03% para 5,12%. para 2027, a mediana subiu de 4,05% para 4,09%.
+Além disso, na cobertura de inflação e juros, destaque para Fazenda eleva para estimativa de inflação com guerra e petróleo — Agência Brasil - Segundo o boletim Focus, pesquisa semanal com instituições financeiras divulgada pelo Banco Central, os analistas projetam inflação de 4,92% neste ano. Também chamou atenção: Inflação tem alta para famílias de baixa renda em abril, diz Ipea — Agência Brasil - A inflação aumentou no último mês para as famílias com renda de até R$ 2.299,82, considerada a faixa mais baixa de renda.
 INFLAÇÃO E JUROS
-- Agência Brasil (15/05/2026): A nova fase da iniciativa terá duração de 90 dias e prevê descontos de até 90%, juros reduzidos e a possibilidade de uso do FGTS para abatimento de débitos.
-- Agência Brasil (12/05/2026): Economistas ouvidos pela Agência Brasil descartam a tese mais consolidada no jornalismo econômico de que os gastos públicos são o vilão da economia e os responsáveis, necessariamente, pela elevação dos juros e da dívida pública do Brasil.
+- Agência Brasil (18/05/2026): A expectativa do mercado financeiro para inflação e juros subiu na comparação com a semana passada.
+- Agência Brasil (20/05/2026): Nota do instituto afirma que os reajustes mais fortes dos preços da energia elétrica (0,72%) e dos produtos farmacêuticos (1,8%) em abril foram as maiores responsáveis pela aceleração inflacionária que repercutiu nas famílias de renda muito baixa.
 ATIVIDADE E EMPREGO
-- Agência Brasil (13/05/2026): Em nota, o Instituto para Desenvolvimento do Varejo (IDV) informou que a revogação amplia a desigualdade tributária entre produtos nacionais e importados.
-- Agência Brasil (14/05/2026): A revelação faz parte da Pesquisa Nacional por Amostra de Domicílios (Pnad) Contínua Trimestral, divulgada nesta quinta-feira (14) pelo Instituto Brasileiro de Geografia e Estatística (IBGE). A Pnad revela que pretos e pardos também ficam em desvantagem em relação aos brancos na formalidade do emprego.
+- Agência Brasil (22/05/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
+- Agência Brasil (18/05/2026): A atividade econômica brasileira caiu em março , primeiro mês da guerra no Irã, segundo dados do Banco Central (BC) divulgados nesta segunda-feira (18). O IBC-Br, índice que acompanha a economia mês a mês, apontou recuo de 0,7% em relação a fevereiro.
 FISCAL E POLÍTICA
-- Agência Brasil (11/05/2026): Durigan informou que o governo também prepara a ampliação do programa para estudantes inadimplentes do Fundo de Financiamento Estudantil (Fies). A proposta do governo é que os bancos concedam um novo empréstimo para quitar a dívida antiga, com desconto e juros menores.
-- Agência Brasil (11/05/2026): Neste primeiro momento, o Tesouro Reserva estará disponível apenas para os cerca de 80 milhões de correntistas do Banco do Brasil. O Tesouro Nacional informou que negocia a entrada de outras instituições financeiras na nova plataforma.
+- Agência Brasil (20/05/2026): O programa será destinado a três grupos: Para ter acesso ao financiamento, os trabalhadores precisarão cumprir critérios definidos pelo governo federal. O prazo máximo de pagamento será de até 72 meses (seis anos), com possibilidade de até seis meses de carência para começar a pagar o principal da dívida.
+- Agência Brasil (22/05/2026): O valor consta do Relatório Bimestral de Avaliação de Receitas e Despesas, documento enviado ao Congresso a cada dois meses que orienta a execução do Orçamento.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 18/05/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 18/05/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
-- 18/05/2026 10:00 | China: China: atividade (desempenho econômico)
-- 18/05/2026 10:00 | China: China: investimento em ativos fixos
-- 18/05/2026 10:00 | China: China: investimento imobiliário
-- 18/05/2026 10:00 | China: China: produção de energia
-- 18/05/2026 10:00 | China: China: produção industrial
-- 18/05/2026 10:00 | China: China: vendas no varejo
-- 18/05/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
-- 21/05/2026 10:00 | Brasil: Brasil: Boletim Regional (BCB)
+- 27/05/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
+- 27/05/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
+- 28/05/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
+- 29/05/2026 | Brasil: Sistema de Contas Nacionais Trimestrais
