@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 25 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,81% e fechou aos 176.210 pontos (22/05/2026). O dólar (PTAX) subiu 0,13%, cotado a R$ 5,0134 (22/05/2026).
-Na curva de juros, DI1V27 em 13,91% (+0,00 p.p. no dia); DI1X29 em 13,93% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,81% e 5 anos em 14,18% (base 22/05/2026).
+Na curva de juros, DI1V27 em 13,79% (-0,12 p.p. no dia); DI1X29 em 13,93% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,81% e 5 anos em 14,18% (base 22/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -42,9 +42,11 @@ O euro era negociado a 1,1630 dólar(es), a libra a 1,3457 dólar(es), o iene a 
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,08%, os de 5 anos em 4,25%, os de 10 anos em 4,57% e os de 30 anos em 5,10%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
+25/05 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 27/05 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 27/05 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 28/05 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
 29/05 [BR] Sistema de Contas Nacionais Trimestrais (https://www.ibge.gov.br/estatisticas/economicas/industria/9300-contas-nacionais-trimestrais.html)
 31/05 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+01/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 01/06 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
