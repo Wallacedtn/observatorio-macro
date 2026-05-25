@@ -1,39 +1,41 @@
 CALL SEMANAL
-Semana: 04/05/2026–08/05/2026
+Semana: 11/05/2026–15/05/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 0,80% na semana e fechou aos 184.108 pontos (na sexta-feira, 08/05/2026), vindo de 185.600 (na segunda-feira, 04/05/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 4,8993 (na sexta-feira, 08/05/2026), partindo de R$ 4,9581 (na segunda-feira, 04/05/2026). A divulgação do Boletim Focus (08/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,98% (estável vs. 4,98%). para 2027, a mediana caiu de 4,03% para 4,01%. Destaque na semana: Nascido em 1945, o ex-presidente interino do Banco Central (BC) estava internado no Hospital Pró-Cardíaco, no bairro Botafogo. (Fonte: Agência Brasil (08/05/2026)).
-No ouro, o metal subiu 3,94% na semana e encerrou em US$ 4679,66 (08/05/2026). Destaque no exterior: O Brasil voltou a defender o encerramento da apuração aberta com base na Seção 301 da Lei de Comércio dos EUA. No procedimento, os EUA acusam o Brasil de concorrência desleal, mencionando o Pix, tarifas sobre etanol, desmatamento ilegal e proteção de propriedade intelectual. (Fonte: Agência Brasil (07/05/2026)).
+No Brasil, o Ibovespa caiu 2,54% na semana e fechou aos 177.284 pontos (na sexta-feira, 15/05/2026), vindo de 181.909 (na segunda-feira, 11/05/2026). No câmbio, o dólar (PTAX) subiu 3,43% e terminou em R$ 5,0648 (na sexta-feira, 15/05/2026), partindo de R$ 4,8967 (na segunda-feira, 11/05/2026). A divulgação do Boletim Focus (15/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,93% para 5,00%. para 2027, a mediana ficou em 4,04% (estável vs. 4,04%). Destaque na semana: A nova fase da iniciativa terá duração de 90 dias e prevê descontos de até 90%, juros reduzidos e a possibilidade de uso do FGTS para abatimento de débitos. (Fonte: Agência Brasil (15/05/2026)).
+No ouro, no último período disponível no CSV (11/05/2026–11/05/2026), o metal andou de lado 0,00% e encerrou em US$ 4648,2 (11/05/2026). Destaque no exterior: Teerã queria que o bloco de economias emergentes condenasse a guerra de Estados Unidos (EUA) e Israel contra o Irã e acusou os Emirados Árabes Unidos, aliados dos EUA, de envolvimento direto em operações militares contra o país. (Fonte: Agência Brasil (15/05/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal subiu 3,94% na semana e encerrou em US$ 4679,66 (08/05/2026).
+No ouro, no último período disponível no CSV (11/05/2026–11/05/2026), o metal andou de lado 0,00% e encerrou em US$ 4648,2 (11/05/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (07/05/2026): O Brasil voltou a defender o encerramento da apuração aberta com base na Seção 301 da Lei de Comércio dos EUA. No procedimento, os EUA acusam o Brasil de concorrência desleal, mencionando o Pix, tarifas sobre etanol, desmatamento ilegal e proteção de propriedade intelectual.
-- Agência Brasil (04/05/2026): A Marinha da Guarda Revolucionária do Irã negou, nesta segunda-feira (4), informação divulgada pelos Estados Unidos (EUA) de que navios comerciais, com bandeira estadunidense, tenham passado pelo Estreito de Ormuz com ajuda de navios de guerra dos EUA.
-ATIVIDADE E EMPREGO
-- Agência Brasil (07/05/2026): De acordo com o Parlamento Europeu, a nova proibição visa sistemas que possam criar imagens, vídeos e sons de natureza pornográfica com crianças, ou representações das partes íntimas de uma pessoa identificável, ou imagens dessa pessoa envolvida em atividade sexual, sem o seu consentimento.
-- Agência Brasil (05/05/2026): Segundo a Cubadebate, a contribuição europeia surge em um contexto econômico particularmente complexo para Cuba, agravado na região oriental do país por uma sucessão de eventos como furacões, secas prolongadas, inundações e atividade sísmica recente.
+- Agência Brasil (15/05/2026): Teerã queria que o bloco de economias emergentes condenasse a guerra de Estados Unidos (EUA) e Israel contra o Irã e acusou os Emirados Árabes Unidos, aliados dos EUA, de envolvimento direto em operações militares contra o país.
+- Agência Brasil (13/05/2026): Vista por Washington como ameaça à liderança econômica e tecnológica que os EUA tentam preservar no mundo, a China foi alvo prioritário da guerra tarifária iniciada por Trump logo no início do 2ª mandato, em abril de 2025.
+INFLAÇÃO E JUROS
+- Agência Brasil (12/05/2026): A mudança climática provocou incêndios recordes na África, na Ásia e em outros lugares neste ano, com a expectativa de que as condições piorem com a aproximação do verão no hemisfério norte e o início dos padrões climáticos do El Niño, alertaram os cientistas nesta terça-feira (12).
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 0,80% na semana e fechou aos 184.108 pontos (na sexta-feira, 08/05/2026), vindo de 185.600 (na segunda-feira, 04/05/2026). No câmbio, o dólar (PTAX) caiu 1,19% e terminou em R$ 4,8993 (na sexta-feira, 08/05/2026), partindo de R$ 4,9581 (na segunda-feira, 04/05/2026).
-No mercado doméstico, destaque para Dólar sobe para R$ 4,92, e bolsa avança por segundo dia consecutivo — Agência Brasil - As ações da estatal são as mais negociadas no Ibovespa. Também chamou atenção: Bolsa cai mais de e atinge menor nível desde o fim de março — Agência Brasil - O recuo do petróleo no mercado internacional também pressionou papéis da Petrobras, com o maior peso na composição do Ibovespa, e de outras petrolíferas. Além disso, no câmbio, destaque para Dólar fecha abaixo de R$ 4,90 pela primeira vez em 28 meses — Agência Brasil - O mercado financeiro teve um dia de euforia nesta sexta-feira.
-A divulgação do Boletim Focus (08/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 4,98% (estável vs. 4,98%). para 2027, a mediana caiu de 4,03% para 4,01%.
-Além disso, na cobertura de inflação e juros, destaque para Morre o economista Chico Lopes, ex-Banco Central e criador do Copom — Agência Brasil - Eu dizia que era preciso ter um ritual e que a reunião para definir a taxa de juros deveria ser gravada", dizia ele sobre o Copom.
+O Ibovespa caiu 2,54% na semana e fechou aos 177.284 pontos (na sexta-feira, 15/05/2026), vindo de 181.909 (na segunda-feira, 11/05/2026). No câmbio, o dólar (PTAX) subiu 3,43% e terminou em R$ 5,0648 (na sexta-feira, 15/05/2026), partindo de R$ 4,8967 (na segunda-feira, 11/05/2026).
+No mercado doméstico, destaque para Dólar supera R$ 5 e bolsa cai quase em dia de turbulência — Agência Brasil - O mercado financeiro brasileiro teve um dia de forte turbulência nesta quarta-feira. Também chamou atenção: Bolsa cai , e dólar fecha estável com tensão no Oriente Médio — Agência Brasil - O índice foi pressionado principalmente por ações sensíveis aos juros, diante do temor de que a alta do petróleo possa dificultar cortes na taxa Selic. Além disso, no câmbio, destaque para Dólar cai para R$ 4,98, e bolsa sobe em dia de alívio — Agência Brasil - O mercado financeiro operou em recuperação parcial após a instabilidade na véspera. Também chamou atenção: Com queda do dólar, comércio cresce em março e amplia recorde — Agência Brasil - “As empresas aproveitam para compor estoque com a redução do dólar e, depois, em momentos oportunos, fazem promoções.
+A divulgação do Boletim Focus (15/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 4,93% para 5,00%. para 2027, a mediana ficou em 4,04% (estável vs. 4,04%).
+Além disso, na cobertura de inflação e juros, destaque para Inflação usada para corrigir salários acumula em 12 meses — Agência Brasil - Já o IPCA, mede o índice para lares com renda de um a 40 salários mínimos. Também chamou atenção: Inflação desacelera e fecha abril em , pressionada por alimentos — Agência Brasil - Como o IPCA é um índice nacional, esses aumentos locais influenciam a inflação média do país, de acordo com o peso de cada localidade.
 INFLAÇÃO E JUROS
-- Agência Brasil (08/05/2026): Nascido em 1945, o ex-presidente interino do Banco Central (BC) estava internado no Hospital Pró-Cardíaco, no bairro Botafogo.
-- Agência Brasil (08/05/2026): Na última reunião, neste mês, o Comitê de Política Monetária (Copom) do BC fez um corte de 0,25 ponto percentual na Selic, para 14,5% ao ano.
+- Agência Brasil (15/05/2026): A nova fase da iniciativa terá duração de 90 dias e prevê descontos de até 90%, juros reduzidos e a possibilidade de uso do FGTS para abatimento de débitos.
+- Agência Brasil (12/05/2026): Economistas ouvidos pela Agência Brasil descartam a tese mais consolidada no jornalismo econômico de que os gastos públicos são o vilão da economia e os responsáveis, necessariamente, pela elevação dos juros e da dívida pública do Brasil.
 ATIVIDADE E EMPREGO
-- Agência Brasil (08/05/2026): É também o maior já apurado pela Pesquisa Nacional por Amostra de Domicílios (Pnad) , iniciada em 2012. Além de salários e bônus, entram na conta aposentadoria, pensão alimentícia, benefício social, bolsa de estudo, seguro-desemprego, aluguel e aplicações financeiras, por exemplo.
+- Agência Brasil (13/05/2026): Em nota, o Instituto para Desenvolvimento do Varejo (IDV) informou que a revogação amplia a desigualdade tributária entre produtos nacionais e importados.
+- Agência Brasil (14/05/2026): A revelação faz parte da Pesquisa Nacional por Amostra de Domicílios (Pnad) Contínua Trimestral, divulgada nesta quinta-feira (14) pelo Instituto Brasileiro de Geografia e Estatística (IBGE). A Pnad revela que pretos e pardos também ficam em desvantagem em relação aos brancos na formalidade do emprego.
 FISCAL E POLÍTICA
-- Agência Brasil (06/05/2026): O governo prepara uma nova fase do programa Desenrola Brasil para pessoas adimplentes, mas que, apesar de manterem as contas em dia, sofrem com as altas taxas de juros do mercado. Então, é o momento de renegociar e pagar a dívida.
-- Agência Brasil (06/05/2026): O estado do Rio de Janeiro deu novo passo rumo a um modelo mais sustentável de pagamento da dívida com a União. Outra frente de trabalho é a avaliação dos ativos que poderão ser utilizados para o abatimento da dívida no momento da entrada no programa.
+- Agência Brasil (11/05/2026): Durigan informou que o governo também prepara a ampliação do programa para estudantes inadimplentes do Fundo de Financiamento Estudantil (Fies). A proposta do governo é que os bancos concedam um novo empréstimo para quitar a dívida antiga, com desconto e juros menores.
+- Agência Brasil (11/05/2026): Neste primeiro momento, o Tesouro Reserva estará disponível apenas para os cerca de 80 milhões de correntistas do Banco do Brasil. O Tesouro Nacional informou que negocia a entrada de outras instituições financeiras na nova plataforma.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 11/05/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 11/05/2026 9:30 | China: China: CPI (inflação ao consumidor)
-- 11/05/2026 9:30 | China: China: PPI (inflação ao produtor)
-- 12/05/2026 | Brasil: Índice Nacional de Preços ao Consumidor
-- 12/05/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
-- 13/05/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
-- 13/05/2026 | Brasil: Pesquisa Mensal de Comércio
-- 15/05/2026 | Brasil: Pesquisa Mensal de Serviços
+- 18/05/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 18/05/2026 09:00 | Brasil: Brasil: IBC-Br (atividade)
+- 18/05/2026 10:00 | China: China: atividade (desempenho econômico)
+- 18/05/2026 10:00 | China: China: investimento em ativos fixos
+- 18/05/2026 10:00 | China: China: investimento imobiliário
+- 18/05/2026 10:00 | China: China: produção de energia
+- 18/05/2026 10:00 | China: China: produção industrial
+- 18/05/2026 10:00 | China: China: vendas no varejo
+- 18/05/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
+- 21/05/2026 10:00 | Brasil: Brasil: Boletim Regional (BCB)
