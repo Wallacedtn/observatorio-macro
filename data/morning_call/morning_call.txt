@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 26 de maio de 2026
 BRASIL
 O Ibovespa subiu 0,65% e fechou aos 177.359 pontos (25/05/2026). O dólar (PTAX) caiu 0,14%, cotado a R$ 5,0066 (25/05/2026).
-Na curva de juros, DI1V27 em 13,88% (+0,10 p.p. no dia); DI1X29 em 13,74% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,65% e 5 anos em 14,01% (base 25/05/2026).
+Na curva de juros, DI1V27 em 13,88% (+0,10 p.p. no dia); DI1X29 em 13,85% (+0,11 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,65% e 5 anos em 14,01% (base 25/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -16,13 +16,13 @@ Europa (ETF que replica o STOXX Europe 600): +0,67% (a 63,30)
 DAX (Alemanha): -0,82%
 FTSE 100 (Reino Unido): -0,01%
 CAC 40 (França): -1,09%
-FTSE MIB (Itália): -0,62%
+FTSE MIB (Itália): -0,64%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta terça-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -1,15%
-S&P 500 Futuro: -0,52%
+Dow Jones Futuro: -1,38%
+S&P 500 Futuro: -0,62%
 Nasdaq Futuro: -0,72%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
@@ -32,13 +32,13 @@ No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -1,54%, a US$ 4501,82 por onça
+Ouro, -1,95%, a US$ 4483,34 por onça
 Petróleo em alta
 Petróleo WTI, +2,99%, a US$ 112,25 o barril
 Petróleo Brent, +2,43%, a US$ 116,73 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,52%.
-O euro era negociado a 1,1619 dólar(es), a libra a 1,3444 dólar(es), o iene a 158,90 ienes por dólar e o yuan a 6,7835 yuans por dólar.
+O euro era negociado a 1,1616 dólar(es), a libra a 1,3435 dólar(es), o iene a 158,90 ienes por dólar e o yuan a 6,7835 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,08%, os de 5 anos em 4,25%, os de 10 anos em 4,57% e os de 30 anos em 5,10%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
