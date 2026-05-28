@@ -1,29 +1,29 @@
-Principais Notícias desta Quarta-feira
-27 de maio de 2026
+Principais Notícias desta Quinta-feira
+28 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,43% e fechou aos 176.589 pontos (26/05/2026). O dólar (PTAX) subiu 0,28%, cotado a R$ 5,0205 (26/05/2026).
-Na curva de juros, DI1V27 em 13,90% (+0,02 p.p. no dia); DI1X29 em 13,81% (-0,04 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,78% e 5 anos em 14,11% (base 26/05/2026).
+Na curva de juros, DI1V27 em 13,93% (+0,03 p.p. no dia); DI1X29 em 13,87% (+0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,80% e 5 anos em 14,11% (base 27/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,01%, a 64999,41 pontos, enquanto o sul-coreano Kospi subiu 2,17%, a 8222,02 pontos.
-Em Hong Kong, o Hang Seng caiu 1,33%, a 25258,80 pontos, e em Taiwan o Taiex subiu 0,73%, a 43842,26 pontos.
-Na China continental, o Xangai Composto caiu 1,63%, a 4077,62 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,28%, a 8857,90 pontos.
+As bolsas da Ásia fecharam em baixa nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 1,38%, a 64100,68 pontos, enquanto o sul-coreano Kospi caiu 2,90%, a 7990,35 pontos.
+Em Hong Kong, o Hang Seng caiu 2,33%, a 24737,93 pontos, e em Taiwan o Taiex caiu 1,98%, a 43382,54 pontos.
+Na China continental, o Xangai Composto caiu 0,62%, a 4068,24 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 1,59%, a 8802,70 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -1,22% (a 63,16)
-DAX (Alemanha): -0,19%
+Os mercados europeus operam em baixa na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
+Europa (ETF que replica o STOXX Europe 600): -0,25% (a 63,00)
+DAX (Alemanha): -0,28%
 FTSE 100 (Reino Unido): -0,28%
 CAC 40 (França): +0,22%
-FTSE MIB (Itália): -0,85%
+FTSE MIB (Itália): -0,88%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta quarta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,09%
-S&P 500 Futuro: -0,29%
-Nasdaq Futuro: -0,63%
+Dow Jones Futuro: -0,32%
+S&P 500 Futuro: -0,55%
+Nasdaq Futuro: -1,08%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
@@ -32,18 +32,16 @@ No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -2,35%, a US$ 4401,86 por onça
+Ouro, -1,96%, a US$ 4369,09 por onça
 Petróleo em alta
 Petróleo WTI, +2,99%, a US$ 112,25 o barril
 Petróleo Brent, +2,43%, a US$ 116,73 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
-O euro era negociado a 1,1622 dólar(es), a libra a 1,3417 dólar(es), o iene a 159,18 ienes por dólar e o yuan a 6,7783 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,13%, os de 5 anos em 4,27%, os de 10 anos em 4,56% e os de 30 anos em 5,07%.
+O euro era negociado a 1,1588 dólar(es), a libra a 1,3369 dólar(es), o iene a 159,47 ienes por dólar e o yuan a 6,7758 yuans por dólar.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,01%, os de 5 anos em 4,19%, os de 10 anos em 4,50% e os de 30 anos em 5,03%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-27/05 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
-27/05 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 28/05 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
 29/05 [BR] Sistema de Contas Nacionais Trimestrais (https://www.ibge.gov.br/estatisticas/economicas/industria/9300-contas-nacionais-trimestrais.html)
 31/05 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
@@ -51,3 +49,5 @@ AGENDA (PRÓXIMOS DIAS)
 01/06 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 02/06 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 03/06 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+04/06 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+04/06 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
