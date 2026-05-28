@@ -2,43 +2,43 @@ Principais Notícias desta Quinta-feira
 28 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,43% e fechou aos 176.589 pontos (26/05/2026). O dólar (PTAX) subiu 0,28%, cotado a R$ 5,0205 (26/05/2026).
-Na curva de juros, DI1V27 em 13,93% (+0,03 p.p. no dia); DI1X29 em 13,87% (+0,05 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,80% e 5 anos em 14,11% (base 27/05/2026).
+Na curva de juros, DI1V27 em 13,96% (+0,06 p.p. no dia); DI1X29 em 13,92% (+0,11 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,80% e 5 anos em 14,11% (base 27/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam em baixa nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 1,38%, a 64100,68 pontos, enquanto o sul-coreano Kospi caiu 2,90%, a 7990,35 pontos.
-Em Hong Kong, o Hang Seng caiu 2,33%, a 24737,93 pontos, e em Taiwan o Taiex caiu 1,98%, a 43382,54 pontos.
-Na China continental, o Xangai Composto caiu 0,62%, a 4068,24 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 1,59%, a 8802,70 pontos.
+O índice japonês Nikkei caiu 1,72%, a 63881,22 pontos, enquanto o sul-coreano Kospi caiu 4,71%, a 7841,01 pontos.
+Em Hong Kong, o Hang Seng caiu 2,37%, a 24729,16 pontos, e em Taiwan o Taiex caiu 2,29%, a 43241,45 pontos.
+Na China continental, o Xangai Composto caiu 0,93%, a 4055,83 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 1,77%, a 8787,00 pontos.
 BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,25% (a 63,00)
-DAX (Alemanha): -0,28%
-FTSE 100 (Reino Unido): -0,28%
-CAC 40 (França): +0,22%
-FTSE MIB (Itália): -0,88%
+DAX (Alemanha): -0,72%
+FTSE 100 (Reino Unido): -1,17%
+CAC 40 (França): -0,70%
+FTSE MIB (Itália): -0,35%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
 Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,32%
-S&P 500 Futuro: -0,55%
-Nasdaq Futuro: -1,08%
+Dow Jones Futuro: -0,30%
+S&P 500 Futuro: -0,45%
+Nasdaq Futuro: -0,93%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
-Em atividade e emprego, a taxa de desocupação (PNAD) estava em 6,1% (TRI ATÉ MAR/2026).
+Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,0% do PIB (03/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -1,96%, a US$ 4369,09 por onça
+Ouro, -2,01%, a US$ 4366,80 por onça
 Petróleo em alta
 Petróleo WTI, +2,99%, a US$ 112,25 o barril
 Petróleo Brent, +2,43%, a US$ 116,73 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
-O euro era negociado a 1,1588 dólar(es), a libra a 1,3369 dólar(es), o iene a 159,47 ienes por dólar e o yuan a 6,7758 yuans por dólar.
+O euro era negociado a 1,1586 dólar(es), a libra a 1,3368 dólar(es), o iene a 159,32 ienes por dólar e o yuan a 6,7758 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,01%, os de 5 anos em 4,19%, os de 10 anos em 4,50% e os de 30 anos em 5,03%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
