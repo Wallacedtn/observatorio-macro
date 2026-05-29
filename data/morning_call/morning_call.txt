@@ -2,7 +2,7 @@ Principais Notícias desta Sexta-feira
 29 de maio de 2026
 BRASIL
 O Ibovespa caiu 0,48% e fechou aos 175.744 pontos (27/05/2026). O dólar (PTAX) subiu 0,73%, cotado a R$ 5,0573 (27/05/2026).
-Na curva de juros, DI1V27 em 14,02% (+0,13 p.p. no dia); DI1X29 em 13,85% (-0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,78% e 5 anos em 14,10% (base 28/05/2026).
+Na curva de juros, DI1V27 em 13,95% (+0,07 p.p. no dia); DI1X29 em 13,85% (-0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,78% e 5 anos em 14,10% (base 28/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -14,8 +14,8 @@ BOLSAS NA EUROPA OPERAM MISTAS
 Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): -0,84% (a 62,60)
 DAX (Alemanha): -0,21%
-FTSE 100 (Reino Unido): -0,14%
-CAC 40 (França): +0,11%
+FTSE 100 (Reino Unido): -0,16%
+CAC 40 (França): -0,07%
 FTSE MIB (Itália): +0,22%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
@@ -38,7 +38,7 @@ Petróleo WTI, -2,71%, a US$ 97,63 o barril
 Petróleo Brent, -3,88%, a US$ 102,75 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
-O euro era negociado a 1,1625 dólar(es), a libra a 1,3409 dólar(es), o iene a 159,13 ienes por dólar e o yuan a 6,7658 yuans por dólar.
+O euro era negociado a 1,1625 dólar(es), a libra a 1,3409 dólar(es), o iene a 159,10 ienes por dólar e o yuan a 6,7658 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,00%, os de 5 anos em 4,17%, os de 10 anos em 4,48% e os de 30 anos em 5,01%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
