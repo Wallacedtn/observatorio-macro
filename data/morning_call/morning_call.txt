@@ -30,16 +30,16 @@ Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,4% do PIB (04/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
 Ouro, -0,15%, a US$ 4489,29 por onça
-Petróleo em queda
-Petróleo WTI, -2,71%, a US$ 97,63 o barril
-Petróleo Brent, -3,88%, a US$ 102,75 o barril
+Petróleo
+Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
+Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
 O euro era negociado a 1,1625 dólar(es), a libra a 1,3409 dólar(es), o iene a 159,10 ienes por dólar e o yuan a 6,7658 yuans por dólar.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,99%, os de 5 anos em 4,15%, os de 10 anos em 4,45% e os de 30 anos em 4,98%.
+Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 31/05 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
