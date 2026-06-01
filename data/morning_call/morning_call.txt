@@ -1,17 +1,17 @@
-Principais Notícias desta Domingo
-31 de maio de 2026
+Principais Notícias desta Segunda-feira
+1 de junho de 2026
 BRASIL
 O Ibovespa caiu 0,39% e fechou aos 175.063 pontos (28/05/2026). O dólar (PTAX) caiu 0,12%, cotado a R$ 5,0511 (28/05/2026).
 Na curva de juros, DI1X27 em 13,93% (+0,00 p.p. no dia); DI1X29 em 13,87% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,83% e 5 anos em 14,08% (base 29/05/2026).
 No Boletim Focus (22/05/2026), a mediana apontou IPCA 2026 em 5,06% (vs 5,00% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei subiu 0,68%, a 65133,97 pontos, enquanto o sul-coreano Kospi subiu 1,08%, a 8273,74 pontos.
-Em Hong Kong, o Hang Seng subiu 0,00%, a 25006,16 pontos, e em Taiwan o Taiex subiu 0,41%, a 43815,48 pontos.
-Na China continental, o Xangai Composto caiu 1,04%, a 4055,89 pontos.
-Na Oceania, o All Ordinaries, de Sydney, subiu 0,72%, a 8883,50 pontos.
+As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
+O índice japonês Nikkei caiu 0,13%, a 66244,84 pontos, enquanto o sul-coreano Kospi subiu 0,12%, a 8486,22 pontos.
+Em Hong Kong, o Hang Seng caiu 0,01%, a 25180,05 pontos, e em Taiwan o Taiex subiu 1,01%, a 45184,08 pontos.
+Na China continental, o Xangai Composto caiu 0,56%, a 4045,69 pontos.
+Na Oceania, o All Ordinaries, de Sydney, caiu 0,30%, a 8938,10 pontos.
 BOLSAS NA EUROPA OPERAM ESTÁVEIS
-Os mercados europeus operam estáveis na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam estáveis na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Europa (ETF que replica o STOXX Europe 600): +0,00% (a 62,89)
 DAX (Alemanha): -0,21%
 FTSE 100 (Reino Unido): -0,16%
@@ -19,11 +19,11 @@ CAC 40 (França): -0,07%
 FTSE MIB (Itália): +0,22%
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta domingo, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam em baixa nesta segunda-feira, antes da abertura do mercado à vista.
 Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,08%
-S&P 500 Futuro: -0,11%
-Nasdaq Futuro: -0,30%
+Dow Jones Futuro: -0,15%
+S&P 500 Futuro: -0,06%
+Nasdaq Futuro: -0,08%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
@@ -32,21 +32,22 @@ No fiscal, a dívida bruta do governo geral estava em 80,4% do PIB (04/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
-Ouro, -0,15%, a US$ 4489,29 por onça
+Ouro, -0,79%, a US$ 4510,05 por onça
 Petróleo em queda
 Petróleo WTI, -2,71%, a US$ 97,63 o barril
 Petróleo Brent, -3,88%, a US$ 102,75 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,07%.
-O euro era negociado a 1,1625 dólar(es), a libra a 1,3409 dólar(es), o iene a 159,10 ienes por dólar e o yuan a 6,7658 yuans por dólar.
+O euro era negociado a 1,1642 dólar(es), a libra a 1,3446 dólar(es), o iene a 159,31 ienes por dólar e o yuan a 6,7635 yuans por dólar.
 Nos Treasuries, os juros dos títulos de 2 anos estavam em 3,99%, os de 5 anos em 4,15%, os de 10 anos em 4,45% e os de 30 anos em 4,98%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-31/05 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 01/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 01/06 [EU] Europa: desemprego (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 02/06 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+03/06 [BR] Pesquisa Industrial Mensal: Produção Física - Brasil (https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html)
 03/06 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 04/06 [EU] Europa: preços ao produtor (PPI) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 04/06 [EU] Europa: vendas no varejo (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 05/06 [EU] Europa: PIB (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+08/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
