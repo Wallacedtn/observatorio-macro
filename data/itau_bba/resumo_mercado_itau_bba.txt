@@ -1,41 +1,38 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-06-01T09:51:27
+Gerado em: 2026-06-01T12:07:22
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Política monetária: ainda menos espaço para corte de juros O Copom continuou o ciclo de flexibilização monetária com novo corte de 25 p.b diante da incerteza ainda elevada.
-- A deterioração do cenário inflacionário, a piora das expectativas Focus e do balanço de riscos, indica menor espaço para corte de juros, mesmo com câmbio mais apreciado.
-- Para 2027, mantemos a expectativa de continuação da flexibilização monetária, com a Selic convergindo para 12,25%.
-- Diante da nova piora do cenário inflacionário, nova rodada de deterioração de expectativas e piora do balanço de riscos, revisamos a taxa Selic para 13,25% em 2026 (de 13,00%).
+- Diante da nova piora do cenário inflacionário e da atividade resiliente, o espaço para corte de juros fica ainda mais limitado.
+- Política monetária: novas revisões altistas (de inflação e atividade) limitam ainda mais o espaço para cortes O Copom, em sua comunicação recente, segue reforçando uma condução cautelosa da política monetária em meio à elevada incerteza.
+- Reconhecemos que o risco é que o ciclo de corte de juros seja interrompido ainda antes, com eventuais reduções adicionais condicionados a um comportamento mais benigno das expectativas e a sinais claros de desaceleração da atividade, condições que ainda não estão presentes.
+- Revisamos a nossa projeção de Selic terminal para 13,75% (de 13,25%), mantendo o ritmo de cortes de 25 p.b., sem espaço para aceleração.
 
 ### Inflação
-- Revisamos a projeção de IPCA em 2026 para 5,2% (ante 4,5%), refletindo leituras de curto prazo mais pressionadas, sobretudo por combustíveis, e por uma inflação de alimentos mais elevada, em função dos efeitos do El Niño sobre produtos in natura e da redução da oferta de leite.
+- Revisões altistas para o IPCA, com efeitos indiretos do choque externo e maior pressão em alimentos, se somam à persistência dos núcleos acima da meta e à deterioração das expectativas de inflação mesmo para prazos mais longos.
 - 1 Assim como no Box do RTI, testamos se o grau de ancoragem das expectativas de inflação também impacta o repasse do choque de petróleo, mas não houve significância estatística.
 - Peso indireto de derivados no IPCA Fonte:Itaú Nesse exercício, um choque de 10% no petróleo pode elevar a inflação de preços livres em aproximadamente 70 p.b.
-- As leituras recentes dos IGPs sugerem que o choque de petróleo já está pressionando itens industriais, em especial bens de consumo final, ou seja, componentes mais conectados ao IPCA.
+- A expectativa de balanço mais apertado para commodities agrícolas ao longo do próximo ano tende a se traduzir em preços mais elevados e, consequentemente, em maior inflação de alimentos em 2027.
 
 ### Atividade e trabalho
-- (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 2027P 2024 2022 2023 2026P 5 Informações Relevantes 1.
-- Atividade econômica estável Os dados de atividade indicam um 1T um pouco mais forte na margem, mas ainda com crescimento interanual semelhante ao observado no 2º semestre do ano passado.
-- Nesse cenário, a revisão do preço do petróleo foi compensada pela revisão para baixo do PIB global.
-- do PIB, será crescente e de magnitudes ainda mais expressivas.
+- 2027P 2024 2022 2023 2026P (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 5 2.
+- Para 2027, mantivemos o resultado primário de - 0,6% do PIB.
+- do PIB, continuará a crescer e em ritmos ainda mais expressivos.
+- O canal indireto reflete os custos ao longo das cadeias produtivas: transporte, logística, energia, embalagens e insumos industriais.
 
 ### Fiscal
-- A perda de fôlego do impulso fiscal deve ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
+- A perspectiva de ampliação das despesas com transferências, associada à redução da fila do INSS, deve aumentar o impulso fiscal no ano e evitar que a melhora conjuntural das receitas se traduza em uma melhora das contas públicas.
+- A esperada perda de fôlego do impulso fiscal deve ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
+- Incorporamos esse aumento de despesas com transferências no cenário (anteriormente presente apenas no balanço de riscos) e, consequentemente, a melhora conjuntural das receitas continua em não se traduzir em um resultado fiscal mais favorável.
 
 ### Câmbio e externo
-- 2 Revisamos a nossa projeção de déficit em conta corrente para US$ 69 bilhões em 2026 (de US$ 66 bilhões) e para US$ 77 bilhões para 2027 (de US$ 68 bilhões).
-- Mantivemos as projeções de superávit comercial em US$ 80 bilhões em 2026 e US$ 75 bilhões em 2027, uma vez que os efeitos negativos do câmbio foram compensados por outros fatores, em especial o preço de petróleo mais alto.
-
-### Mercados globais
-- Nosso novo cenário é de preços médios do petróleo ainda mais elevados (USD 84/barril em média, ante USD 80/barril anteriormente).
-- No curto prazo, com as cotações internacionais de petróleo ainda em níveis elevados, a pressão tende a ser por reajustes adicionais em gasolina, dada a defasagem entre os preços domésticos e 3 externos.
+- 2 Mantivemos a nossa projeção de déficit em conta corrente em US$ 69 bilhões em 2026, mas revisamos 2027 para US$ 72 bilhões (de US$ 77 bilhões).
 
 ### Outros
-- Ainda assim, nossa projeção segue incorporando alguma depreciação da moeda ao longo do ano, em função da maior volatilidade e aumento do prêmio de risco à medida que o ciclo eleitoral avança.
-- Nosso tracking para o período tem permanecido ligeiramente acima dessa projeção, o que sugere um leve viés altista para o resultado do trimestre, embora sem impacto relevante sobre a projeção para o ano fechado.
-- Além disso, projetamos preços de leite mais pressionados, em decorrência da redução de oferta este ano.
-- A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- A revisão para o próximo ano incorpora preços de grãos mais altos impactando o saldo comercial, agora projetado em US$ 80 bilhões (de US$ 75 bilhões).
+- Nossa projeção, porém, segue incorporando alguma depreciação ao longo do ano, justificada pela volatilidade tipicamente observada nos anos de eleição.
+- Fundamentos seguem dando suporte para a moeda no curto prazo, mas a incerteza típica de anos eleitorais justifica nossa projeção de alguma depreciação ao longo do ano.
+- O ciclo de calibração indica que a intenção da autoridade monetária é de encerrar com taxa terminal ainda em terreno contracionista, num cenário de expectativas desancoradas e hiato positivo.
 
 Fonte: Itaú BBA (2026-06-01)

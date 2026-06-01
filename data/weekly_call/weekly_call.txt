@@ -1,31 +1,37 @@
 CALL SEMANAL
-Semana: 18/05/2026–22/05/2026
+Semana: 25/05/2026–29/05/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 0,43% na semana e fechou aos 176.210 pontos (na sexta-feira, 22/05/2026), vindo de 176.976 (na segunda-feira, 18/05/2026). No câmbio, o dólar (PTAX) andou de lado 0,09% e terminou em R$ 5,0134 (na sexta-feira, 22/05/2026), partindo de R$ 5,0087 (na segunda-feira, 18/05/2026). A divulgação do Boletim Focus (22/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,03% para 5,12%. para 2027, a mediana subiu de 4,05% para 4,09%. Destaque na semana: Nota do instituto afirma que os reajustes mais fortes dos preços da energia elétrica (0,72%) e dos produtos farmacêuticos (1,8%) em abril foram as maiores responsáveis pela aceleração inflacionária que repercutiu nas famílias de renda muito baixa. (Fonte: Agência Brasil (20/05/2026)).
-No ouro, no último período disponível no CSV (20/05/2026–22/05/2026), o metal subiu 0,86% e encerrou em US$ 4492,33 (22/05/2026). Destaque no exterior: O Irã exigiu indenização por danos de guerra, o fim do bloqueio dos EUA aos portos iranianos e o fim dos combates em todas as frentes, inclusive no Líbano, onde Israel está lutando contra a milícia Hezbollah, apoiada pelo Irã. (Fonte: Agência Brasil (18/05/2026)).
+No Brasil, o Ibovespa caiu 2,01% na semana e fechou aos 173.788 pontos (na sexta-feira, 29/05/2026), vindo de 177.359 (na segunda-feira, 25/05/2026). No câmbio, o dólar (PTAX) subiu 0,99% e terminou em R$ 5,0563 (na sexta-feira, 29/05/2026), partindo de R$ 5,0066 (na segunda-feira, 25/05/2026). A divulgação do Boletim Focus (29/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,13% (estável vs. 5,13%). para 2027, a mediana caiu de 4,09% para 4,02%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima primeira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (25/05/2026)).
+No ouro, o metal caiu 1,17% na semana e encerrou em US$ 4489,29 (29/05/2026). Destaque no exterior: Os Estados Unidos (EUA) lançaram o segundo ataque contra o Irã em três dias, durante a madrugada desta quinta-feira (28). (Fonte: Agência Brasil (28/05/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, no último período disponível no CSV (20/05/2026–22/05/2026), o metal subiu 0,86% e encerrou em US$ 4492,33 (22/05/2026).
+No ouro, o metal caiu 1,17% na semana e encerrou em US$ 4489,29 (29/05/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (18/05/2026): O Irã exigiu indenização por danos de guerra, o fim do bloqueio dos EUA aos portos iranianos e o fim dos combates em todas as frentes, inclusive no Líbano, onde Israel está lutando contra a milícia Hezbollah, apoiada pelo Irã.
-- Agência Brasil (20/05/2026): O secretário de Estado dos Estados Unidos (EUA), Marco Rubio, ofereceu-se para criar novo relacionamento entre EUA e Cuba, nesta quarta-feira (20), em mensagem de vídeo ao povo cubano.
+- Agência Brasil (28/05/2026): Os Estados Unidos (EUA) lançaram o segundo ataque contra o Irã em três dias, durante a madrugada desta quinta-feira (28).
+- Agência Brasil (29/05/2026): Outro possível prejuízo é para as exportações brasileiras, que passam a ser alvo de maior escrutínio de países como EUA e aliados da Europa, que aceitam as classificações de Washington. Nenhum grupo criminoso no Brasil tem apoio, por razões ideológicas, na Europa, nos EUA ou na América Central.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 0,43% na semana e fechou aos 176.210 pontos (na sexta-feira, 22/05/2026), vindo de 176.976 (na segunda-feira, 18/05/2026). No câmbio, o dólar (PTAX) andou de lado 0,09% e terminou em R$ 5,0134 (na sexta-feira, 22/05/2026), partindo de R$ 5,0087 (na segunda-feira, 18/05/2026).
-No mercado doméstico, destaque para Dólar cai para R$ 5 e bolsa sobe com alívio no Oriente Médio — Agência Brasil - O desempenho positivo ocorreu mesmo com a forte queda das ações da Petrobras, com maior peso no Ibovespa. Também chamou atenção: Bolsa atinge menor nível desde janeiro com exterior e tensão política — Agência Brasil - O mercado brasileiro também foi impactado pela saída de investidores estrangeiros da Bolsa.
-A divulgação do Boletim Focus (22/05/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,03% para 5,12%. para 2027, a mediana subiu de 4,05% para 4,09%.
-Além disso, na cobertura de inflação e juros, destaque para Inflação tem alta para famílias de baixa renda em abril, diz Ipea — Agência Brasil - A inflação aumentou no último mês para as famílias com renda de até R$ 2.299,82, considerada a faixa mais baixa de renda.
+O Ibovespa caiu 2,01% na semana e fechou aos 173.788 pontos (na sexta-feira, 29/05/2026), vindo de 177.359 (na segunda-feira, 25/05/2026). No câmbio, o dólar (PTAX) subiu 0,99% e terminou em R$ 5,0563 (na sexta-feira, 29/05/2026), partindo de R$ 5,0066 (na segunda-feira, 25/05/2026).
+No mercado doméstico, destaque para Bolsa tem pior mês desde 2023, e dólar sobe em maio — Agência Brasil - Durante o pregão desta sexta-feira, o Ibovespa chegou à mínima de pontos, menor nível desde janeiro, pressionado principalmente por ações ligadas. Também chamou atenção: Castro desiste de candidatura ao Senado após ser alvo de ações da PF — Agência Brasil - O ex-governador do Rio Cláudio Castro informou nesta quinta-feira que irá retirar a pré-candidatura ao Senado Federal pelo PP.
+A divulgação do Boletim Focus (29/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,13% (estável vs. 5,13%). para 2027, a mediana caiu de 4,09% para 4,02%.
+Além disso, na cobertura de inflação e juros, destaque para Prévia da inflação varia , influenciada por alimentação e bebidas — Agência Brasil - O Índice Nacional de Preços ao Consumidor Amplo 15 (IPCA-15) variou 0,62% em maio, de acordo com o Instituto Brasileiro de Geografia e Estatística (IBGE) . Também chamou atenção: Mercado eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
 INFLAÇÃO E JUROS
-- Agência Brasil (20/05/2026): Nota do instituto afirma que os reajustes mais fortes dos preços da energia elétrica (0,72%) e dos produtos farmacêuticos (1,8%) em abril foram as maiores responsáveis pela aceleração inflacionária que repercutiu nas famílias de renda muito baixa.
+- Agência Brasil (25/05/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima primeira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+- Agência Brasil (29/05/2026): O Banco Central também alterou a forma de cálculo do patrimônio líquido ajustado das instituições financeiras, incluindo mecanismos adicionais de proteção usados pelos bancos para absorver prejuízos em momentos de crise.
 ATIVIDADE E EMPREGO
-- Agência Brasil (22/05/2026): O Seguro Defeso é pago a pessoas que sobrevivem exclusivamente da pesca artesanal e que não podem exercer a atividade durante o período da piracema (reprodução dos peixes).
-- Agência Brasil (20/05/2026): No caso dos motoristas de aplicativo, será necessário comprovar atividade mínima na plataforma , com cadastro ativo há pelo menos 12 meses e comprovação de corridas no período.
+- Agência Brasil (26/05/2026): Com o aumento no mês passado, o resultado negativo nas transações correntes somou US$ 64,333 bilhões nos 12 meses encerrados em abril , o que corresponde a 2,66% do Produto Interno Bruto (PIB), indicador da soma dos bens e serviços produzidos no país.
+- Agência Brasil (29/05/2026): O resultado do Produto Interno Bruto (PIB, conjunto de bens e serviços produzidos no país) foi divulgado na manhã desta sexta-feira (3) pelo Instituto Brasileiro de Geografia e Estatística (IBGE). O PIB é calculado com o auxílio de diversas pesquisas setoriais, como comércio, serviços, indústria e agropecuária.
 FISCAL E POLÍTICA
-- Agência Brasil (20/05/2026): O programa será destinado a três grupos: Para ter acesso ao financiamento, os trabalhadores precisarão cumprir critérios definidos pelo governo federal. O prazo máximo de pagamento será de até 72 meses (seis anos), com possibilidade de até seis meses de carência para começar a pagar o principal da dívida.
-- Agência Brasil (22/05/2026): O valor consta do Relatório Bimestral de Avaliação de Receitas e Despesas, documento enviado ao Congresso a cada dois meses que orienta a execução do Orçamento.
+- Agência Brasil (25/05/2026): Nesta quinta etapa do programa, o governo espera levantar R$ 50 bilhões, o que o tornaria o maior leilão do Eco Invest, estimou Rogério Ceron, secretário Executivo do Ministério da Fazenda.
+- Agência Brasil (28/05/2026): Se o governo gastar mais do que arrecada, pode gerar inflação e os juros podem subir. O ministro do MEMP explicou que qualquer alteração fiscal exige estudos cuidadosos para não impactar a saúde das contas públicas ou enfraquecer o trabalho formal.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 25/05/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 27/05/2026 9:30 | China: Monthly Report on Industrial Economic Benefits
-- 28/05/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
+- 01/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 01/06/2026 13:00 | Europa: Europa: desemprego (Eurostat)
+- 02/06/2026 13:00 | Europa: Europa: inflação (HICP) (Eurostat)
+- 03/06/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Brasil
+- 03/06/2026 13:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
+- 04/06/2026 13:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
+- 04/06/2026 13:00 | Europa: Europa: vendas no varejo (Eurostat)
+- 05/06/2026 13:00 | Europa: Europa: PIB (Eurostat)
