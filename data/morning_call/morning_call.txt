@@ -23,15 +23,15 @@ Os contratos futuros de ações em Nova York operam em baixa nesta quinta-feira,
 Veja o desempenho dos mercados futuros:
 Dow Jones Futuro: -0,09%
 S&P 500 Futuro: -0,62%
-Nasdaq Futuro: -1,52%
+Nasdaq Futuro: -1,56%
 O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,4% do PIB (04/2026).
 COMMODITIES
-Minério de ferro
-Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
+Minério de ferro em alta
+Minério de ferro (proxy Singapura), +6,55%, a US$ 107,58 por tonelada
 Ouro, -0,23%, a US$ 4424,32 por onça
 Petróleo
 Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.

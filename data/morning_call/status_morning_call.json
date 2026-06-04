@@ -3,12 +3,11 @@
   "data_ref": "2026-06-04",
   "missing_required": [
     "Treasury 10y",
-    "Brent",
-    "Minério (Singapura)"
+    "Brent"
   ],
-  "missing_required_count": 3,
-  "missing_optional_count": 11,
-  "gerado_em": "2026-06-04T09:26:01",
+  "missing_required_count": 2,
+  "missing_optional_count": 9,
+  "gerado_em": "2026-06-04T12:18:13",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
