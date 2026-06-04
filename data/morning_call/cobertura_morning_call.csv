@@ -10,7 +10,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-04,mundo,mercados_globais.csv:xangai_nivel,nivel_xangai,4043.433,False,True,True,Xangai,Aparece se nível+var existirem
 2026-06-04,mundo,mercados_globais.csv:xangai_var_pct,var_xangai,-0.9926850660655572,False,True,True,Xangai,Aparece se nível+var existirem
 2026-06-04,mundo,mercados_globais.csv:asx_nivel,nivel_asx,8886.1,False,True,True,All Ordinaries,Aparece se nível+var existirem
-2026-06-04,mundo,mercados_globais.csv:asx_var_pct,var_asx,-1.4538881249168245,False,True,True,All Ordinaries,Aparece se nível+var existirem
+2026-06-04,mundo,mercados_globais.csv:asx_var_pct,var_asx,-1.453669550790826,False,True,True,All Ordinaries,Aparece se nível+var existirem
 2026-06-04,mundo,mercados_globais.csv:stoxx600_nivel,nivel_stoxx,62.51,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-06-04,mundo,mercados_globais.csv:stoxx600_var_pct,var_stoxx,-0.7147395171537507,False,False,True,ETF (replica STOXX Europe 600),Aparece se nível+var existirem
 2026-06-04,mundo,mercados_globais.csv:dax_var_pct,var_dax,0.1719233067994263,False,True,True,DAX,Aparece se var existir
