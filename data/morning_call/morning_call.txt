@@ -2,29 +2,23 @@ Principais Notícias desta Sexta-feira
 5 de junho de 2026
 BRASIL
 O Ibovespa caiu 2,22% e fechou aos 170.331 pontos (03/06/2026). O dólar (PTAX) subiu 0,51%, cotado a R$ 5,0409 (03/06/2026).
-Na curva de juros, DI1X27 em 14,38% (+0,00 p.p. no dia); DI1X29 em 14,44% (+0,21 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,39% e 5 anos em 14,58% (base 03/06/2026).
+Na curva de juros, DI1X27 em 14,48% (+0,10 p.p. no dia); DI1X29 em 14,30% (+0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,39% e 5 anos em 14,58% (base 03/06/2026).
 No Boletim Focus (29/05/2026), a mediana apontou IPCA 2026 em 5,09% (vs 5,09% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam em baixa nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
-O índice japonês Nikkei caiu 2,38%, a 65862,21 pontos, enquanto o sul-coreano Kospi caiu 6,95%, a 8038,79 pontos.
-Em Hong Kong, o Hang Seng caiu 1,28%, a 24930,24 pontos, e em Taiwan o Taiex caiu 3,21%, a 44213,45 pontos.
-Na China continental, o Xangai Composto caiu 1,05%, a 4015,06 pontos.
-Na Oceania, o All Ordinaries, de Sydney, caiu 0,83%, a 8843,20 pontos.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
+Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
+Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
+Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam em baixa na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
-Europa (ETF que replica o STOXX Europe 600): -0,19% (a 62,39)
-DAX (Alemanha): -0,51%
-FTSE 100 (Reino Unido): -0,26%
-CAC 40 (França): -0,09%
-FTSE MIB (Itália): -0,42%
+Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
+Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
-FUTUROS NOS EUA MISTOS
-Os contratos futuros de ações em Nova York operam em baixa nesta sexta-feira, antes da abertura do mercado à vista.
-Veja o desempenho dos mercados futuros:
-Dow Jones Futuro: -0,17%
-S&P 500 Futuro: -0,71%
-Nasdaq Futuro: -1,43%
-O tom lá fora é mais defensivo, com busca por proteção e ajustes em risco.
+FUTUROS NOS EUA MISTAS
+Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
+Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
+O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
@@ -37,7 +31,7 @@ Os dados para WTI não estavam disponíveis no momento da atualização deste re
 Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
 Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
-O euro era negociado a 1,1610 dólar(es), a libra a 1,3416 dólar(es), o iene a 159,83 ienes por dólar e o yuan a 6,7659 yuans por dólar.
+Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
