@@ -2,17 +2,13 @@
   "ok": false,
   "data_ref": "2026-06-05",
   "missing_required": [
-    "EURUSD",
-    "USDJPY",
-    "USDCNY",
     "Treasury 10y",
     "Brent",
-    "Ouro",
-    "Minério (Singapura)"
+    "Ouro"
   ],
-  "missing_required_count": 7,
-  "missing_optional_count": 38,
-  "gerado_em": "2026-06-05T00:58:03",
+  "missing_required_count": 3,
+  "missing_optional_count": 11,
+  "gerado_em": "2026-06-05T09:27:33",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
