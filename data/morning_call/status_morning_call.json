@@ -7,12 +7,11 @@
     "USDCNY",
     "Treasury 10y",
     "Brent",
-    "Ouro",
-    "Minério (Singapura)"
+    "Ouro"
   ],
-  "missing_required_count": 7,
-  "missing_optional_count": 38,
-  "gerado_em": "2026-06-06T00:18:09",
+  "missing_required_count": 6,
+  "missing_optional_count": 36,
+  "gerado_em": "2026-06-06T09:22:43",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }
