@@ -1,9 +1,9 @@
 Principais Notícias desta Segunda-feira
 8 de junho de 2026
 BRASIL
-O Ibovespa caiu 2,22% e fechou aos 170.331 pontos (03/06/2026). O dólar (PTAX) subiu 0,51%, cotado a R$ 5,0409 (03/06/2026).
-Na curva de juros, DI1X27 em 14,64% (+0,00 p.p. no dia); DI1Z29 em 14,71% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,68% e 5 anos em 14,82% (base 05/06/2026).
-No Boletim Focus (29/05/2026), a mediana apontou IPCA 2026 em 5,09% (vs 5,09% no relatório anterior).
+O Ibovespa caiu 0,77% e fechou aos 169.019 pontos (05/06/2026). O dólar (PTAX) subiu 1,64%, cotado a R$ 5,1238 (05/06/2026).
+Na curva de juros, DI1X27 em 14,63% (-0,02 p.p. no dia); DI1Z29 em 14,72% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,68% e 5 anos em 14,82% (base 05/06/2026).
+No Boletim Focus (05/06/2026), a mediana apontou IPCA 2026 em 5,14% (vs 5,08% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
@@ -19,7 +19,7 @@ FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 17/06/2026.
+No radar, a próxima reunião do Copom está marcada para 16/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,4% do PIB (04/2026).
@@ -35,4 +35,15 @@ Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento d
 Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-Sem agenda consolidada no CSV offline no momento.
+08/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+09/06 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
+10/06 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
+10/06 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+10/06 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+10/06 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
+11/06 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
+11/06 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
+12/06 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
+12/06 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
+15/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+15/06 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)

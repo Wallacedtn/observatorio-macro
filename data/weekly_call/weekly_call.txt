@@ -1,30 +1,39 @@
 CALL SEMANAL
-Semana: 25/05/2026–29/05/2026
+Semana: 01/06/2026–05/06/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 2,01% na semana e fechou aos 173.788 pontos (na sexta-feira, 29/05/2026), vindo de 177.359 (na segunda-feira, 25/05/2026). No câmbio, o dólar (PTAX) subiu 0,99% e terminou em R$ 5,0563 (na sexta-feira, 29/05/2026), partindo de R$ 5,0066 (na segunda-feira, 25/05/2026). A divulgação do Boletim Focus (29/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,13% (estável vs. 5,13%). para 2027, a mediana caiu de 4,09% para 4,02%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima primeira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (25/05/2026)).
-No ouro, o metal caiu 1,17% na semana e encerrou em US$ 4489,29 (29/05/2026). Destaque no exterior: Os Estados Unidos (EUA) lançaram o segundo ataque contra o Irã em três dias, durante a madrugada desta quinta-feira (28). (Fonte: Agência Brasil (28/05/2026)).
+No Brasil, o Ibovespa caiu 1,85% na semana e fechou aos 169.019 pontos (na sexta-feira, 05/06/2026), vindo de 172.198 (na segunda-feira, 01/06/2026). No câmbio, o dólar (PTAX) subiu 1,87% e terminou em R$ 5,1238 (na sexta-feira, 05/06/2026), partindo de R$ 5,0297 (na segunda-feira, 01/06/2026). A divulgação do Boletim Focus (05/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,14% para 5,18%. para 2027, a mediana subiu de 4,06% para 4,09%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima segunda semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (01/06/2026)).
+No ouro, o metal caiu 2,98% na semana e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: A decisão do USTR foi anunciada na noite desta segunda-feira (1º) e tem por base termos da Seção 301 da Lei de Comércio dos EUA, de 1974. O USTR afirma que, nesses pontos, há prejuízo para empresas e exportações dos EUA. (Fonte: Agência Brasil (02/06/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 1,17% na semana e encerrou em US$ 4489,29 (29/05/2026).
+No ouro, o metal caiu 2,98% na semana e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (28/05/2026): Os Estados Unidos (EUA) lançaram o segundo ataque contra o Irã em três dias, durante a madrugada desta quinta-feira (28).
-- Agência Brasil (29/05/2026): Outro possível prejuízo é para as exportações brasileiras, que passam a ser alvo de maior escrutínio de países como EUA e aliados da Europa, que aceitam as classificações de Washington. Nenhum grupo criminoso no Brasil tem apoio, por razões ideológicas, na Europa, nos EUA ou na América Central.
+- Agência Brasil (02/06/2026): A decisão do USTR foi anunciada na noite desta segunda-feira (1º) e tem por base termos da Seção 301 da Lei de Comércio dos EUA, de 1974. O USTR afirma que, nesses pontos, há prejuízo para empresas e exportações dos EUA.
+- Agência Brasil (05/06/2026): O Departamento de Tesouro dos EUA incluiu, nessa quinta-feira (4), na lista de entidades sancionadas a Amistur Cuba, empresa de turismo da ilha, e a Minera la Victoria, joint venture formada pela empresa de mineração de ouro cubana Geominera em parceria com a australiana Antilles Gold.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 2,01% na semana e fechou aos 173.788 pontos (na sexta-feira, 29/05/2026), vindo de 177.359 (na segunda-feira, 25/05/2026). No câmbio, o dólar (PTAX) subiu 0,99% e terminou em R$ 5,0563 (na sexta-feira, 29/05/2026), partindo de R$ 5,0066 (na segunda-feira, 25/05/2026).
-No mercado doméstico, destaque para Bolsa tem pior mês desde 2023, e dólar sobe em maio — Agência Brasil - Durante o pregão desta sexta-feira, o Ibovespa chegou à mínima de pontos, menor nível desde janeiro, pressionado principalmente por ações ligadas. Também chamou atenção: Dólar cai para R$ 5,03 com alívio geopolítico e foco nos EUA — Agência Brasil - O indicador foi pressionado principalmente pelas ações da Petrobras e pela cautela em relação à evolução dos juros no Brasil.
-A divulgação do Boletim Focus (29/05/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,13% (estável vs. 5,13%). para 2027, a mediana caiu de 4,09% para 4,02%.
-Além disso, na cobertura de inflação e juros, destaque para Prévia da inflação varia , influenciada por alimentação e bebidas — Agência Brasil - O Índice Nacional de Preços ao Consumidor Amplo 15 (IPCA-15) variou 0,62% em maio, de acordo com o Instituto Brasileiro de Geografia e Estatística (IBGE) . Também chamou atenção: Mercado eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+O Ibovespa caiu 1,85% na semana e fechou aos 169.019 pontos (na sexta-feira, 05/06/2026), vindo de 172.198 (na segunda-feira, 01/06/2026). No câmbio, o dólar (PTAX) subiu 1,87% e terminou em R$ 5,1238 (na sexta-feira, 05/06/2026), partindo de R$ 5,0297 (na segunda-feira, 01/06/2026).
+No mercado doméstico, destaque para Ações de petróleo, gás e combustível têm movimentação recorde na B3 — Agência Brasil - As ações de petróleo, combustíveis e gás bateram recorde de movimentação financeira em março na B3. Também chamou atenção: Bolsa inicia junho com queda de , no menor nível desde janeiro — Agência Brasil - Ações de mineradoras e de bancos puxaram a queda da bolsa. Além disso, no câmbio, destaque para Bolsa sobe , e dólar cai para R$ 5, apesar de medida dos EUA — Agência Brasil - No mercado de câmbio, o dólar comercial acompanhou o movimento global de enfraquecimento da moeda frente a divisas de países emergentes.
+A divulgação do Boletim Focus (05/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,14% para 5,18%. para 2027, a mediana subiu de 4,06% para 4,09%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
 INFLAÇÃO E JUROS
-- Agência Brasil (25/05/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima primeira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
-- Agência Brasil (29/05/2026): O Banco Central também alterou a forma de cálculo do patrimônio líquido ajustado das instituições financeiras, incluindo mecanismos adicionais de proteção usados pelos bancos para absorver prejuízos em momentos de crise.
+- Agência Brasil (01/06/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima segunda semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+- Agência Brasil (03/06/2026): A federação alerta que, no caso de tributos e impostos que vençam nos dias em que não há compensação bancária, é necessário que o pagamento seja antecipado, para evitar a incidência de juros e multa.
 ATIVIDADE E EMPREGO
-- Agência Brasil (29/05/2026): O resultado do Produto Interno Bruto (PIB, conjunto de bens e serviços produzidos no país) foi divulgado na manhã desta sexta-feira (29) pelo Instituto Brasileiro de Geografia e Estatística (IBGE). O PIB é calculado com o auxílio de diversas pesquisas setoriais, como comércio, serviços, indústria e agropecuária.
-- Agência Brasil (26/05/2026): Com o aumento no mês passado, o resultado negativo nas transações correntes somou US$ 64,333 bilhões nos 12 meses encerrados em abril , o que corresponde a 2,66% do Produto Interno Bruto (PIB), indicador da soma dos bens e serviços produzidos no país.
+- Agência Brasil (03/06/2026): Dependendo do regime tributário adotado, os contribuintes podem gerar créditos relacionados a despesas ligadas à atividade econômica.
+- Agência Brasil (03/06/2026): Os representantes do setor mineral também destacaram a falta de estrutura da ANM como problema para aumentar a oferta pública de áreas para a atividade mineral.
 FISCAL E POLÍTICA
-- Agência Brasil (25/05/2026): Nesta quinta etapa do programa, o governo espera levantar R$ 50 bilhões, o que o tornaria o maior leilão do Eco Invest, estimou Rogério Ceron, secretário Executivo do Ministério da Fazenda.
-- Agência Brasil (28/05/2026): O reajuste será atenuado pela subvenção econômica instituída pelo governo federal nos termos da Medida Provisória nº 1.358, de 13 de maio de 2026, do Decreto nº 12.984 e da Portaria MF nº 1.496, de 25 de maio de 2026.
+- Agência Brasil (01/06/2026): De acordo com o procurador-geral adjunto da Dívida Ativa da União e do FGTS, Theo Lucas Borges, a mudança vai facilitar a transação para quem quer pagar a dívida e será benéfica para quem vai receber.
+- Agência Brasil (02/06/2026): O governo brasileiro reagiu com dureza à conclusão preliminar da investigação aberta pelos Estados Unidos com base na chamada Seção 301 da legislação comercial norte-americana. Segundo o governo, a investigação teria sido motivada por articulações ligadas à família Bolsonaro junto às autoridades americanas.
 
 DESTAQUES DA PRÓXIMA SEMANA
-Sem eventos relevantes no calendário offline para a semana seguinte.
+- 08/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 09/06/2026 08:30 | EUA: EUA: comércio internacional (BEA)
+- 10/06/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
+- 10/06/2026 9:30 | China: China: CPI (inflação ao consumidor)
+- 10/06/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 10/06/2026 | Europa: ECB: reunião de política monetária (dia 2) + coletiva
+- 11/06/2026 | Brasil: Pesquisa Mensal de Serviços
+- 11/06/2026 | Europa: ECB: reunião de política monetária (dia 2) + coletiva
+- 12/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor
+- 12/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
