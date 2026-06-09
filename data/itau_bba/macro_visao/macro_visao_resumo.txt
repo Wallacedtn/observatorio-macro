@@ -1,26 +1,33 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: O repasse da alta do petróleo para a inflação (22/05/2026)
-Extraído em: 2026-06-09T12:15:41
+Referência: A estagnação industrial brasileira (09/06/2026)
+Extraído em: 2026-06-09T16:16:06
 
 RESUMO (EXTRATIVO)
 
 ### Juros e política monetária
-- Esse quadro reforça um balanço de riscos altista para a inflação e tende a exigir maior cautela do Banco Central no ciclo de cortes à frente.
-- Macro Visão 22 de maio de 2026 Mapeando o repasse da alta do petróleo para inflação O aumento do preço do petróleo afeta a inflação por canais diretos, via combustíveis e energia, e indiretos, via custos intermediários de produção e de transporte.
-- Na Especificação 1, um choque de 10% no petróleo implica alta de cerca de 40 p.b.
+- A redução do tamanho do governo (gasto público/PIB) diminuiria a demanda por bens não-comercializáveis, gerando menor pressão de apreciação real do câmbio e reduzindo os juros de equilíbrio, evitando assim um crowding out do investimento.
+- Investimento e acumulação de capital, por sua vez, poderiam ser impulsionados por um melhor ambiente de negócios (redução de incertezas) e por um nível de juros de equilíbrio menor - este último fortemente influenciado pelo tamanho do governo (gasto público/PIB).
+- Além disso, um gasto elevado do governo acaba elevando os juros de equilíbrio e promovendo um crowding out do investimento.
+- Emprego em alta, mas produtividade em queda na indústria Em mais de uma década de observações, a produtividade do trabalho no Brasil não cresceu nem na indústria, nem em serviços, enquanto disparou na agropecuária.
 
 ### Inflação
-- 1 Assim como no Box do RTI, testamos se o grau de ancoragem das expectativas de inflação também impacta o repasse do choque de petróleo, mas não houve significância estatística.
-- Peso indireto de derivados no IPCA Fonte:Itaú Nesse exercício, um choque de 10% no petróleo pode elevar a inflação de preços livres em aproximadamente 70 p.b.
-- As leituras recentes dos IGPs sugerem que o choque de petróleo já está pressionando itens industriais, em especial bens de consumo final, ou seja, componentes mais conectados ao IPCA.
-- no IPCA cheio, enquanto a abordagem via TRU aponta um potencial máximo maior, de aproximadamente 70 p.b.
+- Não por acaso, com as pressões salariais em um contexto de baixo desemprego, os preços de serviços cresceram bem mais do que preços de bens industriais no período pós-pandemia6 (gráficos a seguir).
+- Sem ganhos consistentes de produtividade, salários mais altos - decorrentes de mecanismos de indexação automática, fricções trabalhistas e, conjunturalmente, da escassez de mão de obra - tendem a se traduzir em inflação de serviços ou compressão de margens no setor de bens comercializáveis, não em crescimento sustentado.
+- Algo similar ocorreu com a produtividade do setor de serviços, embora com emprego e produção ainda mais estáveis nesse setor.
+- Margens de lucro por setor Dadas as diferenças na capacidade de repassar aumentos de custos, as margens de lucro tendem a ser preservadas no setor de serviços, mas caem no setor industrial, quando há pressões salariais sem ganhos de produtividade.
 
 ### Atividade e trabalho
-- O canal indireto reflete os custos ao longo das cadeias produtivas: transporte, logística, energia, embalagens e insumos industriais.
+- Com a produção industrial revezando períodos de queda e estagnação, enquanto o emprego no setor se manteve resiliente, a produtividade industrial ficou estagnada em anos recentes, como vimos.
+- A escassez de mão-de-obra (indicada pela queda da taxa de desemprego, que atualmente está em patamares próximos ao recorde de baixa) levou a pressões salariais.
+- Diversas políticas econômicas - ligadas ao gasto público elevado, fricções no mercado de trabalho e dificuldades regulatórias - também impulsionam e agravam este círculo vicioso de estagnação e, se revertidas ou repensadas, poderiam colocar em movimento um círculo virtuoso de desenvolvimento industrial no Brasil.
+- De fato, há evidências claras de que o tamanho do governo (medido pelo gasto como proporção do PIB) tem correlação negativa com o investimento (gráfico).
+
+### Fiscal
+- O tamanho do governo Um nível elevado de gasto público, especialmente quando concentrado em despesas correntes, exerce um impacto assimétrico sobre os preços relativos ao ter um viés intrínseco em favor da demanda por não- comercializáveis.
+- Este processo é ainda impulsionado pela incerteza quanto à carga tributária futura (da economia como um todo e de seus setores) dada a elevada necessidade de financiamento das contas públicas, que é proporcional ao tamanho dos gastos do governo.
 
 ### Outros
-- A decomposição sugere que aproximadamente um terço desse efeito vem do diesel (cerca de 20 p.b.), em linha com o canal de fretes e transporte, enquanto os demais derivados respondem pela maior parte do impacto (cerca de 50 p.b.), refletindo a difusão por múltiplos insumos ao longo das cadeias.
-- Frente nosso cenário pré-conflito no Oriente Médio, há um impacto de 110 p.b.
-- Deficientes auditivos, todos os dias, 24h, 0800 722 1722.
+- Nesse contexto, instrumentos como concessões e parcerias público-privadas tornam-se mecanismos fundamentais para mobilizar poupança privada, ampliar a eficiência na execução de projetos e destravar investimentos em setores essenciais.
+- Macro Visão 9 de junho de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
 
 Fonte (download): Itaú BBA (2026-06-09)
