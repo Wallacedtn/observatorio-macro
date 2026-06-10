@@ -1,6 +1,6 @@
 {
   "ok": false,
-  "data_ref": "2026-06-09",
+  "data_ref": "2026-06-10",
   "missing_required": [
     "EURUSD",
     "USDJPY",
@@ -11,7 +11,7 @@
   ],
   "missing_required_count": 6,
   "missing_optional_count": 36,
-  "gerado_em": "2026-06-09T16:15:57",
+  "gerado_em": "2026-06-10T00:12:25",
   "cobertura_csv": "C:\\Dev\\tesouro\\data\\morning_call\\cobertura_morning_call.csv",
   "morning_call_txt_existe": true
 }

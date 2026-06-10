@@ -1,22 +1,22 @@
-Principais Notícias desta Terça-feira
-9 de junho de 2026
+Principais Notícias desta Quarta-feira
+10 de junho de 2026
 BRASIL
 O Ibovespa caiu 0,21% e fechou aos 168.669 pontos (08/06/2026). O dólar (PTAX) subiu 0,88%, cotado a R$ 5,1689 (08/06/2026).
-Na curva de juros, DI1X27 em 14,87% (+0,20 p.p. no dia); DI1Z29 em 14,87% (+0,12 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,89% e 5 anos em 14,92% (base 08/06/2026).
+Na curva de juros, DI1X27 em 14,91% (+0,04 p.p. no dia); DI1Z29 em 14,87% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,95% e 5 anos em 14,95% (base 09/06/2026).
 No Boletim Focus (05/06/2026), a mediana apontou IPCA 2026 em 5,14% (vs 5,08% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta terça-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta terça-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta quarta-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 16/06/2026.
@@ -35,7 +35,6 @@ Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento d
 Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-09/06 [US] EUA: comércio internacional (BEA) (https://www.bea.gov/news/schedule)
 10/06 [BR] Pesquisa Industrial Mensal: Produção Física - Regional (https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html)
 10/06 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 10/06 [CN] China: PPI (inflação ao produtor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
@@ -47,3 +46,4 @@ AGENDA (PRÓXIMOS DIAS)
 15/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 15/06 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
 15/06 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
+16/06 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
