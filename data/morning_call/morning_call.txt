@@ -1,31 +1,31 @@
-Principais Notícias desta Quinta-feira
-11 de junho de 2026
+Principais Notícias desta Sexta-feira
+12 de junho de 2026
 BRASIL
 O Ibovespa caiu 0,70% e fechou aos 168.619 pontos (10/06/2026). O dólar (PTAX) subiu 0,14%, cotado a R$ 5,1757 (10/06/2026).
-Na curva de juros, DI1X27 em 14,64% (-0,27 p.p. no dia); DI1Z29 em 14,56% (-0,32 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,94% e 5 anos em 14,97% (base 10/06/2026).
+Na curva de juros, DI1X27 em 14,61% (-0,04 p.p. no dia); DI1Z29 em 14,55% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,56% e 5 anos em 14,59% (base 11/06/2026).
 No Boletim Focus (05/06/2026), a mediana apontou IPCA 2026 em 5,14% (vs 5,08% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta sexta-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta quinta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 16/06/2026.
+No radar, a próxima reunião do Copom está marcada para 17/06/2026.
 Na inflação, o IPCA de 04/2026 foi de 0,67% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,4% do PIB (04/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
+Minério de ferro
+Os dados para Minério de ferro não estavam disponíveis no momento da atualização deste relatório.
 Petróleo
 Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
@@ -35,15 +35,4 @@ Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento d
 Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
-11/06 [BR] Pesquisa Mensal de Serviços (https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html)
-11/06 [EU] ECB: reunião de política monetária (dia 2) + coletiva (https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)
-12/06 [BR] Índice Nacional de Preços ao Consumidor (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html)
-12/06 [BR] Índice Nacional de Preços ao Consumidor Amplo (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html)
-15/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-15/06 [EU] Europa: comércio internacional de bens (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-15/06 [EU] Europa: produção industrial (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
-16/06 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
-16/06 [BR] Pesquisa Mensal de Comércio (https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html)
-16/06 [CN] China: atividade (desempenho econômico) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-16/06 [CN] China: investimento em ativos fixos (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
-16/06 [CN] China: investimento imobiliário (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+Sem agenda consolidada no CSV offline no momento.
