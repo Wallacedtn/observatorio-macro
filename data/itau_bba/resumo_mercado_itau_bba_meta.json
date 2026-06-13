@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-06-12T16:17:06",
+  "gerado_em": "2026-06-13T00:12:12",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/064b6212-2246-4cb4-81f6-11351e3bcc69/CenarioMacro_BRASIL_Maio26.pdf",
         "pdf_filename": "CenarioMacro_BRASIL_Maio26.pdf",
         "sha256": "5f74216fcac3099182589def8612c9ad3c267fa200a25075cb6e5db348073b2a",
-        "extraido_em": "2026-06-12T16:17:00",
+        "extraido_em": "2026-06-13T00:12:06",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 15667,
         "texto_lines": 2,
@@ -35,7 +35,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/ec79d19b-b8cc-406f-b4bc-5999919c8f53/09062026_MACRO_VISAO_Estagna%C3%A7%C3%A3o%20da%20Ind%C3%BAstria.pdf",
         "pdf_filename": "09062026_MACRO_VISAO_Estagna%C3%A7%C3%A3o%20da%20Ind%C3%BAstria.pdf",
         "sha256": "8365ef3301b03aed8216c04a459f951e79e0bdae479af2b50e5454971a2e1309",
-        "extraido_em": "2026-06-12T16:17:06",
+        "extraido_em": "2026-06-13T00:12:12",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 47069,
         "texto_lines": 2,
