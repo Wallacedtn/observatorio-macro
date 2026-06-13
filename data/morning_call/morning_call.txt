@@ -30,7 +30,7 @@ Petróleo
 Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, subiu 0,60%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
