@@ -1,36 +1,39 @@
 CALL SEMANAL
-Semana: 01/06/2026–05/06/2026
+Semana: 08/06/2026–12/06/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 1,85% na semana e fechou aos 169.019 pontos (na sexta-feira, 05/06/2026), vindo de 172.198 (na segunda-feira, 01/06/2026). No câmbio, o dólar (PTAX) subiu 1,87% e terminou em R$ 5,1238 (na sexta-feira, 05/06/2026), partindo de R$ 5,0297 (na segunda-feira, 01/06/2026). A divulgação do Boletim Focus (05/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,14% para 5,18%. para 2027, a mediana subiu de 4,06% para 4,09%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima segunda semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (01/06/2026)).
-No ouro, o metal caiu 2,98% na semana e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: A decisão do USTR foi anunciada na noite desta segunda-feira (1º) e tem por base termos da Seção 301 da Lei de Comércio dos EUA, de 1974. O USTR afirma que, nesses pontos, há prejuízo para empresas e exportações dos EUA. (Fonte: Agência Brasil (02/06/2026)).
+No Brasil, o Ibovespa subiu 1,46% na semana e fechou aos 171.133 pontos (na sexta-feira, 12/06/2026), vindo de 168.669 (na segunda-feira, 08/06/2026). No câmbio, o dólar (PTAX) caiu 1,68% e terminou em R$ 5,0821 (na sexta-feira, 12/06/2026), partindo de R$ 5,1689 (na segunda-feira, 08/06/2026). A divulgação do Boletim Focus (12/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,23% para 5,41%. para 2027, a mediana subiu de 4,10% para 4,23%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima terceira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (08/06/2026)).
+No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: É a retaliação da retaliação, depois de os Estados Unidos (EUA) terem respondido à derrubada de um helicóptero em Ormuz. O Ministério dos Negócios Estrangeiros iraniano considerou, após as retaliações de ambos os lados, que os ataques dos EUA prejudicaram os esforços diplomáticos em curso para pôr fim à guerra. (Fonte: Agência Brasil (10/06/2026)).
 
 CENÁRIO INTERNACIONAL
-No ouro, o metal caiu 2,98% na semana e encerrou em US$ 4315,91 (05/06/2026).
+No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (02/06/2026): A decisão do USTR foi anunciada na noite desta segunda-feira (1º) e tem por base termos da Seção 301 da Lei de Comércio dos EUA, de 1974. O USTR afirma que, nesses pontos, há prejuízo para empresas e exportações dos EUA.
-- Agência Brasil (05/06/2026): O Departamento de Tesouro dos EUA incluiu, nessa quinta-feira (4), na lista de entidades sancionadas a Amistur Cuba, empresa de turismo da ilha, e a Minera la Victoria, joint venture formada pela empresa de mineração de ouro cubana Geominera em parceria com a australiana Antilles Gold.
+- Agência Brasil (10/06/2026): É a retaliação da retaliação, depois de os Estados Unidos (EUA) terem respondido à derrubada de um helicóptero em Ormuz. O Ministério dos Negócios Estrangeiros iraniano considerou, após as retaliações de ambos os lados, que os ataques dos EUA prejudicaram os esforços diplomáticos em curso para pôr fim à guerra.
+- Agência Brasil (10/06/2026): O acordo entre Estados Unidos (EUA) e Quênia tem repercutido no país da África Oriental, onde a população teme risco à saúde pública com a transferência de americanos expostos ao vírus.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 1,85% na semana e fechou aos 169.019 pontos (na sexta-feira, 05/06/2026), vindo de 172.198 (na segunda-feira, 01/06/2026). No câmbio, o dólar (PTAX) subiu 1,87% e terminou em R$ 5,1238 (na sexta-feira, 05/06/2026), partindo de R$ 5,0297 (na segunda-feira, 01/06/2026).
-No mercado doméstico, destaque para Ações de petróleo, gás e combustível têm movimentação recorde na B3 — Agência Brasil - As ações de petróleo, combustíveis e gás bateram recorde de movimentação financeira em março na B3. Também chamou atenção: Bolsa inicia junho com queda de , no menor nível desde janeiro — Agência Brasil - Ações de mineradoras e de bancos puxaram a queda da bolsa. Além disso, no câmbio, destaque para Bolsa sobe , e dólar cai para R$ 5, apesar de medida dos EUA — Agência Brasil - No mercado de câmbio, o dólar comercial acompanhou o movimento global de enfraquecimento da moeda frente a divisas de países emergentes.
-A divulgação do Boletim Focus (05/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,14% para 5,18%. para 2027, a mediana subiu de 4,06% para 4,09%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+O Ibovespa subiu 1,46% na semana e fechou aos 171.133 pontos (na sexta-feira, 12/06/2026), vindo de 168.669 (na segunda-feira, 08/06/2026). No câmbio, o dólar (PTAX) caiu 1,68% e terminou em R$ 5,0821 (na sexta-feira, 12/06/2026), partindo de R$ 5,1689 (na segunda-feira, 08/06/2026).
+Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
+A divulgação do Boletim Focus (12/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,23% para 5,41%. para 2027, a mediana subiu de 4,10% para 4,23%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. Também chamou atenção: Inflação de maio fica em , influenciada por preço dos alimentos — Agência Brasil - Veja o comportamento da inflação mensal ao longo de 2026: O IPCA de maio veio acima da estimativa do mercado.
 INFLAÇÃO E JUROS
-- Agência Brasil (01/06/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima segunda semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
-- Agência Brasil (03/06/2026): A federação alerta que, no caso de tributos e impostos que vençam nos dias em que não há compensação bancária, é necessário que o pagamento seja antecipado, para evitar a incidência de juros e multa.
+- Agência Brasil (08/06/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima terceira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
+- Agência Brasil (12/06/2026): O IBGE divulgou também o Índice Nacional de Preços ao Consumidor Amplo (IPCA), conhecido como inflação oficial. Já o IPCA, para lares com renda de um até 40 salários mínimos.
 ATIVIDADE E EMPREGO
-- Agência Brasil (03/06/2026): Dependendo do regime tributário adotado, os contribuintes podem gerar créditos relacionados a despesas ligadas à atividade econômica.
+- Agência Brasil (10/06/2026): Ele detalhou o desemprego em queda, com a taxa de 5,6%, consolidando-se na média histórica mais baixa; o recorde de 103 milhões de brasileiros empregados formalmente; e o maior rendimento médio, atingindo o patamar entre R$ 3.370 e R$ 3.732.
+- Agência Brasil (11/06/2026): O Iatur reúne 22 das 166 atividades de serviços investigadas na pesquisa e que são ligadas à atividade turística, como hotéis, agências de viagens, bufê e transporte aéreo de passageiros.
 FISCAL E POLÍTICA
-- Agência Brasil (02/06/2026): O governo brasileiro reagiu com dureza à conclusão preliminar da investigação aberta pelos Estados Unidos com base na chamada Seção 301 da legislação comercial norte-americana. Segundo o governo, a investigação teria sido motivada por articulações ligadas à família Bolsonaro junto às autoridades americanas.
-- Agência Brasil (01/06/2026): De acordo com o procurador-geral adjunto da Dívida Ativa da União e do FGTS, Theo Lucas Borges, a mudança vai facilitar a transação para quem quer pagar a dívida e será benéfica para quem vai receber.
+- Agência Brasil (12/06/2026): A obra ferroviária é considerada estratégica pelo governo, que argumenta que a intervenção promove o desenvolvimento regional, a redução de custos logísticos e a geração de empregos.
+- Agência Brasil (12/06/2026): O termo pauta-bomba se refere a um projeto de lei ou uma matéria do Legislativo que cria despesas de valores altos, pressionando os cofres públicos, ou reduzindo a arrecadação, causando forte impacto negativo nas contas públicas e podendo violar a Lei de Responsabilidade Fiscal.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 08/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 09/06/2026 08:30 | EUA: EUA: comércio internacional (BEA)
-- 10/06/2026 | Brasil: Pesquisa Industrial Mensal: Produção Física - Regional
-- 10/06/2026 9:30 | China: China: CPI (inflação ao consumidor)
-- 10/06/2026 9:30 | China: China: PPI (inflação ao produtor)
-- 11/06/2026 | Brasil: Pesquisa Mensal de Serviços
-- 12/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor
-- 12/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo
+- 15/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 15/06/2026 13:00 | Europa: Europa: comércio internacional de bens (Eurostat)
+- 15/06/2026 13:00 | Europa: Europa: produção industrial (Eurostat)
+- 16/06/2026 00:00 | Brasil: Brasil: Copom (reunião)
+- 16/06/2026 | Brasil: Pesquisa Mensal de Comércio
+- 16/06/2026 10:00 | China: China: atividade (desempenho econômico)
+- 16/06/2026 10:00 | China: China: investimento em ativos fixos
+- 16/06/2026 10:00 | China: China: investimento imobiliário
+- 16/06/2026 10:00 | China: China: produção de energia
+- 16/06/2026 10:00 | China: China: produção industrial
