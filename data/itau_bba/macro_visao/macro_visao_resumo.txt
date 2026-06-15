@@ -1,33 +1,17 @@
 ITAÚ BBA — MACRO VISÃO
-Referência: A estagnação industrial brasileira (09/06/2026)
-Extraído em: 2026-06-15T12:15:38
+Referência: IDAT Salário Same Person Tracker (15/06/2026)
+Extraído em: 2026-06-15T16:24:42
 
 RESUMO (EXTRATIVO)
 
-### Juros e política monetária
-- A redução do tamanho do governo (gasto público/PIB) diminuiria a demanda por bens não-comercializáveis, gerando menor pressão de apreciação real do câmbio e reduzindo os juros de equilíbrio, evitando assim um crowding out do investimento.
-- Investimento e acumulação de capital, por sua vez, poderiam ser impulsionados por um melhor ambiente de negócios (redução de incertezas) e por um nível de juros de equilíbrio menor - este último fortemente influenciado pelo tamanho do governo (gasto público/PIB).
-- Além disso, um gasto elevado do governo acaba elevando os juros de equilíbrio e promovendo um crowding out do investimento.
-- Emprego em alta, mas produtividade em queda na indústria Em mais de uma década de observações, a produtividade do trabalho no Brasil não cresceu nem na indústria, nem em serviços, enquanto disparou na agropecuária.
-
 ### Inflação
-- Não por acaso, com as pressões salariais em um contexto de baixo desemprego, os preços de serviços cresceram bem mais do que preços de bens industriais no período pós-pandemia6 (gráficos a seguir).
-- Sem ganhos consistentes de produtividade, salários mais altos - decorrentes de mecanismos de indexação automática, fricções trabalhistas e, conjunturalmente, da escassez de mão de obra - tendem a se traduzir em inflação de serviços ou compressão de margens no setor de bens comercializáveis, não em crescimento sustentado.
-- Algo similar ocorreu com a produtividade do setor de serviços, embora com emprego e produção ainda mais estáveis nesse setor.
-- Margens de lucro por setor Dadas as diferenças na capacidade de repassar aumentos de custos, as margens de lucro tendem a ser preservadas no setor de serviços, mas caem no setor industrial, quando há pressões salariais sem ganhos de produtividade.
-
-### Atividade e trabalho
-- Com a produção industrial revezando períodos de queda e estagnação, enquanto o emprego no setor se manteve resiliente, a produtividade industrial ficou estagnada em anos recentes, como vimos.
-- A escassez de mão-de-obra (indicada pela queda da taxa de desemprego, que atualmente está em patamares próximos ao recorde de baixa) levou a pressões salariais.
-- Diversas políticas econômicas - ligadas ao gasto público elevado, fricções no mercado de trabalho e dificuldades regulatórias - também impulsionam e agravam este círculo vicioso de estagnação e, se revertidas ou repensadas, poderiam colocar em movimento um círculo virtuoso de desenvolvimento industrial no Brasil.
-- De fato, há evidências claras de que o tamanho do governo (medido pelo gasto como proporção do PIB) tem correlação negativa com o investimento (gráfico).
-
-### Fiscal
-- O tamanho do governo Um nível elevado de gasto público, especialmente quando concentrado em despesas correntes, exerce um impacto assimétrico sobre os preços relativos ao ter um viés intrínseco em favor da demanda por não- comercializáveis.
-- Este processo é ainda impulsionado pela incerteza quanto à carga tributária futura (da economia como um todo e de seus setores) dada a elevada necessidade de financiamento das contas públicas, que é proporcional ao tamanho dos gastos do governo.
+- The wage change of the stayers reflects adjustments associated with collective or individual bargaining, inflation pass -through, and internal compensation policies.
+- By accessing the material, you represent and confirm that you understand the risks related to the financial instruments described in this material and the laws in your jurisdiction relating to the provision and sale of financial service products.
 
 ### Outros
-- Nesse contexto, instrumentos como concessões e parcerias público-privadas tornam-se mecanismos fundamentais para mobilizar poupança privada, ampliar a eficiência na execução de projetos e destravar investimentos em setores essenciais.
-- Macro Visão 9 de junho de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
+- Macro Vision June 15, 2026 Please refer to the last page of this report for important disclosures, analyst and additional information.
+- The new indicator corresponds to the median of the percentage changes in each individual's earnings over a 12-month interval.
+- For example, we are able to decompose the set of workers into stayers (those who are with the same employer in t and t-12) and switchers (those who changed employer during the period), and thereby obtain a proxy for the turnover wage premium - we find that switchers receive a systematic premium over stayers (~3 p.p.
+- In addition, the share of switchers in the base (a proxy for turnover intensity) has a strong negative correlation with the unemployment rate reported by PNAD (-0.93 over the last 7 years).
 
 Fonte (download): Itaú BBA (2026-06-15)

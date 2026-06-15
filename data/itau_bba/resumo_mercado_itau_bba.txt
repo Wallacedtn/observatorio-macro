@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-06-15T12:15:38
+Gerado em: 2026-06-15T16:24:42
 
 RESUMO (EXTRATIVO)
 
@@ -10,22 +10,20 @@ RESUMO (EXTRATIVO)
 - Revisamos a nossa projeção de Selic terminal para 13,75% (de 13,25%), mantendo o ritmo de cortes de 25 p.b., sem espaço para aceleração.
 
 ### Inflação
-- Não por acaso, com as pressões salariais em um contexto de baixo desemprego, os preços de serviços cresceram bem mais do que preços de bens industriais no período pós-pandemia6 (gráficos a seguir).
 - Revisões altistas para o IPCA, com efeitos indiretos do choque externo e maior pressão em alimentos, se somam à persistência dos núcleos acima da meta e à deterioração das expectativas de inflação mesmo para prazos mais longos.
 - A expectativa de balanço mais apertado para commodities agrícolas ao longo do próximo ano tende a se traduzir em preços mais elevados e, consequentemente, em maior inflação de alimentos em 2027.
 - O cenário inflacionário seguiu piorando, enquanto a atividade se mantém sólida.
+- O preço de petróleo em patamar elevado e maior inflação sustentam uma arrecadação mais robusta no ano.
 
 ### Atividade e trabalho
 - 2027P 2024 2022 2023 2026P (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 5 2.
-- Com a produção industrial revezando períodos de queda e estagnação, enquanto o emprego no setor se manteve resiliente, a produtividade industrial ficou estagnada em anos recentes, como vimos.
-- A escassez de mão-de-obra (indicada pela queda da taxa de desemprego, que atualmente está em patamares próximos ao recorde de baixa) levou a pressões salariais.
-- Diversas políticas econômicas - ligadas ao gasto público elevado, fricções no mercado de trabalho e dificuldades regulatórias - também impulsionam e agravam este círculo vicioso de estagnação e, se revertidas ou repensadas, poderiam colocar em movimento um círculo virtuoso de desenvolvimento industrial no Brasil.
+- Para 2027, mantivemos o resultado primário de - 0,6% do PIB.
+- do PIB, continuará a crescer e em ritmos ainda mais expressivos.
 
 ### Fiscal
 - A perspectiva de ampliação das despesas com transferências, associada à redução da fila do INSS, deve aumentar o impulso fiscal no ano e evitar que a melhora conjuntural das receitas se traduza em uma melhora das contas públicas.
 - A esperada perda de fôlego do impulso fiscal deve ser parcialmente compensada, ao longo do tempo, por uma política monetária menos contracionista.
 - Incorporamos esse aumento de despesas com transferências no cenário (anteriormente presente apenas no balanço de riscos) e, consequentemente, a melhora conjuntural das receitas continua em não se traduzir em um resultado fiscal mais favorável.
-- O tamanho do governo Um nível elevado de gasto público, especialmente quando concentrado em despesas correntes, exerce um impacto assimétrico sobre os preços relativos ao ter um viés intrínseco em favor da demanda por não- comercializáveis.
 
 ### Câmbio e externo
 - 2 Mantivemos a nossa projeção de déficit em conta corrente em US$ 69 bilhões em 2026, mas revisamos 2027 para US$ 72 bilhões (de US$ 77 bilhões).
