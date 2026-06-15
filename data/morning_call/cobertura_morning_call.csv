@@ -44,8 +44,8 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-15,brasil,dados_curto_prazo_br,ibov_var_dia,-0.21224861076286627,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-06-15,brasil,dados_curto_prazo_br,ibov_var_mes,-0.6184740821612356,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-15,brasil,dados_curto_prazo_br,ibov_var_ano,6.5990195528812245,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-15,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.542,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-15,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.018000000000000682,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-15,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.405,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-15,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.15500000000000114,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-15,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.399,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-15,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.016000000000000014,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-15,brasil,dados_curto_prazo_br,pre_2_anos,14.476,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
@@ -57,7 +57,7 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-15,brasil,ipca_mensal_ibge.csv,ipca_mensal_ref,05/2026,False,True,,IPCA,Aparece se houver valor e mês ref.
 2026-06-15,brasil,dados_macro_fiscal_br,desemprego_pnad,5.8,False,True,,taxa de desocupação,Aparece se houver valor e referência
 2026-06-15,brasil,dados_macro_fiscal_br,desemprego_ref,TRI ATÉ ABR/2026,False,True,,taxa de desocupação,Aparece se houver valor e referência
-2026-06-15,brasil,dados_macro_fiscal_br,divida_bruta_pct_pib,80.37,False,True,,dívida bruta,Aparece se houver valor e referência
+2026-06-15,brasil,dados_macro_fiscal_br,divida_bruta_pct_pib,80.19,False,True,,dívida bruta,Aparece se houver valor e referência
 2026-06-15,brasil,dados_macro_fiscal_br,divida_ref,04/2026,False,True,,dívida bruta,Aparece se houver valor e referência
 2026-06-15,brasil,dados_macro_fiscal_br,primario_mes_real_bi,25.197632599402333,False,False,,resultado primário,Aparece se não houver dívida
 2026-06-15,brasil,dados_macro_fiscal_br,primario_mes_delta_real_bi_aa,7.002410461211891,False,False,,resultado primário,Aparece se não houver dívida
