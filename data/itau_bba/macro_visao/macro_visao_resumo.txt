@@ -1,6 +1,6 @@
 ITAÚ BBA — MACRO VISÃO
 Referência: IDAT Salário Same Person Tracker (15/06/2026)
-Extraído em: 2026-06-15T16:24:42
+Extraído em: 2026-06-16T00:15:07
 
 RESUMO (EXTRATIVO)
 
@@ -14,4 +14,4 @@ RESUMO (EXTRATIVO)
 - For example, we are able to decompose the set of workers into stayers (those who are with the same employer in t and t-12) and switchers (those who changed employer during the period), and thereby obtain a proxy for the turnover wage premium - we find that switchers receive a systematic premium over stayers (~3 p.p.
 - In addition, the share of switchers in the base (a proxy for turnover intensity) has a strong negative correlation with the unemployment rate reported by PNAD (-0.93 over the last 7 years).
 
-Fonte (download): Itaú BBA (2026-06-15)
+Fonte (download): Itaú BBA (2026-06-16)

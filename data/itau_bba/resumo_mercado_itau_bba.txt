@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-06-15T16:24:42
+Gerado em: 2026-06-16T00:15:07
 
 RESUMO (EXTRATIVO)
 
@@ -34,4 +34,4 @@ RESUMO (EXTRATIVO)
 - Fundamentos seguem dando suporte para a moeda no curto prazo, mas a incerteza típica de anos eleitorais justifica nossa projeção de alguma depreciação ao longo do ano.
 - O ciclo de calibração indica que a intenção da autoridade monetária é de encerrar com taxa terminal ainda em terreno contracionista, num cenário de expectativas desancoradas e hiato positivo.
 
-Fonte: Itaú BBA (2026-06-15)
+Fonte: Itaú BBA (2026-06-16)
