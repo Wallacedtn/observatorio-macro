@@ -20,10 +20,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-16,mundo,mercados_globais.csv:dow_fut_var_pct,var_dow_future,,True,False,True,Dow Jones Futuro,Aparece se os 3 futuros existirem
 2026-06-16,mundo,mercados_globais.csv:sp_fut_var_pct,var_sp_future,,True,False,True,S&P 500 Futuro,Aparece se os 3 futuros existirem
 2026-06-16,mundo,mercados_globais.csv:nasdaq_fut_var_pct,var_nasdaq_future,,True,False,True,Nasdaq Futuro,Aparece se os 3 futuros existirem
-2026-06-16,mundo,mercados_globais.csv:wti_usd,preco_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-06-16,mundo,mercados_globais.csv:wti_var_pct,var_wti,,True,False,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
-2026-06-16,mundo,mercados_globais.csv:brent_usd,preco_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
-2026-06-16,mundo,mercados_globais.csv:brent_var_pct,var_brent,,True,False,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-06-16,mundo,mercados_globais.csv:wti_usd,preco_wti,95.0,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-06-16,mundo,mercados_globais.csv:wti_var_pct,var_wti,0.7209499575911771,False,True,True,Petróleo WTI,Aparece se preço+var (WTI e Brent) existirem
+2026-06-16,mundo,mercados_globais.csv:brent_usd,preco_brent,97.46,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
+2026-06-16,mundo,mercados_globais.csv:brent_var_pct,var_brent,0.1747353273717555,False,True,True,Petróleo Brent,Aparece se preço+var (WTI e Brent) existirem
 2026-06-16,mundo,mercados_globais.csv:ouro_usd,preco_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-06-16,mundo,mercados_globais.csv:ouro_var_pct,var_ouro,,True,False,True,Ouro,Aparece se preço+var existirem
 2026-06-16,mundo,mercados_globais.csv:minerio_ferro_usd,preco_minerio_singapura,111.6461538461538,False,True,True,Minério de ferro,Aparece se preço+var existirem
@@ -32,11 +32,11 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-16,mundo,mercados_globais.csv:gbpusd,nivel_gbp_usd,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-06-16,mundo,mercados_globais.csv:usdjpy,nivel_usd_jpy,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
 2026-06-16,mundo,mercados_globais.csv:usdcny,nivel_usd_cny,,True,False,True,O euro era negociado,Aparece se EURUSD/GBPUSD/USDJPY/USDCNY existirem
-2026-06-16,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,,True,False,True,índice do dólar,Aparece se var existir
-2026-06-16,mundo,mercados_globais.csv:ust_2y,yield_2y,,True,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-06-16,mundo,mercados_globais.csv:ust_5y,yield_5y,,True,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-06-16,mundo,mercados_globais.csv:ust_10y,yield_10y,,True,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
-2026-06-16,mundo,mercados_globais.csv:ust_30y,yield_30y,,True,False,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-06-16,mundo,mercados_globais.csv:usd_index_var_pct,var_dxy,-0.507919751842778,False,True,True,índice do dólar,Aparece se var existir
+2026-06-16,mundo,mercados_globais.csv:ust_2y,yield_2y,4.09,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-06-16,mundo,mercados_globais.csv:ust_5y,yield_5y,4.21,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-06-16,mundo,mercados_globais.csv:ust_10y,yield_10y,4.48,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
+2026-06-16,mundo,mercados_globais.csv:ust_30y,yield_30y,4.97,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-06-16,brasil,dados_curto_prazo_br,selic_meta,14.5,False,False,,Selic,Aparece no parágrafo Brasil
 2026-06-16,brasil,dados_curto_prazo_br,ptax_fechamento,5.0821,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
 2026-06-16,brasil,dados_curto_prazo_br,ptax_variacao_dia,-1.26476530929438,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
@@ -44,10 +44,10 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-16,brasil,dados_curto_prazo_br,ibov_var_dia,-0.21224861076286627,False,True,,Ibovespa,Aparece no parágrafo Brasil
 2026-06-16,brasil,dados_curto_prazo_br,ibov_var_mes,-0.6184740821612356,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-16,brasil,dados_curto_prazo_br,ibov_var_ano,6.5990195528812245,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-16,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.375,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-16,brasil,dados_curto_prazo_br,di_2_anos_delta,0.025000000000000355,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-16,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.205,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-16,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.02999999999999936,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-16,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.405,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-16,brasil,dados_curto_prazo_br,di_2_anos_delta,0.054999999999999716,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-16,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.35,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-16,brasil,dados_curto_prazo_br,di_5_anos_delta,0.11500000000000021,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-16,brasil,dados_curto_prazo_br,pre_2_anos,14.3356,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-16,brasil,dados_curto_prazo_br,pre_5_anos,14.3908,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-16,brasil,dados_curto_prazo_br,data_curva_anbima,15/06/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)

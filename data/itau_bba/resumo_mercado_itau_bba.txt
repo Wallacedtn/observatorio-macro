@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-06-16T12:14:26
+Gerado em: 2026-06-16T16:09:53
 
 RESUMO (EXTRATIVO)
 
@@ -17,6 +17,7 @@ RESUMO (EXTRATIVO)
 
 ### Atividade e trabalho
 - 2027P 2024 2022 2023 2026P (*) Taxa de desemprego medida pela Pnad Contínua, com ajuste sazonal próprio 2025 5 2.
+- Esse conjunto de evidências aponta para um mercado de trabalho ainda apertado, com o IDAT Salário SPT em retomada, prêmio rel evante para mobilidade entre empregos, e rotatividade historicamente elevada.
 - Para 2027, mantivemos o resultado primário de - 0,6% do PIB.
 - do PIB, continuará a crescer e em ritmos ainda mais expressivos.
 
@@ -30,8 +31,8 @@ RESUMO (EXTRATIVO)
 
 ### Outros
 - A revisão para o próximo ano incorpora preços de grãos mais altos impactando o saldo comercial, agora projetado em US$ 80 bilhões (de US$ 75 bilhões).
+- O novo indicador corresponde à mediana das variações percentuais dos rendimentos de cada indivíduo em um int ervalo de 12 meses.
+- No mês mais recente da série, a variação mediana da remuneração dos switchers ficou próximo de 11% enquanto a dos stayers ficou em torno de 8%.
 - Nossa projeção, porém, segue incorporando alguma depreciação ao longo do ano, justificada pela volatilidade tipicamente observada nos anos de eleição.
-- Fundamentos seguem dando suporte para a moeda no curto prazo, mas a incerteza típica de anos eleitorais justifica nossa projeção de alguma depreciação ao longo do ano.
-- O ciclo de calibração indica que a intenção da autoridade monetária é de encerrar com taxa terminal ainda em terreno contracionista, num cenário de expectativas desancoradas e hiato positivo.
 
 Fonte: Itaú BBA (2026-06-16)

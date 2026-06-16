@@ -1,17 +1,27 @@
 ITAÚ BBA — MACRO VISÃO
 Referência: IDAT Salário Same Person Tracker (15/06/2026)
-Extraído em: 2026-06-16T12:14:26
+Extraído em: 2026-06-16T16:09:53
 
 RESUMO (EXTRATIVO)
 
+### Juros e política monetária
+- Devido a sua abrangência , o IDAT Salário SPT permite recortes que os indicadores tradicionais não alcançam: por permanência no emprego ( stayers vs.
+- IDAT Salário SPT por gênero: dinâmica do diferencial O recorte por gênero é informativo porque o diferencial de ritmo de reajuste responde de forma distinta em diferentes fases do ciclo econômico.
+- Em 2024 e início de 2025, a relação se inverteu: a mediana dos salários da metade inferior passou a crescer marginalmente acima, o que sinaliza que o aperto residual no mercado de trabalho se concentra mais nos níveis salariais baixos.
+
 ### Inflação
-- The wage change of the stayers reflects adjustments associated with collective or individual bargaining, inflation pass -through, and internal compensation policies.
-- By accessing the material, you represent and confirm that you understand the risks related to the financial instruments described in this material and the laws in your jurisdiction relating to the provision and sale of financial service products.
+- A variação salarial dos stayers reflete reajustes associados a dissídios coletivos ou individuais, repasse de inflação e políticas internas de remuneração.
+- Ao acessar este material, você declara e co nfirma que compreende os riscos relativos aos mercados abordados neste relatório e às leis em sua jurisdição referentes a provisão e venda de produtos de serviço financeiro.
+
+### Atividade e trabalho
+- Esse conjunto de evidências aponta para um mercado de trabalho ainda apertado, com o IDAT Salário SPT em retomada, prêmio rel evante para mobilidade entre empregos, e rotatividade historicamente elevada.
+- A persistência do prêmio mesmo em períodos de folga no mercado de trabalho é intuitiva: indica que a troca de emprego tipicamente é acompanhada por ganhos salariais; a magnitude desse prêmio, no entanto, muda de acordo com o ciclo.
+- Já a intensidade da rotação é sistematicamente distinta entre os gêneros, com homens trocando de emprego em frequência superior às mulheres ao longo de praticamente toda a série.
 
 ### Outros
-- Macro Vision June 15, 2026 Please refer to the last page of this report for important disclosures, analyst and additional information.
-- The new indicator corresponds to the median of the percentage changes in each individual's earnings over a 12-month interval.
-- For example, we are able to decompose the set of workers into stayers (those who are with the same employer in t and t-12) and switchers (those who changed employer during the period), and thereby obtain a proxy for the turnover wage premium - we find that switchers receive a systematic premium over stayers (~3 p.p.
-- In addition, the share of switchers in the base (a proxy for turnover intensity) has a strong negative correlation with the unemployment rate reported by PNAD (-0.93 over the last 7 years).
+- O novo indicador corresponde à mediana das variações percentuais dos rendimentos de cada indivíduo em um int ervalo de 12 meses.
+- No mês mais recente da série, a variação mediana da remuneração dos switchers ficou próximo de 11% enquanto a dos stayers ficou em torno de 8%.
+- Ao longo de 2026, observa-se uma nova inversão - desta vez mais acentuada: a mediana dos salários da metade superior voltou a se descolar para cima, acelerando em relação ao início do ano, enquanto a metade inferior permaneceu relativamente estável.
+- Macro Visão 15 de junho de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
 
 Fonte (download): Itaú BBA (2026-06-16)

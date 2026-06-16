@@ -2,7 +2,7 @@ Principais Notícias desta Terça-feira
 16 de junho de 2026
 BRASIL
 O Ibovespa caiu 0,21% e fechou aos 171.133 pontos (12/06/2026). O dólar (PTAX) caiu 1,26%, cotado a R$ 5,0821 (12/06/2026).
-Na curva de juros, DI1X27 em 14,38% (+0,03 p.p. no dia); DI1Z29 em 14,21% (-0,03 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,34% e 5 anos em 14,39% (base 15/06/2026).
+Na curva de juros, DI1X27 em 14,40% (+0,05 p.p. no dia); DI1Z29 em 14,35% (+0,12 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,34% e 5 anos em 14,39% (base 15/06/2026).
 No Boletim Focus (12/06/2026), a mediana apontou IPCA 2026 em 5,33% (vs 5,20% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -26,13 +26,13 @@ No fiscal, a dívida bruta do governo geral estava em 80,2% do PIB (04/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
-Petróleo
-Os dados para WTI não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Brent não estavam disponíveis no momento da atualização deste relatório.
+Petróleo em alta
+Petróleo WTI, +0,72%, a US$ 95,00 o barril
+Petróleo Brent, +0,17%, a US$ 97,46 o barril
 CÂMBIO E TREASURIES
-Os dados para índice do dólar não estavam disponíveis no momento da atualização deste relatório.
+No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,51%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Os dados para Treasuries (2y/5y/10y/30y) não estavam disponíveis no momento da atualização deste relatório.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,09%, os de 5 anos em 4,21%, os de 10 anos em 4,48% e os de 30 anos em 4,97%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 16/06 [BR] Brasil: Copom (reunião) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
