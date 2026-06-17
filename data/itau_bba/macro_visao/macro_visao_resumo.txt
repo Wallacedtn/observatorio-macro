@@ -1,6 +1,6 @@
 ITAÚ BBA — MACRO VISÃO
 Referência: IDAT Salário Same Person Tracker (15/06/2026)
-Extraído em: 2026-06-16T16:09:53
+Extraído em: 2026-06-17T00:06:38
 
 RESUMO (EXTRATIVO)
 
@@ -24,4 +24,4 @@ RESUMO (EXTRATIVO)
 - Ao longo de 2026, observa-se uma nova inversão - desta vez mais acentuada: a mediana dos salários da metade superior voltou a se descolar para cima, acelerando em relação ao início do ano, enquanto a metade inferior permaneceu relativamente estável.
 - Macro Visão 15 de junho de 2026 A última página deste relatório contém informações importantes sobre o seu conteúdo.
 
-Fonte (download): Itaú BBA (2026-06-16)
+Fonte (download): Itaú BBA (2026-06-17)
