@@ -1,22 +1,22 @@
-Principais Notícias desta Domingo
-21 de junho de 2026
+Principais Notícias desta Segunda-feira
+22 de junho de 2026
 BRASIL
 O Ibovespa caiu 0,10% e fechou aos 168.278 pontos (18/06/2026). O dólar (PTAX) subiu 1,92%, cotado a R$ 5,1607 (18/06/2026).
 Na curva de juros, DI1X27 em 14,81% (+0,00 p.p. no dia); DI1Z29 em 14,96% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,87% e 5 anos em 15,03% (base 19/06/2026).
 No Boletim Focus (12/06/2026), a mediana apontou IPCA 2026 em 5,33% (vs 5,20% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta domingo, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta domingo, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta segunda-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta domingo, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta segunda-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
@@ -43,3 +43,4 @@ AGENDA (PRÓXIMOS DIAS)
 25/06 [BR] Índice Nacional de Preços ao Consumidor Amplo Especial (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-especial.html)
 25/06 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
 27/06 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+29/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
