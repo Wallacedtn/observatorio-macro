@@ -1,39 +1,36 @@
 CALL SEMANAL
-Semana: 08/06/2026–12/06/2026
+Semana: 15/06/2026–19/06/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 1,46% na semana e fechou aos 171.133 pontos (na sexta-feira, 12/06/2026), vindo de 168.669 (na segunda-feira, 08/06/2026). No câmbio, o dólar (PTAX) caiu 1,68% e terminou em R$ 5,0821 (na sexta-feira, 12/06/2026), partindo de R$ 5,1689 (na segunda-feira, 08/06/2026). A divulgação do Boletim Focus (12/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,23% para 5,41%. para 2027, a mediana subiu de 4,10% para 4,23%. Destaque na semana: Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima terceira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. (Fonte: Agência Brasil (08/06/2026)).
-No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: É a retaliação da retaliação, depois de os Estados Unidos (EUA) terem respondido à derrubada de um helicóptero em Ormuz. O Ministério dos Negócios Estrangeiros iraniano considerou, após as retaliações de ambos os lados, que os ataques dos EUA prejudicaram os esforços diplomáticos em curso para pôr fim à guerra. (Fonte: Agência Brasil (10/06/2026)).
+No Brasil, o Ibovespa caiu 1,08% na semana e fechou aos 168.576 pontos (na sexta-feira, 19/06/2026), vindo de 170.415 (na segunda-feira, 15/06/2026). No câmbio, o dólar (PTAX) subiu 2,01% e terminou em R$ 5,1436 (na sexta-feira, 19/06/2026), partindo de R$ 5,0424 (na segunda-feira, 15/06/2026). A divulgação do Boletim Focus (19/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,41% para 5,41%. para 2027, a mediana caiu de 4,24% para 4,24%. Destaque na semana: Pela segunda semana seguida, às vésperas da reunião do Comitê de Política Monetária (Copom) do Banco Central (BC), o mercado financeiro elevou a estimativa para a taxa básica de juros, a Selic. (Fonte: Agência Brasil (15/06/2026)).
+No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: Embora ainda seja um esboço, o tratado marcou o maior avanço na resolução do conflito que já causou milhares de mortes e abalou os mercados de energia desde que teve início com os ataques conjuntos dos Estados Unidos (EUA) e de Israel ao Irã, em fevereiro. (Fonte: Agência Brasil (15/06/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (10/06/2026): É a retaliação da retaliação, depois de os Estados Unidos (EUA) terem respondido à derrubada de um helicóptero em Ormuz. O Ministério dos Negócios Estrangeiros iraniano considerou, após as retaliações de ambos os lados, que os ataques dos EUA prejudicaram os esforços diplomáticos em curso para pôr fim à guerra.
-- Agência Brasil (10/06/2026): O acordo entre Estados Unidos (EUA) e Quênia tem repercutido no país da África Oriental, onde a população teme risco à saúde pública com a transferência de americanos expostos ao vírus.
+- Agência Brasil (15/06/2026): Embora ainda seja um esboço, o tratado marcou o maior avanço na resolução do conflito que já causou milhares de mortes e abalou os mercados de energia desde que teve início com os ataques conjuntos dos Estados Unidos (EUA) e de Israel ao Irã, em fevereiro.
+- Agência Brasil (18/06/2026): O professor lembra que os EUA foram um parceiro da China no desenvolvimento econômico do país asiático, o que não ocorre com Cuba. Nas últimas semanas, o Departamento de Estado dos EUA aumentou a pressão contra Cuba com novas sanções aos setores de turismo, mineração de ouro e contra a estatal do petróleo .
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 1,46% na semana e fechou aos 171.133 pontos (na sexta-feira, 12/06/2026), vindo de 168.669 (na segunda-feira, 08/06/2026). No câmbio, o dólar (PTAX) caiu 1,68% e terminou em R$ 5,0821 (na sexta-feira, 12/06/2026), partindo de R$ 5,1689 (na segunda-feira, 08/06/2026).
+O Ibovespa caiu 1,08% na semana e fechou aos 168.576 pontos (na sexta-feira, 19/06/2026), vindo de 170.415 (na segunda-feira, 15/06/2026). No câmbio, o dólar (PTAX) subiu 2,01% e terminou em R$ 5,1436 (na sexta-feira, 19/06/2026), partindo de R$ 5,0424 (na segunda-feira, 15/06/2026).
 Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (12/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,23% para 5,41%. para 2027, a mediana subiu de 4,10% para 4,23%.
-Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro eleva previsão da inflação para este ano — Agência Brasil - O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação. Também chamou atenção: Inflação de maio fica em , influenciada por preço dos alimentos — Agência Brasil - Veja o comportamento da inflação mensal ao longo de 2026: O IPCA de maio veio acima da estimativa do mercado.
+A divulgação do Boletim Focus (19/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,41% para 5,41%. para 2027, a mediana caiu de 4,24% para 4,24%.
+Além disso, na cobertura de inflação e juros, destaque para Copom avalia indicadores econômicos e decide sobre Selic — Agência Brasil - O Copom vai avaliar os indicadores da economia brasileira e global e deliberar se há espaço. Também chamou atenção: Copom reduz taxa Selic para ao ano — Agência Brasil - O Copom iniciou o corte dos juros em março, num cenário de queda da inflação.
 INFLAÇÃO E JUROS
-- Agência Brasil (08/06/2026): Com a guerra no Oriente Médio pressionando o preço dos combustíveis e a inflação, a previsão para o IPCA deste ano foi elevada pela décima terceira semana seguida, estourando o intervalo da meta que deve ser perseguida pelo BC. O Copom voltou a cortar os juros na reunião passada, num cenário de queda da inflação.
-- Agência Brasil (12/06/2026): O IBGE divulgou também o Índice Nacional de Preços ao Consumidor Amplo (IPCA), conhecido como inflação oficial. Já o IPCA, para lares com renda de um até 40 salários mínimos.
+- Agência Brasil (15/06/2026): Pela segunda semana seguida, às vésperas da reunião do Comitê de Política Monetária (Copom) do Banco Central (BC), o mercado financeiro elevou a estimativa para a taxa básica de juros, a Selic.
+- Agência Brasil (17/06/2026): A decisão de reduzir a Selic de 14,50% para 14,25% ao ano foi anunciada nesta quarta-feira (17) pelo Comitê de Política Monetária (Copom) do Banco Central (BC).
 ATIVIDADE E EMPREGO
-- Agência Brasil (10/06/2026): Ele detalhou o desemprego em queda, com a taxa de 5,6%, consolidando-se na média histórica mais baixa; o recorde de 103 milhões de brasileiros empregados formalmente; e o maior rendimento médio, atingindo o patamar entre R$ 3.370 e R$ 3.732.
-- Agência Brasil (11/06/2026): O Iatur reúne 22 das 166 atividades de serviços investigadas na pesquisa e que são ligadas à atividade turística, como hotéis, agências de viagens, bufê e transporte aéreo de passageiros.
+- Agência Brasil (16/06/2026): O Brasil aplica cerca de 1,23% do Produto Interno Bruto (PIB) em P&D, sendo 0,61% da iniciativa privada e 0,62% de origem governamental.
+- Agência Brasil (19/06/2026): Segundo o Ministério do Trabalho e Emprego (MTE), o envio dentro do prazo permite identificar os trabalhadores que atendem aos critérios para receber o benefício. Mais informações podem ser obtidas pelo telefone 158 ou em unidades das Superintendências Regionais do Trabalho e Emprego.
 FISCAL E POLÍTICA
-- Agência Brasil (12/06/2026): O termo pauta-bomba se refere a um projeto de lei ou uma matéria do Legislativo que cria despesas de valores altos, pressionando os cofres públicos, ou reduzindo a arrecadação, causando forte impacto negativo nas contas públicas e podendo violar a Lei de Responsabilidade Fiscal.
-- Agência Brasil (12/06/2026): A informação foi passada hoje (12) à imprensa pelo secretário do Tesouro Nacional, Daniel Leal. Considerada a rainha do futebol feminino e eleita seis vezes a melhor jogadora do mundo, Marta se tornou embaixadora do Tesouro Direto, em cerimônia nesta manhã na sede da B3, na capital paulista.
+- Agência Brasil (15/06/2026): Além do relatório mensal, o Tesouro Nacional disponibiliza os dados no Painel de Garantias Honradas . Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
+- Agência Brasil (17/06/2026): Parlamentares da oposição acusam o governo de elevar a carga tributária. Para Durigan, as medidas adotadas pelo governo, em relação aos tributos, foram tomadas com objetivo de realizar justiça tributária.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 15/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 16/06/2026 00:00 | Brasil: Brasil: Copom (reunião)
-- 16/06/2026 | Brasil: Pesquisa Mensal de Comércio
-- 16/06/2026 10:00 | China: China: atividade (desempenho econômico)
-- 16/06/2026 10:00 | China: China: investimento em ativos fixos
-- 16/06/2026 10:00 | China: China: investimento imobiliário
-- 16/06/2026 10:00 | China: China: produção de energia
-- 16/06/2026 10:00 | China: China: produção industrial
-- 16/06/2026 10:00 | China: China: vendas no varejo
-- 16/06/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
+- 22/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 23/06/2026 08:00 | Brasil: Brasil: Copom (ata/comunicado)
+- 24/06/2026 08:30 | EUA: EUA: transações internacionais (BEA)
+- 25/06/2026 08:00 | Brasil: Brasil: Relatório de Política Monetária (BCB)
+- 25/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
+- 25/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo Especial
+- 25/06/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
