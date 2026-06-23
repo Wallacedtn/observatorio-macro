@@ -40,14 +40,14 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-23,brasil,dados_curto_prazo_br,selic_meta,14.25,False,False,,Selic,Aparece no parágrafo Brasil
 2026-06-23,brasil,dados_curto_prazo_br,ptax_fechamento,5.1436,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
 2026-06-23,brasil,dados_curto_prazo_br,ptax_variacao_dia,-0.3313503982018018,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
-2026-06-23,brasil,dados_curto_prazo_br,ibov_nivel,168576.0,False,True,,Ibovespa,Aparece no parágrafo Brasil
-2026-06-23,brasil,dados_curto_prazo_br,ibov_var_dia,0.17708791404700275,False,True,,Ibovespa,Aparece no parágrafo Brasil
-2026-06-23,brasil,dados_curto_prazo_br,ibov_var_mes,-2.1033926061859054,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-23,brasil,dados_curto_prazo_br,ibov_var_ano,5.006260161082343,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-23,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.685,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-23,brasil,dados_curto_prazo_br,di_2_anos_delta,0.005000000000000782,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-23,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.78,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-23,brasil,dados_curto_prazo_br,di_5_anos_delta,0.0,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,ibov_nivel,170370.0,False,True,,Ibovespa,Aparece no parágrafo Brasil
+2026-06-23,brasil,dados_curto_prazo_br,ibov_var_dia,1.0642084282460162,False,True,,Ibovespa,Aparece no parágrafo Brasil
+2026-06-23,brasil,dados_curto_prazo_br,ibov_var_mes,-1.0615686593340223,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,ibov_var_ano,6.123745631902522,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.677,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.0030000000000001137,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.765,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-23,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.014999999999998792,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-23,brasil,dados_curto_prazo_br,pre_2_anos,14.7135,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-23,brasil,dados_curto_prazo_br,pre_5_anos,14.8354,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-23,brasil,dados_curto_prazo_br,data_curva_anbima,22/06/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
