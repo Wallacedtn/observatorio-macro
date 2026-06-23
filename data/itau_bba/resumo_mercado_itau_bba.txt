@@ -1,5 +1,5 @@
 ITAÚ BBA — RESUMO DE MERCADO (CONSOLIDADO)
-Gerado em: 2026-06-22T16:09:46
+Gerado em: 2026-06-23T00:07:17
 
 RESUMO (EXTRATIVO)
 
@@ -35,4 +35,4 @@ RESUMO (EXTRATIVO)
 - No mês mais recente da série, a variação mediana da remuneração dos switchers ficou próximo de 11% enquanto a dos stayers ficou em torno de 8%.
 - Nossa projeção, porém, segue incorporando alguma depreciação ao longo do ano, justificada pela volatilidade tipicamente observada nos anos de eleição.
 
-Fonte: Itaú BBA (2026-06-22)
+Fonte: Itaú BBA (2026-06-23)
