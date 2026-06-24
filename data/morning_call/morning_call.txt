@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 24 de junho de 2026
 BRASIL
 O Ibovespa subiu 0,52% e fechou aos 171.259 pontos (23/06/2026). O dólar (PTAX) subiu 0,68%, cotado a R$ 5,1737 (23/06/2026).
-Na curva de juros, DI1X27 em 14,55% (-0,01 p.p. no dia); DI1Z29 em 14,50% (-0,27 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,60% e 5 anos em 14,74% (base 23/06/2026).
+Na curva de juros, DI1X27 em 14,39% (-0,17 p.p. no dia); DI1Z29 em 14,43% (-0,34 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,60% e 5 anos em 14,74% (base 23/06/2026).
 No Boletim Focus (19/06/2026), a mediana apontou IPCA 2026 em 5,35% (vs 5,32% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -19,7 +19,7 @@ FUTUROS NOS EUA MISTAS
 Os contratos futuros de ações em Nova York operam mistas nesta quarta-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
-No radar, a próxima reunião do Copom está marcada para 05/08/2026.
+No radar, a próxima reunião do Copom está marcada para 04/08/2026.
 Na inflação, o IPCA de 05/2026 foi de 0,58% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,2% do PIB (04/2026).
@@ -36,7 +36,11 @@ Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,24%, os de 5 anos e
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 24/06 [US] EUA: transações internacionais (BEA) (https://www.bea.gov/news/schedule)
+25/06 [BR] Brasil: Relatório de Política Monetária (BCB) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
 25/06 [BR] Índice Nacional de Preços ao Consumidor Amplo 15 (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html)
 25/06 [BR] Índice Nacional de Preços ao Consumidor Amplo Especial (https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-especial.html)
 25/06 [US] EUA: renda e gastos pessoais (BEA) (https://www.bea.gov/news/schedule)
+27/06 [CN] Monthly Report on Industrial Economic Benefits (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
+29/06 [BR] Brasil: Focus (expectativas) (https://www.bcb.gov.br/acessoinformacao/calendariobc)
+30/06 [CN] China: PMI (atividade) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
 01/07 [EU] Europa: inflação (HICP) (Eurostat) (https://ec.europa.eu/eurostat/web/main/news/release-calendar)
