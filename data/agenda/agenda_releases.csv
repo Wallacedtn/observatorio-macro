@@ -1063,16 +1063,28 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2027-03-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-03-17,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-04-07,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-04-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-04-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-04-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-05-19,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2027-06-09,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-06-15,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-06-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-06-23,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2027-07-28,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-08-03,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-08-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-09-08,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2027-09-15,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+2027-09-21,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-09-22,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-09-29,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-10-26,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-10-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-10-27,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-11-24,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+2027-12-07,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-12-08,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-12-08,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2028-02-02,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2028-02-23,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
