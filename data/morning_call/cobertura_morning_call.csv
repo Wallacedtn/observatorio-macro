@@ -46,12 +46,12 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-24,brasil,dados_curto_prazo_br,ibov_var_ano,6.677505154510732,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-24,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.551,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-24,brasil,dados_curto_prazo_br,di_2_anos_delta,-0.013999999999999346,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-24,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.656,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-24,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.10899999999999999,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-24,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.5,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-24,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.26500000000000057,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-24,brasil,dados_curto_prazo_br,pre_2_anos,14.5972,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-24,brasil,dados_curto_prazo_br,pre_5_anos,14.7357,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-24,brasil,dados_curto_prazo_br,data_curva_anbima,23/06/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-24,brasil,dados_curto_prazo_br,selic_referencia,04/08/2026,False,True,,Copom,Aparece se houver referência
+2026-06-24,brasil,dados_curto_prazo_br,selic_referencia,05/08/2026,False,True,,Copom,Aparece se houver referência
 2026-06-24,brasil,dados_curto_prazo_br,selic_data_ultima_reuniao,17/06/2026,False,False,,decisão de política monetária,Aparece se não houver referência da próxima reunião
 2026-06-24,brasil,ipca_mensal_ibge.csv,ipca_mensal_valor,0.58,False,True,,IPCA,Aparece se houver valor e mês ref.
 2026-06-24,brasil,ipca_mensal_ibge.csv,ipca_mensal_ref,05/2026,False,True,,IPCA,Aparece se houver valor e mês ref.
