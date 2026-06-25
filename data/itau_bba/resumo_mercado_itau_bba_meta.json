@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-06-25T00:07:22",
+  "gerado_em": "2026-06-25T09:18:45",
   "inputs": {
     "cenario_brasil": {
       "ok": true,
@@ -9,7 +9,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/064b6212-2246-4cb4-81f6-11351e3bcc69/CenarioMacro_BRASIL_Maio26.pdf",
         "pdf_filename": "CenarioMacro_BRASIL_Maio26.pdf",
         "sha256": "5f74216fcac3099182589def8612c9ad3c267fa200a25075cb6e5db348073b2a",
-        "extraido_em": "2026-06-25T00:07:20",
+        "extraido_em": "2026-06-25T09:18:42",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 15667,
         "texto_lines": 2,
@@ -35,7 +35,7 @@
         "pdf_url": "https://macroattachment.cloud.itau.com.br/attachments/b9a4247d-b4ee-450d-afc2-5bdebf7bdea9/15062026_MACRO_VISAO_IDAT_Salario_Same_Person_Tracker.pdf",
         "pdf_filename": "15062026_MACRO_VISAO_IDAT_Salario_Same_Person_Tracker.pdf",
         "sha256": "0767f1e8c9484916179715f1581cb1091d881afd4f9c971310c265abb3bae22c",
-        "extraido_em": "2026-06-25T00:07:22",
+        "extraido_em": "2026-06-25T09:18:45",
         "source_page": "https://www.itau.com.br/itaubba-pt/analises-economicas/brasil",
         "texto_chars": 16102,
         "texto_lines": 2,
