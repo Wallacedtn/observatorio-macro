@@ -1,8 +1,8 @@
 Principais Notícias desta Sexta-feira
 26 de junho de 2026
 BRASIL
-O Ibovespa caiu 0,44% e fechou aos 170.507 pontos (24/06/2026). O dólar (PTAX) subiu 0,69%, cotado a R$ 5,2092 (24/06/2026).
-Na curva de juros, DI1X27 em 14,28% (+0,00 p.p. no dia); DI1Z29 em 14,40% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,28% e 5 anos em 14,54% (base 25/06/2026).
+O Ibovespa subiu 0,87% e fechou aos 171.990 pontos (25/06/2026). O dólar (PTAX) caiu 0,40%, cotado a R$ 5,1886 (25/06/2026).
+Na curva de juros, DI1X27 em 14,25% (-0,03 p.p. no dia); DI1Z29 em 14,39% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,28% e 5 anos em 14,54% (base 25/06/2026).
 No Boletim Focus (19/06/2026), a mediana apontou IPCA 2026 em 5,35% (vs 5,32% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -21,7 +21,7 @@ Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da a
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
 Na inflação, o IPCA de 05/2026 foi de 0,58% (acima da média recente).
-Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,8% (TRI ATÉ ABR/2026).
+Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,6% (TRI ATÉ MAI/2026).
 No fiscal, a dívida bruta do governo geral estava em 80,2% do PIB (04/2026).
 COMMODITIES
 Minério de ferro em alta
