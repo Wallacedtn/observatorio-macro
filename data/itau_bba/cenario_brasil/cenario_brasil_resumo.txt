@@ -1,6 +1,6 @@
 ITAÚ BBA — CENÁRIO BRASIL
 Referência: Cenário | Maio, 2026 (Maio, 2026)
-Extraído em: 2026-06-27T16:11:48
+Extraído em: 2026-06-28T00:07:49
 
 RESUMO (EXTRATIVO)
 
@@ -35,4 +35,4 @@ RESUMO (EXTRATIVO)
 - Fundamentos seguem dando suporte para a moeda no curto prazo, mas a incerteza típica de anos eleitorais justifica nossa projeção de alguma depreciação ao longo do ano.
 - O ciclo de calibração indica que a intenção da autoridade monetária é de encerrar com taxa terminal ainda em terreno contracionista, num cenário de expectativas desancoradas e hiato positivo.
 
-Fonte (download): Itaú BBA (2026-06-27)
+Fonte (download): Itaú BBA (2026-06-28)
