@@ -38,16 +38,16 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-29,mundo,mercados_globais.csv:ust_10y,yield_10y,4.4,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-06-29,mundo,mercados_globais.csv:ust_30y,yield_30y,4.86,False,True,True,Nos Treasuries,Aparece se 2y/5y/10y/30y existirem
 2026-06-29,brasil,dados_curto_prazo_br,selic_meta,14.25,False,False,,Selic,Aparece no parágrafo Brasil
-2026-06-29,brasil,dados_curto_prazo_br,ptax_fechamento,5.1886,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
-2026-06-29,brasil,dados_curto_prazo_br,ptax_variacao_dia,-0.3954541964217184,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
-2026-06-29,brasil,dados_curto_prazo_br,ibov_nivel,171990.0,False,True,,Ibovespa,Aparece no parágrafo Brasil
-2026-06-29,brasil,dados_curto_prazo_br,ibov_var_dia,0.8697590128264432,False,True,,Ibovespa,Aparece no parágrafo Brasil
-2026-06-29,brasil,dados_curto_prazo_br,ibov_var_mes,-0.12079118224369578,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-29,brasil,dados_curto_prazo_br,ibov_var_ano,7.132846224281941,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-29,brasil,dados_curto_prazo_br,ptax_fechamento,5.1689,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
+2026-06-29,brasil,dados_curto_prazo_br,ptax_variacao_dia,-0.3796785259993163,False,False,,câmbio (PTAX),Aparece no parágrafo Brasil
+2026-06-29,brasil,dados_curto_prazo_br,ibov_nivel,173295.0,False,True,,Ibovespa,Aparece no parágrafo Brasil
+2026-06-29,brasil,dados_curto_prazo_br,ibov_var_dia,0.758765044479337,False,True,,Ibovespa,Aparece no parágrafo Brasil
+2026-06-29,brasil,dados_curto_prazo_br,ibov_var_mes,0.6370573409679503,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-29,brasil,dados_curto_prazo_br,ibov_var_ano,7.9457328125875915,False,True,,Ibovespa,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-29,brasil,dados_curto_prazo_br,di_2_anos_taxa,14.168,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-29,brasil,dados_curto_prazo_br,di_2_anos_delta,0.0129999999999999,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-29,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.312,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
-2026-06-29,brasil,dados_curto_prazo_br,di_5_anos_delta,0.0019999999999988916,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-29,brasil,dados_curto_prazo_br,di_5_anos_taxa,14.26,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
+2026-06-29,brasil,dados_curto_prazo_br,di_5_anos_delta,-0.05000000000000071,False,True,,DI,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-29,brasil,dados_curto_prazo_br,pre_2_anos,14.1879,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-29,brasil,dados_curto_prazo_br,pre_5_anos,14.5053,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
 2026-06-29,brasil,dados_curto_prazo_br,data_curva_anbima,26/06/2026,False,False,,Anbima,Aparece no bloco 'Como foi o pregão' (se houver)
@@ -59,6 +59,6 @@ data_ref,fonte,origem,campo,valor,valor_vazio,apareceu_no_texto,coluna_existe_no
 2026-06-29,brasil,dados_macro_fiscal_br,desemprego_ref,TRI ATÉ MAI/2026,False,True,,taxa de desocupação,Aparece se houver valor e referência
 2026-06-29,brasil,dados_macro_fiscal_br,divida_bruta_pct_pib,80.19,False,True,,dívida bruta,Aparece se houver valor e referência
 2026-06-29,brasil,dados_macro_fiscal_br,divida_ref,04/2026,False,True,,dívida bruta,Aparece se houver valor e referência
-2026-06-29,brasil,dados_macro_fiscal_br,primario_mes_real_bi,25.197632599402333,False,False,,resultado primário,Aparece se não houver dívida
-2026-06-29,brasil,dados_macro_fiscal_br,primario_mes_delta_real_bi_aa,7.002410461211891,False,False,,resultado primário,Aparece se não houver dívida
-2026-06-29,brasil,dados_macro_fiscal_br,primario_ref,04/26,False,False,,resultado primário,Aparece se não houver dívida
+2026-06-29,brasil,dados_macro_fiscal_br,primario_mes_real_bi,-53.25665473238841,False,False,,resultado primário,Aparece se não houver dívida
+2026-06-29,brasil,dados_macro_fiscal_br,primario_mes_delta_real_bi_aa,-13.00779708248757,False,False,,resultado primário,Aparece se não houver dívida
+2026-06-29,brasil,dados_macro_fiscal_br,primario_ref,05/26,False,False,,resultado primário,Aparece se não houver dívida

@@ -1,35 +1,36 @@
 CALL SEMANAL
-Semana: 15/06/2026–19/06/2026
+Semana: 22/06/2026–26/06/2026
 
 RESUMO
-No Brasil, o Ibovespa caiu 1,08% na semana e fechou aos 168.576 pontos (na sexta-feira, 19/06/2026), vindo de 170.415 (na segunda-feira, 15/06/2026). No câmbio, o dólar (PTAX) subiu 2,01% e terminou em R$ 5,1436 (na sexta-feira, 19/06/2026), partindo de R$ 5,0424 (na segunda-feira, 15/06/2026). A divulgação do Boletim Focus (19/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,41% para 5,41%. para 2027, a mediana caiu de 4,24% para 4,24%. Destaque na semana: Pela segunda semana seguida, às vésperas da reunião do Comitê de Política Monetária (Copom) do Banco Central (BC), o mercado financeiro elevou a estimativa para a taxa básica de juros, a Selic. (Fonte: Agência Brasil (15/06/2026)).
-No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: Embora ainda seja um esboço, o tratado marcou o maior avanço na resolução do conflito que já causou milhares de mortes e abalou os mercados de energia desde que teve início com os ataques conjuntos dos Estados Unidos (EUA) e de Israel ao Irã, em fevereiro. (Fonte: Agência Brasil (15/06/2026)).
+No Brasil, o Ibovespa subiu 1,72% na semana e fechou aos 173.295 pontos (na sexta-feira, 26/06/2026), vindo de 170.370 (na segunda-feira, 22/06/2026). No câmbio, o dólar (PTAX) subiu 0,58% e terminou em R$ 5,1689 (na sexta-feira, 26/06/2026), partindo de R$ 5,1389 (na segunda-feira, 22/06/2026). A divulgação do Boletim Focus (26/06/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,42% (estável vs. 5,43%). para 2027, a mediana subiu de 4,26% para 4,27%. Destaque na semana: O Copom iniciou o corte dos juros em março, num cenário de queda da inflação. Nessa reunião, o Copom apontou a permanência de incertezas sobre os termos do acordo para cessar os conflitos armados e as consequências dos efeitos já materializados como determinantes para a decisão de reduzir a Selic. (Fonte: Agência Brasil (22/06/2026)).
+No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: Pelo menos 18 pessoas morreram na França, incluindo duas crianças deixadas em um carro quente, enquanto uma onda de calor assola a Europa, quebrando recordes de temperatura em diversas cidades na segunda-feira. (Fonte: Agência Brasil (22/06/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, no último período disponível no CSV (05/06/2026–05/06/2026), o metal andou de lado 0,00% e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (15/06/2026): Embora ainda seja um esboço, o tratado marcou o maior avanço na resolução do conflito que já causou milhares de mortes e abalou os mercados de energia desde que teve início com os ataques conjuntos dos Estados Unidos (EUA) e de Israel ao Irã, em fevereiro.
-- Agência Brasil (18/06/2026): O professor lembra que os EUA foram um parceiro da China no desenvolvimento econômico do país asiático, o que não ocorre com Cuba. Nas últimas semanas, o Departamento de Estado dos EUA aumentou a pressão contra Cuba com novas sanções aos setores de turismo, mineração de ouro e contra a estatal do petróleo .
+- Agência Brasil (22/06/2026): Pelo menos 18 pessoas morreram na França, incluindo duas crianças deixadas em um carro quente, enquanto uma onda de calor assola a Europa, quebrando recordes de temperatura em diversas cidades na segunda-feira.
+- Agência Brasil (23/06/2026): Eles concordaram com um mecanismo para pôr fim aos combates entre Israel
+ATIVIDADE E EMPREGO
+- Agência Brasil (26/06/2026): Projeções do Serviço Geológico dos EUA (USGS) apontam a probabilidade de dezenas de milhares de vítimas, com perda econômica de 1% a 7% do Produto Interno Bruto (PIB) .
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa caiu 1,08% na semana e fechou aos 168.576 pontos (na sexta-feira, 19/06/2026), vindo de 170.415 (na segunda-feira, 15/06/2026). No câmbio, o dólar (PTAX) subiu 2,01% e terminou em R$ 5,1436 (na sexta-feira, 19/06/2026), partindo de R$ 5,0424 (na segunda-feira, 15/06/2026).
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar bolsa/câmbio.
-A divulgação do Boletim Focus (19/06/2026) trouxe revisão nas projeções: para 2026, a mediana subiu de 5,41% para 5,41%. para 2027, a mediana caiu de 4,24% para 4,24%.
-Além disso, na cobertura de inflação e juros, destaque para Copom avalia indicadores econômicos e decide sobre Selic — Agência Brasil - O Copom vai avaliar os indicadores da economia brasileira e global e deliberar se há espaço. Também chamou atenção: Copom reduz taxa Selic para ao ano — Agência Brasil - O Copom iniciou o corte dos juros em março, num cenário de queda da inflação.
+O Ibovespa subiu 1,72% na semana e fechou aos 173.295 pontos (na sexta-feira, 26/06/2026), vindo de 170.370 (na segunda-feira, 22/06/2026). No câmbio, o dólar (PTAX) subiu 0,58% e terminou em R$ 5,1689 (na sexta-feira, 26/06/2026), partindo de R$ 5,1389 (na segunda-feira, 22/06/2026).
+No câmbio, destaque para Dólar sobe a R$ 5,20 e volta a atingir maior valor em três meses — Agência Brasil - Em um dia de nervosismo no mercado financeiro, o dólar avançou e atingiu o valor mais alto em quase três meses nesta quarta-feira.
+A divulgação do Boletim Focus (26/06/2026) trouxe revisão nas projeções: para 2026, a mediana ficou em 5,42% (estável vs. 5,43%). para 2027, a mediana subiu de 4,26% para 4,27%.
+Além disso, na cobertura de inflação e juros, destaque para Mercado eleva projeção de inflação e vê Selic em ao ano em 2026 — Agência Brasil - O Copom iniciou o corte dos juros em março, num cenário de queda da inflação. Também chamou atenção: Prévia da inflação perde força pelo 2º mês e fecha junho em — Agência Brasil - O IPCA-15 é considerado uma prévia da inflação oficial, medida pelo IPCA.
 INFLAÇÃO E JUROS
-- Agência Brasil (15/06/2026): Pela segunda semana seguida, às vésperas da reunião do Comitê de Política Monetária (Copom) do Banco Central (BC), o mercado financeiro elevou a estimativa para a taxa básica de juros, a Selic.
-- Agência Brasil (17/06/2026): A decisão de reduzir a Selic de 14,50% para 14,25% ao ano foi anunciada nesta quarta-feira (17) pelo Comitê de Política Monetária (Copom) do Banco Central (BC).
+- Agência Brasil (22/06/2026): O Copom iniciou o corte dos juros em março, num cenário de queda da inflação. Nessa reunião, o Copom apontou a permanência de incertezas sobre os termos do acordo para cessar os conflitos armados e as consequências dos efeitos já materializados como determinantes para a decisão de reduzir a Selic.
+- Agência Brasil (25/06/2026): O IPCA-15 é considerado uma prévia da inflação oficial, medida pelo IPCA. O IPCA-15 tem basicamente a mesma metodologia do IPCA, a chamada inflação oficial, que serve de base para a política de meta de inflação do governo: 3% no acumulado em 12 meses, com margem de tolerância de 1,5 p.p.
 ATIVIDADE E EMPREGO
-- Agência Brasil (16/06/2026): O Brasil aplica cerca de 1,23% do Produto Interno Bruto (PIB) em P&D, sendo 0,61% da iniciativa privada e 0,62% de origem governamental.
+- Agência Brasil (24/06/2026): Na transformação, chegou a 2,9 mínimos, sendo a atividade de fabricação de coque, de produtos derivados do petróleo e de biocombustíveis a de maior salário médio (7,9 salários).
+- Agência Brasil (25/06/2026): Os dados são do Diagnóstico da Juventude Brasileira, realizado pelo MTE, com o cruzamento de dados das bases do IBGE/PNAD Contínua, MTE/RAIS e eSocial. O desemprego entre os jovens caiu, mas há indicativos de que essa população ainda precisa de mais oportunidades.
 FISCAL E POLÍTICA
-- Agência Brasil (15/06/2026): Além do relatório mensal, o Tesouro Nacional disponibiliza os dados no Painel de Garantias Honradas . Em troca, o governo gaúcho deverá executar um programa de ajuste fiscal que prevê desestatizações e reformas para reduzir os gastos locais.
-- Agência Brasil (19/06/2026): A iniciativa do governo federal é voltada à renovação da frota de transporte individual no país. Os automóveis precisam ser de montadoras habilitadas no programa e atender a critérios de sustentabilidade definidos pelo governo.
+- Agência Brasil (24/06/2026): O senador Jaques Wagner (PT-BA) anunciou nesta quarta-feira (24), em suas redes sociais, que deixará a liderança do governo no Senado.
+- Agência Brasil (26/06/2026): Por meio da apropriação de juros, o governo reconhece, mês a mês, a correção dos juros que incide sobre os títulos e incorpora o valor ao estoque da dívida pública. A dívida cambial é composta por antigos títulos da dívida interna corrigidos em dólar e pela dívida externa.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 22/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 23/06/2026 08:00 | Brasil: Brasil: Copom (ata/comunicado)
-- 24/06/2026 08:30 | EUA: EUA: transações internacionais (BEA)
-- 25/06/2026 08:00 | Brasil: Brasil: Relatório de Política Monetária (BCB)
-- 25/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo 15
-- 25/06/2026 | Brasil: Índice Nacional de Preços ao Consumidor Amplo Especial
-- 25/06/2026 08:30 | EUA: EUA: renda e gastos pessoais (BEA)
+- 29/06/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 30/06/2026 9:30 | China: China: PMI (atividade)
+- 01/07/2026 13:00 | Europa: Europa: inflação (HICP) (Eurostat)
+- 02/07/2026 13:00 | Europa: Europa: desemprego (Eurostat)
+- 03/07/2026 13:00 | Europa: Europa: balanço de pagamentos / conta corrente (Eurostat)
