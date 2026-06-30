@@ -1,8 +1,8 @@
 Principais Notícias desta Terça-feira
 30 de junho de 2026
 BRASIL
-O Ibovespa subiu 0,76% e fechou aos 173.295 pontos (26/06/2026). O dólar (PTAX) caiu 0,38%, cotado a R$ 5,1689 (26/06/2026).
-Na curva de juros, DI1Z27 em 14,11% (-0,05 p.p. no dia); DI1Z29 em 14,27% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,15% e 5 anos em 14,45% (base 29/06/2026).
+O Ibovespa caiu 0,05% e fechou aos 173.205 pontos (29/06/2026). O dólar (PTAX) subiu 0,04%, cotado a R$ 5,1711 (29/06/2026).
+Na curva de juros, DI1Z27 em 14,11% (-0,05 p.p. no dia); DI1Z29 em 14,26% (-0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,15% e 5 anos em 14,45% (base 29/06/2026).
 No Boletim Focus (26/06/2026), a mediana apontou IPCA 2026 em 5,34% (vs 5,35% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta terça-feira, com atenção à agenda e aos próximos catalisadores.
@@ -22,7 +22,7 @@ O tom lá fora segue sem direção única, com mercado alternando entre risco e 
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
 Na inflação, o IPCA de 05/2026 foi de 0,58% (acima da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,6% (TRI ATÉ MAI/2026).
-No fiscal, a dívida bruta do governo geral estava em 80,2% do PIB (04/2026).
+No fiscal, a dívida bruta do governo geral estava em 81,1% do PIB (05/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
