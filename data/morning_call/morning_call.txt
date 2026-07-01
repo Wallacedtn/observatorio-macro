@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 1 de julho de 2026
 BRASIL
 O Ibovespa caiu 0,68% e fechou aos 172.024 pontos (30/06/2026). O dólar (PTAX) subiu 0,09%, cotado a R$ 5,1760 (30/06/2026).
-Na curva de juros, DI1Z27 em 14,02% (+0,02 p.p. no dia); DI1Z29 em 14,13% (-0,06 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,01% e 5 anos em 14,34% (base 30/06/2026).
+Na curva de juros, DI1Z27 em 14,12% (+0,12 p.p. no dia); DI1Z29 em 14,32% (+0,12 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,01% e 5 anos em 14,34% (base 30/06/2026).
 No Boletim Focus (26/06/2026), a mediana apontou IPCA 2026 em 5,34% (vs 5,35% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -26,9 +26,9 @@ No fiscal, a dívida bruta do governo geral estava em 81,1% do PIB (05/2026).
 COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
-Petróleo em queda
-Petróleo WTI, -1,75%, a US$ 78,94 o barril
-Petróleo Brent, -4,93%, a US$ 76,49 o barril
+Petróleo em alta
+Petróleo WTI, +2,23%, a US$ 71,87 o barril
+Petróleo Brent, +2,04%, a US$ 71,59 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,14%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
