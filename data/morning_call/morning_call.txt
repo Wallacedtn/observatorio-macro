@@ -2,7 +2,7 @@ Principais Notícias desta Quarta-feira
 8 de julho de 2026
 BRASIL
 O Ibovespa caiu 0,25% e fechou aos 172.021 pontos (07/07/2026). O dólar (PTAX) caiu 0,41%, cotado a R$ 5,1452 (07/07/2026).
-Na curva de juros, DI1Z27 em 14,14% (+0,12 p.p. no dia); DI1F30 em 14,48% (+0,21 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,21% e 5 anos em 14,56% (base 07/07/2026).
+Na curva de juros, DI1Z27 em 14,15% (+0,14 p.p. no dia); DI1F30 em 14,44% (+0,17 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,21% e 5 anos em 14,56% (base 07/07/2026).
 No Boletim Focus (03/07/2026), a mediana apontou IPCA 2026 em 5,27% (vs 5,32% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -27,8 +27,8 @@ COMMODITIES
 Minério de ferro em alta
 Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
 Petróleo em alta
-Petróleo WTI, +2,23%, a US$ 71,87 o barril
-Petróleo Brent, +2,04%, a US$ 71,59 o barril
+Petróleo WTI, -0,19%, a US$ 69,60 o barril
+Petróleo Brent, +1,28%, a US$ 69,56 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,38%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
