@@ -1,22 +1,22 @@
-Principais Notícias desta Quarta-feira
-8 de julho de 2026
+Principais Notícias desta Quinta-feira
+9 de julho de 2026
 BRASIL
 O Ibovespa caiu 0,25% e fechou aos 172.021 pontos (07/07/2026). O dólar (PTAX) caiu 0,41%, cotado a R$ 5,1452 (07/07/2026).
-Na curva de juros, DI1Z27 em 14,15% (+0,14 p.p. no dia); DI1F30 em 14,44% (+0,17 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,21% e 5 anos em 14,56% (base 07/07/2026).
+Na curva de juros, DI1Z27 em 14,15% (+0,00 p.p. no dia); DI1F30 em 14,45% (+0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,27% e 5 anos em 14,63% (base 08/07/2026).
 No Boletim Focus (03/07/2026), a mediana apontou IPCA 2026 em 5,27% (vs 5,32% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
-As bolsas da Ásia fecharam mistas nesta quarta-feira, com atenção à agenda e aos próximos catalisadores.
+As bolsas da Ásia fecharam mistas nesta quinta-feira, com atenção à agenda e aos próximos catalisadores.
 Os dados para Nikkei e Kospi não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Hang Seng e Taiex não estavam disponíveis no momento da atualização deste relatório.
 Os dados para Xangai não estavam disponíveis no momento da atualização deste relatório.
 Os dados para All Ordinaries não estavam disponíveis no momento da atualização deste relatório.
 BOLSAS NA EUROPA OPERAM MISTAS
-Os mercados europeus operam mistas na manhã desta quarta-feira, em meio a reprecificações e ajustes de posicionamento.
+Os mercados europeus operam mistas na manhã desta quinta-feira, em meio a reprecificações e ajustes de posicionamento.
 Os dados para Stoxx 600 não estavam disponíveis no momento da atualização deste relatório.
 Os dados para DAX/FTSE 100/CAC 40/FTSE MIB não estavam disponíveis no momento da atualização deste relatório.
 No campo macroeconômico, este relatório não inclui (ainda) uma leitura da agenda/dados europeus.
 FUTUROS NOS EUA MISTAS
-Os contratos futuros de ações em Nova York operam mistas nesta quarta-feira, antes da abertura do mercado à vista.
+Os contratos futuros de ações em Nova York operam mistas nesta quinta-feira, antes da abertura do mercado à vista.
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
@@ -32,7 +32,7 @@ Petróleo Brent, +1,28%, a US$ 69,56 o barril
 CÂMBIO E TREASURIES
 No mercado de câmbio, o índice do dólar (proxy), que mede o desempenho do dólar frente a uma cesta de moedas, caiu -0,38%.
 Os dados para EURUSD/GBPUSD/USDJPY/USDCNY não estavam disponíveis no momento da atualização deste relatório.
-Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,13%, os de 5 anos em 4,21%, os de 10 anos em 4,48% e os de 30 anos em 4,99%.
+Nos Treasuries, os juros dos títulos de 2 anos estavam em 4,19%, os de 5 anos em 4,27%, os de 10 anos em 4,55% e os de 30 anos em 5,05%.
 Sem dados de precificação do Fed (swaps) no snapshot offline no momento.
 AGENDA (PRÓXIMOS DIAS)
 09/07 [CN] China: CPI (inflação ao consumidor) (https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html)
