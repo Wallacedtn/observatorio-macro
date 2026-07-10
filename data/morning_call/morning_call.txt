@@ -1,8 +1,8 @@
 Principais Notícias desta Sexta-feira
 10 de julho de 2026
 BRASIL
-O Ibovespa caiu 0,79% e fechou aos 170.654 pontos (08/07/2026). O dólar (PTAX) subiu 0,18%, cotado a R$ 5,1546 (08/07/2026).
-Na curva de juros, DI1Z27 em 14,04% (+0,00 p.p. no dia); DI1F30 em 14,35% (-0,01 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,14% e 5 anos em 14,59% (base 09/07/2026).
+O Ibovespa subiu 1,22% e fechou aos 172.742 pontos (09/07/2026). O dólar (PTAX) caiu 0,43%, cotado a R$ 5,1323 (09/07/2026).
+Na curva de juros, DI1Z27 em 14,03% (-0,01 p.p. no dia); DI1F30 em 14,36% (+0,00 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 14,14% e 5 anos em 14,59% (base 09/07/2026).
 No Boletim Focus (03/07/2026), a mediana apontou IPCA 2026 em 5,27% (vs 5,32% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta sexta-feira, com atenção à agenda e aos próximos catalisadores.
@@ -20,7 +20,7 @@ Os contratos futuros de ações em Nova York operam mistas nesta sexta-feira, an
 Os dados para futuros (Dow/S&P/Nasdaq) não estavam disponíveis no momento da atualização deste relatório.
 O tom lá fora segue sem direção única, com mercado alternando entre risco e cautela.
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
-Na inflação, o IPCA de 05/2026 foi de 0,58% (acima da média recente).
+Na inflação, o IPCA de 06/2026 foi de 0,16% (abaixo da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,6% (TRI ATÉ MAI/2026).
 No fiscal, a dívida bruta do governo geral estava em 81,1% do PIB (05/2026).
 COMMODITIES
