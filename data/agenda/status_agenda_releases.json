@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "gerado_em": "2026-07-10T16:08:11",
+  "gerado_em": "2026-07-11T00:06:42",
   "eventos_total": 1082,
-  "eventos_proximos_60d": 67,
+  "eventos_proximos_60d": 70,
   "fontes": {
     "BLS_ics": 0,
     "BEA_ics": 78,
