@@ -2862,8 +2862,8 @@ def montar_tabela_focus() -> pd.DataFrame:
     Monta a tabela consolidada de expectativas Focus por ano,
     no formato:
 
-        2025: [Há 4 sem., Hoje, Comp. sem.]
-        2026: [Há 4 sem., Hoje, Comp. sem.]
+        ano atual: [Há 4 sem., Hoje, Comp. sem.]
+        ano atual + 1: [Há 4 sem., Hoje, Comp. sem.]
         ...
 
     Ou seja, NÃO teremos mais a coluna "Há 1 semana" para reduzir a largura.
@@ -2872,7 +2872,8 @@ def montar_tabela_focus() -> pd.DataFrame:
 
     """
 
-    anos = [2025, 2026, 2027, 2028]
+    ano_atual = datetime.now().year
+    anos = [ano_atual + deslocamento for deslocamento in range(4)]
 
     # (nome exibido, substring indicador, detalhe, é percentual?)
     configs: List[Tuple[str, str, Optional[str], bool]] = [
