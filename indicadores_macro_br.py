@@ -5193,13 +5193,31 @@ def _valor_linha(linha: Optional[pd.Series], coluna: str) -> Optional[float]:
         return None
 
 
-def _badge_linha(linha: Optional[pd.Series]) -> str:
+def _data_referencia_linha(
+    linha: Optional[pd.Series],
+    coluna_data_ref: Optional[str] = None,
+) -> Optional[pd.Timestamp]:
     if linha is None:
-        return "SEM DADO"
-    try:
-        return pd.to_datetime(linha["data"]).strftime("%d/%m/%Y")
-    except Exception:
-        return "SEM DATA"
+        return None
+    candidatas = [coluna_data_ref, "data"] if coluna_data_ref else ["data"]
+    for coluna in candidatas:
+        if not coluna or coluna not in linha.index:
+            continue
+        try:
+            data_ref = pd.to_datetime(linha[coluna], errors="coerce")
+            if not pd.isna(data_ref):
+                return pd.Timestamp(data_ref)
+        except Exception:
+            continue
+    return None
+
+
+def _badge_linha(
+    linha: Optional[pd.Series],
+    coluna_data_ref: Optional[str] = None,
+) -> str:
+    data_ref = _data_referencia_linha(linha, coluna_data_ref)
+    return data_ref.strftime("%d/%m/%Y") if data_ref is not None else "SEM DATA"
 
 
 def render_bloco_mundo_painel() -> None:
@@ -5255,7 +5273,7 @@ def render_bloco_mundo_painel() -> None:
             delta=_valor_linha(linhas["sp"], "sp500_var_pct"),
             fmt_value="{:,.0f}",
             delta_is_pct=True,
-            badge=_badge_linha(linhas["sp"]),
+            badge=_badge_linha(linhas["sp"], "sp500_data_ref"),
             icon_html=ICON_CHART,
             subtext="Variação versus o fechamento anterior",
             info_text="Índice S&P 500 à vista. O número grande é o fechamento e a seta mostra a variação diária.",
@@ -5266,7 +5284,7 @@ def render_bloco_mundo_painel() -> None:
             delta=_valor_linha(linhas["nasdaq"], "nasdaq_var_pct"),
             fmt_value="{:,.0f}",
             delta_is_pct=True,
-            badge=_badge_linha(linhas["nasdaq"]),
+            badge=_badge_linha(linhas["nasdaq"], "nasdaq_data_ref"),
             icon_html=ICON_CHART,
             subtext="Variação versus o fechamento anterior",
             info_text="Índice Nasdaq Composite à vista. O número grande é o fechamento e a seta mostra a variação diária.",
@@ -5278,7 +5296,7 @@ def render_bloco_mundo_painel() -> None:
             fmt_value="{:.2f}",
             delta_is_pct=True,
             invert_delta_colors=True,
-            badge=_badge_linha(linhas["vix"]),
+            badge=_badge_linha(linhas["vix"], "vix_data_ref"),
             icon_html=ICON_CHART,
             subtext="Alta indica maior aversão a risco",
             info_text="Índice VIX da CBOE, medida de volatilidade implícita das opções do S&P 500.",
@@ -5290,7 +5308,7 @@ def render_bloco_mundo_painel() -> None:
             fmt_value="{:.2f}",
             delta_is_pct=True,
             invert_delta_colors=True,
-            badge=_badge_linha(linhas["dolar"]),
+            badge=_badge_linha(linhas["dolar"], "usd_index_data_ref"),
             icon_html=ICON_DOLLAR,
             subtext="Índice nominal ponderado por comércio",
             info_text="Índice amplo nominal do dólar calculado pelo Federal Reserve; alta costuma apertar as condições financeiras globais.",
@@ -5303,7 +5321,7 @@ def render_bloco_mundo_painel() -> None:
             value_is_pct=True,
             delta_is_pp=True,
             invert_delta_colors=True,
-            badge=_badge_linha(ust10),
+            badge=_badge_linha(ust10, "ust_10y_data_ref"),
             icon_html=ICON_PERCENT,
             subtext=inclinacao_txt,
             info_text="Rendimento do Treasury americano de 10 anos. A seta mostra a mudança em pontos percentuais no dia.",
@@ -5315,7 +5333,7 @@ def render_bloco_mundo_painel() -> None:
             fmt_value="{:.2f}",
             value_suffix=" p.p.",
             delta_is_pp=True,
-            badge=_badge_linha(ust10),
+            badge=_badge_linha(ust10, "ust_10y_data_ref"),
             icon_html=ICON_CHART,
             subtext="Treasury de 10 anos menos o de 2 anos",
             info_text="Diferença entre os rendimentos dos Treasuries de 10 e 2 anos. A seta mostra a mudança diária da inclinação.",
@@ -5327,7 +5345,7 @@ def render_bloco_mundo_painel() -> None:
             fmt_value="{:.2f}",
             value_prefix="US$ ",
             delta_is_pct=True,
-            badge=_badge_linha(linhas["wti"]),
+            badge=_badge_linha(linhas["wti"], "wti_data_ref"),
             icon_html=ICON_DOLLAR,
             subtext="Preço por barril",
             info_text="Preço spot do petróleo WTI em dólares por barril, via FRED.",
@@ -5339,7 +5357,7 @@ def render_bloco_mundo_painel() -> None:
             fmt_value="{:,.0f}",
             value_prefix="US$ ",
             delta_is_pct=True,
-            badge=_badge_linha(linhas["ouro"]),
+            badge=_badge_linha(linhas["ouro"], "ouro_data_ref"),
             icon_html=ICON_DOLLAR,
             subtext="Preço por onça troy",
             info_text="Cotação internacional do ouro em dólares por onça troy.",
@@ -5352,7 +5370,7 @@ def render_bloco_mundo_painel() -> None:
             value_prefix="US$ ",
             value_suffix="/t",
             delta_is_pct=True,
-            badge=_badge_linha(linhas["minerio"]),
+            badge=_badge_linha(linhas["minerio"], "minerio_ferro_data_ref"),
             icon_html=ICON_DOLLAR,
             subtext="Série mensal; variação contra leitura anterior",
             info_text="Preço internacional de referência do minério de ferro em dólares por tonelada; série mensal.",
@@ -5469,18 +5487,18 @@ def render_bloco_mundo_historico() -> None:
 
     st.markdown("#### Último fechamento por região")
     ativos = [
-        ("EUA", "S&P 500", "sp500_nivel", "sp500_var_pct"),
-        ("EUA", "Nasdaq Composite", "nasdaq_nivel", "nasdaq_var_pct"),
-        ("EUA", "Dow Futuro", "dow_fut_nivel", "dow_fut_var_pct"),
-        ("Europa", "Stoxx Europe 600", "stoxx600_nivel", "stoxx600_var_pct"),
-        ("Europa", "DAX", None, "dax_var_pct"),
-        ("Europa", "FTSE 100", None, "ftse100_var_pct"),
-        ("Europa", "CAC 40", None, "cac40_var_pct"),
-        ("Ásia", "Nikkei", "nikkei_nivel", "nikkei_var_pct"),
-        ("Ásia", "Kospi", "kospi_nivel", "kospi_var_pct"),
-        ("Ásia", "Hang Seng", "hang_seng_nivel", "hang_seng_var_pct"),
-        ("Ásia", "Xangai", "xangai_nivel", "xangai_var_pct"),
-        ("Ásia", "Taiex", "taiex_nivel", "taiex_var_pct"),
+        ("EUA", "S&P 500", "sp500_nivel", "sp500_var_pct", "sp500_data_ref"),
+        ("EUA", "Nasdaq Composite", "nasdaq_nivel", "nasdaq_var_pct", "nasdaq_data_ref"),
+        ("EUA", "Dow Futuro", "dow_fut_nivel", "dow_fut_var_pct", "dow_fut_data_ref"),
+        ("Europa", "Stoxx Europe 600", "stoxx600_nivel", "stoxx600_var_pct", "stoxx600_data_ref"),
+        ("Europa", "DAX", None, "dax_var_pct", "dax_data_ref"),
+        ("Europa", "FTSE 100", None, "ftse100_var_pct", "ftse100_data_ref"),
+        ("Europa", "CAC 40", None, "cac40_var_pct", "cac40_data_ref"),
+        ("Ásia", "Nikkei", "nikkei_nivel", "nikkei_var_pct", "nikkei_data_ref"),
+        ("Ásia", "Kospi", "kospi_nivel", "kospi_var_pct", "kospi_data_ref"),
+        ("Ásia", "Hang Seng", "hang_seng_nivel", "hang_seng_var_pct", "hang_seng_data_ref"),
+        ("Ásia", "Xangai", "xangai_nivel", "xangai_var_pct", "xangai_data_ref"),
+        ("Ásia", "Taiex", "taiex_nivel", "taiex_var_pct", "taiex_data_ref"),
     ]
     linhas_tabela = []
 
@@ -5490,23 +5508,25 @@ def render_bloco_mundo_historico() -> None:
         base = f"{valor:+,.2f}" if sinal else f"{valor:,.2f}"
         return base.replace(",", "X").replace(".", ",").replace("X", ".")
 
-    for regiao, ativo, nivel_col, var_col in ativos:
+    for regiao, ativo, nivel_col, var_col, data_ref_col in ativos:
         linha = ultimo_registro_disponivel(df, var_col)
         if linha is None:
             continue
         nivel = _valor_linha(linha, nivel_col) if nivel_col else None
         variacao = _valor_linha(linha, var_col)
-        try:
-            dias_defasagem = max(0, int((data_max.normalize() - pd.to_datetime(linha["data"]).normalize()).days))
-        except Exception:
-            dias_defasagem = None
+        data_ref = _data_referencia_linha(linha, data_ref_col)
+        dias_defasagem = (
+            max(0, int((data_max.normalize() - data_ref.normalize()).days))
+            if data_ref is not None
+            else None
+        )
         linhas_tabela.append(
             {
                 "Região": regiao,
                 "Ativo": ativo,
                 "Nível": _fmt_numero_tabela(nivel),
                 "Variação diária": f"{_fmt_numero_tabela(variacao, sinal=True)}%" if variacao is not None else "—",
-                "Referência": _badge_linha(linha),
+                "Referência": _badge_linha(linha, data_ref_col),
                 "Defasagem": (
                     "Atual" if dias_defasagem is not None and dias_defasagem <= 3
                     else f"{dias_defasagem} dias" if dias_defasagem is not None

@@ -320,39 +320,57 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         # Ásia
         "nikkei_nivel": getattr(nikkei, "close", None),
         "nikkei_var_pct": getattr(nikkei, "var_pct", None),
+        "nikkei_data_ref": getattr(nikkei, "ref_date", None),
         "kospi_nivel": getattr(kospi, "close", None),
         "kospi_var_pct": getattr(kospi, "var_pct", None),
+        "kospi_data_ref": getattr(kospi, "ref_date", None),
         "hang_seng_nivel": getattr(hang_seng, "close", None),
         "hang_seng_var_pct": getattr(hang_seng, "var_pct", None),
+        "hang_seng_data_ref": getattr(hang_seng, "ref_date", None),
         "taiex_nivel": getattr(taiex, "close", None),
         "taiex_var_pct": getattr(taiex, "var_pct", None),
+        "taiex_data_ref": getattr(taiex, "ref_date", None),
         "xangai_nivel": getattr(xangai, "close", None),
         "xangai_var_pct": getattr(xangai, "var_pct", None),
+        "xangai_data_ref": getattr(xangai, "ref_date", None),
         "asx_nivel": getattr(asx, "close", None),
         "asx_var_pct": getattr(asx, "var_pct", None),
+        "asx_data_ref": getattr(asx, "ref_date", None),
         # Europa
         "stoxx600_nivel": getattr(stoxx, "close", None),
         "stoxx600_var_pct": getattr(stoxx, "var_pct", None),
+        "stoxx600_data_ref": getattr(stoxx, "ref_date", None),
         "dax_var_pct": getattr(dax, "var_pct", None),
+        "dax_data_ref": getattr(dax, "ref_date", None),
         "ftse100_var_pct": getattr(ftse100, "var_pct", None),
+        "ftse100_data_ref": getattr(ftse100, "ref_date", None),
         "cac40_var_pct": getattr(cac40, "var_pct", None),
+        "cac40_data_ref": getattr(cac40, "ref_date", None),
         "ftse_mib_var_pct": getattr(ftse_mib, "var_pct", None),
+        "ftse_mib_data_ref": getattr(ftse_mib, "ref_date", None),
         # Futuros EUA
         "dow_fut_nivel": getattr(dow_fut, "close", None),
         "dow_fut_var_pct": getattr(dow_fut, "var_pct", None),
+        "dow_fut_data_ref": getattr(dow_fut, "ref_date", None),
         "sp_fut_nivel": getattr(sp_fut, "close", None),
         "sp_fut_var_pct": getattr(sp_fut, "var_pct", None),
+        "sp_fut_data_ref": getattr(sp_fut, "ref_date", None),
         "nasdaq_fut_nivel": getattr(nasdaq_fut, "close", None),
         "nasdaq_fut_var_pct": getattr(nasdaq_fut, "var_pct", None),
+        "nasdaq_fut_data_ref": getattr(nasdaq_fut, "ref_date", None),
         # Commodities
         "wti_usd": wti_last,
         "wti_var_pct": pct(wti_last, wti_prev),
+        "wti_data_ref": wti_dt,
         "brent_usd": brent_last,
         "brent_var_pct": pct(brent_last, brent_prev),
+        "brent_data_ref": brent_dt,
         "ouro_usd": getattr(ouro_q, "close", None),
         "ouro_var_pct": getattr(ouro_q, "var_pct", None),
+        "ouro_data_ref": getattr(ouro_q, "ref_date", None),
         "minerio_ferro_usd": iron_last,
         "minerio_ferro_var_pct": pct(iron_last, iron_prev),
+        "minerio_ferro_data_ref": iron_dt,
         # FX
         "eurusd": getattr(eurusd, "close", None),
         "gbpusd": getattr(gbpusd, "close", None),
@@ -360,23 +378,31 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "usdcny": getattr(usdcny, "close", None),
         "usd_index_nivel": usd_last,
         "usd_index_var_pct": pct(usd_last, usd_prev),
+        "usd_index_data_ref": usd_dt,
         # Volatilidade
         "vix_nivel": vix_last,
         "vix_var_pct": pct(vix_last, vix_prev),
+        "vix_data_ref": vix_dt,
         # Bolsas dos EUA à vista (FRED)
         "sp500_nivel": sp500_last,
         "sp500_var_pct": pct(sp500_last, sp500_prev),
+        "sp500_data_ref": sp500_dt,
         "nasdaq_nivel": nasdaq_last,
         "nasdaq_var_pct": pct(nasdaq_last, nasdaq_prev),
+        "nasdaq_data_ref": nasdaq_dt,
         # Treasuries (yields, %)
         "ust_2y": dgs2_last,
         "ust_2y_var_pp": dgs2_last - dgs2_prev if dgs2_last is not None and dgs2_prev is not None else None,
+        "ust_2y_data_ref": dgs2_dt,
         "ust_5y": dgs5_last,
         "ust_5y_var_pp": dgs5_last - dgs5_prev if dgs5_last is not None and dgs5_prev is not None else None,
+        "ust_5y_data_ref": dgs5_dt,
         "ust_10y": dgs10_last,
         "ust_10y_var_pp": dgs10_last - dgs10_prev if dgs10_last is not None and dgs10_prev is not None else None,
+        "ust_10y_data_ref": dgs10_dt,
         "ust_30y": dgs30_last,
         "ust_30y_var_pp": dgs30_last - dgs30_prev if dgs30_last is not None and dgs30_prev is not None else None,
+        "ust_30y_data_ref": dgs30_dt,
     }
 
     # Append/replace por data
@@ -466,7 +492,9 @@ def carregar_mercados_globais_csv(path: Path = MERCADOS_GLOBAIS_CSV) -> pd.DataF
     df = df.copy()
     df["data"] = pd.to_datetime(df["data"], errors="coerce")
     for coluna in df.columns:
-        if coluna != "data":
+        if coluna.endswith("_data_ref"):
+            df[coluna] = pd.to_datetime(df[coluna], errors="coerce")
+        elif coluna != "data":
             df[coluna] = pd.to_numeric(df[coluna], errors="coerce")
     return (
         df.dropna(subset=["data"])

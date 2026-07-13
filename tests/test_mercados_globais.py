@@ -11,6 +11,7 @@ def test_loader_global_normaliza_e_ordena_datas(tmp_path: Path):
         {
             "data": ["2026-07-11", "2026-07-10"],
             "ust_10y": ["4.50", "4.40"],
+            "ust_10y_data_ref": ["2026-07-10", "2026-07-09"],
         }
     ).to_csv(csv_path, index=False)
 
@@ -18,6 +19,10 @@ def test_loader_global_normaliza_e_ordena_datas(tmp_path: Path):
 
     assert list(df["data"]) == [pd.Timestamp("2026-07-10"), pd.Timestamp("2026-07-11")]
     assert list(df["ust_10y"]) == [4.4, 4.5]
+    assert list(df["ust_10y_data_ref"]) == [
+        pd.Timestamp("2026-07-09"),
+        pd.Timestamp("2026-07-10"),
+    ]
 
 
 def test_ultimo_registro_ignora_linha_recente_sem_dado():
