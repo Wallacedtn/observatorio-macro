@@ -1,32 +1,41 @@
 CALL SEMANAL
-Semana: 29/06/2026–03/07/2026
+Semana: 06/07/2026–10/07/2026
 
 RESUMO
-No Brasil, o Ibovespa subiu 0,61% na semana e fechou aos 174.266 pontos (na sexta-feira, 03/07/2026), vindo de 173.205 (na segunda-feira, 29/06/2026). No câmbio, o dólar (PTAX) andou de lado 0,00% e terminou em R$ 5,1711 (na sexta-feira, 03/07/2026), partindo de R$ 5,1711 (na segunda-feira, 29/06/2026). A divulgação do Boletim Focus (03/07/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 5,41% para 5,35%. para 2027, a mediana caiu de 4,25% para 4,24%. Destaque na semana: O movimento foi impulsionado pela leitura mais fraca da produção industrial em maio, que reforçou as apostas de um corte de 0,25 ponto percentual da taxa Selic na reunião de agosto do Comitê de Política Monetária (Copom). (Fonte: Agência Brasil (03/07/2026)).
-No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: O Departamento de Tesouro dos Estados Unidos (EUA) sancionou, nesta quarta-feira (1º), dois brasileiros e três empresas do Brasil acusando-as de supostos vínculos com a organização criminosa Primeiro Comando da Capital (PCC). (Fonte: Agência Brasil (01/07/2026)).
+No Brasil, o Ibovespa subiu 3,14% na semana e fechou aos 177.866 pontos (na sexta-feira, 10/07/2026), vindo de 172.448 (na segunda-feira, 06/07/2026). No câmbio, o dólar (PTAX) caiu 1,13% e terminou em R$ 5,1082 (na sexta-feira, 10/07/2026), partindo de R$ 5,1664 (na segunda-feira, 06/07/2026). A divulgação do Boletim Focus (10/07/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 5,35% para 5,18%. para 2027, a mediana ficou em 4,28% (estável vs. 4,28%). Destaque na semana: Veja o comportamento da inflação oficial nos últimos meses: O IPCA do mês passado veio abaixo da estimativa do mercado. O IPCA é o índice utilizado pelo Banco Central (BC) para monitorar a política de meta de inflação. (Fonte: Agência Brasil (10/07/2026)).
+No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: Os EUA haviam realizado anteriormente novos ataques militares e revogado uma licença que permitia ao Irã vender petróleo, em resposta a ataques contra três navios-tanque no estreito. (Fonte: Agência Brasil (08/07/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (01/07/2026): O Departamento de Tesouro dos Estados Unidos (EUA) sancionou, nesta quarta-feira (1º), dois brasileiros e três empresas do Brasil acusando-as de supostos vínculos com a organização criminosa Primeiro Comando da Capital (PCC).
-- Agência Brasil (03/07/2026): O caixão do antigo líder supremo iraniano Ali Khamenei chegou nesta sexta-feira (3) ao complexo religioso de Teerã, onde se realizará um funeral sem precedentes, quatro meses após sua morte em um ataque aéreo conjunto de Israel e Estados Unidos (EUA).
+- Agência Brasil (08/07/2026): Os EUA haviam realizado anteriormente novos ataques militares e revogado uma licença que permitia ao Irã vender petróleo, em resposta a ataques contra três navios-tanque no estreito.
+- Agência Brasil (07/07/2026): As audiências, em Washington (EUA), fazem parte do processo de consultas formais a representantes de setores produtivos e governos de países investigados e, ainda, representantes de empresas estadunidenses supostamente afetadas pelas práticas comerciais em análise.
+ATIVIDADE E EMPREGO
+- Agência Brasil (06/07/2026): Espriella chega ao poder num momento em que Gustavo Petro goza de grande popularidade graças à redução histórica da pobreza e do desemprego na Colômbia, mas é também alvo de críticas acesas em matéria de segurança, numa altura em que o país atravessa a pior onda de violência da última década.
 
 ENQUANTO ISSO, NO BRASIL…
-O Ibovespa subiu 0,61% na semana e fechou aos 174.266 pontos (na sexta-feira, 03/07/2026), vindo de 173.205 (na segunda-feira, 29/06/2026). No câmbio, o dólar (PTAX) andou de lado 0,00% e terminou em R$ 5,1711 (na sexta-feira, 03/07/2026), partindo de R$ 5,1711 (na segunda-feira, 29/06/2026).
-No mercado doméstico, destaque para Ibovespa volta aos 174 mil pontos com aposta na Selic, e dólar cai — Agência Brasil - A queda dos juros futuros beneficiou principalmente as ações de empresas mais sensíveis ao custo do crédito. Também chamou atenção: Dólar supera R$ 5,20, e bolsa cai com expectativa por juros nos EUA — Agência Brasil - Entre os destaques do dia, ações de bancos encerraram sem direção única, enquanto os papéis de petroleiras oscilaram em meio à queda do petróleo no mercado.
-A divulgação do Boletim Focus (03/07/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 5,41% para 5,35%. para 2027, a mediana caiu de 4,25% para 4,24%.
-Nesta semana, a base offline de notícias não trouxe itens suficientes para contextualizar inflação/juros.
+O Ibovespa subiu 3,14% na semana e fechou aos 177.866 pontos (na sexta-feira, 10/07/2026), vindo de 172.448 (na segunda-feira, 06/07/2026). No câmbio, o dólar (PTAX) caiu 1,13% e terminou em R$ 5,1082 (na sexta-feira, 10/07/2026), partindo de R$ 5,1664 (na segunda-feira, 06/07/2026).
+No mercado doméstico, destaque para Dólar cai a R$ 5,13, e bolsa recua em dia de ajuste no mercado — Agência Brasil - O mercado financeiro teve desempenho misto nesta segunda-feira. Também chamou atenção: Dólar cai ao menor nível em três semanas; bolsa sobe — Agência Brasil - O desempenho acompanhou o avanço das bolsas norte-americanas e foi favorecido pela redução dos prêmios de risco no mercado internacional. Além disso, no câmbio, destaque para Dólar recua, bolsa cai e petróleo dispara com tensão no Oriente Médio — Agência Brasil - O movimento ocorreu apesar do fortalecimento do dólar diante de outras moedas emergentes.
+A divulgação do Boletim Focus (10/07/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 5,35% para 5,18%. para 2027, a mediana ficou em 4,28% (estável vs. 4,28%).
+Além disso, na cobertura de inflação e juros, destaque para Mercado financeiro reduz projeção da inflação para — Agência Brasil - O Índice Nacional de Preços ao Consumidor Amplo (IPCA) projetado pelo mercado financeiro. Também chamou atenção: Juros do Fies Empreendedor incidirão durante período de carência — Agência Brasil - Os tomadores de crédito do Fies Empreendedor, voltado a estudantes e ex-estudantes adimplentes do Fundo de Financiamento Estudantil (Fies), pagarão juros.
 INFLAÇÃO E JUROS
-- Agência Brasil (03/07/2026): O movimento foi impulsionado pela leitura mais fraca da produção industrial em maio, que reforçou as apostas de um corte de 0,25 ponto percentual da taxa Selic na reunião de agosto do Comitê de Política Monetária (Copom).
-- Agência Brasil (02/07/2026): Os dados constam no Panorama do SNCC, divulgado pelo Banco Central (BC).
+- Agência Brasil (10/07/2026): Veja o comportamento da inflação oficial nos últimos meses: O IPCA do mês passado veio abaixo da estimativa do mercado. O IPCA é o índice utilizado pelo Banco Central (BC) para monitorar a política de meta de inflação.
+- Agência Brasil (06/07/2026): O Índice Nacional de Preços ao Consumidor Amplo (IPCA) projetado pelo mercado financeiro para este ano foi reduzido para 5,30%, segundo o boletim Focus divulgado nesta segunda-feira (6) pelo Banco Central (BC). A próxima reunião do Copom deve ocorrer nos dias 4 e 5 de agosto.
 ATIVIDADE E EMPREGO
-- Agência Brasil (01/07/2026): Políticas públicas associadas ao crescente interesse da iniciativa privada têm tirado a sociobioeconomia da invisibilidade e tornado cada vez maior a fatia de participação desse modelo de desenvolvimento no Produto Interno Bruto Brasileiro (PIB).
-- Agência Brasil (02/07/2026): Outro ponto de alerta, segundo ele, é que o imposto seletivo já esteja em vigor no próximo ano, quando o imposto sobre produtos industrializados (IPI) deixará de valer.
+- Agência Brasil (07/07/2026): A inadimplência do consumidor causada pelas bets retirou R$ 143 bilhões do comércio varejista.
+- Agência Brasil (07/07/2026): O trabalho dos mesários não é remunerado, mas diversos benefícios são oferecidos, como dois dias de folga para cada dia de trabalho ou de treinamento, auxílio alimentação de R$ 65 e contagem de horas trabalhadas como atividade extracurricular em universidades.
 FISCAL E POLÍTICA
-- Agência Brasil (01/07/2026): De acordo com o governo estadual, o reajuste não vale
+- Agência Brasil (09/07/2026): A medida é uma das ações do governo para combater o mercado clandestino de bets e prevê o bloqueio dos valores movimentados, que poderão ser destinados aos cofres públicos caso as novas regras não sejam cumpridas.
+- Agência Brasil (10/07/2026): Com a nova lei, o serviço deve ser divulgado pelo governo federal em meios de comunicação de massa, locais públicos e privados de grande circulação de pessoas, tais como escolas, casas de espetáculos e outros locais de diversão, órgãos públicos, hospitais e meios de transporte de massa.
 
 DESTAQUES DA PRÓXIMA SEMANA
-- 06/07/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 07/07/2026 08:30 | EUA: EUA: comércio internacional (BEA)
-- 09/07/2026 9:30 | China: China: CPI (inflação ao consumidor)
-- 09/07/2026 9:30 | China: China: PPI (inflação ao produtor)
+- 13/07/2026 08:30 | Brasil: Brasil: Focus (expectativas)
+- 15/07/2026 10:00 | China: China: atividade (desempenho econômico)
+- 15/07/2026 10:00 | China: China: investimento em ativos fixos
+- 15/07/2026 10:00 | China: China: investimento imobiliário
+- 15/07/2026 10:00 | China: China: produção de energia
+- 15/07/2026 10:00 | China: China: produção industrial
+- 15/07/2026 10:00 | China: China: utilização de capacidade (trimestral)
+- 15/07/2026 10:00 | China: China: vendas no varejo
+- 15/07/2026 9:30 | China: Monthly Report on Sales Price Index of Commercial Residential Buildings
+- 15/07/2026 10:00 | China: Quarterly Report on Households’ Income and Consumption Expenditure
