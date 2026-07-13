@@ -283,10 +283,18 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
 
     usd_dt, usd_last, usd_prev = _fred_series_last_two("DTWEXBGS")  # broad USD index (proxy)
 
-    dgs2_dt, dgs2_last, _ = _fred_series_last_two("DGS2")
-    dgs5_dt, dgs5_last, _ = _fred_series_last_two("DGS5")
-    dgs10_dt, dgs10_last, _ = _fred_series_last_two("DGS10")
-    dgs30_dt, dgs30_last, _ = _fred_series_last_two("DGS30")
+    # Volatilidade implícita do S&P 500 (CBOE VIX, via FRED).
+    vix_dt, vix_last, vix_prev = _fred_series_last_two("VIXCLS")
+
+    # Bolsas dos EUA à vista. São usadas no painel principal por terem uma
+    # atualização mais estável que os futuros do Stooq.
+    sp500_dt, sp500_last, sp500_prev = _fred_series_last_two("SP500")
+    nasdaq_dt, nasdaq_last, nasdaq_prev = _fred_series_last_two("NASDAQCOM")
+
+    dgs2_dt, dgs2_last, dgs2_prev = _fred_series_last_two("DGS2")
+    dgs5_dt, dgs5_last, dgs5_prev = _fred_series_last_two("DGS5")
+    dgs10_dt, dgs10_last, dgs10_prev = _fred_series_last_two("DGS10")
+    dgs30_dt, dgs30_last, dgs30_prev = _fred_series_last_two("DGS30")
 
     def pct(last: Optional[float], prev: Optional[float]) -> Optional[float]:
         if last is None or prev is None:
@@ -330,8 +338,11 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "cac40_var_pct": getattr(cac40, "var_pct", None),
         "ftse_mib_var_pct": getattr(ftse_mib, "var_pct", None),
         # Futuros EUA
+        "dow_fut_nivel": getattr(dow_fut, "close", None),
         "dow_fut_var_pct": getattr(dow_fut, "var_pct", None),
+        "sp_fut_nivel": getattr(sp_fut, "close", None),
         "sp_fut_var_pct": getattr(sp_fut, "var_pct", None),
+        "nasdaq_fut_nivel": getattr(nasdaq_fut, "close", None),
         "nasdaq_fut_var_pct": getattr(nasdaq_fut, "var_pct", None),
         # Commodities
         "wti_usd": wti_last,
@@ -347,12 +358,25 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "gbpusd": getattr(gbpusd, "close", None),
         "usdjpy": getattr(usdjpy, "close", None),
         "usdcny": getattr(usdcny, "close", None),
+        "usd_index_nivel": usd_last,
         "usd_index_var_pct": pct(usd_last, usd_prev),
+        # Volatilidade
+        "vix_nivel": vix_last,
+        "vix_var_pct": pct(vix_last, vix_prev),
+        # Bolsas dos EUA à vista (FRED)
+        "sp500_nivel": sp500_last,
+        "sp500_var_pct": pct(sp500_last, sp500_prev),
+        "nasdaq_nivel": nasdaq_last,
+        "nasdaq_var_pct": pct(nasdaq_last, nasdaq_prev),
         # Treasuries (yields, %)
         "ust_2y": dgs2_last,
+        "ust_2y_var_pp": dgs2_last - dgs2_prev if dgs2_last is not None and dgs2_prev is not None else None,
         "ust_5y": dgs5_last,
+        "ust_5y_var_pp": dgs5_last - dgs5_prev if dgs5_last is not None and dgs5_prev is not None else None,
         "ust_10y": dgs10_last,
+        "ust_10y_var_pp": dgs10_last - dgs10_prev if dgs10_last is not None and dgs10_prev is not None else None,
         "ust_30y": dgs30_last,
+        "ust_30y_var_pp": dgs30_last - dgs30_prev if dgs30_last is not None and dgs30_prev is not None else None,
     }
 
     # Append/replace por data
@@ -424,3 +448,45 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
 
     df_all.to_csv(MERCADOS_GLOBAIS_CSV, index=False)
     return df_all
+
+
+def carregar_mercados_globais_csv(path: Path = MERCADOS_GLOBAIS_CSV) -> pd.DataFrame:
+    """Carrega o histórico global local sem realizar chamadas de rede."""
+
+    path = Path(path)
+    if not path.exists() or path.stat().st_size == 0:
+        return pd.DataFrame()
+    try:
+        df = pd.read_csv(path)
+    except Exception:
+        return pd.DataFrame()
+    if df.empty or "data" not in df.columns:
+        return pd.DataFrame()
+
+    df = df.copy()
+    df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    for coluna in df.columns:
+        if coluna != "data":
+            df[coluna] = pd.to_numeric(df[coluna], errors="coerce")
+    return (
+        df.dropna(subset=["data"])
+        .sort_values("data")
+        .drop_duplicates(subset=["data"], keep="last")
+        .reset_index(drop=True)
+    )
+
+
+def ultimo_registro_disponivel(
+    df: pd.DataFrame,
+    coluna_principal: str,
+) -> Optional[pd.Series]:
+    """Retorna a linha mais recente em que o indicador principal possui valor."""
+
+    if df is None or df.empty or coluna_principal not in df.columns:
+        return None
+    validos = df[df[coluna_principal].notna()].copy()
+    if validos.empty:
+        return None
+    if "data" in validos.columns:
+        validos = validos.sort_values("data")
+    return validos.iloc[-1]

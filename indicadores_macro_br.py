@@ -88,6 +88,7 @@ from analise_tesouro_vs_curva import (
 from tesouro_direto import carregar_tesouro_ultimo_dia
 from noticias import carregar_noticias_csv
 from credito_bcb import carregar_series_credito, resumir_serie_credito
+from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
 
@@ -5108,6 +5109,421 @@ def render_bloco_termometro_macro_br() -> None:
             )
 
 
+def _injetar_estilo_graficos_globais() -> None:
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stVegaLiteChart"] {
+            background: linear-gradient(135deg, #071D26, #0F2A36);
+            border: 1px solid rgba(148, 163, 184, 0.30);
+            border-radius: 16px;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.30);
+            padding: 12px 14px 6px 14px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        div[data-testid="stVegaLiteChart"]:hover {
+            border-color: rgba(196, 221, 40, 0.50);
+        }
+        .ion-world-table {
+            background: linear-gradient(135deg, #071D26, #0F2A36);
+            border: 1px solid rgba(148, 163, 184, 0.30);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 0.4rem;
+        }
+        .ion-world-table table { width: 100%; border-collapse: collapse; }
+        .ion-world-table th {
+            color: #D0D8D0 !important;
+            background: rgba(15, 42, 54, 0.94) !important;
+            font-weight: 600;
+        }
+        .ion-world-table td { color: #9CA3AF !important; }
+        .ion-world-table th, .ion-world-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            text-align: left;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def _configurar_grafico_ion(chart):
+    return (
+        chart.configure_view(stroke=None, fill="transparent")
+        .configure_title(
+            anchor="start",
+            color="#F9FAFB",
+            font="Segoe UI",
+            fontSize=16,
+            fontWeight=600,
+            offset=14,
+        )
+        .configure_axis(
+            domainColor="#334155",
+            gridColor="rgba(148, 163, 184, 0.15)",
+            labelColor="#9CA3AF",
+            labelFont="Segoe UI",
+            labelFontSize=11,
+            tickColor="#334155",
+            titleColor="#D0D8D0",
+            titleFont="Segoe UI",
+            titleFontSize=11,
+            titleFontWeight=400,
+            titlePadding=10,
+        )
+        .configure_legend(
+            labelColor="#D0D8D0",
+            labelFont="Segoe UI",
+            labelFontSize=11,
+            padding=0,
+        )
+    )
+
+
+def _valor_linha(linha: Optional[pd.Series], coluna: str) -> Optional[float]:
+    if linha is None or coluna not in linha.index:
+        return None
+    try:
+        valor = float(linha[coluna])
+        return None if pd.isna(valor) else valor
+    except Exception:
+        return None
+
+
+def _badge_linha(linha: Optional[pd.Series]) -> str:
+    if linha is None:
+        return "SEM DADO"
+    try:
+        return pd.to_datetime(linha["data"]).strftime("%d/%m/%Y")
+    except Exception:
+        return "SEM DATA"
+
+
+def render_bloco_mundo_painel() -> None:
+    """Renderiza o pulso global usando exclusivamente o CSV local."""
+
+    _inject_ion_css_curto_prazo()
+    _injetar_estilo_graficos_globais()
+    df = carregar_mercados_globais_csv()
+
+    st.markdown("### Pulso dos mercados globais")
+    st.caption(
+        "Bolsas, volatilidade, dólar, juros e commodities. Cada card usa o último "
+        "dado disponível do ativo, pois os horários de fechamento são diferentes."
+    )
+    if df.empty:
+        st.info("Ainda não há dados globais no cache local. Rode o atualizador do projeto.")
+        return
+
+    linhas = {
+        "sp": ultimo_registro_disponivel(df, "sp500_nivel"),
+        "nasdaq": ultimo_registro_disponivel(df, "nasdaq_nivel"),
+        "vix": ultimo_registro_disponivel(df, "vix_nivel"),
+        "dolar": ultimo_registro_disponivel(df, "usd_index_nivel"),
+        "ust10": ultimo_registro_disponivel(df, "ust_10y"),
+        "wti": ultimo_registro_disponivel(df, "wti_usd"),
+        "ouro": ultimo_registro_disponivel(df, "ouro_usd"),
+        "minerio": ultimo_registro_disponivel(df, "minerio_ferro_usd"),
+    }
+
+    ust10 = linhas["ust10"]
+    inclinacao = None
+    if ust10 is not None:
+        y10 = _valor_linha(ust10, "ust_10y")
+        y2 = _valor_linha(ust10, "ust_2y")
+        if y10 is not None and y2 is not None:
+            inclinacao = y10 - y2
+    inclinacao_txt = (
+        f"Curva 10a–2a: {_format_delta_br(inclinacao, 2)} p.p."
+        if inclinacao is not None
+        else "Inclinação 10a–2a indisponível"
+    )
+    inclinacao_delta = None
+    if ust10 is not None:
+        var10 = _valor_linha(ust10, "ust_10y_var_pp")
+        var2 = _valor_linha(ust10, "ust_2y_var_pp")
+        if var10 is not None and var2 is not None:
+            inclinacao_delta = var10 - var2
+
+    cards = [
+        dict(
+            label="S&P 500",
+            value=_valor_linha(linhas["sp"], "sp500_nivel"),
+            delta=_valor_linha(linhas["sp"], "sp500_var_pct"),
+            fmt_value="{:,.0f}",
+            delta_is_pct=True,
+            badge=_badge_linha(linhas["sp"]),
+            icon_html=ICON_CHART,
+            subtext="Variação versus o fechamento anterior",
+            info_text="Índice S&P 500 à vista. O número grande é o fechamento e a seta mostra a variação diária.",
+        ),
+        dict(
+            label="Nasdaq Composite",
+            value=_valor_linha(linhas["nasdaq"], "nasdaq_nivel"),
+            delta=_valor_linha(linhas["nasdaq"], "nasdaq_var_pct"),
+            fmt_value="{:,.0f}",
+            delta_is_pct=True,
+            badge=_badge_linha(linhas["nasdaq"]),
+            icon_html=ICON_CHART,
+            subtext="Variação versus o fechamento anterior",
+            info_text="Índice Nasdaq Composite à vista. O número grande é o fechamento e a seta mostra a variação diária.",
+        ),
+        dict(
+            label="VIX – volatilidade",
+            value=_valor_linha(linhas["vix"], "vix_nivel"),
+            delta=_valor_linha(linhas["vix"], "vix_var_pct"),
+            fmt_value="{:.2f}",
+            delta_is_pct=True,
+            invert_delta_colors=True,
+            badge=_badge_linha(linhas["vix"]),
+            icon_html=ICON_CHART,
+            subtext="Alta indica maior aversão a risco",
+            info_text="Índice VIX da CBOE, medida de volatilidade implícita das opções do S&P 500.",
+        ),
+        dict(
+            label="Dólar amplo",
+            value=_valor_linha(linhas["dolar"], "usd_index_nivel"),
+            delta=_valor_linha(linhas["dolar"], "usd_index_var_pct"),
+            fmt_value="{:.2f}",
+            delta_is_pct=True,
+            invert_delta_colors=True,
+            badge=_badge_linha(linhas["dolar"]),
+            icon_html=ICON_DOLLAR,
+            subtext="Índice nominal ponderado por comércio",
+            info_text="Índice amplo nominal do dólar calculado pelo Federal Reserve; alta costuma apertar as condições financeiras globais.",
+        ),
+        dict(
+            label="Treasury EUA – 10 anos",
+            value=_valor_linha(ust10, "ust_10y"),
+            delta=_valor_linha(ust10, "ust_10y_var_pp"),
+            fmt_value="{:.2f}",
+            value_is_pct=True,
+            delta_is_pp=True,
+            invert_delta_colors=True,
+            badge=_badge_linha(ust10),
+            icon_html=ICON_PERCENT,
+            subtext=inclinacao_txt,
+            info_text="Rendimento do Treasury americano de 10 anos. A seta mostra a mudança em pontos percentuais no dia.",
+        ),
+        dict(
+            label="Inclinação 10a–2a",
+            value=inclinacao,
+            delta=inclinacao_delta,
+            fmt_value="{:.2f}",
+            value_suffix=" p.p.",
+            delta_is_pp=True,
+            badge=_badge_linha(ust10),
+            icon_html=ICON_CHART,
+            subtext="Treasury de 10 anos menos o de 2 anos",
+            info_text="Diferença entre os rendimentos dos Treasuries de 10 e 2 anos. A seta mostra a mudança diária da inclinação.",
+        ),
+        dict(
+            label="Petróleo WTI",
+            value=_valor_linha(linhas["wti"], "wti_usd"),
+            delta=_valor_linha(linhas["wti"], "wti_var_pct"),
+            fmt_value="{:.2f}",
+            value_prefix="US$ ",
+            delta_is_pct=True,
+            badge=_badge_linha(linhas["wti"]),
+            icon_html=ICON_DOLLAR,
+            subtext="Preço por barril",
+            info_text="Preço spot do petróleo WTI em dólares por barril, via FRED.",
+        ),
+        dict(
+            label="Ouro",
+            value=_valor_linha(linhas["ouro"], "ouro_usd"),
+            delta=_valor_linha(linhas["ouro"], "ouro_var_pct"),
+            fmt_value="{:,.0f}",
+            value_prefix="US$ ",
+            delta_is_pct=True,
+            badge=_badge_linha(linhas["ouro"]),
+            icon_html=ICON_DOLLAR,
+            subtext="Preço por onça troy",
+            info_text="Cotação internacional do ouro em dólares por onça troy.",
+        ),
+        dict(
+            label="Minério de ferro",
+            value=_valor_linha(linhas["minerio"], "minerio_ferro_usd"),
+            delta=_valor_linha(linhas["minerio"], "minerio_ferro_var_pct"),
+            fmt_value="{:.2f}",
+            value_prefix="US$ ",
+            value_suffix="/t",
+            delta_is_pct=True,
+            badge=_badge_linha(linhas["minerio"]),
+            icon_html=ICON_DOLLAR,
+            subtext="Série mensal; variação contra leitura anterior",
+            info_text="Preço internacional de referência do minério de ferro em dólares por tonelada; série mensal.",
+        ),
+    ]
+
+    for inicio in (0, 3, 6):
+        colunas = st.columns(3, gap="medium")
+        for coluna, card in zip(colunas, cards[inicio : inicio + 3]):
+            with coluna:
+                metric_card(**card)
+
+    st.caption(
+        "Fontes do cache: Federal Reserve/FRED para bolsas dos EUA, VIX, dólar, "
+        "commodities e Treasuries; Stooq para mercados regionais, câmbio e ouro."
+    )
+
+
+def render_bloco_mundo_historico() -> None:
+    """Históricos globais e mapa de desempenho por região."""
+
+    _injetar_estilo_graficos_globais()
+    df = carregar_mercados_globais_csv()
+    st.markdown("### Histórico e mapa regional")
+    st.caption("Leitura complementar do último ano, sempre a partir do cache local.")
+    if df.empty:
+        st.info("Ainda não há histórico global disponível.")
+        return
+
+    data_max = df["data"].max()
+    janela = df[df["data"] >= data_max - pd.DateOffset(years=1)].copy()
+
+    # Treasuries: níveis comparáveis diretamente em porcentagem ao ano.
+    cols_treasury = {"ust_2y": "2 anos", "ust_10y": "10 anos", "ust_30y": "30 anos"}
+    existentes_t = [c for c in cols_treasury if c in janela.columns]
+    tesouro_long = pd.DataFrame()
+    if existentes_t:
+        tesouro_long = janela[["data", *existentes_t]].melt(
+            id_vars="data", var_name="serie", value_name="valor"
+        ).dropna(subset=["valor"])
+        tesouro_long["Prazo"] = tesouro_long["serie"].map(cols_treasury)
+
+    # Commodities em base 100 para comparar trajetórias com unidades diferentes.
+    partes_commodities = []
+    for coluna, nome in [("wti_usd", "WTI"), ("brent_usd", "Brent"), ("ouro_usd", "Ouro")]:
+        if coluna not in janela.columns:
+            continue
+        parte = janela[["data", coluna]].dropna().copy()
+        if parte.empty or float(parte.iloc[0][coluna]) == 0:
+            continue
+        parte["Índice"] = parte[coluna] / float(parte.iloc[0][coluna]) * 100.0
+        parte["Ativo"] = nome
+        partes_commodities.append(parte[["data", "Índice", "Ativo"]])
+    commodities_long = (
+        pd.concat(partes_commodities, ignore_index=True)
+        if partes_commodities
+        else pd.DataFrame()
+    )
+
+    col1, col2 = st.columns(2, gap="large")
+    with col1:
+        if tesouro_long.empty:
+            st.info("Histórico de Treasuries indisponível.")
+        else:
+            chart_t = (
+                alt.Chart(tesouro_long)
+                .mark_line(strokeWidth=2.4)
+                .encode(
+                    x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
+                    y=alt.Y("valor:Q", title="% a.a.", scale=alt.Scale(zero=False, nice=True)),
+                    color=alt.Color(
+                        "Prazo:N",
+                        title=None,
+                        sort=["2 anos", "10 anos", "30 anos"],
+                        scale=alt.Scale(range=["#D0D8D0", "#C4DD28", "#FF7A8A"]),
+                        legend=alt.Legend(orient="top", direction="horizontal", columns=3),
+                    ),
+                    tooltip=[
+                        alt.Tooltip("data:T", title="Data", format="%d/%m/%Y"),
+                        alt.Tooltip("Prazo:N", title="Prazo"),
+                        alt.Tooltip("valor:Q", title="Yield", format=".2f"),
+                    ],
+                )
+                .properties(title="Curva de juros dos EUA", height=280, background="transparent")
+            )
+            st.altair_chart(_configurar_grafico_ion(chart_t), use_container_width=True, theme=None)
+
+    with col2:
+        if commodities_long.empty:
+            st.info("Histórico de commodities indisponível.")
+        else:
+            chart_c = (
+                alt.Chart(commodities_long)
+                .mark_line(strokeWidth=2.4)
+                .encode(
+                    x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
+                    y=alt.Y("Índice:Q", title="Base 100", scale=alt.Scale(zero=False, nice=True)),
+                    color=alt.Color(
+                        "Ativo:N",
+                        title=None,
+                        sort=["WTI", "Brent", "Ouro"],
+                        scale=alt.Scale(range=["#D0D8D0", "#FF7A8A", "#C4DD28"]),
+                        legend=alt.Legend(orient="top", direction="horizontal", columns=3),
+                    ),
+                    tooltip=[
+                        alt.Tooltip("data:T", title="Data", format="%d/%m/%Y"),
+                        alt.Tooltip("Ativo:N", title="Ativo"),
+                        alt.Tooltip("Índice:Q", title="Índice", format=".1f"),
+                    ],
+                )
+                .properties(title="Commodities — desempenho relativo", height=280, background="transparent")
+            )
+            st.altair_chart(_configurar_grafico_ion(chart_c), use_container_width=True, theme=None)
+
+    st.markdown("#### Último fechamento por região")
+    ativos = [
+        ("EUA", "S&P 500", "sp500_nivel", "sp500_var_pct"),
+        ("EUA", "Nasdaq Composite", "nasdaq_nivel", "nasdaq_var_pct"),
+        ("EUA", "Dow Futuro", "dow_fut_nivel", "dow_fut_var_pct"),
+        ("Europa", "Stoxx Europe 600", "stoxx600_nivel", "stoxx600_var_pct"),
+        ("Europa", "DAX", None, "dax_var_pct"),
+        ("Europa", "FTSE 100", None, "ftse100_var_pct"),
+        ("Europa", "CAC 40", None, "cac40_var_pct"),
+        ("Ásia", "Nikkei", "nikkei_nivel", "nikkei_var_pct"),
+        ("Ásia", "Kospi", "kospi_nivel", "kospi_var_pct"),
+        ("Ásia", "Hang Seng", "hang_seng_nivel", "hang_seng_var_pct"),
+        ("Ásia", "Xangai", "xangai_nivel", "xangai_var_pct"),
+        ("Ásia", "Taiex", "taiex_nivel", "taiex_var_pct"),
+    ]
+    linhas_tabela = []
+
+    def _fmt_numero_tabela(valor: Optional[float], *, sinal: bool = False) -> str:
+        if valor is None:
+            return "—"
+        base = f"{valor:+,.2f}" if sinal else f"{valor:,.2f}"
+        return base.replace(",", "X").replace(".", ",").replace("X", ".")
+
+    for regiao, ativo, nivel_col, var_col in ativos:
+        linha = ultimo_registro_disponivel(df, var_col)
+        if linha is None:
+            continue
+        nivel = _valor_linha(linha, nivel_col) if nivel_col else None
+        variacao = _valor_linha(linha, var_col)
+        try:
+            dias_defasagem = max(0, int((data_max.normalize() - pd.to_datetime(linha["data"]).normalize()).days))
+        except Exception:
+            dias_defasagem = None
+        linhas_tabela.append(
+            {
+                "Região": regiao,
+                "Ativo": ativo,
+                "Nível": _fmt_numero_tabela(nivel),
+                "Variação diária": f"{_fmt_numero_tabela(variacao, sinal=True)}%" if variacao is not None else "—",
+                "Referência": _badge_linha(linha),
+                "Defasagem": (
+                    "Atual" if dias_defasagem is not None and dias_defasagem <= 3
+                    else f"{dias_defasagem} dias" if dias_defasagem is not None
+                    else "—"
+                ),
+            }
+        )
+    if linhas_tabela:
+        tabela = pd.DataFrame(linhas_tabela)
+        st.markdown(
+            f"<div class='ion-world-table'>{tabela.to_html(index=False, escape=True)}</div>",
+            unsafe_allow_html=True,
+        )
+    else:
+        st.info("Fechamentos regionais indisponíveis no cache atual.")
+
+
 def render_bloco1_observatorio_mercado(
     df_focus,
     df_focus_top5,
@@ -5666,27 +6082,11 @@ def render_bloco1_observatorio_mercado(
 
         # -------- Indicadores MUNDO --------
         with subtab_indic_world:
-            st.markdown("### Indicadores de curto prazo – Global")
-            st.caption(
-                "Em construção: bolsas (EUA, Europa, Ásia), VIX, DXY, Treasuries, "
-                "commodities e CDS Brasil."
-            )
-            st.info(
-                "Aqui vamos adicionar: S&P, Nasdaq, Stoxx 600, índices asiáticos, "
-                "VIX, DXY, Treasuries 2y/5y/10y/30y, petróleo, minério, ouro e CDS Brasil."
-            )
+            render_bloco_mundo_painel()
 
-        # -------- Expectativas MUNDO --------
+        # -------- Histórico MUNDO --------
         with subtab_exp_world:
-            st.markdown("### Expectativas de mercado – Global")
-            st.caption(
-                "Em construção: projeções de crescimento, inflação e juros em economias "
-                "avançadas e emergentes."
-            )
-            st.info(
-                "Aqui futuramente entram projeções do FMI/OCDE, Fed funds implícito, "
-                "inflação esperada nos EUA/Europa etc."
-            )
+            render_bloco_mundo_historico()
 
 
 
