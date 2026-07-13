@@ -268,6 +268,9 @@ def metric_card(
     delta_money_suffix: str = " bi",
     delta_money_decimals: int = 2,
     info_text: Optional[str] = None,
+    value_prefix: str = "",
+    value_suffix: str = "",
+    invert_delta_colors: bool = False,
 ) -> None:
 
     """
@@ -291,6 +294,8 @@ def metric_card(
         if value_is_pct:
             display_value += "%"
 
+        display_value = f"{value_prefix}{display_value}{value_suffix}"
+
         # Card específico: Risco-País – spread 10Y (Brasil/USA)
         # aqui adicionamos " p.b." no número grande
         if label.startswith("Risco-País – spread 10Y"):
@@ -305,10 +310,10 @@ def metric_card(
     else:
         if delta > 0:
             arrow = "▲"
-            delta_class = "ion-delta-pos"
+            delta_class = "ion-delta-neg" if invert_delta_colors else "ion-delta-pos"
         elif delta < 0:
             arrow = "▼"
-            delta_class = "ion-delta-neg"
+            delta_class = "ion-delta-pos" if invert_delta_colors else "ion-delta-neg"
         else:
             arrow = "↔"
             delta_class = "ion-delta-neu"

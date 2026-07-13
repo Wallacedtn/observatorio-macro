@@ -47,6 +47,7 @@ from weekly_call import atualizar_weekly_call_cache
 from itau_bba_cenario_brasil import atualizar_itau_bba_cenario_brasil
 from itau_bba_macro_visao import atualizar_itau_bba_macro_visao
 from itau_bba_resumo_mercado import atualizar_itau_bba_resumo_mercado
+from credito_bcb import atualizar_credito_bcb
 
 
 
@@ -206,6 +207,15 @@ def main() -> None:
         print(f"    ✔ PIM ok ({len(df_pim)} linhas) | PMS ok ({len(df_pms)} linhas) | PMC ok ({len(df_pmc)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar IBGE Coincidentes: {e}")
+
+    # 14b) Crédito e condições financeiras – BCB/SGS
+    try:
+        print("[14b] Atualizando crédito e condições financeiras (BCB/SGS)...")
+        series_credito = atualizar_credito_bcb()
+        total_linhas = sum(len(df) for df in series_credito.values())
+        print(f"    ✔ Crédito BCB ok ({len(series_credito)} séries; {total_linhas} linhas).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar crédito BCB: {e}")
 
     # 15) Notícias – multi-fonte (Brasil + Global)
     try:

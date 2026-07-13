@@ -87,6 +87,7 @@ from analise_tesouro_vs_curva import (
 )
 from tesouro_direto import carregar_tesouro_ultimo_dia
 from noticias import carregar_noticias_csv
+from credito_bcb import carregar_series_credito, resumir_serie_credito
 import logging
 
 
@@ -6669,6 +6670,191 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
 
 
+def render_bloco_credito_condicoes():
+    """Painel offline de crédito e condições financeiras do BCB."""
+
+    _inject_ion_css_curto_prazo()
+    st.markdown("### Crédito e condições financeiras")
+    st.caption(
+        "Estoque, custo e qualidade do crédito no Sistema Financeiro Nacional. "
+        "Dados mensais oficiais do Banco Central, lidos do cache local."
+    )
+
+    series = carregar_series_credito()
+    if not any(df is not None and not df.empty for df in series.values()):
+        st.info(
+            "Os dados de crédito ainda não foram baixados. Rode o atualizador do projeto "
+            "uma vez para preencher esta seção."
+        )
+        return
+
+    resumos = {chave: resumir_serie_credito(df) for chave, df in series.items()}
+
+    def _badge(resumo: dict) -> str:
+        data_ref = resumo.get("data")
+        return data_ref.strftime("%m/%Y") if data_ref is not None else "SEM DADO"
+
+    def _subtexto(resumo: dict, *, percentual: bool = False) -> str:
+        chave = "var_mensal_pct" if percentual else "var_mensal_pp"
+        variacao = resumo.get(chave)
+        if variacao is None:
+            return "Variação mensal indisponível"
+        unidade = "%" if percentual else " p.p."
+        return f"No mês: {_format_delta_br(variacao, 2)}{unidade}"
+
+    saldo = resumos["saldo_total"]
+    credito_pib = resumos["credito_pib"]
+    juros = resumos["juros_total"]
+    spread = resumos["spread_total"]
+    inad_total = resumos["inadimplencia_total"]
+    inad_pf = resumos["inadimplencia_pf"]
+
+    cards = [
+        {
+            "label": "Crédito total",
+            "value": saldo["valor"] / 1_000_000 if saldo["valor"] is not None else None,
+            "delta": saldo["var_12m_pct"],
+            "fmt_value": "{:.2f}",
+            "value_prefix": "R$ ",
+            "value_suffix": " tri",
+            "delta_is_pct": True,
+            "badge": _badge(saldo),
+            "icon_html": ICON_DOLLAR,
+            "subtext": _subtexto(saldo, percentual=True),
+            "info_text": "Saldo total da carteira de crédito do SFN. Variação principal em 12 meses.",
+        },
+        {
+            "label": "Crédito / PIB",
+            "value": credito_pib["valor"],
+            "delta": credito_pib["var_12m_pp"],
+            "fmt_value": "{:.1f}",
+            "value_is_pct": True,
+            "delta_is_pp": True,
+            "badge": _badge(credito_pib),
+            "icon_html": ICON_CHART,
+            "subtext": _subtexto(credito_pib),
+            "info_text": "Saldo de crédito do SFN em relação ao PIB acumulado em 12 meses. Variação principal em 12 meses.",
+        },
+        {
+            "label": "Juros médios",
+            "value": juros["valor"],
+            "delta": juros["var_12m_pp"],
+            "fmt_value": "{:.1f}",
+            "value_suffix": "% a.a.",
+            "delta_is_pp": True,
+            "invert_delta_colors": True,
+            "badge": _badge(juros),
+            "icon_html": ICON_PERCENT,
+            "subtext": _subtexto(juros),
+            "info_text": "Taxa média anual das novas operações de crédito, com recursos livres e direcionados. Variação principal em 12 meses.",
+        },
+        {
+            "label": "Spread médio",
+            "value": spread["valor"],
+            "delta": spread["var_12m_pp"],
+            "fmt_value": "{:.1f}",
+            "value_suffix": " p.p.",
+            "delta_is_pp": True,
+            "invert_delta_colors": True,
+            "badge": _badge(spread),
+            "icon_html": ICON_CHART,
+            "subtext": _subtexto(spread),
+            "info_text": "Diferença entre a taxa média de crédito e o custo de referência de captação. Variação principal em 12 meses.",
+        },
+        {
+            "label": "Inadimplência total",
+            "value": inad_total["valor"],
+            "delta": inad_total["var_12m_pp"],
+            "fmt_value": "{:.1f}",
+            "value_is_pct": True,
+            "delta_is_pp": True,
+            "invert_delta_colors": True,
+            "badge": _badge(inad_total),
+            "icon_html": ICON_PERCENT,
+            "subtext": _subtexto(inad_total),
+            "info_text": "Percentual da carteira com pelo menos uma parcela em atraso superior a 90 dias. Variação principal em 12 meses.",
+        },
+        {
+            "label": "Inadimplência PF",
+            "value": inad_pf["valor"],
+            "delta": inad_pf["var_12m_pp"],
+            "fmt_value": "{:.1f}",
+            "value_is_pct": True,
+            "delta_is_pp": True,
+            "invert_delta_colors": True,
+            "badge": _badge(inad_pf),
+            "icon_html": ICON_PERCENT,
+            "subtext": _subtexto(inad_pf),
+            "info_text": "Inadimplência da carteira total de pessoas físicas, considerando atrasos superiores a 90 dias. Variação principal em 12 meses.",
+        },
+    ]
+
+    for inicio in (0, 3):
+        colunas = st.columns(3, gap="medium")
+        for coluna, card in zip(colunas, cards[inicio : inicio + 3]):
+            with coluna:
+                metric_card(**card)
+
+    st.caption(
+        "Seta e número dos cards: mudança em 12 meses. Em juros, spread e "
+        "inadimplência, uma alta aparece em coral por representar aperto das condições."
+    )
+
+    def _grafico(chaves: list, titulo: str):
+        partes = []
+        nomes = {
+            "juros_total": "Juros médios",
+            "spread_total": "Spread médio",
+            "inadimplencia_total": "Total",
+            "inadimplencia_pf": "Pessoas físicas",
+        }
+        for chave in chaves:
+            df = series.get(chave)
+            if df is None or df.empty:
+                continue
+            parte = df[["data", "valor"]].copy()
+            parte["Indicador"] = nomes[chave]
+            partes.append(parte)
+        if not partes:
+            st.info(f"Sem histórico para {titulo.lower()}.")
+            return
+
+        historico = pd.concat(partes, ignore_index=True)
+        data_max = historico["data"].max()
+        historico = historico[historico["data"] >= data_max - pd.DateOffset(years=5)]
+        chart = (
+            alt.Chart(historico)
+            .mark_line(point=False, strokeWidth=2.4)
+            .encode(
+                x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False)),
+                y=alt.Y("valor:Q", title="% / pontos percentuais", scale=alt.Scale(zero=False)),
+                color=alt.Color(
+                    "Indicador:N",
+                    title=None,
+                    scale=alt.Scale(range=["#B1D335", "#53C7E8"]),
+                ),
+                tooltip=[
+                    alt.Tooltip("data:T", title="Referência", format="%m/%Y"),
+                    alt.Tooltip("Indicador:N", title="Indicador"),
+                    alt.Tooltip("valor:Q", title="Valor", format=".2f"),
+                ],
+            )
+            .properties(title=titulo, height=290)
+        )
+        st.altair_chart(chart, use_container_width=True)
+
+    st.markdown("#### Evolução nos últimos cinco anos")
+    col1, col2 = st.columns(2, gap="large")
+    with col1:
+        _grafico(["juros_total", "spread_total"], "Custo e spread do crédito")
+    with col2:
+        _grafico(["inadimplencia_total", "inadimplencia_pf"], "Inadimplência")
+
+    st.caption(
+        "Fonte: Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS)."
+    )
+
+
 def render_bloco_expectativas_focus(
     df_focus: pd.DataFrame,
     df_focus_top5: pd.DataFrame,
@@ -7116,10 +7302,11 @@ def main():
     # ==========
     # LAYOUT PRINCIPAL COM TABS
     # ==========
-    tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs(
         [
             "📊 Termômetros de Mercado",
             "🏭 Atividade Real",
+            "💳 Crédito",
             "📈 Expectativas",
             "📰 Notícias",
             "📄 Resumo de Mercado",
@@ -7144,6 +7331,10 @@ def main():
             render_bloco5_atividade(df_ativ=df_ativ)
 
     with tab3:
+        with st.container():
+            render_bloco_credito_condicoes()
+
+    with tab4:
         with st.container():
             render_bloco_expectativas_focus(
                 df_focus=df_focus,
@@ -7229,7 +7420,7 @@ def main():
             except Exception:
                 st.info("Não foi possível carregar a agenda no momento.")
 
-    with tab4:
+    with tab5:
         with st.container():
             render_bloco_noticias(df_noticias=df_noticias)
 
@@ -7263,7 +7454,7 @@ def main():
         out.append("</div>")
         return "".join(out)
 
-    with tab5:
+    with tab6:
         with st.container():
             st.subheader("Resumo de Mercado (PDF)")
 
