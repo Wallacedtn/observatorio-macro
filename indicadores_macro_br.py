@@ -6800,7 +6800,28 @@ def render_bloco_credito_condicoes():
         "inadimplência, uma alta aparece em coral por representar aperto das condições."
     )
 
-    def _grafico(chaves: list, titulo: str):
+    # Faz os gráficos seguirem a mesma linguagem visual dos cards do painel.
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stVegaLiteChart"] {
+            background: linear-gradient(135deg, #071D26, #0F2A36);
+            border: 1px solid rgba(148, 163, 184, 0.30);
+            border-radius: 16px;
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.30);
+            padding: 12px 14px 6px 14px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        div[data-testid="stVegaLiteChart"]:hover {
+            border-color: rgba(196, 221, 40, 0.50);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    def _grafico(chaves: list, titulo: str, eixo_y: str, cores: list):
         partes = []
         nomes = {
             "juros_total": "Juros médios",
@@ -6822,16 +6843,36 @@ def render_bloco_credito_condicoes():
         historico = pd.concat(partes, ignore_index=True)
         data_max = historico["data"].max()
         historico = historico[historico["data"] >= data_max - pd.DateOffset(years=5)]
+        dominio = [nomes[chave] for chave in chaves if chave in nomes]
         chart = (
             alt.Chart(historico)
-            .mark_line(point=False, strokeWidth=2.4)
+            .mark_line(point=False, strokeWidth=2.6, interpolate="monotone")
             .encode(
-                x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False)),
-                y=alt.Y("valor:Q", title="% / pontos percentuais", scale=alt.Scale(zero=False)),
+                x=alt.X(
+                    "data:T",
+                    title=None,
+                    axis=alt.Axis(format="%Y", grid=False, tickCount=6),
+                ),
+                y=alt.Y(
+                    "valor:Q",
+                    title=eixo_y,
+                    scale=alt.Scale(zero=False, nice=True),
+                    axis=alt.Axis(tickCount=5),
+                ),
                 color=alt.Color(
                     "Indicador:N",
                     title=None,
-                    scale=alt.Scale(range=["#B1D335", "#53C7E8"]),
+                    sort=dominio,
+                    scale=alt.Scale(domain=dominio, range=cores),
+                    legend=alt.Legend(
+                        orient="top",
+                        direction="horizontal",
+                        columns=2,
+                        symbolType="stroke",
+                        symbolStrokeWidth=4,
+                        labelLimit=150,
+                        offset=8,
+                    ),
                 ),
                 tooltip=[
                     alt.Tooltip("data:T", title="Referência", format="%m/%Y"),
@@ -6839,16 +6880,54 @@ def render_bloco_credito_condicoes():
                     alt.Tooltip("valor:Q", title="Valor", format=".2f"),
                 ],
             )
-            .properties(title=titulo, height=290)
+            .properties(title=titulo, height=270, background="transparent")
+            .configure_view(stroke=None, fill="transparent")
+            .configure_title(
+                anchor="start",
+                color="#F9FAFB",
+                font="Segoe UI",
+                fontSize=16,
+                fontWeight=600,
+                offset=14,
+            )
+            .configure_axis(
+                domainColor="#334155",
+                gridColor="rgba(148, 163, 184, 0.15)",
+                labelColor="#9CA3AF",
+                labelFont="Segoe UI",
+                labelFontSize=11,
+                tickColor="#334155",
+                titleColor="#D0D8D0",
+                titleFont="Segoe UI",
+                titleFontSize=11,
+                titleFontWeight=400,
+                titlePadding=10,
+            )
+            .configure_legend(
+                labelColor="#D0D8D0",
+                labelFont="Segoe UI",
+                labelFontSize=11,
+                padding=0,
+            )
         )
-        st.altair_chart(chart, use_container_width=True)
+        st.altair_chart(chart, use_container_width=True, theme=None)
 
     st.markdown("#### Evolução nos últimos cinco anos")
     col1, col2 = st.columns(2, gap="large")
     with col1:
-        _grafico(["juros_total", "spread_total"], "Custo e spread do crédito")
+        _grafico(
+            ["juros_total", "spread_total"],
+            "Custo e spread do crédito",
+            "% a.a. / p.p.",
+            ["#C4DD28", "#D0D8D0"],
+        )
     with col2:
-        _grafico(["inadimplencia_total", "inadimplencia_pf"], "Inadimplência")
+        _grafico(
+            ["inadimplencia_total", "inadimplencia_pf"],
+            "Inadimplência",
+            "% da carteira",
+            ["#D0D8D0", "#FF7A8A"],
+        )
 
     st.caption(
         "Fonte: Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS)."
