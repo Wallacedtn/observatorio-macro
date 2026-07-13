@@ -3,13 +3,13 @@ Semana: 29/06/2026–03/07/2026
 
 RESUMO
 No Brasil, o Ibovespa subiu 0,61% na semana e fechou aos 174.266 pontos (na sexta-feira, 03/07/2026), vindo de 173.205 (na segunda-feira, 29/06/2026). No câmbio, o dólar (PTAX) andou de lado 0,00% e terminou em R$ 5,1711 (na sexta-feira, 03/07/2026), partindo de R$ 5,1711 (na segunda-feira, 29/06/2026). A divulgação do Boletim Focus (03/07/2026) trouxe revisão nas projeções: para 2026, a mediana caiu de 5,41% para 5,35%. para 2027, a mediana caiu de 4,25% para 4,24%. Destaque na semana: O movimento foi impulsionado pela leitura mais fraca da produção industrial em maio, que reforçou as apostas de um corte de 0,25 ponto percentual da taxa Selic na reunião de agosto do Comitê de Política Monetária (Copom). (Fonte: Agência Brasil (03/07/2026)).
-No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: Para o governo brasileiro, a ameaça do tarifaço foi politizada por autoridades dos EUA mirando as eleições de outubro no Brasil, usando esse processo como forma de interferir na escolha dos eleitores brasileiros. (Fonte: Agência Brasil (02/07/2026)).
+No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026). Destaque no exterior: O Departamento de Tesouro dos Estados Unidos (EUA) sancionou, nesta quarta-feira (1º), dois brasileiros e três empresas do Brasil acusando-as de supostos vínculos com a organização criminosa Primeiro Comando da Capital (PCC). (Fonte: Agência Brasil (01/07/2026)).
 
 CENÁRIO INTERNACIONAL
 No ouro, no último período disponível no CSV (01/06/2026–05/06/2026), o metal caiu 2,98% e encerrou em US$ 4315,91 (05/06/2026).
 EXTERIOR E COMMODITIES
-- Agência Brasil (02/07/2026): Para o governo brasileiro, a ameaça do tarifaço foi politizada por autoridades dos EUA mirando as eleições de outubro no Brasil, usando esse processo como forma de interferir na escolha dos eleitores brasileiros.
 - Agência Brasil (01/07/2026): O Departamento de Tesouro dos Estados Unidos (EUA) sancionou, nesta quarta-feira (1º), dois brasileiros e três empresas do Brasil acusando-as de supostos vínculos com a organização criminosa Primeiro Comando da Capital (PCC).
+- Agência Brasil (03/07/2026): O caixão do antigo líder supremo iraniano Ali Khamenei chegou nesta sexta-feira (3) ao complexo religioso de Teerã, onde se realizará um funeral sem precedentes, quatro meses após sua morte em um ataque aéreo conjunto de Israel e Estados Unidos (EUA).
 
 ENQUANTO ISSO, NO BRASIL…
 O Ibovespa subiu 0,61% na semana e fechou aos 174.266 pontos (na sexta-feira, 03/07/2026), vindo de 173.205 (na segunda-feira, 29/06/2026). No câmbio, o dólar (PTAX) andou de lado 0,00% e terminou em R$ 5,1711 (na sexta-feira, 03/07/2026), partindo de R$ 5,1711 (na segunda-feira, 29/06/2026).
@@ -20,16 +20,13 @@ INFLAÇÃO E JUROS
 - Agência Brasil (03/07/2026): O movimento foi impulsionado pela leitura mais fraca da produção industrial em maio, que reforçou as apostas de um corte de 0,25 ponto percentual da taxa Selic na reunião de agosto do Comitê de Política Monetária (Copom).
 - Agência Brasil (02/07/2026): Os dados constam no Panorama do SNCC, divulgado pelo Banco Central (BC).
 ATIVIDADE E EMPREGO
-- Agência Brasil (01/07/2026): Nenhuma empresa deixou de operar, não houve desemprego. Estudos sobre o tema têm divergido em relação aos impactos da PEC do fim da 6x1 em relação ao Produto Interno Bruto (PIB, soma de bens e serviços produzidos no país), inflação e nível de emprego.
 - Agência Brasil (01/07/2026): Políticas públicas associadas ao crescente interesse da iniciativa privada têm tirado a sociobioeconomia da invisibilidade e tornado cada vez maior a fatia de participação desse modelo de desenvolvimento no Produto Interno Bruto Brasileiro (PIB).
+- Agência Brasil (02/07/2026): Outro ponto de alerta, segundo ele, é que o imposto seletivo já esteja em vigor no próximo ano, quando o imposto sobre produtos industrializados (IPI) deixará de valer.
 FISCAL E POLÍTICA
-- Agência Brasil (02/07/2026): Outro 1% da arrecadação desses tributos vai para o Fundo da região Sudeste, sendo 0,5% aplicados a partir de janeiro de 2027 e os outros 0,5% a partir de janeiro de 2028.
 - Agência Brasil (01/07/2026): De acordo com o governo estadual, o reajuste não vale
 
 DESTAQUES DA PRÓXIMA SEMANA
 - 06/07/2026 08:30 | Brasil: Brasil: Focus (expectativas)
-- 06/07/2026 13:00 | Europa: Europa: preços ao produtor (PPI) (Eurostat)
-- 06/07/2026 13:00 | Europa: Europa: vendas no varejo (Eurostat)
 - 07/07/2026 08:30 | EUA: EUA: comércio internacional (BEA)
 - 09/07/2026 9:30 | China: China: CPI (inflação ao consumidor)
 - 09/07/2026 9:30 | China: China: PPI (inflação ao produtor)
