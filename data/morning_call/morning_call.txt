@@ -2,7 +2,7 @@ Principais Notícias desta Segunda-feira
 13 de julho de 2026
 BRASIL
 O Ibovespa subiu 2,97% e fechou aos 177.866 pontos (10/07/2026). O dólar (PTAX) caiu 0,47%, cotado a R$ 5,1082 (10/07/2026).
-Na curva de juros, DI1Z27 em 13,90% (+0,05 p.p. no dia); DI1F30 em 14,21% (+0,07 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,93% e 5 anos em 14,41% (base 10/07/2026).
+Na curva de juros, DI1Z27 em 13,97% (+0,12 p.p. no dia); DI1F30 em 14,30% (+0,16 p.p. no dia). Na curva pré (ANBIMA), 2 anos em 13,93% e 5 anos em 14,41% (base 10/07/2026).
 No Boletim Focus (10/07/2026), a mediana apontou IPCA 2026 em 5,13% (vs 5,25% no relatório anterior).
 BOLSAS DA ÁSIA FECHAM MISTAS
 As bolsas da Ásia fecharam mistas nesta segunda-feira, com atenção à agenda e aos próximos catalisadores.
@@ -22,10 +22,10 @@ O tom lá fora segue sem direção única, com mercado alternando entre risco e 
 No radar, a próxima reunião do Copom está marcada para 04/08/2026.
 Na inflação, o IPCA de 06/2026 foi de 0,16% (abaixo da média recente).
 Em atividade e emprego, a taxa de desocupação (PNAD) estava em 5,6% (TRI ATÉ MAI/2026).
-No fiscal, a dívida bruta do governo geral estava em 81,1% do PIB (05/2026).
+No fiscal, a dívida bruta do governo geral estava em 81,0% do PIB (05/2026).
 COMMODITIES
-Minério de ferro em alta
-Minério de ferro (proxy Singapura), +2,07%, a US$ 111,65 por tonelada
+Minério de ferro em queda
+Minério de ferro (proxy Singapura), -7,02%, a US$ 103,79 por tonelada
 Petróleo em alta
 Petróleo WTI, -0,19%, a US$ 69,60 o barril
 Petróleo Brent, +1,28%, a US$ 69,56 o barril
