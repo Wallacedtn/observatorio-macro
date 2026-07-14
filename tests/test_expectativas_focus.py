@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
 
-from expectativas_focus import focus_history, focus_summary, prepare_agenda_events
+from expectativas_focus import (
+    clean_agenda_event,
+    focus_history,
+    focus_summary,
+    format_agenda_date,
+    prepare_agenda_events,
+)
 
 
 def test_focus_summary_calcula_revisoes_semanais():
@@ -63,3 +69,11 @@ def test_focus_history_respeita_detalhe_do_indicador():
     saldo = focus_summary(df, "Balança comercial", 2026, "Saldo")
 
     assert saldo["valor"] == 76.2
+
+
+def test_agenda_padroniza_evento_e_janela_para_a_interface():
+    event = clean_agenda_event("Europa: ECB: reunião de política monetária (dia 2) + coletiva")
+    label = format_agenda_date("2026-07-22", "2026-07-23")
+
+    assert event == "BCE: reunião de política monetária + coletiva"
+    assert label == "22–23 JUL"

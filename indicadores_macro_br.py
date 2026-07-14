@@ -88,7 +88,13 @@ from analise_tesouro_vs_curva import (
 from tesouro_direto import carregar_tesouro_ultimo_dia
 from noticias import carregar_noticias_csv
 from credito_bcb import carregar_series_credito, resumir_serie_credito
-from expectativas_focus import focus_history, focus_summary, prepare_agenda_events
+from expectativas_focus import (
+    clean_agenda_event,
+    focus_history,
+    focus_summary,
+    format_agenda_date,
+    prepare_agenda_events,
+)
 from conteudo_curadoria import (
     prepare_editorial_news,
     report_freshness,
@@ -9126,6 +9132,36 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
     )
 
 
+def render_sources_methodology() -> None:
+    with st.expander("Fontes e metodologia", expanded=False):
+        sources = [
+            (
+                "Dados do Brasil",
+                "Banco Central e SGS, IBGE e SIDRA, Tesouro Nacional, B3, ANBIMA e FGV, conforme o indicador exibido.",
+            ),
+            (
+                "Mercados globais",
+                "FRED e Stooq para preços e séries internacionais, sempre acompanhados da data real da observação.",
+            ),
+            (
+                "Notícias e agenda",
+                "Agência Brasil e calendários institucionais. Cada item mantém acesso direto à fonte original.",
+            ),
+            (
+                "Regra de qualidade",
+                "Séries e conteúdos fora da cadência esperada deixam a leitura executiva até a próxima atualização válida.",
+            ),
+        ]
+        cards = "".join(
+            f"<article class='guide-card'><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></article>"
+            for title, text in sources
+        )
+        st.markdown("<div class='guide-grid'>" + cards + "</div>", unsafe_allow_html=True)
+        st.caption(
+            "Relatórios opinativos de instituições financeiras não compõem a área pública nem são incorporados automaticamente ao cenário do painel."
+        )
+
+
 # =============================================================================
 # CAMADA EDITORIAL / EXPERIÊNCIA V2
 # =============================================================================
@@ -9349,39 +9385,40 @@ def _signal_card(title: str, value: str, signal: str, reference: str, why: str, 
 
 def render_compact_agenda() -> None:
     try:
-        df = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
-        if df is None or df.empty:
-            st.info("Agenda ainda indisponível.")
-            return
-        df = df.copy()
-        df["data"] = pd.to_datetime(df["data"], errors="coerce")
-        today = pd.Timestamp.now().normalize()
-        df = df[df["data"].between(today, today + pd.Timedelta(days=30))]
-        df = df.dropna(subset=["data"]).drop_duplicates(subset=["data", "evento"])
+        raw = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
+        agenda = prepare_agenda_events(
+            raw,
+            today=pd.Timestamp.now().normalize(),
+            days=30,
+        )
     except Exception:
+        agenda = pd.DataFrame()
+
+    if agenda.empty:
         st.info("Agenda ainda indisponível.")
         return
 
-    high_terms = r"copom|fomc|infla|ipca|pib|emprego|payroll|ibc-br|política monetária"
-    region_map = {"BR": "Brasil", "US": "EUA", "EU": "Europa", "CN": "China"}
-    df["_priority"] = df.get("evento", "").astype(str).apply(
-        lambda event: 0 if re.search(high_terms, event, flags=re.I) else 1
-    )
-    df = df.sort_values(["_priority", "data", "evento"]).head(6)
+    high = agenda[agenda["impacto"] == "Alto"]
+    priority = high.head(6) if not high.empty else agenda.head(6)
 
     rows = []
-    for _, row in df.iterrows():
-        event = str(row.get("evento", "")).strip()
-        impact = "Alto" if re.search(high_terms, event, flags=re.I) else "Médio"
+    for _, row in priority.iterrows():
+        event = clean_agenda_event(row.get("evento", ""))
+        impact = str(row.get("impacto") or "Médio")
         impact_class = "high" if impact == "Alto" else "medium"
-        region = region_map.get(str(row.get("regiao", "")).strip(), str(row.get("regiao", "")).strip())
+        region = str(row.get("regiao") or "").strip()
+        label = format_agenda_date(row.get("data_inicio"), row.get("data_fim"), compact=True)
+        label_parts = label.split(" ", 1)
+        day_text = label_parts[0]
+        month_text = label_parts[1] if len(label_parts) > 1 else ""
         rows.append(
-            f'<div class="agenda-row"><div class="agenda-date"><strong>{row["data"].strftime("%d")}</strong>'
-            f'<span>{row["data"].strftime("%b").upper()}</span></div><div class="agenda-event">'
+            f'<div class="agenda-row"><div class="agenda-date"><strong>{html.escape(day_text)}</strong>'
+            f'<span>{html.escape(month_text)}</span></div><div class="agenda-event">'
             f'<strong>{html.escape(event)}</strong><span>{html.escape(region)}</span></div>'
             f'<span class="impact impact-{impact_class}">{impact}</span></div>'
         )
     st.markdown("<div class='agenda-list'>" + "".join(rows) + "</div>", unsafe_allow_html=True)
+    st.caption("Reuniões de mais de um dia aparecem em uma única janela.")
 
 
 def render_data_quality(data: dict) -> None:
@@ -9779,25 +9816,15 @@ def render_full_agenda() -> None:
         st.info("A agenda ainda não está disponível dentro da janela dos próximos 30 dias.")
         return
 
-    month_names = {
-        1: "JAN", 2: "FEV", 3: "MAR", 4: "ABR", 5: "MAI", 6: "JUN",
-        7: "JUL", 8: "AGO", 9: "SET", 10: "OUT", 11: "NOV", 12: "DEZ",
-    }
-
     def date_label(row: pd.Series, *, compact: bool = False) -> str:
-        start = pd.Timestamp(row["data_inicio"])
-        end = pd.Timestamp(row["data_fim"])
-        if end > start:
-            return f"{start.day:02d}–{end.day:02d} {month_names[start.month]}"
-        if compact:
-            return f"{start.day:02d} {month_names[start.month]}"
-        return f"{start.day:02d}/{start.month:02d}/{start.year}"
+        return format_agenda_date(
+            row["data_inicio"],
+            row["data_fim"],
+            compact=compact,
+        )
 
     def clean_event(event: str) -> str:
-        cleaned = re.sub(r"^(Brasil|EUA|Europa|China):\s*", "", str(event), flags=re.I).strip()
-        cleaned = re.sub(r"^ECB:", "BCE:", cleaned, flags=re.I)
-        cleaned = re.sub(r"\s*\(dia 2\)", "", cleaned, flags=re.I)
-        return cleaned
+        return clean_agenda_event(event)
 
     def agenda_story(kicker: str, row: pd.Series, title: str, tone: str) -> str:
         return (
@@ -10305,11 +10332,8 @@ def main():
             "O que merece atenção agora",
             "Sinais recentes organizados por impacto no cenário, com acesso às fontes e sem transformar o painel em um feed de notícias.",
         )
-        news_tab, reports_tab = st.tabs(["Radar editorial", "Fontes e relatórios"])
-        with news_tab:
-            render_bloco_noticias(df_noticias=df_noticias)
-        with reports_tab:
-            render_reference_reports()
+        render_bloco_noticias(df_noticias=df_noticias)
+        render_sources_methodology()
 
     st.markdown(
         """

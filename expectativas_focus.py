@@ -132,6 +132,39 @@ def _por_que_importa(evento: str, regiao: str) -> str:
     return "Pode produzir surpresa macroeconômica e alterar preços de mercado no curto prazo."
 
 
+def clean_agenda_event(event: object) -> str:
+    """Remove prefixos redundantes e padroniza nomes para exibição."""
+
+    cleaned = re.sub(r"^(Brasil|EUA|Europa|China):\s*", "", str(event or ""), flags=re.I).strip()
+    cleaned = re.sub(r"^ECB:", "BCE:", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s*\(dia 2\)", "", cleaned, flags=re.I)
+    return cleaned
+
+
+def format_agenda_date(start: object, end: object, *, compact: bool = True) -> str:
+    """Formata uma data ou janela de evento com meses em português."""
+
+    start_date = pd.to_datetime(start, errors="coerce")
+    end_date = pd.to_datetime(end, errors="coerce")
+    if pd.isna(start_date):
+        return "—"
+    if pd.isna(end_date):
+        end_date = start_date
+    months = {
+        1: "JAN", 2: "FEV", 3: "MAR", 4: "ABR", 5: "MAI", 6: "JUN",
+        7: "JUL", 8: "AGO", 9: "SET", 10: "OUT", 11: "NOV", 12: "DEZ",
+    }
+    start_date = pd.Timestamp(start_date)
+    end_date = pd.Timestamp(end_date)
+    if end_date > start_date:
+        if end_date.month == start_date.month:
+            return f"{start_date.day:02d}–{end_date.day:02d} {months[start_date.month]}"
+        return f"{start_date.day:02d} {months[start_date.month]}–{end_date.day:02d} {months[end_date.month]}"
+    if compact:
+        return f"{start_date.day:02d} {months[start_date.month]}"
+    return f"{start_date.day:02d}/{start_date.month:02d}/{start_date.year}"
+
+
 def prepare_agenda_events(
     df: pd.DataFrame,
     *,
