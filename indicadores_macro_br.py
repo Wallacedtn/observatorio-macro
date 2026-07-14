@@ -3865,7 +3865,7 @@ def montar_tabela_atividade_economica() -> pd.DataFrame:
                 "Var. mensal": delta_txt,     # não é %, é p.p.
                 "Acum. no ano": "•",
                 "Acum. 12 meses": f"{v_last:.1f}%",
-                "Fonte": "CNI (NUCI) – via CSV local",
+                "Fonte": "FGV IBRE – Sondagem da Indústria",
             })
     except Exception as e:
         linhas.append({
@@ -3875,7 +3875,7 @@ def montar_tabela_atividade_economica() -> pd.DataFrame:
             "Var. mensal": f"Erro: {e}",
             "Acum. no ano": "-",
             "Acum. 12 meses": "-",
-            "Fonte": "CNI (NUCI) – via CSV local",
+            "Fonte": "FGV IBRE – Sondagem da Indústria",
         })
 
 
@@ -5249,6 +5249,17 @@ def render_bloco_mundo_painel() -> None:
         "minerio": ultimo_registro_disponivel(df, "minerio_ferro_usd"),
     }
 
+    ouro_ref = _data_referencia_linha(linhas["ouro"], "ouro_data_ref")
+    ouro_fresco = bool(
+        ouro_ref is not None
+        and (pd.Timestamp.now().normalize() - ouro_ref.normalize()).days <= 7
+    )
+    ouro_subtext = (
+        "Preço por onça troy"
+        if ouro_fresco
+        else "Cotação suspensa: fonte sem atualização recente"
+    )
+
     ust10 = linhas["ust10"]
     inclinacao = None
     if ust10 is not None:
@@ -5354,15 +5365,18 @@ def render_bloco_mundo_painel() -> None:
         ),
         dict(
             label="Ouro",
-            value=_valor_linha(linhas["ouro"], "ouro_usd"),
-            delta=_valor_linha(linhas["ouro"], "ouro_var_pct"),
+            value=_valor_linha(linhas["ouro"], "ouro_usd") if ouro_fresco else None,
+            delta=_valor_linha(linhas["ouro"], "ouro_var_pct") if ouro_fresco else None,
             fmt_value="{:,.0f}",
             value_prefix="US$ ",
             delta_is_pct=True,
             badge=_badge_linha(linhas["ouro"], "ouro_data_ref"),
             icon_html=ICON_DOLLAR,
-            subtext="Preço por onça troy",
-            info_text="Cotação internacional do ouro em dólares por onça troy.",
+            subtext=ouro_subtext,
+            info_text=(
+                "Cotação internacional do ouro em dólares por onça troy. "
+                "O card é suspenso automaticamente quando a fonte fica mais de sete dias sem nova observação."
+            ),
         ),
         dict(
             label="Minério de ferro",
@@ -6619,7 +6633,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
         
         # -----------------------------
-        # 2) COINCIDENTES (Atividade – IBGE/BCB/CNI) — “gestor-like”
+        # 2) COINCIDENTES (Atividade – IBGE/BCB/FGV) — “gestor-like”
         #
         # Objetivo para gestão:
         # - Responder rapidamente: o ciclo está acelerando ou desacelerando?
@@ -6777,14 +6791,14 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                         lambda x: _fmt_pct(float(x), digits=1, signed=False),
                     )
                     tip = (
-                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada (CNI).\n"
+                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada da Indústria (FGV IBRE).\n"
                         "Leitura: % alto = menos folga; % baixo = mais folga.\n"
                         f"{nivel_atual}\n"
                         f"{stats_nivel}"
                     )
                 except Exception:
                     tip = (
-                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada (CNI).\n"
+                        "Conceito: NUCI = Nível de Utilização da Capacidade Instalada da Indústria (FGV IBRE).\n"
                         "Leitura: % alto = menos folga; % baixo = mais folga.\n"
                         "Nível atual: •\n"
                         "Mín (2022+): •\n"
@@ -6800,7 +6814,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                         d3=_fmt_pp(nuci.get("d3_pp"), digits=1, signed=True),
                         d12=_fmt_pp(nuci.get("d12_pp"), digits=1, signed=True),
                         quartil=quartil,
-                        fonte="CNI (NUCI) – via CSV local",
+                        fonte="FGV IBRE – Sondagem da Indústria",
                     )
                 )
 
@@ -6874,7 +6888,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     ]
                 ].copy()
 
-            st.markdown("<div class='ion-subsection-title'>Coincidentes (Atividade – IBGE/BCB/CNI)</div>", unsafe_allow_html=True)
+            st.markdown("<div class='ion-subsection-title'>Coincidentes (Atividade – IBGE/BCB/FGV)</div>", unsafe_allow_html=True)
             if nuci_hidden:
                 st.caption("NUCI temporariamente oculto porque a fonte local está defasada.")
             if df_coi_view.empty:
@@ -7498,8 +7512,32 @@ def get_comparacao_tesouro_ipca_vs_curva():
 
 
 @st.cache_data(ttl=60 * 30)
-def get_tabela_atividade():
+def get_tabela_atividade(_csv_cache_key: tuple | None = None):
     return montar_tabela_atividade_economica()
+
+
+def _atividade_cache_key() -> tuple:
+    """Invalida a tabela de atividade quando qualquer CSV relevante muda."""
+    paths = [
+        DATA_DIR / "sondagens_fgv" / "sondagens_fgv_consolidado.csv",
+        NUCI_CSV,
+        IBC_BR_CSV,
+        PIM_CSV,
+        PMS_CSV,
+        PMC_CSV,
+        PNAD_DESEMPREGO_CSV,
+        IPCA_MENSAL_CSV,
+        RESULTADO_PRIMARIO_CSV,
+        DIVIDA_BRUTA_CSV,
+    ]
+    key = []
+    for path in paths:
+        try:
+            stat = path.stat()
+            key.append((str(path), int(getattr(stat, "st_mtime_ns", stat.st_mtime * 1e9)), int(stat.st_size)))
+        except OSError:
+            key.append((str(path), 0, 0))
+    return tuple(key)
 
 
 @st.cache_data(ttl=60 * 30)
@@ -8299,7 +8337,7 @@ def _legacy_main():
     st.write("---")
 
     with st.spinner("Buscando dados mais recentes..."):
-        df_ativ = get_tabela_atividade()
+        df_ativ = get_tabela_atividade(_atividade_cache_key())
         # Cache keys (mtime_ns, size): garante refresh quando CSV muda (job atualiza em disco)
         try:
             st_ = FOCUS_CACHE_FILE.stat()
@@ -8585,7 +8623,7 @@ def main():
     render_app_header()
 
     with st.spinner("Organizando a leitura macroeconômica..."):
-        df_ativ = get_tabela_atividade()
+        df_ativ = get_tabela_atividade(_atividade_cache_key())
         try:
             stat = FOCUS_CACHE_FILE.stat()
             focus_key = (int(getattr(stat, "st_mtime_ns", stat.st_mtime * 1e9)), int(stat.st_size))

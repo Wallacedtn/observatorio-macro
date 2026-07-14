@@ -15,7 +15,7 @@ import time as _time
 import pandas as pd
 import requests
 
-from config import ALLOW_NETWORK
+from config import ALLOW_NETWORK, NUCI_CSV
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "sondagens_fgv"
@@ -29,6 +29,11 @@ UA = (
 _MESES = {
     "janeiro": 1, "fevereiro": 2, "marco": 3, "abril": 4, "maio": 5, "junho": 6,
     "julho": 7, "agosto": 8, "setembro": 9, "outubro": 10, "novembro": 11, "dezembro": 12,
+}
+
+_MESES_ABREV = {
+    "jan": 1, "fev": 2, "mar": 3, "abr": 4, "mai": 5, "jun": 6,
+    "jul": 7, "ago": 8, "set": 9, "out": 10, "nov": 11, "dez": 12,
 }
 
 # TERM IDs (taxonomia FGV IBRE)
@@ -387,9 +392,133 @@ def _parse_valor_e_delta_from_pdf(pdf_bytes: bytes) -> Tuple[Optional[float], Op
     return _parse_valor_e_delta_from_text(texto)
 
 
+def _parse_historico_fgv_from_text(texto: str, sigla: str) -> pd.DataFrame:
+    """Extrai a tabela histórica publicada no fim dos releases mensais da FGV.
+
+    A primeira coluna numérica é o índice de confiança com ajuste sazonal. No
+    release da Indústria, as duas últimas colunas são o NUCI dessazonalizado e
+    original; o projeto usa a série dessazonalizada.
+    """
+    sigla = str(sigla or "").upper()
+    rows: List[Dict[str, object]] = []
+    month_pat = re.compile(r"\b(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/\d{2}\b", re.I)
+    row_pat = re.compile(
+        r"^\s*(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/(\d{2})\s+(.+?)\s*$",
+        re.I,
+    )
+    number_pat = re.compile(r"[-+]?\s*\d{1,3}(?:[.,]\d+)?%?")
+
+    for raw_line in str(texto or "").replace("\xa0", " ").splitlines():
+        line = re.sub(r"\s+", " ", raw_line).strip()
+        match = row_pat.match(line)
+        if not match or len(month_pat.findall(line)) != 1:
+            continue
+
+        values: List[float] = []
+        for token in number_pat.findall(match.group(3)):
+            cleaned = token.replace(" ", "").replace("%", "").replace(",", ".")
+            try:
+                values.append(float(cleaned))
+            except ValueError:
+                continue
+
+        # As tabelas de nível têm seis colunas de confiança. Isso exclui as
+        # tabelas de variação, que repetem o mês e já foram filtradas acima.
+        if len(values) < 6 or not 50.0 <= values[0] <= 150.0:
+            continue
+
+        month = _MESES_ABREV[match.group(1).lower()]
+        year = 2000 + int(match.group(2))
+        row: Dict[str, object] = {
+            "mes_ref": f"{year:04d}-{month:02d}",
+            "pontos": values[0],
+        }
+        if sigla == "ICI" and len(values) >= 8:
+            row["nuci"] = values[-2]
+        rows.append(row)
+
+    if not rows:
+        return pd.DataFrame(columns=["mes_ref", "pontos", "nuci"])
+
+    return (
+        pd.DataFrame(rows)
+        .drop_duplicates(subset=["mes_ref"], keep="last")
+        .sort_values("mes_ref")
+        .reset_index(drop=True)
+    )
+
+
+def _parse_historico_fgv_from_pdf(pdf_bytes: bytes, sigla: str) -> pd.DataFrame:
+    try:
+        import pdfplumber
+    except Exception as e:
+        raise RuntimeError("pdfplumber não está instalado. Rode: pip install pdfplumber") from e
+
+    texto = ""
+    with pdfplumber.open(BytesIO(pdf_bytes)) as pdf:
+        for page in pdf.pages:
+            texto += "\n" + (page.extract_text() or "")
+    return _parse_historico_fgv_from_text(texto, sigla)
+
+
+def _atualizar_nuci_fgv(df_hist: pd.DataFrame) -> pd.DataFrame:
+    """Mescla o NUCI dessazonalizado extraído do release da Indústria."""
+    if df_hist is None or df_hist.empty or "nuci" not in df_hist.columns:
+        return pd.DataFrame(columns=["mes_ref", "nuci"])
+
+    novo = df_hist[["mes_ref", "nuci"]].copy().dropna(subset=["nuci"])
+    if novo.empty:
+        return novo
+
+    novo["mes_ref"] = novo["mes_ref"].astype(str)
+    novo["nuci"] = pd.to_numeric(novo["nuci"], errors="coerce")
+    novo = novo.dropna(subset=["nuci"])
+
+    antigo = pd.DataFrame(columns=["mes_ref", "nuci"])
+    if NUCI_CSV.exists() and NUCI_CSV.stat().st_size > 0:
+        try:
+            raw = pd.read_csv(NUCI_CSV, sep=";", encoding="latin1")
+            if raw is not None and not raw.empty and len(raw.columns) >= 2:
+                antigo = raw.iloc[:, :2].copy()
+                antigo.columns = ["periodo", "nuci"]
+                dt = pd.to_datetime(antigo["periodo"].astype(str), format="%m/%Y", errors="coerce")
+                antigo["mes_ref"] = dt.dt.strftime("%Y-%m")
+                antigo["nuci"] = pd.to_numeric(
+                    antigo["nuci"].astype(str).str.replace(",", ".", regex=False),
+                    errors="coerce",
+                )
+                antigo = antigo[["mes_ref", "nuci"]].dropna()
+        except Exception:
+            antigo = pd.DataFrame(columns=["mes_ref", "nuci"])
+
+    merged = pd.concat([antigo, novo], ignore_index=True)
+    merged = (
+        merged.dropna(subset=["mes_ref", "nuci"])
+        .drop_duplicates(subset=["mes_ref"], keep="last")
+        .sort_values("mes_ref")
+        .reset_index(drop=True)
+    )
+
+    NUCI_CSV.parent.mkdir(parents=True, exist_ok=True)
+    out = pd.DataFrame({
+        "Data": merged["mes_ref"].str[5:7] + "/" + merged["mes_ref"].str[:4],
+        "Sondagem Industrial - Nível de Utilização da Capacidade Instalada Com Ajuste Sazonal (CNAE 2.0)(1416215)": (
+            merged["nuci"].map(lambda value: f"{float(value):.2f}".replace(".", ","))
+        ),
+    })
+    out.to_csv(NUCI_CSV, sep=";", index=False, encoding="latin1")
+    print(f"[FGV/NUCI] CSV atualizado em {NUCI_CSV}. Último mês: {merged['mes_ref'].max()}")
+    return merged
+
+
 def _extract_release_urls_from_taxonomy(html: str, sigla: str, slug_prefix: str, max_links: int = 20) -> List[str]:
-    # pega links /press-releases/...
-    links = re.findall(r'href="(/press-releases/[^"]+)"', html)
+    # O portal passou a publicar alguns resultados em /noticias e /node, além
+    # dos caminhos históricos em /press-releases.
+    links = re.findall(
+        r'href="(/(?:press-releases|noticias|node|en/node)/[^"]+)"',
+        html,
+        flags=re.IGNORECASE,
+    )
     seen = set()
     prioridade = []
     outros = []
@@ -400,16 +529,28 @@ def _extract_release_urls_from_taxonomy(html: str, sigla: str, slug_prefix: str,
         seen.add(p)
 
         slug = p.lower()
-        if slug_prefix in slug:
+        aliases = {
+            "ICC": ("icc-de-", "confianca-do-consumidor"),
+            "ICI": ("ici-de-", "confianca-da-industria"),
+            "ICS": ("ics-de-", "confianca-de-servicos", "confianca-dos-servicos"),
+            "ICOM": ("icom-de-", "confianca-do-comercio"),
+            "ICST": ("icst-de-", "confianca-da-construcao"),
+            "ICE": ("ice-de-", "confianca-empresarial"),
+        }.get(sigla.upper(), (slug_prefix,))
+        if any(alias in slug for alias in aliases):
             prioridade.append(BASE_URL + p)
-        elif sigla.lower() in slug:
+        elif re.search(rf"(?:^|[/_-]){re.escape(sigla.lower())}(?:[-_/]|$)", slug):
             outros.append(BASE_URL + p)
 
     out = prioridade + outros
     return out[:max_links]
 
 
-def importar_sondagens_fgv_csv_wide(caminho_csv: str | Path, salvar_individual: bool = False) -> pd.DataFrame:
+def importar_sondagens_fgv_csv_wide(
+    caminho_csv: str | Path,
+    salvar_individual: bool = False,
+    atualizar_consolidado: bool = True,
+) -> pd.DataFrame:
     """Importa o CSV 'largo' (uma coluna por índice) e gera o consolidado.
 
     Esse é o seu caso quando você baixa um único CSV do portal da FGV (com Data = mm/aaaa e colunas ICE/ICS/...)
@@ -514,14 +655,31 @@ def importar_sondagens_fgv_csv_wide(caminho_csv: str | Path, salvar_individual: 
     df_long = df_long.sort_values(["sigla", "mes_ref"]).reset_index(drop=True)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    df_long.to_csv(CONSOLIDADO_PATH, index=False)
-    print(f"[FGV] Consolidado gerado a partir do CSV wide: {CONSOLIDADO_PATH} ({len(df_long)} linhas)")
+    if atualizar_consolidado:
+        df_long.to_csv(CONSOLIDADO_PATH, index=False)
+        print(f"[FGV] Consolidado gerado a partir do CSV wide: {CONSOLIDADO_PATH} ({len(df_long)} linhas)")
 
     if salvar_individual:
         for sig in df_long["sigla"].unique():
             d = df_long[df_long["sigla"] == sig].copy()
             d = d[["mes_ref", "data_divulgacao", "pontos", "delta_pts", "url", "titulo"]]
-            (DATA_DIR / f"{sig.lower()}_fgv.csv").write_text(d.to_csv(index=False), encoding="utf-8")
+            individual_path = DATA_DIR / f"{sig.lower()}_fgv.csv"
+            if individual_path.exists() and individual_path.stat().st_size > 0:
+                try:
+                    atual = pd.read_csv(individual_path)
+                    d = pd.concat([d, atual], ignore_index=True)
+                except Exception:
+                    pass
+            d["mes_ref"] = d["mes_ref"].astype(str)
+            d["pontos"] = pd.to_numeric(d["pontos"], errors="coerce")
+            d["_dt"] = pd.to_datetime(d["data_divulgacao"], errors="coerce")
+            d = (
+                d.sort_values(["mes_ref", "_dt"], na_position="first")
+                .drop_duplicates(subset=["mes_ref"], keep="last")
+                .drop(columns=["_dt"])
+                .sort_values("mes_ref")
+            )
+            d.to_csv(individual_path, index=False, encoding="utf-8")
 
     return df_long
 
@@ -590,6 +748,7 @@ def atualizar_fgv_indice(
 
     # processa releases e monta linhas
     rows: List[Dict[str, object]] = []
+    historico_extraido = False
     for url_release in all_urls[:max_meses]:
         try:
             html_rel = _fetch_text(url_release)
@@ -604,19 +763,36 @@ def atualizar_fgv_indice(
             texto_rel = _html_to_text(html_rel)
             nivel, delta = _parse_valor_e_delta_from_text(texto_rel)
 
-            # fallback PDF (quando HTML não traz)
-            if nivel is None or delta is None:
-                pdf_url = _extract_pdf_url_from_release_html(html_rel)
-                if pdf_url:
-                    try:
-                        pdf_bytes = _fetch_bytes(pdf_url)
-                        n_pdf, d_pdf = _parse_valor_e_delta_from_pdf(pdf_bytes)
-                        if nivel is None and n_pdf is not None:
-                            nivel = n_pdf
-                        if delta is None and d_pdf is not None:
-                            delta = d_pdf
-                    except Exception as e:
-                        print(f"[FGV/{sigla}] Falha PDF ({pdf_url}): {e}")
+            # O release mais recente costuma trazer 13 meses de histórico e,
+            # no caso da Indústria, também o NUCI. Extraímos essa tabela uma
+            # única vez por execução para incorporar revisões da FGV.
+            pdf_url = _extract_pdf_url_from_release_html(html_rel)
+            if pdf_url and (not historico_extraido or nivel is None or delta is None):
+                try:
+                    pdf_bytes = _fetch_bytes(pdf_url)
+                    n_pdf, d_pdf = _parse_valor_e_delta_from_pdf(pdf_bytes)
+                    if nivel is None and n_pdf is not None:
+                        nivel = n_pdf
+                    if delta is None and d_pdf is not None:
+                        delta = d_pdf
+
+                    if not historico_extraido:
+                        hist = _parse_historico_fgv_from_pdf(pdf_bytes, sigla)
+                        if hist is not None and not hist.empty:
+                            for _, hist_row in hist.iterrows():
+                                rows.append({
+                                    "mes_ref": str(hist_row["mes_ref"]),
+                                    "data_divulgacao": data_div.isoformat() if isinstance(data_div, date) else "",
+                                    "pontos": hist_row["pontos"],
+                                    "delta_pts": None,
+                                    "url": pdf_url,
+                                    "titulo": f"Tabela histórica — {titulo}",
+                                })
+                            if sigla == "ICI":
+                                _atualizar_nuci_fgv(hist)
+                            historico_extraido = True
+                except Exception as e:
+                    print(f"[FGV/{sigla}] Falha PDF ({pdf_url}): {e}")
 
             # precisa ter mês e nível
             if (nivel is None) or (not mes_ref) or (not re.match(r"^\d{4}-\d{2}$", str(mes_ref))):

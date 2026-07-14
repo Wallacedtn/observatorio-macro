@@ -175,15 +175,19 @@ def main() -> None:
     try:
         print("[12/12] Atualizando índices de confiança (ICC/ICI/ICS/ICOM/ICST/ICE)...")
 
-        # Preferência: CSV 'wide' baixado manualmente do portal da FGV
+        # O CSV manual serve apenas como histórico-base. As divulgações
+        # públicas mais recentes da FGV são sempre tentadas em seguida.
         raw_wide = Path(__file__).resolve().parent / "data" / "sondagens_fgv" / "indicadoresatualizado.csv"
         if raw_wide.exists() and raw_wide.stat().st_size > 0:
-            importar_sondagens_fgv_csv_wide(raw_wide, salvar_individual=False)
-        else:
-            # Fallback: scraping dos releases (gera os CSVs individuais + consolidado)
-            for s in ["ICC", "ICI", "ICS", "ICOM", "ICST", "ICE"]:
-                atualizar_fgv_indice(s, update_consolidado=False)
-            rebuild_sondagens_fgv_consolidado()
+            importar_sondagens_fgv_csv_wide(
+                raw_wide,
+                salvar_individual=True,
+                atualizar_consolidado=False,
+            )
+
+        for s in ["ICC", "ICI", "ICS", "ICOM", "ICST", "ICE"]:
+            atualizar_fgv_indice(s, update_consolidado=False)
+        rebuild_sondagens_fgv_consolidado()
 
         print("    ✔ FGV ok.")
     except Exception as e:
