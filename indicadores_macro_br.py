@@ -7663,7 +7663,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
             )
 
 
-def render_bloco_credito_condicoes():
+def _render_bloco_credito_condicoes_legacy():
     """Painel offline de crédito e condições financeiras do BCB."""
 
     _inject_ion_css_curto_prazo()
@@ -7925,6 +7925,343 @@ def render_bloco_credito_condicoes():
     st.caption(
         "Fonte: Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS)."
     )
+
+
+def render_bloco_credito_condicoes():
+    """Leitura executiva da expansão, do preço e da qualidade do crédito."""
+
+    _injetar_estilo_graficos_globais()
+    st.markdown("### Diagnóstico do crédito brasileiro")
+    st.caption(
+        "Estoque, fluxo novo, custo e risco organizados para distinguir crescimento saudável "
+        "de expansão acompanhada por maior pressão financeira. Só entram séries dentro da "
+        "cadência normal de publicação do Banco Central."
+    )
+
+    series = carregar_series_credito()
+    if not any(df is not None and not df.empty for df in series.values()):
+        st.info(
+            "A base oficial de crédito ainda não está disponível no cache local. "
+            "Execute o atualizador do projeto para preencher esta seção."
+        )
+        return
+
+    resumos = {chave: resumir_serie_credito(df) for chave, df in series.items()}
+    labels = {
+        "saldo_total": "Crédito total",
+        "credito_pib": "Crédito / PIB",
+        "saldo_pf": "Saldo das famílias",
+        "saldo_pj": "Saldo das empresas",
+        "concessoes_pf": "Concessões às famílias",
+        "concessoes_pj": "Concessões às empresas",
+        "juros_total": "Juros médios",
+        "juros_pf": "Juros às famílias",
+        "juros_pj": "Juros às empresas",
+        "spread_total": "Spread médio",
+        "inadimplencia_total": "Inadimplência total",
+        "inadimplencia_pf": "Inadimplência das famílias",
+        "inadimplencia_pj": "Inadimplência das empresas",
+        "comprometimento_renda": "Comprometimento de renda",
+    }
+    states: dict[str, str] = {}
+    hidden: list[str] = []
+    for chave, resumo in resumos.items():
+        cadence = "mensal_lenta" if chave == "comprometimento_renda" else "mensal"
+        state, _ = _freshness_state(resumo.get("data"), cadence)
+        states[chave] = state
+        if state in {"defasado", "indisponivel"}:
+            hidden.append(labels.get(chave, chave))
+
+    def available(chave: str) -> bool:
+        return states.get(chave) not in {"defasado", "indisponivel"}
+
+    def fmt(value, digits=1, suffix="", signed=False, empty="—") -> str:
+        try:
+            number = float(value)
+            if pd.isna(number):
+                return empty
+        except Exception:
+            return empty
+        if abs(number) < 0.5 * (10 ** (-digits)):
+            raw = f"{0:.{digits}f}"
+        else:
+            raw = f"{number:+.{digits}f}" if signed else f"{number:.{digits}f}"
+        return raw.replace(".", ",") + suffix
+
+    def ref(chave: str) -> str:
+        value = resumos.get(chave, {}).get("data")
+        return value.strftime("%m/%Y") if value is not None else "—"
+
+    def valor(chave: str, campo: str = "valor"):
+        return resumos.get(chave, {}).get(campo)
+
+    def story(kicker: str, reference: str, title: str, value_text: str, body: str, tone: str) -> str:
+        return (
+            f'<article class="market-story-card tone-{html.escape(tone)}">'
+            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
+            f'<small>{html.escape(reference)}</small></div>'
+            f'<h4>{html.escape(title)}</h4>'
+            f'<div class="market-story-value">{html.escape(value_text)}</div>'
+            f'<p>{html.escape(body)}</p></article>'
+        )
+
+    stories: list[str] = []
+    pf_growth = valor("saldo_pf", "var_12m_pct") if available("saldo_pf") else None
+    pj_growth = valor("saldo_pj", "var_12m_pct") if available("saldo_pj") else None
+    if pf_growth is not None or pj_growth is not None:
+        driver = "famílias" if (pf_growth or -999) >= (pj_growth or -999) else "empresas"
+        expansion_title = f"Expansão puxada por {driver}"
+        expansion_tone = "positive" if min(v for v in [pf_growth, pj_growth] if v is not None) > 0 else "warning"
+        stories.append(
+            story(
+                "EXPANSÃO",
+                max(ref("saldo_pf"), ref("saldo_pj")),
+                expansion_title,
+                f"PF {fmt(pf_growth, 1, '% a/a', True)} · PJ {fmt(pj_growth, 1, '% a/a', True)}",
+                f"O estoque total cresce {fmt(valor('saldo_total', 'var_12m_pct'), 1, '% em 12 meses', True)}. "
+                "A composição mostra onde o financiamento sustenta demanda e onde o risco pode estar se acumulando.",
+                expansion_tone,
+            )
+        )
+
+    total_rate = valor("juros_total") if available("juros_total") else None
+    rate_change = valor("juros_total", "var_12m_pp") if available("juros_total") else None
+    if total_rate is not None:
+        cost_tone = "negative" if (rate_change or 0) > 0.5 else "warning" if (rate_change or 0) >= 0 else "positive"
+        cost_title = "Custo ainda restringe a demanda" if (rate_change or 0) > 0 else "Custo começa a aliviar"
+        stories.append(
+            story(
+                "PREÇO DO CRÉDITO",
+                ref("juros_total"),
+                cost_title,
+                f"{fmt(total_rate, 1, '% a.a.')} · {fmt(rate_change, 1, ' p.p. em 12m', True)}",
+                f"Famílias pagam em média {fmt(valor('juros_pf'), 1, '% a.a.')} e empresas, "
+                f"{fmt(valor('juros_pj'), 1, '% a.a.')}; o spread está em {fmt(valor('spread_total'), 1, ' p.p.')}",
+                cost_tone,
+            )
+        )
+
+    npl = valor("inadimplencia_total") if available("inadimplencia_total") else None
+    npl_change = valor("inadimplencia_total", "var_12m_pp") if available("inadimplencia_total") else None
+    burden = valor("comprometimento_renda") if available("comprometimento_renda") else None
+    if npl is not None or burden is not None:
+        risk_worse = (npl_change or 0) > 0.2 or (valor("comprometimento_renda", "var_12m_pp") or 0) > 0.5
+        stories.append(
+            story(
+                "QUALIDADE",
+                ref("inadimplencia_total") if npl is not None else ref("comprometimento_renda"),
+                "Risco de crédito piora" if risk_worse else "Qualidade permanece controlada",
+                f"Inadimplência {fmt(npl, 1, '%')} · renda {fmt(burden, 1, '%')}",
+                f"Atrasos acima de 90 dias chegam a {fmt(valor('inadimplencia_pf'), 1, '%')} nas famílias e "
+                f"{fmt(valor('inadimplencia_pj'), 1, '%')} nas empresas. Crescimento do saldo, sozinho, não indica melhora.",
+                "negative" if risk_worse else "positive",
+            )
+        )
+
+    if stories:
+        st.markdown('<div class="market-story-grid">' + "".join(stories[:3]) + "</div>", unsafe_allow_html=True)
+
+    current_count = sum(state == "atualizado" for state in states.values())
+    attention_count = sum(state == "atencao" for state in states.values())
+    coverage = [f'<span class="ok">{current_count} séries dentro da cadência oficial</span>']
+    if attention_count:
+        coverage.append(f'<span class="attention">{attention_count} aguardando a próxima divulgação</span>')
+    coverage.append(
+        f'<span>{len(hidden)} série(s) retirada(s) por defasagem</span>'
+        if hidden
+        else '<span>Nenhuma série vencida na leitura</span>'
+    )
+    st.markdown('<div class="market-coverage">' + "".join(coverage) + "</div>", unsafe_allow_html=True)
+    if hidden:
+        st.markdown(
+            '<div class="market-data-note"><strong>Fora da leitura:</strong> '
+            + html.escape(", ".join(hidden))
+            + ". Os dados voltam automaticamente quando a fonte oficial recuperar a cadência.</div>",
+            unsafe_allow_html=True,
+        )
+
+    allocation_lens = [
+        (
+            "01",
+            "Bancos e financeiras",
+            f"Saldo cresce {fmt(valor('saldo_total', 'var_12m_pct'), 1, '% em 12m', True)} e o spread está em "
+            f"{fmt(valor('spread_total'), 1, ' p.p.')} — a inadimplência de {fmt(npl, 1, '%')} define quanto da margem pode virar provisão.",
+        ),
+        (
+            "02",
+            "Crédito privado",
+            f"Concessões às empresas avançam {fmt(valor('concessoes_pj', 'var_12m_pct'), 1, '% a/a', True)}, "
+            f"enquanto a inadimplência PJ está em {fmt(valor('inadimplencia_pj'), 1, '%')}. A combinação ajuda a calibrar prêmio e qualidade dos emissores.",
+        ),
+        (
+            "03",
+            "Consumo e setores domésticos",
+            f"Juros às famílias de {fmt(valor('juros_pf'), 1, '% a.a.')} e comprometimento de renda de "
+            f"{fmt(burden, 1, '%')} limitam renda disponível; concessões PF mostram se o impulso novo compensa esse aperto.",
+        ),
+    ]
+    st.markdown('<div class="content-heading"><h3>Como o crédito entra na alocação</h3></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="narrative-grid">'
+        + "".join(
+            f'<article class="narrative-card"><span>{number}</span><div><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></div></article>'
+            for number, title, text in allocation_lens
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="content-heading compact"><h3>Indicadores essenciais</h3></div>', unsafe_allow_html=True)
+    cards: list[str] = []
+    technical_rows: list[dict] = []
+
+    def add_card(chave: str, value_text: str, trend: str, why: str, tone: str) -> None:
+        if not available(chave):
+            return
+        label = labels[chave]
+        cards.append(
+            f'<article class="activity-indicator-card tone-{html.escape(tone)}">'
+            f'<div class="activity-indicator-top"><span>{html.escape(label)}</span><small>{html.escape(ref(chave))}</small></div>'
+            f'<div class="activity-indicator-value">{html.escape(value_text)}</div>'
+            f'<div class="activity-indicator-trend">{html.escape(trend)}</div>'
+            f'<p>{html.escape(why)}</p></article>'
+        )
+        technical_rows.append(
+            {
+                "Indicador": label,
+                "Referência": ref(chave),
+                "Último dado": value_text,
+                "Tendência": trend,
+                "Fonte": "Banco Central — SGS",
+            }
+        )
+
+    add_card(
+        "saldo_total", f"R$ {fmt((valor('saldo_total') or 0) / 1_000_000, 2)} tri",
+        f"{fmt(valor('saldo_total', 'var_12m_pct'), 1, '% em 12m', True)} · {fmt(valor('saldo_total', 'var_mensal_pct'), 1, '% no mês', True)}",
+        "Tamanho total do financiamento a famílias e empresas; precisa ser lido junto com preço e qualidade.",
+        "positive" if (valor("saldo_total", "var_12m_pct") or 0) > 0 else "negative",
+    )
+    add_card(
+        "credito_pib", fmt(valor("credito_pib"), 1, "% do PIB"),
+        f"{fmt(valor('credito_pib', 'var_12m_pp'), 1, ' p.p. em 12m', True)}",
+        "Compara o estoque de crédito ao tamanho da economia e mostra sua profundidade financeira.",
+        "warning" if (valor("credito_pib", "var_12m_pp") or 0) > 0 else "positive",
+    )
+    for chave, audience in [("saldo_pf", "famílias"), ("saldo_pj", "empresas")]:
+        add_card(
+            chave, f"R$ {fmt((valor(chave) or 0) / 1_000_000, 2)} tri",
+            f"{fmt(valor(chave, 'var_12m_pct'), 1, '% em 12m', True)} · {fmt(valor(chave, 'var_mensal_pct'), 1, '% no mês', True)}",
+            f"Identifica quanto do crescimento do crédito está concentrado em {audience}.",
+            "positive" if (valor(chave, "var_12m_pct") or 0) > 0 else "negative",
+        )
+    for chave, audience in [("concessoes_pf", "famílias"), ("concessoes_pj", "empresas")]:
+        add_card(
+            chave, f"R$ {fmt((valor(chave) or 0) / 1_000, 0)} bi/mês",
+            f"{fmt(valor(chave, 'var_12m_pct'), 1, '% ante o mesmo mês', True)}",
+            f"Fluxo novo para {audience}; antecipa mudanças do estoque e da demanda por financiamento.",
+            "positive" if (valor(chave, "var_12m_pct") or 0) > 0 else "warning",
+        )
+    for chave, audience in [("juros_pf", "famílias"), ("juros_pj", "empresas")]:
+        add_card(
+            chave, fmt(valor(chave), 1, "% a.a."),
+            f"{fmt(valor(chave, 'var_12m_pp'), 1, ' p.p. em 12m', True)}",
+            f"Preço médio do financiamento para {audience}; afeta consumo, investimento e capacidade de pagamento.",
+            "negative" if (valor(chave, "var_12m_pp") or 0) > 0 else "positive",
+        )
+    add_card(
+        "spread_total", fmt(valor("spread_total"), 1, " p.p."),
+        f"{fmt(valor('spread_total', 'var_12m_pp'), 1, ' p.p. em 12m', True)}",
+        "Diferença entre a taxa ao tomador e o custo de referência; afeta margem bancária e acesso ao crédito.",
+        "negative" if (valor("spread_total", "var_12m_pp") or 0) > 0 else "positive",
+    )
+    for chave, audience in [("inadimplencia_pf", "famílias"), ("inadimplencia_pj", "empresas")]:
+        add_card(
+            chave, fmt(valor(chave), 1, "%"),
+            f"{fmt(valor(chave, 'var_12m_pp'), 1, ' p.p. em 12m', True)}",
+            f"Parcela da carteira de {audience} com atraso acima de 90 dias; sinaliza provisões e oferta futura.",
+            "negative" if (valor(chave, "var_12m_pp") or 0) > 0 else "positive",
+        )
+    add_card(
+        "comprometimento_renda", fmt(burden, 1, "% da renda"),
+        f"{fmt(valor('comprometimento_renda', 'var_12m_pp'), 1, ' p.p. em 12m', True)} · {fmt(valor('comprometimento_renda', 'var_mensal_pp'), 1, ' p.p. no mês', True)}",
+        "Fatia da renda destinada ao serviço das dívidas; a fonte tem defasagem natural de cerca de dois meses.",
+        "negative" if (valor("comprometimento_renda", "var_12m_pp") or 0) > 0 else "positive",
+    )
+    if cards:
+        st.markdown('<div class="activity-indicator-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+    def build_history(chaves: list[str], names: list[str], transformation: str) -> pd.DataFrame:
+        parts: list[pd.DataFrame] = []
+        for chave, name in zip(chaves, names):
+            if not available(chave):
+                continue
+            df = series.get(chave)
+            if df is None or df.empty:
+                continue
+            part = df[["data", "valor"]].dropna().copy().sort_values("data")
+            if transformation == "yoy":
+                part["plot_value"] = part["valor"].pct_change(12) * 100.0
+            elif transformation == "flow_yoy":
+                part["plot_value"] = part["valor"].rolling(3).mean().pct_change(12) * 100.0
+            else:
+                part["plot_value"] = part["valor"]
+            part["Série"] = name
+            parts.append(part[["data", "plot_value", "Série"]].dropna())
+        if not parts:
+            return pd.DataFrame(columns=["data", "plot_value", "Série"])
+        history = pd.concat(parts, ignore_index=True)
+        latest = history["data"].max()
+        return history[history["data"] >= latest - pd.DateOffset(years=5)]
+
+    def render_line(history: pd.DataFrame, title: str, y_title: str, domain: list[str], colors: list[str]) -> None:
+        if history.empty:
+            return
+        chart = (
+            alt.Chart(history)
+            .mark_line(strokeWidth=2.5, interpolate="monotone")
+            .encode(
+                x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False, tickCount=6)),
+                y=alt.Y("plot_value:Q", title=y_title, scale=alt.Scale(zero=False), axis=alt.Axis(tickCount=5)),
+                color=alt.Color(
+                    "Série:N", title=None, sort=domain,
+                    scale=alt.Scale(domain=domain, range=colors),
+                    legend=alt.Legend(orient="top", direction="horizontal"),
+                ),
+                tooltip=[
+                    alt.Tooltip("data:T", title="Referência", format="%m/%Y"),
+                    alt.Tooltip("Série:N", title="Série"),
+                    alt.Tooltip("plot_value:Q", title="Valor", format="+.2f"),
+                ],
+            )
+            .properties(title=title, height=270, background="transparent")
+        )
+        st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+
+    stock_history = build_history(["saldo_pf", "saldo_pj"], ["Famílias", "Empresas"], "yoy")
+    flow_history = build_history(["concessoes_pf", "concessoes_pj"], ["Famílias", "Empresas"], "flow_yoy")
+    rate_history = build_history(["juros_pf", "juros_pj"], ["Famílias", "Empresas"], "level")
+    npl_history = build_history(["inadimplencia_pf", "inadimplencia_pj"], ["Famílias", "Empresas"], "level")
+    if any(not df.empty for df in [stock_history, flow_history, rate_history, npl_history]):
+        st.markdown("#### Tendências que importam")
+        col_stock, col_flow = st.columns(2, gap="large")
+        with col_stock:
+            render_line(stock_history, "Crescimento do estoque", "% em 12 meses", ["Famílias", "Empresas"], ["#66e3d4", "#7c9cff"])
+        with col_flow:
+            render_line(flow_history, "Novas concessões — média móvel de 3 meses", "% ante o mesmo período", ["Famílias", "Empresas"], ["#66e3d4", "#7c9cff"])
+        col_rate, col_npl = st.columns(2, gap="large")
+        with col_rate:
+            render_line(rate_history, "Custo do crédito", "% a.a.", ["Famílias", "Empresas"], ["#f6c76b", "#7c9cff"])
+        with col_npl:
+            render_line(npl_history, "Inadimplência acima de 90 dias", "% da carteira", ["Famílias", "Empresas"], ["#ff718b", "#7c9cff"])
+
+    if technical_rows:
+        with st.expander("Abrir painel técnico e fontes", expanded=False):
+            st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+            st.caption(
+                "Fonte: Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS). "
+                "As concessões são suavizadas por média móvel de três meses apenas nos gráficos; os cards mostram o dado oficial do mês."
+            )
 
 
 def render_bloco_expectativas_focus(
@@ -8738,11 +9075,15 @@ _INDICATOR_GUIDES = {
         ("Cadência", "Cada série só aparece enquanto estiver dentro do atraso normal de sua publicação oficial."),
     ],
     "credito": [
-        ("Crédito total", "Mostra a expansão do financiamento disponível para famílias e empresas."),
-        ("Crédito/PIB", "Indica profundidade financeira e o peso do endividamento na economia."),
-        ("Juros médios", "Aproximam o custo efetivo das novas operações de financiamento."),
-        ("Spread", "Diferença entre a taxa ao tomador e o custo de captação; mede aperto financeiro."),
-        ("Inadimplência", "Atrasos acima de 90 dias; alta persistente pode restringir nova oferta de crédito."),
+        ("Estoque PF e PJ", "Separa quem está puxando a expansão do crédito e onde o risco pode estar se acumulando."),
+        ("Crédito/PIB", "Compara o financiamento ao tamanho da economia e indica sua profundidade financeira."),
+        ("Novas concessões", "Fluxo mensal que costuma antecipar mudanças do estoque, do consumo e do investimento."),
+        ("Juros PF e PJ", "Mostram o preço do financiamento para famílias e empresas e sua transmissão à atividade."),
+        ("Spread", "Diferença entre a taxa ao tomador e o custo de referência; afeta margem bancária e acesso ao crédito."),
+        ("Inadimplência PF e PJ", "Atrasos acima de 90 dias; alta persistente eleva provisões e pode restringir nova oferta."),
+        ("Comprometimento de renda", "Fatia da renda das famílias destinada ao serviço das dívidas; tem defasagem natural maior."),
+        ("Leitura conjunta", "Crescimento do saldo só é saudável quando o custo e a deterioração da qualidade permanecem compatíveis."),
+        ("Cadência", "Qualquer série fora do atraso normal da fonte é retirada automaticamente da leitura executiva."),
     ],
     "expectativas": [
         ("Focus mediana", "Consenso de mercado; útil para medir surpresa e desancoragem de expectativas."),
@@ -9258,8 +9599,8 @@ def main():
     with tabs[3]:
         render_section_intro(
             "CONDIÇÕES FINANCEIRAS",
-            "Crédito",
-            "Estoque, custo e qualidade do financiamento disponível para famílias e empresas.",
+            "Oferta, custo e risco do crédito",
+            "Saldos, novas concessões, juros e inadimplência conectados à atividade e às decisões de investimento.",
         )
         render_bloco_credito_condicoes()
         render_indicator_guide("credito")

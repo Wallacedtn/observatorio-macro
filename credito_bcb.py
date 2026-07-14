@@ -35,10 +35,46 @@ SERIES_CREDITO: Mapping[str, dict] = {
         "arquivo": "credito_em_relacao_ao_pib.csv",
         "unidade": "%",
     },
+    "saldo_pj": {
+        "codigo": 20540,
+        "nome": "Crédito para empresas",
+        "arquivo": "saldo_carteira_pj.csv",
+        "unidade": "R$ milhões",
+    },
+    "saldo_pf": {
+        "codigo": 20541,
+        "nome": "Crédito para famílias",
+        "arquivo": "saldo_carteira_pf.csv",
+        "unidade": "R$ milhões",
+    },
+    "concessoes_pj": {
+        "codigo": 20632,
+        "nome": "Novas concessões para empresas",
+        "arquivo": "concessoes_credito_pj.csv",
+        "unidade": "R$ milhões",
+    },
+    "concessoes_pf": {
+        "codigo": 20633,
+        "nome": "Novas concessões para famílias",
+        "arquivo": "concessoes_credito_pf.csv",
+        "unidade": "R$ milhões",
+    },
     "juros_total": {
         "codigo": 20714,
         "nome": "Juros médios",
         "arquivo": "taxa_media_juros_total.csv",
+        "unidade": "% a.a.",
+    },
+    "juros_pj": {
+        "codigo": 20715,
+        "nome": "Juros médios para empresas",
+        "arquivo": "taxa_media_juros_pj.csv",
+        "unidade": "% a.a.",
+    },
+    "juros_pf": {
+        "codigo": 20716,
+        "nome": "Juros médios para famílias",
+        "arquivo": "taxa_media_juros_pf.csv",
         "unidade": "% a.a.",
     },
     "spread_total": {
@@ -57,6 +93,18 @@ SERIES_CREDITO: Mapping[str, dict] = {
         "codigo": 21084,
         "nome": "Inadimplência PF",
         "arquivo": "inadimplencia_pessoas_fisicas.csv",
+        "unidade": "%",
+    },
+    "inadimplencia_pj": {
+        "codigo": 21083,
+        "nome": "Inadimplência PJ",
+        "arquivo": "inadimplencia_pessoas_juridicas.csv",
+        "unidade": "%",
+    },
+    "comprometimento_renda": {
+        "codigo": 29265,
+        "nome": "Comprometimento de renda das famílias",
+        "arquivo": "comprometimento_renda_servico_divida.csv",
         "unidade": "%",
     },
 }
@@ -143,7 +191,7 @@ def baixar_serie_credito(
 
 
 def salvar_serie_credito(chave: str, df: pd.DataFrame) -> Path:
-    """Salva uma série normalizada no cache local."""
+    """Salva uma série normalizada sem regredir um cache mais recente."""
 
     out = _normalizar_dataframe(df)
     if out.empty:
@@ -151,9 +199,28 @@ def salvar_serie_credito(chave: str, df: pd.DataFrame) -> Path:
 
     path = caminho_serie_credito(chave)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.stat().st_size > 0:
+        try:
+            cache = _normalizar_dataframe(pd.read_csv(path))
+            referencia_cache = cache["data"].max() if not cache.empty else pd.NaT
+        except Exception:
+            referencia_cache = pd.NaT
+        referencia_nova = out["data"].max()
+        if (
+            pd.notna(referencia_cache)
+            and pd.notna(referencia_nova)
+            and referencia_nova < referencia_cache
+        ):
+            raise RuntimeError(
+                f"{chave}: resposta termina em {referencia_nova:%m/%Y}, antes do cache "
+                f"({referencia_cache:%m/%Y}); cache preservado."
+            )
+
     serializado = out.copy()
     serializado["data"] = serializado["data"].dt.strftime("%Y-%m-%d")
-    serializado.to_csv(path, index=False, encoding="utf-8")
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    serializado.to_csv(temp_path, index=False, encoding="utf-8")
+    temp_path.replace(path)
     return path
 
 
