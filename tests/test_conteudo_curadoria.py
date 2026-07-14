@@ -1,0 +1,82 @@
+import pandas as pd
+
+from conteudo_curadoria import (
+    clean_news_summary,
+    parse_report_period,
+    prepare_editorial_news,
+    report_freshness,
+    select_editorial_highlights,
+)
+
+
+def test_prepare_editorial_news_filtra_ruido_e_classifica_impacto():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-13 14:00", "2026-07-13 12:00", "2026-07-01"],
+            "titulo": [
+                "Boletim Focus reduz projeção de inflação",
+                "Inscrições para evento cultural são abertas",
+                "Copom mantém a Selic",
+            ],
+            "resumo": ["Mercado revisou o IPCA.", "Agenda local.", "Decisão de juros."],
+            "link": ["https://exemplo.com/focus", "https://exemplo.com/cultura", "https://exemplo.com/copom"],
+            "fonte": ["Fonte"] * 3,
+            "escopo": ["Brasil"] * 3,
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-13"), days=7)
+
+    assert len(news) == 1
+    assert news.iloc[0]["tema"] == "Inflação e juros"
+    assert "juros reais" in news.iloc[0]["por_que_importa"]
+
+
+def test_clean_news_summary_remove_boilerplate_de_pagina():
+    noisy = "A+ A- --> POR ENG ESP Menu Início Últimas Notícias Foto Agência Especial"
+    assert clean_news_summary(noisy) == ""
+
+
+def test_termo_generico_apenas_no_resumo_nao_transforma_assunto_em_macro():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-13"],
+            "titulo": ["UE pede mudanças em uma rede social"],
+            "resumo": ["A investigação trata de serviços digitais."],
+            "link": ["https://exemplo.com/tecnologia"],
+            "fonte": ["Fonte"],
+            "escopo": ["Global"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-13"), days=7)
+
+    assert news.empty
+
+
+def test_highlights_buscam_diversidade_de_temas():
+    news = pd.DataFrame(
+        {
+            "data": pd.to_datetime(["2026-07-13", "2026-07-12", "2026-07-11"]),
+            "tema": ["Inflação e juros", "Inflação e juros", "Atividade e crédito"],
+            "score": [20.0, 19.0, 10.0],
+        }
+    )
+
+    highlights = select_editorial_highlights(news, limit=2)
+
+    assert list(highlights["tema"]) == ["Inflação e juros", "Atividade e crédito"]
+
+
+def test_report_period_e_freshness_em_portugues():
+    period = parse_report_period("Junho, 2026")
+    state, label = report_freshness("Junho, 2026", today=pd.Timestamp("2026-07-13"))
+
+    assert period == pd.Timestamp("2026-06-01")
+    assert state == "atualizado"
+    assert label == "Referência recente"
+
+
+def test_report_antigo_sai_da_janela_editorial():
+    state, _ = report_freshness("Janeiro, 2025", today=pd.Timestamp("2026-07-13"))
+    assert state == "defasado"

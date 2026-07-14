@@ -89,6 +89,11 @@ from tesouro_direto import carregar_tesouro_ultimo_dia
 from noticias import carregar_noticias_csv
 from credito_bcb import carregar_series_credito, resumir_serie_credito
 from expectativas_focus import focus_history, focus_summary, prepare_agenda_events
+from conteudo_curadoria import (
+    prepare_editorial_news,
+    report_freshness,
+    select_editorial_highlights,
+)
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
@@ -8859,7 +8864,7 @@ def get_noticias(_csv_cache_key: tuple[int, int] | None = None) -> pd.DataFrame:
         return pd.DataFrame()
 
 
-def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
+def _render_bloco_noticias_legacy(df_noticias: pd.DataFrame) -> None:
     st.markdown("### Radar macro")
     st.caption("Seleção automática por relevância econômica. Conteúdos gerais ficam fora desta visualização.")
 
@@ -9029,6 +9034,96 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
         st.markdown("#### Global")
         st.caption(ref_7d)
         _render_cascata(df_gl)
+
+
+def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
+    st.markdown("### Leitura da semana")
+    st.caption(
+        "Poucas manchetes, escolhidas pela capacidade de confirmar ou alterar o cenário — com o impacto explicado em linguagem direta."
+    )
+
+    news = prepare_editorial_news(
+        df_noticias,
+        today=pd.Timestamp.now(),
+        days=7,
+    )
+    if news.empty:
+        st.info("Não há notícias macroeconômicas recentes e verificáveis. A área fica oculta até a próxima atualização.")
+        return
+
+    latest = pd.Timestamp(news["data"].max())
+    if (pd.Timestamp.now().normalize() - latest.normalize()).days > 3:
+        st.info("O radar de notícias está fora da cadência. As manchetes antigas foram retiradas até a próxima atualização.")
+        return
+
+    highlights = select_editorial_highlights(news, limit=3)
+    tone_by_theme = {
+        "Inflação e juros": "warning",
+        "Atividade e crédito": "positive",
+        "Fiscal e política econômica": "negative",
+        "Mercados e cenário global": "warning",
+    }
+
+    stories = []
+    for _, row in highlights.iterrows():
+        tone = tone_by_theme.get(str(row["tema"]), "warning")
+        date_text = pd.Timestamp(row["data"]).strftime("%d/%m/%Y")
+        stories.append(
+            f'<article class="market-story-card content-story-card tone-{tone}">'
+            f'<div class="market-story-top"><span>{html.escape(str(row["tema"]).upper())}</span><small>{date_text}</small></div>'
+            f'<h4>{html.escape(str(row["titulo"]))}</h4>'
+            f'<p><strong>Por que importa:</strong> {html.escape(str(row["por_que_importa"]))}</p>'
+            f'<a class="content-story-link" href="{html.escape(str(row["link"]), quote=True)}" target="_blank" rel="noopener">Ler na fonte ↗</a>'
+            '</article>'
+        )
+    st.markdown("<div class='market-story-grid'>" + "".join(stories) + "</div>", unsafe_allow_html=True)
+
+    selected = pd.concat(
+        [
+            select_editorial_highlights(news[news["escopo"] == "Brasil"], limit=4),
+            select_editorial_highlights(news[news["escopo"] == "Global"], limit=4),
+        ],
+        ignore_index=True,
+    ).sort_values(["score", "data"], ascending=[False, False])
+    br_count = int((selected["escopo"] == "Brasil").sum())
+    global_count = int((selected["escopo"] == "Global").sum())
+    theme_count = int(selected["tema"].nunique())
+    st.markdown(
+        f"""
+        <div class="market-coverage">
+          <span class="ok">Atualizado em {latest.strftime('%d/%m/%Y')}</span>
+          <span>{br_count} sinais do Brasil</span>
+          <span>{global_count} sinais globais</span>
+          <span>{theme_count} temas macro monitorados</span>
+          <span class="attention">Janela editorial: 7 dias</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("### Leituras selecionadas")
+    st.caption("Até quatro itens por região. Notícias sem relação macroeconômica clara ficam fora do painel.")
+    cards = []
+    for _, row in selected.iterrows():
+        date_text = pd.Timestamp(row["data"]).strftime("%d/%m/%Y")
+        summary = str(row.get("resumo") or "").strip()
+        summary_html = f"<p>{html.escape(summary)}</p>" if summary else ""
+        cards.append(
+            '<article class="editorial-news-card">'
+            f'<div class="editorial-news-meta"><span>{html.escape(str(row["tema"]))}</span><small>{html.escape(str(row["escopo"]))} · {date_text}</small></div>'
+            f'<h4>{html.escape(str(row["titulo"]))}</h4>'
+            f'{summary_html}'
+            f'<div class="editorial-impact"><strong>Impacto no cenário</strong>{html.escape(str(row["por_que_importa"]))}</div>'
+            f'<div class="editorial-news-footer"><small>{html.escape(str(row["fonte"]))}</small><a href="{html.escape(str(row["link"]), quote=True)}" target="_blank" rel="noopener">Abrir fonte ↗</a></div>'
+            '</article>'
+        )
+    st.markdown("<div class='editorial-news-grid'>" + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+    st.markdown(
+        "<div class='editorial-note'><strong>Critério editorial.</strong> A seleção combina recência, relevância macroeconômica e impacto potencial. "
+        "Ela ajuda a organizar a leitura, mas não substitui a análise da fonte original.</div>",
+        unsafe_allow_html=True,
+    )
 
 
 # =============================================================================
@@ -9504,7 +9599,7 @@ def render_indicator_guide(area: str) -> None:
         st.markdown("<div class='guide-grid'>" + cards + "</div>", unsafe_allow_html=True)
 
 
-def render_reference_reports() -> None:
+def _render_reference_reports_legacy() -> None:
     st.markdown(
         "<div class='editorial-note'><strong>Relatórios são fontes, não o resumo do site.</strong> "
         "A leitura executiva agora está na Visão Geral e usa os dados do próprio painel.</div>",
@@ -9551,6 +9646,79 @@ def render_reference_reports() -> None:
             - **Fontes primárias:** Banco Central, IBGE, Tesouro Nacional, B3 e bases internacionais identificadas em cada seção.
             - **Datas:** o painel distingue data da observação, mês de referência e data de coleta.
             - **Defasagem:** cada série é avaliada conforme sua frequência natural; dados mensais não são tratados como se fossem diários.
+            - **Uso:** conteúdo informativo, sujeito a revisões das fontes e sem caráter de recomendação de investimento.
+            """
+        )
+
+
+def render_reference_reports() -> None:
+    st.markdown(
+        "<div class='editorial-note'><strong>Relatórios são contrapontos, não o resumo do site.</strong> "
+        "A leitura executiva usa os dados do próprio painel; materiais de casas externas entram apenas como referência recente.</div>",
+        unsafe_allow_html=True,
+    )
+
+    reports = [
+        (
+            "Cenário Brasil",
+            ITAU_BBA_CENARIO_BR_META_JSON,
+            "Contrastar as hipóteses para inflação, atividade, fiscal, câmbio e juros com o cenário do painel.",
+        ),
+        (
+            "Macro Visão",
+            ITAU_BBA_MACRO_VISAO_META_JSON,
+            "Aprofundar um tema específico que possa alterar a leitura de atividade, renda ou inflação de serviços.",
+        ),
+    ]
+    available_reports = []
+    for fallback_title, meta_path, recommended_use in reports:
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+        except Exception:
+            meta = {}
+        title = str(meta.get("titulo") or fallback_title)
+        period = str(meta.get("periodo") or "Período não informado")
+        state, freshness_label = report_freshness(period, today=pd.Timestamp.now())
+        if state == "defasado":
+            continue
+        available_reports.append((meta, title, period, state, freshness_label, recommended_use))
+
+    if not available_reports:
+        st.info("Nenhum relatório externo está dentro da janela editorial. A seção será retomada quando houver material recente.")
+        return
+
+    cols = st.columns(len(available_reports), gap="large")
+    for col, (meta, title, period, state, freshness_label, recommended_use) in zip(cols, available_reports):
+        with col:
+            collected = str(meta.get("extraido_em") or "")[:10]
+            collected_date = _parse_reference_date(collected)
+            collected_text = collected_date.strftime("%d/%m/%Y") if collected_date is not None else "não informado"
+            url = str(meta.get("pdf_url") or meta.get("source_page") or "").strip()
+            link = (
+                f"<a class='report-link' href='{html.escape(url, quote=True)}' target='_blank' rel='noopener'>Abrir na fonte ↗</a>"
+                if url else ""
+            )
+            st.markdown(
+                f"""
+                <article class="report-card">
+                  <div class="report-card-top"><span>ITAÚ BBA · REFERÊNCIA EXTERNA</span><small class="report-status {state}">{freshness_label}</small></div>
+                  <h3>{html.escape(title)}</h3>
+                  <p>Período do relatório: <strong>{html.escape(period)}</strong></p>
+                  <div class="report-use"><strong>Como usar</strong>{html.escape(recommended_use)}</div>
+                  <small>Fonte verificada pelo painel em {collected_text}</small>
+                  {link}
+                </article>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    with st.expander("Metodologia, fontes e uso responsável", expanded=False):
+        st.markdown(
+            """
+            - **Dados do painel:** Banco Central, IBGE, Tesouro Nacional, B3 e bases internacionais identificadas em cada seção.
+            - **Notícias:** a seleção é automatizada por recência e relevância macro, com acesso direto à fonte original.
+            - **Relatórios externos:** materiais com mais de 120 dias são retirados; entre 61 e 120 dias recebem sinal de atenção.
+            - **Independência:** opiniões de terceiros não são incorporadas automaticamente ao cenário executivo.
             - **Uso:** conteúdo informativo, sujeito a revisões das fontes e sem caráter de recomendação de investimento.
             """
         )
@@ -10133,11 +10301,11 @@ def main():
 
     with tabs[5]:
         render_section_intro(
-            "CURADORIA E FONTES",
-            "Conteúdo macroeconômico",
-            "Notícias selecionadas por relevância econômica e relatórios externos mantidos como material de referência.",
+            "INTELIGÊNCIA EDITORIAL",
+            "O que merece atenção agora",
+            "Sinais recentes organizados por impacto no cenário, com acesso às fontes e sem transformar o painel em um feed de notícias.",
         )
-        news_tab, reports_tab = st.tabs(["Notícias selecionadas", "Relatórios de referência"])
+        news_tab, reports_tab = st.tabs(["Radar editorial", "Fontes e relatórios"])
         with news_tab:
             render_bloco_noticias(df_noticias=df_noticias)
         with reports_tab:
