@@ -88,6 +88,7 @@ from analise_tesouro_vs_curva import (
 from tesouro_direto import carregar_tesouro_ultimo_dia
 from noticias import carregar_noticias_csv
 from credito_bcb import carregar_series_credito, resumir_serie_credito
+from expectativas_focus import focus_history, focus_summary, prepare_agenda_events
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
@@ -5589,7 +5590,11 @@ def render_bloco_mundo_historico() -> None:
                 alt.Chart(tesouro_long)
                 .mark_line(strokeWidth=2.4)
                 .encode(
-                    x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
+                    x=alt.X(
+                        "data:T",
+                        title=None,
+                        axis=alt.Axis(format="%b/%y", grid=False, tickCount=6, labelFlush=False),
+                    ),
                     y=alt.Y("valor:Q", title="% a.a.", scale=alt.Scale(zero=False, nice=True)),
                     color=alt.Color(
                         "Prazo:N",
@@ -5616,7 +5621,11 @@ def render_bloco_mundo_historico() -> None:
                 alt.Chart(commodities_long)
                 .mark_line(strokeWidth=2.4)
                 .encode(
-                    x=alt.X("data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
+                    x=alt.X(
+                        "data:T",
+                        title=None,
+                        axis=alt.Axis(format="%b/%y", grid=False, tickCount=6, labelFlush=False),
+                    ),
                     y=alt.Y("Índice:Q", title="Base 100", scale=alt.Scale(zero=False, nice=True)),
                     color=alt.Color(
                         "Ativo:N",
@@ -8264,7 +8273,7 @@ def render_bloco_credito_condicoes():
             )
 
 
-def render_bloco_expectativas_focus(
+def _render_bloco_expectativas_focus_legacy(
     df_focus: pd.DataFrame,
     df_focus_top5: pd.DataFrame,
 ):
@@ -8350,6 +8359,390 @@ def render_bloco_expectativas_focus(
             st.info("Ainda não há expectativas mensais disponíveis para o próximo mês.")
         else:
             st.dataframe(df_focus_mensal_prox.set_index("Indicador"), use_container_width=True)
+
+
+def render_bloco_expectativas_focus(
+    df_focus: pd.DataFrame,
+    df_focus_top5: pd.DataFrame,
+):
+    """Leitura prospectiva do Focus para clientes e decisão de alocação."""
+
+    _ = (df_focus, df_focus_top5)
+    _injetar_estilo_graficos_globais()
+    st.markdown("### O cenário que o mercado está precificando")
+    st.caption(
+        "Nível das projeções, direção das revisões e divergência entre consenso e Top 5. "
+        "A leitura usa a base oficial do Banco Central e sai automaticamente se o boletim perder a cadência semanal."
+    )
+
+    raw = _carregar_focus_raw()
+    top5_raw = _carregar_focus_top5_raw()
+    if raw is None or raw.empty:
+        st.info("As expectativas Focus ainda não estão disponíveis no cache local.")
+        return
+
+    focus_ref = pd.to_datetime(raw.get("Data"), errors="coerce").max()
+    focus_state, focus_message = _freshness_state(focus_ref, "semanal")
+    if focus_state in {"defasado", "indisponivel"}:
+        st.warning(
+            "O boletim Focus local está fora da cadência semanal aceitável e foi retirado da leitura executiva."
+        )
+        return
+
+    top5_ref = (
+        pd.to_datetime(top5_raw.get("Data"), errors="coerce").max()
+        if top5_raw is not None and not top5_raw.empty
+        else None
+    )
+    top5_state, _ = _freshness_state(top5_ref, "semanal")
+    top5_available = top5_state not in {"defasado", "indisponivel"}
+    current_year = pd.Timestamp.now().year
+    next_year = current_year + 1
+
+    def summary(
+        indicator: str,
+        year: int,
+        *,
+        top5: bool = False,
+        detail: str | None = None,
+    ) -> dict:
+        source = top5_raw if top5 else raw
+        if top5 and not top5_available:
+            return {"valor": None, "data": None, "delta_4s": None}
+        return focus_summary(source, indicator, year, detail)
+
+    def value(indicator: str, year: int, *, top5: bool = False):
+        return summary(indicator, year, top5=top5).get("valor")
+
+    def fmt(number, digits=2, suffix="", signed=False, empty="—") -> str:
+        try:
+            number = float(number)
+            if pd.isna(number):
+                return empty
+        except Exception:
+            return empty
+        if abs(number) < 0.5 * (10 ** (-digits)):
+            raw_number = f"{0:.{digits}f}"
+        else:
+            raw_number = f"{number:+.{digits}f}" if signed else f"{number:.{digits}f}"
+        return raw_number.replace(".", ",") + suffix
+
+    def story(kicker: str, title: str, value_text: str, body: str, tone: str) -> str:
+        return (
+            f'<article class="market-story-card tone-{html.escape(tone)}">'
+            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
+            f'<small>{focus_ref.strftime("%d/%m/%Y")}</small></div>'
+            f'<h4>{html.escape(title)}</h4>'
+            f'<div class="market-story-value">{html.escape(value_text)}</div>'
+            f'<p>{html.escape(body)}</p></article>'
+        )
+
+    ipca_now = summary("IPCA", current_year)
+    ipca_next = summary("IPCA", next_year)
+    ipca_top5 = summary("IPCA", current_year, top5=True)
+    selic_now = summary("Selic", current_year)
+    selic_next = summary("Selic", next_year)
+    pib_now = summary("PIB Total", current_year)
+    pib_next = summary("PIB Total", next_year)
+    fx_now = summary("Câmbio", current_year)
+    fx_next = summary("Câmbio", next_year)
+
+    ipca_delta = ipca_now.get("delta_4s")
+    if ipca_delta is not None and ipca_delta < -0.05:
+        inflation_title = (
+            "Inflação recua, mas segue acima da faixa"
+            if (ipca_now.get("valor") or 0) > 4.5
+            else "Inflação melhora no curto prazo"
+        )
+    elif ipca_delta is not None and ipca_delta > 0.05:
+        inflation_title = "Inflação volta a piorar"
+    else:
+        inflation_title = "Inflação permanece resistente"
+    inflation_tone = "negative" if (ipca_now.get("valor") or 0) > 4.5 else "warning"
+
+    selic_change = selic_now.get("delta_4s")
+    rates_title = "Cortes seguem graduais" if (selic_next.get("valor") or 0) < (selic_now.get("valor") or 0) else "Juros permanecem elevados"
+    growth_title = (
+        "Crescimento perde força em 2027"
+        if (pib_next.get("valor") or 0) < (pib_now.get("valor") or 0)
+        else "Crescimento ganha tração em 2027"
+    )
+
+    stories = [
+        story(
+            "INFLAÇÃO",
+            inflation_title,
+            f"{current_year} {fmt(ipca_now.get('valor'), 2, '%')} · {next_year} {fmt(ipca_next.get('valor'), 2, '%')}",
+            f"A projeção para {current_year} mudou {fmt(ipca_delta, 2, ' p.p. em 4 semanas', True)}. "
+            + (
+                f"O Top 5 está em {fmt(ipca_top5.get('valor'), 2, '%')}; a faixa de tolerância da meta termina em 4,50%."
+                if ipca_top5.get("valor") is not None
+                else "O Top 5 está temporariamente fora da leitura por defasagem."
+            ),
+            inflation_tone,
+        ),
+        story(
+            "POLÍTICA MONETÁRIA",
+            rates_title,
+            f"Selic {current_year} {fmt(selic_now.get('valor'), 2, '%')} → {next_year} {fmt(selic_next.get('valor'), 2, '%')}",
+            f"A taxa terminal de {current_year} foi revisada em {fmt(selic_change, 2, ' p.p. em 4 semanas', True)}; "
+            f"para {current_year + 2}, o consenso indica {fmt(value('Selic', current_year + 2), 2, '%')}.",
+            "warning" if (selic_now.get("valor") or 0) >= 12 else "positive",
+        ),
+        story(
+            "ATIVIDADE E CÂMBIO",
+            growth_title,
+            f"PIB {fmt(pib_now.get('valor'), 2, '%')} → {fmt(pib_next.get('valor'), 2, '%')}",
+            f"O câmbio esperado passa de R$ {fmt(fx_now.get('valor'), 2)} em {current_year} para "
+            f"R$ {fmt(fx_next.get('valor'), 2)} em {next_year}; crescimento e moeda ajudam a calibrar lucros e inflação.",
+            "warning" if (pib_next.get("valor") or 0) < (pib_now.get("valor") or 0) else "positive",
+        ),
+    ]
+    st.markdown('<div class="market-story-grid">' + "".join(stories) + "</div>", unsafe_allow_html=True)
+
+    coverage = [
+        f'<span class="ok">Focus atualizado em {focus_ref.strftime("%d/%m/%Y")}</span>',
+        f'<span>{html.escape(focus_message)}</span>',
+    ]
+    if top5_available and top5_ref is not None:
+        coverage.append(f'<span class="ok">Top 5 até {top5_ref.strftime("%d/%m/%Y")}</span>')
+    else:
+        coverage.append('<span class="attention">Top 5 retirado por defasagem</span>')
+    st.markdown('<div class="market-coverage">' + "".join(coverage) + "</div>", unsafe_allow_html=True)
+
+    lens = [
+        (
+            "01",
+            "Juros nominais e duração",
+            f"Selic de {fmt(selic_now.get('valor'), 2, '%')} no fim de {current_year} e inflação de "
+            f"{fmt(ipca_now.get('valor'), 2, '%')} mantêm a curva sensível à velocidade da desinflação.",
+        ),
+        (
+            "02",
+            "Inflação e crédito",
+            f"IPCA de {fmt(ipca_next.get('valor'), 2, '%')} e Selic de {fmt(selic_next.get('valor'), 2, '%')} em {next_year} "
+            "mantêm o juro real esperado como variável central; "
+            f"PIB de {fmt(pib_next.get('valor'), 2, '%')} ajuda a avaliar capacidade de pagamento e spreads.",
+        ),
+        (
+            "03",
+            "Ações e câmbio",
+            f"Crescimento de {fmt(pib_now.get('valor'), 2, '%')} e dólar a R$ {fmt(fx_now.get('valor'), 2)} "
+            "afetam receitas, custos e a diferença entre setores domésticos e exportadores.",
+        ),
+    ]
+    st.markdown('<div class="content-heading"><h3>Como as expectativas entram na alocação</h3></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="narrative-grid">'
+        + "".join(
+            f'<article class="narrative-card"><span>{number}</span><div><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></div></article>'
+            for number, title, text in lens
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="content-heading compact"><h3>Indicadores essenciais do consenso</h3></div>', unsafe_allow_html=True)
+    cards: list[str] = []
+    technical_rows: list[dict] = []
+    configs = [
+        ("IPCA", "Inflação esperada", "%", "Pressão projetada sobre poder de compra, juros e taxas reais.", None),
+        ("Selic", "Selic no fim do ano", "% a.a.", "Sintetiza o caminho esperado para a política monetária.", None),
+        ("PIB Total", "Crescimento do PIB", "%", "Base para lucros, arrecadação, emprego e qualidade do crédito.", None),
+        ("Câmbio", "Câmbio no fim do ano", "", "Afeta inflação, empresas exportadoras e custo de capital externo.", None),
+        ("Resultado primário", "Resultado primário", "% do PIB", "Mostra a expectativa para o esforço fiscal antes dos juros.", None),
+        ("Dívida líquida do setor público", "Dívida líquida", "% do PIB", "Ajuda a medir a trajetória fiscal e o prêmio dos juros longos.", None),
+        ("Conta corrente", "Conta corrente", "US$ bi", "Mostra a necessidade de financiamento externo da economia.", None),
+        ("Balança comercial", "Balança comercial", "US$ bi", "Apoia a leitura de fluxo cambial, exportações e termos de troca.", "Saldo"),
+    ]
+
+    def tone_for(indicator: str, current, following) -> str:
+        if indicator == "IPCA":
+            return "negative" if (current or 0) > 4.5 else "warning"
+        if indicator == "Selic":
+            return "warning" if (current or 0) >= 12 else "positive"
+        if indicator == "PIB Total":
+            return "positive" if (current or 0) >= 2 else "warning"
+        if indicator in {"Resultado primário", "Conta corrente"}:
+            return "negative" if (current or 0) < 0 else "positive"
+        if indicator == "Dívida líquida do setor público":
+            return "negative" if following is not None and current is not None and following > current else "warning"
+        return "warning"
+
+    def display_value(indicator: str, number, suffix: str) -> str:
+        if indicator == "Câmbio":
+            return f"R$ {fmt(number, 2)}"
+        if indicator in {"Conta corrente", "Balança comercial"}:
+            try:
+                numeric = float(number)
+            except Exception:
+                return "—"
+            sign = "−" if numeric < 0 else ""
+            return f"{sign}US$ {fmt(abs(numeric), 2)} bi"
+        return fmt(number, 2, suffix)
+
+    for indicator, label, suffix, why, detail in configs:
+        current = summary(indicator, current_year, detail=detail)
+        following = summary(indicator, next_year, detail=detail)
+        if current.get("valor") is None:
+            continue
+        value_text = display_value(indicator, current.get("valor"), suffix)
+        next_text = display_value(indicator, following.get("valor"), suffix)
+        if indicator == "Câmbio":
+            revision_suffix = " em 4 semanas"
+        elif indicator in {"Conta corrente", "Balança comercial"}:
+            revision_suffix = " US$ bi em 4 semanas"
+        else:
+            revision_suffix = " p.p. em 4 semanas"
+        trend = f"{next_year}: {next_text} · revisão {fmt(current.get('delta_4s'), 2, revision_suffix, True)}"
+        tone = tone_for(indicator, current.get("valor"), following.get("valor"))
+        cards.append(
+            f'<article class="activity-indicator-card tone-{tone}">'
+            f'<div class="activity-indicator-top"><span>{html.escape(label)}</span><small>{current_year}</small></div>'
+            f'<div class="activity-indicator-value">{html.escape(value_text)}</div>'
+            f'<div class="activity-indicator-trend">{html.escape(trend)}</div>'
+            f'<p>{html.escape(why)}</p></article>'
+        )
+        top5_current = summary(indicator, current_year, top5=True).get("valor") if indicator in {"IPCA", "Selic", "PIB Total", "Câmbio"} else None
+        technical_rows.append(
+            {
+                "Indicador": label,
+                str(current_year): value_text,
+                "Há 4 semanas": display_value(indicator, current.get("valor_4s"), suffix),
+                str(next_year): next_text,
+                "Top 5": display_value(indicator, top5_current, suffix) if top5_current is not None else "—",
+            }
+        )
+    st.markdown('<div class="activity-indicator-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+    if top5_available:
+        differences = []
+        for indicator, label in [("IPCA", "IPCA"), ("PIB Total", "PIB"), ("Selic", "Selic"), ("Câmbio", "câmbio")]:
+            consensus = value(indicator, current_year)
+            elite = value(indicator, current_year, top5=True)
+            if consensus is None or elite is None:
+                continue
+            suffix = "" if indicator == "Câmbio" else " p.p."
+            differences.append(f"{label} {fmt(elite - consensus, 2, suffix, True)}")
+        if differences:
+            st.markdown(
+                '<div class="market-data-note"><strong>Onde o Top 5 diverge em '
+                + str(current_year)
+                + ':</strong> '
+                + html.escape(" · ".join(differences))
+                + ". Valores positivos indicam projeção Top 5 acima do consenso.</div>",
+                unsafe_allow_html=True,
+            )
+
+    def history_for_chart(indicator: str) -> pd.DataFrame:
+        parts = []
+        for year, color_label in [(current_year, str(current_year)), (next_year, str(next_year))]:
+            history = focus_history(raw, indicator, year)
+            if history.empty:
+                continue
+            history = history.set_index("Data").resample("W-FRI").last().dropna().reset_index()
+            history["Horizonte"] = color_label
+            parts.append(history)
+        if not parts:
+            return pd.DataFrame(columns=["Data", "Mediana", "Horizonte"])
+        chart_data = pd.concat(parts, ignore_index=True)
+        latest = chart_data["Data"].max()
+        return chart_data[chart_data["Data"] >= latest - pd.Timedelta(weeks=26)]
+
+    def render_revision_chart(indicator: str, title: str, y_title: str) -> None:
+        chart_data = history_for_chart(indicator)
+        if chart_data.empty:
+            return
+        domain = [str(current_year), str(next_year)]
+        chart = (
+            alt.Chart(chart_data)
+            .mark_line(strokeWidth=2.6, interpolate="monotone")
+            .encode(
+                x=alt.X("Data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
+                y=alt.Y("Mediana:Q", title=y_title, scale=alt.Scale(zero=False), axis=alt.Axis(tickCount=5)),
+                color=alt.Color(
+                    "Horizonte:N", title=None, sort=domain,
+                    scale=alt.Scale(domain=domain, range=["#66e3d4", "#7c9cff"]),
+                    legend=alt.Legend(orient="top", direction="horizontal"),
+                ),
+                tooltip=[
+                    alt.Tooltip("Data:T", title="Boletim", format="%d/%m/%Y"),
+                    alt.Tooltip("Horizonte:N", title="Ano"),
+                    alt.Tooltip("Mediana:Q", title="Mediana", format=".2f"),
+                ],
+            )
+            .properties(title=title, height=270, background="transparent")
+        )
+        st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+
+    st.markdown("#### Revisões nos últimos seis meses")
+    col_ipca, col_selic = st.columns(2, gap="large")
+    with col_ipca:
+        render_revision_chart("IPCA", "Inflação esperada", "% no ano")
+    with col_selic:
+        render_revision_chart("Selic", "Selic esperada no fim do ano", "% a.a.")
+
+    monthly = _carregar_focus_mensais_raw()
+    monthly_values: dict[str, float] = {}
+    monthly_period = None
+    monthly_ref = None
+    if monthly is not None and not monthly.empty:
+        monthly = monthly.copy()
+        monthly["Data"] = pd.to_datetime(monthly["Data"], errors="coerce")
+        monthly["DataReferencia"] = pd.to_datetime(monthly["DataReferencia"], errors="coerce")
+        monthly["indicador_norm_local"] = monthly["Indicador"].map(_normalizar_str)
+        target_period = (pd.Timestamp.now().normalize() + pd.offsets.MonthBegin(1)).to_period("M")
+        monthly["periodo"] = monthly["DataReferencia"].dt.to_period("M")
+        selected = monthly[monthly["periodo"] == target_period]
+        if selected.empty:
+            target_period = pd.Timestamp.now().to_period("M")
+            selected = monthly[monthly["periodo"] == target_period]
+        if not selected.empty:
+            if "baseCalculo" in selected.columns:
+                base_zero = selected[pd.to_numeric(selected["baseCalculo"], errors="coerce") == 0]
+                if not base_zero.empty:
+                    selected = base_zero
+            monthly_period = target_period
+            monthly_ref = selected["Data"].max()
+            for indicator in ["IPCA", "IPCA Serviços", "IPCA Alimentação no domicílio", "Câmbio", "Taxa de desocupação"]:
+                subset = selected[selected["indicador_norm_local"] == _normalizar_str(indicator)].sort_values("Data")
+                if not subset.empty:
+                    monthly_values[indicator] = float(subset.iloc[-1]["Mediana"])
+
+    if monthly_values and monthly_ref is not None:
+        st.markdown('<div class="content-heading compact"><h3>Próximo mês no radar</h3></div>', unsafe_allow_html=True)
+        next_configs = [
+            ("IPCA", "IPCA mensal", "%", "Inflação cheia esperada para o mês."),
+            ("IPCA Serviços", "Serviços", "%", "Componente mais sensível ao trabalho e à demanda."),
+            ("IPCA Alimentação no domicílio", "Alimentação", "%", "Pressão relevante para renda disponível e percepção de inflação."),
+            ("Câmbio", "Câmbio", "", "Mediana para o encerramento do mês."),
+            ("Taxa de desocupação", "Desemprego", "%", "Expectativa para a folga do mercado de trabalho."),
+        ]
+        next_cards = []
+        for indicator, label, suffix, why in next_configs:
+            if indicator not in monthly_values:
+                continue
+            number = monthly_values[indicator]
+            display = f"R$ {fmt(number, 2)}" if indicator == "Câmbio" else fmt(number, 2, suffix)
+            tone = "warning" if indicator in {"IPCA", "IPCA Serviços"} and number > 0.3 else "positive"
+            next_cards.append(
+                f'<article class="expectation-next-card tone-{tone}"><span>{html.escape(label)}</span>'
+                f'<strong>{html.escape(display)}</strong><small>{monthly_period.strftime("%m/%Y")}</small>'
+                f'<p>{html.escape(why)}</p></article>'
+            )
+        st.markdown('<div class="expectation-next-grid">' + "".join(next_cards) + "</div>", unsafe_allow_html=True)
+        st.caption(
+            f"Projeções mensais do boletim de {monthly_ref.strftime('%d/%m/%Y')}; valores podem mudar a cada nova coleta."
+        )
+
+    with st.expander("Abrir comparação técnica e metodologia", expanded=False):
+        st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+        st.caption(
+            "Fonte: Banco Central do Brasil — Sistema Expectativas de Mercado. "
+            "A revisão compara o último boletim disponível com a observação de até quatro semanas antes. "
+            "Top 5 é a mediana das instituições mais assertivas, não uma projeção oficial do Banco Central. "
+            "A meta contínua de inflação é 3,00%, com intervalo de tolerância de 1,50% a 4,50%."
+        )
 
 
 # =============================================================================
@@ -9086,10 +9479,15 @@ _INDICATOR_GUIDES = {
         ("Cadência", "Qualquer série fora do atraso normal da fonte é retirada automaticamente da leitura executiva."),
     ],
     "expectativas": [
-        ("Focus mediana", "Consenso de mercado; útil para medir surpresa e desancoragem de expectativas."),
-        ("Focus Top 5", "Mediana das instituições mais assertivas, não uma previsão oficial do Banco Central."),
-        ("Comportamento semanal", "Setas mostram revisões recentes; persistência importa mais do que um movimento isolado."),
-        ("Agenda", "Destaca eventos capazes de alterar preços, projeções e a leitura do ciclo."),
+        ("Focus mediana", "Consenso das instituições consultadas; não é uma previsão oficial do Banco Central."),
+        ("Revisão em quatro semanas", "Mostra a direção e a intensidade da mudança do cenário, evitando reagir a um único boletim."),
+        ("Focus Top 5", "Mediana das instituições mais assertivas; a divergência revela onde há maior incerteza no consenso."),
+        ("Inflação e Selic", "A combinação define a percepção de juros reais, desinflação e duração da política monetária."),
+        ("PIB e câmbio", "Ajudam a projetar lucros, arrecadação, inflação, fluxos externos e diferenças entre setores."),
+        ("Fiscal e setor externo", "Primário, dívida, conta corrente e balança explicam parte do prêmio dos ativos brasileiros."),
+        ("Próximo mês", "As projeções mensais antecipam o foco imediato do mercado, mas mudam a cada nova coleta."),
+        ("Agenda prioritária", "Destaca eventos com maior capacidade de produzir surpresa e consolidar ou invalidar o cenário."),
+        ("Cadência", "Se Focus ou Top 5 perderem sua frequência normal, deixam automaticamente a leitura executiva."),
     ],
 }
 
@@ -9158,7 +9556,7 @@ def render_reference_reports() -> None:
         )
 
 
-def render_full_agenda() -> None:
+def _render_full_agenda_legacy() -> None:
     try:
         df = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
         if df is None or df.empty:
@@ -9194,6 +9592,119 @@ def render_full_agenda() -> None:
     out["Impacto potencial"] = out["Evento"].apply(_impact)
     st.dataframe(out, hide_index=True, use_container_width=True, height=560)
     st.caption("Impacto potencial é uma classificação editorial; não representa previsão de movimento de mercado.")
+
+
+def render_full_agenda() -> None:
+    """Agenda priorizada por impacto, região e conexão com a alocação."""
+
+    try:
+        raw = carregar_agenda_releases_csv(AGENDA_RELEASES_CSV)
+        agenda = prepare_agenda_events(
+            raw,
+            today=pd.Timestamp.now().normalize(),
+            days=30,
+        )
+    except Exception:
+        agenda = pd.DataFrame()
+
+    if agenda.empty:
+        st.info("A agenda ainda não está disponível dentro da janela dos próximos 30 dias.")
+        return
+
+    month_names = {
+        1: "JAN", 2: "FEV", 3: "MAR", 4: "ABR", 5: "MAI", 6: "JUN",
+        7: "JUL", 8: "AGO", 9: "SET", 10: "OUT", 11: "NOV", 12: "DEZ",
+    }
+
+    def date_label(row: pd.Series, *, compact: bool = False) -> str:
+        start = pd.Timestamp(row["data_inicio"])
+        end = pd.Timestamp(row["data_fim"])
+        if end > start:
+            return f"{start.day:02d}–{end.day:02d} {month_names[start.month]}"
+        if compact:
+            return f"{start.day:02d} {month_names[start.month]}"
+        return f"{start.day:02d}/{start.month:02d}/{start.year}"
+
+    def clean_event(event: str) -> str:
+        cleaned = re.sub(r"^(Brasil|EUA|Europa|China):\s*", "", str(event), flags=re.I).strip()
+        cleaned = re.sub(r"^ECB:", "BCE:", cleaned, flags=re.I)
+        cleaned = re.sub(r"\s*\(dia 2\)", "", cleaned, flags=re.I)
+        return cleaned
+
+    def agenda_story(kicker: str, row: pd.Series, title: str, tone: str) -> str:
+        return (
+            f'<article class="market-story-card tone-{tone}">'
+            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
+            f'<small>{html.escape(date_label(row, compact=True))}</small></div>'
+            f'<h4>{html.escape(title)}</h4>'
+            f'<div class="market-story-value">{html.escape(clean_event(row["evento"]))}</div>'
+            f'<p>{html.escape(str(row["por_que_importa"]))}</p></article>'
+        )
+
+    high = agenda[agenda["impacto"] == "Alto"].copy()
+    next_high = high.iloc[0] if not high.empty else agenda.iloc[0]
+    brazil = high[high["regiao"] == "Brasil"]
+    brazil_any = agenda[agenda["regiao"] == "Brasil"]
+    next_brazil = brazil.iloc[0] if not brazil.empty else (brazil_any.iloc[0] if not brazil_any.empty else next_high)
+    policy_mask = high["evento"].astype(str).str.contains(
+        r"copom|fomc|ecb|política monetária", case=False, regex=True, na=False
+    )
+    policy = high[policy_mask]
+    next_policy = policy.iloc[0] if not policy.empty else next_high
+
+    stories = [
+        agenda_story("PRÓXIMO EVENTO DE ALTO IMPACTO", next_high, f"{next_high['regiao']} no radar", "warning"),
+        agenda_story("BRASIL", next_brazil, "Próximo teste doméstico", "positive"),
+        agenda_story("BANCOS CENTRAIS", next_policy, "Decisões de política monetária", "warning"),
+    ]
+    st.markdown('<div class="market-story-grid">' + "".join(stories) + "</div>", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="market-coverage">'
+        f'<span class="ok">{len(agenda)} eventos verificados nos próximos 30 dias</span>'
+        f'<span class="attention">{len(high)} de alto impacto potencial</span>'
+        '<span>Reuniões consecutivas aparecem em uma única janela</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="content-heading"><h3>Agenda prioritária</h3></div>', unsafe_allow_html=True)
+    priority = high.head(12) if not high.empty else agenda.head(12)
+    cards = []
+    for _, row in priority.iterrows():
+        impact_class = "high" if row["impacto"] == "Alto" else "medium"
+        time_text = str(row.get("hora_local") or "").strip()
+        meta = f"{row['regiao']} · {row['fonte']}"
+        if time_text:
+            meta = f"{meta} · {time_text}"
+        cards.append(
+            f'<article class="agenda-priority-card impact-{impact_class}">'
+            f'<div class="agenda-priority-date"><strong>{html.escape(date_label(row, compact=True))}</strong>'
+            f'<span>{html.escape(str(row["impacto"]))}</span></div>'
+            f'<div class="agenda-priority-body"><small>{html.escape(meta)}</small>'
+            f'<h4>{html.escape(clean_event(row["evento"]))}</h4>'
+            f'<p>{html.escape(str(row["por_que_importa"]))}</p></div></article>'
+        )
+    st.markdown('<div class="agenda-priority-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+    with st.expander("Abrir agenda completa dos próximos 30 dias", expanded=False):
+        full = agenda.copy()
+        full["Data"] = full.apply(lambda row: date_label(row, compact=True), axis=1)
+        full["Evento"] = full["evento"].map(clean_event)
+        full["Região"] = full["regiao"]
+        full["Hora"] = full["hora_local"].replace("", "—")
+        full["Impacto"] = full["impacto"]
+        full["Por que importa"] = full["por_que_importa"]
+        full["Fonte"] = full["fonte"]
+        st.dataframe(
+            full[["Data", "Região", "Evento", "Hora", "Impacto", "Por que importa", "Fonte"]],
+            hide_index=True,
+            use_container_width=True,
+            height=520,
+        )
+        st.caption(
+            "A classificação de impacto é editorial e serve para priorização; não representa previsão de movimento de mercado. "
+            "Datas e horários permanecem sujeitos a alteração pelas fontes oficiais."
+        )
 
 
 # =============================================================================
@@ -9608,8 +10119,8 @@ def main():
     with tabs[4]:
         render_section_intro(
             "CENÁRIO PROSPECTIVO",
-            "Expectativas e agenda",
-            "O consenso para os próximos anos e os eventos capazes de mudar a leitura do mercado.",
+            "Cenário esperado e próximos catalisadores",
+            "Projeções, revisões e eventos organizados para mostrar o que o mercado precifica — e o que pode mudar essa leitura.",
         )
         projection_tab, agenda_tab = st.tabs(["Projeções Focus", "Agenda macro"])
         with projection_tab:
