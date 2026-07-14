@@ -6769,9 +6769,9 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     )
                 )
 
-            _ibge_row("Indústria (PIM-PF) – produção física", pim, "IBGE / PIM-PF (CSV offline)")
-            _ibge_row("Serviços (PMS) – volume", pms, "IBGE / PMS (CSV offline)")
-            _ibge_row("Varejo (PMC) – volume", pmc, "IBGE / PMC (CSV offline)")
+            _ibge_row("Indústria (PIM-PF) – produção física", pim, "IBGE / PIM-PF — SIDRA")
+            _ibge_row("Serviços (PMS) – volume", pms, "IBGE / PMS — SIDRA")
+            _ibge_row("Varejo (PMC) – volume", pmc, "IBGE / PMC — SIDRA")
 
             # NUCI (p.p. + nível %): quartil por Δ 3m (p.p.)
             if nuci.get("referencia"):
@@ -6857,7 +6857,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                         d3=_fmt_pct(ibc.get("d3_pct"), digits=2, signed=False),
                         d12=_fmt_pct(ibc.get("d12_pct"), digits=2, signed=False),
                         quartil=quartil,
-                        fonte="BCB (CSV offline SA/NSA)",
+                        fonte="Banco Central — SGS",
                     )
                 )
 
@@ -6992,7 +6992,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     d3=_fmt_pp(pnad.get("d3_pp"), digits=1, signed=True),
                     d12=_fmt_pp(pnad.get("d12_pp"), digits=1, signed=True),
                     quartil=quartil,
-                    fonte="IBGE / SIDRA (CSV offline)",
+                    fonte="IBGE — SIDRA",
                 )
             )
 
@@ -7021,7 +7021,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     d3=_fmt_mil(caged.get("d3"), digits=0, signed=True),
                     d12=_fmt_mil(caged.get("d12"), digits=0, signed=True),
                     quartil=quartil,
-                    fonte="Ipeadata (CSV offline)",
+                    fonte="Ipeadata",
                 )
             )
 
@@ -7051,7 +7051,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     d3=_fmt_pp(ipca12.get("d3_pp"), digits=1, signed=True),
                     d12=_fmt_pp(ipca12.get("d12_pp"), digits=1, signed=True),
                     quartil=quartil,
-                    fonte="IBGE / SIDRA (CSV offline)",
+                    fonte="IBGE — SIDRA",
                 )
             )
 
@@ -7080,7 +7080,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     d3=_fmt_bi(prim12.get("d3"), digits=1, signed=True),
                     d12=_fmt_bi(prim12.get("d12"), digits=1, signed=True),
                     quartil=quartil,
-                    fonte="Tesouro (CSV offline)",
+                    fonte="Tesouro Nacional — STN",
                 )
             )
 
@@ -7109,7 +7109,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     d3=_fmt_pp(divida.get("d3_pp"), digits=1, signed=True),
                     d12=_fmt_pp(divida.get("d12_pp"), digits=1, signed=True),
                     quartil=quartil,
-                    fonte="BCB / SGS (CSV offline)",
+                    fonte="Banco Central — SGS",
                 )
             )
 
@@ -7826,6 +7826,13 @@ def _freshness_state(reference, cadence: str) -> tuple[str, str]:
         if months <= 3:
             return "atencao", "Acompanhar próxima divulgação"
         return "defasado", "Fonte defasada"
+    if cadence == "mensal_lenta":
+        months = max(0, (today.year - ref.year) * 12 + today.month - ref.month)
+        if months <= 2 or (months == 3 and today.day <= 20):
+            return "atualizado", "Última divulgação oficial"
+        if months == 3:
+            return "atencao", "Nova divulgação esperada"
+        return "defasado", "Fonte defasada"
     if cadence == "semanal":
         if days <= 10:
             return "atualizado", "Atualizado"
@@ -7852,6 +7859,14 @@ def _overview_data() -> dict:
         out["ibc"] = _resumo_ibcbr_gestor_like()
     except Exception:
         out["ibc"] = {}
+    try:
+        out["atividade"] = {
+            "pim": _resumo_ibge_gestor_like("PIM", PIM_CSV),
+            "pms": _resumo_ibge_gestor_like("PMS", PMS_CSV),
+            "pmc": _resumo_ibge_gestor_like("PMC", PMC_CSV),
+        }
+    except Exception:
+        out["atividade"] = {}
     try:
         out["pnad"] = _resumo_pnad_desemprego_gestor_like()
     except Exception:
@@ -8009,11 +8024,15 @@ def render_compact_agenda() -> None:
 def render_data_quality(data: dict) -> None:
     world = data.get("world", {})
     credit = data.get("credito", {}).get("saldo_total", {})
+    activity = data.get("atividade", {})
     items = [
         ("Focus", data.get("focus_ref"), "semanal"),
         ("Mercados EUA", world.get("sp500_data_ref"), "diario"),
         ("Crédito BCB", credit.get("data"), "mensal"),
-        ("IBC-Br", data.get("ibc", {}).get("referencia"), "mensal"),
+        ("IBC-Br", data.get("ibc", {}).get("referencia"), "mensal_lenta"),
+        ("Indústria (PIM)", activity.get("pim", {}).get("referencia"), "mensal_lenta"),
+        ("Serviços (PMS)", activity.get("pms", {}).get("referencia"), "mensal_lenta"),
+        ("Varejo (PMC)", activity.get("pmc", {}).get("referencia"), "mensal_lenta"),
         ("Confiança FGV", data.get("fgv_ref"), "mensal"),
         ("NUCI", data.get("nuci_ref"), "mensal"),
         ("Petróleo WTI", world.get("wti_data_ref"), "diario"),
@@ -8027,13 +8046,16 @@ def render_data_quality(data: dict) -> None:
         if ref_date is None:
             ref_text = "sem data"
         else:
-            ref_text = ref_date.strftime("%m/%Y") if cadence == "mensal" else ref_date.strftime("%d/%m/%Y")
+            ref_text = ref_date.strftime("%m/%Y") if cadence.startswith("mensal") else ref_date.strftime("%d/%m/%Y")
         rows.append(
             f'<div class="quality-row"><div><span class="quality-dot {state}"></span>'
             f'<strong>{html.escape(label)}</strong></div><div><span>{html.escape(message)}</span>'
             f'<small>{ref_text}</small></div></div>'
         )
     st.markdown("<div class='quality-list'>" + "".join(rows) + "</div>", unsafe_allow_html=True)
+    st.caption(
+        "Nas séries mensais, a data mostra o mês medido — não o dia em que o arquivo foi atualizado."
+    )
 
 
 def render_visao_geral() -> None:
