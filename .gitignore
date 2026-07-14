@@ -21,3 +21,8 @@ __pycache__/
 # Diretórios temporários de testes locais
 test-tmp-*/
 
+# Conteúdo legado/local não utilizado pelo painel publicado
+data/itau_bba/
+data/morning_call/
+data/weekly_call/
+
