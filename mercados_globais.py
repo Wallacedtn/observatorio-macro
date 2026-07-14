@@ -167,20 +167,21 @@ def _stooq_daily(symbol: str) -> Optional[_Quote]:
     return _Quote(ref_date=pd.Timestamp(last["Date"]), close=float(last["Close"]), prev_close=prev_close)
 
 
-def _fred_series_last_two(series_id: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
-    """Baixa série do FRED via fredgraph.csv e retorna (data_ultima, valor_ultimo, valor_anterior)."""
+def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFrame:
+    """Baixa uma janela recente do FRED com colunas ``data`` e ``valor``."""
     if not ALLOW_NETWORK:
         raise RuntimeError("Rede desabilitada. Rode com TESOURO_ALLOW_NETWORK=1.")
 
     sid = str(series_id or "").strip().upper()
     if not sid:
-        return None, None, None
+        return pd.DataFrame(columns=["data", "valor"])
 
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+    start = (pd.Timestamp.now().normalize() - pd.Timedelta(days=max(30, int(lookback_days)))).strftime("%Y-%m-%d")
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
     try:
         df = _download_csv_to_df(url)
     except Exception:
-        return None, None, None
+        return pd.DataFrame(columns=["data", "valor"])
 
     # colunas típicas: observation_date, <SERIES>
     date_col = None
@@ -189,7 +190,7 @@ def _fred_series_last_two(series_id: str) -> tuple[Optional[pd.Timestamp], Optio
             date_col = c
             break
     if not date_col:
-        return None, None, None
+        return pd.DataFrame(columns=["data", "valor"])
 
     val_col = None
     for c in df.columns:
@@ -197,22 +198,67 @@ def _fred_series_last_two(series_id: str) -> tuple[Optional[pd.Timestamp], Optio
             val_col = c
             break
     if not val_col:
-        return None, None, None
+        return pd.DataFrame(columns=["data", "valor"])
 
     df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
     df[val_col] = pd.to_numeric(df[val_col], errors="coerce")
     df = df.dropna(subset=[date_col, val_col]).sort_values(date_col)
     if df.empty:
-        return None, None, None
-
-    last = df.iloc[-1]
-    prev = df.iloc[-2] if len(df) >= 2 else None
+        return pd.DataFrame(columns=["data", "valor"])
 
     return (
-        pd.Timestamp(last[date_col]),
-        float(last[val_col]),
-        float(prev[val_col]) if prev is not None else None,
+        df[[date_col, val_col]]
+        .rename(columns={date_col: "data", val_col: "valor"})
+        .drop_duplicates(subset=["data"], keep="last")
+        .reset_index(drop=True)
     )
+
+
+def _fred_last_two_from_history(
+    df: pd.DataFrame,
+) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
+    if df is None or df.empty:
+        return None, None, None
+    valid = df.dropna(subset=["data", "valor"]).sort_values("data")
+    if valid.empty:
+        return None, None, None
+    last = valid.iloc[-1]
+    prev = valid.iloc[-2] if len(valid) >= 2 else None
+
+    return (
+        pd.Timestamp(last["data"]),
+        float(last["valor"]),
+        float(prev["valor"]) if prev is not None else None,
+    )
+
+
+def _fred_series_last_two(series_id: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
+    """Baixa série do FRED e retorna (data_ultima, valor_ultimo, valor_anterior)."""
+    return _fred_last_two_from_history(_fred_series_history(series_id))
+
+
+def _overlay_market_history(base: pd.DataFrame, overlay: pd.DataFrame) -> pd.DataFrame:
+    """Sobrepõe séries verificadas por data sem apagar outras colunas do cache."""
+    if overlay is None or overlay.empty:
+        return base.copy() if base is not None else pd.DataFrame()
+    if base is None or base.empty:
+        return overlay.copy().sort_values("data").reset_index(drop=True)
+
+    left = base.copy()
+    left["data"] = pd.to_datetime(left.get("data"), errors="coerce")
+    left = left.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last").set_index("data")
+
+    right = overlay.copy()
+    right["data"] = pd.to_datetime(right.get("data"), errors="coerce")
+    right = right.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last").set_index("data")
+
+    left = left.reindex(left.index.union(right.index)).sort_index()
+    for col in right.columns:
+        if col not in left.columns:
+            left[col] = right[col]
+        else:
+            left[col] = right[col].combine_first(left[col])
+    return left.reset_index()
 
 
 def atualizar_mercados_globais_csv() -> pd.DataFrame:
@@ -274,27 +320,36 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     # -----------------
     # Commodities + USD index + Treasuries (FRED)
     # -----------------
-    wti_dt, wti_last, wti_prev = _fred_series_last_two("DCOILWTICO")
-    brent_dt, brent_last, brent_prev = _fred_series_last_two("DCOILBRENTEU")
-    iron_dt, iron_last, iron_prev = _fred_series_last_two("PIORECRUSDM")
+    fred_ids = [
+        "DCOILWTICO", "DCOILBRENTEU", "PIORECRUSDM", "DTWEXBGS", "VIXCLS",
+        "SP500", "NASDAQCOM", "DGS2", "DGS5", "DGS10", "DGS30",
+    ]
+    fred_histories = {sid: _fred_series_history(sid) for sid in fred_ids}
+
+    def fred_last_two(sid: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
+        return _fred_last_two_from_history(fred_histories.get(sid, pd.DataFrame()))
+
+    wti_dt, wti_last, wti_prev = fred_last_two("DCOILWTICO")
+    brent_dt, brent_last, brent_prev = fred_last_two("DCOILBRENTEU")
+    iron_dt, iron_last, iron_prev = fred_last_two("PIORECRUSDM")
 
     # Ouro: a série do FRED usada anteriormente retornava 404; usamos Stooq (XAUUSD) como proxy.
     ouro_q = pick(["xauusd"])
 
-    usd_dt, usd_last, usd_prev = _fred_series_last_two("DTWEXBGS")  # broad USD index (proxy)
+    usd_dt, usd_last, usd_prev = fred_last_two("DTWEXBGS")  # broad USD index (proxy)
 
     # Volatilidade implícita do S&P 500 (CBOE VIX, via FRED).
-    vix_dt, vix_last, vix_prev = _fred_series_last_two("VIXCLS")
+    vix_dt, vix_last, vix_prev = fred_last_two("VIXCLS")
 
     # Bolsas dos EUA à vista. São usadas no painel principal por terem uma
     # atualização mais estável que os futuros do Stooq.
-    sp500_dt, sp500_last, sp500_prev = _fred_series_last_two("SP500")
-    nasdaq_dt, nasdaq_last, nasdaq_prev = _fred_series_last_two("NASDAQCOM")
+    sp500_dt, sp500_last, sp500_prev = fred_last_two("SP500")
+    nasdaq_dt, nasdaq_last, nasdaq_prev = fred_last_two("NASDAQCOM")
 
-    dgs2_dt, dgs2_last, dgs2_prev = _fred_series_last_two("DGS2")
-    dgs5_dt, dgs5_last, dgs5_prev = _fred_series_last_two("DGS5")
-    dgs10_dt, dgs10_last, dgs10_prev = _fred_series_last_two("DGS10")
-    dgs30_dt, dgs30_last, dgs30_prev = _fred_series_last_two("DGS30")
+    dgs2_dt, dgs2_last, dgs2_prev = fred_last_two("DGS2")
+    dgs5_dt, dgs5_last, dgs5_prev = fred_last_two("DGS5")
+    dgs10_dt, dgs10_last, dgs10_prev = fred_last_two("DGS10")
+    dgs30_dt, dgs30_last, dgs30_prev = fred_last_two("DGS30")
 
     def pct(last: Optional[float], prev: Optional[float]) -> Optional[float]:
         if last is None or prev is None:
@@ -419,6 +474,42 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     else:
         df_old = pd.DataFrame()
 
+    # Mantém uma janela histórica real para os gráficos. Antes, várias séries
+    # do FRED só acrescentavam o último ponto, deixando o painel sem trajetória.
+    fred_specs = [
+        ("DCOILWTICO", "wti_usd", "wti_var_pct", "pct", "wti_data_ref"),
+        ("DCOILBRENTEU", "brent_usd", "brent_var_pct", "pct", "brent_data_ref"),
+        ("PIORECRUSDM", "minerio_ferro_usd", "minerio_ferro_var_pct", "pct", "minerio_ferro_data_ref"),
+        ("DTWEXBGS", "usd_index_nivel", "usd_index_var_pct", "pct", "usd_index_data_ref"),
+        ("VIXCLS", "vix_nivel", "vix_var_pct", "pct", "vix_data_ref"),
+        ("SP500", "sp500_nivel", "sp500_var_pct", "pct", "sp500_data_ref"),
+        ("NASDAQCOM", "nasdaq_nivel", "nasdaq_var_pct", "pct", "nasdaq_data_ref"),
+        ("DGS2", "ust_2y", "ust_2y_var_pp", "diff", "ust_2y_data_ref"),
+        ("DGS5", "ust_5y", "ust_5y_var_pp", "diff", "ust_5y_data_ref"),
+        ("DGS10", "ust_10y", "ust_10y_var_pp", "diff", "ust_10y_data_ref"),
+        ("DGS30", "ust_30y", "ust_30y_var_pp", "diff", "ust_30y_data_ref"),
+    ]
+    fred_parts: list[pd.DataFrame] = []
+    for sid, value_col, change_col, change_kind, ref_col in fred_specs:
+        history = fred_histories.get(sid, pd.DataFrame())
+        if history is None or history.empty:
+            continue
+        part = history[["data", "valor"]].copy().sort_values("data")
+        part[value_col] = pd.to_numeric(part.pop("valor"), errors="coerce")
+        part[change_col] = (
+            part[value_col].pct_change(fill_method=None) * 100.0
+            if change_kind == "pct"
+            else part[value_col].diff()
+        )
+        part[ref_col] = part["data"]
+        fred_parts.append(part)
+
+    if fred_parts:
+        fred_overlay = fred_parts[0]
+        for part in fred_parts[1:]:
+            fred_overlay = fred_overlay.merge(part, on="data", how="outer")
+        df_old = _overlay_market_history(df_old, fred_overlay)
+
     # Backfill do OURO (XAUUSD): atualizamos a janela curta em toda execução.
     # Antes, isso só acontecia quando o arquivo inteiro tinha menos de dez datas;
     # por isso a série podia congelar silenciosamente enquanto os outros ativos
@@ -458,7 +549,15 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
 
     df_new = df_new.drop(columns=[c for c in drop_cols if c in df_new.columns], errors="ignore")
 
-    df_all = pd.concat([df_old, df_new], ignore_index=True)
+    # Evita colunas integralmente vazias em cada bloco antes da união. Além de
+    # manter o arquivo mais limpo, isso impede o aviso de inferência de tipos do
+    # pandas quando uma fonte está temporariamente indisponível.
+    partes = [
+        frame.dropna(axis=1, how="all")
+        for frame in (df_old, df_new)
+        if frame is not None and not frame.empty
+    ]
+    df_all = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=["data"])
     df_all = df_all.dropna(subset=["data"])
     df_all = df_all.sort_values("data")
     df_all = df_all.drop_duplicates(subset=["data"], keep="last")

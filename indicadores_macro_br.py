@@ -5116,34 +5116,34 @@ def _injetar_estilo_graficos_globais() -> None:
         """
         <style>
         div[data-testid="stVegaLiteChart"] {
-            background: linear-gradient(135deg, #071D26, #0F2A36);
-            border: 1px solid rgba(148, 163, 184, 0.30);
-            border-radius: 16px;
-            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.30);
-            padding: 12px 14px 6px 14px;
+            background: linear-gradient(155deg, rgba(18,29,48,.88), rgba(10,16,29,.94));
+            border: 1px solid rgba(149, 167, 196, 0.16);
+            border-radius: 18px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 12px 34px rgba(0,0,0,.12);
+            padding: 14px 16px 8px 16px;
             box-sizing: border-box;
             overflow: hidden;
         }
         div[data-testid="stVegaLiteChart"]:hover {
-            border-color: rgba(196, 221, 40, 0.50);
+            border-color: rgba(124, 156, 255, 0.38);
         }
         .ion-world-table {
-            background: linear-gradient(135deg, #071D26, #0F2A36);
-            border: 1px solid rgba(148, 163, 184, 0.30);
-            border-radius: 16px;
+            background: rgba(13, 20, 34, 0.72);
+            border: 1px solid rgba(149, 167, 196, 0.16);
+            border-radius: 18px;
             overflow: hidden;
             margin-top: 0.4rem;
         }
         .ion-world-table table { width: 100%; border-collapse: collapse; }
         .ion-world-table th {
-            color: #D0D8D0 !important;
-            background: rgba(15, 42, 54, 0.94) !important;
+            color: #9aa8bc !important;
+            background: rgba(7, 11, 20, 0.65) !important;
             font-weight: 600;
         }
-        .ion-world-table td { color: #9CA3AF !important; }
+        .ion-world-table td { color: #9aa8bc !important; }
         .ion-world-table th, .ion-world-table td {
             padding: 9px 12px;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+            border-bottom: 1px solid rgba(149, 167, 196, 0.10);
             text-align: left;
         }
         </style>
@@ -5158,27 +5158,27 @@ def _configurar_grafico_ion(chart):
         .configure_title(
             anchor="start",
             color="#F9FAFB",
-            font="Segoe UI",
+            font="Inter",
             fontSize=16,
             fontWeight=600,
             offset=14,
         )
         .configure_axis(
-            domainColor="#334155",
-            gridColor="rgba(148, 163, 184, 0.15)",
-            labelColor="#9CA3AF",
-            labelFont="Segoe UI",
+            domainColor="#28354a",
+            gridColor="rgba(149, 167, 196, 0.12)",
+            labelColor="#9aa8bc",
+            labelFont="Inter",
             labelFontSize=11,
-            tickColor="#334155",
-            titleColor="#D0D8D0",
-            titleFont="Segoe UI",
+            tickColor="#28354a",
+            titleColor="#9aa8bc",
+            titleFont="Inter",
             titleFontSize=11,
             titleFontWeight=400,
             titlePadding=10,
         )
         .configure_legend(
-            labelColor="#D0D8D0",
-            labelFont="Segoe UI",
+            labelColor="#9aa8bc",
+            labelFont="Inter",
             labelFontSize=11,
             padding=0,
         )
@@ -5229,10 +5229,10 @@ def render_bloco_mundo_painel() -> None:
     _injetar_estilo_graficos_globais()
     df = carregar_mercados_globais_csv()
 
-    st.markdown("### Pulso dos mercados globais")
+    st.markdown("### Leitura dos mercados globais")
     st.caption(
-        "Bolsas, volatilidade, dólar, juros e commodities. Cada card usa o último "
-        "dado disponível do ativo, pois os horários de fechamento são diferentes."
+        "Primeiro, a conclusão. Depois, os indicadores que sustentam a leitura — "
+        "sempre com a data real de cada mercado."
     )
     if df.empty:
         st.info("Ainda não há dados globais no cache local. Rode o atualizador do projeto.")
@@ -5249,17 +5249,6 @@ def render_bloco_mundo_painel() -> None:
         "minerio": ultimo_registro_disponivel(df, "minerio_ferro_usd"),
     }
 
-    ouro_ref = _data_referencia_linha(linhas["ouro"], "ouro_data_ref")
-    ouro_fresco = bool(
-        ouro_ref is not None
-        and (pd.Timestamp.now().normalize() - ouro_ref.normalize()).days <= 7
-    )
-    ouro_subtext = (
-        "Preço por onça troy"
-        if ouro_fresco
-        else "Cotação suspensa: fonte sem atualização recente"
-    )
-
     ust10 = linhas["ust10"]
     inclinacao = None
     if ust10 is not None:
@@ -5272,12 +5261,102 @@ def render_bloco_mundo_painel() -> None:
         if inclinacao is not None
         else "Inclinação 10a–2a indisponível"
     )
-    inclinacao_delta = None
-    if ust10 is not None:
-        var10 = _valor_linha(ust10, "ust_10y_var_pp")
-        var2 = _valor_linha(ust10, "ust_2y_var_pp")
-        if var10 is not None and var2 is not None:
-            inclinacao_delta = var10 - var2
+    def _fmt_market_pct(value: Optional[float], digits: int = 2) -> str:
+        if value is None or pd.isna(value):
+            return "—"
+        return f"{float(value):+.{digits}f}%".replace(".", ",")
+
+    def _fmt_market_number(value: Optional[float], digits: int = 2) -> str:
+        if value is None or pd.isna(value):
+            return "—"
+        return f"{float(value):,.{digits}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+    def _story_card(kicker: str, title: str, value: str, body: str, reference: str, tone: str) -> str:
+        return (
+            f'<article class="market-story-card tone-{html.escape(tone)}">'
+            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
+            f'<small>{html.escape(reference)}</small></div>'
+            f'<h4>{html.escape(title)}</h4>'
+            f'<div class="market-story-value">{html.escape(value)}</div>'
+            f'<p>{html.escape(body)}</p></article>'
+        )
+
+    sp_var = _valor_linha(linhas["sp"], "sp500_var_pct")
+    vix_level = _valor_linha(linhas["vix"], "vix_nivel")
+    if sp_var is not None and vix_level is not None and sp_var >= 0 and vix_level < 20:
+        risk_title, risk_tone = "Apetite por risco firme", "positive"
+        risk_body = "Bolsa em alta e volatilidade baixa indicam menor demanda por proteção no mercado americano."
+    elif vix_level is not None and vix_level >= 25:
+        risk_title, risk_tone = "Aversão a risco elevada", "negative"
+        risk_body = "Volatilidade alta exige mais cautela com ativos de risco e mercados emergentes."
+    else:
+        risk_title, risk_tone = "Apetite por risco misto", "warning"
+        risk_body = "Bolsa e volatilidade não apontam na mesma direção; o ambiente pede leitura mais seletiva."
+
+    y10 = _valor_linha(ust10, "ust_10y")
+    y10_var = _valor_linha(ust10, "ust_10y_var_pp")
+    y10_bp = y10_var * 100.0 if y10_var is not None else None
+    if y10_bp is not None and y10_bp > 0:
+        rates_title, rates_tone = "Juros longos pressionam", "warning"
+        rates_body = "Treasuries em alta apertam as condições financeiras e elevam a taxa de desconto dos ativos."
+    elif y10_bp is not None and y10_bp < 0:
+        rates_title, rates_tone = "Juros longos aliviam", "positive"
+        rates_body = "A queda dos Treasuries reduz a pressão sobre a taxa de desconto e favorece ativos de risco."
+    else:
+        rates_title, rates_tone = "Juros longos estáveis", "neutral"
+        rates_body = "A curva americana mostra pouca mudança no fechamento mais recente."
+
+    wti_level = _valor_linha(linhas["wti"], "wti_usd")
+    wti_var = _valor_linha(linhas["wti"], "wti_var_pct")
+    iron_var = _valor_linha(linhas["minerio"], "minerio_ferro_var_pct")
+    if wti_var is not None and iron_var is not None and wti_var < 0 and iron_var < 0:
+        commodity_title, commodity_tone = "Commodities perdem força", "warning"
+        commodity_body = "Petróleo e minério mais fracos aliviam parte da inflação global, mas moderam o impulso externo ao Brasil."
+    else:
+        commodity_title, commodity_tone = "Commodities em quadro misto", "neutral"
+        commodity_body = "Petróleo e minério carregam sinais diferentes para inflação, exportações e termos de troca."
+
+    stories = [
+        _story_card(
+            "RISCO GLOBAL", risk_title,
+            f"S&P {_fmt_market_pct(sp_var)} · VIX {_fmt_market_number(vix_level, 1)}",
+            risk_body, _badge_linha(linhas["sp"], "sp500_data_ref"), risk_tone,
+        ),
+        _story_card(
+            "JUROS EUA", rates_title,
+            f"10 anos {_fmt_market_number(y10, 2)}% · {_fmt_market_number(y10_bp, 0)} p.b.",
+            rates_body, _badge_linha(ust10, "ust_10y_data_ref"), rates_tone,
+        ),
+        _story_card(
+            "COMMODITIES", commodity_title,
+            f"WTI US$ {_fmt_market_number(wti_level, 2)} · minério {_fmt_market_pct(iron_var, 1)}",
+            commodity_body, _badge_linha(linhas["wti"], "wti_data_ref"), commodity_tone,
+        ),
+    ]
+    st.markdown('<div class="market-story-grid">' + "".join(stories) + "</div>", unsafe_allow_html=True)
+
+    core_refs = [
+        _data_referencia_linha(linhas[key], ref_col)
+        for key, ref_col in [
+            ("sp", "sp500_data_ref"), ("vix", "vix_data_ref"),
+            ("dolar", "usd_index_data_ref"), ("ust10", "ust_10y_data_ref"),
+            ("wti", "wti_data_ref"),
+        ]
+    ]
+    core_refs = [ref for ref in core_refs if ref is not None]
+    core_ref_text = max(core_refs).strftime("%d/%m/%Y") if core_refs else "sem data"
+    iron_ref = _data_referencia_linha(linhas["minerio"], "minerio_ferro_data_ref")
+    iron_ref_text = iron_ref.strftime("%m/%Y") if iron_ref is not None else "sem data"
+    st.markdown(
+        '<div class="market-coverage">'
+        f'<span class="ok">Diários verificados até {html.escape(core_ref_text)}</span>'
+        f'<span>Minério: série mensal de {html.escape(iron_ref_text)}</span>'
+        '<span class="attention">Ouro e bolsas regionais suspensos sem fonte recente</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### Indicadores principais")
 
     cards = [
         dict(
@@ -5290,17 +5369,6 @@ def render_bloco_mundo_painel() -> None:
             icon_html=ICON_CHART,
             subtext="Variação versus o fechamento anterior",
             info_text="Índice S&P 500 à vista. O número grande é o fechamento e a seta mostra a variação diária.",
-        ),
-        dict(
-            label="Nasdaq Composite",
-            value=_valor_linha(linhas["nasdaq"], "nasdaq_nivel"),
-            delta=_valor_linha(linhas["nasdaq"], "nasdaq_var_pct"),
-            fmt_value="{:,.0f}",
-            delta_is_pct=True,
-            badge=_badge_linha(linhas["nasdaq"], "nasdaq_data_ref"),
-            icon_html=ICON_CHART,
-            subtext="Variação versus o fechamento anterior",
-            info_text="Índice Nasdaq Composite à vista. O número grande é o fechamento e a seta mostra a variação diária.",
         ),
         dict(
             label="VIX – volatilidade",
@@ -5340,18 +5408,6 @@ def render_bloco_mundo_painel() -> None:
             info_text="Rendimento do Treasury americano de 10 anos. A seta mostra a mudança em pontos percentuais no dia.",
         ),
         dict(
-            label="Inclinação 10a–2a",
-            value=inclinacao,
-            delta=inclinacao_delta,
-            fmt_value="{:.2f}",
-            value_suffix=" p.p.",
-            delta_is_pp=True,
-            badge=_badge_linha(ust10, "ust_10y_data_ref"),
-            icon_html=ICON_CHART,
-            subtext="Treasury de 10 anos menos o de 2 anos",
-            info_text="Diferença entre os rendimentos dos Treasuries de 10 e 2 anos. A seta mostra a mudança diária da inclinação.",
-        ),
-        dict(
             label="Petróleo WTI",
             value=_valor_linha(linhas["wti"], "wti_usd"),
             delta=_valor_linha(linhas["wti"], "wti_var_pct"),
@@ -5362,21 +5418,6 @@ def render_bloco_mundo_painel() -> None:
             icon_html=ICON_DOLLAR,
             subtext="Preço por barril",
             info_text="Preço spot do petróleo WTI em dólares por barril, via FRED.",
-        ),
-        dict(
-            label="Ouro",
-            value=_valor_linha(linhas["ouro"], "ouro_usd") if ouro_fresco else None,
-            delta=_valor_linha(linhas["ouro"], "ouro_var_pct") if ouro_fresco else None,
-            fmt_value="{:,.0f}",
-            value_prefix="US$ ",
-            delta_is_pct=True,
-            badge=_badge_linha(linhas["ouro"], "ouro_data_ref"),
-            icon_html=ICON_DOLLAR,
-            subtext=ouro_subtext,
-            info_text=(
-                "Cotação internacional do ouro em dólares por onça troy. "
-                "O card é suspenso automaticamente quando a fonte fica mais de sete dias sem nova observação."
-            ),
         ),
         dict(
             label="Minério de ferro",
@@ -5393,25 +5434,25 @@ def render_bloco_mundo_painel() -> None:
         ),
     ]
 
-    for inicio in (0, 3, 6):
+    for inicio in (0, 3):
         colunas = st.columns(3, gap="medium")
         for coluna, card in zip(colunas, cards[inicio : inicio + 3]):
             with coluna:
                 metric_card(**card)
 
     st.caption(
-        "Fontes do cache: Federal Reserve/FRED para bolsas dos EUA, VIX, dólar, "
-        "commodities e Treasuries; Stooq para mercados regionais, câmbio e ouro."
+        "Fontes: Federal Reserve/FRED para bolsas dos EUA, VIX, dólar, petróleo, "
+        "minério de ferro e Treasuries. Indicadores sem observação recente não entram na leitura."
     )
 
 
 def render_bloco_mundo_historico() -> None:
-    """Históricos globais e mapa de desempenho por região."""
+    """Tendências globais com séries comparáveis e referências recentes."""
 
     _injetar_estilo_graficos_globais()
     df = carregar_mercados_globais_csv()
-    st.markdown("### Histórico e mapa regional")
-    st.caption("Leitura complementar do último ano, sempre a partir do cache local.")
+    st.markdown("### Tendências globais")
+    st.caption("Trajetórias que ajudam a separar um movimento diário de uma mudança persistente de cenário.")
     if df.empty:
         st.info("Ainda não há histórico global disponível.")
         return
@@ -5429,17 +5470,31 @@ def render_bloco_mundo_historico() -> None:
         ).dropna(subset=["valor"])
         tesouro_long["Prazo"] = tesouro_long["serie"].map(cols_treasury)
 
-    # Commodities em base 100 para comparar trajetórias com unidades diferentes.
-    partes_commodities = []
-    for coluna, nome in [("wti_usd", "WTI"), ("brent_usd", "Brent"), ("ouro_usd", "Ouro")]:
+    # Commodities em base 100, todas com a mesma data-base. Ouro fica fora
+    # enquanto a fonte não voltar a oferecer observações recentes.
+    commodity_sources: dict[str, tuple[str, pd.DataFrame]] = {}
+    for coluna, nome in [
+        ("wti_usd", "WTI"),
+        ("brent_usd", "Brent"),
+        ("minerio_ferro_usd", "Minério de ferro"),
+    ]:
         if coluna not in janela.columns:
             continue
-        parte = janela[["data", coluna]].dropna().copy()
-        if parte.empty or float(parte.iloc[0][coluna]) == 0:
-            continue
-        parte["Índice"] = parte[coluna] / float(parte.iloc[0][coluna]) * 100.0
-        parte["Ativo"] = nome
-        partes_commodities.append(parte[["data", "Índice", "Ativo"]])
+        parte = janela[["data", coluna]].dropna().sort_values("data").copy()
+        if not parte.empty:
+            commodity_sources[coluna] = (nome, parte)
+
+    partes_commodities = []
+    commodity_base_ref = None
+    if commodity_sources:
+        commodity_base_ref = max(parte["data"].min() for _, parte in commodity_sources.values())
+        for coluna, (nome, parte) in commodity_sources.items():
+            parte = parte[parte["data"] >= commodity_base_ref].copy()
+            if parte.empty or float(parte.iloc[0][coluna]) == 0:
+                continue
+            parte["Índice"] = parte[coluna] / float(parte.iloc[0][coluna]) * 100.0
+            parte["Ativo"] = nome
+            partes_commodities.append(parte[["data", "Índice", "Ativo"]])
     commodities_long = (
         pd.concat(partes_commodities, ignore_index=True)
         if partes_commodities
@@ -5461,7 +5516,7 @@ def render_bloco_mundo_historico() -> None:
                         "Prazo:N",
                         title=None,
                         sort=["2 anos", "10 anos", "30 anos"],
-                        scale=alt.Scale(range=["#D0D8D0", "#C4DD28", "#FF7A8A"]),
+                        scale=alt.Scale(range=["#66E3D4", "#8FA5FF", "#F6C76B"]),
                         legend=alt.Legend(orient="top", direction="horizontal", columns=3),
                     ),
                     tooltip=[
@@ -5470,7 +5525,7 @@ def render_bloco_mundo_historico() -> None:
                         alt.Tooltip("valor:Q", title="Yield", format=".2f"),
                     ],
                 )
-                .properties(title="Curva de juros dos EUA", height=280, background="transparent")
+                .properties(title="Juros dos EUA por prazo", height=280, background="transparent")
             )
             st.altair_chart(_configurar_grafico_ion(chart_t), use_container_width=True, theme=None)
 
@@ -5487,8 +5542,8 @@ def render_bloco_mundo_historico() -> None:
                     color=alt.Color(
                         "Ativo:N",
                         title=None,
-                        sort=["WTI", "Brent", "Ouro"],
-                        scale=alt.Scale(range=["#D0D8D0", "#FF7A8A", "#C4DD28"]),
+                        sort=["WTI", "Brent", "Minério de ferro"],
+                        scale=alt.Scale(range=["#8FA5FF", "#66E3D4", "#F6C76B"]),
                         legend=alt.Legend(orient="top", direction="horizontal", columns=3),
                     ),
                     tooltip=[
@@ -5497,11 +5552,18 @@ def render_bloco_mundo_historico() -> None:
                         alt.Tooltip("Índice:Q", title="Índice", format=".1f"),
                     ],
                 )
-                .properties(title="Commodities — desempenho relativo", height=280, background="transparent")
+                .properties(
+                    title=(
+                        "Commodities — base comum em "
+                        + (commodity_base_ref.strftime("%d/%m/%Y") if commodity_base_ref is not None else "100")
+                    ),
+                    height=280,
+                    background="transparent",
+                )
             )
             st.altair_chart(_configurar_grafico_ion(chart_c), use_container_width=True, theme=None)
 
-    st.markdown("#### Último fechamento por região")
+    st.markdown("#### Fechamentos com fonte recente")
     ativos = [
         ("EUA", "S&P 500", "sp500_nivel", "sp500_var_pct", "sp500_data_ref"),
         ("EUA", "Nasdaq Composite", "nasdaq_nivel", "nasdaq_var_pct", "nasdaq_data_ref"),
@@ -5517,6 +5579,8 @@ def render_bloco_mundo_historico() -> None:
         ("Ásia", "Taiex", "taiex_nivel", "taiex_var_pct", "taiex_data_ref"),
     ]
     linhas_tabela = []
+    linhas_suspensas = []
+    today = pd.Timestamp.now().normalize()
 
     def _fmt_numero_tabela(valor: Optional[float], *, sinal: bool = False) -> str:
         if valor is None:
@@ -5532,12 +5596,11 @@ def render_bloco_mundo_historico() -> None:
         variacao = _valor_linha(linha, var_col)
         data_ref = _data_referencia_linha(linha, data_ref_col)
         dias_defasagem = (
-            max(0, int((data_max.normalize() - data_ref.normalize()).days))
+            max(0, int((today - data_ref.normalize()).days))
             if data_ref is not None
             else None
         )
-        linhas_tabela.append(
-            {
+        row = {
                 "Região": regiao,
                 "Ativo": ativo,
                 "Nível": _fmt_numero_tabela(nivel),
@@ -5549,7 +5612,10 @@ def render_bloco_mundo_historico() -> None:
                     else "—"
                 ),
             }
-        )
+        if dias_defasagem is not None and dias_defasagem <= 7:
+            linhas_tabela.append(row)
+        else:
+            linhas_suspensas.append(row)
     if linhas_tabela:
         tabela = pd.DataFrame(linhas_tabela)
         st.markdown(
@@ -5557,7 +5623,22 @@ def render_bloco_mundo_historico() -> None:
             unsafe_allow_html=True,
         )
     else:
-        st.info("Fechamentos regionais indisponíveis no cache atual.")
+        st.info("Nenhum fechamento diário possui referência recente no cache atual.")
+
+    if linhas_suspensas:
+        stale_refs = [
+            pd.to_datetime(row["Referência"], dayfirst=True, errors="coerce")
+            for row in linhas_suspensas
+        ]
+        stale_refs = [ref for ref in stale_refs if not pd.isna(ref)]
+        stale_ref_text = max(stale_refs).strftime("%d/%m/%Y") if stale_refs else "sem data"
+        st.markdown(
+            '<div class="market-data-note">'
+            f'{len(linhas_suspensas)} mercados regionais foram ocultados porque a fonte não atualiza '
+            f'desde {html.escape(stale_ref_text)}. Eles permanecem fora da leitura executiva até a normalização.'
+            '</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def render_bloco1_observatorio_mercado(
