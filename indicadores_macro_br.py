@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 import math
-import streamlit_shadcn_ui as ui
 import altair as alt
 import requests
 import pandas as pd
@@ -28,6 +27,7 @@ import json
 
 from config import (
     ALLOW_NETWORK,
+    DATA_STATUS_JSON,
     DATA_NOTICIAS_IMG_DIR,
     AGENDA_RELEASES_CSV,
     AGENDA_RELEASES_STATUS_JSON,
@@ -3627,6 +3627,61 @@ def montar_tabela_di_futuro() -> pd.DataFrame:
     """
     linhas: List[Dict[str, str]] = []
 
+    # Em produção, a curva vem exclusivamente do histórico aprovado pelo job.
+    # Isso evita que a abertura do site dependa da disponibilidade da API B3.
+    if not ALLOW_NETWORK:
+        try:
+            history = carregar_historico_di_futuro().copy()
+            if history.empty:
+                raise ValueError("Histórico DI vazio.")
+            history["data"] = pd.to_datetime(history["data"], errors="coerce")
+            history["vencimento"] = pd.to_datetime(history["vencimento"], errors="coerce")
+            history["taxa"] = pd.to_numeric(history["taxa"], errors="coerce")
+            history = history.dropna(subset=["data", "ticker", "taxa"])
+            available_dates = sorted(history["data"].dropna().unique())
+            if not available_dates:
+                raise ValueError("Histórico DI sem datas válidas.")
+
+            latest_date = available_dates[-1]
+            current = history[history["data"] == latest_date].copy()
+            previous = pd.DataFrame(columns=["ticker", "taxa_anterior"])
+            if len(available_dates) > 1:
+                previous = history[history["data"] == available_dates[-2]][["ticker", "taxa"]].rename(
+                    columns={"taxa": "taxa_anterior"}
+                )
+            current = current.merge(previous, on="ticker", how="left")
+            current["variacao_bps"] = (current["taxa"] - current["taxa_anterior"]) * 100
+            current = current.sort_values("vencimento", na_position="last")
+
+            for _, row in current.iterrows():
+                maturity = row.get("vencimento")
+                previous_rate = row.get("taxa_anterior")
+                variation = row.get("variacao_bps")
+                linhas.append(
+                    {
+                        "Contrato": str(row.get("ticker") or "—"),
+                        "Vencimento": maturity.strftime("%d/%m/%Y") if pd.notna(maturity) else "—",
+                        "Taxa (%)": f"{float(row['taxa']):.3f}%",
+                        "Taxa dia ant. (%)": (
+                            f"{float(previous_rate):.3f}%" if pd.notna(previous_rate) else "—"
+                        ),
+                        "Variação (bps)": f"{float(variation):+.1f}" if pd.notna(variation) else "—",
+                    }
+                )
+            return pd.DataFrame(linhas)
+        except Exception:
+            return pd.DataFrame(
+                [
+                    {
+                        "Contrato": "DI1 — curva",
+                        "Vencimento": "—",
+                        "Taxa (%)": "—",
+                        "Taxa dia ant. (%)": "—",
+                        "Variação (bps)": "—",
+                    }
+                ]
+            )
+
     try:
         url = "https://cotacao.b3.com.br/mds/api/v1/DerivativeQuotation/DI1"
         resp = _get_with_retry(url, timeout=30)
@@ -5622,7 +5677,7 @@ def render_bloco_mundo_historico() -> None:
                 )
                 .properties(title="Juros dos EUA por prazo", height=280, background="transparent")
             )
-            st.altair_chart(_configurar_grafico_ion(chart_t), use_container_width=True, theme=None)
+            st.altair_chart(_configurar_grafico_ion(chart_t), width="stretch", theme=None)
 
     with col2:
         if commodities_long.empty:
@@ -5660,7 +5715,7 @@ def render_bloco_mundo_historico() -> None:
                     background="transparent",
                 )
             )
-            st.altair_chart(_configurar_grafico_ion(chart_c), use_container_width=True, theme=None)
+            st.altair_chart(_configurar_grafico_ion(chart_c), width="stretch", theme=None)
 
     st.markdown("#### Fechamentos com fonte recente")
     ativos = [
@@ -7646,7 +7701,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     )
                     .properties(title="PIB real — variação trimestral", height=270, background="transparent")
                 )
-                st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+                st.altair_chart(_configurar_grafico_ion(chart), width="stretch", theme=None)
         with col_sector:
             if sector_parts:
                 momentum = pd.concat(sector_parts, ignore_index=True)
@@ -7672,11 +7727,11 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                     )
                     .properties(title="Momentum dos setores", height=270, background="transparent")
                 )
-                st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+                st.altair_chart(_configurar_grafico_ion(chart), width="stretch", theme=None)
 
     if technical_rows:
         with st.expander("Abrir painel técnico e fontes", expanded=False):
-            st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(technical_rows), width="stretch", hide_index=True)
             st.caption(
                 "PIB, PIM, PMS, PMC e PNAD: IBGE. IBC-Br: Banco Central. "
                 "Confiança e capacidade: FGV IBRE. Emprego formal: Novo Caged via Ipeadata."
@@ -7923,7 +7978,7 @@ def _render_bloco_credito_condicoes_legacy():
                 padding=0,
             )
         )
-        st.altair_chart(chart, use_container_width=True, theme=None)
+        st.altair_chart(chart, width="stretch", theme=None)
 
     st.markdown("#### Evolução nos últimos cinco anos")
     col1, col2 = st.columns(2, gap="large")
@@ -8256,7 +8311,7 @@ def render_bloco_credito_condicoes():
             )
             .properties(title=title, height=270, background="transparent")
         )
-        st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+        st.altair_chart(_configurar_grafico_ion(chart), width="stretch", theme=None)
 
     stock_history = build_history(["saldo_pf", "saldo_pj"], ["Famílias", "Empresas"], "yoy")
     flow_history = build_history(["concessoes_pf", "concessoes_pj"], ["Famílias", "Empresas"], "flow_yoy")
@@ -8277,7 +8332,7 @@ def render_bloco_credito_condicoes():
 
     if technical_rows:
         with st.expander("Abrir painel técnico e fontes", expanded=False):
-            st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(technical_rows), width="stretch", hide_index=True)
             st.caption(
                 "Fonte: Banco Central do Brasil — Sistema Gerenciador de Séries Temporais (SGS). "
                 "As concessões são suavizadas por média móvel de três meses apenas nos gráficos; os cards mostram o dado oficial do mês."
@@ -8351,7 +8406,7 @@ def _render_bloco_expectativas_focus_legacy(
             "Consenso de todas as instituições participantes. "
             f"Dados de {data_mediana_txt}" + (f" · defasagem de {def_med} dias." if def_med is not None else ".")
         )
-        st.dataframe(df_focus.set_index("Indicador"), use_container_width=True)
+        st.dataframe(df_focus.set_index("Indicador"), width="stretch")
 
     with top5_tab:
         st.markdown("**Focus – Instituições mais assertivas**")
@@ -8359,7 +8414,7 @@ def _render_bloco_expectativas_focus_legacy(
             "Mediana das cinco instituições com melhor desempenho histórico. "
             f"Dados de {data_top5_txt}" + (f" · defasagem de {def_top5} dias." if def_top5 is not None else ".")
         )
-        st.dataframe(df_focus_top5.set_index("Indicador"), use_container_width=True)
+        st.dataframe(df_focus_top5.set_index("Indicador"), width="stretch")
 
     with mensal_tab:
         st.markdown("**Expectativas para o próximo mês**")
@@ -8369,7 +8424,7 @@ def _render_bloco_expectativas_focus_legacy(
         if df_focus_mensal_prox.empty:
             st.info("Ainda não há expectativas mensais disponíveis para o próximo mês.")
         else:
-            st.dataframe(df_focus_mensal_prox.set_index("Indicador"), use_container_width=True)
+            st.dataframe(df_focus_mensal_prox.set_index("Indicador"), width="stretch")
 
 
 def render_bloco_expectativas_focus(
@@ -8684,7 +8739,7 @@ def render_bloco_expectativas_focus(
             )
             .properties(title=title, height=270, background="transparent")
         )
-        st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+        st.altair_chart(_configurar_grafico_ion(chart), width="stretch", theme=None)
 
     st.markdown("#### Revisões nos últimos seis meses")
     col_ipca, col_selic = st.columns(2, gap="large")
@@ -8747,7 +8802,7 @@ def render_bloco_expectativas_focus(
         )
 
     with st.expander("Abrir comparação técnica e metodologia", expanded=False):
-        st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(technical_rows), width="stretch", hide_index=True)
         st.caption(
             "Fonte: Banco Central do Brasil — Sistema Expectativas de Mercado. "
             "A revisão compara o último boletim disponível com a observação de até quatro semanas antes. "
@@ -9337,6 +9392,24 @@ def render_app_header() -> None:
         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
     ]
     data_extenso = f"{hoje.day} de {meses[hoje.month - 1]} de {hoje.year}"
+    status_class = "unknown"
+    status_label = "Base aguardando auditoria"
+    try:
+        payload = json.loads(DATA_STATUS_JSON.read_text(encoding="utf-8"))
+        status = str(payload.get("status") or "").strip().lower()
+        generated = pd.Timestamp(payload.get("gerado_em"))
+        checked_at = generated.strftime("%d/%m às %H:%M")
+        if status == "ok":
+            status_class = "ok"
+            status_label = f"Bases verificadas em {checked_at}"
+        elif status == "atencao":
+            status_class = "attention"
+            status_label = f"Bases verificadas com ressalvas em {checked_at}"
+        else:
+            status_class = "error"
+            status_label = "Atualização em verificação"
+    except Exception:
+        pass
     st.markdown(
         f"""
         <header class="app-topbar">
@@ -9348,8 +9421,8 @@ def render_app_header() -> None:
             </div>
           </div>
           <div class="topbar-meta">
-            <span class="live-dot"></span>
-            <span>Base local monitorada</span>
+            <span class="live-dot {status_class}"></span>
+            <span>{html.escape(status_label)}</span>
             <span class="meta-divider"></span>
             <span>{data_extenso}</span>
           </div>
@@ -9795,7 +9868,7 @@ def _render_full_agenda_legacy() -> None:
         return "Regular"
 
     out["Impacto potencial"] = out["Evento"].apply(_impact)
-    st.dataframe(out, hide_index=True, use_container_width=True, height=560)
+    st.dataframe(out, hide_index=True, width="stretch", height=560)
     st.caption("Impacto potencial é uma classificação editorial; não representa previsão de movimento de mercado.")
 
 
@@ -9893,7 +9966,7 @@ def render_full_agenda() -> None:
         st.dataframe(
             full[["Data", "Região", "Evento", "Hora", "Impacto", "Por que importa", "Fonte"]],
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
             height=520,
         )
         st.caption(

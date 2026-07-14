@@ -1,14 +1,11 @@
 # atualiza_dados_pesados.py
 # -*- coding: utf-8 -*-
 
-"""
-Roda 1x/dia (via Agendador de Tarefas) para atualizar:
-- Curvas ANBIMA
-- DI Futuro (B3)
-- Ibovespa (IPEA)
-- Notícias (multi-fonte: Brasil + Global)
+"""Atualiza as bases que alimentam a versão pública do Observatório Macro.
 
-O Streamlit depois só lê os CSVs prontos.
+O site continua offline-first: somente este processo acessa a internet. Depois
+da coleta, ``verificar_dados.py`` valida integridade e atualidade antes da
+publicação dos arquivos em ``data/``.
 """
 
 from datetime import datetime
@@ -41,17 +38,6 @@ from atividade_ibge import (
 from noticias import atualizar_noticias_multifonte_csv
 from mercados_globais import atualizar_mercados_globais_csv
 from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
-from morning_call import (
-    atualizar_morning_call_cache,
-    gerar_relatorio_cobertura_morning_call,
-    gerar_status_morning_call,
-    validar_status_morning_call_ou_erro,
-)
-
-from weekly_call import atualizar_weekly_call_cache
-from itau_bba_cenario_brasil import atualizar_itau_bba_cenario_brasil
-from itau_bba_macro_visao import atualizar_itau_bba_macro_visao
-from itau_bba_resumo_mercado import atualizar_itau_bba_resumo_mercado
 from credito_bcb import atualizar_credito_bcb
 
 
@@ -238,27 +224,27 @@ def main() -> None:
     try:
         print("[15/15] Atualizando notícias (multi-fonte: Brasil + Global)...")
         df_news = atualizar_noticias_multifonte_csv(
-            max_total=200,
+            max_total=120,
             max_items_por_fonte=80,
-            baixar_imagens=True,
-            max_imagens=120,
+            baixar_imagens=False,
+            max_imagens=0,
             baixar_conteudo=True,
-            max_conteudo_items=150,
+            max_conteudo_items=100,
             conteudo_lookback_days=45,
         )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Notícias: {e}")
 
-    # 16) Mercados Globais – snapshot (para Morning Call)
+    # 16) Mercados Globais – histórico usado no painel
     try:
-        print("[16/16] Atualizando Mercados Globais (snapshot para Morning Call)...")
+        print("[16/16] Atualizando Mercados Globais...")
         df_mundo = atualizar_mercados_globais_csv()  # gera data/mundo/mercados_globais.csv
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
 
-    # 16b) Agenda macro – calendário de releases (para Morning Call / dashboard)
+    # 16b) Agenda macro – calendário de releases do painel
     try:
         print("[16b] Atualizando agenda macro (releases BR/EUA/Europa)...")
         csv_path, status_path = atualizar_agenda_releases_csv()
@@ -268,89 +254,6 @@ def main() -> None:
         print(f"    ✔ Agenda ok ({csv_path} | {status_path}).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Agenda: {e}")
-
-    # 17) Morning Call – texto offline (para o Streamlit só ler)
-    try:
-        print("[17/17] Gerando cache do Morning Call (texto offline)...")
-        out_path = atualizar_morning_call_cache()
-        print(f"    ✔ Morning Call ok ({out_path}).")
-    except Exception as e:
-        print(f"    ❌ Erro ao gerar Morning Call: {e}")
-
-    # 17b) Morning Call – relatório de cobertura (auditoria)
-    try:
-        print("[17b] Gerando relatório de cobertura do Morning Call (CSV)...")
-        out_path = gerar_relatorio_cobertura_morning_call()
-        print(f"    ✔ Cobertura Morning Call ok ({out_path}).")
-
-        print("[17c] Gerando status do Morning Call (JSON) + validação automática...")
-        status_path = gerar_status_morning_call()
-        try:
-            validar_status_morning_call_ou_erro(status_path, strict=True)
-            print(f"    ✔ Status Morning Call ok ({status_path}).")
-        except Exception as e:
-            # Não aborta o job: o objetivo é manter as outras rotinas (ex.: Itaú BBA) rodando.
-            print(f"    ⚠️ Morning Call status inválido (continuando): {e}")
-
-        # Log resumido para observabilidade (sem precisar abrir arquivos)
-        try:
-            import json
-
-            payload = json.loads(status_path.read_text(encoding="utf-8"))
-            ok = bool(payload.get("ok"))
-            data_ref = payload.get("data_ref") or "-"
-            miss_req = payload.get("missing_required_count")
-            miss_opt = payload.get("missing_optional_count")
-            print(
-                "    ℹ resumo: "
-                f"ok={ok} | data_ref={data_ref} | missing_required_count={miss_req} | missing_optional_count={miss_opt}"
-            )
-        except Exception:
-            pass
-    except Exception as e:
-        print(f"    ❌ Erro ao gerar/validar Morning Call (cobertura/status): {e}")
-        # Não aborta o job.
-        pass
-
-    # 18) Call Semanal – texto offline (semanal, preferencialmente 2ª feira)
-    try:
-        print("[18/18] Gerando cache do Call Semanal (texto offline; roda na 2ª feira)...")
-        out_path = atualizar_weekly_call_cache(only_if_monday=True)
-        if out_path is None:
-            print("    ℹ Call Semanal: skip (hoje não é 2ª feira).")
-        else:
-            print(f"    ✔ Call Semanal ok ({out_path}).")
-    except Exception as e:
-        print(f"    ❌ Erro ao gerar Call Semanal: {e}")
-
-    # 19) Itaú BBA — Cenário Brasil (PDF + resumo offline)
-    try:
-        print("[19/21] Atualizando Itaú BBA — Cenário Brasil (PDF + resumo)...")
-        out_path = atualizar_itau_bba_cenario_brasil()
-        print(f"    ✔ Itaú BBA Cenário Brasil ok ({out_path}).")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar Itaú BBA Cenário Brasil: {e}")
-
-    # 20) Itaú BBA — Macro Visão (PDF + resumo offline)
-    try:
-        print("[20/21] Atualizando Itaú BBA — Macro Visão (PDF + resumo)...")
-        out_path = atualizar_itau_bba_macro_visao()
-        print(f"    ✔ Itaú BBA Macro Visão ok ({out_path}).")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar Itaú BBA Macro Visão: {e}")
-
-    # 21) Itaú BBA — Resumo de Mercado consolidado (sem rede)
-    try:
-        print("[21/21] Gerando resumo Itaú BBA consolidado (sem rede)...")
-        txt = atualizar_itau_bba_resumo_mercado()
-        if not txt:
-            print("    ℹ Resumo consolidado: sem insumo suficiente.")
-        else:
-            print("    ✔ Resumo consolidado ok.")
-    except Exception as e:
-        print(f"    ❌ Erro ao gerar resumo Itaú BBA consolidado: {e}")
-
-
 
     print("=" * 80)
     print(f"[{datetime.now()}] Fim da atualização.")

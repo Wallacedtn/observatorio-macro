@@ -1,102 +1,72 @@
-# Tesouro Macro Dashboard
+# Observatório Macro
 
-Dashboard Streamlit para indicadores macroeconômicos brasileiros.
+Painel Streamlit para leitura profissional do cenário macroeconômico e apoio às conversas de investimento com clientes.
 
-## Estrutura do Projeto
+## Como o projeto funciona
 
-- `indicadores_macro_br.py`: App principal Streamlit
-- `indicadores_macro_br_v1_ok.py`: Versão backup
-- Módulos de dados: `tesouro_direto.py`, `ipca_ibge.py`, etc.
-- `data/`: CSVs armazenados
-- `tests/`: Testes unitários
-- `benchmarks/`: Scripts de benchmark
+O site é **offline-first**: durante a visita do cliente, ele apenas lê os arquivos aprovados da pasta `data/`. O acesso às fontes externas ocorre em um processo separado de atualização. Isso deixa a navegação mais rápida e evita que uma fonte instável derrube o site.
 
-## Instalação
+Fluxo de publicação:
 
-```bash
-pip install -r requirements.txt
+1. as fontes públicas são consultadas;
+2. `verificar_dados.py` confere presença, integridade, cobertura e defasagem;
+3. se não houver erro crítico, os novos arquivos de `data/` são enviados ao GitHub;
+4. o Streamlit Community Cloud atualiza o site.
+
+## Abrir o site localmente
+
+No terminal do projeto:
+
+```powershell
+.venv\Scripts\streamlit.exe run streamlit_app.py
 ```
 
-Notas:
-- O `requirements.txt` usa versões pinadas (`==`) para deixar o ambiente reprodutível.
-- Se você adicionar/atualizar dependências, prefira manter esse padrão (ex.: `icalendar==6.3.2`).
+O ponto de entrada original, `indicadores_macro_br.py`, continua válido.
 
-## Execução
+## Atualizar e conferir os dados
 
-```bash
-# Atualizar dados
-python atualiza_dados_pesados.py
+No Windows, execute:
 
-# Alternativa (Windows): roda a atualização e faz auto-commit/push se houver mudanças
-atualiza_dados_pesados.bat
-
-# Obs.: o `.bat` é portátil e usa a pasta do próprio arquivo (sem caminho fixo).
-
-# Rodar dashboard
-streamlit run indicadores_macro_br.py
+```powershell
+.\atualiza_dados_pesados.ps1
 ```
 
-## Deploy (Render) — site CSV-only
+O comando atualiza as bases e gera `data/status_painel.json`. Por segurança, ele não envia nada para a internet sem a opção explícita `-Publicar`.
 
-Este projeto é **offline-first** no runtime do Streamlit: em produção, o site deve **ler apenas os CSVs em `data/`**.
+Para auditar os arquivos sem consultar fontes externas:
 
-### Variável de ambiente
-
-- No Render, defina `TESOURO_ALLOW_NETWORK=0` (ou deixe não definido).
-- No job local (Windows Task Scheduler), use `TESOURO_ALLOW_NETWORK=1` para permitir atualizar os CSVs via rede.
-
-### Comandos no Render
-
-Use estes comandos no Web Service:
-
-- **Build command:** `pip install -r requirements.txt`
-- **Start command:** `streamlit run indicadores_macro_br.py --server.address 0.0.0.0 --server.port $PORT`
-
-Opcional: você pode usar o blueprint em `render.yaml`.
-
-### Como os dados chegam no site
-
-O Render **não** roda o job de atualização. Ele apenas faz deploy do que estiver no Git.
-
-Fluxo recomendado:
-
-1. No seu PC (agendado 4x/dia), rode `atualiza_dados_pesados.bat`.
-2. O `.bat` atualiza os CSVs e faz commit/push.
-3. Com **Auto-Deploy** ligado no Render, cada push dispara um novo deploy.
-
-### Teste rápido (local) para confirmar “sem rede”
-
-- PowerShell:
-	- ` $env:TESOURO_ALLOW_NETWORK="0"; streamlit run indicadores_macro_br.py`
-- CMD:
-	- `set TESOURO_ALLOW_NETWORK=0` e depois `streamlit run indicadores_macro_br.py`
-
-## Testes
-
-```bash
-# Instalar pytest se necessário
-pip install pytest
-
-# Rodar testes
-pytest tests/ -v
+```powershell
+.venv\Scripts\python.exe verificar_dados.py --strict
 ```
 
-## Benchmarks
+## Atualização automática
 
-```bash
-# Medir performance de carregamento
-python benchmarks/benchmark_load.py
+O arquivo `.github/workflows/atualizar-dados.yml` está preparado para rodar de segunda a sexta, às **20h17 no horário de São Paulo**, além de permitir execução manual pela área *Actions* do GitHub.
+
+O horário foi escolhido para capturar a maior parte dos fechamentos do dia e evitar o início exato da hora, quando execuções agendadas podem sofrer mais atraso. A automação publica somente a pasta `data/` depois da auditoria.
+
+## Publicar para clientes
+
+Rota recomendada: **GitHub + Streamlit Community Cloud**.
+
+Pré-requisitos que dependem do proprietário do projeto:
+
+1. criar ou escolher um repositório GitHub;
+2. enviar este projeto para a branch principal;
+3. em [share.streamlit.io](https://share.streamlit.io), criar o aplicativo apontando para `streamlit_app.py` e Python 3.12;
+4. na área de compartilhamento, decidir se o acesso será público ou restrito a e-mails;
+5. confirmar no GitHub que a automação possui permissão para gravar o conteúdo do repositório.
+
+Não há chaves de API obrigatórias no site. Se forem adicionadas no futuro, devem ficar nos segredos do Streamlit/GitHub, nunca dentro do repositório.
+
+Referências oficiais: [publicação no Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [controle de acesso](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) e [agendamento no GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+## Dependências e testes
+
+- `requirements.txt`: somente o necessário para servir o site;
+- `requirements-update.txt`: complementos usados na coleta de dados;
+- `tests/`: testes automatizados do projeto.
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests -q
 ```
-
-## Performance
-
-- Carregamento total dos dados principais: ~0.5s
-- Processamento básico: ~0.04s
-- Arquivo principal: 6093 linhas (considerar refatoração futura)
-
-## Desenvolvimento
-
-- Use `@lru_cache` para funções que carregam dados
-- Padronize logging em vez de print()
-- Mantenha caminhos com `Path(__file__).resolve().parent`
-- Testes cobrem imports básicos e carregamento de CSVs

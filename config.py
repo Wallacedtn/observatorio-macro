@@ -52,6 +52,7 @@ IBGE_NIVEL_BRASIL = "n1/all"  # nível Brasil
 # Diretórios principais de dados (iguais às 3 seções do site)
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
+DATA_STATUS_JSON = DATA_DIR / "status_painel.json"
 
 EMBI_CACHE_PATH = DATA_DIR / "embi_brasil.csv"
 

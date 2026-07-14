@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "status": "ok",
+  "gerado_em": "2026-07-14T09:19:33-03:00",
+  "resumo": {
+    "ok": 21,
+    "atencao": 0,
+    "erro": 0
+  },
+  "fontes": [
+    {
+      "nome": "Selic",
+      "arquivo": "data/curto_prazo/selic_meta_aa.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 1462
+    },
+    {
+      "nome": "CDI",
+      "arquivo": "data/curto_prazo/cdi_diario.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-10",
+      "idade_dias": 4,
+      "linhas": 501
+    },
+    {
+      "nome": "PTAX",
+      "arquivo": "data/curto_prazo/ptax_venda.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 502
+    },
+    {
+      "nome": "Ibovespa",
+      "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-10",
+      "idade_dias": 4,
+      "linhas": 8253
+    },
+    {
+      "nome": "Curvas ANBIMA",
+      "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 3037
+    },
+    {
+      "nome": "DI Futuro",
+      "arquivo": "data/curvas_tesouro/di_futuro/di1_historico.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 10461
+    },
+    {
+      "nome": "Tesouro Direto",
+      "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-10",
+      "idade_dias": 4,
+      "linhas": 173498
+    },
+    {
+      "nome": "Mercados globais",
+      "arquivo": "data/mundo/mercados_globais.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 455
+    },
+    {
+      "nome": "Focus",
+      "arquivo": "data/expectativas/focus_expectativas_anuais.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-10",
+      "idade_dias": 4,
+      "linhas": 50000
+    },
+    {
+      "nome": "IPCA",
+      "arquivo": "data/precos/ipca_mensal_ibge.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-06-01",
+      "idade_dias": 43,
+      "linhas": 60
+    },
+    {
+      "nome": "IBC-Br",
+      "arquivo": "data/atividade/ibcbr.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-04-01",
+      "idade_dias": 104,
+      "linhas": 280
+    },
+    {
+      "nome": "PIB trimestral",
+      "arquivo": "data/atividade/pib_trimestral.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-03-31",
+      "idade_dias": 105,
+      "linhas": 24
+    },
+    {
+      "nome": "Indústria",
+      "arquivo": "data/atividade/pim_pf.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-05-01",
+      "idade_dias": 74,
+      "linhas": 60
+    },
+    {
+      "nome": "Serviços",
+      "arquivo": "data/atividade/pms.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-04-01",
+      "idade_dias": 104,
+      "linhas": 60
+    },
+    {
+      "nome": "Varejo",
+      "arquivo": "data/atividade/pmc.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-04-01",
+      "idade_dias": 104,
+      "linhas": 60
+    },
+    {
+      "nome": "Crédito BCB",
+      "arquivo": "data/credito/saldo_carteira_total.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-05-01",
+      "idade_dias": 74,
+      "linhas": 95
+    },
+    {
+      "nome": "Emprego formal",
+      "arquivo": "data/mercado_trabalho/caged_saldo_brasil.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-05-01",
+      "idade_dias": 74,
+      "linhas": 77
+    },
+    {
+      "nome": "Desemprego",
+      "arquivo": "data/mercado_trabalho/pnad_desemprego.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-05-01",
+      "idade_dias": 74,
+      "linhas": 171
+    },
+    {
+      "nome": "Confiança FGV",
+      "arquivo": "data/sondagens_fgv/sondagens_fgv_consolidado.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-06-01",
+      "idade_dias": 43,
+      "linhas": 1467
+    },
+    {
+      "nome": "Notícias",
+      "arquivo": "data/noticias/noticias.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-13",
+      "idade_dias": 1,
+      "linhas": 175
+    },
+    {
+      "nome": "Agenda macro",
+      "arquivo": "data/agenda/agenda_releases.csv",
+      "estado": "ok",
+      "mensagem": "cobertura futura confirmada",
+      "eventos_30d": 41,
+      "regioes": [
+        "BR",
+        "CN",
+        "EU",
+        "US"
+      ],
+      "auditada_em": "2026-07-13"
+    }
+  ]
+}

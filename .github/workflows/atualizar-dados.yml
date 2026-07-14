@@ -1,0 +1,65 @@
+name: Atualizar dados do painel
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 20 * * 1-5"
+      timezone: "America/Sao_Paulo"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-update.txt
+
+      - name: Instalar dependências da atualização
+        run: python -m pip install --disable-pip-version-check -r requirements-update.txt
+
+      - name: Atualizar fontes públicas
+        env:
+          TESOURO_ALLOW_NETWORK: "1"
+          PYTHONUTF8: "1"
+        run: python atualiza_dados_pesados.py
+
+      - name: Auditar integridade e atualidade
+        run: python verificar_dados.py --strict
+
+      - name: Guardar relatório da auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: status-painel
+          path: data/status_painel.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publicar somente dados aprovados
+        shell: bash
+        run: |
+          git add -- data
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração de dados para publicar."
+            exit 0
+          fi
+          git config user.name "Observatório Macro Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "dados: atualização automática $(date -u +'%Y-%m-%d')"
+          git push

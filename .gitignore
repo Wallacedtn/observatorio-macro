@@ -15,8 +15,8 @@ __pycache__/
 *.log
 *.tmp
 
-# Arquivos temporários criados por Streamlit
-.streamlit/
+# Segredos locais do Streamlit (a configuração pública é versionada)
+.streamlit/secrets.toml
 
 # Diretórios temporários de testes locais
 test-tmp-*/
