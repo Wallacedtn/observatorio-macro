@@ -245,6 +245,7 @@ DATA_ATIVIDADE_DIR = DATA_DIR / "atividade"
 NUCI_CSV = DATA_ATIVIDADE_DIR / "nuci_capacidade.csv"
 IBC_BR_CSV = DATA_ATIVIDADE_DIR / "ibcbr.csv"
 IBC_BR_NSA_CSV = DATA_ATIVIDADE_DIR / "ibcbr_nsa.csv"
+PIB_TRIMESTRAL_CSV = DATA_ATIVIDADE_DIR / "pib_trimestral.csv"
 
 # IBGE (CSV offline) – Coincidentes de atividade
 PIM_CSV = DATA_ATIVIDADE_DIR / "pim_pf.csv"
@@ -687,6 +688,7 @@ def _resumo_caged_saldo_gestor_like() -> dict:
 
     return {
         "referencia": _formata_mes(pd.to_datetime(last["data"])),
+        "saldo_mes": float(last["valor"]),
         "nivel_12m": nivel,
         "mm": mm,
         "d3": d3,
@@ -1225,6 +1227,83 @@ def _resumo_ibge_gestor_like(nome: str, csv_path: Path) -> dict:
         "n22_3m": n22_3m,
         "mu22_3m": mu22_3m,
     }
+
+
+def _carregar_pib_trimestral_csv(path_csv: Path = PIB_TRIMESTRAL_CSV) -> pd.DataFrame:
+    if not path_csv.exists() or path_csv.stat().st_size == 0:
+        return pd.DataFrame()
+    try:
+        df = pd.read_csv(path_csv)
+    except Exception:
+        return pd.DataFrame()
+    if "data" not in df.columns:
+        return pd.DataFrame()
+    df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    for col in df.columns:
+        if col != "data":
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df.dropna(subset=["data"]).sort_values("data").reset_index(drop=True)
+
+
+def _resumo_pib_trimestral() -> dict:
+    df = _carregar_pib_trimestral_csv()
+    if df.empty:
+        return {"referencia": None}
+    last = df.iloc[-1]
+    data_ref = pd.Timestamp(last["data"])
+    periodo = pd.Period(data_ref, freq="Q")
+
+    def valor(col: str) -> Optional[float]:
+        try:
+            x = float(last[col])
+            return None if pd.isna(x) else x
+        except Exception:
+            return None
+
+    return {
+        "referencia": f"{periodo.quarter}T{str(periodo.year)[-2:]}",
+        "data": data_ref,
+        "pib_qoq": valor("pib_qoq"),
+        "pib_yoy": valor("pib_yoy"),
+        "pib_4t": valor("pib_4t"),
+        "consumo_qoq": valor("consumo_qoq"),
+        "consumo_yoy": valor("consumo_yoy"),
+        "investimento_qoq": valor("investimento_qoq"),
+        "investimento_yoy": valor("investimento_yoy"),
+        "exportacoes_qoq": valor("exportacoes_qoq"),
+        "importacoes_qoq": valor("importacoes_qoq"),
+    }
+
+
+def _resumo_fgv_confianca(sigla: str) -> dict:
+    path = DATA_DIR / "sondagens_fgv" / "sondagens_fgv_consolidado.csv"
+    if not path.exists() or path.stat().st_size == 0:
+        return {"referencia": None}
+    try:
+        df = pd.read_csv(path)
+        df = df[df["sigla"].astype(str).str.upper() == str(sigla).upper()].copy()
+        df["mes_ref"] = pd.to_datetime(df["mes_ref"], errors="coerce")
+        df["pontos"] = pd.to_numeric(df["pontos"], errors="coerce")
+        df = df.dropna(subset=["mes_ref", "pontos"]).sort_values("mes_ref")
+        if df.empty:
+            return {"referencia": None}
+        last = df.iloc[-1]
+        nivel = float(last["pontos"])
+
+        def delta(meses: int) -> Optional[float]:
+            alvo = pd.Period(last["mes_ref"], freq="M") - meses
+            row = df[df["mes_ref"].dt.to_period("M") == alvo]
+            return None if row.empty else nivel - float(row.iloc[-1]["pontos"])
+
+        return {
+            "referencia": _formata_mes(pd.Timestamp(last["mes_ref"])),
+            "nivel": nivel,
+            "mm_pts": delta(1),
+            "d3_pts": delta(3),
+            "d12_pts": delta(12),
+        }
+    except Exception:
+        return {"referencia": None}
 
 def _buscar_serie_sgs_cached(
     codigo: int,
@@ -6207,7 +6286,7 @@ def render_bloco1_observatorio_mercado(
 
 
 
-def render_bloco5_atividade(df_ativ: pd.DataFrame):
+def _render_bloco5_atividade_legacy(df_ativ: pd.DataFrame):
     if df_ativ is None or df_ativ.empty:
         st.info("Ainda não há dados de atividade econômica disponíveis.")
         return
@@ -7217,6 +7296,372 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
 
 
+def render_bloco5_atividade(df_ativ: pd.DataFrame):
+    """Leitura executiva de atividade para clientes e decisão de alocação."""
+
+    _injetar_estilo_graficos_globais()
+    st.markdown("### Leitura da atividade brasileira")
+    st.caption(
+        "O que o crescimento, os setores e o mercado de trabalho dizem sobre juros, "
+        "lucros e qualidade do crédito. Só entram dados dentro da cadência normal da fonte."
+    )
+
+    pib = _resumo_pib_trimestral()
+    ibc = _resumo_ibcbr_gestor_like()
+    pim = _resumo_ibge_gestor_like("PIM", PIM_CSV)
+    pms = _resumo_ibge_gestor_like("PMS", PMS_CSV)
+    pmc = _resumo_ibge_gestor_like("PMC", PMC_CSV)
+    nuci = _resumo_nuci_gestor_like()
+    pnad = _resumo_pnad_desemprego_gestor_like()
+    caged = _resumo_caged_saldo_gestor_like()
+    ice = _resumo_fgv_confianca("ICE")
+    icc = _resumo_fgv_confianca("ICC")
+    ici = _resumo_fgv_confianca("ICI")
+
+    series = {
+        "pib": ("PIB trimestral", pib, "trimestral", pib.get("data")),
+        "ibc": ("IBC-Br", ibc, "mensal_lenta", ibc.get("referencia")),
+        "pim": ("Indústria", pim, "mensal_lenta", pim.get("referencia")),
+        "pms": ("Serviços", pms, "mensal_lenta", pms.get("referencia")),
+        "pmc": ("Varejo", pmc, "mensal_lenta", pmc.get("referencia")),
+        "nuci": ("Capacidade industrial", nuci, "mensal", nuci.get("referencia")),
+        "pnad": ("Desemprego", pnad, "mensal_lenta", pnad.get("referencia")),
+        "caged": ("Emprego formal", caged, "mensal_lenta", caged.get("referencia")),
+        "fgv": ("Confiança FGV", ice, "mensal", ice.get("referencia")),
+    }
+    states: dict[str, str] = {}
+    hidden: list[str] = []
+    for key, (label, _summary, cadence, reference) in series.items():
+        state, _ = _freshness_state(reference, cadence)
+        states[key] = state
+        if state in {"defasado", "indisponivel"}:
+            hidden.append(label)
+
+    def available(key: str) -> bool:
+        return states.get(key) not in {"defasado", "indisponivel"}
+
+    def fmt(value, digits=1, suffix="", signed=False, empty="—") -> str:
+        try:
+            number = float(value)
+            if pd.isna(number):
+                return empty
+        except Exception:
+            return empty
+        if abs(number) < 0.5 * (10 ** (-digits)):
+            raw = f"{0:.{digits}f}"
+        else:
+            raw = f"{number:+.{digits}f}" if signed else f"{number:.{digits}f}"
+        return raw.replace(".", ",") + suffix
+
+    def fmt_mil(value, signed=True) -> str:
+        try:
+            number = float(value) / 1000.0
+            if pd.isna(number):
+                return "—"
+        except Exception:
+            return "—"
+        raw = f"{number:+.0f}" if signed else f"{number:.0f}"
+        return raw.replace(".", ",") + " mil"
+
+    def story(kicker: str, reference: str, title: str, value: str, body: str, tone: str) -> str:
+        return (
+            f'<article class="market-story-card tone-{html.escape(tone)}">'
+            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
+            f'<small>{html.escape(reference or "SEM DADO")}</small></div>'
+            f'<h4>{html.escape(title)}</h4>'
+            f'<div class="market-story-value">{html.escape(value)}</div>'
+            f'<p>{html.escape(body)}</p></article>'
+        )
+
+    stories: list[str] = []
+    if available("pib"):
+        pib_qoq = pib.get("pib_qoq")
+        pib_title = "PIB mantém expansão" if pib_qoq is not None and pib_qoq > 0 else "PIB perde força"
+        pib_tone = "positive" if pib_qoq is not None and pib_qoq > 0.5 else "warning" if pib_qoq is not None and pib_qoq >= 0 else "negative"
+        pib_body = (
+            f"Consumo das famílias {fmt(pib.get('consumo_qoq'), 1, '%', True)} no trimestre e "
+            f"investimento {fmt(pib.get('investimento_qoq'), 1, '%', True)}; a composição ajuda a avaliar a qualidade do crescimento."
+        )
+        stories.append(
+            story(
+                "CRESCIMENTO",
+                pib.get("referencia", ""),
+                pib_title,
+                f"PIB {fmt(pib_qoq, 1, '% t/t', True)} · {fmt(pib.get('pib_yoy'), 1, '% a/a', True)}",
+                pib_body,
+                pib_tone,
+            )
+        )
+
+    monthly = [
+        ("IBC", ibc.get("mm_pct"), available("ibc")),
+        ("indústria", pim.get("mm_pct"), available("pim")),
+        ("serviços", pms.get("mm_pct"), available("pms")),
+        ("varejo", pmc.get("mm_pct"), available("pmc")),
+    ]
+    monthly_valid = [(name, value) for name, value, ok in monthly if ok and value is not None]
+    if monthly_valid:
+        positives = sum(float(value) > 0 for _, value in monthly_valid)
+        if positives >= max(3, len(monthly_valid) - 1):
+            month_title, month_tone = "Atividade mensal avança", "positive"
+        elif positives <= 1:
+            month_title, month_tone = "Atividade perde tração", "negative"
+        else:
+            month_title, month_tone = "Atividade mensal heterogênea", "warning"
+        month_value = " · ".join(
+            f"{name} {fmt(value, 1 if name != 'IBC' else 2, '%', True)}"
+            for name, value in monthly_valid[:2]
+        )
+        month_body = (
+            f"Serviços {fmt(pms.get('mm_pct'), 1, '% m/m', True)} e varejo "
+            f"{fmt(pmc.get('mm_pct'), 1, '% m/m', True)} mostram que a leitura agregada precisa considerar a dispersão setorial."
+        )
+        month_ref = max(
+            (_parse_reference_date(ref) for ref in [ibc.get("referencia"), pim.get("referencia"), pms.get("referencia"), pmc.get("referencia")]),
+            default=None,
+            key=lambda x: x or pd.Timestamp.min,
+        )
+        stories.append(
+            story(
+                "RITMO CORRENTE",
+                month_ref.strftime("%m/%Y") if month_ref is not None else "",
+                month_title,
+                month_value,
+                month_body,
+                month_tone,
+            )
+        )
+
+    if available("pnad") or available("caged"):
+        desemprego = pnad.get("nivel") if available("pnad") else None
+        saldo_mes = caged.get("saldo_mes") if available("caged") else None
+        labor_positive = (desemprego is not None and desemprego <= 6.5) and (saldo_mes is None or saldo_mes > 0)
+        labor_title = "Emprego ainda sustenta a demanda" if labor_positive else "Trabalho começa a moderar"
+        labor_tone = "positive" if labor_positive else "warning"
+        labor_body = (
+            f"O saldo formal acumula {fmt_mil(caged.get('nivel_12m'), signed=True)} em 12 meses. "
+            "Emprego e renda ajudam o consumo, mas um fluxo menor antecipa desaceleração."
+        )
+        labor_ref = max(
+            (_parse_reference_date(ref) for ref in [pnad.get("referencia"), caged.get("referencia")]),
+            default=None,
+            key=lambda x: x or pd.Timestamp.min,
+        )
+        stories.append(
+            story(
+                "MERCADO DE TRABALHO",
+                labor_ref.strftime("%m/%Y") if labor_ref is not None else "",
+                labor_title,
+                f"Desemprego {fmt(desemprego, 1, '%')} · Caged {fmt_mil(saldo_mes)}",
+                labor_body,
+                labor_tone,
+            )
+        )
+
+    if stories:
+        st.markdown('<div class="market-story-grid">' + "".join(stories[:3]) + "</div>", unsafe_allow_html=True)
+
+    current_count = sum(state == "atualizado" for state in states.values())
+    attention_count = sum(state == "atencao" for state in states.values())
+    coverage = [f'<span class="ok">{current_count} blocos dentro da cadência oficial</span>']
+    if attention_count:
+        coverage.append(f'<span class="attention">{attention_count} aguardando a próxima divulgação</span>')
+    if hidden:
+        coverage.append(f'<span>{len(hidden)} fonte(s) retirada(s) por defasagem</span>')
+    else:
+        coverage.append('<span>Nenhuma série vencida na leitura</span>')
+    st.markdown('<div class="market-coverage">' + "".join(coverage) + "</div>", unsafe_allow_html=True)
+    if hidden:
+        st.markdown(
+            '<div class="market-data-note"><strong>Fora da leitura:</strong> '
+            + html.escape(", ".join(hidden))
+            + ". Os dados permanecem ocultos até a fonte voltar à cadência aceitável.</div>",
+            unsafe_allow_html=True,
+        )
+
+    resilient = (
+        (pib.get("pib_qoq") or 0) > 0
+        and (ibc.get("mm_pct") or 0) > 0
+        and (pnad.get("nivel") or 99) < 7
+    )
+    rates_text = (
+        "Crescimento e emprego resilientes reduzem o espaço para cortes rápidos de juros. Surpresas de atividade passam a ter maior impacto na curva de DI."
+        if resilient
+        else "Perda de tração amplia a sensibilidade da curva de juros a sinais de desinflação e às próximas decisões do Banco Central."
+    )
+    equities_text = (
+        f"Serviços em {fmt(pms.get('d12_pct'), 1, '% em 12m', True)} e varejo em "
+        f"{fmt(pmc.get('d12_pct'), 1, '%', True)} sugerem seleção entre setores, em vez de uma leitura única para toda a bolsa."
+    )
+    credit_text = (
+        f"Desemprego em {fmt(pnad.get('nivel'), 1, '%')} sustenta capacidade de pagamento; "
+        f"Caged de {fmt_mil(caged.get('nivel_12m'))} em 12 meses sinaliza o ritmo futuro da qualidade do crédito."
+    )
+    lens = [
+        ("01", "Juros e renda fixa", rates_text),
+        ("02", "Ações e lucros", equities_text),
+        ("03", "Crédito privado", credit_text),
+    ]
+    st.markdown('<div class="content-heading"><h3>Como a atividade entra na alocação</h3></div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="narrative-grid">'
+        + "".join(
+            f'<article class="narrative-card"><span>{number}</span><div><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></div></article>'
+            for number, title, text in lens
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<div class="content-heading compact"><h3>Indicadores essenciais</h3></div>', unsafe_allow_html=True)
+    cards: list[str] = []
+    technical_rows: list[dict] = []
+
+    def add_card(key: str, label: str, reference: str, value: str, trend: str, why: str, tone: str, source: str) -> None:
+        if not available(key):
+            return
+        cards.append(
+            f'<article class="activity-indicator-card tone-{html.escape(tone)}">'
+            f'<div class="activity-indicator-top"><span>{html.escape(label)}</span><small>{html.escape(reference or "—")}</small></div>'
+            f'<div class="activity-indicator-value">{html.escape(value)}</div>'
+            f'<div class="activity-indicator-trend">{html.escape(trend)}</div>'
+            f'<p>{html.escape(why)}</p></article>'
+        )
+        technical_rows.append(
+            {"Indicador": label, "Referência": reference, "Último dado": value, "Tendência": trend, "Fonte": source}
+        )
+
+    add_card(
+        "pib", "PIB real", pib.get("referencia", ""),
+        fmt(pib.get("pib_qoq"), 1, "% t/t", True),
+        f"{fmt(pib.get('pib_yoy'), 1, '% a/a', True)} · {fmt(pib.get('pib_4t'), 1, '% em 4T', True)}",
+        "Âncora oficial do crescimento; altera projeções de lucros, arrecadação e política monetária.",
+        "positive" if (pib.get("pib_qoq") or 0) > 0 else "negative", "IBGE — Contas Nacionais Trimestrais",
+    )
+    add_card(
+        "ibc", "IBC-Br", ibc.get("referencia", ""),
+        fmt(ibc.get("mm_pct"), 2, "% m/m", True),
+        f"{fmt(ibc.get('d3_pct'), 2, '% em 3m', True)} · {fmt(ibc.get('d12_pct'), 2, '% a/a', True)}",
+        "Proxy mensal do Banco Central para acompanhar a direção da atividade entre os PIBs trimestrais.",
+        "positive" if (ibc.get("mm_pct") or 0) > 0 else "negative", "Banco Central — SGS",
+    )
+    for key, label, summary, why, source in [
+        ("pim", "Produção industrial", pim, "Indica o ciclo de manufatura, estoques, bens de capital e demanda externa.", "IBGE — PIM-PF"),
+        ("pms", "Volume de serviços", pms, "Captura o maior setor da economia e a parcela mais persistente da demanda doméstica.", "IBGE — PMS"),
+        ("pmc", "Vendas no varejo", pmc, "Mostra a força do consumo das famílias e sua sensibilidade a renda, crédito e juros.", "IBGE — PMC"),
+    ]:
+        add_card(
+            key, label, summary.get("referencia", ""),
+            fmt(summary.get("mm_pct"), 1, "% m/m", True),
+            f"{fmt(summary.get('d3_pct'), 1, '% em 3m', True)} · {fmt(summary.get('d12_pct'), 1, '% em 12m', True)}",
+            why,
+            "positive" if (summary.get("d3_pct") or 0) > 0 else "negative", source,
+        )
+    add_card(
+        "pnad", "Taxa de desemprego", pnad.get("referencia", ""),
+        fmt(pnad.get("nivel"), 1, "%"),
+        f"{fmt(pnad.get('d3_pp'), 1, ' p.p. em 3m', True)} · {fmt(pnad.get('d12_pp'), 1, ' p.p. em 12m', True)}",
+        "Mede o grau de folga no trabalho; afeta renda, consumo, salários, inflação de serviços e inadimplência.",
+        "positive" if (pnad.get("nivel") or 99) < 7 else "warning", "IBGE — PNAD Contínua",
+    )
+    add_card(
+        "caged", "Emprego formal", caged.get("referencia", ""),
+        fmt_mil(caged.get("saldo_mes")),
+        f"{fmt_mil(caged.get('nivel_12m'))} em 12m",
+        "Fluxo de vagas com carteira; antecipa renda disponível e a qualidade do crédito das famílias.",
+        "positive" if (caged.get("saldo_mes") or 0) > 0 else "negative", "Novo Caged — Ipeadata",
+    )
+    add_card(
+        "nuci", "Capacidade industrial", nuci.get("referencia", ""),
+        fmt(nuci.get("nivel"), 1, "%"),
+        f"{fmt(nuci.get('d3_pp'), 1, ' p.p. em 3m', True)} · {fmt(nuci.get('d12_pp'), 1, ' p.p. em 12m', True)}",
+        "Mostra a folga das fábricas; níveis elevados podem pressionar investimento, custos e preços industriais.",
+        "warning" if (nuci.get("nivel") or 0) >= 82 else "positive", "FGV IBRE — Sondagem da Indústria",
+    )
+    if available("fgv"):
+        add_card(
+            "fgv", "Confiança", ice.get("referencia", ""),
+            f"ICE {fmt(ice.get('nivel'), 1)}",
+            f"ICC {fmt(icc.get('nivel'), 1)} · ICI {fmt(ici.get('nivel'), 1)}",
+            "Sondagens mudam antes da produção e do consumo; ajudam a identificar viradas do ciclo.",
+            "positive" if (ice.get("d3_pts") or 0) > 0 else "warning", "FGV IBRE — Sondagens",
+        )
+
+    if cards:
+        st.markdown('<div class="activity-indicator-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+
+    pib_hist = _carregar_pib_trimestral_csv()
+    sector_parts: list[pd.DataFrame] = []
+    for key, label, path in [("pim", "Indústria", PIM_CSV), ("pms", "Serviços", PMS_CSV), ("pmc", "Varejo", PMC_CSV)]:
+        if not available(key):
+            continue
+        df = _carregar_csv_ibge_atividade(path)
+        if df.empty:
+            continue
+        part = df[["data", "var_mom"]].dropna().copy().sort_values("data")
+        part["momentum_3m"] = (
+            (1.0 + part["var_mom"] / 100.0).rolling(3).apply(np.prod, raw=True) - 1.0
+        ) * 100.0
+        part["Série"] = label
+        sector_parts.append(part[["data", "momentum_3m", "Série"]])
+
+    if (not pib_hist.empty and available("pib")) or sector_parts:
+        st.markdown("#### Tendências que importam")
+        col_gdp, col_sector = st.columns(2, gap="large")
+        with col_gdp:
+            if not pib_hist.empty and available("pib"):
+                chart_data = pib_hist.dropna(subset=["pib_qoq"]).tail(16)
+                chart = (
+                    alt.Chart(chart_data)
+                    .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
+                    .encode(
+                        x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False, tickCount=6)),
+                        y=alt.Y("pib_qoq:Q", title="% t/t, com ajuste sazonal", axis=alt.Axis(tickCount=5)),
+                        color=alt.condition("datum.pib_qoq >= 0", alt.value("#66e3d4"), alt.value("#ff718b")),
+                        tooltip=[
+                            alt.Tooltip("data:T", title="Trimestre", format="%m/%Y"),
+                            alt.Tooltip("pib_qoq:Q", title="PIB t/t", format="+.1f"),
+                            alt.Tooltip("pib_yoy:Q", title="PIB a/a", format="+.1f"),
+                        ],
+                    )
+                    .properties(title="PIB real — variação trimestral", height=270, background="transparent")
+                )
+                st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+        with col_sector:
+            if sector_parts:
+                momentum = pd.concat(sector_parts, ignore_index=True)
+                data_max = momentum["data"].max()
+                momentum = momentum[momentum["data"] >= data_max - pd.DateOffset(years=3)]
+                domain = ["Indústria", "Serviços", "Varejo"]
+                chart = (
+                    alt.Chart(momentum)
+                    .mark_line(strokeWidth=2.4, interpolate="monotone")
+                    .encode(
+                        x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False, tickCount=6)),
+                        y=alt.Y("momentum_3m:Q", title="% acumulado em 3 meses", scale=alt.Scale(zero=False)),
+                        color=alt.Color(
+                            "Série:N", title=None, sort=domain,
+                            scale=alt.Scale(domain=domain, range=["#7c9cff", "#66e3d4", "#f6c76b"]),
+                            legend=alt.Legend(orient="top", direction="horizontal"),
+                        ),
+                        tooltip=[
+                            alt.Tooltip("data:T", title="Referência", format="%m/%Y"),
+                            alt.Tooltip("Série:N", title="Série"),
+                            alt.Tooltip("momentum_3m:Q", title="3 meses", format="+.2f"),
+                        ],
+                    )
+                    .properties(title="Momentum dos setores", height=270, background="transparent")
+                )
+                st.altair_chart(_configurar_grafico_ion(chart), use_container_width=True, theme=None)
+
+    if technical_rows:
+        with st.expander("Abrir painel técnico e fontes", expanded=False):
+            st.dataframe(pd.DataFrame(technical_rows), use_container_width=True, hide_index=True)
+            st.caption(
+                "PIB, PIM, PMS, PMC e PNAD: IBGE. IBC-Br: Banco Central. "
+                "Confiança e capacidade: FGV IBRE. Emprego formal: Novo Caged via Ipeadata."
+            )
+
 
 def render_bloco_credito_condicoes():
     """Painel offline de crédito e condições financeiras do BCB."""
@@ -7603,6 +8048,7 @@ def _atividade_cache_key() -> tuple:
         DATA_DIR / "sondagens_fgv" / "sondagens_fgv_consolidado.csv",
         NUCI_CSV,
         IBC_BR_CSV,
+        PIB_TRIMESTRAL_CSV,
         PIM_CSV,
         PMS_CSV,
         PMC_CSV,
@@ -7914,6 +8360,13 @@ def _freshness_state(reference, cadence: str) -> tuple[str, str]:
         if months == 3:
             return "atencao", "Nova divulgação esperada"
         return "defasado", "Fonte defasada"
+    if cadence == "trimestral":
+        months = max(0, (today.year - ref.year) * 12 + today.month - ref.month)
+        if months <= 4:
+            return "atualizado", "Último trimestre oficial"
+        if months <= 5:
+            return "atencao", "Nova divulgação esperada"
+        return "defasado", "Fonte trimestral defasada"
     if cadence == "semanal":
         if days <= 10:
             return "atualizado", "Atualizado"
@@ -7940,6 +8393,10 @@ def _overview_data() -> dict:
         out["ibc"] = _resumo_ibcbr_gestor_like()
     except Exception:
         out["ibc"] = {}
+    try:
+        out["pib"] = _resumo_pib_trimestral()
+    except Exception:
+        out["pib"] = {}
     try:
         out["atividade"] = {
             "pim": _resumo_ibge_gestor_like("PIM", PIM_CSV),
@@ -8110,6 +8567,7 @@ def render_data_quality(data: dict) -> None:
         ("Focus", data.get("focus_ref"), "semanal"),
         ("Mercados EUA", world.get("sp500_data_ref"), "diario"),
         ("Crédito BCB", credit.get("data"), "mensal"),
+        ("PIB trimestral", data.get("pib", {}).get("data"), "trimestral"),
         ("IBC-Br", data.get("ibc", {}).get("referencia"), "mensal_lenta"),
         ("Indústria (PIM)", activity.get("pim", {}).get("referencia"), "mensal_lenta"),
         ("Serviços (PMS)", activity.get("pms", {}).get("referencia"), "mensal_lenta"),
@@ -8269,12 +8727,15 @@ _INDICATOR_GUIDES = {
         ("Petróleo, ouro e minério", "Afetam inflação, termos de troca, exportações e empresas brasileiras."),
     ],
     "atividade": [
-        ("Antecedentes", "Confiança e sondagens tendem a mudar antes da atividade observada."),
-        ("Coincidentes", "Indústria, serviços, varejo e IBC-Br descrevem o ritmo corrente da economia."),
-        ("Defasados", "Emprego, inflação e fiscal confirmam efeitos que aparecem depois no ciclo."),
-        ("Quartis", "Comparam o dado atual com sua distribuição desde 2022, não com uma meta normativa."),
-        ("Variação mensal", "Mostra o impulso mais recente, mas pode ser volátil e sofrer revisões."),
-        ("Variação em 12 meses", "Ajuda a separar ruído mensal de tendências mais persistentes."),
+        ("PIB real", "Medida oficial e abrangente da produção. A comparação trimestral mostra impulso; a anual mostra tendência."),
+        ("IBC-Br", "Proxy mensal do Banco Central para acompanhar a direção da atividade entre as divulgações do PIB."),
+        ("Indústria", "Ajuda a ler estoques, bens de capital, demanda externa e lucros de setores cíclicos."),
+        ("Serviços", "Maior parcela da economia; costuma refletir renda, emprego e pressões persistentes de demanda."),
+        ("Varejo", "Termômetro do consumo das famílias e da sensibilidade a juros, crédito e renda disponível."),
+        ("Trabalho", "Desemprego e Caged afetam consumo, salários, inadimplência e inflação de serviços."),
+        ("NUCI", "Mede a folga das fábricas. Capacidade muito utilizada pode exigir investimento e pressionar custos."),
+        ("Confiança", "Sondagens de empresas e consumidores podem antecipar mudanças na produção e no consumo."),
+        ("Cadência", "Cada série só aparece enquanto estiver dentro do atraso normal de sua publicação oficial."),
     ],
     "credito": [
         ("Crédito total", "Mostra a expansão do financiamento disponível para famílias e empresas."),
@@ -8788,8 +9249,8 @@ def main():
     with tabs[2]:
         render_section_intro(
             "CICLO ECONÔMICO",
-            "Atividade real",
-            "Sinais antecedentes, atividade corrente e confirmações do ciclo, separados para facilitar a interpretação.",
+            "Crescimento, setores e trabalho",
+            "PIB, atividade mensal e emprego organizados para conectar o ciclo econômico às decisões de investimento.",
         )
         render_bloco5_atividade(df_ativ=df_ativ)
         render_indicator_guide("atividade")

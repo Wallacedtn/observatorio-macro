@@ -59,6 +59,42 @@ def test_ibge_grava_somente_serie_completa(tmp_path: Path) -> None:
     assert not Path(str(path) + ".tmp").exists()
 
 
+def test_pib_sidra_monta_trimestre_e_componentes() -> None:
+    dados = [
+        {"D2C": "Variável", "D3C": "Trimestre", "D4C": "Setor", "V": "Valor"},
+        {"D2C": "6561", "D3C": "202601", "D4C": "90707", "V": "1.8"},
+        {"D2C": "6562", "D3C": "202601", "D4C": "90707", "V": "2.0"},
+        {"D2C": "6564", "D3C": "202601", "D4C": "90707", "V": "1.1"},
+        {"D2C": "6564", "D3C": "202601", "D4C": "93404", "V": "1.0"},
+        {"D2C": "6564", "D3C": "202601", "D4C": "93406", "V": "3.5"},
+    ]
+
+    result = atividade_ibge._sidra_pib_to_df(dados)
+
+    assert result["data"].iloc[-1] == pd.Timestamp("2026-03-31")
+    assert result["pib_qoq"].iloc[-1] == 1.1
+    assert result["pib_yoy"].iloc[-1] == 1.8
+    assert result["consumo_qoq"].iloc[-1] == 1.0
+    assert result["investimento_qoq"].iloc[-1] == 3.5
+
+
+def test_pib_preserva_cache_quando_resposta_regride(tmp_path: Path) -> None:
+    path = tmp_path / "pib.csv"
+    atual = pd.DataFrame(
+        {"data": ["2026-03-31"], "pib_qoq": [1.1], "pib_yoy": [1.8], "pib_4t": [2.0]}
+    )
+    atual.to_csv(path, index=False)
+    before = path.read_bytes()
+    antigo = pd.DataFrame(
+        {"data": ["2025-12-31"], "pib_qoq": [0.2], "pib_yoy": [1.5], "pib_4t": [2.1]}
+    )
+
+    with pytest.raises(RuntimeError, match="regrediu"):
+        atividade_ibge._validar_e_salvar_pib(antigo, path)
+
+    assert path.read_bytes() == before
+
+
 def test_ibcbr_grava_sa_e_nsa_em_destinos_customizados(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

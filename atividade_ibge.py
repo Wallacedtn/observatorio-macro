@@ -17,6 +17,22 @@ DATA_ATIVIDADE_DIR.mkdir(parents=True, exist_ok=True)
 PIM_CSV = DATA_ATIVIDADE_DIR / "pim_pf.csv"
 PMS_CSV = DATA_ATIVIDADE_DIR / "pms.csv"
 PMC_CSV = DATA_ATIVIDADE_DIR / "pmc.csv"
+PIB_TRIMESTRAL_CSV = DATA_ATIVIDADE_DIR / "pib_trimestral.csv"
+
+
+_PIB_COLUNAS = {
+    ("90707", "6561"): "pib_yoy",
+    ("90707", "6562"): "pib_4t",
+    ("90707", "6564"): "pib_qoq",
+    ("93404", "6561"): "consumo_yoy",
+    ("93404", "6564"): "consumo_qoq",
+    ("93406", "6561"): "investimento_yoy",
+    ("93406", "6564"): "investimento_qoq",
+    ("93407", "6561"): "exportacoes_yoy",
+    ("93407", "6564"): "exportacoes_qoq",
+    ("93408", "6561"): "importacoes_yoy",
+    ("93408", "6564"): "importacoes_qoq",
+}
 
 
 def _get_json(url: str) -> list[dict]:
@@ -73,6 +89,89 @@ def _sidra_to_df(url: str, col_value: str = "V") -> pd.DataFrame:
     df["valor"] = pd.to_numeric(df[col_value].astype(str).str.replace(",", "."), errors="coerce")
     df = df.dropna(subset=["data", "valor"]).sort_values("data").reset_index(drop=True)
     return df[["data", "valor"]]
+
+
+def _parse_trimestre_sidra(row: dict) -> Optional[pd.Timestamp]:
+    codigo = str(row.get("D3C", "")).strip()
+    if len(codigo) == 6 and codigo.isdigit():
+        ano = int(codigo[:4])
+        trimestre = int(codigo[-2:])
+        if 1 <= trimestre <= 4:
+            return pd.Period(year=ano, quarter=trimestre, freq="Q").end_time.normalize()
+    return None
+
+
+def _sidra_pib_to_df(dados: list[dict]) -> pd.DataFrame:
+    """Converte a resposta da tabela 5932 em uma linha por trimestre."""
+    registros: list[dict] = []
+    for row in dados or []:
+        coluna = _PIB_COLUNAS.get(
+            (str(row.get("D4C", "")).strip(), str(row.get("D2C", "")).strip())
+        )
+        data = _parse_trimestre_sidra(row)
+        valor = pd.to_numeric(str(row.get("V", "")).replace(",", "."), errors="coerce")
+        if coluna and data is not None and pd.notna(valor):
+            registros.append({"data": data, "coluna": coluna, "valor": float(valor)})
+
+    if not registros:
+        return pd.DataFrame(columns=["data", *_PIB_COLUNAS.values()])
+
+    longo = pd.DataFrame(registros)
+    return (
+        longo.pivot_table(index="data", columns="coluna", values="valor", aggfunc="last")
+        .reset_index()
+        .rename_axis(columns=None)
+        .sort_values("data")
+        .reset_index(drop=True)
+    )
+
+
+def _validar_e_salvar_pib(df: pd.DataFrame, out_path: Path = PIB_TRIMESTRAL_CSV) -> pd.DataFrame:
+    essenciais = ["data", "pib_qoq", "pib_yoy", "pib_4t"]
+    if df is None or df.empty or any(col not in df.columns for col in essenciais):
+        raise RuntimeError("PIB: resposta trimestral incompleta; cache preservado.")
+
+    valid = df.copy()
+    valid["data"] = pd.to_datetime(valid["data"], errors="coerce")
+    for col in valid.columns:
+        if col != "data":
+            valid[col] = pd.to_numeric(valid[col], errors="coerce")
+    valid = (
+        valid.dropna(subset=["data"])
+        .sort_values("data")
+        .drop_duplicates(subset=["data"], keep="last")
+        .reset_index(drop=True)
+    )
+    if valid.empty or valid.iloc[-1][essenciais[1:]].isna().any():
+        raise RuntimeError("PIB: último trimestre incompleto; cache preservado.")
+
+    out_path = Path(out_path)
+    if out_path.exists() and out_path.stat().st_size > 0:
+        try:
+            old_ref = pd.to_datetime(pd.read_csv(out_path, usecols=["data"])["data"], errors="coerce").max()
+        except Exception:
+            old_ref = pd.NaT
+        new_ref = valid["data"].max()
+        if pd.notna(old_ref) and pd.notna(new_ref) and new_ref < old_ref:
+            raise RuntimeError("PIB: resposta oficial regrediu a referência; cache preservado.")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+    valid.to_csv(temp_path, index=False, date_format="%Y-%m-%d")
+    temp_path.replace(out_path)
+    return valid
+
+
+def atualizar_pib_trimestral_csv(out_path: Path = PIB_TRIMESTRAL_CSV) -> pd.DataFrame:
+    setores = "90707,93404,93406,93407,93408"
+    url = (
+        "https://apisidra.ibge.gov.br/values/t/5932/n1/all/"
+        f"v/6561,6562,6564/p/last24/c11255/{setores}?formato=json"
+    )
+    df = _validar_e_salvar_pib(_sidra_pib_to_df(_get_json(url)), out_path)
+    ref = pd.Period(df["data"].iloc[-1], freq="Q")
+    print(f"[PIB] CSV atualizado: {out_path} ({len(df)} trimestres). Último: {ref.quarter}T{ref.year}")
+    return df
 
 
 def _montar_3_metricas(url_mom: str, url_ytd: str, url_12m: str) -> pd.DataFrame:
@@ -170,6 +269,7 @@ def main() -> None:
     atualizar_pim_csv()
     atualizar_pms_csv()
     atualizar_pmc_csv()
+    atualizar_pib_trimestral_csv()
     print("=" * 80)
     print("Fim.")
     print("=" * 80)

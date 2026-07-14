@@ -32,7 +32,12 @@ from ipca_ibge import atualizar_ipca_mensal_csv, atualizar_ipca15_mensal_csv
 from caged_saldo_brasil import atualizar_caged_saldo_brasil_csv
 from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidado, importar_sondagens_fgv_csv_wide
 from ibcbr_bcb import atualizar_ibcbr_csv
-from atividade_ibge import atualizar_pim_csv, atualizar_pms_csv, atualizar_pmc_csv
+from atividade_ibge import (
+    atualizar_pib_trimestral_csv,
+    atualizar_pim_csv,
+    atualizar_pmc_csv,
+    atualizar_pms_csv,
+)
 from noticias import atualizar_noticias_multifonte_csv
 from mercados_globais import atualizar_mercados_globais_csv
 from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
@@ -211,6 +216,14 @@ def main() -> None:
         print(f"    ✔ PIM ok ({len(df_pim)} linhas) | PMS ok ({len(df_pms)} linhas) | PMC ok ({len(df_pmc)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar IBGE Coincidentes: {e}")
+
+    # 14a) PIB trimestral e componentes da demanda (IBGE/SIDRA)
+    try:
+        print("[14a] Atualizando PIB trimestral e componentes da demanda...")
+        df_pib = atualizar_pib_trimestral_csv()
+        print(f"    ✔ PIB trimestral ok ({len(df_pib)} trimestres).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar PIB trimestral: {e}")
 
     # 14b) Crédito e condições financeiras – BCB/SGS
     try:
