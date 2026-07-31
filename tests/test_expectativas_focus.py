@@ -77,3 +77,43 @@ def test_agenda_padroniza_evento_e_janela_para_a_interface():
 
     assert event == "BCE: reunião de política monetária + coletiva"
     assert label == "22–23 JUL"
+
+
+def test_agenda_remove_evento_do_dia_que_ja_ocorreu():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-31", "2026-08-04"],
+            "regiao": ["BR", "BR"],
+            "evento": ["Brasil: IPCA", "Brasil: Copom (reunião)"],
+            "hora_local": ["09:00", "00:00"],
+            "timezone": ["America/Sao_Paulo", "America/Sao_Paulo"],
+            "importancia": ["alta", "alta"],
+            "fonte": ["IBGE", "BCB"],
+            "url": ["https://ibge.gov.br", "https://bcb.gov.br"],
+        }
+    )
+
+    agenda = prepare_agenda_events(df, today=pd.Timestamp("2026-07-31 17:00"), days=30)
+
+    assert list(agenda["evento"]) == ["Brasil: Copom (reunião)"]
+    assert agenda.iloc[0]["hora_local"] == ""
+
+
+def test_agenda_converte_horario_internacional_para_brasilia():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-08-09"],
+            "regiao": ["CN"],
+            "evento": ["China: CPI (inflação ao consumidor)"],
+            "hora_local": ["09:30"],
+            "timezone": ["Asia/Shanghai"],
+            "importancia": ["alta"],
+            "fonte": ["NBS"],
+            "url": ["https://stats.gov.cn"],
+        }
+    )
+
+    agenda = prepare_agenda_events(df, today=pd.Timestamp("2026-07-31 17:00"), days=30)
+
+    assert agenda.iloc[0]["data_inicio"] == pd.Timestamp("2026-08-08")
+    assert agenda.iloc[0]["hora_local"] == "22:30"

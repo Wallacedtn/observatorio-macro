@@ -77,6 +77,11 @@ def main() -> None:
     try:
         print("[3/11] Atualizando histórico DI Futuro (B3)...")
         df_di = atualizar_historico_di_futuro()
+        ultima_di = pd.to_datetime(df_di.get("data"), errors="coerce").max()
+        if pd.isna(ultima_di) or (
+            pd.Timestamp.now().normalize() - pd.Timestamp(ultima_di).normalize()
+        ).days > 10:
+            raise RuntimeError("B3 não forneceu um snapshot recente; cache antigo preservado.")
         print(f"    ✔ DI Futuro ok ({len(df_di)} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar DI Futuro: {e}")
@@ -176,8 +181,17 @@ def main() -> None:
                 atualizar_consolidado=False,
             )
 
+        # O histórico completo já está nos CSVs. Na rotina diária, consultar
+        # apenas os releases recentes evita percorrer centenas de PDFs antigos
+        # e mantém a atualização dentro do limite do GitHub Actions.
         for s in ["ICC", "ICI", "ICS", "ICOM", "ICST", "ICE"]:
-            atualizar_fgv_indice(s, update_consolidado=False)
+            atualizar_fgv_indice(
+                s,
+                max_meses=3,
+                max_pages=1,
+                sleep_s=0.05,
+                update_consolidado=False,
+            )
         rebuild_sondagens_fgv_consolidado()
 
         print("    ✔ FGV ok.")
@@ -233,6 +247,7 @@ def main() -> None:
             conteudo_lookback_days=45,
         )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
+        print("    ✔ Curadoria por regras será calculada pelo site, sem API externa.")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Notícias: {e}")
 

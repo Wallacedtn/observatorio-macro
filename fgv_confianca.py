@@ -358,6 +358,14 @@ def _calc_delta_from_history(df_old: pd.DataFrame, mes_ref: str, nivel_atual: fl
 
 def _extract_pdf_url_from_release_html(html: str) -> Optional[str]:
     matches = re.findall(r'href="([^"]+\.pdf[^"]*)"', html, flags=re.IGNORECASE)
+    matches = [
+        url
+        for url in matches
+        if not any(
+            marker in url.lower()
+            for marker in ("cookie", "aviso-de-cookies", "politica-de-privacidade")
+        )
+    ]
     if not matches:
         return None
 
@@ -366,6 +374,8 @@ def _extract_pdf_url_from_release_html(html: str) -> Optional[str]:
         s = 0
         if "sites/default/files" in ul:
             s += 10
+        if "press-release" in ul or "sondagem" in ul:
+            s += 5
         return -s
 
     matches = sorted(matches, key=score)

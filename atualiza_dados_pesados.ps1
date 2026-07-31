@@ -28,8 +28,12 @@ function Invoke-ProjectPython {
 }
 
 $previousNetwork = $env:TESOURO_ALLOW_NETWORK
+$previousPythonUtf8 = $env:PYTHONUTF8
+$previousPythonUnbuffered = $env:PYTHONUNBUFFERED
 try {
     $env:TESOURO_ALLOW_NETWORK = '1'
+    $env:PYTHONUTF8 = '1'
+    $env:PYTHONUNBUFFERED = '1'
     Invoke-ProjectPython -Arguments @('atualiza_dados_pesados.py')
     Invoke-ProjectPython -Arguments @('verificar_dados.py', '--strict')
 } finally {
@@ -37,6 +41,16 @@ try {
         Remove-Item Env:TESOURO_ALLOW_NETWORK -ErrorAction SilentlyContinue
     } else {
         $env:TESOURO_ALLOW_NETWORK = $previousNetwork
+    }
+    if ($null -eq $previousPythonUtf8) {
+        Remove-Item Env:PYTHONUTF8 -ErrorAction SilentlyContinue
+    } else {
+        $env:PYTHONUTF8 = $previousPythonUtf8
+    }
+    if ($null -eq $previousPythonUnbuffered) {
+        Remove-Item Env:PYTHONUNBUFFERED -ErrorAction SilentlyContinue
+    } else {
+        $env:PYTHONUNBUFFERED = $previousPythonUnbuffered
     }
 }
 

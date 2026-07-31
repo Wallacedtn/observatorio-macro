@@ -41,9 +41,20 @@ Para auditar os arquivos sem consultar fontes externas:
 
 ## Atualização automática
 
-O arquivo `.github/workflows/atualizar-dados.yml` está preparado para rodar de segunda a sexta, às **20h17 no horário de São Paulo**, além de permitir execução manual pela área *Actions* do GitHub.
+Existem duas rotinas independentes no GitHub Actions, sempre no horário de São Paulo:
 
-O horário foi escolhido para capturar a maior parte dos fechamentos do dia e evitar o início exato da hora, quando execuções agendadas podem sofrer mais atraso. A automação publica somente a pasta `data/` depois da auditoria.
+- `.github/workflows/atualizar-conteudo.yml`: atualiza notícias para a curadoria automática às **7h17, 12h37 e 18h17**, de segunda a sexta;
+- `.github/workflows/atualizar-dados.yml`: atualiza todas as bases macro e de mercado às **20h17**, de segunda a sexta.
+
+A leitura diária, o panorama semanal, a matriz de investimentos e o monitor de riscos são produzidos por regras locais auditáveis. Os arquivos novos só são publicados depois das validações; se uma fonte falhar, a última base válida continua no site.
+
+A curadoria consulta fontes primárias brasileiras — IBGE, Banco Central do Brasil e Agência Brasil — e fontes institucionais internacionais como Federal Reserve, BCE, FMI, BIS, OCDE e Banco Mundial. A seleção equilibra tema e origem para evitar que uma única agência domine a abertura. O arquivo `data/noticias/status_fontes.json` registra quantos itens e fontes participaram de cada atualização.
+
+### Política de custo zero
+
+O funcionamento publicado não usa API de IA, não exige cartão, créditos ou segredos e não gera cobrança por modelo. O módulo experimental `editorial_ai.py` permanece desligado e fora das rotinas agendadas, para uma eventual avaliação futura.
+
+Se essa decisão mudar no futuro, a ativação deverá ser feita em uma etapa separada, com orçamento aprovado, chave nova armazenada apenas como segredo e testes de custo antes da publicação.
 
 ## Publicar para clientes
 
@@ -57,7 +68,7 @@ Pré-requisitos que dependem do proprietário do projeto:
 4. na área de compartilhamento, decidir se o acesso será público ou restrito a e-mails;
 5. confirmar no GitHub que a automação possui permissão para gravar o conteúdo do repositório.
 
-Não há chaves de API obrigatórias no site. Se forem adicionadas no futuro, devem ficar nos segredos do Streamlit/GitHub, nunca dentro do repositório.
+Não há chave de IA no GitHub Actions, no Streamlit ou no navegador.
 
 Referências oficiais: [publicação no Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [controle de acesso](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) e [agendamento no GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 

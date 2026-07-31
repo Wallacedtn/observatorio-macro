@@ -27,6 +27,7 @@ class DatasetSpec:
     erro_dias: int
     minimo_linhas: int = 2
     formato_data: str | None = None
+    bloqueante: bool = True
 
 
 DATASETS: tuple[DatasetSpec, ...] = (
@@ -49,6 +50,16 @@ DATASETS: tuple[DatasetSpec, ...] = (
         4,
         10,
         50,
+        bloqueante=False,
+    ),
+    DatasetSpec(
+        "Diferencial de juros BR–EUA",
+        "data/curto_prazo/risco_brasil_spread_10y.csv",
+        ("data",),
+        4,
+        10,
+        30,
+        bloqueante=False,
     ),
     DatasetSpec(
         "Tesouro Direto",
@@ -58,7 +69,21 @@ DATASETS: tuple[DatasetSpec, ...] = (
         10,
         100,
     ),
-    DatasetSpec("Mercados globais", "data/mundo/mercados_globais.csv", ("data",), 4, 10, 30),
+    DatasetSpec(
+        "Mercados globais",
+        "data/mundo/mercados_globais.csv",
+        (
+            "sp500_data_ref",
+            "vix_data_ref",
+            "ust_10y_data_ref",
+            "wti_data_ref",
+            "ouro_data_ref",
+        ),
+        4,
+        10,
+        30,
+        bloqueante=False,
+    ),
     DatasetSpec(
         "Focus",
         "data/expectativas/focus_expectativas_anuais.csv",
@@ -125,8 +150,10 @@ def _read_csv(path: Path) -> pd.DataFrame:
 def _parse_dates(values: pd.Series, date_format: str | None = None) -> pd.Series:
     cleaned = values.astype("string").str.strip()
     if date_format:
-        return pd.to_datetime(cleaned, format=date_format, errors="coerce")
-    return pd.to_datetime(cleaned, format="mixed", dayfirst=True, errors="coerce")
+        parsed = pd.to_datetime(cleaned, format=date_format, errors="coerce", utc=True)
+    else:
+        parsed = pd.to_datetime(cleaned, format="mixed", dayfirst=True, errors="coerce", utc=True)
+    return parsed.dt.tz_convert(None)
 
 
 def _result(nome: str, arquivo: str, estado: str, mensagem: str, **extra: object) -> dict:
@@ -160,12 +187,15 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
             linhas=len(frame),
         )
 
-    column = next((name for name in spec.colunas_data if name in frame.columns), None)
-    if column is None:
+    columns = [name for name in spec.colunas_data if name in frame.columns]
+    if not columns:
         expected = ", ".join(spec.colunas_data)
         return _result(spec.nome, spec.arquivo, "erro", f"coluna de data ausente ({expected})")
 
-    dates = _parse_dates(frame[column], spec.formato_data).dropna()
+    dates = pd.concat(
+        [_parse_dates(frame[column], spec.formato_data) for column in columns],
+        ignore_index=True,
+    ).dropna()
     if dates.empty:
         return _result(spec.nome, spec.arquivo, "erro", "nenhuma data válida encontrada")
 
@@ -181,8 +211,12 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
             linhas=len(frame),
         )
     if age_days > spec.erro_dias:
-        state = "erro"
-        message = f"defasagem crítica: {age_days} dias"
+        if spec.bloqueante:
+            state = "erro"
+            message = f"defasagem crítica: {age_days} dias"
+        else:
+            state = "atencao"
+            message = f"fonte indisponível; indicador ocultado ({age_days} dias)"
     elif age_days > spec.aviso_dias:
         state = "atencao"
         message = f"verificar defasagem: {age_days} dias"

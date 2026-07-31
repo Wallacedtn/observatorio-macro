@@ -47,8 +47,13 @@ def _ensure_parent(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
 
 
-def _download_csv_to_df(url: str) -> pd.DataFrame:
-    resp = _get_with_retry(url, max_attempts=3, timeout=20)
+def _download_csv_to_df(
+    url: str,
+    *,
+    max_attempts: int = 3,
+    timeout: int = 20,
+) -> pd.DataFrame:
+    resp = _get_with_retry(url, max_attempts=max_attempts, timeout=timeout)
     txt = resp.text
     return pd.read_csv(StringIO(txt))
 
@@ -179,7 +184,10 @@ def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFra
     start = (pd.Timestamp.now().normalize() - pd.Timedelta(days=max(30, int(lookback_days)))).strftime("%Y-%m-%d")
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
     try:
-        df = _download_csv_to_df(url)
+        # O painel consulta onze séries do FRED. Uma espera longa em cada uma
+        # pode estourar o limite do job inteiro; a rotina diária prefere uma
+        # tentativa curta e preserva o cache quando a fonte está indisponível.
+        df = _download_csv_to_df(url, max_attempts=1, timeout=10)
     except Exception:
         return pd.DataFrame(columns=["data", "valor"])
 
@@ -559,6 +567,9 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     ]
     df_all = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=["data"])
     df_all = df_all.dropna(subset=["data"])
+    value_columns = [column for column in df_all.columns if column != "data"]
+    if value_columns:
+        df_all = df_all.dropna(subset=value_columns, how="all")
     df_all = df_all.sort_values("data")
     df_all = df_all.drop_duplicates(subset=["data"], keep="last")
 
