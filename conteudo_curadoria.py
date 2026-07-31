@@ -16,19 +16,28 @@ def _normalizar(texto: object) -> str:
 _THEMES = (
     (
         "Inflação e juros",
-        r"inflacao|ipca|igp|inpc|selic|copom|juros|banco central|focus|fomc|fed|bce|ecb|cpi|hicp",
+        r"inflacao|inflation|consumer prices?|ipca|igp|inpc|selic|copom|juros|interest rates?|"
+        r"policy rate|monetary policy|banco central|central bank|focus|hicp|\b(?:fomc|fed|bce|ecb|cpi)\b",
     ),
     (
         "Atividade e crédito",
-        r"pib|atividade|industria|producao|varejo|servicos|emprego|desemprego|salario|renda|credito|inadimpl",
+        r"pib|gdp|atividade|economic activity|growth|industria|industry|producao|production|varejo|retail|"
+        r"servicos|services|emprego|employment|jobs|desemprego|unemployment|labor|labour|salario|wages?|"
+        r"renda|income|credito|credit|inadimpl|delinquen",
     ),
     (
         "Fiscal e política econômica",
-        r"fiscal|divida|deficit|superavit|imposto|tribut|tarifa|orcamento|arcabouco|exporta|importa|balanca|comerc",
+        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|tax|tribut|arrecadacao|receita federal|"
+        r"tarifa|tariff|orcamento|budget|arcabouco|exporta|exports?|importa|imports?|balanca|trade|comerc",
     ),
     (
         "Mercados e cenário global",
-        r"cambio|dolar|bolsa|ibovespa|petroleo|commodit|ouro|risco|ormuz|ira|china|eua|europa|sanções|sancoes",
+        r"cambio|exchange rate|dolar|dollar|ibovespa|petroleo|oil|commodit|ouro|gold|risco|risk|ormuz|"
+        r"china|europa|europe|sanções|sancoes|sanctions|\b(?:ira|eua|usa)\b|"
+        r"\bbolsa\b.{0,50}\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b|"
+        r"\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b.{0,50}\bbolsa\b|\bbolsa de valores\b|"
+        r"\b(?:stocks?|equities|markets?)\b.{0,50}\b(?:rise|fall|rally|drop|gain|loss)\b|"
+        r"\b(?:rise|fall|rally|drop|gain|loss)\b.{0,50}\b(?:stocks?|equities|markets?)\b",
     ),
 )
 
@@ -61,47 +70,72 @@ def clean_news_summary(value: object, max_chars: int = 220) -> str:
 def why_news_matters(title: object, summary: object = "", scope: object = "") -> str:
     titulo = _normalizar(title)
     texto = _normalizar(f"{title} {summary}")
-    if re.search(r"petroleo|ormuz|ira|commodit", titulo):
+    if re.search(r"petroleo|oil|ormuz|ira|commodit", titulo):
         return "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
-    if re.search(r"dolar|cambio|bolsa|ibovespa|risco|ouro", titulo):
+    if re.search(r"dolar|dollar|cambio|exchange rate|ibovespa|risco|risk|ouro|gold|bolsa de valores", titulo):
         return "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
-    if re.search(r"inflacao|ipca|inpc|igp|cpi|hicp", texto):
+    if re.search(r"inflacao|inflation|consumer prices?|ipca|inpc|igp|cpi|hicp", texto):
         return "Pode alterar a leitura de juros reais, renda disponível e duração da política monetária."
-    if re.search(r"selic|copom|fomc|fed|bce|ecb|banco central|juros", texto):
+    if re.search(r"selic|copom|banco central|central bank|juros|interest rates?|monetary policy|\b(?:fomc|fed|bce|ecb)\b", texto):
         return "Pode mexer com a curva de juros, o custo de capital e a precificação dos ativos."
-    if re.search(r"pib|atividade|industria|producao|varejo|servicos", texto):
+    if re.search(r"pib|gdp|atividade|economic activity|growth|industria|industry|producao|production|varejo|retail|servicos|services", texto):
         return "Atualiza a força do ciclo econômico e as perspectivas de lucros e qualidade do crédito."
-    if re.search(r"emprego|desemprego|salario|renda", texto):
+    if re.search(r"emprego|employment|jobs|desemprego|unemployment|labor|labour|salario|wages?|renda|income", texto):
         return "Ajuda a avaliar consumo, inflação de serviços e capacidade de pagamento das famílias."
-    if re.search(r"credito|inadimpl", texto):
+    if re.search(r"credito|credit|inadimpl|delinquen", texto):
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
-    if re.search(r"fiscal|divida|deficit|superavit|imposto|tribut|orcamento|arcabouco", texto):
+    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|tax|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
-    if re.search(r"tarifa|exporta|importa|balanca|comerc", texto):
+    if re.search(r"tarifa|tariff|exporta|exports?|importa|imports?|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
-    if re.search(r"petroleo|ormuz|ira|commodit", texto):
+    if re.search(r"petroleo|oil|ormuz|ira|commodit", texto):
         return "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
-    if re.search(r"dolar|cambio|bolsa|ibovespa|risco|ouro", texto):
+    if re.search(r"dolar|dollar|cambio|exchange rate|ibovespa|risco|risk|ouro|gold|bolsa de valores", texto):
         return "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
     if _normalizar(scope) == "global":
         return "Pode alterar o ambiente externo para juros, câmbio e ativos de mercados emergentes."
     return "Ajuda a confirmar ou desafiar o cenário macroeconômico monitorado pelo painel."
 
 
-def _relevance_score(title: str, summary: str, date: pd.Timestamp, today: pd.Timestamp) -> float:
+def _relevance_score(
+    title: str,
+    summary: str,
+    date: pd.Timestamp,
+    today: pd.Timestamp,
+    source: str = "",
+) -> float:
     texto_titulo = _normalizar(title)
     texto = _normalizar(f"{title} {summary}")
     score = 0.0
     high_signal = (
-        r"focus|ipca|inflacao|selic|copom|fomc|fed|bce|ecb|pib|"
-        r"desemprego|emprego|credito|fiscal|divida|dolar|cambio|bolsa|ibovespa|petroleo"
+        r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|interest rates?|"
+        r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|unemployment|emprego|employment|"
+        r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil"
     )
-    medium_signal = r"juros|salario|renda|industria|varejo|servicos|tarifa|exporta|importa|commodit|ormuz"
+    medium_signal = (
+        r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
+        r"tarifa|tariff|exporta|exports?|importa|imports?|commodit|ormuz|trade"
+    )
     score += 4.0 * len(re.findall(high_signal, texto_titulo))
     score += 2.0 * len(re.findall(medium_signal, texto_titulo))
     score += 1.0 * len(re.findall(high_signal, texto))
     age = max(0, int((today.normalize() - date.normalize()).days))
     score += max(0, 7 - age) * 0.7
+    source_key = _normalizar(source)
+    if source_key in {"ibge", "banco central do brasil"}:
+        score += 2.5
+    elif source_key in {
+        "federal reserve",
+        "banco central europeu",
+        "fmi",
+        "bis",
+        "ocde",
+        "banco mundial",
+        "banco da inglaterra",
+        "banco do japao",
+        "banco do canada",
+    }:
+        score += 1.5
     return score
 
 
@@ -145,8 +179,8 @@ def prepare_editorial_news(
     ]
     hoje = pd.Timestamp(today)
     out["score"] = [
-        _relevance_score(t, r, d, hoje)
-        for t, r, d in zip(out["titulo"], out["resumo"], out["data"])
+        _relevance_score(t, r, d, hoje, f)
+        for t, r, d, f in zip(out["titulo"], out["resumo"], out["data"], out["fonte"])
     ]
     out["_title_key"] = out["titulo"].map(_normalizar)
     out = out.sort_values(["score", "data"], ascending=[False, False])
@@ -161,14 +195,37 @@ def select_editorial_highlights(news: pd.DataFrame, limit: int = 3) -> pd.DataFr
         return pd.DataFrame(columns=[] if news is None else news.columns)
     ordered = news.sort_values(["score", "data"], ascending=[False, False])
     chosen: list[int] = []
-    themes: set[str] = set()
-    for idx, row in ordered.iterrows():
-        theme = str(row.get("tema", ""))
-        if theme and theme not in themes:
-            chosen.append(idx)
-            themes.add(theme)
+    sources: set[str] = set()
+    theme_order = [str(value) for value in ordered["tema"].dropna().drop_duplicates().tolist()]
+
+    # Mantém variedade temática e, dentro de cada tema, prefere uma fonte que
+    # ainda não apareceu. Assim uma única agência não domina toda a abertura.
+    for theme in theme_order:
+        candidates = ordered[ordered["tema"].astype(str).eq(theme)]
+        picked = None
+        for idx, row in candidates.iterrows():
+            source = _normalizar(row.get("fonte", ""))
+            if source and source not in sources:
+                picked = idx
+                break
+        if picked is None and not candidates.empty:
+            picked = candidates.index[0]
+        if picked is not None:
+            chosen.append(picked)
+            sources.add(_normalizar(ordered.loc[picked].get("fonte", "")))
         if len(chosen) >= limit:
             break
+
+    if len(chosen) < limit:
+        for idx, row in ordered.iterrows():
+            if idx in chosen:
+                continue
+            source = _normalizar(row.get("fonte", ""))
+            if source and source not in sources:
+                chosen.append(idx)
+                sources.add(source)
+            if len(chosen) >= limit:
+                break
     if len(chosen) < limit:
         remaining = [idx for idx in ordered.index if idx not in chosen]
         chosen.extend(remaining[: limit - len(chosen)])

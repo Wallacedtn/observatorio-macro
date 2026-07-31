@@ -10,7 +10,8 @@ import re
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
+from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 
 import pandas as pd
@@ -29,6 +30,12 @@ from utils import _get_with_retry
 RSS_AGENCIA_BRASIL_ULTIMAS = "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"
 RSS_AGENCIA_BRASIL_ECONOMIA = "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml"
 RSS_AGENCIA_BRASIL_POLITICA = "https://agenciabrasil.ebc.com.br/rss/politica/feed.xml"
+
+API_IBGE_NOTICIAS = "https://servicodados.ibge.gov.br/api/v3/noticias/"
+IBGE_NEWS_BASE = "https://agenciadenoticias.ibge.gov.br"
+
+RSS_BCB_NOTICIAS = "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias"
+RSS_BCB_ATAS_COPOM = "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/atascopom"
 
 AGENCIA_BRASIL_BASE = "https://agenciabrasil.ebc.com.br"
 AGENCIA_BRASIL_ECONOMIA_URL = f"{AGENCIA_BRASIL_BASE}/economia"
@@ -328,6 +335,113 @@ def _fetch_feed_text(url: str, timeout: int = 30, max_attempts: int = 2) -> str:
     if last_exc:
         raise last_exc
     raise RuntimeError("Falha inesperada ao baixar feed")
+
+
+def _fetch_json_payload(
+    url: str,
+    *,
+    params: Optional[dict] = None,
+    timeout: int = 30,
+    max_attempts: int = 2,
+) -> Any:
+    """GET resiliente para APIs JSON usadas apenas no job de atualização."""
+
+    if not ALLOW_NETWORK:
+        raise RuntimeError(
+            "Rede desabilitada (runtime CSV-only). Rode o job com TESOURO_ALLOW_NETWORK=1 para atualizar notícias."
+        )
+
+    last_exc: Optional[Exception] = None
+    for attempt in range(1, int(max_attempts) + 1):
+        try:
+            response = requests.get(
+                str(url),
+                params=params or {},
+                headers=_DEFAULT_FEED_HEADERS,
+                timeout=timeout,
+            )
+            response.raise_for_status()
+            return response.json()
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last_exc = exc
+            if attempt >= int(max_attempts):
+                raise
+        except (requests.exceptions.RequestException, ValueError):
+            raise
+
+    if last_exc:
+        raise last_exc
+    raise RuntimeError("Falha inesperada ao baixar JSON")
+
+
+def _ibge_abs_url(value: object) -> str:
+    url = str(value or "").strip()
+    if not url:
+        return ""
+    if url.startswith(("http://", "https://")):
+        return url
+    if url.startswith("//"):
+        return "https:" + url
+    return IBGE_NEWS_BASE + "/" + url.lstrip("/")
+
+
+def _parse_ibge_api_items(payload: Any) -> list[dict]:
+    """Normaliza a API pública de notícias do IBGE para o schema editorial."""
+
+    if isinstance(payload, dict):
+        items = payload.get("items") or payload.get("conteudo") or []
+    elif isinstance(payload, list):
+        items = payload
+    else:
+        items = []
+
+    rows: list[dict] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = _first_nonempty(item.get("titulo"), item.get("title"))
+        link = _ibge_abs_url(_first_nonempty(item.get("link"), item.get("url")))
+        if not title or not link:
+            continue
+
+        raw_date = _first_nonempty(
+            item.get("data_publicacao"),
+            item.get("data"),
+            item.get("date"),
+        )
+        try:
+            date_value = pd.to_datetime(raw_date, errors="coerce", dayfirst=True)
+        except Exception:
+            date_value = None
+
+        summary = _strip_html(
+            _first_nonempty(
+                item.get("introducao"),
+                item.get("resumo"),
+                item.get("summary"),
+            )
+        )
+        if len(summary) > 520:
+            summary = summary[:520].rsplit(" ", 1)[0].rstrip() + "…"
+
+        image = _ibge_abs_url(
+            _first_nonempty(
+                item.get("imagem_destaque"),
+                item.get("imagem_intro"),
+                item.get("imagem"),
+            )
+        )
+        rows.append(
+            {
+                "data": date_value,
+                "titulo": title,
+                "resumo": summary,
+                "link": link,
+                "imagem_url": image,
+                "rss_url": API_IBGE_NOTICIAS,
+            }
+        )
+    return rows
 
 
 def _fetch_html_text(url: str, timeout: int = 30, max_attempts: int = 2) -> str:
@@ -1367,6 +1481,7 @@ def atualizar_noticias_multifonte_csv(
     max_conteudo_items: int = 90,
     conteudo_max_chars: int = 15000,
     conteudo_lookback_days: int = 45,
+    preservar_cache_days: int = 60,
 ) -> pd.DataFrame:
     """Atualiza o CSV offline de notícias com múltiplas fontes (Brasil + Global).
 
@@ -1380,6 +1495,17 @@ def atualizar_noticias_multifonte_csv(
         )
 
     fontes = [
+        # Brasil — fontes primárias para decisões e divulgações oficiais.
+        {
+            "fonte": "Banco Central do Brasil",
+            "rss_url": RSS_BCB_NOTICIAS,
+            "escopo": "Brasil",
+        },
+        {
+            "fonte": "Banco Central do Brasil",
+            "rss_url": RSS_BCB_ATAS_COPOM,
+            "escopo": "Brasil",
+        },
         # Brasil (alta qualidade, foco em economia / política econômica)
         {
             "fonte": "Agência Brasil",
@@ -1396,9 +1522,96 @@ def atualizar_noticias_multifonte_csv(
             "rss_url": RSS_AGENCIA_BRASIL_ULTIMAS,
             "escopo": "Brasil",
         },
+        # Mundo (fontes institucionais primárias; a etapa editorial filtra
+        # comunicados sem impacto macroeconômico claro).
+        {
+            "fonte": "Federal Reserve",
+            "rss_url": RSS_FED_PRESS_MONETARY,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Federal Reserve",
+            "rss_url": RSS_FED_SPEECHES,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco Central Europeu",
+            "rss_url": RSS_ECB_PRESS,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco Central Europeu",
+            "rss_url": RSS_ECB_BLOG,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "FMI",
+            "rss_url": RSS_IMF_NEWS,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "BIS",
+            "rss_url": RSS_BIS_PRESSRELS,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "OCDE",
+            "rss_url": RSS_OECD_NEWSROOM,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco Mundial",
+            "rss_url": RSS_WORLD_BANK_ALL_NEWS,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco da Inglaterra",
+            "rss_url": RSS_BOE_NEWS,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco do Japão",
+            "rss_url": RSS_BOJ_WHATSNEW,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "Banco do Canadá",
+            "rss_url": RSS_BANK_OF_CANADA_NEWS,
+            "escopo": "Global",
+        },
     ]
 
     rows: list[dict] = []
+
+    # IBGE: a API pública é mais estável em ambientes automatizados do que
+    # raspar a Agência de Notícias, que pode bloquear robôs.
+    try:
+        ibge_payload = _fetch_json_payload(
+            API_IBGE_NOTICIAS,
+            params={"qtd": max(int(max_items_por_fonte), 1), "page": 1},
+            timeout=30,
+            max_attempts=2,
+        )
+        for item in _parse_ibge_api_items(ibge_payload)[: int(max_items_por_fonte)]:
+            titulo = str(item.get("titulo") or "").strip()
+            resumo = str(item.get("resumo") or "").strip()
+            if somente_economia and not _is_economia_related(
+                titulo,
+                resumo,
+                min_score=min_score_economia,
+            ):
+                continue
+            rows.append(
+                {
+                    **item,
+                    "imagem_local": "",
+                    "fonte": "IBGE",
+                    "escopo": "Brasil",
+                    "atualizado_em": pd.Timestamp(datetime.now()),
+                }
+            )
+    except Exception as exc:
+        print(f"[NOTICIAS] Falha ao ler API do IBGE ({API_IBGE_NOTICIAS}): {exc}")
 
     # Extra Brasil: raspa a listagem de Economia para coletar mais itens do mês.
     # (RSS da Agência Brasil pode vir curto; a listagem costuma ter bem mais.)
@@ -1495,6 +1708,8 @@ def atualizar_noticias_multifonte_csv(
             titulo = str(it.get("titulo") or "").strip()
             resumo = str(it.get("resumo") or "").strip()
             link = str(it.get("link") or "").strip()
+            if link:
+                link = urljoin(str(rss_url or ""), link)
             if not titulo or not link:
                 continue
 
@@ -1573,9 +1788,43 @@ def atualizar_noticias_multifonte_csv(
     except Exception:
         pass
 
+    # Uma fonte indisponível não deve desaparecer do acervo no mesmo dia.
+    # Mantemos itens recentes do último CSV e substituímos pelo link quando a
+    # fonte volta a responder. O limite temporal evita acumular conteúdo velho.
+    df["_cache_order"] = 0
+    try:
+        if NOTICIAS_CSV.exists() and NOTICIAS_CSV.stat().st_size > 0:
+            cached = pd.read_csv(NOTICIAS_CSV)
+            if not cached.empty and {"data", "link"}.issubset(cached.columns):
+                cached["data"] = pd.to_datetime(cached["data"], errors="coerce")
+                cutoff = pd.Timestamp(datetime.now()).normalize() - pd.Timedelta(
+                    days=max(int(preservar_cache_days), 1)
+                )
+                cached = cached[
+                    cached["data"].notna()
+                    & (cached["data"] >= cutoff)
+                    & cached["link"].fillna("").astype(str).str.startswith("http")
+                ].copy()
+                cached["_cache_order"] = 1
+                for column in df.columns:
+                    if column not in cached.columns:
+                        cached[column] = None
+                for column in cached.columns:
+                    if column not in df.columns:
+                        df[column] = None
+                if not cached.empty:
+                    df = pd.concat([df, cached[df.columns]], ignore_index=True)
+    except Exception:
+        pass
+
     # ordena e dedup
-    df = df.sort_values(["data", "titulo"], ascending=[False, True], na_position="last")
+    df = df.sort_values(
+        ["data", "titulo", "_cache_order"],
+        ascending=[False, True, True],
+        na_position="last",
+    )
     df = df.drop_duplicates(subset=["link"], keep="first").reset_index(drop=True)
+    df = df.drop(columns=["_cache_order"], errors="ignore")
     if len(df) > int(max_total):
         df = df.head(int(max_total)).copy()
 

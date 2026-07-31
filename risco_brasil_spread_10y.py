@@ -146,6 +146,8 @@ def carregar_risco_brasil_spread_10y():
     # último ponto
     ult = df.iloc[-1]
     data_ult = ult["data"]
+    if (date.today() - data_ult).days > 10:
+        return (None, None, None, None, None, None, None)
     nivel = float(ult["spread_pb"])
 
     # variação vs D-1

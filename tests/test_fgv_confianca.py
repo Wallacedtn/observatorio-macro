@@ -30,6 +30,20 @@ def test_links_recentes_aceitam_noticias_do_portal():
     assert urls == ["https://portalibre.fgv.br/noticias/confianca-da-industria-avancou-em-junho"]
 
 
+def test_pdf_do_release_ignora_aviso_de_cookies():
+    html = """
+    <a href="/sites/default/files/aviso-de-cookies-fgv-ibre-.pdf">Cookies</a>
+    <a href="/sites/default/files/sondagem-da-industria_press-release_jul26.pdf">Release</a>
+    """
+
+    url = fgv._extract_pdf_url_from_release_html(html)
+
+    assert url == (
+        "https://portalibre.fgv.br/sites/default/files/"
+        "sondagem-da-industria_press-release_jul26.pdf"
+    )
+
+
 def test_nuci_mescla_release_sem_perder_historico(tmp_path: Path, monkeypatch):
     nuci_path = tmp_path / "nuci_capacidade.csv"
     nuci_path.write_text(

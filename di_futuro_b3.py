@@ -236,10 +236,19 @@ def atualizar_historico_di_futuro(caminho: str = HIST_PATH) -> pd.DataFrame:
 # CARREGAR HISTÓRICO
 # ============================================================
 
-def carregar_historico_di_futuro(caminho: str = HIST_PATH) -> pd.DataFrame:
+def carregar_historico_di_futuro(
+    caminho: str = HIST_PATH,
+    max_age_days: int | None = 10,
+) -> pd.DataFrame:
     if not os.path.exists(caminho):
         raise FileNotFoundError(f"Arquivo histórico não encontrado: {caminho}")
     df = pd.read_csv(caminho, parse_dates=["data"])
+    if max_age_days is not None and not df.empty:
+        latest = pd.to_datetime(df["data"], errors="coerce").max()
+        if pd.notna(latest):
+            age_days = (pd.Timestamp.now().normalize() - pd.Timestamp(latest).normalize()).days
+            if age_days > int(max_age_days):
+                return df.iloc[0:0].copy()
     df["data"] = df["data"].dt.date
     return df
 

@@ -54,6 +54,60 @@ def test_termo_generico_apenas_no_resumo_nao_transforma_assunto_em_macro():
     assert news.empty
 
 
+def test_bolsa_familia_nao_e_classificada_como_mercado_financeiro():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-30"],
+            "titulo": ["Caixa paga Bolsa Família a beneficiários com NIS final 9"],
+            "resumo": ["Pagamento mensal do benefício social."],
+            "link": ["https://exemplo.com/bolsa-familia"],
+            "fonte": ["Agência Brasil"],
+            "escopo": ["Brasil"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-31"), days=7)
+
+    assert news.empty
+
+
+def test_bolsa_em_movimento_continua_classificada_como_mercado():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-30"],
+            "titulo": ["Bolsa avança com alívio externo e dólar cai"],
+            "resumo": ["Mercados reagem à decisão de juros."],
+            "link": ["https://exemplo.com/mercados"],
+            "fonte": ["Fonte"],
+            "escopo": ["Brasil"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-31"), days=7)
+
+    assert len(news) == 1
+    assert news.iloc[0]["tema"] == "Mercados e cenário global"
+
+
+def test_federal_nao_aciona_sigla_fed_e_arrecadacao_e_fiscal():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-30"],
+            "titulo": ["Arrecadação federal cresce 7,7% em junho"],
+            "resumo": ["Receitas somaram R$ 264,4 bilhões."],
+            "link": ["https://exemplo.com/arrecadacao"],
+            "fonte": ["Fonte"],
+            "escopo": ["Brasil"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-31"), days=7)
+
+    assert len(news) == 1
+    assert news.iloc[0]["tema"] == "Fiscal e política econômica"
+    assert "prêmio fiscal" in news.iloc[0]["por_que_importa"]
+
+
 def test_highlights_buscam_diversidade_de_temas():
     news = pd.DataFrame(
         {

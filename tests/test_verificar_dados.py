@@ -32,6 +32,70 @@ def test_check_dataset_bloqueia_base_defasada(tmp_path):
     assert "defasagem crítica" in result["mensagem"]
 
 
+def test_check_dataset_nao_bloqueante_oculta_base_defasada(tmp_path):
+    path = tmp_path / "data" / "serie.csv"
+    path.parent.mkdir(parents=True)
+    pd.DataFrame({"data": ["2026-06-01", "2026-06-02"], "valor": [1, 2]}).to_csv(path, index=False)
+    spec = DatasetSpec(
+        "Série opcional",
+        "data/serie.csv",
+        ("data",),
+        3,
+        7,
+        2,
+        bloqueante=False,
+    )
+
+    result = check_dataset(spec, tmp_path, pd.Timestamp("2026-07-14"))
+
+    assert result["estado"] == "atencao"
+    assert "indicador ocultado" in result["mensagem"]
+
+
+def test_check_dataset_usa_referencias_reais_e_ignora_snapshot_vazio(tmp_path):
+    path = tmp_path / "data" / "mercados.csv"
+    path.parent.mkdir(parents=True)
+    pd.DataFrame(
+        {
+            "data": ["2026-07-10", "2026-07-31"],
+            "sp500_data_ref": ["2026-07-10", None],
+            "vix_data_ref": ["2026-07-11", None],
+        }
+    ).to_csv(path, index=False)
+    spec = DatasetSpec(
+        "Mercados globais",
+        "data/mercados.csv",
+        ("sp500_data_ref", "vix_data_ref"),
+        4,
+        10,
+        2,
+        bloqueante=False,
+    )
+
+    result = check_dataset(spec, tmp_path, pd.Timestamp("2026-07-31"))
+
+    assert result["estado"] == "atencao"
+    assert result["referencia"] == "2026-07-11"
+    assert "indicador ocultado" in result["mensagem"]
+
+
+def test_check_dataset_normaliza_referencias_com_e_sem_fuso(tmp_path):
+    path = tmp_path / "data" / "serie.csv"
+    path.parent.mkdir(parents=True)
+    pd.DataFrame(
+        {
+            "data_ref_a": ["2026-07-12", None],
+            "data_ref_b": [None, "2026-07-13T21:00:00+00:00"],
+        }
+    ).to_csv(path, index=False)
+    spec = DatasetSpec("Série teste", "data/serie.csv", ("data_ref_a", "data_ref_b"), 3, 7, 2)
+
+    result = check_dataset(spec, tmp_path, pd.Timestamp("2026-07-14"))
+
+    assert result["estado"] == "ok"
+    assert result["referencia"] == "2026-07-13"
+
+
 def test_auditoria_exige_cobertura_futura_da_agenda(tmp_path):
     data_dir = tmp_path / "data"
     agenda_dir = data_dir / "agenda"

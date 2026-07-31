@@ -138,7 +138,7 @@ def clean_agenda_event(event: object) -> str:
     cleaned = re.sub(r"^(Brasil|EUA|Europa|China):\s*", "", str(event or ""), flags=re.I).strip()
     cleaned = re.sub(r"^ECB:", "BCE:", cleaned, flags=re.I)
     cleaned = re.sub(r"\s*\(dia 2\)", "", cleaned, flags=re.I)
-    return cleaned
+    return cleaned[:1].upper() + cleaned[1:] if cleaned else ""
 
 
 def format_agenda_date(start: object, end: object, *, compact: bool = True) -> str:
@@ -171,7 +171,7 @@ def prepare_agenda_events(
     today: pd.Timestamp,
     days: int = 30,
 ) -> pd.DataFrame:
-    """Filtra a agenda futura e consolida reuniões iguais em dias consecutivos."""
+    """Filtra eventos futuros, converte horários para Brasília e consolida reuniões."""
 
     colunas = [
         "data_inicio", "data_fim", "regiao", "evento", "hora_local",
@@ -181,17 +181,46 @@ def prepare_agenda_events(
         return pd.DataFrame(columns=colunas)
 
     out = df.copy()
+    now = pd.Timestamp(today)
+    if now.tzinfo is not None:
+        now = now.tz_convert("America/Sao_Paulo").tz_localize(None)
     out["data"] = pd.to_datetime(out["data"], errors="coerce").dt.normalize()
-    inicio = pd.Timestamp(today).normalize()
+    inicio = now.normalize()
     fim = inicio + pd.Timedelta(days=days)
     out = out[out["data"].between(inicio, fim)].dropna(subset=["data", "evento"])
     if out.empty:
         return pd.DataFrame(columns=colunas)
 
-    for coluna in ["regiao", "hora_local", "fonte", "url", "importancia"]:
+    for coluna in ["regiao", "hora_local", "timezone", "fonte", "url", "importancia"]:
         if coluna not in out.columns:
             out[coluna] = ""
         out[coluna] = out[coluna].fillna("").astype(str)
+
+    def _to_brasilia(row: pd.Series) -> tuple[pd.Timestamp, str, pd.Timestamp | None]:
+        official_date = pd.Timestamp(row["data"]).normalize()
+        time_text = str(row.get("hora_local") or "").strip()
+        if not time_text or time_text in {"00:00", "0:00"}:
+            return official_date, "", None
+        match = re.fullmatch(r"(\d{1,2}):(\d{2})", time_text)
+        if not match:
+            return official_date, time_text, None
+        hour, minute = int(match.group(1)), int(match.group(2))
+        naive = official_date + pd.Timedelta(hours=hour, minutes=minute)
+        source_timezone = str(row.get("timezone") or "America/Sao_Paulo").strip()
+        try:
+            brasilia = naive.tz_localize(source_timezone).tz_convert("America/Sao_Paulo").tz_localize(None)
+        except Exception:
+            brasilia = naive
+        return brasilia.normalize(), brasilia.strftime("%H:%M"), brasilia
+
+    converted = out.apply(_to_brasilia, axis=1)
+    out["_data_exibicao"] = [item[0] for item in converted]
+    out["_hora_exibicao"] = [item[1] for item in converted]
+    out["_data_hora_brasilia"] = [item[2] for item in converted]
+    timed = out["_data_hora_brasilia"].notna()
+    out = out[~timed | (out["_data_hora_brasilia"] >= now)].copy()
+    if out.empty:
+        return pd.DataFrame(columns=colunas)
     out["evento"] = out["evento"].fillna("").astype(str).str.strip()
     out = out.drop_duplicates(subset=["data", "evento", "regiao"]).sort_values(
         ["data", "regiao", "evento"]
@@ -207,19 +236,21 @@ def prepare_agenda_events(
     ):
         atual: Optional[dict] = None
         for _, row in eventos_iguais.sort_values("data").iterrows():
-            if atual is not None and row["data"] <= atual["data_fim"] + pd.Timedelta(days=1):
-                atual["data_fim"] = row["data"]
-                if not atual["hora_local"] and row["hora_local"]:
-                    atual["hora_local"] = row["hora_local"]
+            if atual is not None and row["data"] <= atual["_data_oficial_fim"] + pd.Timedelta(days=1):
+                atual["_data_oficial_fim"] = row["data"]
+                atual["data_fim"] = row["_data_exibicao"]
+                if not atual["hora_local"] and row["_hora_exibicao"]:
+                    atual["hora_local"] = row["_hora_exibicao"]
                 continue
             impacto = _impacto_evento(row["evento"], row["importancia"])
             atual = {
-                "data_inicio": row["data"],
-                "data_fim": row["data"],
+                "data_inicio": row["_data_exibicao"],
+                "data_fim": row["_data_exibicao"],
+                "_data_oficial_fim": row["data"],
                 "regiao": row["regiao_nome"],
                 "evento": row["evento"],
                 "evento_key": row["evento_key"],
-                "hora_local": row["hora_local"],
+                "hora_local": row["_hora_exibicao"],
                 "fonte": row["fonte"],
                 "url": row["url"],
                 "impacto": impacto,
@@ -227,7 +258,7 @@ def prepare_agenda_events(
             }
             grupos.append(atual)
 
-    result = pd.DataFrame(grupos).drop(columns=["evento_key"])
+    result = pd.DataFrame(grupos).drop(columns=["evento_key", "_data_oficial_fim"])
     prioridade = {"Alto": 0, "Médio": 1, "Regular": 2}
     result["_prioridade"] = result["impacto"].map(prioridade).fillna(3)
     return result.sort_values(["data_inicio", "_prioridade", "evento"]).drop(
