@@ -134,3 +134,22 @@ def test_report_period_e_freshness_em_portugues():
 def test_report_antigo_sai_da_janela_editorial():
     state, _ = report_freshness("Janeiro, 2025", today=pd.Timestamp("2026-07-13"))
     assert state == "defasado"
+
+
+def test_taxa_de_desocupacao_e_classificada_como_atividade():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-30"],
+            "titulo": ["A taxa de desocupação é de 5,4% no trimestre encerrado em junho"],
+            "resumo": ["O rendimento real habitual foi de R$ 3.738."],
+            "link": ["https://exemplo.com/desocupacao"],
+            "fonte": ["IBGE"],
+            "escopo": ["Brasil"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-31"), days=7)
+
+    assert len(news) == 1
+    assert news.iloc[0]["tema"] == "Atividade e crédito"
+    assert "consumo" in news.iloc[0]["por_que_importa"]
