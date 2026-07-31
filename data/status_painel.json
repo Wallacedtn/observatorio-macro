@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-07-31T19:06:51-03:00",
+  "gerado_em": "2026-07-31T19:38:50-03:00",
   "resumo": {
-    "ok": 19,
-    "atencao": 3,
+    "ok": 20,
+    "atencao": 2,
     "erro": 0
   },
   "fontes": [
@@ -51,7 +51,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-31",
       "idade_dias": 0,
-      "linhas": 3057
+      "linhas": 3077
     },
     {
       "nome": "DI Futuro",
@@ -83,11 +83,11 @@
     {
       "nome": "Mercados globais",
       "arquivo": "data/mundo/mercados_globais.csv",
-      "estado": "atencao",
-      "mensagem": "fonte indisponível; indicador ocultado (18 dias)",
-      "referencia": "2026-07-13",
-      "idade_dias": 18,
-      "linhas": 456
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-07-30",
+      "idade_dias": 1,
+      "linhas": 468
     },
     {
       "nome": "Focus",
