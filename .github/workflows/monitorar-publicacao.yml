@@ -1,0 +1,94 @@
+name: Monitorar publicação do Observatório
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "monitorar_publicacao.py"
+      - ".github/workflows/monitorar-publicacao.yml"
+  workflow_run:
+    workflows:
+      - Atualizar dados do painel
+      - Atualizar notícias e curadoria
+    types: [completed]
+  schedule:
+    - cron: "7 9 * * 1-5"
+      timezone: "America/Sao_Paulo"
+    - cron: "7 21 * * 1-5"
+      timezone: "America/Sao_Paulo"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: observatorio-monitoramento
+  cancel-in-progress: true
+
+jobs:
+  monitorar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v6
+
+      - name: Preparar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Verificar dados e site público
+        id: verificacao
+        continue-on-error: true
+        env:
+          CONCLUSAO_ORIGEM: ${{ github.event.workflow_run.conclusion }}
+        run: >-
+          python monitorar_publicacao.py
+          --strict
+          --upstream-conclusion "$CONCLUSAO_ORIGEM"
+          --output artifacts/status_publicacao.json
+
+      - name: Guardar relatório do monitoramento
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: status-publicacao
+          path: artifacts/status_publicacao.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Abrir ou atualizar alerta no GitHub
+        if: steps.verificacao.outcome == 'failure'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITULO: "[Monitoramento] Observatório Macro requer atenção"
+        shell: bash
+        run: |
+          NUMERO=$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "[Monitoramento] Observatório Macro requer atenção") | .number' | head -n 1)
+          LINK="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          MENSAGEM=$(printf 'A verificação automática detectou uma falha nos dados, na rotina anterior ou no site público.\n\nExecução: %s\n\nO relatório técnico está disponível no artefato `status-publicacao`.' "$LINK")
+          if [ -n "$NUMERO" ]; then
+            gh issue comment "$NUMERO" --body "$MENSAGEM"
+          else
+            gh issue create --title "$TITULO" --body "$MENSAGEM"
+          fi
+
+      - name: Encerrar alerta recuperado
+        if: steps.verificacao.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          NUMERO=$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "[Monitoramento] Observatório Macro requer atenção") | .number' | head -n 1)
+          if [ -n "$NUMERO" ]; then
+            gh issue comment "$NUMERO" --body "A verificação seguinte foi concluída com sucesso. O alerta foi encerrado automaticamente."
+            gh issue close "$NUMERO" --reason completed
+          fi
+
+      - name: Marcar execução como falha
+        if: steps.verificacao.outcome == 'failure'
+        run: exit 1
