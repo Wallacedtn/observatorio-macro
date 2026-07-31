@@ -22,12 +22,12 @@ _THEMES = (
     (
         "Atividade e crédito",
         r"pib|gdp|atividade|economic activity|growth|industria|industry|producao|production|varejo|retail|"
-        r"servicos|services|emprego|employment|jobs|desemprego|unemployment|labor|labour|salario|wages?|"
+        r"servicos|services|emprego|employment|jobs|desemprego|desocupacao|unemployment|labor|labour|salario|wages?|"
         r"renda|income|credito|credit|inadimpl|delinquen",
     ),
     (
         "Fiscal e política econômica",
-        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|tax|tribut|arrecadacao|receita federal|"
+        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\\btax(?:es)?\\b|tribut|arrecadacao|receita federal|"
         r"tarifa|tariff|orcamento|budget|arcabouco|exporta|exports?|importa|imports?|balanca|trade|comerc",
     ),
     (
@@ -80,11 +80,11 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Pode mexer com a curva de juros, o custo de capital e a precificação dos ativos."
     if re.search(r"pib|gdp|atividade|economic activity|growth|industria|industry|producao|production|varejo|retail|servicos|services", texto):
         return "Atualiza a força do ciclo econômico e as perspectivas de lucros e qualidade do crédito."
-    if re.search(r"emprego|employment|jobs|desemprego|unemployment|labor|labour|salario|wages?|renda|income", texto):
+    if re.search(r"emprego|employment|jobs|desemprego|desocupacao|unemployment|labor|labour|salario|wages?|renda|income", texto):
         return "Ajuda a avaliar consumo, inflação de serviços e capacidade de pagamento das famílias."
     if re.search(r"credito|credit|inadimpl|delinquen", texto):
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
-    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|tax|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
+    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\\btax(?:es)?\\b|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
     if re.search(r"tarifa|tariff|exporta|exports?|importa|imports?|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
@@ -109,7 +109,7 @@ def _relevance_score(
     score = 0.0
     high_signal = (
         r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|interest rates?|"
-        r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|unemployment|emprego|employment|"
+        r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|desocupacao|unemployment|emprego|employment|"
         r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil"
     )
     medium_signal = (
