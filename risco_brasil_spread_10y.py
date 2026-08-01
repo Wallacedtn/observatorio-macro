@@ -1,201 +1,171 @@
-# risco_brasil_spread_10y.py
-# -*- coding: utf-8 -*-
+"""Diferencial nominal de juros de 10 anos entre Brasil e Estados Unidos.
+
+O indicador e derivado exclusivamente de bases ja atualizadas pelo projeto:
+
+* curva prefixada zero-cupom da ANBIMA para o Brasil;
+* Treasury de 10 anos (DGS10/FRED) consolidado em mercados_globais.csv.
+
+Ele nao e uma medida de risco-pais como EMBI+ ou CDS.
+"""
 
 from __future__ import annotations
 
-from pathlib import Path
 from datetime import date, timedelta
-from typing import Optional, Tuple
+from pathlib import Path
 
 import pandas as pd
 
-from us10y_fred import carregar_serie_us10y
-
-# --------------------------------------------------------------------
-# Caminhos dos arquivos
-# --------------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
-
-CURVAS_ANBIMA_FULL = BASE_DIR / "data" / "curvas_tesouro" / "curvas_anbima" / "curvas_anbima_full.csv"
+CURVAS_ANBIMA_FULL = (
+    BASE_DIR / "data" / "curvas_tesouro" / "curvas_anbima" / "curvas_anbima_full.csv"
+)
+MERCADOS_GLOBAIS = BASE_DIR / "data" / "mundo" / "mercados_globais.csv"
 CSV_SPREAD = BASE_DIR / "data" / "curto_prazo" / "risco_brasil_spread_10y.csv"
 
-# 10 anos em dias úteis (aprox.)
 DI_DIAS_ANO = 252
 TARGET_ANOS = 10.0
-TARGET_DU = int(DI_DIAS_ANO * TARGET_ANOS)  # ~2520 dias úteis
+TARGET_DU = int(DI_DIAS_ANO * TARGET_ANOS)
 
 
-# --------------------------------------------------------------------
-# 1) Série histórica 10Y Brasil local a partir da curva ANBIMA
-# --------------------------------------------------------------------
-def carregar_serie_10y_brasil_historica() -> pd.DataFrame:
-    """
-    Lê o curvas_anbima_full.csv e, para cada data_ref, escolhe o ponto de
-    prazo mais próximo de 10 anos (em dias úteis).
+def carregar_serie_10y_brasil_historica(
+    caminho: Path | str = CURVAS_ANBIMA_FULL,
+) -> pd.DataFrame:
+    """Extrai, por data, o vertice prefixado mais proximo de dez anos."""
 
-    Retorna DataFrame com:
-        - data: date
-        - br_10y: taxa prefixada 10Y (em % a.a.)
-    """
-    if not CURVAS_ANBIMA_FULL.exists():
-        raise FileNotFoundError(f"[10Y BR] Arquivo não encontrado: {CURVAS_ANBIMA_FULL}")
+    path = Path(caminho)
+    if not path.exists():
+        raise FileNotFoundError(f"[10Y BR] Arquivo nao encontrado: {path}")
 
-    df = pd.read_csv(CURVAS_ANBIMA_FULL)
+    frame = pd.read_csv(path)
+    required = {"data_curva", "PRAZO_DU", "TAXA_PREF"}
+    if not required.issubset(frame.columns):
+        missing = ", ".join(sorted(required.difference(frame.columns)))
+        raise ValueError(f"[10Y BR] Colunas ausentes: {missing}")
 
-    # garante que data_ref é data
-    df["data_ref"] = pd.to_datetime(df["data_ref"], errors="coerce").dt.date
-    df = df.dropna(subset=["data_ref"])
+    frame["data_curva"] = pd.to_datetime(frame["data_curva"], errors="coerce")
+    frame["PRAZO_DU"] = pd.to_numeric(frame["PRAZO_DU"], errors="coerce")
+    frame["TAXA_PREF"] = pd.to_numeric(frame["TAXA_PREF"], errors="coerce")
+    frame = frame.dropna(subset=["data_curva", "PRAZO_DU", "TAXA_PREF"]).copy()
+    if frame.empty:
+        return pd.DataFrame(columns=["data", "br_10y"])
 
-    # distância até 10 anos em prazo DU
-    df["dist"] = (df["PRAZO_DU"] - TARGET_DU).abs()
-
-    # para cada data_ref, pega a linha de menor dist (mais próximo de 10Y)
-    idx_min = df.groupby("data_ref")["dist"].idxmin()
-    df_10y = df.loc[idx_min, ["data_ref", "TAXA_PREF"]].copy()
-
-    df_10y.rename(columns={"data_ref": "data", "TAXA_PREF": "br_10y"}, inplace=True)
-    df_10y.sort_values("data", inplace=True)
-    df_10y.reset_index(drop=True, inplace=True)
-
-    return df_10y
+    frame["dist"] = (frame["PRAZO_DU"] - TARGET_DU).abs()
+    idx_min = frame.groupby("data_curva")["dist"].idxmin()
+    result = frame.loc[idx_min, ["data_curva", "TAXA_PREF"]].copy()
+    result.rename(columns={"data_curva": "data", "TAXA_PREF": "br_10y"}, inplace=True)
+    result["data"] = pd.to_datetime(result["data"], errors="coerce").dt.normalize()
+    return result.dropna().sort_values("data").reset_index(drop=True)
 
 
-# --------------------------------------------------------------------
-# 2) Monta/atualiza a série histórica do spread 10Y BR–US
-# --------------------------------------------------------------------
-def atualizar_spread_10y() -> None:
-    """
-    Monta a série histórica do spread 10Y Brasil local – US10Y e salva
-    em CSV_SPREAD com colunas:
-        - data
-        - br_10y
-        - us10y
-        - spread_pb
-    """
-    # 10Y Brasil local (curva ANBIMA histórica)
-    df_br = carregar_serie_10y_brasil_historica()  # data, br_10y
+def carregar_serie_10y_eua_historica(
+    caminho: Path | str = MERCADOS_GLOBAIS,
+) -> pd.DataFrame:
+    """Le o DGS10/FRED ja consolidado pelo pipeline de mercados globais."""
 
-    # US10Y (FRED) – já temos pronto no módulo us10y_fred.py
-    df_us = carregar_serie_us10y()                 # data, valor
-    df_us = df_us.rename(columns={"valor": "us10y"})
+    path = Path(caminho)
+    if not path.exists():
+        raise FileNotFoundError(f"[10Y EUA] Arquivo nao encontrado: {path}")
 
-    # junta pelas datas em comum
-    df = pd.merge(df_br, df_us, on="data", how="inner")
-    df = df.dropna(subset=["br_10y", "us10y"])
+    frame = pd.read_csv(path)
+    required = {"data", "ust_10y"}
+    if not required.issubset(frame.columns):
+        missing = ", ".join(sorted(required.difference(frame.columns)))
+        raise ValueError(f"[10Y EUA] Colunas ausentes: {missing}")
 
-    if df.empty:
-        print("[spread 10y] Série vazia após merge BR/US. Nada foi salvo.")
-        return
-
-    # spread em pontos-base
-    df["spread_pb"] = (df["br_10y"] - df["us10y"]) * 100.0
-
-    df.sort_values("data", inplace=True)
-    df.reset_index(drop=True, inplace=True)
-
-    # garante que a pasta existe
-    CSV_SPREAD.parent.mkdir(parents=True, exist_ok=True)
-
-    df.to_csv(CSV_SPREAD, index=False, float_format="%.1f", encoding="utf-8")
-
-    ult = df.iloc[-1]
-    print(
-        f"[spread 10y] Série atualizada até {ult['data']} – "
-        f"{ult['spread_pb']:.1f} p.b. (BR10Y={ult['br_10y']:.2f}%, "
-        f"US10Y={ult['us10y']:.2f}%). "
-        f"Total de {len(df)} linhas em {CSV_SPREAD}"
+    frame["data"] = pd.to_datetime(frame["data"], errors="coerce").dt.normalize()
+    frame["ust_10y"] = pd.to_numeric(frame["ust_10y"], errors="coerce")
+    result = frame[["data", "ust_10y"]].dropna().copy()
+    result.rename(columns={"ust_10y": "us10y"}, inplace=True)
+    return (
+        result.drop_duplicates(subset=["data"], keep="last")
+        .sort_values("data")
+        .reset_index(drop=True)
     )
 
 
-# --------------------------------------------------------------------
-# 3) Função que o card usa para ler o CSV e montar nível / Δ / média 12m
-# --------------------------------------------------------------------
-def carregar_risco_brasil_spread_10y():
-    """
-    Lê o CSV de spread 10Y BR–US e devolve:
-      - nivel: último spread (p.b.)
-      - delta_aa: variação em 12 meses (p.b., se der pra calcular)
-      - referencia: 'MM/AAAA' da última observação
-      - media_12m: média 12m do spread (p.b.)
-      - delta_d1: variação em relação ao dia útil anterior (p.b.)
-      - inicio_mes: spread no primeiro dia do mês atual (p.b.)
-      - inicio_data_mes: data desse primeiro dia (datetime.date)
-    """
-    if not CSV_SPREAD.exists():
-        print(f"[spread 10y] CSV ainda não existe: {CSV_SPREAD}")
+def atualizar_spread_10y(
+    curvas_path: Path | str = CURVAS_ANBIMA_FULL,
+    mercados_path: Path | str = MERCADOS_GLOBAIS,
+    output_path: Path | str = CSV_SPREAD,
+) -> pd.DataFrame:
+    """Recalcula todo o historico comum e salva o diferencial em pontos-base."""
+
+    brasil = carregar_serie_10y_brasil_historica(curvas_path)
+    eua = carregar_serie_10y_eua_historica(mercados_path)
+    frame = pd.merge(brasil, eua, on="data", how="inner").dropna()
+    if frame.empty:
+        raise RuntimeError("[diferencial 10Y] Nao ha datas em comum entre ANBIMA e FRED.")
+
+    frame["spread_pb"] = (frame["br_10y"] - frame["us10y"]) * 100.0
+    frame = frame.sort_values("data").drop_duplicates(subset=["data"], keep="last")
+    frame["data"] = frame["data"].dt.strftime("%Y-%m-%d")
+    frame = frame[["data", "br_10y", "us10y", "spread_pb"]].reset_index(drop=True)
+
+    destination = Path(output_path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(destination, index=False, float_format="%.4f", encoding="utf-8")
+
+    latest = frame.iloc[-1]
+    print(
+        f"[diferencial 10Y] Atualizado ate {latest['data']}: "
+        f"{latest['spread_pb']:.1f} p.b. "
+        f"(ANBIMA 10Y={latest['br_10y']:.2f}%; US10Y={latest['us10y']:.2f}%)."
+    )
+    return frame
+
+
+def carregar_risco_brasil_spread_10y(
+    caminho: Path | str = CSV_SPREAD,
+    max_age_days: int = 10,
+):
+    """Retorna resumo do diferencial nominal para compatibilidade com a UI."""
+
+    path = Path(caminho)
+    if not path.exists():
         return (None, None, None, None, None, None, None)
 
-    df = pd.read_csv(CSV_SPREAD)
-
-    if df.empty or "data" not in df.columns or "spread_pb" not in df.columns:
-        print(f"[spread 10y] CSV vazio ou sem colunas esperadas em {CSV_SPREAD}")
+    frame = pd.read_csv(path)
+    if frame.empty or not {"data", "spread_pb"}.issubset(frame.columns):
         return (None, None, None, None, None, None, None)
 
-    # data em datetime.date
-    df["data"] = pd.to_datetime(df["data"], errors="coerce").dt.date
-    df = df.dropna(subset=["data", "spread_pb"]).copy()
-
-    if df.empty:
-        print("[spread 10y] Série vazia após limpeza.")
+    frame["data"] = pd.to_datetime(frame["data"], errors="coerce").dt.date
+    frame["spread_pb"] = pd.to_numeric(frame["spread_pb"], errors="coerce")
+    frame = frame.dropna(subset=["data", "spread_pb"]).sort_values("data").reset_index(drop=True)
+    if frame.empty:
         return (None, None, None, None, None, None, None)
 
-    # ordena por data
-    df = df.sort_values("data").reset_index(drop=True)
-
-    # último ponto
-    ult = df.iloc[-1]
-    data_ult = ult["data"]
-    if (date.today() - data_ult).days > 10:
+    latest = frame.iloc[-1]
+    latest_date = latest["data"]
+    if (date.today() - latest_date).days > int(max_age_days):
         return (None, None, None, None, None, None, None)
-    nivel = float(ult["spread_pb"])
 
-    # variação vs D-1
-    delta_d1 = None
-    if len(df) >= 2:
-        penult = df.iloc[-2]
-        delta_d1 = float(nivel - float(penult["spread_pb"]))
+    level = float(latest["spread_pb"])
+    delta_d1 = level - float(frame.iloc[-2]["spread_pb"]) if len(frame) >= 2 else None
 
-    # valor no início do mês (primeira linha do mesmo mês/ano)
-    inicio_mes = None
-    inicio_data_mes = None
-    mask_mes = [
-        (d.year == data_ult.year and d.month == data_ult.month)
-        for d in df["data"]
+    month = frame[
+        frame["data"].map(lambda value: (value.year, value.month))
+        == (latest_date.year, latest_date.month)
     ]
-    df_mes = df[mask_mes]
-    if not df_mes.empty:
-        inicio_mes = float(df_mes.iloc[0]["spread_pb"])
-        inicio_data_mes = df_mes.iloc[0]["data"]
+    month_start = float(month.iloc[0]["spread_pb"]) if not month.empty else None
+    month_start_date = month.iloc[0]["data"] if not month.empty else None
 
-    # janela de 12 meses
-    limite_12m = data_ult - timedelta(days=365)
-    df_12m = df[df["data"] >= limite_12m].copy()
-
-    media_12m = None
-    if not df_12m.empty:
-        media_12m = float(df_12m["spread_pb"].mean())
-
-    # delta em 12 meses (se tiver ponto "antigo" pra comparar)
-    delta_aa = None
-    df_antes = df[df["data"] <= limite_12m]
-    if not df_antes.empty:
-        base = float(df_antes.iloc[-1]["spread_pb"])
-        delta_aa = nivel - base
-
-    referencia = data_ult.strftime("%d/%m/%Y")
+    one_year_ago = latest_date - timedelta(days=365)
+    trailing = frame[frame["data"] >= one_year_ago]
+    average_12m = float(trailing["spread_pb"].mean()) if not trailing.empty else None
+    previous = frame[frame["data"] <= one_year_ago]
+    delta_12m = level - float(previous.iloc[-1]["spread_pb"]) if not previous.empty else None
 
     return (
-        nivel,
-        delta_aa,
-        referencia,
-        media_12m,
+        level,
+        delta_12m,
+        latest_date.strftime("%d/%m/%Y"),
+        average_12m,
         delta_d1,
-        inicio_mes,
-        inicio_data_mes,
+        month_start,
+        month_start_date,
     )
 
 
 if __name__ == "__main__":
-    # permite rodar direto: python risco_brasil_spread_10y.py
     atualizar_spread_10y()
