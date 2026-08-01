@@ -90,15 +90,27 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
     if rates_restrictive and (inflation_pressure or fiscal_pressure):
         title = "Carrego forte, duration seletiva"
         regime = "DEFENSIVO COM CARREGO"
+        headline = "Carrego continua forte."
+        headline_accent = "Duração pede disciplina."
+        tone = "warning"
     elif rates_restrictive:
         title = "Juros ainda dominam a leitura"
         regime = "CARREGO DOMINANTE"
+        headline = "Juros ainda dominam."
+        headline_accent = "Carrego guia o curto prazo."
+        tone = "positive"
     elif activity_positive and not fiscal_pressure:
         title = "Atividade sustenta risco seletivo"
         regime = "CONSTRUTIVO SELETIVO"
+        headline = "Atividade sustenta o risco."
+        headline_accent = "Seleção continua essencial."
+        tone = "positive"
     else:
         title = "Equilíbrio entre proteção e risco"
         regime = "CENÁRIO EQUILIBRADO"
+        headline = "Proteção e risco equilibrados."
+        headline_accent = "Os próximos dados definem a convicção."
+        tone = "neutral"
 
     summary_parts = []
     if rates_restrictive:
@@ -204,6 +216,9 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
     return {
         "regime": regime,
         "title": title,
+        "headline": headline,
+        "headline_accent": headline_accent,
+        "tone": tone,
         "summary": summary,
         "axes": axes,
         "buckets": buckets,
