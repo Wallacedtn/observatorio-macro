@@ -79,6 +79,24 @@ def test_check_dataset_usa_referencias_reais_e_ignora_snapshot_vazio(tmp_path):
     assert "indicador ocultado" in result["mensagem"]
 
 
+def test_curva_anbima_usa_data_economica_e_nao_data_do_download(tmp_path):
+    path = tmp_path / "data" / "curva.csv"
+    path.parent.mkdir(parents=True)
+    pd.DataFrame(
+        {
+            "data_curva": ["2026-07-30", "2026-07-31"],
+            "data_ref": ["2026-08-01", "2026-08-01"],
+            "vertice": [126, 252],
+        }
+    ).to_csv(path, index=False)
+    spec = DatasetSpec("Curvas ANBIMA", "data/curva.csv", ("data_curva",), 4, 10, 2)
+
+    result = check_dataset(spec, tmp_path, pd.Timestamp("2026-08-01"))
+
+    assert result["estado"] == "ok"
+    assert result["referencia"] == "2026-07-31"
+
+
 def test_check_dataset_normaliza_referencias_com_e_sem_fuso(tmp_path):
     path = tmp_path / "data" / "serie.csv"
     path.parent.mkdir(parents=True)

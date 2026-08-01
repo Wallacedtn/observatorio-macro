@@ -38,7 +38,7 @@ DATASETS: tuple[DatasetSpec, ...] = (
     DatasetSpec(
         "Curvas ANBIMA",
         "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
-        ("data_ref", "data_curva"),
+        ("data_curva",),
         4,
         10,
         20,

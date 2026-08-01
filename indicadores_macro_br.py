@@ -102,7 +102,7 @@ from conteudo_curadoria import (
 )
 from content_lens import build_content_briefing
 from data_trust_lens import build_compact_quality_summary, build_data_trust_report
-from investment_lens import build_investment_lens
+from investment_lens import build_global_market_readout, build_investment_lens
 from radar_lens import build_event_lens, summarize_event_lenses
 from risk_lens import build_risk_lens
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
@@ -9675,6 +9675,7 @@ def _fallback_allocation_view(data: dict) -> list[dict]:
     debt_text = _fmt_br_ui(divida, 1, " p.p.")
     inad_text = _fmt_br_ui(inad, 1, "%")
     juros_text = _fmt_br_ui(juros, 1, "% a.a.")
+    global_readout = build_global_market_readout(data)
 
     return [
         {
@@ -9737,8 +9738,8 @@ def _fallback_allocation_view(data: dict) -> list[dict]:
             "rationale": "A diversificação externa reduz a concentração doméstica, mas o câmbio permanece sensível ao diferencial de juros e ao fiscal.",
             "horizon": "estrutural",
             "confidence": "média",
-            "evidence": "Sinal tático global suspenso; diversificação permanece estrutural.",
-            "watch": "A leitura tática volta apenas quando as fontes internacionais recuperarem a cadência.",
+            "evidence": global_readout["evidence"],
+            "watch": global_readout["watch"],
         },
     ]
 

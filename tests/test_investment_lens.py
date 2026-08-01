@@ -1,4 +1,4 @@
-from investment_lens import build_investment_lens
+from investment_lens import build_global_market_readout, build_investment_lens
 
 
 def _data():
@@ -63,3 +63,20 @@ def test_lens_mantem_linguagem_informativa():
     assert "recomendamos" not in text
     assert "não define peso de carteira" in text
 
+
+
+def test_global_readout_uses_current_market_evidence_when_available():
+    readout = build_global_market_readout(
+        {"world": {"vix_nivel": 17.1, "ust_10y": 4.23}}
+    )
+
+    assert readout["evidence"] == "VIX 17,1 · Treasury 10 anos 4,23%"
+    assert "suspenso" not in readout["evidence"].casefold()
+    assert "diferencial de juros BR–EUA" in readout["watch"]
+
+
+def test_global_readout_is_explicit_when_sources_are_missing():
+    readout = build_global_market_readout({})
+
+    assert "aguardando bases" in readout["evidence"].casefold()
+    assert "diversificação permanece estrutural" in readout["evidence"].casefold()
