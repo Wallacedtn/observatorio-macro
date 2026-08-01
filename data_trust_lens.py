@@ -138,3 +138,39 @@ def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
         "items": items,
     }
 
+def build_compact_quality_summary(payload: dict[str, Any] | None) -> dict[str, Any]:
+    """Resume a mesma auditoria usada pela Central de Confiança."""
+
+    report = build_data_trust_report(payload)
+    total = int(report["total"])
+    ok_count = int(report["ok_count"])
+    attention_count = int(report["attention_count"])
+    error_count = int(report["error_count"])
+
+    if total == 0:
+        return {
+            "tone": "attention",
+            "label": "Auditoria consolidada aguardando atualização",
+            "detail": "nenhuma base auditada",
+        }
+
+    if error_count:
+        return {
+            "tone": "attention",
+            "label": "Há erros bloqueantes na auditoria",
+            "detail": f"{ok_count} aptas · {error_count} com erro",
+        }
+
+    if attention_count:
+        suffix = "suspensa" if attention_count == 1 else "suspensas"
+        return {
+            "tone": "attention",
+            "label": "Leitura protegida contra fontes defasadas",
+            "detail": f"{ok_count} aptas · {attention_count} {suffix}",
+        }
+
+    return {
+        "tone": "ok",
+        "label": "Todas as bases auditadas estão aptas",
+        "detail": f"{ok_count} de {total} bases aptas",
+    }
