@@ -2,11 +2,35 @@ import pandas as pd
 
 from conteudo_curadoria import (
     clean_news_summary,
+    localize_official_news,
     parse_report_period,
     prepare_editorial_news,
     report_freshness,
     select_editorial_highlights,
 )
+
+
+def test_localiza_manchetes_recorrentes_de_bancos_centrais_sem_ia():
+    ecb_title, _ = localize_official_news(
+        "ECB wage tracker at 2.7% in Q1 2027, indicating stable negotiated wage pressures",
+        "",
+        "Banco Central Europeu",
+    )
+    boe_title, boe_summary = localize_official_news(
+        "Bank Rate maintained at 3.75% - July 2026 Monetary Policy Summary and Minutes",
+        "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
+        "Banco da Inglaterra",
+    )
+    boj_title, _ = localize_official_news(
+        "Statement on Monetary Policy",
+        "",
+        "Banco do Japão",
+    )
+
+    assert ecb_title.startswith("Rastreador salarial do BCE aponta 2,7% no 1º tri de 2027")
+    assert boe_title == "Banco da Inglaterra mantém taxa básica em 3,75% — decisão de julho de 2026"
+    assert boe_summary.startswith("O Comitê de Política Monetária")
+    assert boj_title == "Banco do Japão divulga comunicado de política monetária"
 
 
 def test_prepare_editorial_news_filtra_ruido_e_classifica_impacto():
