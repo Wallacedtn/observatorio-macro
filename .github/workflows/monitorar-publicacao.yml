@@ -5,7 +5,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "monitorar_publicacao.py"
+      - "*.py"
+      - "css/**"
+      - ".streamlit/**"
+      - "requirements*.txt"
       - ".github/workflows/monitorar-publicacao.yml"
   workflow_run:
     workflows:
@@ -96,3 +99,4 @@ jobs:
       - name: Marcar execução como falha
         if: steps.verificacao.outcome == 'failure'
         run: exit 1
+
