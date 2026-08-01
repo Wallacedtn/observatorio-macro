@@ -102,6 +102,7 @@ from conteudo_curadoria import (
 )
 from investment_lens import build_investment_lens
 from radar_lens import build_event_lens, summarize_event_lenses
+from risk_lens import build_risk_lens
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
@@ -9987,62 +9988,80 @@ def render_editorial_digest(
     st.caption("Curadoria automatizada por regras auditáveis; conteúdo informativo, sem recomendação de investimento.")
 
 
-def _fallback_risk_view(data: dict) -> list[dict]:
-    ipca_12m = data.get("ipca", {}).get("acum_12m")
-    debt_change = data.get("divida", {}).get("d12_pp")
-    credit = data.get("credito", {})
-    delinquency = credit.get("inadimplencia_total", {}).get("valor")
-    borrower_rate = credit.get("juros_total", {}).get("valor")
-
-    inflation_elevated = ipca_12m is not None and float(ipca_12m) > 4.5
-    debt_rising = debt_change is not None and float(debt_change) > 0
-    credit_tight = (
-        (delinquency is not None and float(delinquency) >= 4)
-        or (borrower_rate is not None and float(borrower_rate) >= 25)
-    )
-
-    return [
-        {
-            "title": "Inflação e trajetória dos juros",
-            "description": (
-                "A inflação acumulada ainda exige atenção: novas surpresas podem adiar a flexibilização monetária e pressionar ativos de maior duração."
-                if inflation_elevated
-                else "Uma reavaliação da desinflação pode mudar rapidamente a trajetória esperada para a Selic e a curva de juros."
-            ),
-        },
-        {
-            "title": "Prêmio fiscal e curva longa",
-            "description": (
-                "A dívida em alta mantém os vencimentos longos sensíveis à percepção de sustentabilidade fiscal e à execução do orçamento."
-                if debt_rising
-                else "Mudanças na execução fiscal ou nas projeções de dívida podem reabrir prêmio na curva longa e afetar múltiplos domésticos."
-            ),
-        },
-        {
-            "title": "Crédito e capacidade de pagamento",
-            "description": (
-                "O custo do crédito ou a inadimplência pede seleção adicional de emissores e atenção aos setores mais alavancados."
-                if credit_tight
-                else "Uma piora no emprego, nos juros ao tomador ou na inadimplência pode alterar a qualidade do crédito e o consumo."
-            ),
-        },
-        {
-            "title": "Cenário externo e câmbio",
-            "description": "Juros globais, China e choques geopolíticos podem mudar câmbio, commodities e o prêmio exigido para os ativos brasileiros.",
-        },
-    ]
-
-
 def render_digest_risks(digest: dict | None, data: dict | None = None) -> None:
-    risks = (digest or {}).get("risks") or _fallback_risk_view(data or _overview_data())
-    cards = "".join(
-        f"<article class='narrative-card'><span>!</span><div><h4>{html.escape(str(item.get('title') or ''))}</h4>"
-        f"<p>{html.escape(str(item.get('description') or ''))}</p></div></article>"
-        for item in risks
+    """Expõe pressão observada, transmissão, gatilhos e condições de alívio."""
+
+    risk_lens = build_risk_lens(data or _overview_data())
+    risks = risk_lens["risks"]
+    elevated_label = (
+        f"{risk_lens['elevated_count']} de {len(risks)}"
+        if risks
+        else "—"
     )
-    st.markdown("<div class='narrative-grid risk-grid'>" + cards + "</div>", unsafe_allow_html=True)
-    if not digest:
-        st.caption("Monitor automático baseado exclusivamente nas séries verificadas do painel.")
+    st.markdown(
+        f'<section class="risk-overview tone-{html.escape(str(risk_lens["tone"]))}">'
+        '<div class="risk-overview-copy"><span>PAINEL DE RISCO</span>'
+        '<h3>Pressões atuais, gatilhos e condições de saída</h3>'
+        '<p>O nível mede a pressão observada nas séries verificadas. Impacto potencial e probabilidade não são a mesma coisa.</p></div>'
+        '<div class="risk-overview-metrics">'
+        f'<div><span>REGIME</span><strong>{html.escape(str(risk_lens["regime"]))}</strong>'
+        f'<small>{html.escape(elevated_label)} em atenção elevada</small></div>'
+        f'<div><span>PRIORIDADE</span><strong>{html.escape(str(risk_lens["priority"]))}</strong>'
+        '<small>maior pressão no retrato atual</small></div>'
+        f'<div><span>EXPOSIÇÃO RECORRENTE</span><strong>{html.escape(str(risk_lens["top_asset"]))}</strong>'
+        '<small>entre riscos em atenção</small></div></div></section>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="market-coverage risk-coverage">'
+        f'<span class="attention">{risk_lens["elevated_count"]} riscos elevados</span>'
+        f'<span>{risk_lens["attention_count"]} em atenção</span>'
+        f'<span class="ok">{risk_lens["covered_count"]} de {len(risks)} com evidência disponível</span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="content-heading risk-heading"><h3>Mapa de risco para os ativos</h3>'
+        '<p>Ordenado pela pressão atual; cada cartão mostra como acompanhar a evolução do risco.</p></div>',
+        unsafe_allow_html=True,
+    )
+
+    cards = []
+    for index, item in enumerate(risks, start=1):
+        evidence = "".join(
+            f'<span>{html.escape(str(value))}</span>'
+            for value in item["evidence"]
+        )
+        assets = "".join(
+            f'<span>{html.escape(str(asset))}</span>'
+            for asset in item["assets"]
+        )
+        cards.append(
+            f'<article class="risk-monitor-card tone-{html.escape(str(item["tone"]))}">'
+            '<div class="risk-monitor-top"><div>'
+            f'<span class="risk-rank">R{index}</span>'
+            f'<span class="risk-level">{html.escape(str(item["level"]).upper())}</span></div>'
+            f'<small>IMPACTO POTENCIAL · {html.escape(str(item["impact"]).upper())}</small></div>'
+            f'<h4>{html.escape(str(item["title"]))}</h4>'
+            f'<p class="risk-description">{html.escape(str(item["description"]))}</p>'
+            '<div class="risk-evidence"><strong>Evidência observada</strong>'
+            f'<div>{evidence}</div></div>'
+            '<div class="risk-assets"><strong>Classes mais expostas</strong>'
+            f'<div>{assets}</div></div>'
+            '<div class="risk-transmission"><strong>Canal de transmissão</strong>'
+            f'<p>{html.escape(str(item["transmission"]))}</p></div>'
+            '<div class="risk-scenario-grid">'
+            '<div class="risk-scenario trigger"><span>GATILHO DE PIORA</span>'
+            f'<p>{html.escape(str(item["trigger"]))}</p></div>'
+            '<div class="risk-scenario relief"><span>SINAL DE ALÍVIO</span>'
+            f'<p>{html.escape(str(item["relief"]))}</p></div></div></article>'
+        )
+    st.markdown('<div class="risk-monitor-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="editorial-note"><strong>Como ler.</strong> “Elevado” descreve a pressão presente nas séries; '
+        'não é previsão de perda nem recomendação de ajuste de carteira. O monitor usa somente dados aprovados pelo painel.</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> None:
