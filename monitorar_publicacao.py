@@ -134,7 +134,19 @@ def check_http_endpoint(
     errors: list[str] = []
     for attempt in range(1, max(1, attempts) + 1):
         try:
-            request = Request(url, headers={"User-Agent": "Observatorio-Macro-Monitor/1.0"})
+            request = Request(
+                url,
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/126.0.0.0 Safari/537.36 "
+                        "Observatorio-Macro-Monitor/1.0"
+                    ),
+                    "Accept": "text/html,application/json,text/plain;q=0.9,*/*;q=0.8",
+                    "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.7",
+                },
+            )
             with open_url(request, timeout=timeout_seconds) as response:
                 status = int(getattr(response, "status", response.getcode()))
                 body = response.read(64_000).decode("utf-8", errors="replace")
@@ -247,6 +259,9 @@ def main() -> int:
     for check in payload["verificacoes"]:
         marker = {"ok": "OK", "atencao": "ATENÇÃO", "erro": "ERRO"}[check["estado"]]
         print(f"[{marker}] {check['nome']}: {check['mensagem']}")
+        errors = (check.get("detalhes") or {}).get("erros") or []
+        if errors:
+            print(f"  Último erro: {errors[-1]}")
     print(f"Resultado: {payload['status']}")
     print(f"Relatório: {output}")
     return 1 if args.strict and not payload["ok"] else 0
