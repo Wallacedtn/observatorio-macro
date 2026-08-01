@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 
 from datetime import date, timedelta
+import os
 from typing import Optional
 
 import pandas as pd
@@ -9,8 +10,9 @@ import requests
 
 from config import ALLOW_NETWORK
 
-# 1) COLE A SUA API KEY AQUI
-FRED_API_KEY = "01b9a063f0338d2e0ac0c246a95690e2"  # <- substitua pela sua key real
+# Compatibilidade com rotinas antigas. O painel principal usa o DGS10 já
+# consolidado em data/mercados_globais.csv e não depende desta chave.
+FRED_API_KEY = os.getenv("FRED_API_KEY", "").strip()
 FRED_SERIES_US10Y = "DGS10"  # Treasury 10 anos
 
 def carregar_serie_us10y(
@@ -29,6 +31,12 @@ def carregar_serie_us10y(
     if not ALLOW_NETWORK:
         raise RuntimeError(
             "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
+        )
+
+    if not FRED_API_KEY:
+        raise RuntimeError(
+            "FRED_API_KEY não configurada. O painel principal não precisa desta chave; "
+            "ela só é exigida por esta rotina legada."
         )
 
     url = "https://api.stlouisfed.org/fred/series/observations"
