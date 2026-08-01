@@ -10511,7 +10511,7 @@ def render_full_agenda() -> None:
             for asset in event_lens["assets"]
         )
         cards.append(
-            f'<article class="agenda-priority-card impact-{impact_class}">'
+            f'<article class="agenda-priority-card agenda-impact-{impact_class}">'
             f'<div class="agenda-priority-date"><strong>{html.escape(date_label(row, compact=True))}</strong>'
             f'<span>{html.escape(str(row["impacto"]))}</span></div>'
             f'<div class="agenda-priority-body"><div class="agenda-event-meta"><small>{html.escape(meta)}</small>'
