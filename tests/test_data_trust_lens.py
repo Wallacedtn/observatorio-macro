@@ -15,7 +15,7 @@ def _payload() -> dict:
                 "referencia": "2026-07-31",
             },
             {
-                "nome": "DI Futuro",
+                "nome": "Diferencial de juros BR–EUA",
                 "estado": "atencao",
                 "mensagem": "fonte indisponível; indicador ocultado",
                 "referencia": "2026-07-13",
@@ -46,8 +46,8 @@ def test_attention_source_explains_impact_and_recovery() -> None:
     report = build_data_trust_report(_payload())
     item = report["attention_items"][0]
 
-    assert item["name"] == "DI Futuro"
-    assert item["institution"] == "B3"
+    assert item["name"] == "Diferencial de juros BR–EUA"
+    assert item["institution"] == "ANBIMA / Federal Reserve (FRED)"
     assert item["cadence"] == "Diária, em dias úteis"
     assert "Brasil" in item["used_in"]
     assert "automaticamente" in item["action"]
@@ -57,7 +57,7 @@ def test_groups_catalog_sources_by_use_case() -> None:
     report = build_data_trust_report(_payload())
     groups = {group["name"]: [item["name"] for item in group["items"]] for group in report["groups"]}
 
-    assert groups["Mercados e juros"] == ["Selic", "DI Futuro"]
+    assert groups["Mercados e juros"] == ["Selic", "Diferencial de juros BR–EUA"]
     assert groups["Conteúdo e calendário"] == ["Agenda macro"]
 
 
