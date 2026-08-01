@@ -43,6 +43,30 @@ def _asset_names(allocation: list[dict], stance: str) -> list[str]:
     ]
 
 
+def build_global_market_readout(data: dict) -> dict[str, str]:
+    """Resume as bases globais sem manter um aviso de suspensão estático."""
+
+    world = data.get("world", {}) or {}
+    vix = _number(world.get("vix_nivel"))
+    treasury_10y = _number(world.get("ust_10y"))
+
+    if vix is None and treasury_10y is None:
+        return {
+            "evidence": "Sinal tático global aguardando bases dentro da cadência; diversificação permanece estrutural.",
+            "watch": "A leitura tática volta quando ao menos uma referência internacional estiver disponível.",
+        }
+
+    return {
+        "evidence": _join_evidence(
+            [
+                ("VIX", vix, 1, ""),
+                ("Treasury 10 anos", treasury_10y, 2, "%"),
+            ]
+        ),
+        "watch": "Acompanhar VIX, Treasury de 10 anos e o diferencial de juros BR–EUA.",
+    }
+
+
 def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
     """Transforma o cenário aprovado em uma hierarquia de leitura por ativos."""
 
