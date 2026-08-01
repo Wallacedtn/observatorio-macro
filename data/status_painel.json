@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-07-31T19:38:50-03:00",
+  "gerado_em": "2026-07-31T21:21:34-03:00",
   "resumo": {
     "ok": 20,
     "atencao": 2,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-31",
-      "idade_dias": 0,
+      "referencia": "2026-08-01",
+      "idade_dias": -1,
       "linhas": 1462
     },
     {
@@ -24,7 +24,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-30",
       "idade_dias": 1,
-      "linhas": 503
+      "linhas": 502
     },
     {
       "nome": "PTAX",
@@ -33,7 +33,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-31",
       "idade_dias": 0,
-      "linhas": 504
+      "linhas": 503
     },
     {
       "nome": "Ibovespa",
@@ -49,8 +49,8 @@
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-31",
-      "idade_dias": 0,
+      "referencia": "2026-08-01",
+      "idade_dias": -1,
       "linhas": 3077
     },
     {
@@ -85,9 +85,9 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-30",
-      "idade_dias": 1,
-      "linhas": 468
+      "referencia": "2026-07-31",
+      "idade_dias": 0,
+      "linhas": 469
     },
     {
       "nome": "Focus",
@@ -159,7 +159,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-06-01",
       "idade_dias": 60,
-      "linhas": 96
+      "linhas": 95
     },
     {
       "nome": "Emprego formal",
@@ -202,14 +202,14 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 30,
+      "eventos_30d": 29,
       "regioes": [
         "BR",
         "CN",
         "EU",
         "US"
       ],
-      "auditada_em": "2026-07-31"
+      "auditada_em": "2026-08-01"
     }
   ]
 }

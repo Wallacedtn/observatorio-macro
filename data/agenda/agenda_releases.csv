@@ -859,7 +859,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-07-30,9:30,Asia/Shanghai,CN,China,China: receita do setor cultural (trimestral),Quarterly Report on Business Revenue of Enterprises Above the Designated Size Engaged in Culture and Related Industries,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-07-30,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, June 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-07-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
-2026-07-31,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-08-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-04,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, June 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
