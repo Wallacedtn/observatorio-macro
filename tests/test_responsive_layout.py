@@ -16,6 +16,7 @@ def test_navegacao_responsiva_nao_depende_de_rolagem_horizontal():
     assert "calc(50% - .35rem)" in tablet
     assert "min-height: 44px" in mobile
     assert "white-space: normal" in mobile
+    assert ".executive-decision-grid { grid-template-columns: 1fr; }" in tablet
 
 
 def test_layout_tem_breakpoint_para_celulares_compactos():

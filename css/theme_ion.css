@@ -199,6 +199,33 @@ hr { border: 0; border-top: 1px solid var(--line); }
 .hero-panel-label { display: block; color: var(--subtle); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .45rem; }
 .hero-panel strong { display: block; font-size: 1rem; }
 .hero-panel p { margin: .5rem 0 0; font-size: .8rem; line-height: 1.5; }
+.macro-hero.tone-warning { border-color: rgba(246, 199, 107, .24); }
+.macro-hero.tone-positive { border-color: rgba(74, 223, 161, .22); }
+
+.executive-decision-heading {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+    margin: 1.15rem 0 .65rem;
+}
+.executive-decision-heading > span {
+    color: var(--cyan); font-size: .64rem; font-weight: 760; letter-spacing: .14em;
+}
+.executive-decision-heading small { color: var(--subtle); font-size: .62rem; text-align: right; }
+.executive-decision-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem;
+    margin-bottom: 1.45rem;
+}
+.executive-decision-card {
+    display: flex; gap: .85rem; min-width: 0; min-height: 126px; padding: 1rem 1.05rem;
+    border: 1px solid var(--line); border-radius: 17px;
+    background: linear-gradient(155deg, rgba(18,29,48,.80), rgba(10,16,29,.90));
+}
+.executive-decision-card > span {
+    flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px;
+    color: var(--cyan); font-size: .59rem; font-weight: 780;
+    border: 1px solid rgba(102,227,212,.2); border-radius: 9px; background: rgba(102,227,212,.055);
+}
+.executive-decision-card strong { display: block; margin: .1rem 0 .45rem; font-size: .76rem; }
+.executive-decision-card p { margin: 0; color: var(--subtle); font-size: .66rem; line-height: 1.52; }
 
 .section-intro { padding: 1.5rem 0 1.25rem; max-width: 840px; }
 .section-intro h2 { margin: 0; font-size: 2rem; letter-spacing: -.035em; }
@@ -872,6 +899,8 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
         min-width: 0;
     }
     .section-intro h2 { font-size: clamp(1.65rem, 5vw, 2rem); }
+    .executive-decision-grid { grid-template-columns: 1fr; }
+    .executive-decision-card { min-height: 0; }
     .content-signal-grid { grid-template-columns: 1fr; }
     .source-catalog-row { grid-template-columns: 1fr; gap: .55rem; }
     .source-catalog-use, .source-catalog-status { align-items: flex-start; text-align: left; }
@@ -890,6 +919,8 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
         line-height: 1.2;
     }
     .topbar-meta span:not(.live-dot) { display: none; }
+    .executive-decision-heading { display: block; }
+    .executive-decision-heading small { display: block; margin-top: .35rem; text-align: left; line-height: 1.4; }
     .macro-hero { padding: 2rem 1.25rem; border-radius: 22px; }
     .hero-copy h1 { font-size: clamp(2rem, 10vw, 2.5rem); }
     .signal-grid, .guide-grid, .activity-indicator-grid, .expectation-next-grid, .quality-overview-grid, .quality-attention-grid, .investment-axis-grid { grid-template-columns: 1fr; }
