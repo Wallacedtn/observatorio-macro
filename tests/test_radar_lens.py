@@ -1,4 +1,9 @@
+from pathlib import Path
+
 from radar_lens import build_event_lens, summarize_event_lenses
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_copom_mapeia_juros_e_ativos_sensiveis():
@@ -61,3 +66,13 @@ def test_linguagem_permanece_informativa():
     assert "compre" not in text
     assert "venda" not in text
     assert "recomendamos" not in text
+
+
+def test_cartao_da_agenda_nao_herda_cor_global_do_selo_de_impacto():
+    app = (ROOT / "indicadores_macro_br.py").read_text(encoding="utf-8")
+    css = (ROOT / "css" / "theme_ion.css").read_text(encoding="utf-8")
+
+    assert 'agenda-priority-card agenda-impact-{impact_class}' in app
+    assert 'agenda-priority-card impact-{impact_class}' not in app
+    assert ".agenda-priority-card.agenda-impact-high" in css
+    assert ".agenda-priority-card.agenda-impact-medium" in css
