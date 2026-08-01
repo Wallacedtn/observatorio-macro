@@ -25,7 +25,6 @@ def _to_float_scalar(val: Any) -> float:
         return float(val.iloc[0])
     return float(val)
 
-from di_futuro_b3 import carregar_historico_di_futuro  # di1_historico.csv
 
 
 # Caminho para o CSV de curvas ANBIMA (já usado no bloco de Curvas)
@@ -1237,43 +1236,13 @@ def carregar_dados_curto_prazo_br() -> DadosCurtoPrazoBR:
     # Ibovespa (nível + variações)
     ibov_nivel, ibov_var_dia, ibov_var_mes, ibov_var_ano = _carregar_ibovespa_curto()
 
-    # DI Futuro ~2 anos e ~5 anos (B3)
-    try:
-        (
-            ticker_di2,
-            di_2_taxa,
-            di_2_delta,
-            fonte_di2,
-            ticker_di5,
-            di_5_taxa,
-            di_5_delta,
-            fonte_di5,
-        ) = _carregar_di_futuro_2e5_anos()
-    except Exception:
-        ticker_di2 = ticker_di5 = None
-        di_2_taxa = di_2_delta = di_5_taxa = di_5_delta = None
-        fonte_di2 = fonte_di5 = "none"
-
-    # NOVO: variação vs início do ano (mesmo ticker / mesmo prazo)
-    di_2_delta_ano = None
-    di_5_delta_ano = None
-    try:
-        df_hist_di = carregar_historico_di_futuro()
-        di_2_delta_ano = _delta_di_vs_inicio_ano(
-            df_hist_di, ticker_di2, di_2_taxa
-        )
-        di_5_delta_ano = _delta_di_vs_inicio_ano(
-            df_hist_di, ticker_di5, di_5_taxa
-        )
-    except Exception:
-        di_2_delta_ano = None
-        di_5_delta_ano = None
-
-    # Se tenho a taxa e não tenho variação, mostra seta "flat" (0,00 p.p.)
-    if di_2_taxa is not None and di_2_delta is None:
-        di_2_delta = 0.0
-    if di_5_taxa is not None and di_5_delta is None:
-        di_5_delta = 0.0
+    # Campos legados preservados por compatibilidade com estruturas antigas.
+    # O painel público não usa mais DI Futuro: a fonte gratuita disponível não
+    # oferece estabilidade suficiente para publicação automática.
+    ticker_di2 = ticker_di5 = None
+    di_2_taxa = di_2_delta = di_5_taxa = di_5_delta = None
+    di_2_delta_ano = di_5_delta_ano = None
+    fonte_di2 = fonte_di5 = "retirado"
 
     curva_obs = (
         "Curva ANBIMA consolidada (pré-fixada). "
