@@ -68,9 +68,11 @@ def test_status_envelhecido_bloqueia_monitoramento(tmp_path):
 
 def test_endpoint_repete_apos_falha_temporaria():
     calls = []
+    user_agents = []
 
-    def opener(_request, timeout):
+    def opener(request, timeout):
         calls.append(timeout)
+        user_agents.append(request.get_header("User-agent"))
         if len(calls) == 1:
             raise URLError("aplicativo despertando")
         return FakeResponse("ok")
@@ -86,6 +88,7 @@ def test_endpoint_repete_apos_falha_temporaria():
 
     assert result.estado == "ok"
     assert result.detalhes["tentativas"] == 2
+    assert all("Mozilla/5.0" in value for value in user_agents)
 
 
 def test_falha_da_rotina_anterior_reprova_publicacao(tmp_path):
