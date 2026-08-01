@@ -11,8 +11,7 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "PTAX": {"institution": "Banco Central do Brasil", "cadence": "Diária, em dias úteis", "purpose": "Referência oficial do câmbio e das condições externas.", "used_in": "Brasil · Investimentos"},
     "Ibovespa": {"institution": "B3 / IpeaData", "cadence": "Diária, em dias úteis", "purpose": "Termômetro agregado do mercado acionário brasileiro.", "used_in": "Hoje · Investimentos"},
     "Curvas ANBIMA": {"institution": "ANBIMA", "cadence": "Diária, em dias úteis", "purpose": "Estrutura a termo usada na leitura de juros reais e nominais.", "used_in": "Brasil · Investimentos"},
-    "DI Futuro": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Expectativa negociada para a trajetória futura dos juros.", "used_in": "Brasil · Investimentos"},
-    "Diferencial de juros BR–EUA": {"institution": "BCB / FRED", "cadence": "Diária, em dias úteis", "purpose": "Compara o prêmio de juros doméstico com a referência americana.", "used_in": "Brasil · Investimentos"},
+    "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Federal Reserve (FRED)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Brasil · Investimentos"},
     "Tesouro Direto": {"institution": "Tesouro Nacional", "cadence": "Diária, em dias úteis", "purpose": "Taxas e preços dos títulos públicos disponíveis ao investidor.", "used_in": "Investimentos"},
     "Mercados globais": {"institution": "FRED / Stooq", "cadence": "Diária, em dias úteis", "purpose": "Juros americanos, volatilidade, commodities e ativos globais.", "used_in": "Hoje · Investimentos"},
     "Focus": {"institution": "Banco Central do Brasil", "cadence": "Semanal", "purpose": "Expectativas do mercado para inflação, juros, câmbio e atividade.", "used_in": "Brasil · Radar"},
@@ -31,7 +30,7 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
 }
 
 _GROUPS = (
-    ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "DI Futuro", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais"}),
+    ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais"}),
     ("Economia brasileira", {"Focus", "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV"}),
     ("Conteúdo e calendário", {"Notícias", "Agenda macro"}),
 )

@@ -44,15 +44,6 @@ DATASETS: tuple[DatasetSpec, ...] = (
         20,
     ),
     DatasetSpec(
-        "DI Futuro",
-        "data/curvas_tesouro/di_futuro/di1_historico.csv",
-        ("data",),
-        4,
-        10,
-        50,
-        bloqueante=False,
-    ),
-    DatasetSpec(
         "Diferencial de juros BR–EUA",
         "data/curto_prazo/risco_brasil_spread_10y.csv",
         ("data",),

@@ -13,6 +13,8 @@ Fluxo de publicação:
 3. se não houver erro crítico, os novos arquivos de `data/` são enviados ao GitHub;
 4. o Streamlit Community Cloud atualiza o site.
 
+Para juros longos, o painel usa a curva prefixada zero-cupom da ANBIMA. O antigo card de DI Futuro foi retirado porque o endpoint leve da B3 não oferece estabilidade suficiente para uma publicação gratuita e automática. O diferencial Brasil–EUA de dez anos é calculado localmente como curva ANBIMA 10Y menos Treasury 10Y (DGS10/FRED); ele não deve ser interpretado como EMBI+, CDS ou uma medida pura de risco-país.
+
 ## Abrir o site localmente
 
 No terminal do projeto:

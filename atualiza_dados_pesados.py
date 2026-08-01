@@ -13,7 +13,6 @@ from pathlib import Path
 import pandas as pd
 
 from curvas_anbima import atualizar_todas_as_curvas
-from di_futuro_b3 import atualizar_historico_di_futuro
 from ibovespa_ipea import atualizar_historico_ibovespa
 from dados_curto_prazo_br import atualizar_cache_curto_prazo
 from tesouro_direto import atualizar_cache_tesouro_bruto
@@ -73,19 +72,6 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao atualizar curvas ANBIMA: {e}")
 
-    # 3) DI Futuro B3
-    try:
-        print("[3/11] Atualizando histórico DI Futuro (B3)...")
-        df_di = atualizar_historico_di_futuro()
-        ultima_di = pd.to_datetime(df_di.get("data"), errors="coerce").max()
-        if pd.isna(ultima_di) or (
-            pd.Timestamp.now().normalize() - pd.Timestamp(ultima_di).normalize()
-        ).days > 10:
-            raise RuntimeError("B3 não forneceu um snapshot recente; cache antigo preservado.")
-        print(f"    ✔ DI Futuro ok ({len(df_di)} linhas).")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar DI Futuro: {e}")
-
     # 4) Ibovespa IPEA
     try:
         print("[4/11] Atualizando histórico Ibovespa (IPEA)...")
@@ -102,15 +88,6 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Tesouro Direto: {e}")
     
-    # 6) Risco-País 10Y (Brasil/USA)
-    try:
-        print("[6/11] Atualizando Risco-País 10Y (Brasil/USA)...")
-        atualizar_spread_10y()  # gera data/curto_prazo/risco_brasil_spread_10y.csv
-        print("    ✔ Risco-País 10Y ok.")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar Risco-País 10Y: {e}")
-
-
     # 7) Balança Comercial – saldo mensal (BCB/SGS)
     try:
         print("[7/11] Atualizando balança comercial mensal (BCB/SGS)...")
@@ -258,6 +235,15 @@ def main() -> None:
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
+
+    # 16a) Diferencial nominal de juros 10Y (derivado de ANBIMA + FRED)
+    # Deve rodar depois de Mercados Globais, que consolida o DGS10/FRED.
+    try:
+        print("[16a] Recalculando diferencial de juros 10Y Brasil-EUA...")
+        df_spread = atualizar_spread_10y()
+        print(f"    ✔ Diferencial 10Y ok ({len(df_spread)} observações).")
+    except Exception as e:
+        print(f"    ❌ Erro ao recalcular diferencial 10Y: {e}")
 
     # 16b) Agenda macro – calendário de releases do painel
     try:
