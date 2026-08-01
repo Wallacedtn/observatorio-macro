@@ -10,11 +10,12 @@ from __future__ import annotations
 import argparse
 import json
 import time
+from http.cookiejar import CookieJar
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Callable
-from urllib.request import Request, urlopen
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 from zoneinfo import ZoneInfo
 
 
@@ -42,6 +43,12 @@ def _parse_datetime(value: object) -> datetime:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=LOCAL_TZ)
     return parsed.astimezone(LOCAL_TZ)
+
+
+def _default_http_opener() -> Callable[..., object]:
+    """Cria uma sessão HTTP que preserva cookies entre redirecionamentos."""
+
+    return build_opener(HTTPCookieProcessor(CookieJar())).open
 
 
 def check_data_status(
@@ -130,7 +137,10 @@ def check_http_endpoint(
 ) -> CheckResult:
     """Consulta um endpoint com repetição para tolerar o despertar do Streamlit."""
 
-    open_url = opener or urlopen
+    # O Streamlit Community Cloud pode definir um cookie de afinidade antes de
+    # redirecionar para a instância do aplicativo. Sem um cookie jar, urllib
+    # repete o redirecionamento 303 até interromper por loop infinito.
+    open_url = opener or _default_http_opener()
     errors: list[str] = []
     for attempt in range(1, max(1, attempts) + 1):
         try:
@@ -269,3 +279,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
