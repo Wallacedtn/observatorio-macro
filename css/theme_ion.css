@@ -835,7 +835,16 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
 ::-webkit-scrollbar-thumb { background: #28354a; border-radius: 999px; }
 
 @media (max-width: 1200px) {
+    .block-container { padding-inline: 1.5rem !important; }
     .topbar-meta > span:last-child, .topbar-meta .meta-divider { display: none; }
+    [data-testid="stSegmentedControl"] [role="radiogroup"] {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+    [data-testid="stSegmentedControl"] button {
+        flex: 1 1 calc(33.333% - .35rem);
+        min-width: 150px;
+    }
     .signal-grid { grid-template-columns: repeat(2, 1fr); }
     .narrative-grid { grid-template-columns: 1fr; }
     .market-story-grid { grid-template-columns: 1fr; }
@@ -857,6 +866,12 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
 }
 
 @media (max-width: 900px) {
+    .app-topbar { align-items: flex-start; }
+    [data-testid="stSegmentedControl"] button {
+        flex-basis: calc(50% - .35rem);
+        min-width: 0;
+    }
+    .section-intro h2 { font-size: clamp(1.65rem, 5vw, 2rem); }
     .content-signal-grid { grid-template-columns: 1fr; }
     .source-catalog-row { grid-template-columns: 1fr; gap: .55rem; }
     .source-catalog-use, .source-catalog-status { align-items: flex-start; text-align: left; }
@@ -864,9 +879,19 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
 
 @media (max-width: 720px) {
     .block-container { padding: .65rem 1rem 2.5rem !important; }
+    [data-testid="stAppViewContainer"] { overflow-x: hidden; }
+    [data-testid="stSegmentedControl"] { padding-top: .55rem; margin-bottom: .85rem; }
+    [data-testid="stSegmentedControl"] [role="radiogroup"] { gap: .3rem; padding: .3rem; }
+    [data-testid="stSegmentedControl"] button {
+        min-height: 44px;
+        padding: 0 .65rem;
+        font-size: .74rem !important;
+        white-space: normal;
+        line-height: 1.2;
+    }
     .topbar-meta span:not(.live-dot) { display: none; }
     .macro-hero { padding: 2rem 1.25rem; border-radius: 22px; }
-    .hero-copy h1 { font-size: 2.5rem; }
+    .hero-copy h1 { font-size: clamp(2rem, 10vw, 2.5rem); }
     .signal-grid, .guide-grid, .activity-indicator-grid, .expectation-next-grid, .quality-overview-grid, .quality-attention-grid, .investment-axis-grid { grid-template-columns: 1fr; }
     .investment-regime { padding: 1.2rem; border-radius: 19px; }
     .agenda-bridge-metrics, .agenda-scenario-grid, .risk-overview-metrics, .risk-scenario-grid, .content-briefing-metrics, .content-signal-detail-grid, .data-trust-metrics, .quality-attention-card > section, .methodology-flow, .cadence-policy-grid { grid-template-columns: 1fr; }
@@ -883,5 +908,34 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
     .agenda-priority-card { grid-template-columns: 74px minmax(0, 1fr); }
     .allocation-evidence { grid-template-columns: 1fr; }
     .app-footer { flex-direction: column; }
+    .signal-card, .allocation-card, .editorial-news-card, .content-signal-card,
+    .risk-monitor-card, .report-card { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+    .block-container { padding: .5rem .75rem 2rem !important; }
+    .app-topbar { gap: .75rem; padding-bottom: .85rem; }
+    .brand-lockup { gap: .6rem; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+    .brand-name { font-size: .9rem; }
+    .brand-tagline { font-size: .58rem; letter-spacing: .1em; }
+    .topbar-meta { display: none; }
+    .macro-hero { padding: 1.55rem 1rem; border-radius: 18px; }
+    .hero-copy h1 { font-size: 2rem; }
+    .hero-copy p { margin-top: 1rem; font-size: .9rem; line-height: 1.55; }
+    .section-intro { padding: 1.15rem 0 1rem; }
+    .section-intro h2 { font-size: 1.6rem; }
+    .section-intro p { font-size: .84rem; }
+    .agenda-priority-card { grid-template-columns: 1fr; }
+    .agenda-priority-date {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 0;
+        padding: .7rem 1rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+    .app-footer div { flex-direction: column; gap: .25rem; }
 }
 
