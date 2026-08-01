@@ -1,10 +1,10 @@
 altair==5.5.0
 beautifulsoup4==4.14.2
 icalendar==6.3.2
-lxml==6.0.2
+lxml==6.1.0
 numpy==2.3.4
 pandas==2.3.3
-pillow==12.0.0
+pillow==12.3.0
 python-dateutil==2.9.0.post0
-requests==2.32.5
-streamlit==1.51.0
+requests==2.33.0
+streamlit==1.54.0
