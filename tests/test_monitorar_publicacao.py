@@ -144,3 +144,14 @@ def test_relatorio_e_gravado_em_portugues(tmp_path):
 
     assert json.loads(path.read_text(encoding="utf-8"))["status"] == "atenção"
 
+
+def test_workflow_monitora_mudancas_do_site():
+    workflow = (
+        Path(__file__).parents[1] / ".github" / "workflows" / "monitorar-publicacao.yml"
+    ).read_text(encoding="utf-8")
+
+    assert '- "*.py"' in workflow
+    assert '- "css/**"' in workflow
+    assert '- ".streamlit/**"' in workflow
+    assert '- "requirements*.txt"' in workflow
+
