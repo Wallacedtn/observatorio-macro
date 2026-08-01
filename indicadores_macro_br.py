@@ -101,7 +101,7 @@ from conteudo_curadoria import (
     select_editorial_highlights,
 )
 from content_lens import build_content_briefing
-from data_trust_lens import build_data_trust_report
+from data_trust_lens import build_compact_quality_summary, build_data_trust_report
 from investment_lens import build_investment_lens
 from radar_lens import build_event_lens, summarize_event_lenses
 from risk_lens import build_risk_lens
@@ -9634,26 +9634,17 @@ def render_data_quality(data: dict, view: str = "Saúde dos dados") -> dict | No
     return report
 
 def render_quality_summary(data: dict) -> None:
-    world = data.get("world", {})
-    credit = data.get("credito", {}).get("saldo_total", {})
-    checks = [
-        (data.get("focus_ref"), "semanal"),
-        (credit.get("data"), "mensal"),
-        (data.get("pib", {}).get("data"), "trimestral"),
-        (data.get("ibc", {}).get("referencia"), "mensal_lenta"),
-        (data.get("fgv_ref"), "mensal"),
-        (world.get("sp500_data_ref"), "diario"),
-    ]
-    states = [_freshness_state(reference, cadence)[0] for reference, cadence in checks]
-    approved = sum(state == "atualizado" for state in states)
-    attention = sum(state in {"atencao", "defasado", "indisponivel"} for state in states)
-    tone = "ok" if attention == 0 else "attention"
-    label = "Todas as bases centrais dentro da cadência" if attention == 0 else "Leitura protegida contra fontes defasadas"
+    del data
+    try:
+        payload = json.loads(DATA_STATUS_JSON.read_text(encoding="utf-8"))
+    except Exception:
+        payload = None
+    summary = build_compact_quality_summary(payload)
     st.markdown(
         f"""
-        <div class="quality-summary {tone}">
-          <div><span class="quality-summary-dot"></span><strong>{html.escape(label)}</strong></div>
-          <span>{approved} verificadas · {attention} sob atenção</span>
+        <div class="quality-summary {html.escape(str(summary['tone']))}">
+          <div><span class="quality-summary-dot"></span><strong>{html.escape(str(summary['label']))}</strong></div>
+          <span>{html.escape(str(summary['detail']))}</span>
         </div>
         """,
         unsafe_allow_html=True,
