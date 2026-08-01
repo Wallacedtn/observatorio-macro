@@ -10055,20 +10055,34 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
     inad = credito.get("inadimplencia_total", {})
     world = data.get("world", {})
 
+    allocation = (digest or {}).get("allocation") or _fallback_allocation_view(data)
+    executive_lens = build_investment_lens(data, allocation)
+    executive_cards = "".join(
+        f'<article class="executive-decision-card"><span>{index:02d}</span><div>'
+        f'<strong>{html.escape(str(item["label"]))}</strong>'
+        f'<p>{html.escape(str(item["text"]))}</p></div></article>'
+        for index, item in enumerate(executive_lens["playbook"], start=1)
+    )
+
     st.markdown(
-        """
-        <section class="macro-hero">
+        f"""
+        <section class="macro-hero tone-{html.escape(str(executive_lens['tone']))}">
           <div class="hero-copy">
-            <span class="hero-eyebrow">VISÃO EXECUTIVA</span>
-            <h1>O que mudou.<br><span>E onde isso importa.</span></h1>
-            <p>Uma leitura objetiva do cenário macro e de seus efeitos nas principais classes de investimento.</p>
+            <span class="hero-eyebrow">CENÁRIO DOMINANTE</span>
+            <h1>{html.escape(str(executive_lens['headline']))}<br><span>{html.escape(str(executive_lens['headline_accent']))}</span></h1>
+            <p>{html.escape(str(executive_lens['summary']))}</p>
           </div>
           <div class="hero-panel">
-            <span class="hero-panel-label">Método do Observatório</span>
-            <strong>Dado → cenário → investimentos</strong>
-            <p>Fontes defasadas saem da leitura; conclusões sem evidência não são publicadas.</p>
+            <span class="hero-panel-label">REGIME ATUAL</span>
+            <strong>{html.escape(str(executive_lens['regime']))}</strong>
+            <p>Leitura macroeconômica geral, construída apenas com as bases aprovadas pelo painel.</p>
           </div>
         </section>
+        <div class="executive-decision-heading">
+          <span>LEITURA EM 30 SEGUNDOS</span>
+          <small>Cenário-base, prêmio exigido e gatilhos que podem mudar a interpretação.</small>
+        </div>
+        <div class="executive-decision-grid">{executive_cards}</div>
         """,
         unsafe_allow_html=True,
     )
@@ -10134,6 +10148,11 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
         ),
         quarto_card,
     ]
+    st.markdown(
+        "<div class='content-heading compact'><span>PAINEL DE EVIDÊNCIAS</span>"
+        "<h3>Os dados que sustentam a síntese</h3></div>",
+        unsafe_allow_html=True,
+    )
     st.markdown("<div class='signal-grid'>" + "".join(cards) + "</div>", unsafe_allow_html=True)
 
     desemprego = pnad.get("nivel")
@@ -10153,7 +10172,7 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
         f"{_fmt_br_ui(divida_12m, 1, ' p.p.')} em 12 meses. A trajetória fiscal segue relevante para juros longos."
     )
 
-    st.markdown("<div class='content-heading'><span>LEITURA DO CENÁRIO</span><h3>O que os dados estão dizendo</h3></div>", unsafe_allow_html=True)
+    st.markdown("<div class='content-heading'><span>LEITURA DO CENÁRIO</span><h3>Três forças que sustentam a leitura</h3></div>", unsafe_allow_html=True)
     narratives = [
         ("01", "Ciclo doméstico", activity_text),
         ("02", "Condições financeiras", credit_text),
