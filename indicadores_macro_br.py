@@ -100,6 +100,7 @@ from conteudo_curadoria import (
     report_freshness,
     select_editorial_highlights,
 )
+from investment_lens import build_investment_lens
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
@@ -9792,6 +9793,54 @@ def _fallback_allocation_view(data: dict) -> list[dict]:
     ]
 
 
+def render_investment_lens(data: dict, allocation: list[dict]) -> None:
+    lens = build_investment_lens(data, allocation)
+    axes = "".join(
+        '<article class="investment-axis">'
+        f'<div><span>{html.escape(str(item["label"]))}</span>'
+        f'<strong class="{html.escape(str(item["tone"]))}">{html.escape(str(item["state"]))}</strong></div>'
+        f'<p>{html.escape(str(item["evidence"]))}</p>'
+        '</article>'
+        for item in lens["axes"]
+    )
+    buckets = []
+    for bucket in lens["buckets"]:
+        assets = bucket["assets"] or ["Sem sinal nesta faixa"]
+        chips = "".join(f"<span>{html.escape(str(asset))}</span>" for asset in assets)
+        buckets.append(
+            f'<article class="allocation-bucket {html.escape(str(bucket["tone"]))}">'
+            f'<div><i></i><strong>{html.escape(str(bucket["label"]))}</strong></div>'
+            f'<section>{chips}</section></article>'
+        )
+    playbook = "".join(
+        '<article class="investment-playbook-card">'
+        f'<span>{index:02d}</span><div><strong>{html.escape(str(item["label"]))}</strong>'
+        f'<p>{html.escape(str(item["text"]))}</p></div></article>'
+        for index, item in enumerate(lens["playbook"], start=1)
+    )
+    st.markdown(
+        f"""
+        <section class="investment-regime">
+          <div class="investment-regime-copy">
+            <span>REGIME ATUAL · {html.escape(str(lens['regime']))}</span>
+            <h3>{html.escape(str(lens['title']))}</h3>
+            <p>{html.escape(str(lens['summary']))}</p>
+          </div>
+          <div class="investment-regime-method">
+            <span>LEITURA-BASE</span>
+            <strong>Dados → regime → ativos</strong>
+            <p>Os sinais mudam quando as bases aprovadas mudam.</p>
+          </div>
+        </section>
+        <div class="investment-axis-grid">{axes}</div>
+        <div class="content-heading compact"><span>MAPA RÁPIDO</span><h3>Hierarquia do cenário por classe de ativo</h3></div>
+        <div class="allocation-bucket-grid">{''.join(buckets)}</div>
+        <div class="investment-playbook">{playbook}</div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_investment_impacts(
     digest: dict | None = None,
     compact: bool = False,
@@ -9799,6 +9848,8 @@ def render_investment_impacts(
 ) -> None:
     data = data or _overview_data()
     allocation = (digest or {}).get("allocation") or _fallback_allocation_view(data)
+    if not compact:
+        render_investment_lens(data, allocation)
     if compact:
         allocation = allocation[:4]
 

@@ -1,0 +1,188 @@
+"""Síntese auditável do cenário macro para a página de investimentos.
+
+O módulo não produz recomendação personalizada. Ele apenas organiza relações
+entre dados já aprovados pelo painel e as classes de ativos exibidas no site.
+"""
+
+from __future__ import annotations
+
+import math
+from typing import Iterable
+
+
+def _number(value: object) -> float | None:
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError):
+        return None
+    return parsed if math.isfinite(parsed) else None
+
+
+def _format_br(value: float | None, decimals: int = 1, suffix: str = "") -> str:
+    if value is None:
+        return "—"
+    text = f"{value:,.{decimals}f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    return f"{text}{suffix}"
+
+
+def _join_evidence(parts: Iterable[tuple[str, float | None, int, str]]) -> str:
+    visible = [
+        f"{label} {_format_br(value, decimals, suffix)}"
+        for label, value, decimals, suffix in parts
+        if value is not None
+    ]
+    return " · ".join(visible) or "Aguardando bases dentro da cadência"
+
+
+def _asset_names(allocation: list[dict], stance: str) -> list[str]:
+    return [
+        str(item.get("asset_class") or "").strip()
+        for item in allocation
+        if str(item.get("stance") or "neutro").strip().casefold() == stance.casefold()
+        and str(item.get("asset_class") or "").strip()
+    ]
+
+
+def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
+    """Transforma o cenário aprovado em uma hierarquia de leitura por ativos."""
+
+    selic = _number(data.get("selic", {}).get("valor"))
+    ipca = _number(data.get("ipca", {}).get("acum_12m"))
+    ibc = _number(data.get("ibc", {}).get("mm_pct"))
+    debt_change = _number(data.get("divida", {}).get("d12_pp"))
+    credit = data.get("credito", {})
+    borrower_rate = _number(credit.get("juros_total", {}).get("valor"))
+    delinquency = _number(credit.get("inadimplencia_total", {}).get("valor"))
+
+    rates_restrictive = selic is not None and selic >= 10
+    inflation_pressure = ipca is not None and ipca > 4.5
+    activity_positive = ibc is not None and ibc > 0
+    fiscal_pressure = debt_change is not None and debt_change > 0
+    credit_pressure = (
+        (borrower_rate is not None and borrower_rate >= 25)
+        or (delinquency is not None and delinquency >= 4)
+    )
+
+    if rates_restrictive and (inflation_pressure or fiscal_pressure):
+        title = "Carrego forte, duration seletiva"
+        regime = "DEFENSIVO COM CARREGO"
+    elif rates_restrictive:
+        title = "Juros ainda dominam a leitura"
+        regime = "CARREGO DOMINANTE"
+    elif activity_positive and not fiscal_pressure:
+        title = "Atividade sustenta risco seletivo"
+        regime = "CONSTRUTIVO SELETIVO"
+    else:
+        title = "Equilíbrio entre proteção e risco"
+        regime = "CENÁRIO EQUILIBRADO"
+
+    summary_parts = []
+    if rates_restrictive:
+        summary_parts.append("O carrego da renda fixa segue como âncora da leitura")
+    else:
+        summary_parts.append("O nível de juros já não entrega o mesmo domínio tático")
+    if activity_positive:
+        summary_parts.append("a atividade ainda evita uma interpretação recessiva")
+    elif ibc is not None:
+        summary_parts.append("a perda de força da atividade reduz o espaço para risco")
+    if fiscal_pressure or credit_pressure:
+        summary_parts.append("fiscal e crédito mantêm a seleção de risco no centro da decisão")
+    summary = "; ".join(summary_parts) + "."
+
+    if rates_restrictive:
+        carry_state, carry_tone = "forte", "positive"
+    elif selic is None:
+        carry_state, carry_tone = "em observação", "neutral"
+    else:
+        carry_state, carry_tone = "moderado", "neutral"
+
+    if inflation_pressure or fiscal_pressure:
+        duration_state, duration_tone = "seletiva", "warning"
+    elif ipca is None and debt_change is None:
+        duration_state, duration_tone = "em observação", "neutral"
+    else:
+        duration_state, duration_tone = "mais favorável", "positive"
+
+    if ibc is None:
+        risk_state, risk_tone = "em observação", "neutral"
+    elif activity_positive and (fiscal_pressure or credit_pressure):
+        risk_state, risk_tone = "misto", "warning"
+    elif activity_positive:
+        risk_state, risk_tone = "construtivo", "positive"
+    else:
+        risk_state, risk_tone = "defensivo", "warning"
+
+    axes = [
+        {
+            "label": "Carrego",
+            "state": carry_state,
+            "tone": carry_tone,
+            "evidence": _join_evidence([("Selic", selic, 2, "%"), ("IPCA", ipca, 1, "%")]),
+        },
+        {
+            "label": "Duration",
+            "state": duration_state,
+            "tone": duration_tone,
+            "evidence": _join_evidence([("IPCA", ipca, 1, "%"), ("dívida 12m", debt_change, 1, " p.p.")]),
+        },
+        {
+            "label": "Risco doméstico",
+            "state": risk_state,
+            "tone": risk_tone,
+            "evidence": _join_evidence([("IBC-Br", ibc, 2, "%"), ("inadimplência", delinquency, 1, "%")]),
+        },
+        {
+            "label": "Diversificação",
+            "state": "estrutural",
+            "tone": "neutral",
+            "evidence": "Reduz a concentração no ciclo e no risco Brasil",
+        },
+    ]
+
+    favored = _asset_names(allocation, "favorece")
+    neutral = _asset_names(allocation, "neutro")
+    caution = _asset_names(allocation, "pede cautela")
+    buckets = [
+        {"label": "Favorece", "tone": "positive", "assets": favored},
+        {"label": "Neutro", "tone": "neutral", "assets": neutral},
+        {"label": "Pede cautela", "tone": "warning", "assets": caution},
+    ]
+
+    changes = []
+    if inflation_pressure:
+        changes.append("desinflação persistente")
+    if fiscal_pressure:
+        changes.append("estabilização do prêmio fiscal")
+    if rates_restrictive:
+        changes.append("ritmo e extensão dos cortes de juros")
+    if credit_pressure:
+        changes.append("normalização da inadimplência e dos spreads")
+    if not changes:
+        changes.append("novas surpresas em inflação, atividade e juros")
+
+    dominant_assets = ", ".join(favored) if favored else "nenhuma classe com sinal dominante"
+    caution_assets = ", ".join(caution) if caution else "nenhuma classe em cautela adicional"
+    playbook = [
+        {
+            "label": "Leitura dominante",
+            "text": f"{dominant_assets}. O sinal resume o cenário-base; não define peso de carteira.",
+        },
+        {
+            "label": "Onde exigir prêmio",
+            "text": f"{caution_assets}. Preço, prazo, liquidez e qualidade precisam compensar o risco observado.",
+        },
+        {
+            "label": "O que pode virar a leitura",
+            "text": "; ".join(changes).capitalize() + ".",
+        },
+    ]
+
+    return {
+        "regime": regime,
+        "title": title,
+        "summary": summary,
+        "axes": axes,
+        "buckets": buckets,
+        "playbook": playbook,
+    }
+
