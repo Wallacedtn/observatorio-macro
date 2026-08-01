@@ -590,20 +590,20 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
 .risk-overview {
     position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr);
     gap: 1rem; margin: .85rem 0 .8rem; padding: 1.15rem; overflow: hidden;
-    border: 1px solid rgba(255,113,139,.17); border-radius: 20px;
+    border: 1px solid rgba(65,211,255,.19); border-radius: 20px;
     background:
-        radial-gradient(circle at 7% 0%, rgba(255,113,139,.09), transparent 34%),
-        linear-gradient(145deg, rgba(23,25,43,.95), rgba(9,14,25,.97));
+        radial-gradient(circle at 8% 0%, rgba(65,211,255,.10), transparent 34%),
+        linear-gradient(145deg, rgba(17,29,48,.94), rgba(8,14,25,.96));
 }
 .risk-overview::after {
     content: ""; position: absolute; right: -72px; top: -82px; width: 194px; height: 194px;
-    border: 1px solid rgba(255,113,139,.08); border-radius: 50%; pointer-events: none;
+    border: 1px solid rgba(65,211,255,.09); border-radius: 50%; pointer-events: none;
 }
 .risk-overview.tone-warning { border-color: rgba(246,199,107,.20); }
 .risk-overview.tone-stable { border-color: rgba(74,223,161,.18); }
 .risk-overview.tone-neutral { border-color: var(--line); }
 .risk-overview-copy { position: relative; z-index: 1; padding: .2rem .25rem; }
-.risk-overview-copy > span { color: #ff9fb1; font-size: .56rem; font-weight: 760; letter-spacing: .12em; }
+.risk-overview-copy > span { color: var(--cyan); font-size: .56rem; font-weight: 760; letter-spacing: .12em; }
 .risk-overview-copy h3 { margin: .5rem 0 .45rem; max-width: 480px; font-size: 1.08rem; letter-spacing: -.025em; }
 .risk-overview-copy p { margin: 0; max-width: 530px; color: var(--subtle); font-size: .68rem; line-height: 1.55; }
 .risk-overview-metrics { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
