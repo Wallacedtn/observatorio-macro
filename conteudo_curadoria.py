@@ -69,6 +69,57 @@ def clean_news_summary(value: object, max_chars: int = 220) -> str:
     return corte + "…"
 
 
+def localize_official_news(title: object, summary: object, source: object) -> tuple[str, str]:
+    """Localiza títulos recorrentes de fontes oficiais sem tradução por IA."""
+
+    localized_title = "" if title is None else str(title).strip()
+    localized_summary = "" if summary is None else str(summary).strip()
+    source_key = _normalizar(source)
+
+    if source_key == "banco central europeu":
+        match = re.fullmatch(
+            r"ECB wage tracker at ([0-9.,]+%) in Q([1-4]) (\d{4}), indicating stable negotiated wage pressures",
+            localized_title,
+            flags=re.I,
+        )
+        if match:
+            rate, quarter, year = match.groups()
+            localized_title = (
+                f"Rastreador salarial do BCE aponta {rate.replace('.', ',')} no {quarter}º tri de {year} "
+                "e estabilidade nas pressões salariais negociadas"
+            )
+
+    elif source_key == "banco da inglaterra":
+        match = re.fullmatch(
+            r"Bank Rate maintained at ([0-9.,]+%)\s*-\s*([A-Za-z]+) (\d{4}) Monetary Policy Summary and Minutes",
+            localized_title,
+            flags=re.I,
+        )
+        if match:
+            rate, month, year = match.groups()
+            months = {
+                "january": "janeiro", "february": "fevereiro", "march": "março",
+                "april": "abril", "may": "maio", "june": "junho", "july": "julho",
+                "august": "agosto", "september": "setembro", "october": "outubro",
+                "november": "novembro", "december": "dezembro",
+            }
+            month_pt = months.get(month.casefold(), month)
+            localized_title = (
+                f"Banco da Inglaterra mantém taxa básica em {rate.replace('.', ',')} — decisão de {month_pt} de {year}"
+            )
+        if localized_summary.casefold().startswith(
+            "the bank of england’s monetary policy committee is responsible for making decisions about bank rate"
+        ):
+            localized_summary = (
+                "O Comitê de Política Monetária do Banco da Inglaterra define a taxa básica de juros do país."
+            )
+
+    elif source_key == "banco do japao" and localized_title.casefold() == "statement on monetary policy":
+        localized_title = "Banco do Japão divulga comunicado de política monetária"
+
+    return localized_title, localized_summary
+
+
 def why_news_matters(title: object, summary: object = "", scope: object = "") -> str:
     titulo = _normalizar(title)
     texto = _normalizar(f"{title} {summary}")
@@ -160,6 +211,12 @@ def prepare_editorial_news(
             out[col] = ""
         out[col] = out[col].fillna("").astype(str).str.strip()
     out["titulo"] = out["titulo"].fillna("").astype(str).str.strip()
+    localized = [
+        localize_official_news(title, summary, source)
+        for title, summary, source in zip(out["titulo"], out["resumo"], out["fonte"])
+    ]
+    out["titulo"] = [item[0] for item in localized]
+    out["resumo"] = [item[1] for item in localized]
     out["data"] = pd.to_datetime(out["data"], errors="coerce")
     inicio = pd.Timestamp(today).normalize() - pd.Timedelta(days=days)
     fim = pd.Timestamp(today).normalize() + pd.Timedelta(days=1)
