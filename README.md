@@ -46,6 +46,15 @@ Existem duas rotinas independentes no GitHub Actions, sempre no horário de São
 - `.github/workflows/atualizar-conteudo.yml`: atualiza notícias para a curadoria automática às **7h17, 12h37 e 18h17**, de segunda a sexta;
 - `.github/workflows/atualizar-dados.yml`: atualiza todas as bases macro e de mercado às **20h17**, de segunda a sexta.
 
+Uma terceira rotina, `.github/workflows/monitorar-publicacao.yml`, funciona como vigia gratuito. Ela roda depois das duas atualizações e também às **9h07 e 21h07**, de segunda a sexta. O monitor confirma que:
+
+- o relatório consolidado dos dados é recente e não contém erro bloqueante;
+- fontes opcionais defasadas continuam fora da leitura;
+- o endpoint de saúde e a página pública do Streamlit estão respondendo;
+- uma falha na rotina anterior não passa despercebida.
+
+Quando encontra um problema, a rotina abre uma ocorrência no GitHub com o link da execução e o relatório técnico. Quando a verificação volta ao normal, a ocorrência é encerrada automaticamente. Esse mecanismo usa apenas recursos do próprio GitHub e não adiciona API paga.
+
 A leitura diária, o panorama semanal, a matriz de investimentos e o monitor de riscos são produzidos por regras locais auditáveis. Os arquivos novos só são publicados depois das validações; se uma fonte falhar, a última base válida continua no site.
 
 A curadoria consulta fontes primárias brasileiras — IBGE, Banco Central do Brasil e Agência Brasil — e fontes institucionais internacionais como Federal Reserve, BCE, FMI, BIS, OCDE e Banco Mundial. A seleção equilibra tema e origem para evitar que uma única agência domine a abertura. O arquivo `data/noticias/status_fontes.json` registra quantos itens e fontes participaram de cada atualização.
