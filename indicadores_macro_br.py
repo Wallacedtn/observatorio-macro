@@ -4461,56 +4461,47 @@ def render_bloco_termometro_macro_br() -> None:
         )
 
 
-    # 2) DI Futuro ~5 anos (ex.: DI Jan/31)
+    # 2) Curva prefixada ANBIMA ~5 anos
     with col2:
-        # tenta extrair tudo direto do histórico da B3 (CSV local)
-        selecao_di5 = None
+        curva_5a = pd.DataFrame()
         try:
-            df_hist_di = carregar_historico_di_futuro()
-            selecao_di5 = selecionar_contrato_di_5_anos(df_hist_di)
+            curva_5a = _montar_curva_anbima_variacoes_raw(5)
         except Exception:
-            selecao_di5 = None
+            curva_5a = pd.DataFrame()
 
-        if selecao_di5:
-            di5_taxa = selecao_di5["taxa_atual"]
-            taxa_d_1 = selecao_di5["taxa_d_1"]
-            taxa_inicio_ano = selecao_di5["taxa_inicio_ano"]
-            di5_ticker = selecao_di5["ticker"]
+        def _curva_valor(rotulo: str) -> Optional[float]:
+            if curva_5a is None or curva_5a.empty:
+                return None
+            row = curva_5a[curva_5a["Data"] == rotulo]
+            if row.empty:
+                return None
+            value = pd.to_numeric(row.iloc[0]["Juro Nominal (%)"], errors="coerce")
+            return float(value) if pd.notna(value) else None
 
-            di5_delta = None
-            if (di5_taxa is not None) and (taxa_d_1 is not None):
-                di5_delta = di5_taxa - taxa_d_1
+        di5_taxa = _curva_valor("Hoje")
+        taxa_d_1 = _curva_valor("D-1")
+        taxa_inicio_ano = _curva_valor("Ano")
+        if di5_taxa is None:
+            di5_taxa = getattr(ativos, "pre_5_anos", None) if ativos is not None else None
+        di5_delta = (
+            di5_taxa - taxa_d_1
+            if di5_taxa is not None and taxa_d_1 is not None
+            else None
+        )
+        di5_delta_ano = (
+            di5_taxa - taxa_inicio_ano
+            if di5_taxa is not None and taxa_inicio_ano is not None
+            else None
+        )
 
-            di5_delta_ano = None
-            if (di5_taxa is not None) and (taxa_inicio_ano is not None):
-                di5_delta_ano = di5_taxa - taxa_inicio_ano
-
-            di5_fonte = "Curva DI Futuro B3 (CSV local)"
-        else:
-            # fallback: usa os valores calculados em dados_curto_prazo_br
-            di5_taxa = getattr(ativos, "di_5_anos_taxa", None) if ativos is not None else None
-            di5_delta = getattr(ativos, "di_5_anos_delta", None) if ativos is not None else None
-            di5_fonte = (
-                getattr(ativos, "di_5_anos_fonte_delta", None) if ativos is not None else None
-            )
-            di5_ticker = (
-                getattr(ativos, "di_5_anos_ticker", None) if ativos is not None else None
-            )
-            di5_delta_ano = (
-                getattr(ativos, "di_5_anos_delta_ano", None) if ativos is not None else None
-            )
-
-        # título no padrão pedido: "DI1N29 (B3) vs d-1"
-        if di5_ticker:
-            titulo_di5 = f"{di5_ticker} (B3) vs d-1"
-        else:
-            titulo_di5 = "DI Futuro ~5 anos (B3) vs d-1"
-
-        # badge: última data do contrato escolhido
-        di5_referencia = obter_referencia_di_futuro()
+        titulo_di5 = "Prefixado ANBIMA 5 anos vs D-1"
+        curva_ref = getattr(ativos, "data_curva_anbima", None) if ativos is not None else None
+        try:
+            di5_referencia = pd.Timestamp(curva_ref).strftime("%d/%m/%Y") if curva_ref else None
+        except Exception:
+            di5_referencia = None
         badge_di5 = di5_referencia or "VS D-1"
 
-        # subtexto: resumo desde início do ano
         subtext_di5 = None
         if di5_delta_ano is not None:
             if abs(di5_delta_ano) < 0.01:
@@ -4528,26 +4519,12 @@ def render_bloco_termometro_macro_br() -> None:
                     + " p.p. desde o início do ano"
                 )
 
-        # texto do botão "i"
-        if di5_referencia:
-            info_di5 = (
-                f"A data no canto superior direito ({badge_di5}) indica o "
-                "último pregão com dado disponível para o contrato de DI "
-                "mostrado no título do card. "
-                "O valor principal é a taxa anualizada desse DI futuro e a seta "
-                "mostra a variação, em pontos percentuais, em relação ao "
-                "fechamento do dia útil anterior (D-1). "
-                "O texto abaixo resume quanto essa taxa abriu ou fechou, em "
-                "pontos percentuais, desde o início do ano."
-            )
-        else:
-            info_di5 = (
-                "Este card mostra a taxa anualizada de um contrato de DI futuro "
-                "(~5 anos). A seta compara a taxa de hoje com o fechamento do "
-                "dia útil anterior (D-1). Quando houver dado atualizado, a data "
-                "no canto superior direito passará a indicar o último pregão "
-                "com informação disponível."
-            )
+        info_di5 = (
+            "Taxa nominal zero-cupom de aproximadamente cinco anos estimada pela ANBIMA "
+            "a partir de títulos públicos prefixados. Ela resume o prêmio soberano de prazo "
+            "e ajuda a comparar pós-fixados com a tomada de duração. A seta mostra a mudança "
+            "da curva frente ao dia útil anterior; não se trata de cotação de DI futuro."
+        )
 
         if di5_taxa is not None:
             metric_card(
@@ -4563,33 +4540,17 @@ def render_bloco_termometro_macro_br() -> None:
                 info_text=info_di5,
             )
         else:
-            cdi_mes = getattr(moeda, "cdi_acumulado_mes", None) if moeda is not None else None
-            cdi_ano = getattr(moeda, "cdi_no_ano", None) if moeda is not None else None
-            cdi_12m = getattr(moeda, "cdi_em_12_meses", None) if moeda is not None else None
-            try:
-                cdi_df = buscar_cdi_diario().sort_values("data")
-                cdi_ref = pd.Timestamp(cdi_df.iloc[-1]["data"]).strftime("%d/%m/%Y") if not cdi_df.empty else ""
-            except Exception:
-                cdi_ref = ""
-            cdi_parts = []
-            if cdi_ano is not None:
-                cdi_parts.append(f"ano: {_format_delta_br(cdi_ano, 2)}%")
-            if cdi_12m is not None:
-                cdi_parts.append(f"12m: {_format_delta_br(cdi_12m, 2)}%")
             metric_card(
-                label="CDI acumulado no mês",
-                value=cdi_mes,
+                label=titulo_di5,
+                value=None,
                 delta=None,
                 fmt_value="{:.2f}",
                 value_is_pct=True,
-                delta_is_pp=False,
-                badge=cdi_ref or "último fechamento",
+                delta_is_pp=True,
+                badge="EM ATUALIZAÇÃO",
                 icon_html=ICON_PERCENT,
-                subtext=" | ".join(cdi_parts) or "Retorno acumulado da taxa DI no período.",
-                info_text=(
-                    "O CDI acompanha de perto a Selic e funciona como principal referência dos investimentos pós-fixados. "
-                    "O card mostra o retorno acumulado no mês e, abaixo, os acumulados do ano e de 12 meses."
-                ),
+                subtext="Fora da leitura até a próxima curva válida.",
+                info_text=info_di5,
             )
 
 
@@ -5003,25 +4964,20 @@ def render_bloco_termometro_macro_br() -> None:
         ) = carregar_risco_brasil_spread_10y()
 
         if risco_nivel is None:
-            pre_5y = getattr(ativos, "pre_5_anos", None) if ativos is not None else None
-            curva_ref = getattr(ativos, "data_curva_anbima", None) if ativos is not None else None
-            try:
-                curva_badge = pd.Timestamp(curva_ref).strftime("%d/%m/%Y") if curva_ref is not None else ""
-            except Exception:
-                curva_badge = ""
             metric_card(
-                label="Prefixado ANBIMA ~5 anos",
-                value=pre_5y,
+                label="Diferencial de juros 10 anos (BR–EUA)",
+                value=None,
                 delta=None,
-                fmt_value="{:.2f}",
-                value_is_pct=True,
+                fmt_value="{:.0f}",
+                value_is_pct=False,
                 delta_is_pct=False,
-                badge=curva_badge or "curva indicativa",
+                badge="EM ATUALIZAÇÃO",
                 icon_html=ICON_CHART,
-                subtext="Taxa indicativa da curva soberana prefixada.",
+                subtext="Fora da leitura até ANBIMA e FRED terem uma data comum válida.",
                 info_text=(
-                    "A taxa prefixada de aproximadamente cinco anos resume o prêmio exigido para carregar duração no Brasil. "
-                    "Ela ajuda a avaliar o custo de oportunidade entre pós-fixados e títulos prefixados."
+                    "Diferença, em pontos-base, entre a curva nominal soberana brasileira de 10 anos "
+                    "e o Treasury americano de 10 anos na mesma data. É um indicador relativo de juros; "
+                    "não equivale a EMBI+, CDS nem a uma medida pura de risco-país."
                 ),
             )
 
@@ -5862,8 +5818,6 @@ def render_bloco1_observatorio_mercado(
     df_cdi,
     df_ptax,
     df_ibov_curto,
-    df_di_fut,   # ainda passo, mas não uso mais a tabela diária
-    df_hist_di,
 ):
     """
     Estrutura:
@@ -5872,7 +5826,7 @@ def render_bloco1_observatorio_mercado(
             - Selic Meta, CDI acumulado, câmbio PTAX e Ibovespa
         - Sub-aba "Curvas & Tesouro":
             - Curva de juros – ANBIMA (prefixado x IPCA+ x breakeven)
-            - Histórico DI Futuro (B3) com tabela resumida (1 contrato por ano)
+            - Curva prefixada soberana ANBIMA por vencimento
             - Oportunidades na curva – Tesouro vs ANBIMA
         - Sub-aba "Expectativas":
             - Focus – Mediana (consenso do mercado)
@@ -10242,7 +10196,7 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
 _INDICATOR_GUIDES = {
     "mercados": [
         ("Selic", "Taxa básica da economia; influencia todo o custo de dinheiro no país."),
-        ("DI futuro", "Mostra a taxa de juros esperada pelo mercado para os próximos anos."),
+        ("Curva prefixada ANBIMA", "Mostra o juro soberano nominal por prazo e o prêmio exigido para carregar duração."),
         ("IPCA", "Inflação oficial; surpresa frente ao Focus altera a leitura de política monetária."),
         ("IBC-Br", "Indicador mensal do Banco Central usado para antecipar a direção do PIB."),
         ("Caged e PNAD", "Medem criação de vagas e desemprego; trabalho aquecido sustenta renda e consumo."),
@@ -10661,8 +10615,6 @@ def _legacy_main():
         df_cdi = get_tabela_cdi()
         df_ptax = get_tabela_ptax()
         df_ibov_curto = get_tabela_ibovespa_curto()
-        df_di_fut = get_tabela_di_futuro()
-        df_hist_di = get_historico_di_futuro()
         try:
             st_ = NOTICIAS_CSV.stat()
             _news_cache_key = (int(getattr(st_, "st_mtime_ns", st_.st_mtime * 1e9)), int(st_.st_size))
@@ -10695,8 +10647,6 @@ def _legacy_main():
                 df_cdi=df_cdi,
                 df_ptax=df_ptax,
                 df_ibov_curto=df_ibov_curto,
-                df_di_fut=df_di_fut,
-                df_hist_di=df_hist_di,
             )
 
     with tab2:
@@ -10993,8 +10943,6 @@ def main():
                 df_cdi = get_tabela_cdi()
                 df_ptax = get_tabela_ptax()
                 df_ibov_curto = get_tabela_ibovespa_curto()
-                df_di_fut = get_tabela_di_futuro()
-                df_hist_di = get_historico_di_futuro()
             render_bloco1_observatorio_mercado(
                 df_focus=df_focus,
                 df_focus_top5=df_focus_top5,
@@ -11002,8 +10950,6 @@ def main():
                 df_cdi=df_cdi,
                 df_ptax=df_ptax,
                 df_ibov_curto=df_ibov_curto,
-                df_di_fut=df_di_fut,
-                df_hist_di=df_hist_di,
             )
             render_indicator_guide("mercados")
 
