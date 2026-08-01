@@ -27,7 +27,7 @@ _THEMES = (
     ),
     (
         "Fiscal e política econômica",
-        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\\btax(?:es)?\\b|tribut|arrecadacao|receita federal|"
+        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut|arrecadacao|receita federal|"
         r"tarifa|tariff|orcamento|budget|arcabouco|exporta|exports?|importa|imports?|balanca|trade|comerc",
     ),
     (
@@ -44,6 +44,8 @@ _THEMES = (
 
 def classify_news(title: object, summary: object = "") -> Optional[str]:
     titulo = _normalizar(title)
+    if re.search(r"\b(?:dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|commodit|ouro|gold)\b", titulo):
+        return "Mercados e cenário global"
     for tema, padrao in _THEMES:
         if re.search(padrao, titulo):
             return tema
@@ -84,7 +86,7 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Ajuda a avaliar consumo, inflação de serviços e capacidade de pagamento das famílias."
     if re.search(r"credito|credit|inadimpl|delinquen", texto):
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
-    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\\btax(?:es)?\\b|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
+    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
     if re.search(r"tarifa|tariff|exporta|exports?|importa|imports?|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
@@ -268,3 +270,4 @@ def report_freshness(value: object, *, today: pd.Timestamp) -> tuple[str, str]:
     if days <= 120:
         return "atencao", "Acompanhar nova edição"
     return "defasado", "Fora da janela editorial"
+
