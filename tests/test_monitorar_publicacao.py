@@ -1,9 +1,12 @@
 import json
 from datetime import datetime
+from http.cookiejar import CookieJar
 from pathlib import Path
 from urllib.error import URLError
+from urllib.request import HTTPCookieProcessor
 from zoneinfo import ZoneInfo
 
+import monitorar_publicacao as monitor
 from monitorar_publicacao import audit_publication, check_data_status, check_http_endpoint, write_report
 
 
@@ -91,6 +94,33 @@ def test_endpoint_repete_apos_falha_temporaria():
     assert all("Mozilla/5.0" in value for value in user_agents)
 
 
+def test_endpoint_padrao_preserva_cookies_em_redirecionamentos(monkeypatch):
+    processors = []
+
+    class FakeClient:
+        def open(self, _request, timeout):
+            assert timeout == 20
+            return FakeResponse("ok")
+
+    def fake_build_opener(processor):
+        processors.append(processor)
+        return FakeClient()
+
+    monkeypatch.setattr(monitor, "build_opener", fake_build_opener)
+
+    result = monitor.check_http_endpoint(
+        "Saúde",
+        "https://exemplo.test/health",
+        expected_text="ok",
+        attempts=1,
+    )
+
+    assert result.estado == "ok"
+    assert len(processors) == 1
+    assert isinstance(processors[0], HTTPCookieProcessor)
+    assert isinstance(processors[0].cookiejar, CookieJar)
+
+
 def test_falha_da_rotina_anterior_reprova_publicacao(tmp_path):
     path = _status_file(tmp_path, generated_at="2026-07-31T19:00:00-03:00")
 
@@ -113,3 +143,4 @@ def test_relatorio_e_gravado_em_portugues(tmp_path):
     path = write_report({"status": "atenção"}, tmp_path / "relatorio.json")
 
     assert json.loads(path.read_text(encoding="utf-8"))["status"] == "atenção"
+
