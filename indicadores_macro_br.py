@@ -101,6 +101,7 @@ from conteudo_curadoria import (
     select_editorial_highlights,
 )
 from content_lens import build_content_briefing
+from data_trust_lens import build_data_trust_report
 from investment_lens import build_investment_lens
 from radar_lens import build_event_lens, summarize_event_lenses
 from risk_lens import build_risk_lens
@@ -9235,39 +9236,51 @@ def render_bloco_noticias(df_noticias: pd.DataFrame) -> None:
     )
 
 
-def render_sources_methodology() -> None:
-    with st.expander("Fontes e metodologia", expanded=False):
-        sources = [
-            (
-                "Dados do Brasil",
-                "Banco Central e SGS, IBGE e SIDRA, Tesouro Nacional, B3, ANBIMA e FGV, conforme o indicador exibido.",
-            ),
-            (
-                "Mercados globais",
-                "FRED e Stooq são monitorados para séries internacionais. O bloco global só aparece quando várias referências independentes atingem a cadência mínima.",
-            ),
-            (
-                "Notícias e agenda",
-                "Agência Brasil, bancos centrais e organismos multilaterais. Cada item mantém acesso direto à fonte original.",
-            ),
-            (
-                "Regra de qualidade",
-                "Séries e conteúdos fora da cadência esperada deixam a leitura executiva até a próxima atualização válida.",
-            ),
-            (
-                "Curadoria automática",
-                "Regras de recência, relevância macroeconômica, diversidade de fontes e cadência selecionam o que entra na leitura pública.",
-            ),
-        ]
-        cards = "".join(
-            f"<article class='guide-card'><h4>{html.escape(title)}</h4><p>{html.escape(text)}</p></article>"
-            for title, text in sources
-        )
-        st.markdown("<div class='guide-grid'>" + cards + "</div>", unsafe_allow_html=True)
-        st.caption(
-            "Relatórios opinativos de instituições financeiras não compõem a área pública nem são incorporados automaticamente ao cenário do painel."
-        )
+def render_sources_methodology(report: dict | None = None) -> None:
+    report = report or {}
+    st.markdown(
+        '<section class="methodology-intro">'
+        '<div><span>DO DADO À LEITURA</span><h3>Quatro barreiras antes de uma conclusão</h3>'
+        '<p>O painel não confunde arquivo atualizado com dado válido. Cada série precisa passar por origem, estrutura, cadência e autorização de uso.</p></div>'
+        f'<aside><span>ÚLTIMA AUDITORIA</span><strong>{html.escape(str(report.get("generated") or "não informada"))}</strong>'
+        '<small>processo reproduzível e sem edição manual</small></aside></section>',
+        unsafe_allow_html=True,
+    )
+    steps = [
+        ("01", "Coleta", "Busca as bases definidas no projeto e preserva a referência original."),
+        ("02", "Validação", "Confere existência, volume mínimo, colunas e datas utilizáveis."),
+        ("03", "Proteção", "Oculta a fonte quando a defasagem ultrapassa a janela esperada."),
+        ("04", "Interpretação", "Somente dados aprovados sustentam textos, sinais e impactos."),
+    ]
+    cards = "".join(
+        f'<article class="methodology-step"><span>{number}</span><div><h4>{html.escape(title)}</h4>'
+        f'<p>{html.escape(text)}</p></div></article>'
+        for number, title, text in steps
+    )
+    st.markdown('<div class="methodology-flow">' + cards + '</div>', unsafe_allow_html=True)
 
+    st.markdown(
+        '<div class="content-heading source-policy-heading"><h3>Janelas respeitam a natureza da série</h3>'
+        '<p>Uma base mensal não é tratada como atrasada só porque não mudou ontem.</p></div>',
+        unsafe_allow_html=True,
+    )
+    policies = [
+        ("DIÁRIAS", "Mercados e juros", "Dias úteis e tolerância para fins de semana e feriados."),
+        ("SEMANAIS", "Expectativas", "A publicação mais recente permanece válida até o novo ciclo."),
+        ("MENSAIS", "Inflação, atividade e crédito", "A referência é o período medido, com a defasagem natural da divulgação."),
+        ("TRIMESTRAIS", "PIB", "A leitura respeita o calendário oficial e suas revisões."),
+    ]
+    policy_cards = "".join(
+        f'<article class="cadence-policy"><span>{html.escape(label)}</span><strong>{html.escape(title)}</strong>'
+        f'<p>{html.escape(text)}</p></article>'
+        for label, title, text in policies
+    )
+    st.markdown('<div class="cadence-policy-grid">' + policy_cards + '</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="editorial-note"><strong>Independência editorial.</strong> Relatórios opinativos de instituições financeiras '
+        'não compõem a área pública nem são incorporados automaticamente ao cenário. Conteúdo e dados mantêm acesso à fonte original.</div>',
+        unsafe_allow_html=True,
+    )
 
 # =============================================================================
 # CAMADA EDITORIAL / EXPERIÊNCIA V2
@@ -9557,125 +9570,114 @@ def render_compact_agenda() -> None:
     st.caption("Reuniões de mais de um dia aparecem em uma única janela.")
 
 
-def render_data_quality(data: dict) -> None:
+def render_data_quality(data: dict, view: str = "Saúde dos dados") -> dict | None:
     del data  # a tela usa exatamente o mesmo relatório produzido pela auditoria do projeto
     try:
         payload = json.loads(DATA_STATUS_JSON.read_text(encoding="utf-8"))
     except Exception:
         st.info("A auditoria das bases ainda não está disponível.")
-        return
+        return None
 
-    sources = list(payload.get("fontes") or [])
-    if not sources:
+    report = build_data_trust_report(payload)
+    if not report["items"]:
         st.info("A auditoria ainda não possui fontes registradas.")
-        return
+        return report
 
-    summary = payload.get("resumo") or {}
-    ok_count = int(summary.get("ok") or 0)
-    attention_count = int(summary.get("atencao") or 0)
-    error_count = int(summary.get("erro") or 0)
-    try:
-        generated = pd.Timestamp(payload.get("gerado_em")).strftime("%d/%m/%Y às %H:%M")
-    except Exception:
-        generated = "horário não informado"
+    if view == "Metodologia":
+        render_sources_methodology(report)
+        return report
+
+    if view == "Catálogo de fontes":
+        st.markdown(
+            '<div class="content-heading source-catalog-heading"><h3>O que cada base explica</h3>'
+            '<p>Origem, frequência natural, função analítica e áreas do site que utilizam a informação.</p></div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div class="market-coverage source-catalog-coverage">'
+            f'<span class="ok">{report["total"]} fontes catalogadas</span>'
+            f'<span>{report["ok_count"]} aptas · {report["attention_count"]} fora da leitura</span>'
+            '<span>Referência = último período utilizável</span></div>',
+            unsafe_allow_html=True,
+        )
+        for group in report["groups"]:
+            rows = []
+            for item in group["items"]:
+                rows.append(
+                    f'<article class="source-catalog-row tone-{html.escape(str(item["state"]))}">'
+                    '<div class="source-catalog-identity">'
+                    f'<span class="quality-dot {"atualizado" if item["state"] == "ok" else "defasado"}"></span>'
+                    f'<div><strong>{html.escape(str(item["name"]))}</strong><small>{html.escape(str(item["institution"]))}</small></div></div>'
+                    f'<p>{html.escape(str(item["purpose"]))}</p>'
+                    '<div class="source-catalog-use">'
+                    f'<span>{html.escape(str(item["used_in"]))}</span><small>{html.escape(str(item["cadence"]))}</small></div>'
+                    '<div class="source-catalog-status">'
+                    f'<span>{html.escape(str(item["state_label"]))}</span><small>Ref. {html.escape(str(item["reference"]))}</small></div></article>'
+                )
+            st.markdown(
+                f'<section class="source-catalog-group"><div><h4>{html.escape(str(group["name"]))}</h4>'
+                f'<span>{len(group["items"])} bases monitoradas</span></div>'
+                f'<div class="source-catalog-list">{"".join(rows)}</div></section>',
+                unsafe_allow_html=True,
+            )
+        st.markdown(
+            '<div class="editorial-note"><strong>Como ler.</strong> A data de referência é o período econômico medido. '
+            'A auditoria considera a cadência natural de cada série antes de classificá-la como defasada.</div>',
+            unsafe_allow_html=True,
+        )
+        return report
 
     st.markdown(
-        f"""
-        <div class="quality-overview-grid">
-          <article class="quality-stat-card positive"><span>BASES DENTRO DA CADÊNCIA</span><strong>{ok_count}</strong><p>Podem sustentar as leituras publicadas.</p></article>
-          <article class="quality-stat-card warning"><span>FORA DA LEITURA</span><strong>{attention_count}</strong><p>Continuam monitoradas, sem contaminar o cenário.</p></article>
-          <article class="quality-stat-card {'negative' if error_count else 'neutral'}"><span>ERROS BLOQUEANTES</span><strong>{error_count}</strong><p>{'Exigem correção antes da publicação.' if error_count else 'Nenhum erro impede a publicação.'}</p></article>
-        </div>
-        <div class="market-coverage">
-          <span class="ok">Auditoria única do painel</span>
-          <span>Atualizada em {html.escape(generated)}</span>
-          <span>Dados defasados são retirados automaticamente</span>
-        </div>
-        """,
+        f'<section class="data-trust-hero tone-{html.escape(str(report["tone"]))}">'
+        '<div class="data-trust-copy"><span>CONTROLE DE CONFIABILIDADE</span>'
+        f'<h3>{html.escape(str(report["title"]))}</h3><p>{html.escape(str(report["summary"]))}</p></div>'
+        '<div class="data-trust-metrics">'
+        f'<div><span>COBERTURA APTA</span><strong>{report["coverage"]}%</strong><small>{report["ok_count"]} de {report["total"]} bases</small></div>'
+        f'<div><span>ÚLTIMA AUDITORIA</span><strong>{html.escape(str(report["generated"]))}</strong><small>horário de Brasília</small></div>'
+        f'<div><span>POLÍTICA</span><strong>Bloqueio automático</strong><small>sem dado defasado no cenário</small></div>'
+        '</div></section>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div class="quality-overview-grid"><article class="quality-stat-card positive"><span>BASES APTAS</span>'
+        f'<strong>{report["ok_count"]}</strong><p>Podem sustentar as leituras publicadas.</p></article>'
+        f'<article class="quality-stat-card warning"><span>FORA DA LEITURA</span><strong>{report["attention_count"]}</strong>'
+        '<p>Continuam monitoradas, sem contaminar o cenário.</p></article>'
+        f'<article class="quality-stat-card {"negative" if report["error_count"] else "neutral"}"><span>ERROS BLOQUEANTES</span>'
+        f'<strong>{report["error_count"]}</strong><p>{"Exigem correção antes da publicação." if report["error_count"] else "Nenhum erro impede a publicação."}</p></article></div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="market-coverage"><span class="ok">Auditoria única do painel</span>'
+        f'<span>Atualizada em {html.escape(str(report["generated"]))}</span>'
+        '<span>Dados defasados são retirados automaticamente</span></div>',
         unsafe_allow_html=True,
     )
 
-    def reference_text(item: dict) -> str:
-        value = item.get("referencia") or item.get("auditada_em")
-        parsed = pd.to_datetime(value, errors="coerce")
-        return "sem referência" if pd.isna(parsed) else pd.Timestamp(parsed).strftime("%d/%m/%Y")
-
-    unavailable = [item for item in sources if str(item.get("estado")) != "ok"]
-    if unavailable:
-        st.markdown('<div class="content-heading"><h3>Fontes temporariamente fora da leitura</h3></div>', unsafe_allow_html=True)
-        st.caption("Elas permanecem visíveis por transparência, mas seus valores não entram nos painéis nem nas conclusões.")
+    if report["attention_items"]:
+        st.markdown(
+            '<div class="content-heading quality-attention-heading"><h3>O que está temporariamente suspenso</h3>'
+            '<p>A indisponibilidade é localizada: somente as leituras dependentes dessas fontes ficam ocultas.</p></div>',
+            unsafe_allow_html=True,
+        )
         cards = []
-        for item in unavailable:
-            state = str(item.get("estado") or "atencao")
+        for item in report["attention_items"]:
             cards.append(
-                f'<article class="quality-attention-card {html.escape(state)}">'
-                f'<div><span>FORA DA LEITURA</span><small>Última referência: {reference_text(item)}</small></div>'
-                f'<h4>{html.escape(str(item.get("nome") or "Fonte"))}</h4>'
-                f'<p>{html.escape(str(item.get("mensagem") or "Atualização pendente"))}</p></article>'
+                f'<article class="quality-attention-card {html.escape(str(item["state"]))}">'
+                '<div><span>FORA DA LEITURA</span>'
+                f'<small>Última referência: {html.escape(str(item["reference"]))}</small></div>'
+                f'<h4>{html.escape(str(item["name"]))}</h4><p>{html.escape(str(item["message"]))}</p>'
+                '<section><div><strong>Afeta</strong>'
+                f'<span>{html.escape(str(item["used_in"]))}</span></div><div><strong>Próximo passo</strong>'
+                f'<span>{html.escape(str(item["action"]))}</span></div></section></article>'
             )
-        st.markdown('<div class="quality-attention-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
-
-    group_members = {
-        "Mercados e juros": {
-            "Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "DI Futuro",
-            "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais",
-        },
-        "Economia brasileira": {
-            "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo",
-            "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV", "Focus",
-        },
-        "Conteúdo e calendário": {"Notícias", "Agenda macro"},
-    }
-    st.markdown('<div class="content-heading"><h3>Cobertura ativa e auditada</h3></div>', unsafe_allow_html=True)
-    st.caption("A referência indica o último dado efetivamente utilizável, não a data em que o arquivo foi aberto.")
-    assigned: set[str] = set()
-    for group, names in group_members.items():
-        assigned.update(str(item.get("nome")) for item in sources if str(item.get("nome")) in names)
-        group_sources = [
-            item for item in sources
-            if str(item.get("nome")) in names and str(item.get("estado")) == "ok"
-        ]
-        if not group_sources:
-            continue
-        rows = []
-        for item in group_sources:
-            state = str(item.get("estado") or "atencao")
-            dot_state = "atualizado" if state == "ok" else ("defasado" if state == "erro" else "atencao")
-            message = "Dentro da cadência" if state == "ok" else str(item.get("mensagem") or "Atenção")
-            rows.append(
-                f'<div class="quality-row"><div><span class="quality-dot {dot_state}"></span>'
-                f'<strong>{html.escape(str(item.get("nome") or "Fonte"))}</strong></div>'
-                f'<div><span>{html.escape(message)}</span><small>{reference_text(item)}</small></div></div>'
-            )
+        st.markdown('<div class="quality-attention-grid">' + "".join(cards) + '</div>', unsafe_allow_html=True)
+    else:
         st.markdown(
-            f'<section class="quality-source-group"><h4>{html.escape(group)}</h4>'
-            f'<div class="quality-list">{"".join(rows)}</div></section>',
+            '<div class="editorial-note"><strong>Nenhuma suspensão.</strong> Todas as fontes monitoradas estão aptas para uso público.</div>',
             unsafe_allow_html=True,
         )
-
-    remaining = [
-        item for item in sources
-        if str(item.get("nome")) not in assigned and str(item.get("estado")) == "ok"
-    ]
-    if remaining:
-        rows = []
-        for item in remaining:
-            state = str(item.get("estado") or "atencao")
-            dot_state = "atualizado" if state == "ok" else ("defasado" if state == "erro" else "atencao")
-            rows.append(
-                f'<div class="quality-row"><div><span class="quality-dot {dot_state}"></span>'
-                f'<strong>{html.escape(str(item.get("nome") or "Fonte"))}</strong></div>'
-                f'<div><span>{html.escape(str(item.get("mensagem") or ""))}</span>'
-                f'<small>{reference_text(item)}</small></div></div>'
-            )
-        st.markdown(
-            '<section class="quality-source-group"><h4>Outras fontes</h4>'
-            f'<div class="quality-list">{"".join(rows)}</div></section>',
-            unsafe_allow_html=True,
-        )
-
-    st.caption("Nas séries mensais, a referência mostra o período medido — não o dia em que o arquivo foi atualizado.")
-
+    return report
 
 def render_quality_summary(data: dict) -> None:
     world = data.get("world", {})
@@ -11082,12 +11084,16 @@ def main():
 
     else:
         render_section_intro(
-            "TRANSPARÊNCIA",
-            "Dados, fontes e metodologia",
-            "Acompanhe a cadência das bases e entenda quais informações podem ou não entrar na leitura executiva.",
+            "CENTRAL DE CONFIANÇA",
+            "Transparência que protege a análise",
+            "Veja a saúde das bases, entenda a função de cada fonte e acompanhe as regras que autorizam uma informação a entrar no cenário.",
         )
-        render_data_quality(_overview_data())
-        render_sources_methodology()
+        data_page = _segmented_navigation(
+            "Navegação da central de confiança",
+            ["Saúde dos dados", "Catálogo de fontes", "Metodologia"],
+            key="data_quality_navigation",
+        )
+        render_data_quality(_overview_data(), data_page)
 
     st.markdown(
         """
