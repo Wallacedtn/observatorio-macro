@@ -1,6 +1,7 @@
 import pandas as pd
 
 from conteudo_curadoria import (
+    classify_news,
     clean_news_summary,
     localize_official_news,
     parse_report_period,
@@ -212,3 +213,8 @@ def test_dolar_prevalece_sobre_juros_em_manchete_de_mercado():
 
     assert len(news) == 1
     assert news.iloc[0]["tema"] == "Mercados e cenário global"
+
+
+def test_tax_is_fiscal_without_matching_taxi():
+    assert classify_news("Corporate tax rises") == "Fiscal e política econômica"
+    assert classify_news("Taxi fares rise") is None
