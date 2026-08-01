@@ -28,6 +28,9 @@ def test_lens_prioriza_carrego_e_duration_seletiva():
 
     assert lens["regime"] == "DEFENSIVO COM CARREGO"
     assert lens["title"] == "Carrego forte, duration seletiva"
+    assert lens["headline"] == "Carrego continua forte."
+    assert lens["headline_accent"] == "Duração pede disciplina."
+    assert lens["tone"] == "warning"
     assert lens["axes"][0]["state"] == "forte"
     assert lens["axes"][1]["state"] == "seletiva"
     assert lens["axes"][2]["state"] == "misto"
@@ -46,6 +49,8 @@ def test_lens_organiza_classes_por_sinal():
 def test_lens_funciona_quando_as_bases_estao_indisponiveis():
     lens = build_investment_lens({}, _allocation())
 
+    assert lens["headline"] == "Proteção e risco equilibrados."
+    assert lens["tone"] == "neutral"
     assert len(lens["axes"]) == 4
     assert lens["axes"][0]["state"] == "em observação"
     assert lens["axes"][0]["evidence"] == "Aguardando bases dentro da cadência"
