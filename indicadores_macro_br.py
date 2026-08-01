@@ -101,6 +101,7 @@ from conteudo_curadoria import (
     select_editorial_highlights,
 )
 from investment_lens import build_investment_lens
+from radar_lens import build_event_lens, summarize_event_lenses
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
 import logging
 
@@ -10438,45 +10439,33 @@ def render_full_agenda() -> None:
     def clean_event(event: str) -> str:
         return clean_agenda_event(event)
 
-    def agenda_story(kicker: str, row: pd.Series, title: str, tone: str) -> str:
-        return (
-            f'<article class="market-story-card tone-{tone}">'
-            f'<div class="market-story-top"><span>{html.escape(kicker)}</span>'
-            f'<small>{html.escape(date_label(row, compact=True))}</small></div>'
-            f'<h4>{html.escape(title)}</h4>'
-            f'<div class="market-story-value">{html.escape(clean_event(row["evento"]))}</div>'
-            f'<p>{html.escape(str(row["por_que_importa"]))}</p></article>'
-        )
-
     high = agenda[agenda["impacto"] == "Alto"].copy()
     candidates = high if not high.empty else agenda
     next_high = candidates.iloc[0]
-
-    brazil_candidates = candidates[
-        (candidates["regiao"] == "Brasil") & (candidates.index != next_high.name)
+    priority = high.head(6) if not high.empty else agenda.head(6)
+    priority_lenses = [
+        build_event_lens(
+            clean_event(row["evento"]),
+            region=row["regiao"],
+            context=row["por_que_importa"],
+        )
+        for _, row in priority.iterrows()
     ]
-    if brazil_candidates.empty:
-        brazil_candidates = agenda[
-            (agenda["regiao"] == "Brasil") & (agenda.index != next_high.name)
-        ]
-    next_brazil = brazil_candidates.iloc[0] if not brazil_candidates.empty else next_high
-
-    used_indexes = {next_high.name, next_brazil.name}
-    external_candidates = candidates[
-        (candidates["regiao"] != "Brasil") & (~candidates.index.isin(used_indexes))
-    ]
-    if external_candidates.empty:
-        external_candidates = agenda[
-            (agenda["regiao"] != "Brasil") & (~agenda.index.isin(used_indexes))
-        ]
-    next_external = external_candidates.iloc[0] if not external_candidates.empty else next_high
-
-    stories = [
-        agenda_story("PRÓXIMO EVENTO DE ALTO IMPACTO", next_high, f"{next_high['regiao']} no radar", "warning"),
-        agenda_story("PRÓXIMO EVENTO DO BRASIL", next_brazil, "Teste doméstico seguinte", "positive"),
-        agenda_story("PRÓXIMO EVENTO EXTERNO", next_external, f"{next_external['regiao']} no radar", "warning"),
-    ]
-    st.markdown('<div class="market-story-grid">' + "".join(stories) + "</div>", unsafe_allow_html=True)
+    radar_summary = summarize_event_lenses(priority_lenses)
+    st.markdown(
+        '<section class="agenda-decision-bridge">'
+        '<div class="agenda-bridge-copy"><span>MAPA DE TRANSMISSÃO</span>'
+        '<h3>Da agenda para as decisões de investimento</h3>'
+        '<p>Cada evento mostra as classes mais sensíveis, o canal econômico e os resultados que confirmam ou mudam a leitura atual.</p></div>'
+        '<div class="agenda-bridge-metrics">'
+        f'<div><span>PRÓXIMO GATILHO</span><strong>{html.escape(date_label(next_high, compact=True))}</strong>'
+        f'<small>{html.escape(clean_event(next_high["evento"]))}</small></div>'
+        f'<div><span>CONCENTRAÇÃO</span><strong>{html.escape(str(radar_summary["top_theme"]))}</strong>'
+        f'<small>{radar_summary["event_count"]} eventos prioritários</small></div>'
+        f'<div><span>MAIS SENSÍVEL</span><strong>{html.escape(str(radar_summary["top_asset"]))}</strong>'
+        '<small>pela agenda selecionada</small></div></div></section>',
+        unsafe_allow_html=True,
+    )
     st.markdown(
         '<div class="market-coverage">'
         f'<span class="ok">{len(agenda)} eventos verificados nos próximos 30 dias</span>'
@@ -10486,22 +10475,39 @@ def render_full_agenda() -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown('<div class="content-heading"><h3>Agenda prioritária</h3></div>', unsafe_allow_html=True)
-    priority = high.head(6) if not high.empty else agenda.head(6)
+    st.markdown(
+        '<div class="content-heading agenda-priority-heading"><h3>Eventos que podem mudar a alocação</h3>'
+        '<p>Leitura condicional e informativa: o resultado divulgado importa tanto quanto a direção da surpresa.</p></div>',
+        unsafe_allow_html=True,
+    )
     cards = []
-    for _, row in priority.iterrows():
+    for (_, row), event_lens in zip(priority.iterrows(), priority_lenses):
         impact_class = "high" if row["impacto"] == "Alto" else "medium"
         time_text = str(row.get("hora_local") or "").strip()
         meta = f"{row['regiao']} · {row['fonte']}"
         if time_text:
             meta = f"{meta} · {time_text} BRT"
+        asset_chips = "".join(
+            f'<span>{html.escape(str(asset))}</span>'
+            for asset in event_lens["assets"]
+        )
         cards.append(
             f'<article class="agenda-priority-card impact-{impact_class}">'
             f'<div class="agenda-priority-date"><strong>{html.escape(date_label(row, compact=True))}</strong>'
             f'<span>{html.escape(str(row["impacto"]))}</span></div>'
-            f'<div class="agenda-priority-body"><small>{html.escape(meta)}</small>'
+            f'<div class="agenda-priority-body"><div class="agenda-event-meta"><small>{html.escape(meta)}</small>'
+            f'<span class="agenda-event-theme">{html.escape(str(event_lens["theme"]))}</span></div>'
             f'<h4>{html.escape(clean_event(row["evento"]))}</h4>'
-            f'<p>{html.escape(str(row["por_que_importa"]))}</p></div></article>'
+            f'<p class="agenda-event-why">{html.escape(str(row["por_que_importa"]))}</p>'
+            '<div class="agenda-asset-block"><strong>Classes mais sensíveis</strong>'
+            f'<div class="agenda-asset-list">{asset_chips}</div></div>'
+            '<div class="agenda-transmission"><strong>Canal de transmissão</strong>'
+            f'<p>{html.escape(str(event_lens["transmission"]))}</p></div>'
+            '<div class="agenda-scenario-grid">'
+            '<div class="agenda-scenario confirm"><span>CONFIRMA O CENÁRIO</span>'
+            f'<p>{html.escape(str(event_lens["confirms"]))}</p></div>'
+            '<div class="agenda-scenario change"><span>MUDA A LEITURA</span>'
+            f'<p>{html.escape(str(event_lens["changes"]))}</p></div></div></div></article>'
         )
     st.markdown('<div class="agenda-priority-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
 
@@ -10514,8 +10520,18 @@ def render_full_agenda() -> None:
         full["Impacto"] = full["impacto"]
         full["Por que importa"] = full["por_que_importa"]
         full["Fonte"] = full["fonte"]
+        full_lenses = full.apply(
+            lambda row: build_event_lens(
+                row["Evento"],
+                region=row["Região"],
+                context=row["Por que importa"],
+            ),
+            axis=1,
+        )
+        full["Tema"] = full_lenses.map(lambda item: item["theme"])
+        full["Classes mais sensíveis"] = full_lenses.map(lambda item: " · ".join(item["assets"]))
         st.dataframe(
-            full[["Data", "Região", "Evento", "Hora (Brasília)", "Impacto", "Por que importa", "Fonte"]],
+            full[["Data", "Região", "Evento", "Hora (Brasília)", "Impacto", "Tema", "Classes mais sensíveis", "Por que importa", "Fonte"]],
             hide_index=True,
             width="stretch",
             height=520,
