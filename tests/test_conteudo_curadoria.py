@@ -153,3 +153,21 @@ def test_taxa_de_desocupacao_e_classificada_como_atividade():
     assert len(news) == 1
     assert news.iloc[0]["tema"] == "Atividade e crédito"
     assert "consumo" in news.iloc[0]["por_que_importa"]
+
+
+def test_dolar_prevalece_sobre_juros_em_manchete_de_mercado():
+    df = pd.DataFrame(
+        {
+            "data": ["2026-07-30"],
+            "titulo": ["Dólar cai após juros serem mantidos nos EUA"],
+            "resumo": ["Mercados reagem à decisão de política monetária."],
+            "link": ["https://exemplo.com/dolar"],
+            "fonte": ["Fonte"],
+            "escopo": ["Brasil"],
+        }
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-07-31"), days=7)
+
+    assert len(news) == 1
+    assert news.iloc[0]["tema"] == "Mercados e cenário global"

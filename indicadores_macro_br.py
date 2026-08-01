@@ -100,6 +100,7 @@ from conteudo_curadoria import (
     report_freshness,
     select_editorial_highlights,
 )
+from content_lens import build_content_briefing
 from investment_lens import build_investment_lens
 from radar_lens import build_event_lens, summarize_event_lenses
 from risk_lens import build_risk_lens
@@ -9946,12 +9947,20 @@ def render_editorial_digest(
         days=fallback_days,
     )
     selected = select_editorial_highlights(curated, limit=fallback_limit)
+    briefing = build_content_briefing(selected)
     st.markdown(
         f"""
-        <section class="editorial-lead">
-          <span>CURADORIA AUTOMÁTICA · ÚLTIMOS {fallback_days} DIAS</span>
-          <h3>{html.escape(fallback_title)}</h3>
-          <p>Seleção baseada em recência, relevância macroeconômica e diversidade entre as fontes disponíveis, sem geração de texto por IA.</p>
+        <section class="content-briefing-hero">
+          <div class="content-briefing-copy">
+            <span>BRIEFING AUTOMÁTICO · ÚLTIMOS {fallback_days} DIAS</span>
+            <h3>{html.escape(str(briefing['title']))}</h3>
+            <p>{html.escape(str(briefing['summary']))}</p>
+          </div>
+          <div class="content-briefing-metrics">
+            <div><span>SINAIS PRIORIZADOS</span><strong>{briefing['signal_count']}</strong><small>após filtros editoriais</small></div>
+            <div><span>TEMA DOMINANTE</span><strong>{html.escape(str(briefing['dominant_theme']))}</strong><small>por frequência e relevância</small></div>
+            <div><span>MAIS SENSÍVEL</span><strong>{html.escape(str(briefing['top_asset']))}</strong><small>na edição selecionada</small></div>
+          </div>
         </section>
         """,
         unsafe_allow_html=True,
@@ -9959,34 +9968,57 @@ def render_editorial_digest(
     if selected.empty:
         st.info("Não há notícias macroeconômicas recentes dentro dos critérios de publicação.")
         return
-    active_sources = sorted(
-        {
-            str(source).strip()
-            for source in selected.get("fonte", pd.Series(dtype="object")).dropna()
-            if str(source).strip()
-        }
+    st.markdown(
+        '<div class="content-trust-strip">'
+        f'<span class="ok">{briefing["source_count"]} '
+        f'{"fonte ativa" if briefing["source_count"] == 1 else "fontes ativas"}</span>'
+        f'<span>{briefing["domestic_count"]} Brasil · {briefing["global_count"]} global</span>'
+        '<span>Sem IA paga · regras auditáveis</span>'
+        '</div>',
+        unsafe_allow_html=True,
     )
-    source_label = ", ".join(active_sources) if active_sources else "fonte não identificada"
-    source_word = "fonte ativa" if len(active_sources) == 1 else "fontes ativas"
-    st.caption(
-        f"Cobertura desta edição: {len(selected)} sinais · {len(active_sources)} {source_word} — {source_label}."
+    st.markdown(
+        f'<div class="content-heading content-signal-heading"><h3>{html.escape(fallback_title)}</h3>'
+        '<p>Do fato ao impacto: classes sensíveis, canal econômico e sinais que merecem acompanhamento.</p></div>',
+        unsafe_allow_html=True,
     )
     cards = []
-    for _, row in selected.iterrows():
+    for index, item in enumerate(briefing["items"], start=1):
+        assets = "".join(
+            f'<span>{html.escape(str(asset))}</span>'
+            for asset in item["assets"]
+        )
+        summary = (
+            f'<p class="content-source-summary">{html.escape(str(item["summary"]))}</p>'
+            if item["summary"]
+            else ""
+        )
         cards.append(
-            '<article class="editorial-news-card">'
-            f'<div class="editorial-news-meta"><span>{html.escape(str(row.get("tema") or "Macro"))}</span>'
-            f'<small>{pd.Timestamp(row.get("data")).strftime("%d/%m/%Y")}</small></div>'
-            f'<h4>{html.escape(str(row.get("titulo") or ""))}</h4>'
-            f'<p>{html.escape(str(row.get("resumo") or ""))}</p>'
-            f'<div class="editorial-impact"><strong>Por que importa</strong>{html.escape(str(row.get("por_que_importa") or ""))}</div>'
-            f'<div class="editorial-news-footer"><small>{html.escape(str(row.get("fonte") or ""))}</small>'
-            f'<a href="{html.escape(str(row.get("link") or ""), quote=True)}" target="_blank" rel="noopener">Abrir fonte ↗</a></div>'
+            '<article class="content-signal-card">'
+            '<div class="content-signal-top"><div>'
+            f'<span class="content-signal-rank">S{index:02d}</span>'
+            f'<span class="content-signal-theme">{html.escape(str(item["theme"]))}</span></div>'
+            f'<small>{html.escape(str(item["scope"]))} · {html.escape(str(item["date"]))}</small></div>'
+            f'<h4>{html.escape(str(item["title"]))}</h4>{summary}'
+            '<div class="content-signal-impact"><strong>Por que importa</strong>'
+            f'<p>{html.escape(str(item["why_it_matters"]))}</p></div>'
+            '<div class="content-signal-assets"><strong>Classes mais sensíveis</strong>'
+            f'<div>{assets}</div></div>'
+            '<div class="content-signal-detail-grid">'
+            '<div><span>CANAL DE TRANSMISSÃO</span>'
+            f'<p>{html.escape(str(item["channel"]))}</p></div>'
+            '<div><span>O QUE ACOMPANHAR</span>'
+            f'<p>{html.escape(str(item["watch"]))}</p></div></div>'
+            f'<div class="content-signal-footer"><small>{html.escape(str(item["source"]))}</small>'
+            f'<a href="{html.escape(str(item["link"]), quote=True)}" target="_blank" rel="noopener">Abrir fonte ↗</a></div>'
             '</article>'
         )
-    st.markdown("<div class='editorial-news-grid'>" + "".join(cards) + "</div>", unsafe_allow_html=True)
-    st.caption("Curadoria automatizada por regras auditáveis; conteúdo informativo, sem recomendação de investimento.")
-
+    st.markdown("<div class='content-signal-grid'>" + "".join(cards) + "</div>", unsafe_allow_html=True)
+    st.markdown(
+        '<div class="editorial-note"><strong>Como ler.</strong> O briefing organiza relações macroeconômicas gerais. '
+        'Ele não considera perfil, objetivos ou suitability e não constitui recomendação de investimento.</div>',
+        unsafe_allow_html=True,
+    )
 
 def render_digest_risks(digest: dict | None, data: dict | None = None) -> None:
     """Expõe pressão observada, transmissão, gatilhos e condições de alívio."""
@@ -11022,16 +11054,16 @@ def main():
     elif primary_page == "Conteúdo":
         render_section_intro(
             "INTELIGÊNCIA EDITORIAL",
-            "Informação filtrada pelo impacto no cenário",
-            "Poucos sinais, fontes explícitas e regras transparentes de recência, relevância e diversidade.",
+            "Do fato ao impacto nos investimentos",
+            "Briefings automáticos que conectam fatos recentes a cenário, classes sensíveis e sinais verificáveis.",
         )
         content_page = _segmented_navigation(
             "Período da leitura editorial",
-            ["Leitura atual", "Panorama da semana"],
+            ["Briefing atual", "Panorama da semana"],
             key="content_navigation",
         )
         df_noticias = _load_news_input()
-        if content_page == "Leitura atual":
+        if content_page == "Briefing atual":
             render_editorial_digest(
                 daily_digest,
                 df_noticias,

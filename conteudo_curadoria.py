@@ -44,6 +44,8 @@ _THEMES = (
 
 def classify_news(title: object, summary: object = "") -> Optional[str]:
     titulo = _normalizar(title)
+    if re.search(r"\b(?:dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|commodit|ouro|gold)\b", titulo):
+        return "Mercados e cenário global"
     for tema, padrao in _THEMES:
         if re.search(padrao, titulo):
             return tema
