@@ -1,4 +1,9 @@
+from pathlib import Path
+
 from risk_lens import build_risk_lens
+
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _data():
@@ -68,3 +73,11 @@ def test_linguagem_permanece_informativa():
     assert "compre" not in text
     assert "venda" not in text
     assert "recomendamos" not in text
+
+
+def test_paineis_do_radar_compartilham_a_mesma_base_visual():
+    css = (ROOT / "css" / "theme_ion.css").read_text(encoding="utf-8")
+
+    assert "radial-gradient(circle at 8% 0%, rgba(65,211,255,.10)" in css
+    assert ".risk-overview-copy > span { color: var(--cyan);" in css
+    assert "radial-gradient(circle at 7% 0%, rgba(255,113,139,.09)" not in css
