@@ -39,6 +39,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Aguardar a publicação do Streamlit
+        if: github.event_name == 'push' || github.event_name == 'workflow_run'
+        run: sleep 120
+
       - name: Verificar dados e site público
         id: verificacao
         continue-on-error: true
