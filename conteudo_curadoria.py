@@ -17,7 +17,7 @@ _THEMES = (
     (
         "Inflação e juros",
         r"inflacao|inflation|consumer prices?|ipca|igp|inpc|selic|copom|juros|interest rates?|"
-        r"policy rate|monetary policy|banco central|central bank|focus|hicp|\b(?:fomc|fed|bce|ecb|cpi)\b",
+        r"policy rate|monetary policy|politica monetaria|banco central|central bank|focus|hicp|\b(?:fomc|fed|bce|ecb|cpi)\b",
     ),
     (
         "Atividade e crédito",
@@ -117,6 +117,38 @@ def localize_official_news(title: object, summary: object, source: object) -> tu
     elif source_key == "banco do japao" and localized_title.casefold() == "statement on monetary policy":
         localized_title = "Banco do Japão divulga comunicado de política monetária"
 
+    foreign_official_sources = {
+        "federal reserve", "banco central europeu", "banco da inglaterra",
+        "banco do japao", "banco do canada", "fmi", "bis", "ocde",
+        "banco mundial",
+    }
+
+    def _looks_english(value: str) -> bool:
+        normalized = _normalizar(value)
+        markers = re.findall(
+            r"\b(?:the|and|of|in|on|for|to|with|from|policy|inflation|rate|rates|"
+            r"bank|central|keeps|unchanged|decision|reflects|shows|how|view|right|now|"
+            r"market|economic|monetary|demand|supply|firms|scheduled|dates|meetings|"
+            r"statement|growth|outlook|report|minutes)\b",
+            normalized,
+        )
+        return len(markers) >= 2
+
+    if source_key in foreign_official_sources and _looks_english(localized_title):
+        topic = _normalizar(localized_title)
+        source_label = str(source).strip() or "fonte oficial"
+        if re.search(r"monetary policy|interest rates?|bank rate|meetings?|minutes|statement", topic):
+            localized_title = f"Política monetária — {source_label}"
+        elif re.search(r"inflation|prices?|wages?|demand|supply", topic):
+            localized_title = f"Inflação e preços — {source_label}"
+        elif re.search(r"growth|economic|activity|employment|jobs|outlook", topic):
+            localized_title = f"Atividade econômica — {source_label}"
+        else:
+            localized_title = f"Atualização econômica — {source_label}"
+
+    if source_key in foreign_official_sources and _looks_english(localized_summary):
+        localized_summary = ""
+
     return localized_title, localized_summary
 
 
@@ -129,8 +161,8 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
     if re.search(r"inflacao|inflation|consumer prices?|ipca|inpc|igp|cpi|hicp", texto):
         return "Pode alterar a leitura de juros reais, renda disponível e duração da política monetária."
-    if re.search(r"selic|copom|banco central|central bank|juros|interest rates?|monetary policy|\b(?:fomc|fed|bce|ecb)\b", texto):
-        return "Pode mexer com a curva de juros, o custo de capital e a precificação dos ativos."
+    if re.search(r"selic|copom|banco central|central bank|juros|interest rates?|monetary policy|politica monetaria|\b(?:fomc|fed|bce|ecb)\b", texto):
+        return "Pode mudar a trajetória da política monetária, a curva de juros e a precificação dos ativos."
     if re.search(r"pib|gdp|atividade|economic activity|growth|industria|industry|producao|production|varejo|retail|servicos|services", texto):
         return "Atualiza a força do ciclo econômico e as perspectivas de lucros e qualidade do crédito."
     if re.search(r"emprego|employment|jobs|desemprego|desocupacao|unemployment|labor|labour|salario|wages?|renda|income", texto):
