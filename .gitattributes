@@ -1,0 +1,20 @@
+# Keep one canonical text representation across Windows and Linux.
+* text=auto eol=lf
+
+# Windows-native scripts remain convenient for local execution.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Common binary assets must never receive line-ending conversion.
+*.gif -text
+*.ico -text
+*.jpeg -text
+*.jpg -text
+*.pdf -text
+*.png -text
+*.webp -text
+*.woff -text
+*.woff2 -text
+*.xlsx -text
+*.zip -text

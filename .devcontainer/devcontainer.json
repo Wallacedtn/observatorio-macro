@@ -9,16 +9,18 @@
       ]
     },
     "vscode": {
-      "settings": {},
+      "settings": {
+        "files.eol": "\n"
+      },
       "extensions": [
         "ms-python.python",
         "ms-python.vscode-pylance"
       ]
     }
   },
-  "updateContentCommand": "if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
+  "updateContentCommand": "if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi",
   "postAttachCommand": {
-    "server": "streamlit run indicadores_macro_br_v1_ok.py --server.enableCORS false --server.enableXsrfProtection false"
+    "server": "streamlit run streamlit_app.py --server.headless true"
   },
   "portsAttributes": {
     "8501": {

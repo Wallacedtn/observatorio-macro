@@ -23,6 +23,16 @@ artifacts/
 test-tmp-*/
 .pytest_cache/
 .pytest_tmp_perf/
+.tmp_pytest_*/
+.coverage
+.coverage.*
+htmlcov/
+.cleanup/
+.hypothesis/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.tox/
 
 # Conteúdo legado/local não utilizado pelo painel publicado
 data/itau_bba/
