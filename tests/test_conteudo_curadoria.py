@@ -33,6 +33,23 @@ def test_localiza_manchetes_recorrentes_de_bancos_centrais_sem_ia():
     assert boj_title == "Banco do Japão divulga comunicado de política monetária"
 
 
+def test_localiza_novas_manchetes_oficiais_com_fallback_tematico():
+    boj_title, _ = localize_official_news(
+        "Scheduled Dates of Monetary Policy Meetings in 2027",
+        "",
+        "Banco do Japão",
+    )
+    ecb_title, ecb_summary = localize_official_news(
+        "Demand or supply-driven? How firms view inflation right now",
+        "The survey shows how firms currently assess inflation pressures.",
+        "Banco Central Europeu",
+    )
+
+    assert boj_title == "Política monetária — Banco do Japão"
+    assert ecb_title == "Inflação e preços — Banco Central Europeu"
+    assert ecb_summary == ""
+
+
 def test_prepare_editorial_news_filtra_ruido_e_classifica_impacto():
     df = pd.DataFrame(
         {
