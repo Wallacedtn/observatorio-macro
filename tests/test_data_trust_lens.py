@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from data_trust_lens import build_data_trust_report
+from data_trust_lens import build_compact_quality_summary, build_data_trust_report
 
 
 def _payload() -> dict:
@@ -80,3 +80,20 @@ def test_empty_report_is_explicit_and_non_blocking() -> None:
     assert report["attention_items"] == []
     assert report["tone"] == "neutral"
 
+def test_compact_summary_uses_the_consolidated_audit_counts() -> None:
+    payload = _payload()
+    for source in payload["fontes"]:
+        source["estado"] = "ok"
+
+    summary = build_compact_quality_summary(payload)
+
+    assert summary["tone"] == "ok"
+    assert summary["label"] == "Todas as bases auditadas estão aptas"
+    assert summary["detail"] == "3 de 3 bases aptas"
+
+
+def test_compact_summary_reports_suspended_sources_without_recounting_indicators() -> None:
+    summary = build_compact_quality_summary(_payload())
+
+    assert summary["tone"] == "attention"
+    assert summary["detail"] == "2 aptas · 1 suspensa"
