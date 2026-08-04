@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-08-01T14:12:36-03:00",
+  "gerado_em": "2026-08-03T21:24:26-03:00",
   "resumo": {
     "ok": 21,
     "atencao": 0,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-08-01",
-      "idade_dias": 0,
+      "referencia": "2026-08-04",
+      "idade_dias": -1,
       "linhas": 1462
     },
     {
@@ -22,36 +22,36 @@
       "arquivo": "data/curto_prazo/cdi_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-30",
-      "idade_dias": 2,
-      "linhas": 502
+      "referencia": "2026-07-31",
+      "idade_dias": 3,
+      "linhas": 501
     },
     {
       "nome": "PTAX",
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-31",
-      "idade_dias": 1,
-      "linhas": 503
+      "referencia": "2026-08-03",
+      "idade_dias": 0,
+      "linhas": 502
     },
     {
       "nome": "Ibovespa",
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-30",
-      "idade_dias": 2,
-      "linhas": 8267
+      "referencia": "2026-07-31",
+      "idade_dias": 3,
+      "linhas": 8268
     },
     {
       "nome": "Curvas ANBIMA",
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-31",
-      "idade_dias": 1,
-      "linhas": 3077
+      "referencia": "2026-08-03",
+      "idade_dias": 0,
+      "linhas": 3097
     },
     {
       "nome": "Diferencial de juros BR–EUA",
@@ -59,7 +59,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-31",
-      "idade_dias": 1,
+      "idade_dias": 3,
       "linhas": 155
     },
     {
@@ -68,7 +68,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-31",
-      "idade_dias": 1,
+      "idade_dias": 3,
       "linhas": 174398
     },
     {
@@ -76,17 +76,17 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-31",
-      "idade_dias": 1,
-      "linhas": 469
+      "referencia": "2026-08-03",
+      "idade_dias": 0,
+      "linhas": 471
     },
     {
       "nome": "Focus",
       "arquivo": "data/expectativas/focus_expectativas_anuais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-07-24",
-      "idade_dias": 8,
+      "referencia": "2026-07-31",
+      "idade_dias": 3,
       "linhas": 50000
     },
     {
@@ -95,7 +95,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-06-01",
-      "idade_dias": 61,
+      "idade_dias": 63,
       "linhas": 60
     },
     {
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-05-01",
-      "idade_dias": 92,
+      "idade_dias": 94,
       "linhas": 281
     },
     {
@@ -113,7 +113,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-03-31",
-      "idade_dias": 123,
+      "idade_dias": 125,
       "linhas": 24
     },
     {
@@ -122,7 +122,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-05-01",
-      "idade_dias": 92,
+      "idade_dias": 94,
       "linhas": 60
     },
     {
@@ -131,7 +131,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-05-01",
-      "idade_dias": 92,
+      "idade_dias": 94,
       "linhas": 60
     },
     {
@@ -140,7 +140,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-05-01",
-      "idade_dias": 92,
+      "idade_dias": 94,
       "linhas": 60
     },
     {
@@ -149,7 +149,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-06-01",
-      "idade_dias": 61,
+      "idade_dias": 63,
       "linhas": 95
     },
     {
@@ -157,9 +157,9 @@
       "arquivo": "data/mercado_trabalho/caged_saldo_brasil.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-05-01",
-      "idade_dias": 92,
-      "linhas": 77
+      "referencia": "2026-06-01",
+      "idade_dias": 63,
+      "linhas": 78
     },
     {
       "nome": "Desemprego",
@@ -167,7 +167,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-06-01",
-      "idade_dias": 61,
+      "idade_dias": 63,
       "linhas": 172
     },
     {
@@ -176,15 +176,15 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-07-01",
-      "idade_dias": 31,
-      "linhas": 1472
+      "idade_dias": 33,
+      "linhas": 1473
     },
     {
       "nome": "Notícias",
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-08-01",
+      "referencia": "2026-08-03",
       "idade_dias": 0,
       "linhas": 120
     },
@@ -193,14 +193,14 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 30,
+      "eventos_30d": 32,
       "regioes": [
         "BR",
         "CN",
         "EU",
         "US"
       ],
-      "auditada_em": "2026-08-01"
+      "auditada_em": "2026-08-04"
     }
   ]
 }
