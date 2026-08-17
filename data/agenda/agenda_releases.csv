@@ -867,8 +867,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-08-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2026-08-14,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2026-08-14,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-08-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-17,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
