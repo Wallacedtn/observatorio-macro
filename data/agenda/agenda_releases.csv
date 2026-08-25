@@ -861,12 +861,18 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-07-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-03,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-04,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-04,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Brasil,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9294-pesquisa-industrial-mensal-producao-fisica-brasil.html
 2026-08-04,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, June 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2026-08-05,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-10,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-11,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-11,,America/Sao_Paulo,BR,Brasil,Pesquisa Industrial Mensal: Produção Física - Regional,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/industria/9296-pesquisa-industrial-mensal-producao-fisica-regional.html
+2026-08-11,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html
+2026-08-11,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+2026-08-12,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Serviços,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/servicos/9229-pesquisa-mensal-de-servicos.html
+2026-08-13,,America/Sao_Paulo,BR,Brasil,Pesquisa Mensal de Comércio,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/comercio/9227-pesquisa-mensal-de-comercio.html
 2026-08-17,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-08-17,10:00,Asia/Shanghai,CN,China,China: atividade (desempenho econômico),National Economic Performance,atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
@@ -877,6 +883,7 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-08-17,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-17,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-24,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2026-08-26,,America/Sao_Paulo,BR,Brasil,Índice Nacional de Preços ao Consumidor Amplo 15,,atividade/inflação,alta,IBGE,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9260-indice-nacional-de-precos-ao-consumidor-amplo-15.html
 2026-08-26,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, July 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2026-08-27,9:30,Asia/Shanghai,CN,China,Monthly Report on Industrial Economic Benefits,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-08-31,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
