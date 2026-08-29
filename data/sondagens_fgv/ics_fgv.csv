@@ -205,15 +205,16 @@ mes_ref,data_divulgacao,pontos,delta_pts,url,titulo
 2025-05,,91.9,1.5,,
 2025-06,2026-06-29,90.8,-1.1000000000000083,https://portalibre.fgv.br/system/files?file=2026-06%2Fpress-release_ics_jun26.pdf,Tabela histórica — ICS de junho de 2026
 2025-07,2026-07-30,89.6,-1.2000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2025-08,2026-07-30,87.5,-2.0999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2025-09,2026-07-30,89.1,1.5999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2025-10,2026-07-30,88.8,-0.29999999999999716,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2025-11,2026-07-30,90.0,1.2000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2025-12,2026-07-30,90.3,0.29999999999999716,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-01,2026-07-30,90.9,0.6000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-02,2026-07-30,90.2,-0.7000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-03,2026-07-30,88.4,-1.7999999999999972,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-04,2026-07-30,87.8,-0.6000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-05,2026-07-30,88.7,0.9000000000000057,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-06,2026-07-30,90.8,2.0999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-07/Press%20Release_ICS_Jul26.pdf,Tabela histórica — ICS de julho de 2026 | IBRE
-2026-07,2026-07-30,87.8,-3.0,https://portalibre.fgv.br/press-releases/ics-de-julho-de-2026,ICS de julho de 2026 | IBRE
+2025-08,2026-08-28,87.5,-2.0999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2025-09,2026-08-28,89.1,1.5999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2025-10,2026-08-28,88.8,-0.29999999999999716,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2025-11,2026-08-28,90.0,1.2000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2025-12,2026-08-28,90.3,0.29999999999999716,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-01,2026-08-28,90.9,0.6000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-02,2026-08-28,90.2,-0.7000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-03,2026-08-28,88.4,-1.7999999999999972,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-04,2026-08-28,87.8,-0.6000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-05,2026-08-28,88.7,0.9000000000000057,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-06,2026-08-28,90.8,2.0999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-07,2026-08-28,87.8,-3.0,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-08/Press%20Release_ICS_Ago26.pdf,Tabela histórica — ICS de agosto de 2026 | IBRE
+2026-08,2026-08-28,89.0,1.2,https://portalibre.fgv.br/press-releases/ics-de-agosto-de-2026,ICS de agosto de 2026 | IBRE
