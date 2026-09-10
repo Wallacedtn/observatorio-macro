@@ -885,7 +885,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-09-08,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-09-09,9:30,Asia/Shanghai,CN,China,China: CPI (inflação ao consumidor),Monthly Report on Consumer Price Index (CPI),inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-09-09,9:30,Asia/Shanghai,CN,China,China: PPI (inflação ao produtor),Monthly Report on Industrial Producer Price Index,inflação,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
-2026-09-09,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2026-09-10,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2026-09-14,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-09-15,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
