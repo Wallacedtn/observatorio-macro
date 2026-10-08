@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "gerado_em": "2026-10-07T02:33:26",
-  "eventos_total": 1059,
-  "eventos_proximos_60d": 67,
+  "gerado_em": "2026-10-08T02:48:56",
+  "eventos_total": 1088,
+  "eventos_proximos_60d": 69,
   "fontes": {
     "BLS_ics": 0,
-    "BEA_ics": 78,
+    "BEA_ics": 107,
     "Fed_fomc_html": 16,
     "IBGE_html": 0,
     "BCB_ics": 779,
