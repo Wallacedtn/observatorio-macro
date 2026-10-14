@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "status": "atencao",
-  "gerado_em": "2026-10-13T00:40:25-03:00",
+  "status": "ok",
+  "gerado_em": "2026-10-13T23:04:51-03:00",
   "resumo": {
-    "ok": 20,
-    "atencao": 1,
+    "ok": 21,
+    "atencao": 0,
     "erro": 0
   },
   "fontes": [
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-13",
-      "idade_dias": 0,
+      "referencia": "2026-10-14",
+      "idade_dias": -1,
       "linhas": 1462
     },
     {
@@ -31,9 +31,9 @@
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-09",
-      "idade_dias": 4,
-      "linhas": 500
+      "referencia": "2026-10-13",
+      "idade_dias": 0,
+      "linhas": 501
     },
     {
       "nome": "Ibovespa",
@@ -49,18 +49,18 @@
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-09",
-      "idade_dias": 4,
-      "linhas": 3980
+      "referencia": "2026-10-13",
+      "idade_dias": 0,
+      "linhas": 3999
     },
     {
       "nome": "Diferencial de juros BR–EUA",
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-09",
-      "idade_dias": 4,
-      "linhas": 202
+      "referencia": "2026-10-13",
+      "idade_dias": 0,
+      "linhas": 203
     },
     {
       "nome": "Tesouro Direto",
@@ -76,17 +76,17 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-12",
-      "idade_dias": 1,
-      "linhas": 529
+      "referencia": "2026-10-13",
+      "idade_dias": 0,
+      "linhas": 530
     },
     {
       "nome": "Focus",
       "arquivo": "data/expectativas/focus_expectativas_anuais.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 11 dias",
-      "referencia": "2026-10-02",
-      "idade_dias": 11,
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-10-09",
+      "idade_dias": 4,
       "linhas": 50000
     },
     {
@@ -184,8 +184,8 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-12",
-      "idade_dias": 1,
+      "referencia": "2026-10-14",
+      "idade_dias": -1,
       "linhas": 120
     },
     {
@@ -200,7 +200,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-10-13"
+      "auditada_em": "2026-10-14"
     }
   ]
 }
