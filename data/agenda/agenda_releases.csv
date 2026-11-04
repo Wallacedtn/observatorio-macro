@@ -1063,7 +1063,9 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2027-04-30,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-03,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
+2027-05-05,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-05,08:30,US/Eastern,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, March 2027",setor externo,média,BEA,https://www.bea.gov/news/schedule
+2027-05-10,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-19,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2027-05-27,08:30,US/Eastern,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, April 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2027-06-09,14:00,US/Eastern,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
