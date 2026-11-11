@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-11-10T01:46:56-03:00",
+  "gerado_em": "2026-11-10T23:57:14-03:00",
   "resumo": {
     "ok": 21,
     "atencao": 0,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-10",
-      "idade_dias": 0,
+      "referencia": "2026-11-11",
+      "idade_dias": -1,
       "linhas": 1462
     },
     {
@@ -22,63 +22,63 @@
       "arquivo": "data/curto_prazo/cdi_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-06",
-      "idade_dias": 4,
-      "linhas": 498
+      "referencia": "2026-11-09",
+      "idade_dias": 1,
+      "linhas": 499
     },
     {
       "nome": "PTAX",
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-09",
-      "idade_dias": 1,
-      "linhas": 499
+      "referencia": "2026-11-10",
+      "idade_dias": 0,
+      "linhas": 500
     },
     {
       "nome": "Ibovespa",
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-06",
-      "idade_dias": 4,
-      "linhas": 8336
+      "referencia": "2026-11-09",
+      "idade_dias": 1,
+      "linhas": 8337
     },
     {
       "nome": "Curvas ANBIMA",
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-09",
-      "idade_dias": 1,
-      "linhas": 4322
+      "referencia": "2026-11-10",
+      "idade_dias": 0,
+      "linhas": 4341
     },
     {
       "nome": "Diferencial de juros BR–EUA",
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-06",
-      "idade_dias": 4,
-      "linhas": 219
+      "referencia": "2026-11-10",
+      "idade_dias": 0,
+      "linhas": 221
     },
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-06",
-      "idade_dias": 4,
-      "linhas": 178304
+      "referencia": "2026-11-09",
+      "idade_dias": 1,
+      "linhas": 178362
     },
     {
       "nome": "Mercados globais",
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-06",
-      "idade_dias": 4,
-      "linhas": 553
+      "referencia": "2026-11-10",
+      "idade_dias": 0,
+      "linhas": 554
     },
     {
       "nome": "Focus",
@@ -157,9 +157,9 @@
       "arquivo": "data/mercado_trabalho/caged_saldo_brasil.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-08-01",
-      "idade_dias": 101,
-      "linhas": 80
+      "referencia": "2026-09-01",
+      "idade_dias": 70,
+      "linhas": 81
     },
     {
       "nome": "Desemprego",
@@ -184,8 +184,8 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-10",
-      "idade_dias": 0,
+      "referencia": "2026-11-11",
+      "idade_dias": -1,
       "linhas": 120
     },
     {
@@ -200,7 +200,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-11-10"
+      "auditada_em": "2026-11-11"
     }
   ]
 }
