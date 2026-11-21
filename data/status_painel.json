@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-11-20T01:15:54-03:00",
+  "gerado_em": "2026-11-21T01:05:34-03:00",
   "resumo": {
     "ok": 21,
     "atencao": 0,
@@ -13,7 +13,7 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-20",
+      "referencia": "2026-11-21",
       "idade_dias": 0,
       "linhas": 1462
     },
@@ -22,9 +22,9 @@
       "arquivo": "data/curto_prazo/cdi_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-18",
+      "referencia": "2026-11-19",
       "idade_dias": 2,
-      "linhas": 500
+      "linhas": 501
     },
     {
       "nome": "PTAX",
@@ -32,7 +32,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-19",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 501
     },
     {
@@ -40,9 +40,9 @@
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-18",
+      "referencia": "2026-11-19",
       "idade_dias": 2,
-      "linhas": 8344
+      "linhas": 8345
     },
     {
       "nome": "Curvas ANBIMA",
@@ -50,7 +50,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-19",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 4460
     },
     {
@@ -59,7 +59,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-19",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 227
     },
     {
@@ -68,7 +68,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-18",
-      "idade_dias": 2,
+      "idade_dias": 3,
       "linhas": 178768
     },
     {
@@ -76,9 +76,9 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-18",
+      "referencia": "2026-11-19",
       "idade_dias": 2,
-      "linhas": 562
+      "linhas": 563
     },
     {
       "nome": "Focus",
@@ -86,7 +86,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-13",
-      "idade_dias": 7,
+      "idade_dias": 8,
       "linhas": 50000
     },
     {
@@ -95,7 +95,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 50,
+      "idade_dias": 51,
       "linhas": 60
     },
     {
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 285
     },
     {
@@ -113,7 +113,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-06-30",
-      "idade_dias": 143,
+      "idade_dias": 144,
       "linhas": 24
     },
     {
@@ -122,7 +122,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 60
     },
     {
@@ -131,7 +131,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 60
     },
     {
@@ -140,7 +140,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 60
     },
     {
@@ -149,7 +149,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 95
     },
     {
@@ -158,7 +158,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 81
     },
     {
@@ -167,7 +167,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 80,
+      "idade_dias": 81,
       "linhas": 175
     },
     {
@@ -176,7 +176,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 50,
+      "idade_dias": 51,
       "linhas": 1491
     },
     {
@@ -185,7 +185,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-20",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 120
     },
     {
@@ -200,7 +200,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-11-20"
+      "auditada_em": "2026-11-21"
     }
   ]
 }
