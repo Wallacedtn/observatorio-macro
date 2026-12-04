@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-03T21:02:50.207680",
-  "items": 253,
-  "items_last_7_days": 156,
+  "generated_at": "2026-12-04T10:42:12.784683",
+  "items": 245,
+  "items_last_7_days": 141,
   "active_sources": 6,
   "source_counts": {
-    "Agência Brasil": 154,
+    "Agência Brasil": 151,
     "Banco da Inglaterra": 35,
-    "Banco do Japão": 27,
-    "IBGE": 16,
-    "Banco Central Europeu": 14,
+    "Banco do Japão": 26,
+    "IBGE": 13,
+    "Banco Central Europeu": 13,
     "Banco Central do Brasil": 7
   },
   "cost": "zero"
