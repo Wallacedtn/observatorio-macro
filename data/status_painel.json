@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-10T08:27:19-03:00",
+  "gerado_em": "2026-12-11T09:13:20-03:00",
   "resumo": {
     "ok": 21,
     "atencao": 0,
@@ -14,7 +14,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-10",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 1462
     },
     {
@@ -23,7 +23,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-08",
-      "idade_dias": 2,
+      "idade_dias": 3,
       "linhas": 500
     },
     {
@@ -32,7 +32,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-09",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 501
     },
     {
@@ -40,45 +40,45 @@
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-09",
+      "referencia": "2026-12-10",
       "idade_dias": 1,
-      "linhas": 8358
+      "linhas": 8359
     },
     {
       "nome": "Curvas ANBIMA",
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-09",
+      "referencia": "2026-12-10",
       "idade_dias": 1,
-      "linhas": 4700
+      "linhas": 4720
     },
     {
       "nome": "Diferencial de juros BR–EUA",
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-09",
+      "referencia": "2026-12-10",
       "idade_dias": 1,
-      "linhas": 239
+      "linhas": 240
     },
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-09",
+      "referencia": "2026-12-10",
       "idade_dias": 1,
-      "linhas": 179580
+      "linhas": 179638
     },
     {
       "nome": "Mercados globais",
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-08",
+      "referencia": "2026-12-09",
       "idade_dias": 2,
-      "linhas": 579
+      "linhas": 580
     },
     {
       "nome": "Focus",
@@ -86,7 +86,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-04",
-      "idade_dias": 6,
+      "idade_dias": 7,
       "linhas": 50000
     },
     {
@@ -94,8 +94,8 @@
       "arquivo": "data/precos/ipca_mensal_ibge.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "referencia": "2026-11-01",
+      "idade_dias": 40,
       "linhas": 60
     },
     {
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-01",
-      "idade_dias": 100,
+      "idade_dias": 101,
       "linhas": 285
     },
     {
@@ -113,7 +113,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 71,
+      "idade_dias": 72,
       "linhas": 24
     },
     {
@@ -122,7 +122,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "idade_dias": 71,
       "linhas": 60
     },
     {
@@ -130,8 +130,8 @@
       "arquivo": "data/atividade/pms.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-09-01",
-      "idade_dias": 100,
+      "referencia": "2026-10-01",
+      "idade_dias": 71,
       "linhas": 60
     },
     {
@@ -140,7 +140,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "idade_dias": 71,
       "linhas": 60
     },
     {
@@ -149,7 +149,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "idade_dias": 71,
       "linhas": 95
     },
     {
@@ -158,7 +158,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "idade_dias": 71,
       "linhas": 82
     },
     {
@@ -167,7 +167,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 70,
+      "idade_dias": 71,
       "linhas": 176
     },
     {
@@ -176,7 +176,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 39,
+      "idade_dias": 40,
       "linhas": 1497
     },
     {
@@ -184,7 +184,7 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-10",
+      "referencia": "2026-12-11",
       "idade_dias": 0,
       "linhas": 120
     },
@@ -200,7 +200,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-10"
+      "auditada_em": "2026-12-11"
     }
   ]
 }
