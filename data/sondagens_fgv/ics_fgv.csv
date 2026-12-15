@@ -209,7 +209,7 @@ mes_ref,data_divulgacao,pontos,delta_pts,url,titulo
 2025-09,2026-09-29,89.1,1.5999999999999943,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-09/Press%20Release_ICS_Set26.pdf,Tabela histórica — ICS de setembro de 2026 | IBRE
 2025-10,2026-10-29,88.8,-0.2999999999999971,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-10/Press%20Release_ICS_Out26.pdf,Tabela histórica — ICS de outubro de 2026 | IBRE
 2025-11,2026-11-27,90.0,1.2000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
-2025-12,2026-11-27,90.3,0.2999999999999971,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
+2025-12,2026-11-27,90.3,0.29999999999999716,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-01,2026-11-27,90.9,0.6000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-02,2026-11-27,90.2,-0.7000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-03,2026-11-27,88.4,-1.7999999999999972,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
@@ -219,5 +219,5 @@ mes_ref,data_divulgacao,pontos,delta_pts,url,titulo
 2026-07,2026-11-27,87.8,-3.0,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-08,2026-11-27,89.0,1.2000000000000028,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-09,2026-11-27,88.1,-0.9000000000000057,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
-2026-10,2026-11-27,88.2,0.1000000000000085,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
+2026-10,2026-11-27,88.2,0.10000000000000853,https://portalibre.fgv.br/system/files/divulgacao/releases/2026-11/Press%20Release_ICS_Nov26.pdf,Tabela histórica — ICS de novembro de 2026 | IBRE
 2026-11,2026-11-27,84.3,-3.9,https://portalibre.fgv.br/press-releases/ics-de-novembro-de-2026,ICS de novembro de 2026 | IBRE
