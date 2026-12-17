@@ -967,8 +967,6 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-12-15,10:00,Asia/Shanghai,CN,China,China: produção industrial,Monthly Report on Industrial Production Operation Above the Designated Size,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-12-15,10:00,Asia/Shanghai,CN,China,China: vendas no varejo,Monthly Report on Total Retail Sales of Consumer Goods,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
 2026-12-15,9:30,Asia/Shanghai,CN,China,Monthly Report on Sales Price Index of Commercial Residential Buildings,,macro,média,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
-2026-12-16,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-2026-12-16,12:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2026-12-17,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-12-17,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2026-12-17,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
