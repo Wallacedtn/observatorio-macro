@@ -265,6 +265,17 @@ def test_montador_front_na_voz_do_wallace():
     assert "Se preferir, me sinaliza melhor horário para contato." in js
     assert "Com a Selic nesses patamares" in js
     assert "Com o juro nesse nível" in js
-    assert "Outra frase" in js and "Modelo 1" in js
+    assert "Outra frase" in js and "1 · Direto" in js and "3 · Janela" in js
+    # parágrafos com linha em branco (tela e cópia) — Wallace 20/12 19:21
+    assert '.join("\\n\\n")' in js
+    css = (Path(__file__).resolve().parent.parent / "front" / "app.css").read_text(encoding="utf-8")
+    assert "white-space:pre-wrap" in css
     assert "aquele saldo" not in js.lower()
     assert "Aquele saldo" not in js
+    # Wallace 19:30: "sem compromisso" é fuleiro pra alta renda
+    for banido in ("sem compromisso", "sem pressa", "rapidinho"):
+        assert banido not in js.lower(), banido
+    abertura_py = (Path(__file__).resolve().parent.parent
+                   / "abertura_assessor.py").read_text(encoding="utf-8")
+    for banido in ("sem compromisso", "sem pressa", "rapidinho"):
+        assert banido not in abertura_py.lower(), banido

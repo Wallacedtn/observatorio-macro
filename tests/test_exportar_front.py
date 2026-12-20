@@ -265,20 +265,23 @@ def test_glossario_e_resumo_curto():
 def test_tiles_simples_selo_barra_proxima(dados):
     for tile in dados["indicadores"]:
         assert {"nome_curto", "valor_curto", "delta_curto", "selo",
-                "barra", "proxima_curta"} <= set(tile)
+                "barra", "proxima_curta", "spark",
+                "referencia_detalhe"} <= set(tile)
+        assert isinstance(tile["spark"], list)
         assert tile["barra"] is None or 2 <= tile["barra"] <= 98
         assert len(tile["selo"].split()) <= 5
         if tile["valor"] == "—":
             assert tile["selo"] == "" and tile["barra"] is None
     ipca = next(t for t in dados["indicadores"] if t["nome"] == "IPCA 12 meses")
     if ipca["valor"] != "—":
-        assert ipca["selo"] in ("acima do teto da meta", "dentro da meta",
-                                "abaixo da meta")
+        assert ipca["selo"] in ("acima do teto (4,50%)",
+                                "dentro da meta (teto 4,50%)",
+                                "abaixo da meta (piso 1,50%)")
     vix = exportar_front._tile_simples({
         "nome": "VIX", "valor": "17,4", "delta": "-14,67% vs ant.",
         "contexto": "Percentil 50 desde jan/2022", "leitura": "",
         "proxima": "preço de mercado, sem divulgação agendada"})
-    assert vix["valor_curto"] == "17,4 pts" and vix["selo"] == "medo baixo"
+    assert vix["valor_curto"] == "17,4 pts" and vix["selo"] == "medo baixo (<20)"
     assert vix["barra"] == 50 and vix["proxima_curta"] is None
 
 
@@ -409,3 +412,26 @@ def test_fgv_seis_indices_leitura_mais_recente(tmp_path):
     assert [linha["rotulo"].split("Índice ")[-1] for linha in fgv] == siglas
     assert all(linha["referencia"] == "2026-12" for linha in fgv)
     assert all(linha["valor"] == "92,5 pts" for linha in fgv)
+
+
+def test_manchete_especifica_nao_obvia(dados):
+    v = dados["veredito"]
+    assert v["manchete"] and v["subtitulo"]
+    assert "pagando bem quem fica" not in v["manchete"]
+    assert "cautela com prazo longo" not in v["manchete"].lower()
+
+
+def test_selos_noticia_seta_e_classe():
+    fiscal = exportar_front.selos_noticia(
+        "fiscal", "Dívida Pública Federal pode alcançar R$ 11,5 trilhões")
+    assert {"classe": "pré", "direcao": "pressiona"} in fiscal
+    dolar = exportar_front.selos_noticia(
+        "cambio_bolsa", "Dólar cai 0,31% e fecha a semana a R$ 5,65")
+    assert {"classe": "bolsa", "direcao": "favorece"} in dolar
+    assert exportar_front.selos_noticia("sem_canal", "Festival de cinema") == []
+
+
+def test_agenda_campos_curtos_e_conceito(dados):
+    for e in dados["agenda"]:
+        assert {"anterior_curto", "expectativa_curta", "ano_passado",
+                "conceito"} <= set(e)

@@ -304,8 +304,9 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     if valor is None:
         return ""
     if nome == "IPCA 12 meses":
-        return ("acima do teto da meta" if valor > 4.5 else
-                "dentro da meta" if valor >= 1.5 else "abaixo da meta")
+        return ("acima do teto (4,50%)" if valor > 4.5 else
+                "dentro da meta (teto 4,50%)" if valor >= 1.5
+                else "abaixo da meta (piso 1,50%)")
     if nome == "IPCA do mês":
         return ("mês pesado" if valor >= 0.6 else
                 "mês leve" if valor <= 0.25 else "inflação do mês")
@@ -314,7 +315,7 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     if nome == "Meta Selic":
         m = _re.search(r"sem mudança desde \d{2}/(\d{2})/(\d{4})", leitura or "")
         if m:
-            return f"parada desde {_MESES[int(m.group(1)) - 1]}"
+            return f"parada desde {_MESES[int(m.group(1)) - 1]}/{m.group(2)}"
         return "juro alto" if valor >= 10 else "juro em queda" \
             if (delta_num or 0) < 0 else "taxa básica"
     if nome == "CDI 12 meses":
@@ -330,10 +331,10 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
             return "dólar oficial"
         return "dólar mais barato" if delta_num < 0 else "dólar mais caro"
     if nome == "Ibovespa":
-        if barra is not None and barra >= 75:
-            return "perto das máximas"
-        if barra is not None and barra <= 25:
-            return "longe das máximas"
+        m = _re.search(r"máxima de 5 anos \(([\d.]+) em (\d{2}/\d{2}/\d{4})\)",
+                       leitura or "")
+        if m:
+            return f"máxima 5a: {m.group(1)} ({m.group(2)[:5]})"
         return "bolsa brasileira"
     if nome == "ANBIMA 10a":
         return "juro longo alto" if valor >= 13 else \
@@ -348,10 +349,9 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
         return "juro americano alto" if valor >= 4.5 else \
             "juro americano baixo" if valor < 3.5 else "juro americano"
     if nome == "VIX":
-        return ("medo muito baixo" if valor < 15 else
-                "medo baixo" if valor < 20 else
-                "medo em atenção" if valor < 25 else
-                "medo alto" if valor < 35 else "medo muito alto")
+        return ("medo baixo (<20)" if valor < 20 else
+                "atenção (20–25)" if valor < 25 else
+                "medo alto (>25)" if valor < 35 else "medo muito alto (>35)")
     if nome in ("IBC-Br mensal", "PIB t/t", "Indústria PIM m/m",
                 "Serviços PMS m/m", "Varejo PMC m/m"):
         rotulo = {"IBC-Br mensal": "atividade", "PIB t/t": "economia",
@@ -396,6 +396,106 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     return ""
 
 
+def _spark(frame, pontos: int = 36) -> list:
+    """Série curta p/ sparkline: últimos ~90 pregões ou 24 meses."""
+    if frame is None:
+        return []
+    try:
+        serie = frame.dropna(subset=["data", "valor"]).sort_values("data")
+    except Exception:
+        return []
+    if len(serie) < 4:
+        return []
+    janela = serie.tail(90 if len(serie) > 80 else 24)
+    valores = [float(v) for v in janela["valor"]]
+    if len(valores) > pontos:
+        passo = (len(valores) - 1) / (pontos - 1)
+        valores = [valores[round(i * passo)] for i in range(pontos)]
+    return [_round(v, 4) for v in valores]
+
+
+def _referencia_detalhe(nome, frame, valor, leitura=""):
+    """Número de referência que dá sentido ao selo (meta, máxima, faixa)."""
+    if nome == "IPCA 12 meses":
+        return "meta 3,00% · teto 4,50%"
+    if nome == "Meta Selic":
+        m = _re.search(r"sem mudança desde (\d{2}/\d{2}/\d{4})", leitura or "")
+        return f"nesse nível desde {m.group(1)}" if m else ""
+    if frame is None:
+        return ""
+    try:
+        serie = frame.dropna(subset=["data", "valor"]).sort_values("data")
+    except Exception:
+        return ""
+    if serie.empty or valor is None:
+        return ""
+    if nome == "Ibovespa":
+        janela = serie.tail(1300)  # ~5 anos de pregões
+        idx = janela["valor"].idxmax()
+        maxima, quando = float(janela.loc[idx, "valor"]), janela.loc[idx, "data"]
+        dist = (valor / maxima - 1) * 100 if maxima else 0
+        return (f"máxima 5a {maxima:,.0f}".replace(",", ".")
+                + f" em {quando:%d/%m/%y} · {dist:+.1f}% dela".replace(".", ","))
+    if nome == "PTAX venda":
+        janela = serie.tail(260)
+        return (f"faixa 12m R$ {float(janela['valor'].min()):.2f}–"
+                f"{float(janela['valor'].max()):.2f}").replace(".", ",")
+    if nome == "VIX":
+        return "atenção a partir de 20 · medo alto >25"
+    if nome == "Desemprego PNAD":
+        minimo = float(serie["valor"].min())
+        return f"mínimo da série: {minimo:.1f}%".replace(".", ",")
+    if nome == "Dívida bruta" and len(serie) >= 13:
+        d12 = float(serie.iloc[-1]["valor"] - serie.iloc[-13]["valor"])
+        return f"{d12:+.1f} p.p. em 12 meses".replace(".", ",")
+    return ""
+
+
+def selos_noticia(categoria: str, titulo: str) -> list:
+    """Seta + classe influenciada, sem frase genérica repetida.
+
+    ▲ favorece a classe · ▼ pressiona · ● mexe (direção depende do fato).
+    Só entra classe com canal claro; sem canal, lista vazia.
+    """
+    t = _sem_acento(titulo)
+    sobe = any(k in t for k in ("sobe", "alta", "acelera", "recorde",
+                                "aumenta", "eleva", "pressiona", "acima"))
+    cai = any(k in t for k in ("cai", "queda", "reduz", "corta", "desacelera",
+                               "abaixo", "alivia", "recua"))
+    def selo(classe, direcao):
+        return {"classe": classe, "direcao": direcao}
+    if categoria == "fiscal":
+        return [selo("pré", "pressiona"), selo("IPCA+", "pressiona"),
+                selo("pós", "favorece")]
+    if categoria in ("inflacao", "juros_bc"):
+        if cai and not sobe:
+            return [selo("pré", "favorece"), selo("bolsa", "favorece"),
+                    selo("pós", "pressiona")]
+        return [selo("pós", "favorece"), selo("pré", "pressiona"),
+                selo("IPCA+", "mexe")]
+    if categoria == "cambio_bolsa":
+        if "dolar cai" in t or "dolar recua" in t:
+            return [selo("câmbio", "pressiona"), selo("bolsa", "favorece")]
+        if "dolar sobe" in t or "dolar alta" in t:
+            return [selo("câmbio", "favorece"), selo("bolsa", "pressiona")]
+        if "ibovespa sobe" in t or "bolsa sobe" in t:
+            return [selo("bolsa", "favorece"), selo("câmbio", "mexe")]
+        if "ibovespa cai" in t or "bolsa cai" in t:
+            return [selo("bolsa", "pressiona"), selo("câmbio", "mexe")]
+        return [selo("bolsa", "mexe"), selo("câmbio", "mexe")]
+    if categoria == "atividade_emprego":
+        if cai or "fraca" in t or "encolhe" in t:
+            return [selo("bolsa", "pressiona"), selo("pré", "favorece")]
+        return [selo("bolsa", "mexe"), selo("pré", "mexe")]
+    if categoria == "credito":
+        return [selo("bolsa", "pressiona"), selo("pré", "mexe")]
+    if categoria == "commodities":
+        return [selo("câmbio", "mexe"), selo("IPCA+", "mexe")]
+    if categoria == "comercio_tarifas":
+        return [selo("câmbio", "mexe"), selo("bolsa", "pressiona")]
+    return []
+
+
 def _tile_simples(tile: dict) -> dict:
     """Acrescenta os campos enxutos do protótipo a um tile da grade."""
     nome = tile.get("nome", "")
@@ -430,6 +530,37 @@ def _tile_simples(tile: dict) -> dict:
                                tile.get("leitura", "")),
             "barra": barra,
             "proxima_curta": f"{m.group(1)}/{m.group(2)}" if m else None}
+
+
+_CONCEITOS = [
+    ("focus", "Pesquisa semanal do Banco Central com economistas de "
+              "mercado: o que eles esperam para inflação, Selic, PIB e câmbio."),
+    ("ipca-15", "Prévia da inflação do mês, coletada antes do IPCA cheio. "
+                "Antecipa a direção; não substitui o número final."),
+    ("ipca", "Inflação oficial do mês (IBGE). É o índice que corrige "
+             "IPCA+ e que a meta do Banco Central persegue."),
+    ("copom", "Comitê do Banco Central que decide a Selic a cada 45 dias. "
+              "A decisão e o comunicado movem a curva inteira."),
+    ("pnad", "Pesquisa do IBGE sobre emprego: taxa de desocupação média "
+             "de três meses."),
+    ("desemprego", "Taxa de desocupação (IBGE), média de três meses."),
+    ("ibc", "Índice mensal de atividade do Banco Central; antecede o PIB."),
+    ("pib", "Produção da economia no trimestre (IBGE)."),
+    ("renda e gastos", "Renda e consumo das famílias nos EUA (BEA); "
+                       "termômetro da inflação de serviços americana."),
+    ("caged", "Saldo de empregos formais no mês (admissões menos demissões)."),
+    ("industria", "Produção industrial do mês (IBGE)."),
+    ("servicos", "Volume de serviços do mês (IBGE), maior pedaço do PIB."),
+    ("varejo", "Vendas do varejo no mês (IBGE): consumo das famílias."),
+]
+
+
+def _CONCEITO_AGENDA(evento: str) -> str:
+    texto = _sem_acento(evento)
+    for chave, conceito in _CONCEITOS:
+        if chave in texto:
+            return conceito
+    return ""
 
 
 class Exportador:
@@ -697,7 +828,82 @@ class Exportador:
         return self.m["data_freshness"].filter_overview(data, now=self.agora)
 
     # ------------------------------------------------------------ seções
-    def veredito(self, data, allocation):
+    def _manchete(self, data, agenda, mudou, selic, ipca12, sem_insumo):
+        """Manchete que agrega pro assessor: gatilho + movimento, não óbvio.
+
+        Prioridade: dado alto impacto nos próximos 3 dias > movimento
+        semanal relevante > próximo gatilho. Sem nada, diz isso e aponta
+        o próximo dado. Nunca frase de regime genérica.
+        """
+        term = self.m["term"]
+        if sem_insumo:
+            return ("Sem leitura aprovada hoje",
+                    "As bases fora da cadência estão declaradas em Dados & Fontes.")
+        semana = {}
+        for m in mudou or []:
+            texto = str(m.get("semana") or "")
+            if "na semana" in texto and "indisponível" not in texto:
+                semana[m["rotulo"]] = (_valor_num(texto), texto)
+        mov = []
+        dolar = semana.get("Dólar PTAX venda")
+        if dolar and dolar[0] is not None and abs(dolar[0]) >= 0.7:
+            mov.append(f"dólar {'caiu' if dolar[0] < 0 else 'subiu'} "
+                       f"{term.fmt_br(abs(dolar[0]), 2, '%')} na semana")
+        ibov = semana.get("Ibovespa")
+        if ibov and ibov[0] is not None and abs(ibov[0]) >= 1.0:
+            mov.append(f"bolsa {'caiu' if ibov[0] < 0 else 'subiu'} "
+                       f"{term.fmt_br(abs(ibov[0]), 2, '%')} na semana")
+        alto = [e for e in agenda if "alto" in _sem_acento(e.get("impacto"))
+                and (e.get("dias") or 99) <= 3]
+        alto.sort(key=lambda e: (
+            0 if _sem_acento(e.get("regiao")) in ("brasil", "br", "") else 1,
+            e.get("dias") or 99))
+        proximo = agenda[0] if agenda else None
+        def quando(e):
+            return ("hoje" if e.get("dias") == 0 else
+                    "amanhã" if e.get("dias") == 1 else
+                    f"em {e.get('dias')} dias ({str(e.get('data'))[:5]})")
+        def nome_evento(e):
+            texto = _sem_acento(e.get("evento"))
+            if "ipca-15" in texto or "ipca 15" in texto:
+                return "prévia da inflação (IPCA-15)"
+            if "copom" in texto:
+                return "decisão de juros do Copom"
+            if "ipca" in texto:
+                return "IPCA do mês"
+            if "focus" in texto:
+                return "Focus dos economistas"
+            return str(e.get("evento") or "dado").split("(")[0].strip().lower()
+        if alto:
+            e = alto[0]
+            manchete = f"{quando(e).capitalize()} sai {nome_evento(e)}"
+            if mov:
+                manchete += f"; {mov[0]}"
+            ant = str(e.get("anterior_curto") or "")
+            esp = str(e.get("expectativa_curta") or "")
+            bits = [f"{e.get('data')} {e.get('hora') or ''}".strip()]
+            if ant:
+                bits.append(f"anterior {ant}")
+            if esp:
+                bits.append(f"esperado {esp}")
+            subtitulo = " · ".join(bits) + \
+                " — é o dado que pode mexer na prateleira antes do próximo pregão."
+            return manchete, subtitulo
+        if mov:
+            manchete = "; ".join(mov).capitalize()
+            subtitulo = (f"Próximo gatilho: {nome_evento(proximo)} "
+                         f"{quando(proximo)}." if proximo else
+                         "Sem dado de alto impacto nos próximos dias.")
+            return manchete, subtitulo
+        if proximo:
+            return (f"Sem gatilho novo hoje; próximo dado é "
+                    f"{nome_evento(proximo)}, {quando(proximo)}",
+                    "Semana sem movimento relevante em dólar e bolsa — "
+                    "prateleira segue como está até esse dado.")
+        return ("Sem gatilho novo hoje",
+                "Nenhum dado de alto impacto na agenda de 30 dias.")
+
+    def veredito(self, data, allocation, agenda=None, mudou=None):
         term, abertura = self.m["term"], self.m["abertura"]
         lens = self.m["investment_lens"].build_investment_lens(data, allocation)
         risks = self.m["risk_lens"].build_risk_lens(data)
@@ -741,6 +947,8 @@ class Exportador:
         titulo_simples = ("Sem dados aprovados para resumir o cenário"
                           if sem_insumo else
                           titulos.get(lens["regime"], _sem_jargao(lens["title"])))
+        manchete, subtitulo = self._manchete(
+            data, agenda or [], mudou or [], selic, ipca12, sem_insumo)
 
         # Resumo comercial (2–3 frases), só com número aprovado.
         if sem_insumo:
@@ -829,6 +1037,8 @@ class Exportador:
         return {
             "regime": titulo_simples,
             "titulo_simples": titulo_simples,
+            "manchete": manchete,
+            "subtitulo": subtitulo,
             "resumo": resumo,
             "significado_classes": significado_classes,
             "risco_prioritario": risks["priority"],
@@ -907,6 +1117,48 @@ class Exportador:
             self.raiz, "data/expectativas/focus_expectativas_anuais.csv")
         return term._focus_annual_last(frame, indicador, ano)
 
+    def _agenda_curto(self, evento, anterior, expectativa):
+        """Anterior/expectativa em número curto + mesmo mês ano passado."""
+        term = self.m["term"]
+        texto = _sem_acento(evento)
+        def numero(txt):
+            if not txt or "sem " in _sem_acento(txt)[:12] or \
+                    "propria divulgacao" in _sem_acento(txt):
+                return ""
+            m = _re.search(r"(-?\d+(?:,\d+)?)\s*%", str(txt))
+            return f"{m.group(1)}%" if m else ""
+        anterior_curto = numero(anterior)
+        expectativa_curta = numero(expectativa)
+        if "focus" in texto and anterior and ":" in str(anterior):
+            anterior_curto = str(anterior).split(":", 1)[1].strip()[:44]
+        ano_passado = ""
+        series = (("ipca-15", "data/precos/ipca15_mensal_ibge.csv"),
+                  ("ipca", "data/precos/ipca_mensal_ibge.csv"))
+        for chave, caminho in series:
+            if chave in texto and not (chave == "ipca" and "ipca-15" in texto):
+                frame = self._serie(caminho)
+                if frame is not None and len(frame) >= 13:
+                    ref = frame.iloc[-13]
+                    ano_passado = (f"{term.fmt_br(float(ref['valor']), 2, '%')} "
+                                   f"em {ref['data']:%m/%y}")
+                    if not anterior_curto:
+                        ultimo = frame.iloc[-1]
+                        anterior_curto = term.fmt_br(
+                            float(ultimo["valor"]), 2, "%")
+                break
+        if "pnad" in texto or "desemprego" in texto:
+            pnad = term.read_csv(
+                self.raiz, "data/mercado_trabalho/pnad_desemprego.csv")
+            if not pnad.empty and "valor" in pnad.columns:
+                valores = self.pd.to_numeric(
+                    pnad["valor"], errors="coerce").dropna()
+                if len(valores) >= 13:
+                    ano_passado = (f"{term.fmt_br(float(valores.iloc[-13]), 1, '%')} "
+                                   "um ano atrás")
+                if not anterior_curto and len(valores):
+                    anterior_curto = term.fmt_br(float(valores.iloc[-1]), 1, "%")
+        return anterior_curto, expectativa_curta, ano_passado
+
     def agenda(self, data):
         """Agenda 30 dias cronológica; anterior/expectativa só comparáveis.
 
@@ -931,7 +1183,13 @@ class Exportador:
             anterior, expectativa = self._anterior_expectativa(
                 evento, row.get("data_fim"), data, regiao)
             inicio = self.pd.Timestamp(row["data_inicio"])
+            anterior_curto, expectativa_curta, ano_passado = \
+                self._agenda_curto(evento, anterior, expectativa)
             out.append({
+                "anterior_curto": anterior_curto,
+                "expectativa_curta": expectativa_curta,
+                "ano_passado": ano_passado,
+                "conceito": _CONCEITO_AGENDA(evento),
                 "data": inicio.strftime("%d/%m/%Y"),
                 "hora": str(row.get("hora_local") or ""),
                 "evento": evento,
@@ -971,6 +1229,27 @@ class Exportador:
             if pib.get("pib_qoq") is not None:
                 anterior = (f"PIB t/t (%): {term.fmt_br(pib['pib_qoq'], 1)} "
                             f"({pib.get('referencia') or AUSENTE})")
+        if anterior == AUSENTE and is_br and "ipca" in texto:
+            caminho = ("data/precos/ipca15_mensal_ibge.csv"
+                       if "ipca-15" in texto or "ipca 15" in texto
+                       else "data/precos/ipca_mensal_ibge.csv")
+            frame = self._serie(caminho)
+            valor, _, ref = self._ultimo(frame)
+            if valor is not None:
+                rotulo = "IPCA-15" if "15" in texto else "IPCA"
+                anterior = (f"{rotulo} (%): {term.fmt_br(valor, 2)} "
+                            f"({ref:%m/%Y})")
+        if anterior == AUSENTE and is_br and ("pnad" in texto
+                                              or "desemprego" in texto):
+            pnad = term.read_csv(
+                self.raiz, "data/mercado_trabalho/pnad_desemprego.csv")
+            if not pnad.empty and "valor" in pnad.columns:
+                valores = self.pd.to_numeric(
+                    pnad["valor"], errors="coerce").dropna()
+                if len(valores):
+                    anterior = (f"Desemprego (%): "
+                                f"{term.fmt_br(float(valores.iloc[-1]), 1)} "
+                                f"({pnad.iloc[-1].get('periodo_label') or AUSENTE})")
         if anterior == AUSENTE and is_br:
             ref = self.m["agenda_expectations"].agenda_reference(evento, data)
             if ref:
@@ -988,8 +1267,7 @@ class Exportador:
                 expectativa = (f"Focus Selic fim de {ano}: "
                                f"{term.fmt_br(valor, 2, '%')} "
                                "(não é consenso da reunião)")
-        elif is_br and "ipca" in texto and "ipca-15" not in texto \
-                and "ipca15" not in texto and "regional" not in texto:
+        elif is_br and "ipca" in texto and "regional" not in texto:
             expectativa = self._focus_ipca_mensal(data_fim) or expectativa
         elif is_br and "pib" in texto:
             valor = self._focus_value("PIB Total", ano)
@@ -1045,9 +1323,13 @@ class Exportador:
                 frame["baseCalculo"], errors="coerce") == 0]
             if not base_zero.empty:
                 frame = base_zero
-        alvo = self.pd.Timestamp(data_fim).to_period("M") - 1
+        alvo = self.pd.Timestamp(data_fim).to_period("M")
         subset = frame[(frame["Indicador"] == "IPCA")
                        & (frame["DataReferencia"].dt.to_period("M") == alvo)]
+        if subset.empty:
+            alvo = alvo - 1
+            subset = frame[(frame["Indicador"] == "IPCA")
+                           & (frame["DataReferencia"].dt.to_period("M") == alvo)]
         if subset.empty:
             return None
         item = subset.sort_values("Data").iloc[-1]
@@ -1088,7 +1370,8 @@ class Exportador:
                 "proxima": proxima or
                 "sem divulgação prevista na agenda de 30 dias"}
         if fonte is not None and not self.ok(fonte):
-            return {**base, "valor": AUSENTE, "delta": FORA,
+            return {**base, "spark": [], "referencia_detalhe": "",
+                    "valor": AUSENTE, "delta": FORA,
                     "referencia": AUSENTE,
                     "delta_rotulo": "sem delta: base fora da leitura aprovada",
                     "contexto": "sem contexto histórico nesta edição: "
@@ -1096,10 +1379,12 @@ class Exportador:
                     "leitura": "Sem leitura nesta edição: base fora da "
                                "leitura aprovada, número não exibido."}
         anterior_ref = None
+        spark_frame = frame if frame is not None else contexto_frame
         if frame is not None:
             valor, delta_pp, ref = self._ultimo(frame)
             if valor is None:
-                return {**base, "valor": AUSENTE, "delta": "sem dado na base",
+                return {**base, "spark": [], "referencia_detalhe": "",
+                        "valor": AUSENTE, "delta": "sem dado na base",
                         "referencia": AUSENTE,
                         "delta_rotulo": "sem delta: sem dado na base",
                         "contexto": "sem série histórica na base aprovada "
@@ -1114,7 +1399,8 @@ class Exportador:
             if len(frame) >= 2:
                 anterior_ref = frame.iloc[-2]["data"].strftime(ref_fmt)
         if valor is None:
-            return {**base, "valor": AUSENTE, "delta": FORA,
+            return {**base, "spark": [], "referencia_detalhe": "",
+                    "valor": AUSENTE, "delta": FORA,
                     "referencia": AUSENTE,
                     "delta_rotulo": "sem delta: base fora da leitura aprovada",
                     "contexto": "sem contexto histórico nesta edição: "
@@ -1149,7 +1435,9 @@ class Exportador:
                             "contextualizar o nível")
         if callable(leitura):
             leitura = leitura(valor, delta)
-        return {**base,
+        return {**base, "spark": _spark(spark_frame),
+                "referencia_detalhe": _referencia_detalhe(
+                    nome, spark_frame, valor, leitura or ""),
                 "valor": prefixo + term.fmt_br(valor, decimais, sufixo),
                 "delta": delta_texto, "referencia": referencia or AUSENTE,
                 "delta_rotulo": delta_rotulo, "contexto": contexto,
@@ -1493,6 +1781,9 @@ class Exportador:
                         serie, decimais=2 if nome == "UST 10a" else 1,
                         sufixo="%" if nome == "UST 10a" else ""),
                     "leitura": leitura_fn(valor_mundo, semana_mundo),
+                    "spark": _spark(serie),
+                    "referencia_detalhe": _referencia_detalhe(
+                        nome, serie, valor_mundo),
                     "proxima": mercado})
             else:
                 tiles.append(self._tile(
@@ -2371,7 +2662,9 @@ class Exportador:
             out.append({
                 "titulo_curto": abertura.glossar_texto(str(item["title"])),
                 "resumo_curto": abertura.resumo_curto(resumo),
-                "impacto_curto": abertura.impacto_curto(impacto["categoria"]),
+                "impacto_curto": "",
+                "impacto_selos": selos_noticia(
+                    impacto["categoria"], str(item["title"])),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
@@ -2396,7 +2689,7 @@ class Exportador:
         return {
             "gerado_em": self.agora.isoformat(timespec="seconds"),
             "auditoria": auditoria,
-            "veredito": self.veredito(data, allocation),
+            "veredito": self.veredito(data, allocation, agenda, mudou),
             "mudou": mudou,
             "agenda": agenda,
             "overnight": overnight,

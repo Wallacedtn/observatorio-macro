@@ -949,7 +949,7 @@ def conversation_texts(facts: dict) -> dict[str, str]:
         if angulo == "travar_taxa":  # CDB de terceiros / captação
             if juro_alto:
                 return (ctx + "dá pra travar CDB de banco de terceiros "
-                        "numa taxa que some quando o juro começar a "
+                        "numa taxa que tende a cair quando o juro começar a "
                         "cair, respeitado o prazo e a cobertura do FGC. "
                         "Posso te mandar o que está na prateleira hoje "
                         "pra você comparar?")
@@ -972,9 +972,8 @@ def conversation_texts(facts: dict) -> dict[str, str]:
 
     _FECHAMENTOS = [
         "Se preferir, me sinaliza melhor horário para contato.",
-        "Me fala um horário bom que eu te ligo rapidinho.",
-        "Se quiser, te mando as opções por aqui mesmo e você olha "
-        "com calma.",
+        "Se preferir, me sinaliza um horário para contato.",
+        "Se quiser, te mando as opções por aqui mesmo.",
     ]
     _ANGULOS = {"conservador": ("travar_taxa", 0),
                 "moderado": ("liquido_imposto", 1),
@@ -1014,11 +1013,10 @@ def conversation_texts(facts: dict) -> dict[str, str]:
     if cenario_txt:
         pauta += (f"O pano de fundo é {cenario_txt} — janela em que CDB "
                   "de terceiros, debênture incentivada e CRI/CRA isento "
-                  "pagam taxa que some quando o juro cai. ")
+                  "pagam taxa que tende a cair junto com o juro. ")
     pauta += ("Quero te mostrar a prateleira de hoje com taxa, prazo, "
               "imposto e risco do emissor lado a lado, e a gente decide "
-              "se algum papel faz sentido pro seu prazo — sem pressa e "
-              "sem papel empurrado.")
+              "se algum papel faz sentido pro seu prazo.")
     texts["Reunião (1 parágrafo + fontes)"] = pauta + "\n" + source_line
 
     # --- pergunta de abertura: captação, sem presumir nada ---

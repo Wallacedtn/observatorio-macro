@@ -45,7 +45,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#93a1b8;ma
 .chip{background:#0b1a12;border:1px solid #24513a;color:#c9e6d2;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;font-family:inherit}
 .chip:hover{border-color:#22c55e}
 .chip.sel{background:#22c55e;border-color:#22c55e;color:#06240f;font-weight:700}
-.msg{font-size:14.5px;line-height:1.55;color:#e6f2ea;white-space:pre-line;background:#0b1a12;border:1px solid #1d4030;border-radius:11px;padding:13px;margin-top:4px}
+.msg{font-size:14.5px;line-height:1.55;color:#e6f2ea;white-space:pre-wrap;background:#0b1a12;border:1px solid #1d4030;border-radius:11px;padding:13px;margin-top:4px}
 .btn{margin-top:12px;background:#22c55e;color:#06240f;border:0;font-weight:700;padding:9px 16px;border-radius:9px;font-size:14px;cursor:pointer;font-family:inherit}
 .btn:active{transform:translateY(1px)}
 .nota{font-size:11.5px;color:#71809a;margin-top:9px;line-height:1.45}
@@ -86,3 +86,25 @@ footer{color:#5d6c85;font-size:11.5px;margin-top:20px;border-top:1px solid #1e2a
   h1{font-size:24px}.big .num{font-size:27px}.wrap{padding:0 14px 24px}
   .agenda .hora{white-space:normal}
 }
+/* Wallace 19:29: visual profissional, sparkline, selos, agenda clicável */
+.spark{display:block;margin:8px 0 4px}
+.ref-det{font-size:11.5px;color:#71809a;margin-top:3px}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.selo-classe{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid #2b3d5c}
+.selo-classe.favorece{color:#4ade80;border-color:#1d4030;background:#0f2419}
+.selo-classe.pressiona{color:#f87171;border-color:#4a2323;background:#241114}
+.selo-classe.mexe{color:#e8edf5}
+.agenda .ag-dir{text-align:right;white-space:nowrap}
+.ag-num{display:flex;flex-direction:column;gap:1px;font-size:12.5px;color:#93a1b8}
+.ag-num b{color:#e8edf5}
+.ag-ano{font-size:11px;color:#71809a;margin-top:2px}
+.sobe{color:#4ade80}.cai{color:#f87171}
+details.conceito{display:inline-block;margin:0}
+details.conceito summary{list-style:none;color:#e8edf5;font-size:13.5px}
+details.conceito summary::-webkit-details-marker{display:none}
+.palavra{border-bottom:1px dotted #f5b942;cursor:pointer}
+.palavra:hover{color:#f5b942}
+details.conceito .det{background:#0b1220;border:1px solid #2b3d5c;border-radius:9px;padding:9px 11px;max-width:420px}
+details.imp-det{margin-top:3px}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border:1px solid #5b6b85;border-radius:50%;font-size:10px;font-style:italic;color:#aeb9cc}
+.tile .spark{margin:6px 0 2px}
