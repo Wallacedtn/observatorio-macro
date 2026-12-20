@@ -243,6 +243,195 @@ def motivo_overnight(ativo: str, noticias: list[dict]) -> str:
     return "sem motivo identificado nas fontes coletadas"
 
 
+# ------------------------------------------------ camada simples (protótipo)
+# Wallace aprovou o protótipo enxuto (20/12/2026): número + selo curto +
+# barrinha histórica. Estes campos são a apresentação; os campos longos
+# (contexto/leitura/explicacao) continuam no JSON para detalhe/auditoria,
+# mas a tela aberta não os mostra.
+import re as _re
+
+_NOME_CURTO = {
+    "IPCA 12 meses": "IPCA 12 meses", "IPCA do mês": "IPCA do mês",
+    "IPCA-15 do mês": "IPCA-15 do mês", "Meta Selic": "Selic",
+    "CDI 12 meses": "CDI 12 meses",
+    "Breakeven 5a (Fisher)": "Inflação de equilíbrio 5a",
+    "PTAX venda": "Dólar", "Ibovespa": "Ibovespa",
+    "ANBIMA 10a": "Juro longo Brasil 10a",
+    "Diferencial BR–EUA 10a": "Diferença de juro BR–EUA",
+    "UST 10a": "Juro EUA 10a", "VIX": "VIX",
+    "IBC-Br mensal": "Atividade (IBC-Br)", "PIB t/t": "PIB t/t",
+    "Indústria PIM m/m": "Indústria", "Serviços PMS m/m": "Serviços",
+    "Varejo PMC m/m": "Varejo", "Desemprego PNAD": "Desemprego",
+    "Dívida bruta": "Dívida bruta",
+    "Primário 12m gov. central": "Resultado primário 12m",
+    "Balança comercial mês": "Balança comercial",
+    "Inadimplência total": "Inadimplência total",
+    "Juros às famílias (PF)": "Juros às famílias",
+    "Crédito / PIB": "Crédito / PIB",
+}
+
+
+def _valor_num(texto):
+    """Número de um valor formatado BR ("R$ 5,6801", "918 bp", "17,4")."""
+    if texto in (None, AUSENTE, ""):
+        return None
+    m = _re.search(r"-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?",
+                   str(texto))
+    if not m:
+        return None
+    return _num(m.group(0).replace(".", "").replace(",", "."))
+
+
+def _barra_de_contexto(contexto: str):
+    """Posição 0–100 na própria história (percentil do contexto).
+
+    Janela padronizada em até 5 anos no cálculo do contexto (ver _tile);
+    série curta/ausente devolve None e a tela simplesmente não desenha
+    a barrinha — ausência não vira texto repetido.
+    """
+    m = _re.search(r"[Pp]ercentil\s+(\d+(?:,\d+)?)", str(contexto or ""))
+    if m:
+        return max(2, min(98, round(float(m.group(1).replace(",", ".")))))
+    if "menor leitura da janela" in str(contexto or ""):
+        return 2
+    if "maior leitura da janela" in str(contexto or ""):
+        return 98
+    return None
+
+
+def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
+    """Selo de 2–5 palavras por regra; sem regra, vazio (não inventa)."""
+    if valor is None:
+        return ""
+    if nome == "IPCA 12 meses":
+        return ("acima do teto da meta" if valor > 4.5 else
+                "dentro da meta" if valor >= 1.5 else "abaixo da meta")
+    if nome == "IPCA do mês":
+        return ("mês pesado" if valor >= 0.6 else
+                "mês leve" if valor <= 0.25 else "inflação do mês")
+    if nome == "IPCA-15 do mês":
+        return "prévia da inflação"
+    if nome == "Meta Selic":
+        m = _re.search(r"sem mudança desde \d{2}/(\d{2})/(\d{4})", leitura or "")
+        if m:
+            return f"parada desde {_MESES[int(m.group(1)) - 1]}"
+        return "juro alto" if valor >= 10 else "juro em queda" \
+            if (delta_num or 0) < 0 else "taxa básica"
+    if nome == "CDI 12 meses":
+        return "pós-fixado em 12 meses"
+    if nome == "Breakeven 5a (Fisher)":
+        if barra is not None and barra >= 85:
+            return "equilíbrio alto"
+        if barra is not None and barra <= 15:
+            return "equilíbrio baixo"
+        return "mercado precifica"
+    if nome == "PTAX venda":
+        if delta_num is None or delta_num == 0:
+            return "dólar oficial"
+        return "dólar mais barato" if delta_num < 0 else "dólar mais caro"
+    if nome == "Ibovespa":
+        if barra is not None and barra >= 75:
+            return "perto das máximas"
+        if barra is not None and barra <= 25:
+            return "longe das máximas"
+        return "bolsa brasileira"
+    if nome == "ANBIMA 10a":
+        return "juro longo alto" if valor >= 13 else \
+            "juro longo menor" if valor < 11 else "juro de 10 anos"
+    if nome == "Diferencial BR–EUA 10a":
+        if barra is not None and barra <= 15:
+            return "perto do mínimo recente"
+        if barra is not None and barra >= 85:
+            return "perto do máximo recente"
+        return "prêmio pelo risco Brasil"
+    if nome == "UST 10a":
+        return "juro americano alto" if valor >= 4.5 else \
+            "juro americano baixo" if valor < 3.5 else "juro americano"
+    if nome == "VIX":
+        return ("medo muito baixo" if valor < 15 else
+                "medo baixo" if valor < 20 else
+                "medo em atenção" if valor < 25 else
+                "medo alto" if valor < 35 else "medo muito alto")
+    if nome in ("IBC-Br mensal", "PIB t/t", "Indústria PIM m/m",
+                "Serviços PMS m/m", "Varejo PMC m/m"):
+        rotulo = {"IBC-Br mensal": "atividade", "PIB t/t": "economia",
+                  "Indústria PIM m/m": "indústria",
+                  "Serviços PMS m/m": "serviços",
+                  "Varejo PMC m/m": "varejo"}[nome]
+        if valor < -0.3:
+            return f"{rotulo} encolheu" if nome == "PIB t/t" \
+                else f"{rotulo} fraca" if rotulo in ("atividade", "indústria") \
+                else f"{rotulo} fracos" if rotulo == "serviços" \
+                else f"{rotulo} caiu"
+        if valor > 0.5:
+            return f"{rotulo} forte" if rotulo in ("atividade", "indústria", "economia") \
+                else f"{rotulo} fortes" if rotulo == "serviços" \
+                else f"{rotulo} cresceu"
+        return f"{rotulo} quase parada" if rotulo == "atividade" \
+            else f"{rotulo} estável" if rotulo in ("varejo", "economia") \
+            else f"{rotulo} estáveis" if rotulo == "serviços" \
+            else f"{rotulo} estável"
+    if nome == "Desemprego PNAD":
+        if barra is not None and barra <= 15:
+            return "perto do mínimo histórico"
+        if barra is not None and barra >= 85:
+            return "desemprego alto"
+        return "mercado de trabalho"
+    if nome == "Dívida bruta":
+        if barra is not None and barra >= 85:
+            return "perto do recorde"
+        return "dívida alta" if valor >= 80 else "dívida do governo"
+    if nome == "Primário 12m gov. central":
+        return "déficit em 12 meses" if valor < 0 else "superávit em 12 meses"
+    if nome == "Balança comercial mês":
+        return "superávit no mês" if valor >= 0 else "déficit no mês"
+    if nome == "Inadimplência total":
+        if barra is not None and barra >= 85:
+            return "no topo da série"
+        return "crédito sob pressão" if valor >= 4 else "atraso controlado"
+    if nome == "Juros às famílias (PF)":
+        return "crédito caro" if valor >= 30 else "custo do crédito"
+    if nome == "Crédito / PIB":
+        return "crédito alto" if (barra or 0) >= 75 else "tamanho do crédito"
+    return ""
+
+
+def _tile_simples(tile: dict) -> dict:
+    """Acrescenta os campos enxutos do protótipo a um tile da grade."""
+    nome = tile.get("nome", "")
+    valor = _valor_num(tile.get("valor"))
+    delta_num = _valor_num(tile.get("delta"))
+    if str(tile.get("delta", "")).strip().startswith("-"):
+        delta_num = -abs(delta_num) if delta_num is not None else None
+    barra = _barra_de_contexto(tile.get("contexto", "")) \
+        if valor is not None else None
+    delta = str(tile.get("delta") or "")
+    delta_curto = (delta.replace(" vs ant.", "").replace(" vs pregão anterior", "")
+                   .strip())
+    if delta_curto.startswith("sem alteração") or \
+            delta_curto.startswith("sem mudança"):
+        delta_curto = "sem mudança"
+    elif delta_curto == "acumulado 12m":
+        delta_curto = "em 12 meses"
+    elif delta_curto in (FORA, "sem dado na base", "sem Δ na base"):
+        delta_curto = ""
+    proxima = str(tile.get("proxima") or "")
+    m = _re.search(r"(\d{2})/(\d{2})/\d{4}", proxima)
+    valor_curto = str(tile.get("valor") or AUSENTE)
+    if nome == "VIX" and valor is not None and "pts" not in valor_curto:
+        valor_curto += " pts"
+    if nome == "Ibovespa" and valor is not None and "pts" not in valor_curto:
+        valor_curto += " pts"
+    return {**tile,
+            "nome_curto": _NOME_CURTO.get(nome, nome),
+            "valor_curto": valor_curto,
+            "delta_curto": delta_curto,
+            "selo": _selo_tile(nome, valor, delta_num, barra,
+                               tile.get("leitura", "")),
+            "barra": barra,
+            "proxima_curta": f"{m.group(1)}/{m.group(2)}" if m else None}
+
+
 class Exportador:
     def __init__(self, raiz: Path, agora: datetime):
         self.raiz = Path(raiz)
@@ -952,7 +1141,7 @@ class Exportador:
             fonte_contexto = contexto_frame if contexto_frame is not None else frame
             if fonte_contexto is not None:
                 kwargs = {"decimais": decimais, "sufixo": sufixo,
-                          "prefixo": prefixo}
+                          "prefixo": prefixo, "janela_anos": 5}
                 kwargs.update(contexto_kwargs or {})
                 contexto = self._contexto(fonte_contexto, **kwargs)
             else:
@@ -1315,7 +1504,7 @@ class Exportador:
             g, "IBC-Br mensal", term.SRC_IBC,
             "Sinal antecedente da atividade (não é o PIB).",
             frame=term.ibc_monthly_series(self.raiz),
-            contexto_kwargs={"janela_anos": 10},
+            
             explicacao="Índice mensal de atividade do Banco Central, "
                        "antecede o PIB trimestral. Um mês isolado oscila; "
                        "o trimestre diz a tendência.",
@@ -1450,7 +1639,7 @@ class Exportador:
             frame=frame, decimais=1, sufixo=" bi", delta_sufixo=" bi",
             prefixo="R$ ", delta_decimais=1,
             contexto_kwargs={"decimais": 1, "sufixo": " bi", "prefixo": "R$ ",
-                             "janela_anos": 10},
+},
             explicacao="Receitas menos despesas do governo central em 12 "
                        "meses, antes de pagar juros. Negativo é déficit "
                        "primário: nem antes dos juros a conta fecha.",
@@ -1474,7 +1663,7 @@ class Exportador:
             frame=frame, decimais=1, sufixo=" bi", delta_sufixo=" bi",
             prefixo="US$ ", delta_decimais=1,
             contexto_kwargs={"decimais": 1, "sufixo": " bi", "prefixo": "US$ ",
-                             "janela_anos": 10},
+},
             explicacao="Exportações menos importações de bens no mês. "
                        "Superávit traz dólar ao país e tende a segurar o câmbio.",
             leitura=lambda v, d: (
@@ -1514,7 +1703,7 @@ class Exportador:
                 decimais=1, sufixo=sufixo, explicacao=explicacao,
                 leitura=leitura_fn,
                 proxima=proxima(("credito", "inadimpl"))))
-        return tiles
+        return [_tile_simples(tile) for tile in tiles]
 
     def curva(self):
         term = self.m["term"]
@@ -2176,7 +2365,11 @@ class Exportador:
             impacto = self.m["abertura"].news_impact(
                 item["title"], item.get("summary") or "",
                 item.get("theme") or "", item.get("scope") or "")
+            abertura = self.m["abertura"]
             out.append({
+                "titulo_curto": abertura.glossar_texto(str(item["title"])),
+                "resumo_curto": abertura.resumo_curto(resumo),
+                "impacto_curto": abertura.impacto_curto(impacto["categoria"]),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),

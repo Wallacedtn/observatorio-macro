@@ -221,7 +221,18 @@ def news_impact(title, summary="", theme="", scope="") -> dict:
     impacto vazio — relevância genérica não entra.
     """
     texto = _sem_acento(f"{title} {summary} {theme}")
-    for categoria, padrao, relevancia, impactos in _NEWS_RULES:
+    titulo_txt = _sem_acento(title)
+    # Título manda no tema: dívida com "Selic" no resumo continua fiscal;
+    # PIB com "BC" no título continua atividade.
+    prioridade = None
+    if re.search(r"divida|fiscal|deficit|superavit|orcamento|arcabouco", titulo_txt):
+        prioridade = "fiscal"
+    elif re.search(r"\bpib\b|crescimento|atividade|emprego|desemprego|industria|varejo", titulo_txt) \
+            and not re.search(r"copom|decisao de juros|taxa de juros", titulo_txt):
+        prioridade = "atividade_emprego"
+    regras = sorted(_NEWS_RULES, key=lambda r: r[0] != prioridade) \
+        if prioridade else _NEWS_RULES
+    for categoria, padrao, relevancia, impactos in regras:
         if re.search(padrao, texto):
             if _sem_acento(scope) == "global":
                 relevancia += (" É fato de fora: chega ao Brasil pelo dólar "
@@ -701,15 +712,14 @@ def profile_translation(allocation: list[dict]) -> list[dict]:
 
 
 # ------------------------------------------------------ conversa pronta
-# Voz: assessor de alta renda escrevendo para um cliente. Formato:
-# notícia importante -> resumo -> por que importa -> impacto por posição.
-# Perfil muda só a ênfase. Sem notícia relevante, declara e usa a semana.
-# Nada de jargão interno, nada de relação inventada com o cliente,
-# fonte/disclaimer só na última linha. Sem fato, a frase não entra.
+# Voz: assessor vendendo com honestidade. Fato curto -> gancho de
+# prateleira (CDB terceiros/debênture incentivada/CRI/CRA/captação)
+# -> chamada pra comparar opções. Nunca presumir a carteira do cliente,
+# nunca recomendar papel específico nem prometer rentabilidade.
+
 
 
 def _signed_pct_from(text) -> float | None:
-    """Variação assinada de um fato legado em texto ("+0,87% vs pregão")."""
     if not text:
         return None
     match = re.search(r"([+-]\d+[,.]\d+)\s*%", str(text))
@@ -724,19 +734,11 @@ def _fact_num(facts: dict, key: str, legacy_key: str | None = None) -> float | N
 
 
 def client_scenario(facts: dict) -> str:
-    """Cenário do dia p/ escolher a abertura (exportador e testes usam).
-
-    ``facts["scenario"]`` força o cenário (exemplo/preview); senão vale a
-    leitura: dado novo relevante, evento Copom/Focus próximo, maior
-    movimento do fechamento (Ibovespa/dólar), ou dia calmo.
-    """
     forced = str(facts.get("scenario") or "").strip().lower()
     if forced in ("dado_novo", "copom_focus", "queda", "alta", "calmo"):
         return forced
     if facts.get("new_data"):
         return "dado_novo"
-    # Focus é rotina semanal: só vira cenário se sinalizado (event_kind);
-    # Copom na agenda, sim, muda a conversa da semana.
     if "copom" in str(facts.get("agenda") or "").lower() or \
             str(facts.get("event_kind") or "").lower() in ("copom", "focus"):
         return "copom_focus"
@@ -753,31 +755,105 @@ def _pct(value, decimals=2, signed=False) -> str:
     return term.fmt_br(value, decimals, "%", signed=signed)
 
 
-def _join_bits(bits: list[str]) -> str:
-    bits = [b for b in bits if b]
-    if len(bits) <= 1:
-        return "".join(bits)
-    return ", ".join(bits[:-1]) + " e " + bits[-1]
+# ------------------------------------------------- glossário de siglas
+# Notícia/resumo nunca vão pra tela nem pro cliente com sigla sem
+# explicação (queixa do Wallace: "PAF, o cliente tem que adivinhar").
+# Regra simples e auditável: troca a sigla pela forma por extenso.
+_GLOSSARIO = [
+    (r"\bPAF\b", "plano de financiamento da dívida do Tesouro"),
+    (r"\bBC\b(?=\s+(reduz|eleva|mantém|mantem|corta|decide|anuncia|prevê|preve))",
+     "Banco Central"),
+    (r"\bCopom\b", "Copom (comitê de juros do Banco Central)"),
+    (r"\bIPCA-15\b", "IPCA-15 (prévia da inflação)"),
+    (r"\bIPCA\b(?!\s*\+)(?!-)", "inflação oficial (IPCA)"),
+    (r"\bPIB\b", "crescimento da economia (PIB)"),
+    (r"\bPTAX\b", "dólar oficial (PTAX)"),
+    (r"\bIBC-Br\b", "atividade econômica (IBC-Br)"),
+    (r"\bPNAD\b", "pesquisa de emprego (PNAD)"),
+    (r"\bCaged\b", "emprego formal (Caged)"),
+    (r"\bFGV\b", "FGV (pesquisa de confiança)"),
+    (r"\bANBIMA\b", "ANBIMA (mercado de títulos)"),
+    (r"\bB3\b", "bolsa (B3)"),
+    (r"\bBEA\b", "órgão de estatística dos EUA"),
+    (r"\bFed\b", "banco central dos EUA (Fed)"),
+    (r"\bFOMC\b", "comitê de juros dos EUA"),
+    (r"\bHICP\b", "inflação da Europa"),
+    (r"\bPMI\b", "pesquisa de atividade (PMI)"),
+    (r"\bECB\b", "Banco Central Europeu"),
+]
+
+
+def glossar_texto(texto: str) -> str:
+    """Expande siglas conhecidas; o resto fica como a fonte escreveu."""
+    saida = str(texto or "")
+    for padrao, troca in _GLOSSARIO:
+        saida = re.sub(padrao, troca, saida)
+    # Não duplicar quando a fonte já explicou ("prévia da inflação
+    # (IPCA-15 (prévia da inflação))" não pode nascer).
+    saida = saida.replace("(prévia da inflação) (prévia da inflação)",
+                          "(prévia da inflação)")
+    saida = re.sub(r"inflação oficial \(IPCA\)(\s*\+)", r"IPCA\1", saida)
+    for tecnico, simples in (
+            ("papéis corrigidos pela Taxa Selic", "papéis atrelados à Selic"),
+            ("composição da dívida pública", "mistura de papéis da dívida"),
+            ("leve redução do peso", "redução leve da parcela"),
+            ("pretende manter estável", "quer manter estável"),
+            ("Taxa Selic", "Selic")):
+        saida = saida.replace(tecnico, simples)
+    return re.sub(r"\s{2,}", " ", saida).strip()
+
+
+def resumo_curto(texto: str, limite: int = 190) -> str:
+    """Resumo de no máximo ~2 linhas, sem sigla, cortado em frase."""
+    limpo = glossar_texto(texto)
+    if limpo.startswith("A fonte publicou só o título"):
+        return ""
+    if len(limpo) <= limite:
+        return limpo
+    corte = limpo[:limite]
+    for sep in (". ", "; ", ", "):
+        pos = corte.rfind(sep)
+        if pos > limite * 0.55:
+            return corte[:pos + 1].strip()
+    return corte.rstrip() + "…"
+
+
+_IMPACTO_CURTO = {
+    "fiscal": "Dívida alta mantém o juro longo pressionado — taxa de "
+              "emissão segue alta.",
+    "juros_bc": "Mexe na expectativa de Selic, que é o que define a taxa "
+                "das emissões.",
+    "inflacao": "Inflação mexe na expectativa de juros — e na taxa que "
+                "as emissões pagam.",
+    "credito": "Crédito apertando pede mais critério com o emissor.",
+    "atividade_emprego": "Atividade e emprego mexem na pressa do Banco "
+                         "Central com os juros.",
+    "cambio_bolsa": "Dólar e bolsa mexem no apetite por risco.",
+    "commodities": "Commodity mexe em inflação e câmbio.",
+    "comercio_tarifas": "Comércio exterior mexe em dólar e inflação.",
+}
+
+
+def impacto_curto(categoria: str) -> str:
+    """Uma linha de impacto, só quando há canal; senão, nada (sem ruído)."""
+    return _IMPACTO_CURTO.get(str(categoria or ""), "")
 
 
 def conversation_texts(facts: dict) -> dict[str, str]:
-    """Textos copiáveis por perfil + reunião + pergunta de abertura.
+    """Mensagem pronta pro cliente: fato curto → gancho comercial → chamada.
 
-    Formato: notícia importante → resumo → por que importa → impacto por
-    posição (pós-fixado, pré-fixado, IPCA+, bolsa, câmbio). As versões por
-    perfil mudam só a ênfase (quais posições vêm primeiro); o fato é o
-    mesmo nas três. Sem notícia relevante nas fontes coletadas, o texto
-    diz isso e usa o dado da semana — nunca inventa manchete, relação
-    prévia com o cliente nem posição que ele tenha.
+    Correção do Wallace (20/12/2026): NÃO presumir a carteira do cliente
+    ("o ponto pra sua carteira continua o mesmo" — não sabemos a carteira
+    de ninguém). O ângulo é estratégico pra boletar: o cenário cria a
+    janela, e a mensagem abre a conversa de prateleira — CDB de
+    terceiros, debênture incentivada, CRI/CRA isento, captação — sem
+    recomendar papel específico, sem prometer rentabilidade e deixando
+    o risco do emissor explícito. As três versões são três ângulos de
+    venda (travar taxa / comparar líquido de imposto / prêmio de
+    crédito), não três perfis presumidos.
 
-    ``facts`` estruturados (exportador): ``noticia`` {titulo, fonte,
-    data, resumo, relevancia, impacto_posicoes, categoria} ou
-    ``sem_noticia_relevante=True``; ``semana`` [textos rotulados];
-    ``selic``/``ipca12``; ``ibov_nivel``/``ibov_var_pct``/``ibov_ref``;
-    ``ptax_nivel``/``ptax_var_pct``/``ptax_ref``; ``diferencial_bp``/
-    ``diferencial_ref``; ``agenda``; ``focus``; ``date_label``. Fatos
-    legados em texto (``ibov``/``ptax``) continuam aceitos.
-    ``[nome]`` é o espaço do nome do cliente, para o assessor trocar.
+    Fácil de ajustar quando o Wallace mandar o complemento: os ganchos
+    vivem em ``_GANCHOS`` e as chamadas em ``_CHAMADAS``, abaixo.
     """
     date_label = facts.get("date_label") or ""
     agenda = facts.get("agenda")
@@ -786,211 +862,134 @@ def conversation_texts(facts: dict) -> dict[str, str]:
     ipca12 = _num(facts.get("ipca12"))
     ibov_var = _fact_num(facts, "ibov_var_pct", "ibov")
     ptax_var = _fact_num(facts, "ptax_var_pct", "ptax")
-    ibov_nivel = _num(facts.get("ibov_nivel"))
     ptax_nivel = _num(facts.get("ptax_nivel"))
-    diferencial = _num(facts.get("diferencial_bp"))
-    semana = [str(item) for item in (facts.get("semana") or []) if item]
+    semana = [str(i) for i in (facts.get("semana") or []) if i]
     noticia = facts.get("noticia") if isinstance(facts.get("noticia"), dict) else None
     if noticia and not str(noticia.get("titulo") or "").strip():
         noticia = None
     sem_noticia = bool(facts.get("sem_noticia_relevante")) and noticia is None
 
-    # --- frases de fato (só entram se o número veio) ---
-    market_bits = []
-    if ibov_var is not None:
-        bit = f"Ibovespa {_pct(ibov_var, signed=True)}"
-        if ibov_nivel is not None:
-            bit += f" ({term.fmt_br(ibov_nivel, 0)} pontos"
-            bit += f", {facts['ibov_ref']})" if facts.get("ibov_ref") else ")"
-        elif facts.get("ibov_ref"):
-            bit += f" ({facts['ibov_ref']})"
-        market_bits.append(bit)
-    if ptax_var is not None:
-        bit = "dólar PTAX "
-        bit += f"R$ {term.fmt_br(ptax_nivel, 4)} " if ptax_nivel is not None else ""
-        bit += f"({_pct(ptax_var, signed=True)}"
-        bit += f", {facts['ptax_ref']})" if facts.get("ptax_ref") else ")"
-        market_bits.append(bit)
-    if not market_bits:  # legado: texto já formatado pela tela
-        market_bits = [b for b in (facts.get("ibov"), facts.get("ptax")) if b]
-    market = _join_bits(market_bits)
+    # --- fato de abertura: curto, sem rótulo, sem sigla ---
+    def fato() -> str:
+        if noticia:
+            titulo = glossar_texto(noticia.get("titulo_curto")
+                                   or noticia["titulo"]).rstrip(".")
+            texto = f"Bom dia, [nome]. {titulo}."
+            resumo = resumo_curto(noticia.get("resumo_curto")
+                                  or noticia.get("resumo") or "")
+            if resumo and resumo.lower() not in titulo.lower():
+                texto += f" {resumo if resumo.endswith('.') else resumo + '.'}"
+            return texto
+        if sem_noticia:
+            texto = ("Bom dia, [nome]. Sem manchete relevante hoje nas "
+                     "fontes que acompanho — então vou direto ao que "
+                     "interessa.")
+            if semana:
+                texto += " Na semana, " + "; ".join(
+                    s.replace(" na semana", "") for s in semana[:2]) + "."
+            return texto
+        if scenario == "queda":
+            bits = []
+            if ibov_var is not None:
+                bits.append(f"a bolsa caiu {_pct(abs(ibov_var))}")
+            if ptax_var is not None and ptax_var > 0:
+                bits.append(f"o dólar subiu {_pct(ptax_var)}")
+            return ("Bom dia, [nome]. Dia de queda no mercado"
+                    + (f": {' e '.join(bits)}" if bits else "")
+                    + ". É justamente em dia assim que vale olhar o que "
+                      "não depende do pregão.")
+        if scenario == "copom_focus":
+            return ("Bom dia, [nome]. Semana de decisão de juros"
+                    + (f" ({agenda})" if agenda else "")
+                    + " — e decisão de juros mexe direto na taxa que as "
+                      "emissões pagam.")
+        bits = []
+        if ptax_nivel is not None:
+            bits.append(f"dólar a R$ {term.fmt_br(ptax_nivel, 2)}")
+        if ibov_var is not None:
+            bits.append("bolsa " + ("em alta" if ibov_var > 0 else
+                                    "em queda" if ibov_var < 0 else "estável")
+                        + f" ({_pct(ibov_var, signed=True)})")
+        if bits:
+            return (f"Bom dia, [nome]. Mercado sem susto no último "
+                    f"fechamento: {' e '.join(bits)}.")
+        return "Bom dia, [nome]. Passando com um ponto rápido de mercado."
 
-    carry_bits = []
+    # --- gancho comercial: a janela que o cenário abre ---
+    juro_alto = selic is not None and selic >= 10
+    cenario_txt = ""
     if selic is not None:
-        carry_bits.append(f"Selic em {_pct(selic)} ao ano")
-    if ipca12 is not None:
-        carry_bits.append(f"inflação de {_pct(ipca12)} em 12 meses")
-    carry = _join_bits(carry_bits)
+        cenario_txt = f"Selic em {_pct(selic)}"
+        if ipca12 is not None:
+            cenario_txt += f" e inflação de {_pct(ipca12)} em 12 meses"
 
-    semana_texto = ""
-    if semana:
-        semana_texto = "Na semana: " + "; ".join(semana[:3]) + "."
+    def gancho(angulo: str) -> str:
+        if angulo == "travar_taxa":  # CDB de terceiros / captação
+            if juro_alto:
+                return (f"Com a {cenario_txt}, CDB de banco de terceiros "
+                        "segue saindo com taxa que o mercado não oferece "
+                        "pra sempre — se o juro começar a cair, essa "
+                        "prateleira repricifica rápido. Travar taxa agora "
+                        "é comprar o juro de hoje pelos próximos anos, "
+                        "respeitado o prazo e a cobertura do FGC.")
+            return ("Com o juro no nível atual, vale comparar o que os "
+                    "bancos estão pagando em CDB de terceiros antes de "
+                    "deixar dinheiro parado rendendo pouco.")
+        if angulo == "liquido_imposto":  # debênture incentivada
+            if juro_alto:
+                return (f"Com a {cenario_txt}, debênture incentivada "
+                        "isenta de imposto de renda pra pessoa física "
+                        "costuma ganhar do CDB tributado no líquido — a "
+                        "comparação certa é depois do imposto, não a taxa "
+                        "do anúncio. O outro lado é o risco da empresa "
+                        "que emite, que precisa entrar na conta.")
+            return ("Debênture incentivada isenta pra pessoa física "
+                    "costuma ganhar do CDB tributado no líquido — a "
+                    "comparação certa é depois do imposto, com o risco "
+                    "do emissor na conta.")
+        # premio_credito: CRI/CRA isento
+        if juro_alto:
+            return (f"Com a {cenario_txt}, CRI e CRA isentos de imposto "
+                    "pra pessoa física estão pagando prêmio sobre o CDB "
+                    "— taxa maior porque o risco é do lastro e do "
+                    "emissor, sem cobertura do FGC. Pra quem aceita esse "
+                    "risco com critério, é a prateleira que mais paga "
+                    "hoje; pra quem não aceita, não é o produto.")
+        return ("CRI e CRA isentos pra pessoa física pagam prêmio sobre "
+                "o CDB porque o risco é do lastro e do emissor, sem FGC "
+                "— taxa maior cobra risco maior.")
+
+    _CHAMADAS = {
+        "travar_taxa": ("Quer que eu te mande as opções de CDB que estão "
+                        "na prateleira hoje — taxa, prazo e banco — pra "
+                        "você comparar sem compromisso?"),
+        "liquido_imposto": ("Quer que eu monte a comparação líquido de "
+                            "imposto entre debênture incentivada e CDB, "
+                            "com taxa, prazo e emissor lado a lado?"),
+        "premio_credito": ("Quer que eu te passe 2 ou 3 CRI/CRA que "
+                           "estão saindo agora, com taxa, lastro e risco "
+                           "explicados, pra você julgar?"),
+    }
+    _ANGULOS = {"conservador": "travar_taxa",
+                "moderado": "liquido_imposto",
+                "arrojado": "premio_credito"}
 
     if noticia:
-        fonte_noticia = str(noticia.get("fonte") or "fonte não identificada")
-        data_noticia = str(noticia.get("data") or "")
-        source_line = (f"Fontes: {fonte_noticia}"
-                       + (f" ({data_noticia})" if data_noticia else "")
-                       + "; números citados de BCB, IBGE e B3. "
-                       "Informativo, sem recomendação.")
-    else:
-        source_line = ("Fontes: BCB, IBGE e B3, nos fechamentos citados. "
-                       "Informativo, sem recomendação.")
-
-    # --- núcleo: notícia → resumo → relevância (igual nos 3 perfis) ---
-    def noticia_paragrafos() -> list[str]:
-        titulo = str(noticia["titulo"]).strip()
-        fonte = str(noticia.get("fonte") or "fonte não identificada")
+        fonte = str(noticia.get("fonte") or "")
         data = str(noticia.get("data") or "")
-        lead = (f"Bom dia, [nome]. A notícia que importa hoje: {titulo} "
-                f"({fonte}" + (f", {data}" if data else "") + ").")
-        resumo = str(noticia.get("resumo") or "").strip()
-        if resumo.startswith("A fonte publicou só o título"):
-            resumo = ""
-        if resumo:
-            if len(resumo) > 260:
-                resumo = resumo[:257].rstrip() + "…"
-            resumo_texto = f"Em resumo: {resumo}"
-        else:
-            resumo_texto = ("A fonte publicou só o título, sem resumo — "
-                            "fico no fato do título, sem completar a história.")
-        relevancia = str(noticia.get("relevancia") or "").strip()
-        paragrafos = [lead, resumo_texto]
-        if relevancia:
-            paragrafos.append(f"Por que importa: {relevancia}")
-        return paragrafos
-
-    # --- impacto por posição, com ênfase do perfil ---
-    _ORDEM_PERFIL = {
-        "conservador": ["pós-fixado", "pré-fixado", "IPCA+"],
-        "moderado": ["pós-fixado", "pré-fixado", "bolsa"],
-        "arrojado": ["bolsa", "câmbio", "pré-fixado"],
-    }
-
-    def impacto_texto(profile: str) -> str:
-        impactos = noticia.get("impacto_posicoes") or []
-        por_posicao = {str(i.get("posicao")): str(i.get("leitura") or "")
-                       for i in impactos if isinstance(i, dict)}
-        escolhidas = [p for p in _ORDEM_PERFIL[profile] if p in por_posicao]
-        if len(escolhidas) < 3:  # completa com as demais, na ordem da regra
-            for item in impactos:
-                posicao = str(item.get("posicao"))
-                if posicao not in escolhidas:
-                    escolhidas.append(posicao)
-                if len(escolhidas) >= 3:
-                    break
-        if not escolhidas:
-            return ""
-        partes = [f"{posicao}: {por_posicao[posicao]}"
-                  for posicao in escolhidas[:3]]
-        return "Por posição — " + " ".join(
-            parte[0].upper() + parte[1:] for parte in partes)
-
-    # --- sem notícia: semana/dia + leitura por posição com número real ---
-    def lead_sem_noticia() -> str:
-        if sem_noticia:
-            texto = ("Bom dia, [nome]. Hoje não apareceu notícia relevante "
-                     "nas fontes que acompanho, então não vou inventar "
-                     "manchete. O que vale olhar é o dado da semana.")
-            if semana_texto:
-                texto += " " + semana_texto
-            elif market:
-                texto += f" Último fechamento: {market}."
-            return texto
-        if scenario == "dado_novo" and facts.get("new_data"):
-            return (f"Bom dia, [nome]. Saiu um dado que vale a sua atenção: "
-                    f"{facts['new_data']}")
-        if scenario == "copom_focus":
-            when = f" — {agenda}" if agenda else ""
-            return (f"Bom dia, [nome]. Esta é semana de decisão de juros{when}. "
-                    "Vale separar o que é expectativa do mercado do que já "
-                    "aconteceu.")
-        if scenario == "queda":
-            return ("Bom dia, [nome]. Foi dia de queda no mercado"
-                    + (f": {market}." if market else ".")
-                    + (f" {semana_texto}" if semana_texto else ""))
-        if scenario == "alta":
-            return ("Bom dia, [nome]. O último fechamento foi de alívio"
-                    + (f": {market}." if market else ".")
-                    + (f" {semana_texto}" if semana_texto else ""))
-        if market or semana_texto:
-            texto = "Bom dia, [nome]. Sem movimento grande no último fechamento"
-            texto += f" ({market})." if market else "."
-            if semana_texto:
-                texto += " " + semana_texto
-            return texto
-        return ("Bom dia, [nome]. Hoje eu não tenho um fato novo aprovado "
-                "para te mandar — prefiro dizer isso a encher a mensagem.")
-
-    def posicao_sem_noticia(profile: str) -> str:
-        if profile == "conservador":
-            partes = []
-            if carry:
-                partes.append(
-                    f"Para a renda fixa, o pano de fundo é {carry}: o "
-                    "pós-fixado segue rendendo perto da Selic, e título "
-                    "prefixado ou IPCA+ mais longo oscila no extrato "
-                    "quando a taxa de mercado mexe — marcação a mercado, "
-                    "não perda contratada para quem carrega até o vencimento.")
-            elif scenario == "queda":
-                partes.append(
-                    "Queda de bolsa não muda o que a renda fixa contratou "
-                    "pagar; o que pode aparecer é oscilação no extrato de "
-                    "título mais longo, que é marcação a mercado.")
-            return " ".join(partes)
-        if profile == "moderado":
-            partes = []
-            if carry:
-                partes.append(
-                    f"O pano de fundo segue {carry}: quem sustenta o retorno "
-                    "da renda fixa é esse juro, e a parcela de bolsa pede "
-                    "tamanho combinado, não decisão no movimento de um dia.")
-            if scenario == "queda":
-                partes.append(
-                    "Num dia de queda, o que vale conferir é se os pesos da "
-                    "carteira saíram do combinado — sem decidir no susto.")
-            return " ".join(partes)
-        partes = []
-        if scenario == "queda" and ptax_var is not None and ptax_var > 0:
-            partes.append(
-                "Para quem tem bolsa e exterior, queda com dólar em alta "
-                "tem um amortecedor parcial: a parcela lá fora vale mais "
-                "em reais justamente no dia em que a bolsa daqui cai.")
-        if diferencial is not None:
-            ref = (f" ({facts['diferencial_ref']})"
-                   if facts.get("diferencial_ref") else "")
-            partes.append(
-                f"O juro longo daqui paga {term.fmt_br(diferencial, 0)} bp "
-                f"acima do americano de 10 anos{ref} — é o prêmio que o "
-                "mercado cobra pelo risco Brasil, e o que segura parte do "
-                "fluxo para a renda fixa.")
-        return " ".join(partes)
-
-    fechos = {
-        "conservador": ("Quer que eu traduza isso para os prazos que você "
-                        "tem em mente para esse dinheiro?"),
-        "moderado": ("Quer que eu mostre como isso aparece numa carteira "
-                     "equilibrada, sem compromisso de mexer em nada?"),
-        "arrojado": ("Quer que a gente olhe o tamanho da parcela de risco "
-                     "com esse pano de fundo, sem apostar no dia?"),
-    }
+        source_line = ("Fontes: " + (f"{fonte} ({data}); " if fonte else "")
+                       + "BCB, IBGE e B3. Informativo, sem recomendação "
+                         "de papel específico.")
+    else:
+        source_line = ("Fontes: BCB, IBGE e B3. Informativo, sem "
+                       "recomendação de papel específico.")
 
     def whatsapp(profile: str) -> str:
-        if noticia:
-            paragrafos = noticia_paragrafos()
-            impacto = impacto_texto(profile)
-            if impacto:
-                paragrafos.append(impacto)
-            if semana_texto:
-                paragrafos.append(semana_texto)
-        else:
-            paragrafos = [lead_sem_noticia()]
-            posicao = posicao_sem_noticia(profile)
-            if posicao:
-                paragrafos.append(posicao)
-        if agenda and scenario != "copom_focus":
-            paragrafos.append(f"Próximo dado no radar: {agenda}.")
-        paragrafos.append(fechos[profile])
+        angulo = _ANGULOS[profile]
+        paragrafos = [fato(), gancho(angulo)]
+        if agenda and scenario != "copom_focus" and not noticia:
+            paragrafos.append(f"Próximo dado que pode mexer nisso: {agenda}.")
+        paragrafos.append(_CHAMADAS[angulo])
         return "\n\n".join(paragrafos) + "\n" + source_line
 
     texts = {
@@ -999,110 +998,28 @@ def conversation_texts(facts: dict) -> dict[str, str]:
         "WhatsApp — arrojado/exterior": whatsapp("arrojado"),
     }
 
-    # --- reunião: um parágrafo que se lê em voz alta ---
+    # --- reunião: pauta curta, ângulo de prateleira ---
+    pauta = (f"Para a nossa conversa de {date_label}: " if date_label
+             else "Para a nossa conversa: ")
     if noticia:
-        titulo = str(noticia["titulo"]).strip()
-        fonte = str(noticia.get("fonte") or "fonte não identificada")
-        data = str(noticia.get("data") or "")
-        resumo = str(noticia.get("resumo") or "").strip()
-        if resumo.startswith("A fonte publicou só o título"):
-            resumo = ""
-        meeting = (f"Para a nossa conversa de {date_label}: " if date_label
-                   else "Para a nossa conversa: ")
-        meeting += (f"a notícia que importa é {titulo} ({fonte}"
-                    + (f", {data}" if data else "") + "). ")
-        meeting += (f"Em resumo, {resumo[0].lower() + resumo[1:]} "
-                    if resumo else
-                    "A fonte publicou só o título, sem resumo, então "
-                    "trabalho só com o fato do título. ")
-        relevancia = str(noticia.get("relevancia") or "").strip()
-        if relevancia:
-            meeting += f"Isso importa porque {relevancia[0].lower() + relevancia[1:]} "
-        impactos = noticia.get("impacto_posicoes") or []
-        if impactos:
-            partes = [f"{i['posicao']}: {i['leitura']}" for i in impactos]
-            meeting += "Por posição — " + " ".join(
-                parte[0].upper() + parte[1:] for parte in partes) + " "
-        if semana_texto:
-            meeting += semana_texto + " "
-        if agenda:
-            meeting += f"Próximo dado no radar: {agenda}. "
-        meeting += ("Qualquer mudança sai dessa conversa e do seu prazo, "
-                    "não da manchete.")
-    else:
-        meeting_bits = []
-        if sem_noticia:
-            meeting_bits.append("não apareceu notícia relevante nas fontes "
-                                "coletadas, então a conversa é sobre o dado "
-                                "da semana")
-        if semana_texto:
-            meeting_bits.append(semana_texto.rstrip(".").lower()
-                                if semana_texto.startswith("Na semana")
-                                else semana_texto.rstrip("."))
-        if market:
-            meeting_bits.append(f"o último fechamento trouxe {market}")
-        if carry:
-            meeting_bits.append(f"o pano de fundo é {carry}")
-        if facts.get("focus"):
-            meeting_bits.append(f"o Focus traz {facts['focus']} — "
-                                "expectativa, não fato")
-        meeting = (f"Para a nossa conversa de {date_label}: " if date_label
-                   else "Para a nossa conversa: ")
-        meeting += ("; ".join(meeting_bits) + ". ") if meeting_bits else ""
-        if scenario == "queda":
-            meeting += ("Num dia de queda, a leitura é não decidir no susto: "
-                        "conferir se os pesos saíram do combinado. ")
-        if agenda:
-            meeting += f"Próximo dado no radar: {agenda}. "
-        meeting += ("O que vale olhar juntos é se prazos e pesos seguem "
-                    "casados com os seus objetivos; qualquer mudança sai "
-                    "dessa conversa, não da manchete.")
-    texts["Reunião (1 parágrafo + fontes)"] = meeting + "\n" + source_line
+        titulo = glossar_texto(noticia.get("titulo_curto")
+                               or noticia["titulo"]).rstrip(".")
+        pauta += f"{titulo}. "
+    if cenario_txt:
+        pauta += (f"O pano de fundo é {cenario_txt} — janela em que CDB "
+                  "de terceiros, debênture incentivada e CRI/CRA isento "
+                  "pagam taxa que some quando o juro cai. ")
+    pauta += ("Quero te mostrar a prateleira de hoje com taxa, prazo, "
+              "imposto e risco do emissor lado a lado, e a gente decide "
+              "se algum papel faz sentido pro seu prazo — sem pressa e "
+              "sem papel empurrado.")
+    texts["Reunião (1 parágrafo + fontes)"] = pauta + "\n" + source_line
 
-    # --- pergunta de abertura: uma só, do fato do dia ---
-    perguntas_noticia = {
-        "juros_bc": ("“Com essa sinalização de juros, você prefere travar "
-                     "taxa por mais prazo ou manter a flexibilidade do "
-                     "pós-fixado?”"),
-        "inflacao": ("“Com a inflação nesse ritmo, o que mais te preocupa: "
-                     "perder poder de compra ou ficar preso num título "
-                     "longo se o juro subir?”"),
-        "fiscal": ("“A parte fiscal te deixa mais inclinado a encurtar "
-                   "prazo ou a exigir taxa maior para alongar?”"),
-        "atividade_emprego": ("“Esse dado de atividade muda alguma coisa "
-                              "no seu prazo ou nos planos para esse dinheiro?”"),
-        "credito": ("“Com o crédito apertando, faz sentido revisar quanto "
-                    "da carteira depende de emissor privado?”"),
-        "commodities": ("“Commodity mexendo assim muda sua vontade de ter "
-                        "exposição a energia e materiais, ou prefere ficar "
-                        "de fora desse ciclo?”"),
-        "cambio_bolsa": ("“Com o dólar nesse nível, você vê mais sentido em "
-                         "aumentar, manter ou reduzir a parcela no exterior?”"),
-        "comercio_tarifas": ("“Esse ruído de comércio exterior muda algo "
-                             "nos seus planos de dólar para os próximos meses?”"),
-    }
-    if noticia and str(noticia.get("categoria") or "") in perguntas_noticia:
-        texts["Pergunta para abrir a conversa"] = perguntas_noticia[
-            str(noticia["categoria"])]
-    else:
-        questions = {
-            "queda": ("“Num dia de queda como esse, o que mais te incomoda: "
-                      "ver o extrato oscilar ou a sensação de estar perdendo "
-                      "alguma oportunidade? A resposta muda o que a gente "
-                      "prioriza.”"),
-            "alta": ("“Com o mercado respirando e o juro ainda nesse nível, "
-                     "você prefere travar mais retorno com previsibilidade "
-                     "ou manter espaço para a parcela de risco trabalhar?”"),
-            "copom_focus": ("“Antes da decisão de juros, o que você espera "
-                            "dela — e o que faria você mudar de ideia sobre "
-                            "a carteira depois que ela sair?”"),
-            "dado_novo": ("“Com esse dado novo na mesa, mudou alguma coisa "
-                          "no seu prazo ou nos planos para esse dinheiro? "
-                          "É isso que decide se a gente mexe.”"),
-            "calmo": ("“Sem manchete nova, a pergunta é outra: esse dinheiro "
-                      "continua com o mesmo prazo e o mesmo objetivo?”"),
-        }
-        texts["Pergunta para abrir a conversa"] = questions[scenario]
+    # --- pergunta de abertura: captação, sem presumir nada ---
+    texts["Pergunta para abrir a conversa"] = (
+        "“Você tem algum vencimento chegando ou dinheiro parado nos "
+        "próximos meses? Se tiver, vale comparar com o que está saindo "
+        "de emissão agora, enquanto a taxa está nesse nível.”")
     return texts
 
 

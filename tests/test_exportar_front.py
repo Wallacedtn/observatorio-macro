@@ -220,29 +220,23 @@ def test_textos_publicos_sem_jargao(dados):
             assert jargao.lower() not in texto.lower(), (jargao, texto[:120])
 
 
-def test_conversa_noticia_resumo_relevancia_posicao(dados):
+def test_conversa_estrategica_sem_presumir_carteira(dados):
+    """Correção do Wallace: nada de "ponto pra sua carteira"; ângulo é
+    boletar (CDB terceiros/debênture/CRI-CRA), sem papel específico."""
     conversa = dados["conversa"]
-    relevantes = [n for n in dados["noticias"] if n["impacto_posicoes"]]
-    if relevantes:
-        noticia = relevantes[0]
-        primeiras = set()
-        for perfil in ("conservador", "moderado", "arrojado"):
-            texto = conversa[perfil]
-            assert noticia["titulo"] in texto
-            assert "Por que importa:" in texto
-            assert "Por posição —" in texto
-            assert noticia["fonte"] in texto
-            primeiras.add(texto.splitlines()[0])
-        # mesmo fato nos três perfis; só a ênfase de posição muda
-        assert len(primeiras) == 1
-        assert len({conversa[p] for p in
-                    ("conservador", "moderado", "arrojado")}) == 3
-    else:
-        # sem notícia relevante: declara, não inventa manchete
-        assert "não apareceu notícia relevante" in conversa["moderado"]
     for perfil in ("conservador", "moderado", "arrojado"):
-        assert conversa[perfil].splitlines()[-1].startswith("Fontes:")
-        assert "sem recomendação" in conversa[perfil].splitlines()[-1]
+        texto = conversa[perfil]
+        assert "carteira" not in texto.lower()
+        assert "Por posição" not in texto and "Por que importa:" not in texto
+        assert "PAF" not in texto
+        assert texto.splitlines()[-1].startswith("Fontes:")
+        assert "sem recomendação" in texto.splitlines()[-1]
+        assert len(texto.split()) < 130  # curta, como assessor manda
+    assert "CDB" in conversa["conservador"]
+    assert "debênture incentivada" in conversa["moderado"]
+    assert "CRI" in conversa["arrojado"] and "sem cobertura do FGC" in conversa["arrojado"]
+    assert len({conversa[p] for p in
+                ("conservador", "moderado", "arrojado")}) == 3
 
 
 def test_conversa_sem_noticia_usa_semana_e_declara():
@@ -251,10 +245,41 @@ def test_conversa_sem_noticia_usa_semana_e_declara():
         "semana": ["Ibovespa -0,33% na semana (vs 10/12)"],
         "selic": 13.75, "ipca12": 4.82})
     moderado = textos["WhatsApp — moderado"]
-    assert "não apareceu notícia relevante" in moderado
-    assert "-0,33% na semana" in moderado
+    assert "Sem manchete relevante" in moderado
+    assert "-0,33%" in moderado
+    assert "carteira" not in moderado.lower()
     for jargao in _JARGAO_BANIDO:
         assert jargao.lower() not in moderado.lower()
+
+
+def test_glossario_e_resumo_curto():
+    assert "PAF" not in abertura.glossar_texto("O novo PAF pretende")
+    assert "Banco Central reduz" in abertura.glossar_texto("BC reduz a previsão")
+    assert "prévia da inflação" in abertura.glossar_texto("IPCA-15 sobe")
+    assert abertura.resumo_curto("A fonte publicou só o título, sem resumo.") == ""
+    assert len(abertura.resumo_curto("frase. " * 60)) <= 195
+    assert abertura.impacto_curto("fiscal")
+    assert abertura.impacto_curto("sem_canal_mapeado") == ""
+
+
+def test_tiles_simples_selo_barra_proxima(dados):
+    for tile in dados["indicadores"]:
+        assert {"nome_curto", "valor_curto", "delta_curto", "selo",
+                "barra", "proxima_curta"} <= set(tile)
+        assert tile["barra"] is None or 2 <= tile["barra"] <= 98
+        assert len(tile["selo"].split()) <= 5
+        if tile["valor"] == "—":
+            assert tile["selo"] == "" and tile["barra"] is None
+    ipca = next(t for t in dados["indicadores"] if t["nome"] == "IPCA 12 meses")
+    if ipca["valor"] != "—":
+        assert ipca["selo"] in ("acima do teto da meta", "dentro da meta",
+                                "abaixo da meta")
+    vix = exportar_front._tile_simples({
+        "nome": "VIX", "valor": "17,4", "delta": "-14,67% vs ant.",
+        "contexto": "Percentil 50 desde jan/2022", "leitura": "",
+        "proxima": "preço de mercado, sem divulgação agendada"})
+    assert vix["valor_curto"] == "17,4 pts" and vix["selo"] == "medo baixo"
+    assert vix["barra"] == 50 and vix["proxima_curta"] is None
 
 
 def test_noticia_impacto_por_tema_e_sem_canal():
