@@ -105,17 +105,17 @@ def _curve_panel(root, approved):
                 x=alt.X('anos:Q', title='Prazo (anos)'),
                 y=alt.Y('taxa:Q', title='Taxa prefixada (% a.a.)', scale=alt.Scale(zero=False)),
                 color=alt.Color('serie:N', title=None,
-                                scale=alt.Scale(range=['#f5a623', '#7d8aa5'])),
+                                scale=alt.Scale(range=['#e8a33d', '#8b98a9'])),
                 tooltip=[alt.Tooltip('serie:N', title='Curva'),
                          alt.Tooltip('anos:Q', title='Prazo (anos)', format='.1f'),
                          alt.Tooltip('taxa:Q', title='Taxa (% a.a.)', format='.2f')],
             )
-            .properties(height=210)
+            .properties(height=200, background='transparent')
             .configure_view(strokeOpacity=0)
-            .configure_axis(labelColor='#9fb0c3', titleColor='#9fb0c3', gridColor='#1d2a3a')
-            .configure_legend(labelColor='#d7e1ee')
+            .configure_axis(labelColor='#8b98a9', titleColor='#8b98a9', gridColor='#1e2936', gridOpacity=0.45, labelFontSize=11, titleFontSize=11)
+            .configure_legend(labelColor='#d7dee8', labelFontSize=11)
         )
-        st.altair_chart(chart, width='stretch')
+        st.altair_chart(chart, width='stretch', theme=None)
         has_delta = curve['previous_date'] is not None
         has_day = curve.get('previous_day_date') is not None
         def delta_cell(value):
@@ -196,23 +196,19 @@ def _focus_panel(root, approved):
     )
     age_days = (pd.Timestamp.now().normalize() - pd.Timestamp(focus['date']).normalize()).days
     stale = ' · ⚠ boletim defasado (Focus é semanal)' if age_days > 7 else ''
-    st.markdown(term.panel_html('Expectativa de mercado — Focus',
-                                f"BCB · {focus['date']:%d/%m/%Y}{stale}", body), unsafe_allow_html=True)
+    st.markdown(term.panel_html('Expectativa de mercado — Focus (resumo)',
+                                f"BCB · expectativa · boletim {focus['date']:%d/%m/%Y}{stale} · completo em Brasil", body), unsafe_allow_html=True)
 
 
 def _spread_panel(root, approved):
     warning = 'Diferencial de juros nominais (ANBIMA 10a − UST 10a). Não é EMBI+ nem CDS de risco-país.'
-    if term.SRC_DIFERENCIAL not in approved:
-        st.markdown(_absence('Diferencial BR–EUA 10 anos', 'observado',
-                             'Fonte fora da leitura aprovada nesta auditoria; diferencial omitido. ' + warning),
+    if term.SRC_DIFERENCIAL not in approved or term.spread_series(root).empty:
+        # Ausência declarada em 1 linha sob o Focus, sem painel próprio vazio.
+        st.markdown(f'<p class="term-note warn"><b>Diferencial BR–EUA 10a:</b> '
+                    f'fora da leitura aprovada nesta auditoria; omitido. {warning}</p>',
                     unsafe_allow_html=True)
         return
     frame = term.spread_series(root)
-    if frame.empty:
-        st.markdown(_absence('Diferencial BR–EUA 10 anos', 'observado',
-                             'Arquivo do diferencial ausente na base local. ' + warning),
-                    unsafe_allow_html=True)
-        return
     last = frame.iloc[-1]
     delta = float(last['spread_pb'] - frame.iloc[-2]['spread_pb']) if len(frame) >= 2 else None
     tone = term._tone(delta, up_is_bad=True)
@@ -231,25 +227,8 @@ def _spread_panel(root, approved):
     st.markdown(term.panel_html('Diferencial BR–EUA 10 anos', 'observado', body), unsafe_allow_html=True)
 
 
-def _changes_panel(stories):
-    if not stories:
-        body = '<p class="term-absence">Ainda não há histórico comparável para esta leitura.</p>'
-    else:
-        body = ''.join(
-            f'<article class="term-change"><span>{SPECS[item["key"]][0].upper()} · '
-            f'{item["previous_ref"]:%m/%Y} → {item["current_ref"]:%m/%Y}</span>'
-            f'<h3>{html.escape(item["title"])}</h3>'
-            f'<div class="term-change-values">{number(item["previous"])}% → {number(item["current"])}% '
-            f'<small>({number(item["delta"], True)} p.p.)</small></div>'
-            f'<a href="{SPECS[item["key"]][4]}" target="_blank" rel="noopener">Fonte: {SPECS[item["key"]][3]} ↗</a></article>'
-            for item in stories
-        )
-    st.markdown(term.panel_html('Últimas mudanças', 'observado · períodos consecutivos', body),
-                unsafe_allow_html=True)
-
-
 def _news_panel(root, approved):
-    """Notícias como seção final da home: tabela completa de até 8 itens."""
+    """Notícias compactas no fim da home: até 5 manchetes reais."""
     if term.SRC_NOTICIAS not in approved:
         st.markdown(_absence('Notícias — últimos 7 dias', 'fontes oficiais',
                              'Fonte fora da leitura aprovada nesta auditoria; notícias omitidas.'),
@@ -278,7 +257,7 @@ def _news_panel(root, approved):
     real_items = [i for i in items if not _generic(str(i['title']))]
     real_items.sort(key=lambda i: str(i['scope']).lower() != 'brasil')
     has_brasil = any(str(i['scope']).lower() == 'brasil' for i in real_items)
-    items = real_items[:8]
+    items = real_items[:5]
     if not items:
         st.markdown(_absence('Notícias — últimos 7 dias', 'fontes oficiais',
                              'Só itens genéricos de calendário na base dos últimos 7 dias; '
@@ -315,40 +294,8 @@ def _news_panel(root, approved):
                 unsafe_allow_html=True)
 
 
-def _matrix_panel(data):
-    try:
-        from investment_lens import build_allocation_view
-        allocation = build_allocation_view(data)
-    except Exception:
-        allocation = []
-    if not allocation:
-        st.markdown(_absence('Matriz de investimentos', 'interpretação',
-                             'Leitura indisponível com as bases aprovadas.'), unsafe_allow_html=True)
-        return
-    stance = {
-        'favorece': ('▲ Favorece', 'up'),
-        'pede cautela': ('▼ Cautela', 'dn'),
-        'neutro': ('● Neutro', ''),
-    }
-    rows = ''
-    for item in allocation:
-        label, tone = stance.get(item.get('stance'), (str(item.get('stance') or '—'), ''))
-        rows += (
-            f"<tr><td>{html.escape(str(item.get('asset_class') or ''))}</td>"
-            f"<td class='term-{tone}'><b>{html.escape(label)}</b></td>"
-            f"<td>{html.escape(str(item.get('evidence') or ''))}</td></tr>"
-        )
-    body = (
-        '<table class="term-table"><thead><tr><th>Classe</th><th>Leitura</th>'
-        '<th>Evidência</th></tr></thead>'
-        f'<tbody>{rows}</tbody></table>'
-    )
-    st.markdown(term.panel_html('Matriz de investimentos', 'interpretação · por classe', body),
-                unsafe_allow_html=True)
-
-
 def _global_panel(root, approved):
-    """Overnight global completo (70 colunas coletadas, antes só 6 linhas).
+    """Overnight resumido na home; completo (27) a 1 clique no expander.
 
     Selo honesto: cada linha tem data de referência própria; snapshot da
     coleta não é tempo real e futuro de madrugada não é prometido.
@@ -364,32 +311,43 @@ def _global_panel(root, approved):
                              'Mercados globais indisponíveis na base local.'),
                     unsafe_allow_html=True)
         return
+
+    def table(rows, grouped):
+        current_group = None
+        body_rows = ''
+        for row in rows:
+            if grouped and row['group'] != current_group:
+                current_group = row['group']
+                body_rows += f"<tr><td colspan='4'><b>{html.escape(current_group)}</b></td></tr>"
+            age = row.get('age_days')
+            ref = row['ref'] + (f" · há {age}d" if age is not None and age > 1 else "")
+            body_rows += (
+                f"<tr><td>{html.escape(row['label'])}</td><td class='num'>{html.escape(row['value'])}</td>"
+                f"<td class='num term-{row['tone']}'>{html.escape(row['variation_text'])}</td>"
+                f"<td class='num'>{html.escape(ref)}</td></tr>"
+            )
+        return ('<table class="term-table"><thead><tr><th>Ativo</th><th class="num">Nível</th>'
+                '<th class="num">Variação</th><th class="num">Ref.</th></tr></thead>'
+                f'<tbody>{body_rows}</tbody></table>')
+
+    summary_labels = ('S&P 500 futuro', 'Nasdaq futuro', 'VIX', 'UST 10a',
+                      'Petróleo Brent', 'Petróleo WTI', 'Ouro', 'EUR/USD')
+    by_label = {row['label']: row for row in rows_data}
+    summary = [by_label[label] for label in summary_labels if label in by_label]
     reading = abertura.overnight_reading(rows_data)
     body_parts = []
     if reading:
         body_parts.append(f'<p class="term-note"><b>Leitura:</b> {html.escape(reading)}</p>')
-    current_group = None
-    rows = ''
-    for row in rows_data:
-        if row['group'] != current_group:
-            current_group = row['group']
-            rows += f"<tr><td colspan='4'><b>{html.escape(current_group)}</b></td></tr>"
-        age = row.get('age_days')
-        ref = row['ref'] + (f" · há {age}d" if age is not None and age > 1 else "")
-        rows += (
-            f"<tr><td>{html.escape(row['label'])}</td><td class='num'>{html.escape(row['value'])}</td>"
-            f"<td class='num term-{row['tone']}'>{html.escape(row['variation_text'])}</td>"
-            f"<td class='num'>{html.escape(ref)}</td></tr>"
-        )
-    body_parts.append(
-        '<table class="term-table"><thead><tr><th>Ativo</th><th class="num">Nível</th>'
-        '<th class="num">Variação</th><th class="num">Ref.</th></tr></thead>'
-        f'<tbody>{rows}</tbody></table>'
-        '<p class="term-note">Snapshot do último job de coleta (Yahoo/FRED), não é cotação em tempo real; '
-        'Ásia/Europa/futuros têm 1 observação por coleta e acumulam histórico a cada execução.</p>')
-    st.markdown(term.panel_html('Overnight global', 'observado · snapshot da coleta, sem tempo real',
+    body_parts.append(table(summary or rows_data[:8], grouped=False))
+    st.markdown(term.panel_html('Overnight global — resumo',
+                                'observado · snapshot da coleta, sem tempo real',
                                 ''.join(body_parts)), unsafe_allow_html=True)
-
+    with st.expander(f"Overnight completo ({len(rows_data)} ativos, por região)", expanded=False):
+        st.markdown(
+            table(rows_data, grouped=True)
+            + '<p class="term-note">Snapshot do último job de coleta (Yahoo/FRED), não é cotação em tempo real; '
+              'Ásia/Europa/futuros têm 1 observação por coleta e acumulam histórico a cada execução.</p>',
+            unsafe_allow_html=True)
 
 def _opening_panel(root, approved, render_agenda):
     """Hoje em 3 minutos: fechamento anterior (o que mudou) + agenda do dia."""
@@ -400,11 +358,15 @@ def _opening_panel(root, approved, render_agenda):
             f"<tr><td>{html.escape(r['label'])}</td><td class='num'>{html.escape(r['value'])}</td>"
             f"<td class='num term-{r['tone']}'>{html.escape(r['change'])}</td>"
             f"<td class='num'>{html.escape(r['ref'])}</td></tr>" for r in rows)
+        curve_note = ''
+        if any(r['label'].startswith(('Prefixada', 'IPCA+')) and r['change'] == '—' for r in rows):
+            curve_note = ('<p class="term-note">Δ da curva omitido (—): sem curva do pregão '
+                          'anterior na base aprovada; não estimado.</p>')
         st.markdown(term.panel_html(
             'O que mudou — fechamento anterior', 'observado · último pregão na base',
             '<table class="term-table"><thead><tr><th>Brasil</th><th class="num">Nível</th>'
             '<th class="num">Mudança</th><th class="num">Ref.</th></tr></thead>'
-            f'<tbody>{body}</tbody></table>'), unsafe_allow_html=True)
+            f'<tbody>{body}</tbody></table>{curve_note}'), unsafe_allow_html=True)
     with agenda_col:
         with st.container(border=True):
             st.markdown(_head('Agenda do dia e próximos', 'hora de Brasília · expectativa Focus quando comparável'),
@@ -529,61 +491,35 @@ def _nucleos_externo_panel(root, approved):
 
 
 def _regime_strip(root, approved, data):
-    """Linha de regime sob os KPIs + risco, crédito/fiscal e juro real."""
+    """Veredito em 1 faixa no topo da home: regime + risco + juro real ex-ante.
+
+    Crédito/fiscal já está nos tiles e a régua completa do juro real desceu
+    para Brasil; aqui só o que responde "e aí?" na primeira dobra.
+    """
     parts = []
     try:
         from investment_lens import build_allocation_view, build_investment_lens
-        allocation = build_allocation_view(data)
-        lens = build_investment_lens(data, allocation)
+        lens = build_investment_lens(data, build_allocation_view(data))
         parts.append(f"<span><b>Regime {html.escape(str(lens['regime']))}</b> · {html.escape(str(lens['title']))}</span>")
     except Exception:
-        allocation = []
+        pass
     try:
         from risk_lens import build_risk_lens
         risks = build_risk_lens(data)
         parts.append(f"<span><b>Risco:</b> {risks['elevated_count']} elevado(s) · {html.escape(str(risks['priority']))}</span>")
     except Exception:
         pass
-    credit = data.get('credito') or {}
-    snapshot = []
-    if term.SRC_CREDITO in approved:
-        inad = (credit.get('inadimplencia_total') or {}).get('valor')
-        juros_pf = (credit.get('juros_pf') or {}).get('valor')
-        if inad is not None:
-            snapshot.append(f"inadimplência {term.fmt_br(inad, 1, '%')}")
-        if juros_pf is not None:
-            snapshot.append(f"juros PF {term.fmt_br(juros_pf, 1, '% a.a.')}")
-    divida = (data.get('divida') or {}).get('nivel')
-    if divida is not None:
-        divida_series = term._series(root, 'data/fiscal/divida_bruta_pct_pib.csv')
-        pct = abertura.percentile_rank(divida_series['valor'].tolist(), divida) \
-            if not divida_series.empty else None
-        pct_text = f" (percentil {term.fmt_br(pct, 0)} desde 2006)" if pct is not None else ""
-        snapshot.append(f"dívida bruta {term.fmt_br(divida, 1, '% do PIB')}{pct_text}")
-    if snapshot:
-        parts.append(f"<span><b>Crédito/fiscal:</b> {' · '.join(snapshot)}</span>")
-    # juro real ex-ante (Selic x Focus IPCA 12m a frente) e ex-post (CDI 12m x IPCA 12m)
-    from paineis_rodada2 import cdi_accumulated_12m, real_rate_fisher
     selic = (data.get('selic') or {}).get('valor')
-    real_parts = []
     if term.SRC_FOCUS in approved and selic is not None:
+        from paineis_rodada2 import real_rate_fisher
         extra = term.focus_extra(root)
         if extra['ipca_12m_ahead'] is not None:
-            real_parts.append(
-                f"ex-ante {term.fmt_br(real_rate_fisher(selic, extra['ipca_12m_ahead']), 2, '%')} "
-                f"(Selic {term.fmt_br(selic, 2, '%')} × Focus IPCA 12m à frente {term.fmt_br(extra['ipca_12m_ahead'], 2, '%')})")
-    ipca_12m = (data.get('ipca') or {}).get('acum_12m')
-    if term.SRC_CDI in approved and ipca_12m is not None:
-        accumulated = cdi_accumulated_12m(term._series(root, 'data/curto_prazo/cdi_diario.csv'))
-        if accumulated:
-            real_parts.append(
-                f"ex-post {term.fmt_br(real_rate_fisher(accumulated['valor'], ipca_12m), 2, '%')} "
-                f"(CDI 12m {term.fmt_br(accumulated['valor'], 2, '%')} × IPCA 12m {term.fmt_br(ipca_12m, 2, '%')})")
-    if real_parts:
-        parts.append(f"<span><b>Juro real:</b> {' · '.join(real_parts)}</span>")
+            parts.append(
+                f"<span><b>Juro real ex-ante:</b> "
+                f"{term.fmt_br(real_rate_fisher(selic, extra['ipca_12m_ahead']), 2, '%')} "
+                f"(Selic × Focus IPCA 12m à frente; régua completa em Brasil)</span>")
     if parts:
         st.markdown('<div class="term-statusline">' + ''.join(parts) + '</div>', unsafe_allow_html=True)
-
 
 def _tile(label, value_text, sub_text, tone=""):
     absent = " term-tile-absent" if value_text == "—" else ""
@@ -593,7 +529,8 @@ def _tile(label, value_text, sub_text, tone=""):
 
 
 def _series_tile(label, frame, *, decimals=2, suffix="%", delta_suffix=" p.p.",
-                 up_is_bad=False, delta_mode="pp", ref_fmt="%m/%Y", prefix=""):
+                 up_is_bad=False, delta_mode="pp", ref_fmt="%m/%Y", prefix="",
+                 delta_decimals=2):
     """Tile de série data/valor: último valor + delta vs observação anterior."""
     if frame is None or frame.empty:
         return _tile(label, "—", "sem dado na base")
@@ -605,8 +542,10 @@ def _series_tile(label, frame, *, decimals=2, suffix="%", delta_suffix=" p.p.",
         delta = (value / previous - 1) * 100 if delta_mode == "pct" and previous else value - previous
     tone = term._tone(delta, up_is_bad=up_is_bad)
     ref = pd.Timestamp(last["data"]).strftime(ref_fmt)
-    sub = (f"{ref} · sem alteração vs ant." if delta is not None and round(delta, decimals) == 0
-           else f"{ref} · {term.fmt_br(delta, decimals, delta_suffix, signed=True)} vs ant." if delta is not None else ref)
+    # Delta sempre com 2 casas (Ibovespa +0,87% e PTAX -0,78% em todo o site),
+    # independente das casas do nível (0 no Ibovespa, 4 na PTAX).
+    sub = (f"{ref} · sem alteração vs ant." if delta is not None and round(delta, delta_decimals) == 0
+           else f"{ref} · {term.fmt_br(delta, delta_decimals, delta_suffix, signed=True)} vs ant." if delta is not None else ref)
     return _tile(label, prefix + term.fmt_br(value, decimals, suffix), sub, tone)
 
 
@@ -653,7 +592,8 @@ def _indicator_tiles(root, approved, data):
                                                     ref_fmt="%d/%m/%Y"), "Ibovespa"))
     anbima10, anbima_delta, anbima_ref = term.anbima_10y(root) if term.SRC_CURVAS in approved else (None, None, None)
     tiles.append(_tile("ANBIMA 10a", term.fmt_br(anbima10, 2, "%"),
-                       f"{anbima_ref:%d/%m/%Y} · {term.fmt_br(anbima_delta, 0, ' bp', signed=True)} vs ant."
+                       (f"{anbima_ref:%d/%m/%Y} · {term.fmt_br(anbima_delta, 0, ' bp', signed=True)} vs ant."
+                        if anbima_delta is not None else f"{anbima_ref:%d/%m/%Y} · sem Δ na base")
                        if anbima_ref is not None else "fora da leitura aprovada",
                        term._tone(anbima_delta, up_is_bad=True)))
     spread = term.spread_series(root) if term.SRC_DIFERENCIAL in approved else pd.DataFrame()
@@ -661,7 +601,8 @@ def _indicator_tiles(root, approved, data):
         last = spread.iloc[-1]
         delta = float(last["spread_pb"] - spread.iloc[-2]["spread_pb"]) if len(spread) >= 2 else None
         tiles.append(_tile("Diferencial BR–EUA 10a", term.fmt_br(last["spread_pb"], 0, " bp"),
-                           f"{pd.Timestamp(last['data']):%d/%m/%Y} · {term.fmt_br(delta, 0, ' bp', signed=True)} vs ant.",
+                           (f"{pd.Timestamp(last['data']):%d/%m/%Y} · {term.fmt_br(delta, 0, ' bp', signed=True)} vs ant."
+                            if delta is not None else f"{pd.Timestamp(last['data']):%d/%m/%Y} · sem Δ na base"),
                            term._tone(delta, up_is_bad=True)))
     else:
         tiles.append(_tile("Diferencial BR–EUA 10a", "—", "fora da leitura aprovada"))
@@ -703,7 +644,7 @@ def _indicator_tiles(root, approved, data):
         values = pnad_frame["valor"].tolist()
         delta = values[-1] - values[-2] if len(values) >= 2 else None
         tile = _tile("Desemprego PNAD", term.fmt_br(values[-1], 1, "%"),
-                     f"{label_ref} · {term.fmt_br(delta, 1, ' p.p.', signed=True)} vs ant.",
+                     f"{label_ref} · {term.fmt_br(delta, 2, ' p.p.', signed=True)} vs ant.",
                      term._tone(delta, up_is_bad=True))
         tiles.append(gated("Desemprego", tile, "Desemprego PNAD"))
     else:
@@ -722,7 +663,7 @@ def _indicator_tiles(root, approved, data):
         primario = primario.dropna(subset=["acum12"])
         frame = pd.DataFrame({"data": primario["data"], "valor": primario["acum12"]})
         tiles.append(_series_tile("Primário 12m gov. central", frame, decimals=1, suffix=" bi",
-                                  delta_suffix=" bi", prefix="R$ "))
+                                  delta_suffix=" bi", prefix="R$ ", delta_decimals=1))
     else:
         tiles.append(_tile("Primário 12m gov. central", "—", "sem dado na base"))
     balanca = term.read_csv(root, "data/setor_externo/balanca_comercial_mensal_usd.csv")
@@ -730,11 +671,11 @@ def _indicator_tiles(root, approved, data):
         frame = pd.DataFrame({"data": pd.to_datetime(balanca["data"], errors="coerce"),
                               "valor": pd.to_numeric(balanca["saldo_usd_milhoes"], errors="coerce") / 1000}).dropna()
         tiles.append(_series_tile("Balança comercial mês", frame, decimals=1, suffix=" bi",
-                                  delta_suffix=" bi", prefix="US$ "))
+                                  delta_suffix=" bi", prefix="US$ ", delta_decimals=1))
     else:
         tiles.append(_tile("Balança comercial mês", "—", "sem dado na base"))
     for label, path, suffix in (("Inadimplência total", "data/credito/inadimplencia_total.csv", "%"),
-                                ("Juros às famílias", "data/credito/taxa_media_juros_pf.csv", "% a.a."),
+                                ("Juros às famílias (PF)", "data/credito/taxa_media_juros_pf.csv", "% a.a."),
                                 ("Crédito / PIB", "data/credito/credito_em_relacao_ao_pib.csv", "% do PIB")):
         tiles.append(gated(term.SRC_CREDITO,
                            _series_tile(label, term._series(root, path), decimals=1, suffix=suffix, up_is_bad=True),
@@ -748,28 +689,35 @@ def _indicator_tiles(root, approved, data):
     return "".join(html_parts)
 
 
-def render_dashboard(data, *, render_agenda, approved=None, agenda_label=None):
+def render_dashboard(data, *, render_agenda, approved=None, agenda_label=None,
+                     render_full_agenda=None):
     project_root = Path(__file__).parent
     root = project_root / 'data'
     approved = set(approved) if approved is not None else set()
     comparisons = overview_comparisons(root, data)
-    stories = observations(comparisons)
 
-    # Fluxo da abertura do assessor (pré-mercado → dia → cliente):
-    # 1) o que mudou + agenda do dia  2) overnight global  3) grade de
-    # quadradinhos (vitrine) + regime  4) curva hoje vs pregão anterior +
-    # Focus + diferencial  5) régua do juro real  6) tradução por classe e
-    # perfil  7) conversa pronta copiável  8) núcleos/externo (credibilidade)
-    # 9) notícias e histórico. Sem sub-abas; número repetido só na grade.
+    # Home de 3 minutos (unificação): 1) veredito em 1 faixa 2) fechamento +
+    # agenda densa 3) overnight resumido (completo no expander) 4) grade de
+    # 24 tiles 5) curva + Focus resumo 6) conversa pronta + notícias
+    # compactas + histórico. Matriz/perfil → Alocação; régua do juro real e
+    # núcleos/externo → Brasil (nada some do site, só desce de nível).
     st.markdown(
         '<div class="term-edition"><span><b>HOJE EM 3 MINUTOS</b> · abertura do assessor — '
-        'o que mudou, agenda do dia e conversa com o cliente</span></div>',
+        'veredito, o que mudou, agenda do dia e conversa com o cliente</span></div>',
         unsafe_allow_html=True,
     )
+    _regime_strip(project_root, approved, data)
     _opening_panel(project_root, approved, render_agenda)
+    if render_full_agenda is not None:
+        with st.expander('Agenda completa — próximos 30 dias', expanded=False):
+            render_full_agenda()
     _global_panel(project_root, approved)
     st.markdown(_indicator_tiles(project_root, approved, data), unsafe_allow_html=True)
-    _regime_strip(project_root, approved, data)
+    st.markdown(
+        '<p class="term-note">Juros às famílias (PF) e juros ao tomador total '
+        '(matriz/risco em Alocação) são séries BCB distintas: famílias × total. '
+        'Detalhe de cada bloco em Brasil; decisão por classe em Alocação.</p>',
+        unsafe_allow_html=True)
 
     curve_col, side_col = st.columns([1.6, 1], gap='medium')
     with curve_col:
@@ -778,11 +726,7 @@ def render_dashboard(data, *, render_agenda, approved=None, agenda_label=None):
         _focus_panel(project_root, approved)
         _spread_panel(project_root, approved)
 
-    _real_rate_panel(project_root, approved, data)
-    _matrix_panel(data)
-    _profile_panel(data)
     _conversation_panel(project_root, approved, data, agenda_label=agenda_label)
-    _nucleos_externo_panel(project_root, approved)
     _news_panel(project_root, approved)
 
     with st.expander('Histórico — IPCA 12m, IBC-Br e Selic (lacunas não preenchidas)', expanded=False):
@@ -813,12 +757,12 @@ def render_dashboard(data, *, render_agenda, approved=None, agenda_label=None):
                          alt.Tooltip('valor:Q', title='Valor (%)', format='.2f')],
             )
             chart = base.mark_bar(color='#4cc3d9') if chosen == 'ibc' else base.mark_line(
-                color='#f5a623', strokeWidth=2.2,
+                color='#e8a33d', strokeWidth=2.2,
                 interpolate='step-after' if chosen == 'selic' else 'linear', point=chosen == 'ipca')
             st.altair_chart(
-                chart.properties(height=260, title=spec[1]).configure_view(strokeOpacity=0)
-                .configure_axis(labelColor='#9fb0c3', titleColor='#9fb0c3', gridColor='#1d2a3a'),
-                width='stretch',
+                chart.properties(height=260, title=spec[1], background='transparent').configure_view(strokeOpacity=0)
+                .configure_axis(labelColor='#8b98a9', titleColor='#8b98a9', gridColor='#1e2936', gridOpacity=0.45, labelFontSize=11, titleFontSize=11),
+                width='stretch', theme=None,
             )
             st.caption(f'Fonte: {spec[3]}. Série na versão atualmente disponível, sujeita a revisões. Lacunas não são preenchidas. p.p. = pontos percentuais.')
             st.download_button('Baixar dados deste gráfico', frame.to_csv(index=False).encode('utf-8-sig'),

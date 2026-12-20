@@ -49,7 +49,7 @@ def test_attention_source_explains_impact_and_recovery() -> None:
     assert item["name"] == "Diferencial de juros BR–EUA"
     assert item["institution"] == "ANBIMA / Yahoo Finance (^TNX)"
     assert item["cadence"] == "Diária, em dias úteis"
-    assert "Brasil" in item["used_in"]
+    assert item["used_in"] == "Hoje"  # diferencial vive na home (unificação)
     assert "automaticamente" in item["action"]
 
 

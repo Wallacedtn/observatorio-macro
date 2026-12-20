@@ -221,7 +221,7 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                 "label": f"Prefixada {vertex['years']}a (ANBIMA)",
                 "value": term.fmt_br(vertex["rate"], 2, "% a.a."),
                 "change": (term.fmt_br(delta, 0, " bp", signed=True) + " vs pregão anterior"
-                           if delta is not None else "sem curva do pregão anterior na base"),
+                           if delta is not None else "—"),
                 "tone": term._tone(delta, up_is_bad=True),
                 "ref": curve["date"].strftime("%d/%m/%Y"),
             })
@@ -231,7 +231,7 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                     "label": "IPCA+ 5a (ANBIMA)",
                     "value": term.fmt_br(vertex["real"], 2, "% a.a. real"),
                     "change": (term.fmt_br(real_delta, 0, " bp", signed=True) + " vs pregão anterior"
-                               if real_delta is not None else "sem curva do pregão anterior na base"),
+                               if real_delta is not None else "—"),
                     "tone": term._tone(real_delta, up_is_bad=True),
                     "ref": curve["date"].strftime("%d/%m/%Y"),
                 })

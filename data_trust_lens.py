@@ -8,14 +8,14 @@ from data_freshness import audit_freshness, freshness_state, SOURCE_CADENCES
 
 _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Selic": {"institution": "Banco Central do Brasil", "cadence": "A cada decisão do Copom", "purpose": "Taxa básica e ponto de partida para o custo do dinheiro.", "used_in": "Hoje · Brasil · Alocação"},
-    "CDI": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Referência da renda fixa pós-fixada e do custo interbancário.", "used_in": "Hoje · Alocação"},
-    "PTAX": {"institution": "Banco Central do Brasil", "cadence": "Diária, em dias úteis", "purpose": "Referência oficial do câmbio e das condições externas.", "used_in": "Brasil · Alocação"},
+    "CDI": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Referência da renda fixa pós-fixada e do custo interbancário.", "used_in": "Hoje · Brasil · Alocação"},
+    "PTAX": {"institution": "Banco Central do Brasil", "cadence": "Diária, em dias úteis", "purpose": "Referência oficial do câmbio e das condições externas.", "used_in": "Hoje · Alocação"},
     "Ibovespa": {"institution": "B3 / IpeaData", "cadence": "Diária, em dias úteis", "purpose": "Termômetro agregado do mercado acionário brasileiro.", "used_in": "Hoje · Alocação"},
-    "Curvas ANBIMA": {"institution": "ANBIMA", "cadence": "Diária, em dias úteis", "purpose": "Estrutura a termo usada na leitura de juros reais e nominais.", "used_in": "Brasil · Alocação"},
-    "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Yahoo Finance (^TNX)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Brasil · Alocação"},
+    "Curvas ANBIMA": {"institution": "ANBIMA", "cadence": "Diária, em dias úteis", "purpose": "Estrutura a termo usada na leitura de juros reais e nominais.", "used_in": "Hoje · Brasil · Alocação"},
+    "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Yahoo Finance (^TNX)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Hoje"},
     "Tesouro Direto": {"institution": "Tesouro Nacional", "cadence": "Diária, em dias úteis", "purpose": "Taxas e preços dos títulos públicos disponíveis ao investidor.", "used_in": "Alocação"},
     "Mercados globais": {"institution": "Yahoo Finance / FRED", "cadence": "Diária, em dias úteis", "purpose": "Juros americanos, volatilidade, commodities e ativos globais.", "used_in": "Hoje · Alocação"},
-    "Focus": {"institution": "Banco Central do Brasil", "cadence": "Semanal", "purpose": "Expectativas do mercado para inflação, juros, câmbio e atividade.", "used_in": "Brasil · Alocação"},
+    "Focus": {"institution": "Banco Central do Brasil", "cadence": "Semanal", "purpose": "Expectativas do mercado para inflação, juros, câmbio e atividade.", "used_in": "Hoje · Brasil · Alocação"},
     "IPCA": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Inflação oficial e principal referência do poder de compra.", "used_in": "Hoje · Brasil · Alocação"},
     "IBC-Br": {"institution": "Banco Central do Brasil", "cadence": "Mensal", "purpose": "Sinal antecedente da direção da atividade econômica.", "used_in": "Hoje · Brasil"},
     "PIB trimestral": {"institution": "IBGE", "cadence": "Trimestral", "purpose": "Medida ampla da produção e do ritmo da economia.", "used_in": "Brasil"},
@@ -27,9 +27,9 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Desemprego": {"institution": "IBGE / PNAD Contínua", "cadence": "Mensal", "purpose": "Ociosidade do trabalho, renda e pressão sobre serviços.", "used_in": "Hoje · Brasil"},
     "Confiança FGV": {"institution": "FGV IBRE", "cadence": "Mensal", "purpose": "Percepção de consumidores e empresas sobre o ciclo.", "used_in": "Brasil"},
     "Notícias": {"institution": "Fontes oficiais e imprensa pública", "cadence": "Contínua", "purpose": "Fatos recentes com relevância macroeconômica verificável.", "used_in": "Hoje"},
-    "Agenda macro": {"institution": "Calendários oficiais", "cadence": "Diária, com horizonte de 30 dias", "purpose": "Eventos capazes de alterar expectativas e preços de ativos.", "used_in": "Hoje · Alocação"},
-    "Núcleos e difusão IPCA": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Inflação subjacente (EX0/EX3/MS/DP/P55) e difusão: qualidade do IPCA para a leitura do Copom.", "used_in": "Hoje"},
-    "Setor externo BCB": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Transações correntes, investimento direto e reservas: financiamento externo do país.", "used_in": "Hoje"},
+    "Agenda macro": {"institution": "Calendários oficiais", "cadence": "Diária, com horizonte de 30 dias", "purpose": "Eventos capazes de alterar expectativas e preços de ativos.", "used_in": "Hoje"},
+    "Núcleos e difusão IPCA": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Inflação subjacente (EX0/EX3/MS/DP/P55) e difusão: qualidade do IPCA para a leitura do Copom.", "used_in": "Brasil"},
+    "Setor externo BCB": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Transações correntes, investimento direto e reservas: financiamento externo do país.", "used_in": "Brasil"},
 }
 
 _GROUPS = (

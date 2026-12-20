@@ -41,7 +41,7 @@ def test_fechamento_anterior_sem_curva_anterior_declara_ausencia():
     curve = term.curve_data(ROOT)
     if curve and curve.get("previous_day_date") is None:
         pre5 = next(r for r in rows if r["label"].startswith("Prefixada 5a"))
-        assert "sem curva do pregão anterior" in pre5["change"]
+        assert pre5["change"] == "—"  # ausência declarada 1x na nota do painel (unificação)
 
 
 def test_curve_data_delta_pregao_anterior(tmp_path):
@@ -179,14 +179,13 @@ def test_apptest_hoje_abertura_do_assessor(tmp_path):
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
     text = " ".join(str(m.value) for m in at.markdown)
-    for marker in ("HOJE EM 3 MINUTOS", "O que mudou — fechamento anterior",
-                   "Agenda do dia e próximos", "Overnight global", "Nikkei 225",
-                   "Régua do juro real", "Tradução por perfil",
-                   "Conversa pronta para o cliente",
-                   "Inflação subjacente — núcleos e difusão",
-                   "sem tempo real"):
+    for marker in ("HOJE EM 3 MINUTOS", "Regime", "O que mudou — fechamento anterior",
+                   "Agenda do dia e próximos", "Overnight global — resumo", "Nikkei 225",
+                   "Conversa pronta para o cliente", "sem tempo real"):
         assert marker in text, marker
-    # bases novas ainda sem coleta na cópia: ausência declarada, não número
-    assert "coleta nova no job" in text
+    # unificação: detalhe desceu da home (régua/núcleos → Brasil, perfil → Alocação)
+    for moved in ("Régua do juro real", "Tradução por perfil",
+                  "Inflação subjacente — núcleos e difusão", "Matriz de investimentos"):
+        assert moved not in text, moved
     code_text = " ".join(str(c.value) for c in at.code)
     assert "Bom dia!" in code_text and "sem recomendação" in code_text

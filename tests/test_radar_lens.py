@@ -69,7 +69,7 @@ def test_linguagem_permanece_informativa():
 
 
 def test_cartao_da_agenda_nao_herda_cor_global_do_selo_de_impacto():
-    # rodada 2: agenda virou tabela única (sem cards); destaque é row-ok
+    # agenda em tabela única (sem cards); destaque âmbar row-highlight (unificação)
     app = (ROOT / "indicadores_macro_br.py").read_text(encoding="utf-8")
     assert "agenda-priority-card" not in app
-    assert "row-ok" in app and "idx in top_scores" in app
+    assert "row-highlight" in app and "idx in top_scores" in app

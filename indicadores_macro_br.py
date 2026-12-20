@@ -4394,79 +4394,32 @@ def render_bloco_termometro_macro_br() -> None:
     _term_table(["Indicador", "Valor", "Comparação", "Ref.", "Fonte"], rows)
 
 
-def _injetar_estilo_graficos_globais() -> None:
-    st.markdown(
-        """
-        <style>
-        div[data-testid="stVegaLiteChart"] {
-            background: linear-gradient(155deg, rgba(18,29,48,.88), rgba(10,16,29,.94));
-            border: 1px solid rgba(149, 167, 196, 0.16);
-            border-radius: 18px;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 12px 34px rgba(0,0,0,.12);
-            padding: 14px 16px 8px 16px;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
-        div[data-testid="stVegaLiteChart"]:hover {
-            border-color: rgba(124, 156, 255, 0.38);
-        }
-        .ion-world-table {
-            background: rgba(13, 20, 34, 0.72);
-            border: 1px solid rgba(149, 167, 196, 0.16);
-            border-radius: 18px;
-            overflow: hidden;
-            margin-top: 0.4rem;
-        }
-        .ion-world-table table { width: 100%; border-collapse: collapse; }
-        .ion-world-table th {
-            color: #9aa8bc !important;
-            background: rgba(7, 11, 20, 0.65) !important;
-            font-weight: 600;
-        }
-        .ion-world-table td { color: #9aa8bc !important; }
-        .ion-world-table th, .ion-world-table td {
-            padding: 9px 12px;
-            border-bottom: 1px solid rgba(149, 167, 196, 0.10);
-            text-align: left;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
 def _configurar_grafico_ion(chart):
+    """Tema Altair único da unificação: mesma família, escala e cores do CSS.
+
+    Usado com theme=None em todos os gráficos (fundo transparente sobre o
+    painel; nenhum gráfico branco no meio da página escura).
+    """
     return (
-        chart.configure_view(stroke=None, fill="transparent")
+        chart.properties(background="transparent")
+        .configure_view(stroke=None, fill="transparent")
         .configure_title(
-            anchor="start",
-            color="#F9FAFB",
-            font="Inter",
-            fontSize=16,
-            fontWeight=600,
-            offset=14,
+            anchor="start", color="#d7dee8",
+            font="Segoe UI, system-ui, sans-serif",
+            fontSize=13, fontWeight=600, offset=8,
         )
         .configure_axis(
-            domainColor="#28354a",
-            gridColor="rgba(149, 167, 196, 0.12)",
-            labelColor="#9aa8bc",
-            labelFont="Inter",
-            labelFontSize=11,
-            tickColor="#28354a",
-            titleColor="#9aa8bc",
-            titleFont="Inter",
-            titleFontSize=11,
-            titleFontWeight=400,
-            titlePadding=10,
+            domainColor="#1e2936", gridColor="#1e2936", gridOpacity=0.45,
+            labelColor="#8b98a9", labelFont="Segoe UI, system-ui, sans-serif",
+            labelFontSize=11, tickColor="#1e2936",
+            titleColor="#8b98a9", titleFont="Segoe UI, system-ui, sans-serif",
+            titleFontSize=11, titleFontWeight=400, titlePadding=8,
         )
         .configure_legend(
-            labelColor="#9aa8bc",
-            labelFont="Inter",
-            labelFontSize=11,
-            padding=0,
+            labelColor="#8b98a9", labelFont="Segoe UI, system-ui, sans-serif",
+            labelFontSize=11, padding=0,
         )
     )
-
 
 def _valor_linha(linha: Optional[pd.Series], coluna: str) -> Optional[float]:
     if linha is None or coluna not in linha.index:
@@ -4621,7 +4574,6 @@ def render_bloco1_observatorio_mercado(df_focus, df_focus_top5, df_selic, df_cdi
 def render_bloco5_atividade(df_ativ: pd.DataFrame):
     """Atividade enxuta: veredito com números + tabela + 2 gráficos."""
     del df_ativ
-    _injetar_estilo_graficos_globais()
     pib = _resumo_pib_trimestral()
     ibc = _resumo_ibcbr_gestor_like()
     pim = _resumo_ibge_gestor_like("PIM", PIM_CSV)
@@ -4702,14 +4654,14 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
         part["Série"] = label
         sector_parts.append(part[["data", "momentum_3m", "Série"]])
     if (not pib_hist.empty and _fresh_or_dash(pib.get("data"), "trimestral")) or sector_parts:
-        col_gdp, col_sector = st.columns(2, gap="large")
+        col_gdp, col_sector = st.columns(2, gap="medium")
         with col_gdp:
             if not pib_hist.empty and _fresh_or_dash(pib.get("data"), "trimestral"):
                 chart_data = pib_hist.dropna(subset=["pib_qoq"]).tail(16)
                 chart = (alt.Chart(chart_data).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
                          .encode(x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False, tickCount=6)),
                                  y=alt.Y("pib_qoq:Q", title="% t/t, com ajuste sazonal", axis=alt.Axis(tickCount=5)),
-                                 color=alt.condition("datum.pib_qoq >= 0", alt.value("#66e3d4"), alt.value("#ff718b")),
+                                 color=alt.condition("datum.pib_qoq >= 0", alt.value("#4cc3d9"), alt.value("#e5534b")),
                                  tooltip=[alt.Tooltip("data:T", title="Trimestre", format="%m/%Y"),
                                           alt.Tooltip("pib_qoq:Q", title="PIB t/t", format="+.1f"),
                                           alt.Tooltip("pib_yoy:Q", title="PIB a/a", format="+.1f")])
@@ -4724,7 +4676,7 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
                          .encode(x=alt.X("data:T", title=None, axis=alt.Axis(format="%Y", grid=False, tickCount=6)),
                                  y=alt.Y("momentum_3m:Q", title="% acumulado em 3 meses", scale=alt.Scale(zero=False)),
                                  color=alt.Color("Série:N", title=None, sort=domain,
-                                                 scale=alt.Scale(domain=domain, range=["#7c9cff", "#66e3d4", "#f6c76b"]),
+                                                 scale=alt.Scale(domain=domain, range=["#e8a33d", "#4cc3d9", "#8b98a9"]),
                                                  legend=alt.Legend(orient="top", direction="horizontal")),
                                  tooltip=[alt.Tooltip("data:T", title="Referência", format="%m/%Y"),
                                           alt.Tooltip("Série:N", title="Série"),
@@ -4737,7 +4689,6 @@ def render_bloco5_atividade(df_ativ: pd.DataFrame):
 
 def render_bloco_credito_condicoes():
     """Crédito enxuto: veredito com números + tabela + gráficos."""
-    _injetar_estilo_graficos_globais()
     series = carregar_series_credito()
     if not any(df is not None and not df.empty for df in series.values()):
         _absence_note("Base de crédito indisponível no cache local; seção omitida.")
@@ -4862,16 +4813,16 @@ def render_bloco_credito_condicoes():
     rate = build_history(["juros_pf", "juros_pj"], ["Famílias", "Empresas"], "level")
     npl = build_history(["inadimplencia_pf", "inadimplencia_pj"], ["Famílias", "Empresas"], "level")
     if any(not df.empty for df in [stock, flow, rate, npl]):
-        col1, col2 = st.columns(2, gap="large")
+        col1, col2 = st.columns(2, gap="medium")
         with col1:
-            render_line(stock, f"Crescimento do estoque até {ref('saldo_total')} (BCB)", "% em 12 meses", ["#66e3d4", "#7c9cff"])
+            render_line(stock, f"Crescimento do estoque até {ref('saldo_total')} (BCB)", "% em 12 meses", ["#4cc3d9", "#e8a33d"])
         with col2:
-            render_line(flow, "Novas concessões, média 3m (BCB)", "% ante o mesmo período", ["#66e3d4", "#7c9cff"])
-        col3, col4 = st.columns(2, gap="large")
+            render_line(flow, "Novas concessões, média 3m (BCB)", "% ante o mesmo período", ["#4cc3d9", "#e8a33d"])
+        col3, col4 = st.columns(2, gap="medium")
         with col3:
-            render_line(rate, "Custo do crédito (BCB)", "% a.a.", ["#f6c76b", "#7c9cff"])
+            render_line(rate, "Custo do crédito (BCB)", "% a.a.", ["#8b98a9", "#e8a33d"])
         with col4:
-            render_line(npl, "Inadimplência >90 dias (BCB)", "% da carteira", ["#ff718b", "#7c9cff"])
+            render_line(npl, "Inadimplência >90 dias (BCB)", "% da carteira", ["#e5534b", "#e8a33d"])
 
 
 
@@ -4879,7 +4830,6 @@ def render_bloco_credito_condicoes():
 def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.DataFrame):
     """Expectativas enxuta: horizontes Focus, dispersão mensal e fiscal."""
     del df_focus, df_focus_top5
-    _injetar_estilo_graficos_globais()
     raw = _carregar_focus_raw()
     top5_raw = _carregar_focus_top5_raw()
     if raw is None or raw.empty:
@@ -4913,8 +4863,10 @@ def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.Da
     pib_diff = pib_next - pib_now if pib_now is not None and pib_next is not None else None
     growth_title = (f"PIB Focus {current_year}→{current_year + 1}: {fmt(pib_now, 2, '%')} → "
                     f"{fmt(pib_next, 2, '%')} ({fmt(pib_diff, 2, ' p.p.', True)})")
-    render_section_intro("BRASIL · EXPECTATIVAS", f"Focus {focus_ref:%d/%m/%Y}",
-                         "expectativa de mercado (BCB), não dado observado")
+    focus_age = (pd.Timestamp.now().normalize() - pd.Timestamp(focus_ref).normalize()).days
+    stale = " · ⚠ boletim defasado (Focus é semanal)" if focus_age > 7 else ""
+    render_section_intro("BRASIL · EXPECTATIVAS", f"Focus completo {focus_ref:%d/%m/%Y}",
+                         "expectativa de mercado (BCB), não dado observado · resumo na aba Hoje" + stale)
     _verdict_line(
         f"IPCA {current_year} {fmt(ipca_now, 2, '%')} → {current_year + 1} {fmt(ipca_next, 2, '%')} · "
         f"Selic fim de ano {fmt(selic_now, 2, '%')} → {fmt(selic_next, 2, '%')} · {growth_title}")
@@ -5053,7 +5005,7 @@ def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.Da
                  .encode(x=alt.X("Data:T", title=None, axis=alt.Axis(format="%b/%y", grid=False, tickCount=6)),
                          y=alt.Y("Mediana:Q", title=y_title, scale=alt.Scale(zero=False), axis=alt.Axis(tickCount=5)),
                          color=alt.Color("Horizonte:N", title=None, sort=domain,
-                                         scale=alt.Scale(domain=domain, range=["#66e3d4", "#7c9cff"]),
+                                         scale=alt.Scale(domain=domain, range=["#4cc3d9", "#e8a33d"]),
                                          legend=alt.Legend(orient="top", direction="horizontal")),
                          tooltip=[alt.Tooltip("Data:T", title="Boletim", format="%d/%m/%Y"),
                                   alt.Tooltip("Horizonte:N", title="Ano"),
@@ -5061,7 +5013,7 @@ def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.Da
                  .properties(title=title, height=260, background="transparent"))
         st.altair_chart(_configurar_grafico_ion(chart), width="stretch", theme=None)
 
-    col_ipca, col_selic = st.columns(2, gap="large")
+    col_ipca, col_selic = st.columns(2, gap="medium")
     with col_ipca:
         revision_chart("IPCA", f"IPCA Focus {current_year}/{current_year + 1} — revisões 6m (BCB)", "% no ano")
     with col_selic:
@@ -5481,7 +5433,8 @@ def _next_agenda_label() -> str | None:
     agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False])
     row = agenda.iloc[0]
     dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
-    quando = "hoje" if dias == 0 else f"em {dias} dia(s)" if dias is not None else ""
+    quando = ("hoje" if dias == 0 else "amanhã" if dias == 1
+              else f"em {dias} dias" if dias is not None else "")
     hora = str(row.get("hora_local") or "").strip()
     return (f"{clean_agenda_event(row['evento'])} "
             f"({format_agenda_date(row['data_inicio'], row['data_fim'], compact=True)}"
@@ -5489,32 +5442,39 @@ def _next_agenda_label() -> str | None:
             + (f", {quando}" if quando else "") + ")")
 
 
-def render_compact_agenda() -> None:
-    """Agenda da abertura: hoje primeiro, com hora de Brasília.
+def _agenda_d_label(dias) -> str:
+    """hoje / amanhã / D+N (convenção de mercado; D-1 lia invertido)."""
+    if dias is None:
+        return "—"
+    return "hoje" if dias == 0 else "amanhã" if dias == 1 else f"D+{dias}"
 
-    Ordem cronológica (score oculto lia como lista quebrada); horário já
-    convertido para Brasília em prepare_agenda_events; anterior/consenso
-    Focus só quando comparável, resto declarado sem template.
+
+def render_compact_agenda() -> None:
+    """Agenda da abertura em tabela densa (mesmo componente da completa).
+
+    Ordem cronológica; horário em Brasília; anterior/consenso Focus só
+    quando comparável, resto declarado sem template. Completa (30 dias)
+    fica no expander logo abaixo, na própria home.
     """
     agenda = _agenda_ranked(30)
     if not agenda.empty:
         agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False]).reset_index(drop=True)
     if agenda.empty:
-        st.info("Agenda indisponível nos próximos 30 dias na base aprovada.")
+        st.markdown('<p class="term-absence">Agenda indisponível nos próximos 30 dias na base aprovada.</p>',
+                    unsafe_allow_html=True)
         return
     overview = _overview_data()
     hoje = agenda[agenda["_dias"] == 0]
-    # Hoje inteiro (até 6) + próximos até completar 7 linhas: o assessor
-    # precisa do dia, não só dos 4 primeiros eventos do mês.
-    selected = pd.concat([hoje.head(6), agenda[agenda["_dias"] > 0].head(max(0, 7 - min(len(hoje), 6)))])
-    if hoje.empty:
-        st.markdown('<p class="term-note">Sem evento programado para hoje na agenda aprovada; próximos:</p>',
-                    unsafe_allow_html=True)
+    # Hoje inteiro (até 5) + próximos até completar 5 linhas, alinhado ao
+    # fechamento ao lado (sem vazio de 350px sob "O que mudou").
+    selected = pd.concat([hoje.head(5), agenda[agenda["_dias"] > 0].head(max(0, 5 - min(len(hoje), 5)))])
     rows = []
+    if hoje.empty:
+        rows.append('<p class="term-note">Sem evento programado para hoje na agenda aprovada; próximos:</p>')
+    table_rows = []
     for _, row in selected.iterrows():
         event = clean_agenda_event(row.get("evento", ""))
         dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
-        d_label = "hoje" if dias == 0 else f"D-{dias}" if dias is not None and dias > 0 else "—"
         hora = str(row.get("hora_local") or "").strip()
         anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview, region=str(row.get("regiao") or ""))
         detail = " · ".join(part for part in [anterior if anterior != "—" else "",
@@ -5523,24 +5483,27 @@ def render_compact_agenda() -> None:
         event_html = html.escape(event)
         if url.startswith(("http://", "https://")):
             event_html = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{event_html} ↗</a>'
-        rows.append(
-            f'<div class="agenda-row"><div class="agenda-date"><strong>{html.escape(d_label)}</strong>'
-            f'<span>{html.escape(format_agenda_date(row.get("data_inicio"), row.get("data_fim"), compact=True))}'
-            + (f' · {html.escape(hora)}' if hora else "") + '</span></div>'
-            f'<div class="agenda-event"><strong>{event_html}</strong>'
-            f'<span>{html.escape(str(row.get("regiao") or ""))} · impacto {html.escape(str(row.get("impacto") or ""))}'
-            + (f'<br>{html.escape(detail)}' if detail else "") + '</span></div></div>'
+        table_rows.append(
+            f"<tr><td class='num'><strong>{html.escape(_agenda_d_label(dias))}</strong>"
+            f"<small>{html.escape(format_agenda_date(row.get('data_inicio'), row.get('data_fim'), compact=True))}"
+            + (f" · {html.escape(hora)}" if hora else "") + "</small></td>"
+            f"<td><strong>{event_html}</strong>"
+            f"<small>{html.escape(str(row.get('regiao') or ''))} · impacto {html.escape(str(row.get('impacto') or ''))}"
+            + (f" · {html.escape(detail)}" if detail else "") + "</small></td></tr>"
         )
-    st.markdown("<div class='agenda-list'>" + "".join(rows) + "</div>", unsafe_allow_html=True)
-    st.caption("Horários em Brasília. Expectativa = Focus quando comparável; sem consenso comparável, nada é inventado.")
+    rows.append('<table class="term-table"><thead><tr><th class="num">Quando</th>'
+                '<th>Evento</th></tr></thead><tbody>' + "".join(table_rows) + "</tbody></table>")
+    rows.append('<p class="term-note">Horários em Brasília. Expectativa = Focus quando '
+                'comparável; sem consenso comparável, nada é inventado.</p>')
+    st.markdown("".join(rows), unsafe_allow_html=True)
 
-
-def render_full_agenda() -> None:
+def render_full_agenda(header: bool = True) -> None:
     """Agenda única em ordem cronológica; destaque = 6 maiores scores."""
     agenda = _agenda_ranked(30)
-    render_section_intro("AGENDA 30 DIAS", "Catalisadores em ordem cronológica",
-                         "linhas destacadas = maior impacto × Brasil × proximidade · "
-                         "anterior = último dado próprio · consenso só quando comparável")
+    if header:
+        render_section_intro("AGENDA 30 DIAS", "Catalisadores em ordem cronológica",
+                             "linhas destacadas = maior impacto × Brasil × proximidade · "
+                             "anterior = último dado próprio · consenso só quando comparável")
     if agenda.empty:
         _absence_note("Agenda indisponível nos próximos 30 dias na base aprovada.")
         return
@@ -5551,7 +5514,7 @@ def render_full_agenda() -> None:
     for position, (idx, row) in enumerate(agenda.iterrows()):
         event = clean_agenda_event(row.get("evento", ""))
         dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
-        d_label = "hoje" if dias == 0 else f"D-{dias}" if dias is not None and dias > 0 else "—"
+        d_label = _agenda_d_label(dias)
         anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview, region=str(row.get("regiao") or ""))
         lens = build_event_lens(event, region=str(row.get("regiao") or ""),
                                 context=str(row.get("por_que_importa") or ""))
@@ -5560,7 +5523,7 @@ def render_full_agenda() -> None:
         # onde há número (anterior/consenso), ele substitui o template
         if anterior != "—" or consenso != "—":
             why = "—"
-        highlight = ' class="row-ok"' if idx in top_scores else ""
+        highlight = ' class="row-highlight"' if idx in top_scores else ""
         time = str(row.get("hora_local") or "").strip()
         rows.append(
             f"<tr{highlight}><td class='num'><strong>{html.escape(d_label)}</strong>"
@@ -5626,8 +5589,8 @@ def render_data_quality(data: dict, view: str = "Saúde dos dados") -> dict | No
         unsafe_allow_html=True,
     )
     if report["attention_items"]:
-        st.markdown('<div class="term-section"><strong>O que está suspenso e o próximo passo</strong></div>',
-                    unsafe_allow_html=True)
+        render_section_intro("SUSPENSÃO", "O que está suspenso e o próximo passo",
+                             "base fora da leitura não entra em nenhum painel")
         for item in report["attention_items"]:
             st.markdown(
                 f'<div class="term-note warn"><strong>{html.escape(str(item["name"]))}</strong> — '
@@ -5673,8 +5636,13 @@ def render_quality_summary(data: dict) -> None:
 def render_investment_lens(data: dict, allocation: list[dict]) -> None:
     """Regime + veredito com números + playbook (sem eixos Carrego/Duration/Risco)."""
     lens = build_investment_lens(data, allocation)
+    summary = str(lens.get("summary") or "")
+    def _playbook_text(item):
+        # A evidência do regime já está no veredito; não repetir verbatim.
+        text = str(item["text"]).replace(summary, "").replace("  ", " ").strip() if summary else str(item["text"])
+        return text
     playbook = " · ".join(
-        f'<span><strong>{html.escape(str(i["label"]))}:</strong> {html.escape(str(i["text"]))}</span>'
+        f'<span><strong>{html.escape(str(i["label"]))}:</strong> {html.escape(_playbook_text(i))}</span>'
         for i in lens.get("playbook") or []
     )
     st.markdown(
@@ -5731,7 +5699,7 @@ def render_investment_impacts(digest: dict | None = None, compact: bool = False,
         rows.append(
             "<tr>"
             f'<td><strong>{html.escape(str(item.get("asset_class") or ""))}</strong></td>'
-            f'<td class="stance {cls}">{mark} {html.escape(stance)}</td>'
+            f'<td class="stance {cls}">{mark} {html.escape(stance.capitalize())}</td>'
             f'<td class="num">{price_for(str(item.get("asset_class") or ""))}</td>'
             f'<td>{html.escape(str(item.get("evidence") or item.get("rationale") or "—"))}</td>'
             f'<td>{html.escape(str(item.get("watch") or "—"))}</td></tr>'
@@ -5817,7 +5785,7 @@ def render_tesouro_direto(data: dict | None = None) -> None:
     frame["_kind"] = frame["Tipo Titulo"].map(lambda t: _kind_order.get(tesouro_kind(str(t)), 4))
     frame["_especial"] = frame["Tipo Titulo"].astype(str).str.contains("Educa|RendA", case=False).astype(int)
     frame = frame.sort_values(["_kind", "_especial", "prazo_anos"])
-    rows = []
+    rows = []  # (kind, especial, prazo_anos, html) p/ resumo + completo
     for _, item in frame.iterrows():
         tipo = str(item["Tipo Titulo"])
         kind = tesouro_kind(tipo)
@@ -5844,7 +5812,7 @@ def render_tesouro_direto(data: dict | None = None) -> None:
         agio = term.fmt_br(taxa, 2, "%") if kind == "pos" else "—"
         taxa_label = {"pos": "ágio s/ Selic", "pre": "prefixada", "ipca": "real s/ IPCA",
                       "igpm": "real s/ IGP-M"}.get(kind, "taxa")
-        rows.append(
+        rows.append((kind, bool(amortizante) or "educa" in tipo.casefold() or "renda+" in tipo.casefold(), prazo,
             f"<tr><td><strong>{html.escape(tipo)}</strong><small>{html.escape(taxa_label)}</small></td>"
             f"<td class='num'>{pd.Timestamp(item['Data Vencimento']):%d/%m/%Y}<small>"
             f"{f'{int(round(prazo * 365.25))} dias' if prazo < 1 else term.fmt_br(prazo, 1, ' anos')}</small></td>"
@@ -5854,10 +5822,24 @@ def render_tesouro_direto(data: dict | None = None) -> None:
             f"<td class='num'>{term.fmt_br(carry, 2, '%')}</td>"
             f"<td class='num'>{term.fmt_br(breakeven, 2, '%')}</td>"
             f"<td class='num'>{term.fmt_br(duration, 1, ' anos')}</td></tr>"
-        )
-    _term_table(["Título", "Vencimento", "Taxa compra", "Spread vs curva ANBIMA",
-                 "Ágio Selic", "Carry 12m (cenário)", "IPCA breakeven p/ empatar",
-                 "Duration aprox. (zero-cupom)"], rows)
+        ))
+    headers = ["Título", "Vencimento", "Taxa compra", "Spread vs curva ANBIMA",
+               "Ágio Selic", "Carry 12m (cenário)", "IPCA breakeven p/ empatar",
+               "Duration aprox. (zero-cupom)"]
+    # Resumo por família nos vencimentos-chave; tabela completa preservada
+    # no expander (Educa+/Renda+ ano a ano não dominam mais a aba).
+    summary_idx = set()
+    for kind, targets in (("pos", (2, 5)), ("pre", (2, 5, 10)),
+                          ("ipca", (2, 5, 10)), ("igpm", (5,))):
+        candidates = [(i, prazo) for i, (k, especial, prazo, _h) in enumerate(rows)
+                      if k == kind and not especial]
+        for target in targets:
+            if candidates:
+                summary_idx.add(min(candidates, key=lambda c: abs(c[1] - target))[0])
+    summary_rows = [rows[i][3] for i in sorted(summary_idx)] or [r[3] for r in rows]
+    _term_table(headers, summary_rows)
+    with st.expander(f"Todos os títulos do Tesouro Direto ({len(rows)})", expanded=False):
+        _term_table(headers, [r[3] for r in rows])
     st.caption(
         f"Fonte: Tesouro Nacional, data-base {base_date:%d/%m/%Y} (último dia do arquivo; leitura em chunks com cache). "
         f"Carry 12m em cenário: pós = Selic Focus fim de {target_year} {term.fmt_br(selic_focus, 2, '%')} + ágio; "
@@ -5920,7 +5902,7 @@ def render_returns_12m() -> None:
             f"<td>{html.escape(source)}</td></tr>" for label, value, source in rows_data]
     _term_table(["Classe / referência", "Retorno 12m", "Fonte"], rows)
     st.caption("Tesouro IPCA+/prefixado não entra: a base não tem série de preço dos títulos; "
-               "taxa e carry em cenário estão na tabela do Tesouro Direto acima.")
+               "taxa e carry em cenário estão na tabela do Tesouro Direto abaixo.")
 
 
 def render_amount_simulator(data: dict) -> None:
@@ -5970,7 +5952,7 @@ def render_amount_simulator(data: dict) -> None:
                     f"<td>{html.escape(basis)}</td></tr>")
     _term_table(["Cenário 12m", "Taxa", "Rendimento bruto", "Total bruto", "Base do cenário"], rows)
     st.caption("Bruto, antes de IR regressivo, custódia e taxas. Compare com a equivalência "
-               "%CDI líquido abaixo para CDB × LCI/LCA.")
+               "%CDI líquido ao lado para CDB × LCI/LCA.")
 
 
 def render_cdi_equivalence() -> None:
@@ -6030,15 +6012,10 @@ def build_client_summary(data: dict) -> str:
 
 
 def render_client_summary(data: dict) -> None:
-    """Resumo para cliente: texto pronto p/ copiar/baixar (funciona, gratuito)."""
-    render_section_intro("PARA O CLIENTE", "Resumo copiável do cenário",
-                         "gerado dos números exibidos · confira antes de enviar")
-    text = build_client_summary(data)
-    st.code(text, language=None)
-    st.download_button("Baixar resumo (.txt)", text.encode("utf-8"),
-                       file_name="resumo_macro_cliente.txt", mime="text/plain",
-                       key="client_summary_download")
-
+    """Conversa pronta também em Alocação: mesmo gerador da home, sem divergir."""
+    from home_dashboard import _conversation_panel
+    _conversation_panel(BASE_DIR, term.approved_sources(_current_trust_report()),
+                        data, agenda_label=_next_agenda_label())
 
 def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> None:
     del digest
@@ -6049,7 +6026,8 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
         return
     render_dashboard(data, render_agenda=render_compact_agenda,
                      approved=term.approved_sources(_current_trust_report()),
-                     agenda_label=_next_agenda_label())
+                     agenda_label=_next_agenda_label(),
+                     render_full_agenda=lambda: render_full_agenda(header=False))
 
 
 
@@ -6141,10 +6119,12 @@ def main():
     elif primary_page == "Hoje":
         render_visao_geral()
     elif primary_page == "Brasil":
-        # Página única, sem sub-abas: Mercados e curva → Expectativas → Atividade → Crédito
+        # Página única, sem sub-abas: Mercados e curva → régua do juro real →
+        # Expectativas → núcleos/externo → Atividade → Crédito. Régua e
+        # núcleos/externo desceram da home na unificação (detalhe, não abertura).
         st.markdown(
-            '<div class="term-statusline"><strong>Brasil</strong>'
-            '<span>Mercados e curva ↓ Expectativas ↓ Atividade ↓ Crédito — tudo nesta página</span></div>',
+            '<div class="term-edition"><span><b>BRASIL</b> · aprofundamento — '
+            'mercados e curva, expectativas, atividade e crédito nesta página</span></div>',
             unsafe_allow_html=True,
         )
         render_bloco1_observatorio_mercado(
@@ -6152,22 +6132,36 @@ def main():
             df_selic=pd.DataFrame(), df_cdi=get_tabela_cdi(),
             df_ptax=pd.DataFrame(), df_ibov_curto=pd.DataFrame(),
         )
+        from home_dashboard import _nucleos_externo_panel, _real_rate_panel
+        _approved = term.approved_sources(report)
+        _real_rate_panel(BASE_DIR, _approved, _overview_data())
         df_focus, df_focus_top5 = _load_focus_inputs()
         render_bloco_expectativas_focus(df_focus=df_focus, df_focus_top5=df_focus_top5)
+        _nucleos_externo_panel(BASE_DIR, _approved)
         render_bloco5_atividade(df_ativ=pd.DataFrame())
         render_bloco_credito_condicoes()
     elif primary_page == "Alocação":
-        # Investimentos + Radar numa página, na ordem do fluxo do assessor:
-        # veredito → classes com preço → riscos → Tesouro → %CDI → agenda → resumo cliente
+        # Decisão numa página: veredito → matriz com preço + tradução por
+        # perfil (desceu da home) → riscos → retornos → Tesouro resumido →
+        # ferramentas → conversa pronta. Agenda completa vive na home.
+        st.markdown(
+            '<div class="term-edition"><span><b>ALOCAÇÃO</b> · decisão por classe — '
+            'preço, evidência, gatilho e conversa com o cliente</span></div>',
+            unsafe_allow_html=True,
+        )
         overview = _overview_data()
         if _summary_inputs_available(overview):
             render_investment_impacts(compact=False, data=overview)
+            from home_dashboard import _profile_panel
+            _profile_panel(overview)
             render_digest_risks(None, overview)
             render_returns_12m()
             render_tesouro_direto(overview)
-            render_amount_simulator(overview)
-            render_cdi_equivalence()
-            render_full_agenda()
+            tool_col, cdi_col = st.columns([1, 1], gap="medium")
+            with tool_col:
+                render_amount_simulator(overview)
+            with cdi_col:
+                render_cdi_equivalence()
             render_client_summary(overview)
         else:
             st.info("Leitura de alocação suspensa: faltam insumos aprovados nesta edição.")

@@ -77,8 +77,10 @@ def test_linguagem_permanece_informativa():
 
 
 def test_paineis_do_radar_compartilham_a_mesma_base_visual():
+    # Unificação: sem gradiente/paleta legada; risco usa a tabela única e os
+    # tons com significado único (verde favorável, vermelho elevado).
     css = (ROOT / "css" / "theme_ion.css").read_text(encoding="utf-8")
 
-    assert "radial-gradient(circle at 8% 0%, rgba(65,211,255,.10)" in css
-    assert ".risk-overview-copy > span { color: var(--cyan);" in css
-    assert "radial-gradient(circle at 7% 0%, rgba(255,113,139,.09)" not in css
+    assert "radial-gradient" not in css
+    assert ".term-table .stance.critical { color: var(--dn); }" in css
+    assert "--dn: #e5534b" in css and "--up: #2fbf71" in css
