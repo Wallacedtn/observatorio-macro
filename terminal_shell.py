@@ -42,7 +42,9 @@ def fmt_br(value, decimals=2, suffix="", signed=False):
         return "—"
     if not math.isfinite(number):
         return "—"
-    text = f"{number:+,.{decimals}f}" if signed else f"{number:,.{decimals}f}"
+    if round(number, decimals) == 0:
+        number = 0.0  # evita "-0,00" / "+0,00" na tela
+    text = f"{number:+,.{decimals}f}" if signed and number != 0 else f"{number:,.{decimals}f}"
     return text.replace(",", "X").replace(".", ",").replace("X", ".") + suffix
 
 
@@ -493,14 +495,15 @@ def focus_rows(root: Path) -> dict | None:
         return None
     latest_date = frame["Data"].max()
     current_year = int(latest_date.year)
+    # up_is_bad: cor da revisão — PIB subindo é bom, IPCA/Selic/câmbio subindo é ruim
     specs = [
-        ("IPCA (%)", "IPCA", 2),
-        ("Selic fim de ano (%)", "Selic", 2),
-        ("PIB Total (%)", "PIB Total", 2),
-        ("Câmbio fim de ano (R$)", "Câmbio", 2),
+        ("IPCA (%)", "IPCA", 2, True),
+        ("Selic fim de ano (%)", "Selic", 2, True),
+        ("PIB Total (%)", "PIB Total", 2, False),
+        ("Câmbio fim de ano (R$)", "Câmbio", 2, True),
     ]
     rows = []
-    for label, indicator, decimals in specs:
+    for label, indicator, decimals, up_is_bad in specs:
         subset = frame[
             (frame["Indicador"] == indicator)
             & frame["IndicadorDetalhe"].isna()
@@ -508,19 +511,21 @@ def focus_rows(root: Path) -> dict | None:
         if subset.empty:
             continue
         values = {}
+        revisions = {}
         for year in (current_year, current_year + 1):
             year_rows = subset[subset["ano_ref"] == year]
             values[year] = float(year_rows.iloc[-1]["Mediana"]) if not year_rows.empty else None
-        revision = None
-        current_rows = subset[subset["ano_ref"] == current_year]
-        older = current_rows[current_rows["Data"] <= latest_date - pd.Timedelta(days=25)]
-        if values[current_year] is not None and not older.empty:
-            revision = values[current_year] - float(older.iloc[-1]["Mediana"])
+            # mesma janela de 28 dias do focus_summary (Brasil) — sem divergência home×Brasil
+            older = year_rows[year_rows["Data"] <= latest_date - pd.Timedelta(days=28)]
+            revisions[year] = (values[year] - float(older.iloc[-1]["Mediana"])
+                               if values[year] is not None and not older.empty else None)
         rows.append({
             "label": label,
             "current": values[current_year],
             "next": values[current_year + 1],
-            "revision": revision,
+            "revision": revisions[current_year],
+            "revision_next": revisions[current_year + 1],
+            "up_is_bad": up_is_bad,
             "decimals": decimals,
         })
     if not rows:
@@ -591,9 +596,10 @@ def focus_extra(root: Path) -> dict:
     ipca_monthly["periodo"] = ipca_monthly["DataReferencia"].dt.to_period("M")
     latest_monthly_date = ipca_monthly["Data"].max()
     ipca_monthly = ipca_monthly[ipca_monthly["Data"] == latest_monthly_date]
-    # próximo mês-calendário em relação a hoje; fallback: mês corrente
+    # mês corrente primeiro: é a próxima divulgação do IPCA (ex.: dez/2026 em 20/12);
+    # pular para o mês seguinte escondia justamente o número que o assessor procura
     today_period = pd.Timestamp.now().to_period("M")
-    for target in (today_period + 1, today_period):
+    for target in (today_period, today_period + 1):
         rows = ipca_monthly[ipca_monthly["periodo"] == target]
         if not rows.empty:
             row = rows.iloc[-1]

@@ -72,4 +72,4 @@ def test_cartao_da_agenda_nao_herda_cor_global_do_selo_de_impacto():
     # rodada 2: agenda virou tabela única (sem cards); destaque é row-ok
     app = (ROOT / "indicadores_macro_br.py").read_text(encoding="utf-8")
     assert "agenda-priority-card" not in app
-    assert "row-ok" in app and "position < 6" in app
+    assert "row-ok" in app and "idx in top_scores" in app

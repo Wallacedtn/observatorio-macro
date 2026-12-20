@@ -113,19 +113,23 @@ def _curve_panel(root, approved):
             .configure_legend(labelColor='#d7e1ee')
         )
         st.altair_chart(chart, width='stretch')
+        has_delta = curve['previous_date'] is not None
         rows = ''.join(
             f"<tr><td>{v['label']}</td><td class='num'>{term.fmt_br(v['rate'], 2, '%')}</td>"
             f"<td class='num'>{term.fmt_br(v['real'], 2, '%')}</td>"
             f"<td class='num'>{term.fmt_br(v.get('breakeven'), 2, '%')}</td>"
-            f"<td class='num term-{'dn' if (v['delta_bp'] or 0) > 0 else 'up' if (v['delta_bp'] or 0) < 0 else ''}'>"
-            f"{term.fmt_br(v['delta_bp'], 0, ' bp', signed=True) if v['delta_bp'] is not None else '—'}</td></tr>"
+            + (f"<td class='num term-{'dn' if (v['delta_bp'] or 0) > 0 else 'up' if (v['delta_bp'] or 0) < 0 else ''}'>"
+               f"{term.fmt_br(v['delta_bp'], 0, ' bp', signed=True) if v['delta_bp'] is not None else '—'}</td>"
+               if has_delta else '')
+            + "</tr>"
             for v in curve['vertices']
         )
-        note = '' if curve['previous_date'] is not None else (
+        note = '' if has_delta else (
             '<p class="term-note">Sem curva de ~1 mês atrás na base aprovada; comparação omitida.</p>')
+        delta_head = '<th class="num">Δ ~1 mês</th>' if has_delta else ''
         st.markdown(
             '<table class="term-table"><thead><tr><th>Vértice</th><th class="num">Prefixada</th>'
-            '<th class="num">IPCA+</th><th class="num">Breakeven (Fisher)</th><th class="num">Δ ~1 mês</th></tr></thead>'
+            f'<th class="num">IPCA+</th><th class="num">Breakeven (Fisher)</th>{delta_head}</tr></thead>'
             f'<tbody>{rows}</tbody></table>{note}',
             unsafe_allow_html=True,
         )
@@ -143,13 +147,16 @@ def _focus_panel(root, approved):
         return
     rows = ''
     for row in focus['rows']:
-        revision = row['revision']
-        tone = 'dn' if (revision or 0) > 0.005 else 'up' if (revision or 0) < -0.005 else ''
+        def rev_cell(revision):
+            tone = term._tone(revision, up_is_bad=row.get('up_is_bad', True)) \
+                if revision is not None and abs(revision) >= 0.005 else ''
+            return (f"<td class='num term-{tone}'>"
+                    f"{term.fmt_br(revision, 2, '', signed=True) if revision is not None else '—'}</td>")
         rows += (
             f"<tr><td>{html.escape(row['label'])}</td>"
             f"<td class='num'>{term.fmt_br(row['current'], row['decimals'])}</td>"
             f"<td class='num'>{term.fmt_br(row['next'], row['decimals'])}</td>"
-            f"<td class='num term-{tone}'>{term.fmt_br(revision, 2, '', signed=True) if revision is not None else '—'}</td></tr>"
+            + rev_cell(row['revision']) + rev_cell(row.get('revision_next')) + "</tr>"
         )
     extra = term.focus_extra(root)
     extra_lines = []
@@ -157,22 +164,27 @@ def _focus_panel(root, approved):
         div = ' · '.join(
             f"{item['label']} {term.fmt_br(item['diff'], 2, item['suffix'], signed=True)}"
             for item in extra['divergence'])
-        extra_lines.append(f"Top5−consenso {extra['divergence'][0]['year']}: {div}")
+        extra_lines.append(
+            f"Top5 (instituições mais assertivas) − consenso {extra['divergence'][0]['year']}: {div}")
     if extra['ipca_next_month']:
         nxt = extra['ipca_next_month']
         extra_lines.append(
-            f"IPCA {nxt['periodo'].strftime('%m/%Y')} Focus: {term.fmt_br(nxt['mediana'], 2, '%')}"
-            + (f" (desvio {term.fmt_br(nxt['desvio'], 2)} · {nxt['respondentes']} resp.)"
+            f"IPCA {nxt['periodo'].strftime('%m/%Y')} (próxima divulgação) Focus: "
+            f"{term.fmt_br(nxt['mediana'], 2, '%')}"
+            + (f" · desvio {term.fmt_br(nxt['desvio'], 2, ' p.p.')} · {nxt['respondentes']} resp."
                if nxt['desvio'] is not None and nxt['respondentes'] else ""))
     body = (
         '<table class="term-table"><thead><tr><th>Indicador</th>'
         f"<th class='num'>{focus['current_year']}</th><th class='num'>{focus['current_year'] + 1}</th>"
-        '<th class="num">Revisão 4 sem.</th></tr></thead>'
+        f"<th class='num'>Rev. 4 sem. {focus['current_year']}</th>"
+        f"<th class='num'>Rev. 4 sem. {focus['current_year'] + 1}</th></tr></thead>"
         f'<tbody>{rows}</tbody></table>'
         + ''.join(f'<p class="term-note">{html.escape(line)}</p>' for line in extra_lines)
     )
+    age_days = (pd.Timestamp.now().normalize() - pd.Timestamp(focus['date']).normalize()).days
+    stale = ' · ⚠ boletim defasado (Focus é semanal)' if age_days > 7 else ''
     st.markdown(term.panel_html('Expectativa de mercado — Focus',
-                                f"BCB · {focus['date']:%d/%m/%Y}", body), unsafe_allow_html=True)
+                                f"BCB · {focus['date']:%d/%m/%Y}{stale}", body), unsafe_allow_html=True)
 
 
 def _spread_panel(root, approved):
@@ -191,12 +203,17 @@ def _spread_panel(root, approved):
     last = frame.iloc[-1]
     delta = float(last['spread_pb'] - frame.iloc[-2]['spread_pb']) if len(frame) >= 2 else None
     tone = term._tone(delta, up_is_bad=True)
+    window = frame['spread_pb'].tail(252)
+    faixa = (f' · faixa das últimas {len(window)} obs.: '
+             f'{term.fmt_br(window.min(), 0, " bp")}–{term.fmt_br(window.max(), 0, " bp")}'
+             if len(window) >= 20 else '')
     body = (
         f'<div class="term-spread"><b>{term.fmt_br(last["spread_pb"], 0, " bp")}</b>'
-        f'<span class="term-{tone}">{term.fmt_br(delta, 0, " bp", signed=True) if delta is not None else ""}</span>'
+        f'<span class="term-{tone}">{term.fmt_br(delta, 0, " bp", signed=True) if delta is not None else ""}'
+        f'{" vs obs. anterior" if delta is not None else ""}</span>'
         f"{term.sparkline_svg(frame['spread_pb'].tail(30), tone)}</div>"
         f'<p class="term-note">ANBIMA 10a {term.fmt_br(last.get("br_10y"), 2, "%")} · '
-        f'UST 10a {term.fmt_br(last.get("us10y"), 2, "%")} · {pd.Timestamp(last["data"]):%d/%m/%Y}<br>{warning}</p>'
+        f'UST 10a {term.fmt_br(last.get("us10y"), 2, "%")} · {pd.Timestamp(last["data"]):%d/%m/%Y}{faixa}<br>{warning}</p>'
     )
     st.markdown(term.panel_html('Diferencial BR–EUA 10 anos', 'observado', body), unsafe_allow_html=True)
 
@@ -243,23 +260,39 @@ def _news_panel(root, approved):
         text = title.strip().lower()
         return text.startswith(('política monetária —', 'politica monetaria —',
                                 'inflação e preços —')) or len(text) < 25
-    items.sort(key=lambda i: (_generic(str(i['title'])), str(i['scope']).lower() != 'brasil'))
-    items = items[:8]
+    # Título genérico ("Política monetária — X") não é manchete: fora, em vez de
+    # rebaixado. Brasil primeiro de verdade; ausência de Brasil é declarada.
+    real_items = [i for i in items if not _generic(str(i['title']))]
+    real_items.sort(key=lambda i: str(i['scope']).lower() != 'brasil')
+    has_brasil = any(str(i['scope']).lower() == 'brasil' for i in real_items)
+    items = real_items[:8]
+    if not items:
+        st.markdown(_absence('Notícias — últimos 7 dias', 'fontes oficiais',
+                             'Só itens genéricos de calendário na base dos últimos 7 dias; '
+                             'nenhuma manchete real para exibir.'), unsafe_allow_html=True)
+        return
     rows = ''
     for item in items:
         link = str(item['link'] or '')
         title = html.escape(str(item['title']))
         if link.startswith(('http://', 'https://')):
             title = f'<a href="{html.escape(link, quote=True)}" target="_blank" rel="noopener">{title} ↗</a>'
+        why = str(item['why_it_matters'] or '—')
+        if why.startswith(('Pode mudar a trajetória', 'Pode alterar a leitura',
+                           'Afeta renda', 'Testa a desinflação', 'Mexe com o custo')):
+            why = '—'  # template genérico não é análise; ausência declarada
         rows += (
             f"<tr><td class='num'>{html.escape(str(item['date']))}<small>{html.escape(str(item['scope']))}</small></td>"
             f"<td><strong>{title}</strong><small>{html.escape(str(item['source']))} · {html.escape(str(item['theme']))}</small></td>"
-            f"<td>{html.escape(str(item['why_it_matters'] or '—'))}</td>"
+            f"<td>{html.escape(why)}</td>"
             f"<td>{html.escape(', '.join(str(a) for a in item['assets']))}</td></tr>"
         )
+    absence_br = '' if has_brasil else (
+        '<p class="term-note">Sem notícias do Brasil na base dos últimos 7 dias — '
+        'coleta de fontes brasileiras a verificar.</p>')
     body = ('<table class="term-table"><thead><tr><th>Data</th><th>Manchete / fonte</th>'
             '<th>Por que importa</th><th>Classes sensíveis</th></tr></thead>'
-            f'<tbody>{rows}</tbody></table>')
+            f'<tbody>{rows}</tbody></table>{absence_br}')
     st.markdown(term.panel_html('Notícias — últimos 7 dias',
                                 'fontes oficiais · curadoria por regras, sem síntese de IA', body),
                 unsafe_allow_html=True)
@@ -374,6 +407,169 @@ def _regime_strip(root, approved, data):
         st.markdown('<div class="term-statusline">' + ''.join(parts) + '</div>', unsafe_allow_html=True)
 
 
+def _tile(label, value_text, sub_text, tone=""):
+    absent = " term-tile-absent" if value_text == "—" else ""
+    return (f'<div class="term-tile{absent}"><label>{html.escape(label)}</label>'
+            f'<b>{html.escape(value_text)}</b>'
+            f'<div class="term-tile-sub"><span class="term-{tone}">{html.escape(sub_text)}</span></div></div>')
+
+
+def _series_tile(label, frame, *, decimals=2, suffix="%", delta_suffix=" p.p.",
+                 up_is_bad=False, delta_mode="pp", ref_fmt="%m/%Y", prefix=""):
+    """Tile de série data/valor: último valor + delta vs observação anterior."""
+    if frame is None or frame.empty:
+        return _tile(label, "—", "sem dado na base")
+    last = frame.iloc[-1]
+    value = float(last["valor"])
+    delta = None
+    if len(frame) >= 2:
+        previous = float(frame.iloc[-2]["valor"])
+        delta = (value / previous - 1) * 100 if delta_mode == "pct" and previous else value - previous
+    tone = term._tone(delta, up_is_bad=up_is_bad)
+    ref = pd.Timestamp(last["data"]).strftime(ref_fmt)
+    sub = (f"{ref} · sem alteração vs ant." if delta is not None and round(delta, decimals) == 0
+           else f"{ref} · {term.fmt_br(delta, decimals, delta_suffix, signed=True)} vs ant." if delta is not None else ref)
+    return _tile(label, prefix + term.fmt_br(value, decimals, suffix), sub, tone)
+
+
+def _indicator_tiles(root, approved, data):
+    """Grade fixa de quadradinhos (restaurada): identidade nunca muda.
+
+    Fonte fora da auditoria = tile '— fora da leitura', nunca substituição
+    silenciosa por outro indicador (foi o que fez o Wallace sentir corte).
+    """
+    def gated(source, tile_html, label):
+        return tile_html if source in approved else _tile(label, "—", "fora da leitura aprovada")
+
+    groups = []
+
+    # --- Preços e juros ---
+    tiles = []
+    ipca12 = term.ipca_12m_series(root)
+    tiles.append(gated(term.SRC_IPCA, _series_tile("IPCA 12 meses", ipca12, up_is_bad=True), "IPCA 12 meses"))
+    ipca_m = term._series(root, "data/precos/ipca_mensal_ibge.csv")
+    tiles.append(gated(term.SRC_IPCA, _series_tile("IPCA do mês", ipca_m, up_is_bad=True), "IPCA do mês"))
+    ipca15 = term._series(root, "data/precos/ipca15_mensal_ibge.csv")
+    tiles.append(_series_tile("IPCA-15 do mês", ipca15, up_is_bad=True))
+    selic = term._series(root, "data/curto_prazo/selic_meta_aa.csv")
+    tiles.append(gated(term.SRC_SELIC, _series_tile("Meta Selic", selic, suffix="% a.a.", ref_fmt="%d/%m/%Y", up_is_bad=True), "Meta Selic"))
+    from paineis_rodada2 import cdi_accumulated_12m
+    accumulated = cdi_accumulated_12m(term._series(root, "data/curto_prazo/cdi_diario.csv")) \
+        if term.SRC_CDI in approved else None
+    tiles.append(_tile("CDI 12 meses", term.fmt_br(accumulated["valor"], 2, "%") if accumulated else "—",
+                       "acumulado 12m" if accumulated else "fora da leitura aprovada"))
+    curve = term.curve_data(root) if term.SRC_CURVAS in approved else None
+    vertex5 = next((v for v in (curve or {}).get("vertices", []) if v["years"] == 5), None)
+    tiles.append(_tile("Breakeven 5a (Fisher)",
+                       term.fmt_br(vertex5.get("breakeven"), 2, "%") if vertex5 else "—",
+                       f"ANBIMA {curve['date']:%d/%m/%Y}" if curve else "fora da leitura aprovada"))
+    groups.append(("Preços e juros", tiles))
+
+    # --- Mercado ---
+    tiles = []
+    tiles.append(gated(term.SRC_PTAX, _series_tile("PTAX venda", term._series(root, "data/curto_prazo/ptax_venda.csv"),
+                                                    decimals=4, suffix="", delta_suffix="%", delta_mode="pct",
+                                                    ref_fmt="%d/%m/%Y", prefix="R$ ", up_is_bad=True), "PTAX venda"))
+    tiles.append(gated(term.SRC_IBOV, _series_tile("Ibovespa", term._series(root, "data/curto_prazo/ibovespa_ipea.csv"),
+                                                    decimals=0, suffix="", delta_suffix="%", delta_mode="pct",
+                                                    ref_fmt="%d/%m/%Y"), "Ibovespa"))
+    anbima10, anbima_delta, anbima_ref = term.anbima_10y(root) if term.SRC_CURVAS in approved else (None, None, None)
+    tiles.append(_tile("ANBIMA 10a", term.fmt_br(anbima10, 2, "%"),
+                       f"{anbima_ref:%d/%m/%Y} · {term.fmt_br(anbima_delta, 0, ' bp', signed=True)} vs ant."
+                       if anbima_ref is not None else "fora da leitura aprovada",
+                       term._tone(anbima_delta, up_is_bad=True)))
+    spread = term.spread_series(root) if term.SRC_DIFERENCIAL in approved else pd.DataFrame()
+    if not spread.empty:
+        last = spread.iloc[-1]
+        delta = float(last["spread_pb"] - spread.iloc[-2]["spread_pb"]) if len(spread) >= 2 else None
+        tiles.append(_tile("Diferencial BR–EUA 10a", term.fmt_br(last["spread_pb"], 0, " bp"),
+                           f"{pd.Timestamp(last['data']):%d/%m/%Y} · {term.fmt_br(delta, 0, ' bp', signed=True)} vs ant.",
+                           term._tone(delta, up_is_bad=True)))
+    else:
+        tiles.append(_tile("Diferencial BR–EUA 10a", "—", "fora da leitura aprovada"))
+    world = {row["label"]: row for row in term.global_rows(root)} if term.SRC_MUNDO in approved else {}
+    for label in ("UST 10a", "VIX"):
+        row = world.get(label)
+        tiles.append(_tile(label, row["value"] if row else "—",
+                           f"{row['ref']} · {row['variation_text']} vs ant." if row else "fora da leitura aprovada",
+                           row["tone"] if row else ""))
+    groups.append(("Mercado", tiles))
+
+    # --- Atividade e trabalho ---
+    tiles = []
+    tiles.append(gated(term.SRC_IBC, _series_tile("IBC-Br mensal", term.ibc_monthly_series(root)), "IBC-Br mensal"))
+    pib = term.read_csv(root, "data/atividade/pib_trimestral.csv")
+    if not pib.empty and "pib_qoq" in pib.columns:
+        pib_frame = pd.DataFrame({"data": pd.to_datetime(pib["data"], errors="coerce"),
+                                  "valor": pd.to_numeric(pib["pib_qoq"], errors="coerce")}).dropna()
+        tiles.append(gated("PIB trimestral", _series_tile("PIB t/t", pib_frame, decimals=1, suffix="% t/t"), "PIB t/t"))
+    else:
+        tiles.append(_tile("PIB t/t", "—", "sem dado na base"))
+    for label, source, path in (("Indústria PIM m/m", "Indústria", "data/atividade/pim_pf.csv"),
+                                ("Serviços PMS m/m", "Serviços", "data/atividade/pms.csv"),
+                                ("Varejo PMC m/m", "Varejo", "data/atividade/pmc.csv")):
+        frame = term.read_csv(root, path)
+        if not frame.empty and "var_mom" in frame.columns:
+            sector = pd.DataFrame({"data": pd.to_datetime(frame["data"], errors="coerce"),
+                                   "valor": pd.to_numeric(frame["var_mom"], errors="coerce")}).dropna()
+            tiles.append(gated(source, _series_tile(label, sector, decimals=1), label))
+        else:
+            tiles.append(_tile(label, "—", "sem dado na base"))
+    pnad = term.read_csv(root, "data/mercado_trabalho/pnad_desemprego.csv")
+    if not pnad.empty and {"ano", "valor"}.issubset(pnad.columns):
+        pnad_frame = pd.DataFrame({
+            "data": pd.to_datetime(pnad["ano"].astype(str) + "-01-01", errors="coerce"),
+            "valor": pd.to_numeric(pnad["valor"], errors="coerce")}).dropna().reset_index(drop=True)
+        # referência real é o trimestre móvel do arquivo, não o ano
+        label_ref = str(pnad.iloc[-1].get("periodo_label") or "")
+        values = pnad_frame["valor"].tolist()
+        delta = values[-1] - values[-2] if len(values) >= 2 else None
+        tile = _tile("Desemprego PNAD", term.fmt_br(values[-1], 1, "%"),
+                     f"{label_ref} · {term.fmt_br(delta, 1, ' p.p.', signed=True)} vs ant.",
+                     term._tone(delta, up_is_bad=True))
+        tiles.append(gated("Desemprego", tile, "Desemprego PNAD"))
+    else:
+        tiles.append(_tile("Desemprego PNAD", "—", "sem dado na base"))
+    groups.append(("Atividade e trabalho", tiles))
+
+    # --- Fiscal, crédito e externo ---
+    tiles = []
+    tiles.append(_series_tile("Dívida bruta", term._series(root, "data/fiscal/divida_bruta_pct_pib.csv"),
+                              decimals=1, suffix="% do PIB", up_is_bad=True))
+    primario = term.read_csv(root, "data/fiscal/resultado_primario_gc_bi.csv")
+    if not primario.empty and "valor_bi" in primario.columns:
+        primario["data"] = pd.to_datetime(primario["data"], errors="coerce")
+        primario = primario.dropna(subset=["data"]).sort_values("data")
+        primario["acum12"] = pd.to_numeric(primario["valor_bi"], errors="coerce").rolling(12).sum()
+        primario = primario.dropna(subset=["acum12"])
+        frame = pd.DataFrame({"data": primario["data"], "valor": primario["acum12"]})
+        tiles.append(_series_tile("Primário 12m gov. central", frame, decimals=1, suffix=" bi",
+                                  delta_suffix=" bi", prefix="R$ "))
+    else:
+        tiles.append(_tile("Primário 12m gov. central", "—", "sem dado na base"))
+    balanca = term.read_csv(root, "data/setor_externo/balanca_comercial_mensal_usd.csv")
+    if not balanca.empty and "saldo_usd_milhoes" in balanca.columns:
+        frame = pd.DataFrame({"data": pd.to_datetime(balanca["data"], errors="coerce"),
+                              "valor": pd.to_numeric(balanca["saldo_usd_milhoes"], errors="coerce") / 1000}).dropna()
+        tiles.append(_series_tile("Balança comercial mês", frame, decimals=1, suffix=" bi",
+                                  delta_suffix=" bi", prefix="US$ "))
+    else:
+        tiles.append(_tile("Balança comercial mês", "—", "sem dado na base"))
+    for label, path, suffix in (("Inadimplência total", "data/credito/inadimplencia_total.csv", "%"),
+                                ("Juros às famílias", "data/credito/taxa_media_juros_pf.csv", "% a.a."),
+                                ("Crédito / PIB", "data/credito/credito_em_relacao_ao_pib.csv", "% do PIB")):
+        tiles.append(gated(term.SRC_CREDITO,
+                           _series_tile(label, term._series(root, path), decimals=1, suffix=suffix, up_is_bad=True),
+                           label))
+    groups.append(("Fiscal, crédito e externo", tiles))
+
+    html_parts = []
+    for group_label, group_tiles in groups:
+        html_parts.append(f'<div class="term-tile-group">{html.escape(group_label)}</div>')
+        html_parts.append('<section class="term-tiles">' + "".join(group_tiles) + "</section>")
+    return "".join(html_parts)
+
+
 def render_dashboard(data, *, render_agenda, approved=None):
     project_root = Path(__file__).parent
     root = project_root / 'data'
@@ -385,11 +581,10 @@ def render_dashboard(data, *, render_agenda, approved=None):
         '<div class="term-edition"><span><b>HOJE</b> · painel do gestor</span></div>',
         unsafe_allow_html=True,
     )
-    cards = term.kpi_cards(project_root, approved, comparisons)
-    if cards:
-        st.markdown(term.kpis_html(cards), unsafe_allow_html=True)
-    else:
-        st.info('Indicadores-chave indisponíveis nas bases aprovadas.')
+    # Grade fixa de quadradinhos: substitui os 6 KPIs instáveis (que trocavam
+    # de indicador quando uma fonte caía) e as duplicações Últimas mudanças /
+    # Mercados globais. Identidade fixa; ausência declarada no próprio tile.
+    st.markdown(_indicator_tiles(project_root, approved, data), unsafe_allow_html=True)
     _regime_strip(project_root, approved, data)
 
     curve_col, side_col = st.columns([1.6, 1], gap='medium')
@@ -399,14 +594,12 @@ def render_dashboard(data, *, render_agenda, approved=None):
         _focus_panel(project_root, approved)
         _spread_panel(project_root, approved)
 
-    changes_col, agenda_col, global_col = st.columns([1, 1, 1], gap='medium')
-    with changes_col:
-        _changes_panel(stories)
+    agenda_col, mundo_col = st.columns([1, 1], gap='medium')
     with agenda_col:
         with st.container(border=True):
-            st.markdown(_head('Agenda', 'próximos 30 dias · maior impacto'), unsafe_allow_html=True)
+            st.markdown(_head('Agenda', 'próximos eventos · ordem cronológica'), unsafe_allow_html=True)
             render_agenda()
-    with global_col:
+    with mundo_col:
         _global_panel(project_root, approved)
 
     _matrix_panel(data)

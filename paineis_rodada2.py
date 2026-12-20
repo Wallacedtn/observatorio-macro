@@ -187,8 +187,8 @@ def tesouro_kind(tipo: str) -> str:
     return "outro"
 
 
-def tesouro_carry_12m(kind: str, taxa_compra_pct, *, selic_focus_pct=None,
-                      ipca_focus_pct=None) -> float | None:
+def tesouro_carry_12m(kind: str, taxa_compra_pct, *, prazo_anos=None,
+                      selic_focus_pct=None, ipca_focus_pct=None) -> float | None:
     """Carry de 12 meses em cenário rotulado, em % (não é promessa).
 
     pós = Selic Focus (proxy de fim de ano); pré = taxa travada;
@@ -196,6 +196,9 @@ def tesouro_carry_12m(kind: str, taxa_compra_pct, *, selic_focus_pct=None,
     Focus comparável na base → None (ausência declarada).
     """
     taxa = _num(taxa_compra_pct)
+    prazo = _num(prazo_anos)
+    if prazo is not None and prazo < 1:
+        return None  # título vence antes de 12m: carry 12m seria ficção
     if kind == "pos":
         selic = _num(selic_focus_pct)
         if selic is None or taxa is None:

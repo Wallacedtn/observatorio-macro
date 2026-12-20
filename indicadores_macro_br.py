@@ -3268,7 +3268,7 @@ def montar_tabela_cdi() -> pd.DataFrame:
 
         # ---------- CDI em 12 meses ----------
         corte_12m = data_ult - relativedelta(years=1)
-        df_12m = df[df["data"] >= corte_12m]
+        df_12m = df[df["data"] > corte_12m]  # igual a cdi_accumulated_12m
         if not df_12m.empty:
             fator_12m = (1 + df_12m["valor"] / 100).prod()
             cdi_12m = (fator_12m - 1) * 100.0
@@ -3277,7 +3277,7 @@ def montar_tabela_cdi() -> pd.DataFrame:
 
         # ---------- CDI em 24 meses ----------
         corte_24m = data_ult - relativedelta(years=2)
-        df_24m = df[df["data"] >= corte_24m]
+        df_24m = df[df["data"] > corte_24m]
         if not df_24m.empty:
             fator_24m = (1 + df_24m["valor"] / 100).prod()
             cdi_24m = (fator_24m - 1) * 100.0
@@ -4516,8 +4516,8 @@ def render_bloco1_observatorio_mercado(df_focus, df_focus_top5, df_selic, df_cdi
     novo — sem duplicar gráfico/tabela.
     """
     del df_focus, df_focus_top5, df_selic, df_ptax, df_ibov_curto
-    render_section_intro("BRASIL · MERCADOS E CURVA", "Termômetro fora do ticker",
-                         "IPCA vs Focus, trabalho, fiscal, balança e pré-5a")
+    render_section_intro("BRASIL · MERCADOS E CURVA", "Termômetro Macro — Brasil",
+                         "IPCA vs Focus, trabalho, fiscal, balança e pré-5a · grade completa de indicadores na aba Hoje")
     render_bloco_termometro_macro_br()
 
     approved = term.approved_sources(_current_trust_report())
@@ -4610,7 +4610,7 @@ def render_bloco1_observatorio_mercado(df_focus, df_focus_top5, df_selic, df_cdi
     if df_cdi is not None and not df_cdi.empty:
         with st.expander("CDI — retorno acumulado (mês / ano / 12m / 24m)", expanded=False):
             st.dataframe(df_cdi, hide_index=True, width="stretch")
-            st.caption("Fonte: B3 via base aprovada do painel.")
+            st.caption("Fonte: BCB/SGS via base aprovada do painel; janela de 12m/24m exclui o dia do corte, igual ao CDI 12m do ticker.")
 
 
 
@@ -4975,7 +4975,7 @@ def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.Da
             latest = ipca_monthly["Data"].max()
             ipca_monthly = ipca_monthly[ipca_monthly["Data"] == latest].copy()
             ipca_monthly["periodo"] = ipca_monthly["DataReferencia"].dt.to_period("M")
-            start = pd.Timestamp.now().to_period("M") + 1
+            start = pd.Timestamp.now().to_period("M")  # mês corrente = próxima divulgação
             rows = []
             for offset in range(6):
                 period = start + offset
@@ -4993,7 +4993,7 @@ def render_bloco_expectativas_focus(df_focus: pd.DataFrame, df_focus_top5: pd.Da
                     f"<td class='num'>{fmt(item.get('Minimo'), 2, '%')}</td>"
                     f"<td class='num'>{fmt(item.get('Maximo'), 2, '%')}</td>"
                     f"<td class='num'>{fmt(item.get('numeroRespondentes'), 0)}</td></tr>")
-            render_section_intro("DISPERSÃO MENSAL", "IPCA Focus — próximos 6 meses",
+            render_section_intro("DISPERSÃO MENSAL", "IPCA Focus — mês corrente e próximos 5",
                                  f"boletim {latest:%d/%m/%Y} · baseCalculo=0")
             _term_table(["Mês", "Mediana", "Desvio", "Mínimo", "Máximo", "Respondentes"], rows)
 
@@ -5403,7 +5403,7 @@ def _agenda_ranked(days: int = 30) -> pd.DataFrame:
     return agenda.sort_values(["_score", "data_inicio"], ascending=[False, True]).reset_index(drop=True)
 
 
-def _agenda_anterior_consenso(event: str, event_date, overview: dict) -> tuple[str, str]:
+def _agenda_anterior_consenso(event: str, event_date, overview: dict, region: str = "") -> tuple[str, str]:
     """Anterior (último dado próprio) e consenso Focus quando aplicável.
 
     Sem consenso comparável = "—" declarado, nunca template genérico.
@@ -5411,15 +5411,21 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict) -> tuple[s
     divulgação). Selic: Focus fim de ano (não é consenso da reunião).
     PIB: Focus do ano (unidade diferente do t/t — rotulado).
     """
-    reference = agenda_reference(event, overview)
+    # Dado brasileiro (anterior/Focus) só em evento do Brasil: sem isso,
+    # "PIB (Eurostat)" exibia o PIB e o Focus do Brasil (defeito real).
+    region_norm = _normalizar_str(str(region or "")).strip().upper()
+    is_br = region_norm in {"BR", "BRASIL"} or (
+        not region_norm and any(t in _normalizar_str(event) for t in
+                                ("brasil", "ibge", "bcb", "copom", "focus", "ibc")))
+    reference = agenda_reference(event, overview) if is_br else None
     anterior = "—"
     normalized = _normalizar_str(event)
-    if "ibc-br" in normalized or "ibc br" in normalized:
+    if is_br and ("ibc-br" in normalized or "ibc br" in normalized):
         ibc = overview.get("ibc") or {}
         if ibc.get("mm_pct") is not None:
             anterior = (f"IBC-Br mensal (%): {term.fmt_br(ibc['mm_pct'], 2)} "
                         f"({ibc.get('referencia') or '—'})")
-    elif "pib" in normalized:
+    elif is_br and "pib" in normalized:
         pib = overview.get("pib") or {}
         if pib.get("pib_qoq") is not None:
             anterior = (f"PIB t/t (%): {term.fmt_br(pib['pib_qoq'], 1)} "
@@ -5433,11 +5439,11 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict) -> tuple[s
         event_ts = pd.Timestamp(event_date)
     except Exception:
         event_ts = pd.Timestamp.now()
-    if "copom" in text or ("selic" in text and "focus" not in text):
+    if is_br and ("copom" in text or ("selic" in text and "focus" not in text)):
         value = _focus_value("Selic", int(event_ts.year))
         if value is not None:
             consenso = f"Focus Selic fim de {event_ts.year}: {term.fmt_br(value, 2, '%')} (não é consenso da reunião)"
-    elif "ipca" in text and "ipca-15" not in text and "ipca15" not in text and "regional" not in text:
+    elif is_br and "ipca" in text and "ipca-15" not in text and "ipca15" not in text and "regional" not in text:
         monthly = _carregar_focus_mensais_raw()
         if monthly is not None and not monthly.empty:
             monthly = monthly.copy()
@@ -5455,7 +5461,7 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict) -> tuple[s
                 consenso = (f"Focus IPCA {target.strftime('%m/%Y')}: "
                             f"{term.fmt_br(item['Mediana'], 2, '%')} "
                             f"(boletim {pd.Timestamp(item['Data']):%d/%m/%Y})")
-    elif "pib" in text and "brasil" in _normalizar_str(event + " brasil"):
+    elif is_br and "pib" in text:
         value = _focus_value("PIB Total", int(event_ts.year))
         if value is not None:
             consenso = f"Focus PIB {event_ts.year}: {term.fmt_br(value, 2, '% no ano')} (não é o t/t do trimestre)"
@@ -5468,8 +5474,14 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict) -> tuple[s
 
 
 def render_compact_agenda() -> None:
-    """Agenda compacta da home: D-x, anterior e consenso quando calculável."""
+    """Agenda compacta da home: próximos eventos em ordem cronológica.
+
+    Score de impacto vira selo (impacto na linha), não ordem oculta — D-3, D-1,
+    D-10, D-8 lia como lista quebrada.
+    """
     agenda = _agenda_ranked(30)
+    if not agenda.empty:
+        agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False]).reset_index(drop=True)
     if agenda.empty:
         st.info("Agenda indisponível nos próximos 30 dias na base aprovada.")
         return
@@ -5479,7 +5491,7 @@ def render_compact_agenda() -> None:
         event = clean_agenda_event(row.get("evento", ""))
         dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
         d_label = "hoje" if dias == 0 else f"D-{dias}" if dias is not None and dias > 0 else "—"
-        anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview)
+        anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview, region=str(row.get("regiao") or ""))
         detail = " · ".join(part for part in [anterior if anterior != "—" else "",
                                               consenso if consenso != "—" else ""] if part)
         rows.append(
@@ -5493,20 +5505,23 @@ def render_compact_agenda() -> None:
 
 
 def render_full_agenda() -> None:
-    """Agenda única ordenada por score; 6 primeiros destacados, sem duplicar."""
+    """Agenda única em ordem cronológica; destaque = 6 maiores scores."""
     agenda = _agenda_ranked(30)
-    render_section_intro("AGENDA 30 DIAS", "Catalisadores por impacto × Brasil × proximidade",
+    render_section_intro("AGENDA 30 DIAS", "Catalisadores em ordem cronológica",
+                         "linhas destacadas = maior impacto × Brasil × proximidade · "
                          "anterior = último dado próprio · consenso só quando comparável")
     if agenda.empty:
         _absence_note("Agenda indisponível nos próximos 30 dias na base aprovada.")
         return
     overview = _overview_data()
+    top_scores = set(agenda.nlargest(6, "_score").index)
+    agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False])
     rows = []
-    for position, (_, row) in enumerate(agenda.iterrows()):
+    for position, (idx, row) in enumerate(agenda.iterrows()):
         event = clean_agenda_event(row.get("evento", ""))
         dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
         d_label = "hoje" if dias == 0 else f"D-{dias}" if dias is not None and dias > 0 else "—"
-        anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview)
+        anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview, region=str(row.get("regiao") or ""))
         lens = build_event_lens(event, region=str(row.get("regiao") or ""),
                                 context=str(row.get("por_que_importa") or ""))
         assets = " · ".join(lens["assets"])
@@ -5514,7 +5529,7 @@ def render_full_agenda() -> None:
         # onde há número (anterior/consenso), ele substitui o template
         if anterior != "—" or consenso != "—":
             why = "—"
-        highlight = ' class="row-ok"' if position < 6 else ""
+        highlight = ' class="row-ok"' if idx in top_scores else ""
         time = str(row.get("hora_local") or "").strip()
         rows.append(
             f"<tr{highlight}><td class='num'><strong>{html.escape(d_label)}</strong>"
@@ -5526,7 +5541,8 @@ def render_full_agenda() -> None:
             f"<td>{html.escape(why)}</td><td>{html.escape(assets)}</td></tr>"
         )
     _term_table(["Quando", "Evento", "Anterior", "Consenso Focus", "Por que importa", "Classes sensíveis"], rows)
-    st.caption(f"{len(agenda)} eventos em 30 dias; 6 primeiros destacados pelo score. "
+    st.caption(f"{len(agenda)} eventos em 30 dias, em ordem cronológica; "
+               "linhas destacadas são os 6 de maior score (impacto × Brasil × proximidade). "
                "Impacto é classificação editorial de priorização, não previsão de mercado.")
 
 
@@ -5551,7 +5567,8 @@ def render_data_quality(data: dict, view: str = "Saúde dos dados") -> dict | No
     headline = "Leituras suspensas · " if blocked else ""
     st.markdown(
         f'<div class="term-statusline {tone}"><strong>{headline}Auditoria das bases</strong>'
-        f'<span>{report["attention_count"]} fora da leitura · {report["error_count"]} erro(s) bloqueante(s)</span>'
+        f'<span>{report["attention_count"] + report["error_count"]} fora da leitura '
+        f'({report["attention_count"]} defasada(s) · {report["error_count"]} erro(s) bloqueante(s))</span>'
         f'<span>auditoria {html.escape(str(report["generated"]))} (Brasília) · validade 5 dias · '
         'base defasada sai da leitura automaticamente</span></div>',
         unsafe_allow_html=True,
@@ -5658,17 +5675,17 @@ def render_investment_impacts(digest: dict | None = None, compact: bool = False,
         a = asset.lower()
         keys = []
         if "pós" in a or "pos" in a:
-            keys = ["cdi 12m", "cdi", "selic"]
+            keys = ["cdi a.a.", "selic"]  # taxa corrente, não retorno passado
         elif "prefix" in a:
             keys = ["anbima 10a", "pré", "prefix"]
         elif "ipca" in a:
-            keys = ["ipca 12m", "ipca"]
+            return "— sem preço na base (taxas no Tesouro abaixo)"
         elif "bolsa" in a or "aç" in a:
             keys = ["ibovespa"]
         elif "dólar" in a or "dolar" in a or "exterior" in a:
             keys = ["ptax", "ust 10a", "vix"]
-        elif "fii" in a or "imobili" in a or "fundos" in a:
-            keys = ["anbima 10a"]
+        elif "fii" in a or "imobili" in a or "fundos" in a or "crédito" in a or "credito" in a:
+            return "— sem preço na base"
         for key in keys:
             for label, item in prices.items():
                 if key in label:
@@ -5764,21 +5781,27 @@ def render_tesouro_direto(data: dict | None = None) -> None:
                          if r is not None]
     frame = frame.copy()
     frame["prazo_anos"] = (frame["Data Vencimento"] - base_date).dt.days / 365.25
-    frame = frame[frame["prazo_anos"] > 0].sort_values(["Tipo Titulo", "prazo_anos"])
+    frame = frame[frame["prazo_anos"] > 0].copy()
+    _kind_order = {"pos": 0, "pre": 1, "ipca": 2, "igpm": 3}
+    frame["_kind"] = frame["Tipo Titulo"].map(lambda t: _kind_order.get(tesouro_kind(str(t)), 4))
+    frame["_especial"] = frame["Tipo Titulo"].astype(str).str.contains("Educa|RendA", case=False).astype(int)
+    frame = frame.sort_values(["_kind", "_especial", "prazo_anos"])
     rows = []
     for _, item in frame.iterrows():
         tipo = str(item["Tipo Titulo"])
         kind = tesouro_kind(tipo)
         taxa = item["Taxa Compra Manha"]
         prazo = float(item["prazo_anos"])
+        amortizante = any(t in tipo.casefold() for t in ("educa", "renda+"))
+        zero_cupom = not amortizante and "semestrais" not in tipo.casefold()
         spread = None
-        if kind == "pre" and pref_vertices:
+        if kind == "pre" and zero_cupom and pref_vertices:
             reference = interpolate_rate(pref_vertices, prazo)
             spread = (float(taxa) - reference) * 100 if reference is not None and pd.notna(taxa) else None
-        elif kind == "ipca" and real_vertices:
+        elif kind == "ipca" and zero_cupom and real_vertices:
             reference = interpolate_rate(real_vertices, prazo)
             spread = (float(taxa) - reference) * 100 if reference is not None and pd.notna(taxa) else None
-        carry = tesouro_carry_12m(kind, taxa, selic_focus_pct=selic_focus, ipca_focus_pct=ipca_focus)
+        carry = None if amortizante else tesouro_carry_12m(kind, taxa, prazo_anos=prazo, selic_focus_pct=selic_focus, ipca_focus_pct=ipca_focus)
         if kind == "ipca":
             breakeven = fisher_breakeven(selic_focus, taxa)  # IPCA p/ empatar o pós (Selic Focus)
         elif kind == "pre" and real_vertices:
@@ -5809,9 +5832,114 @@ def render_tesouro_direto(data: dict | None = None) -> None:
         f"Carry 12m em cenário: pós = Selic Focus fim de {target_year} {term.fmt_br(selic_focus, 2, '%')} + ágio; "
         f"pré = taxa travada; IPCA+ = (1+IPCA Focus {target_year} {term.fmt_br(ipca_focus, 2, '%')})(1+real)−1; "
         "IGP-M sem cenário Focus comparável = —. Breakeven: IPCA+ empata o pós (Selic Focus); "
-        "pré empata o IPCA+ da curva interpolada. Spread só dentro do prazo da curva ANBIMA (sem extrapolação). "
+        "pré empata o IPCA+ da curva interpolada. Spread só p/ zero-cupom dentro do prazo da curva ANBIMA (sem extrapolação); com cupons/amortização = —. "
+        "Carry só p/ vencimento ≥12m e título não amortizante (Educa+/Renda+ = —). "
         "Duration só p/ zero-cupom sem cupons; com cupons/amortização = — (fluxo não está na base). "
         "Taxas brutas, antes de IR/taxas de custódia; marcação a mercado pode gerar ganho/perda antes do vencimento.")
+
+
+def _return_12m(frame: pd.DataFrame):
+    """Retorno 12m de série diária/mensal data/valor; None sem cobertura."""
+    if frame is None or frame.empty or len(frame) < 2:
+        return None, None
+    last = frame.iloc[-1]
+    target = pd.Timestamp(last["data"]) - pd.DateOffset(months=12)
+    older = frame[frame["data"] <= target]
+    if older.empty or float(older.iloc[-1]["valor"]) == 0:
+        return None, None
+    return (float(last["valor"]) / float(older.iloc[-1]["valor"]) - 1) * 100, pd.Timestamp(last["data"])
+
+
+def render_returns_12m() -> None:
+    """Ranking de retornos 12m (restaurado: sumiu na rodada 2 sem registro).
+
+    Só séries existentes na base; Tesouro IPCA+ não tem série de preço na
+    base, então não entra como retorno inventado.
+    """
+    approved = term.approved_sources(_current_trust_report())
+    render_section_intro("RETORNOS", "Retornos acumulados em 12 meses",
+                         "observado · passado não é promessa de retorno futuro")
+    from paineis_rodada2 import cdi_accumulated_12m, real_rate_fisher
+    rows_data = []
+    accumulated = cdi_accumulated_12m(term._series(BASE_DIR, "data/curto_prazo/cdi_diario.csv")) \
+        if term.SRC_CDI in approved else None
+    if accumulated:
+        rows_data.append(("CDI (pós-fixado)", accumulated["valor"], "BCB/B3 · CDI diário acumulado"))
+    ibov, ibov_ref = _return_12m(term._series(BASE_DIR, "data/curto_prazo/ibovespa_ipea.csv")) \
+        if term.SRC_IBOV in approved else (None, None)
+    if ibov is not None:
+        rows_data.append(("Ibovespa (preço, sem dividendos)", ibov, f"IPEA · até {ibov_ref:%d/%m/%Y}"))
+    ptax, ptax_ref = _return_12m(term._series(BASE_DIR, "data/curto_prazo/ptax_venda.csv")) \
+        if term.SRC_PTAX in approved else (None, None)
+    if ptax is not None:
+        rows_data.append(("Dólar PTAX (variação da moeda)", ptax, f"BCB · até {ptax_ref:%d/%m/%Y}"))
+    ipca12 = term.ipca_12m_series(BASE_DIR) if term.SRC_IPCA in approved else pd.DataFrame()
+    ipca_value = float(ipca12.iloc[-1]["valor"]) if not ipca12.empty else None
+    if ipca_value is not None:
+        rows_data.append(("IPCA 12m (inflação, p/ comparar)", ipca_value, "IBGE"))
+    if accumulated and ipca_value is not None:
+        rows_data.append(("CDI real 12m (CDI × IPCA, Fisher)",
+                          real_rate_fisher(accumulated["valor"], ipca_value), "cálculo próprio"))
+    if not rows_data:
+        _absence_note("Séries de retorno fora da leitura aprovada nesta auditoria.")
+        return
+    rows_data.sort(key=lambda item: item[1], reverse=True)
+    rows = [f"<tr><td><strong>{html.escape(label)}</strong></td>"
+            f"<td class='num term-{term._tone(value)}'>{term.fmt_br(value, 2, '%', signed=True)}</td>"
+            f"<td>{html.escape(source)}</td></tr>" for label, value, source in rows_data]
+    _term_table(["Classe / referência", "Retorno 12m", "Fonte"], rows)
+    st.caption("Tesouro IPCA+/prefixado não entra: a base não tem série de preço dos títulos; "
+               "taxa e carry em cenário estão na tabela do Tesouro Direto acima.")
+
+
+def render_amount_simulator(data: dict) -> None:
+    """Simulador simples restaurado: quanto rende um valor em 12 meses.
+
+    Cenário rotulado com taxas atuais/Focus, antes de IR e taxas — não é
+    projeção nem recomendação. Era a sub-aba Simulador, cortada na rodada 2.
+    """
+    approved = term.approved_sources(_current_trust_report())
+    render_section_intro("SIMULADOR", "Quanto rende em 12 meses — cenário com taxas de hoje",
+                         "antes de IR/taxas · cenário, não promessa")
+    amount = st.number_input("Valor aplicado (R$)", min_value=0.0, value=100_000.0,
+                             step=10_000.0, format="%.2f", key="sim_amount")
+    from paineis_rodada2 import cdi_accumulated_12m
+    selic = (data.get("selic") or {}).get("valor")
+    ipca_focus = _focus_value("IPCA", pd.Timestamp.now().year + 1) if term.SRC_FOCUS in approved else None
+    curve = term.curve_data(BASE_DIR) if term.SRC_CURVAS in approved else None
+    vertices = {v["years"]: v for v in (curve or {}).get("vertices", [])}
+    scenarios = []
+    if selic is not None:
+        scenarios.append(("Pós-fixado a 100% do CDI ≈ Selic atual", float(selic),
+                          f"Selic {term.fmt_br(selic, 2, '% a.a.')} mantida por 12m (hipótese)"))
+    if 5 in vertices:
+        scenarios.append(("Prefixado 5a (curva ANBIMA)", float(vertices[5]["rate"]),
+                          "taxa travada se carregar; marcação a mercado oscila"))
+        if vertices[5].get("real") is not None and ipca_focus is not None:
+            real = float(vertices[5]["real"])
+            scenarios.append(("IPCA+ 5a (curva ANBIMA × Focus)",
+                              ((1 + ipca_focus / 100) * (1 + real / 100) - 1) * 100,
+                              f"real {term.fmt_br(real, 2, '%')} + IPCA Focus "
+                              f"{term.fmt_br(ipca_focus, 2, '%')} (expectativa)"))
+    accumulated = cdi_accumulated_12m(term._series(BASE_DIR, "data/curto_prazo/cdi_diario.csv")) \
+        if term.SRC_CDI in approved else None
+    if accumulated:
+        scenarios.append(("CDI dos últimos 12m (passado, p/ referência)", accumulated["valor"],
+                          "o que rendeu, não o que vai render"))
+    if not scenarios:
+        _absence_note("Taxas fora da leitura aprovada; simulador omitido.")
+        return
+    rows = []
+    for label, rate, basis in scenarios:
+        gain = amount * rate / 100
+        rows.append(f"<tr><td><strong>{html.escape(label)}</strong></td>"
+                    f"<td class='num'>{term.fmt_br(rate, 2, '%')}</td>"
+                    f"<td class='num'>R$ {term.fmt_br(gain, 2)}</td>"
+                    f"<td class='num'>R$ {term.fmt_br(amount + gain, 2)}</td>"
+                    f"<td>{html.escape(basis)}</td></tr>")
+    _term_table(["Cenário 12m", "Taxa", "Rendimento bruto", "Total bruto", "Base do cenário"], rows)
+    st.caption("Bruto, antes de IR regressivo, custódia e taxas. Compare com a equivalência "
+               "%CDI líquido abaixo para CDB × LCI/LCA.")
 
 
 def render_cdi_equivalence() -> None:
@@ -5845,6 +5973,8 @@ def build_client_summary(data: dict) -> str:
     favored = ", ".join(i["asset_class"] for i in allocation if i["stance"] == "favorece") or "—"
     caution = ", ".join(i["asset_class"] for i in allocation if i["stance"] == "pede cautela") or "—"
     agenda = _agenda_ranked(30)
+    if not agenda.empty:
+        agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False])
     next_event = "—"
     if not agenda.empty:
         row = agenda.iloc[0]
@@ -6001,7 +6131,9 @@ def main():
         if _summary_inputs_available(overview):
             render_investment_impacts(compact=False, data=overview)
             render_digest_risks(None, overview)
+            render_returns_12m()
             render_tesouro_direto(overview)
+            render_amount_simulator(overview)
             render_cdi_equivalence()
             render_full_agenda()
             render_client_summary(overview)

@@ -132,11 +132,11 @@ def _approved_payload(tmp_path):
 
 
 @pytest.mark.parametrize("page,markers", [
-    ("Hoje", ["Regime", "Breakeven (Fisher)", "Top5−consenso", "Notícias — últimos 7 dias"]),
-    ("Brasil", ["Termômetro fora do ticker", "Inclinação e forwards", "Focus × curva",
+    ("Hoje", ["Regime", "Breakeven 5a (Fisher)", "mais assertivas", "Notícias — últimos 7 dias", "Preços e juros", "Fiscal, crédito e externo"]),
+    ("Brasil", ["Termômetro Macro — Brasil", "Inclinação e forwards", "Focus × curva",
                 "DISPERSÃO MENSAL", "Primário estabilizador"]),
     ("Alocação", ["REGIME", "Preço de referência", "RISCOS MONITORADOS", "TESOURO DIRETO",
-                  "Equivalência %CDI", "Resumo copiável"]),
+                  "Equivalência %CDI", "Resumo copiável", "Retornos acumulados em 12 meses", "Quanto rende em 12 meses"]),
     ("Dados & Fontes", ["Auditoria das bases", "Cadência"]),
 ])
 def test_apptest_4_telas_auditoria_aprovada(tmp_path, page, markers):
