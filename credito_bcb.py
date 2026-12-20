@@ -178,9 +178,22 @@ def baixar_serie_credito(
         "dataFinal": fim.strftime("%d/%m/%Y"),
     }
 
-    resposta = requests.get(url, params=params, timeout=timeout)
-    resposta.raise_for_status()
-    payload = resposta.json()
+    # O SGS ocasionalmente devolve corpo vazio/HTML; uma nova tentativa
+    # resolve sem mascarar falha persistente (ex.: spread_total em 20/12/2026).
+    ultimo_erro: Exception | None = None
+    payload = None
+    for _tentativa in range(3):
+        try:
+            resposta = requests.get(url, params=params, timeout=timeout)
+            resposta.raise_for_status()
+            payload = resposta.json()
+            break
+        except Exception as erro:  # noqa: BLE001 - retry deliberado e limitado
+            ultimo_erro = erro
+    if payload is None:
+        raise RuntimeError(
+            f"SGS serie {codigo} falhou apos 3 tentativas: {ultimo_erro}"
+        )
     if not isinstance(payload, list):
         raise ValueError(f"Resposta inesperada do SGS para a série {codigo}.")
 

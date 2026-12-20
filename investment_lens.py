@@ -115,14 +115,20 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
     summary_parts = []
     if rates_restrictive:
         summary_parts.append("O carrego da renda fixa segue como âncora da leitura")
+    elif selic is not None:
+        summary_parts.append("O nível de juros reduz o domínio do carrego na leitura")
     else:
-        summary_parts.append("O nível de juros já não entrega o mesmo domínio tático")
+        summary_parts.append("A leitura dos juros aguarda uma referência válida")
     if activity_positive:
-        summary_parts.append("a atividade ainda evita uma interpretação recessiva")
+        summary_parts.append("a atividade avançou na última leitura mensal")
     elif ibc is not None:
-        summary_parts.append("a perda de força da atividade reduz o espaço para risco")
-    if fiscal_pressure or credit_pressure:
-        summary_parts.append("fiscal e crédito mantêm a seleção de risco no centro da decisão")
+        summary_parts.append("o recuo mensal da atividade exige confirmação nas próximas divulgações")
+    if fiscal_pressure and credit_pressure:
+        summary_parts.append("fiscal e crédito exigem seleção de risco")
+    elif fiscal_pressure:
+        summary_parts.append("a pressão fiscal exige atenção aos juros longos")
+    elif credit_pressure:
+        summary_parts.append("as condições de crédito exigem atenção à capacidade de pagamento")
     summary = "; ".join(summary_parts) + "."
 
     if rates_restrictive:
@@ -225,3 +231,130 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
         "playbook": playbook,
     }
 
+
+
+def build_scenario_narratives(data: dict) -> list[dict[str, str]]:
+    """Distingue observação e interpretação sem extrapolar um dado mensal."""
+    ibc = _number(data.get("ibc", {}).get("mm_pct"))
+    unemployment = _number(data.get("pnad", {}).get("nivel"))
+    credit = data.get("credito", {})
+    rate = _number(credit.get("juros_total", {}).get("valor"))
+    delinquency = _number(credit.get("inadimplencia_total", {}).get("valor"))
+    debt = _number(data.get("divida", {}).get("nivel"))
+    change = _number(data.get("divida", {}).get("d12_pp"))
+    if ibc is None:
+        activity = "A atividade aguarda uma referência válida; não há base para classificar sua direção."
+    else:
+        direction = "avançou" if ibc > 0 else "recuou" if ibc < 0 else "ficou estável"
+        activity = f"O IBC-Br {direction} na comparação mensal ({_format_br(ibc, 2, '%')}). "
+        if unemployment is not None:
+            activity += f"A taxa de desemprego é de {_format_br(unemployment, 1, '%')}. "
+        activity += "Um mês isolado não define a tendência; compare com o trimestre e os demais setores."
+    if rate is None or delinquency is None:
+        credit_text = "A leitura do crédito aguarda dados válidos de juros e inadimplência."
+    else:
+        credit_text = f"Juros médios de {_format_br(rate, 1, '% a.a.')} e inadimplência de {_format_br(delinquency, 1, '%')}. "
+        credit_text += ("O custo de financiamento e os atrasos exigem atenção à capacidade de pagamento."
+                        if rate >= 25 or delinquency >= 4 else
+                        "Acompanhar a evolução conjunta do custo, das concessões e dos atrasos antes de concluir sobre a demanda.")
+    if debt is None or change is None:
+        fiscal = "A leitura fiscal aguarda dados válidos de dívida e de sua variação em 12 meses."
+    else:
+        fiscal = f"A dívida bruta está em {_format_br(debt, 1, '% do PIB')}, com variação de {_format_br(change, 1, ' p.p.')} em 12 meses. "
+        fiscal += ("A alta da relação dívida/PIB exige atenção ao prêmio dos juros longos." if change > 0 else
+                   "A queda da relação dívida/PIB é um sinal a acompanhar; não elimina os riscos fiscais." if change < 0 else
+                   "A relação dívida/PIB ficou estável; a sustentabilidade depende também de juros, crescimento e resultado primário.")
+    return [{"title":"Ciclo doméstico", "text":activity}, {"title":"Condições financeiras", "text":credit_text}, {"title":"Risco fiscal", "text":fiscal}]
+
+
+def build_allocation_view(data: dict) -> list[dict]:
+    selic = data.get("selic", {})
+    selic_value = _number(selic.get("valor"))
+    ipca = _number(data.get("ipca", {}).get("acum_12m"))
+    ibc = _number(data.get("ibc", {}).get("mm_pct"))
+    divida = _number(data.get("divida", {}).get("d12_pp"))
+    credit = data.get("credito", {})
+    inad = _number(credit.get("inadimplencia_total", {}).get("valor"))
+    juros = _number(credit.get("juros_total", {}).get("valor"))
+
+    rates_restrictive = selic_value is not None and float(selic_value) >= 10
+    inflation_pressure = ipca is not None and float(ipca) > 4.5
+    fiscal_pressure = divida is not None and float(divida) > 0
+    activity_positive = ibc is not None and float(ibc) > 0
+    credit_pressure = (
+        (inad is not None and float(inad) >= 4)
+        or (juros is not None and float(juros) >= 25)
+    )
+    selic_text = _format_br(selic_value, 2, "%")
+    ipca_text = _format_br(ipca, 1, "%")
+    ibc_text = _format_br(ibc, 2, "%")
+    debt_text = _format_br(divida, 1, " p.p.")
+    inad_text = _format_br(inad, 1, "%")
+    juros_text = _format_br(juros, 1, "% a.a.")
+    global_readout = build_global_market_readout(data)
+
+    return [
+        {
+            "asset_class": "Pós-fixados",
+            "stance": "favorece" if rates_restrictive else "neutro",
+            "rationale": ("Juros elevados sustentam a remuneração corrente dos pós-fixados." if rates_restrictive else "O retorno dos pós-fixados acompanha a taxa básica; a leitura depende da trajetória dos juros."),
+            "horizon": "próximos meses",
+            "confidence": "alta" if rates_restrictive else "média",
+            "evidence": f"Selic {selic_text} · IPCA 12m {ipca_text}",
+            "watch": "Perde força se os cortes de juros acelerarem sem nova pressão inflacionária.",
+        },
+        {
+            "asset_class": "Prefixados",
+            "stance": "pede cautela" if inflation_pressure or fiscal_pressure else "neutro",
+            "rationale": ("A pressão fiscal exige prêmio e atenção à sensibilidade dos títulos longos." if fiscal_pressure else "A inflação exige atenção ao prêmio e à trajetória esperada dos juros." if inflation_pressure else "Comparar a taxa contratada com a trajetória esperada dos juros e o prazo de investimento."),
+            "horizon": "próximos meses",
+            "confidence": "média",
+            "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
+            "watch": "Melhora com desinflação persistente e estabilização do prêmio fiscal.",
+        },
+        {
+            "asset_class": "Tesouro IPCA+",
+            "stance": "neutro",
+            "rationale": "A proteção inflacionária continua relevante, mas prazos longos carregam volatilidade quando o prêmio fiscal aumenta.",
+            "horizon": "estrutural",
+            "confidence": "média",
+            "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
+            "watch": "Prazos longos ganham atratividade quando a taxa real compensa a volatilidade fiscal.",
+        },
+        {
+            "asset_class": "Crédito privado",
+            "stance": "pede cautela" if credit_pressure else "neutro",
+            "rationale": "Spreads precisam compensar juros ao tomador e inadimplência; seleção de emissores permanece central.",
+            "horizon": "próximos meses",
+            "confidence": "média",
+            "evidence": f"Juros ao tomador {juros_text} · inadimplência {inad_text}",
+            "watch": "Melhora com estabilização da inadimplência e prêmio adequado por emissor.",
+        },
+        {
+            "asset_class": "Bolsa brasileira",
+            "stance": "pede cautela" if ibc is not None and ibc < 0 else "neutro",
+            "rationale": ("O avanço mensal da atividade ajuda a leitura de receitas; juros e crédito ainda exigem seleção setorial." if activity_positive else "A atividade aguarda uma referência válida." if ibc is None else "A atividade ficou estável na comparação mensal; acompanhe os demais setores." if ibc == 0 else "O recuo mensal da atividade pede atenção às receitas e margens. Um mês isolado não caracteriza uma tendência."),
+            "horizon": "próximos meses",
+            "confidence": "média",
+            "evidence": f"IBC-Br {ibc_text} m/m · Selic {selic_text}",
+            "watch": "Ganha força com queda do custo de capital sem perda relevante de atividade.",
+        },
+        {
+            "asset_class": "Fundos imobiliários",
+            "stance": "pede cautela" if rates_restrictive else "neutro",
+            "rationale": ("Juros altos elevam a taxa de desconto; renda, contratos e qualidade dos imóveis exigem atenção." if rates_restrictive else "Renda recorrente, vacância, contratos e endividamento orientam a análise dos fundos."),
+            "horizon": "próximos meses",
+            "confidence": "média",
+            "evidence": f"Selic {selic_text} · juros ao tomador {juros_text}",
+            "watch": "Melhora com fechamento da curva e preservação da renda e ocupação dos imóveis.",
+        },
+        {
+            "asset_class": "Dólar e exterior",
+            "stance": "neutro",
+            "rationale": "A diversificação externa reduz a concentração doméstica, mas o câmbio permanece sensível ao diferencial de juros e ao fiscal.",
+            "horizon": "estrutural",
+            "confidence": "média",
+            "evidence": global_readout["evidence"],
+            "watch": global_readout["watch"],
+        },
+    ]

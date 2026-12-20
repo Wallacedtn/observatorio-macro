@@ -1345,8 +1345,6 @@ def atualizar_agenda_releases_csv(
 
         df = df.sort_values(["data", "regiao", "evento"], ascending=[True, True, True]).reset_index(drop=True)
 
-    df.to_csv(out_csv, index=False, encoding="utf-8")
-
     # Status simples (para auditoria / health-check)
     now = datetime.now()
     try:
@@ -1358,6 +1356,20 @@ def atualizar_agenda_releases_csv(
         eventos_prox_60d = 0
 
     ok = bool((not df.empty) and (eventos_prox_60d >= 5))
+    if not ok:
+        # Coleta vazia/insuficiente nunca sobrescreve a última agenda boa
+        # (nem o status dela): em 2026-12-20 uma coleta sem rede apagou o
+        # CSV válido e a auditoria passou a acusar arquivo inválido.
+        # O chamador registra o erro; a auditoria julga a agenda preservada
+        # pela cobertura e pela idade do status, sem fingir dado novo.
+        raise RuntimeError(
+            "Agenda: coleta vazia ou insuficiente "
+            f"(eventos={int(len(df))}, próximos 60d={eventos_prox_60d}, fontes={fontes}); "
+            "agenda anterior preservada."
+        )
+
+    df.to_csv(out_csv, index=False, encoding="utf-8")
+
     status = AgendaStatus(
         ok=ok,
         gerado_em=now.isoformat(timespec="seconds"),

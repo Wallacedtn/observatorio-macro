@@ -1,0 +1,14 @@
+{
+  "event_date": "2026-09-10",
+  "verified_at": "2026-09-09",
+  "valid_until": "2026-09-10T12:00:00Z",
+  "current": 2.25,
+  "expected": 2.50,
+  "measure": "Taxa de depósitos do BCE",
+  "current_source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html",
+  "expectation_source": "https://www.marketscreener.com/news/ecb-to-raise-rates-a-second-time-in-september-but-then-done-say-economists-reuters-poll-ce7858d3d18aff26",
+  "expectation_label": "Pesquisa Reuters de 03/09/2026, reproduzida pelo MarketScreener: 65 economistas",
+  "expected_case": "Uma alta de 0,25 p.p. confirma a pesquisa. A reação pode depender mais do comunicado e das projeções do que da taxa anunciada.",
+  "above_case": "Uma taxa acima de 2,50% surpreenderia pelo aperto maior: pode elevar juros europeus e apoiar o euro, pressionando ativos sensíveis ao custo de capital.",
+  "below_case": "Manutenção em 2,25% ou decisão abaixo de 2,50% surpreenderia pelo aperto menor: pode aliviar juros europeus e enfraquecer o euro. Sinais de fraqueza econômica podem limitar o benefício para bolsas."
+}

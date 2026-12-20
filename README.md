@@ -61,6 +61,12 @@ A leitura diária, o panorama semanal, a matriz de investimentos e o monitor de 
 
 A curadoria consulta fontes primárias brasileiras — IBGE, Banco Central do Brasil e Agência Brasil — e fontes institucionais internacionais como Federal Reserve, BCE, FMI, BIS, OCDE e Banco Mundial. A seleção equilibra tema e origem para evitar que uma única agência domine a abertura. O arquivo `data/noticias/status_fontes.json` registra quantos itens e fontes participaram de cada atualização.
 
+### Validade da leitura publicada
+
+O site reavalia a idade da auditoria a cada navegação. Após cinco dias sem uma auditoria válida, ou quando o relatório contém erros bloqueantes, as leituras atuais ficam suspensas; a área Dados & Fontes continua disponível para mostrar a situação. Datas ausentes, inválidas ou mais de três horas no futuro também impedem o uso do relatório.
+
+As telas detalhadas e a síntese compartilham as janelas de recência de cada frequência. A síntese retira séries vencidas e fica suspensa quando faltam os indicadores essenciais. Renovar apenas a data do relatório não torna uma série antiga utilizável. A recuperação exige atualizar as bases pelo processo existente e executar a validação; o site não consulta fontes externas nem reescreve o relatório durante a navegação.
+
 ### Política de custo zero
 
 O funcionamento publicado não usa API de IA, não exige cartão, créditos ou segredos e não gera cobrança por modelo. O módulo experimental `editorial_ai.py` permanece desligado e fora das rotinas agendadas, para uma eventual avaliação futura.

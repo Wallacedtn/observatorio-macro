@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
+from data_freshness import audit_freshness, freshness_state, SOURCE_CADENCES
 
 
 _SOURCE_PROFILES: dict[str, dict[str, str]] = {
@@ -11,9 +12,9 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "PTAX": {"institution": "Banco Central do Brasil", "cadence": "Diária, em dias úteis", "purpose": "Referência oficial do câmbio e das condições externas.", "used_in": "Brasil · Investimentos"},
     "Ibovespa": {"institution": "B3 / IpeaData", "cadence": "Diária, em dias úteis", "purpose": "Termômetro agregado do mercado acionário brasileiro.", "used_in": "Hoje · Investimentos"},
     "Curvas ANBIMA": {"institution": "ANBIMA", "cadence": "Diária, em dias úteis", "purpose": "Estrutura a termo usada na leitura de juros reais e nominais.", "used_in": "Brasil · Investimentos"},
-    "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Federal Reserve (FRED)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Brasil · Investimentos"},
+    "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Yahoo Finance (^TNX)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Brasil · Investimentos"},
     "Tesouro Direto": {"institution": "Tesouro Nacional", "cadence": "Diária, em dias úteis", "purpose": "Taxas e preços dos títulos públicos disponíveis ao investidor.", "used_in": "Investimentos"},
-    "Mercados globais": {"institution": "FRED / Stooq", "cadence": "Diária, em dias úteis", "purpose": "Juros americanos, volatilidade, commodities e ativos globais.", "used_in": "Hoje · Investimentos"},
+    "Mercados globais": {"institution": "Yahoo Finance / FRED", "cadence": "Diária, em dias úteis", "purpose": "Juros americanos, volatilidade, commodities e ativos globais.", "used_in": "Hoje · Investimentos"},
     "Focus": {"institution": "Banco Central do Brasil", "cadence": "Semanal", "purpose": "Expectativas do mercado para inflação, juros, câmbio e atividade.", "used_in": "Brasil · Radar"},
     "IPCA": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Inflação oficial e principal referência do poder de compra.", "used_in": "Hoje · Brasil · Investimentos"},
     "IBC-Br": {"institution": "Banco Central do Brasil", "cadence": "Mensal", "purpose": "Sinal antecedente da direção da atividade econômica.", "used_in": "Hoje · Brasil"},
@@ -59,18 +60,34 @@ def _state_label(state: str) -> str:
     }.get(state, "Em verificação")
 
 
-def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
+def build_data_trust_report(payload: dict[str, Any] | None, *, now=None) -> dict[str, Any]:
     """Transforma o relatório técnico de auditoria em uma camada pública de confiança."""
 
-    payload = payload or {}
-    raw_sources = list(payload.get("fontes") or [])
+    payload = payload if isinstance(payload, dict) else {}
+    audit_current, audit_message = audit_freshness(payload.get("gerado_em"), now=now)
+    raw_sources = payload.get("fontes") or []
+    if not isinstance(raw_sources, list):
+        raw_sources = []
     items: list[dict[str, Any]] = []
     for raw in raw_sources:
+        if not isinstance(raw, dict):
+            continue
         name = str(raw.get("nome") or "Fonte sem nome").strip()
         state = str(raw.get("estado") or "atencao").strip().casefold()
         profile = _SOURCE_PROFILES.get(name, _DEFAULT_PROFILE)
         reference = raw.get("referencia") or raw.get("auditada_em")
+        message = str(raw.get("mensagem") or "Situação não detalhada.")
+        cadence = SOURCE_CADENCES.get(name)
+        freshness, freshness_message = freshness_state(reference, cadence, now=now) if cadence else ("indisponivel", "Cadência não cadastrada")
+        if state not in {"ok", "atencao", "erro"}:
+            state = "atencao"
+            message = "Estado de auditoria desconhecido"
+        if state != "erro" and not audit_current:
+            state, message = "atencao", audit_message
+        elif state == "ok" and freshness in {"defasado", "indisponivel"}:
+            state, message = "atencao", freshness_message
         action = (
+            "Atualizar as bases e renovar a auditoria." if not audit_current else
             "Volta automaticamente após uma referência válida."
             if state == "atencao"
             else "Precisa ser corrigida antes da publicação."
@@ -83,7 +100,7 @@ def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
                 "state": state,
                 "state_label": _state_label(state),
                 "reference": _date_label(reference),
-                "message": str(raw.get("mensagem") or "Situação não detalhada."),
+                "message": message,
                 "institution": profile["institution"],
                 "cadence": profile["cadence"],
                 "purpose": profile["purpose"],
@@ -96,9 +113,14 @@ def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
     total = len(items)
     coverage = round((counts["ok"] / total) * 100) if total else 0
     if total == 0:
+        audit_current, audit_message = False, "Auditoria sem bases verificadas"
         tone = "neutral"
         title = "A auditoria ainda não possui bases registradas"
         summary = "Nenhuma leitura deve ser sustentada até a próxima verificação válida."
+    elif not audit_current:
+        tone = "warning"
+        title = "Leituras suspensas: auditoria precisa de atualização"
+        summary = audit_message + ". A aprovação anterior não confirma a situação atual das bases."
     elif counts["erro"]:
         tone = "negative"
         title = "A publicação exige correção antes de novas conclusões"
@@ -124,6 +146,8 @@ def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
         grouped.append({"name": "Outras fontes", "items": remaining})
 
     return {
+        "audit_current": audit_current and total > 0,
+        "audit_message": audit_message,
         "tone": tone,
         "title": title,
         "summary": summary,
@@ -138,10 +162,10 @@ def build_data_trust_report(payload: dict[str, Any] | None) -> dict[str, Any]:
         "items": items,
     }
 
-def build_compact_quality_summary(payload: dict[str, Any] | None) -> dict[str, Any]:
+def build_compact_quality_summary(payload: dict[str, Any] | None, *, now=None) -> dict[str, Any]:
     """Resume a mesma auditoria usada pela Central de Confiança."""
 
-    report = build_data_trust_report(payload)
+    report = build_data_trust_report(payload, now=now)
     total = int(report["total"])
     ok_count = int(report["ok_count"])
     attention_count = int(report["attention_count"])
@@ -153,6 +177,9 @@ def build_compact_quality_summary(payload: dict[str, Any] | None) -> dict[str, A
             "label": "Auditoria consolidada aguardando atualização",
             "detail": "nenhuma base auditada",
         }
+
+    if not report["audit_current"]:
+        return {"tone": "attention", "label": "Leituras suspensas: auditoria precisa de atualização", "detail": report["audit_message"]}
 
     if error_count:
         return {

@@ -236,8 +236,8 @@ def main() -> None:
     except Exception as e:
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
 
-    # 16a) Diferencial nominal de juros 10Y (derivado de ANBIMA + FRED)
-    # Deve rodar depois de Mercados Globais, que consolida o DGS10/FRED.
+    # 16a) Diferencial nominal de juros 10Y (derivado de ANBIMA + Treasury 10y)
+    # Deve rodar depois de Mercados Globais, que consolida o ^TNX/Yahoo.
     try:
         print("[16a] Recalculando diferencial de juros 10Y Brasil-EUA...")
         df_spread = atualizar_spread_10y()

@@ -85,3 +85,51 @@ def test_overlay_historico_preserva_colunas_e_prioriza_dado_novo():
     assert result.loc[pd.Timestamp("2026-07-10"), "ust_10y"] == 4.56
     assert result.loc[pd.Timestamp("2026-07-10"), "campo_local"] == 2.0
     assert result.loc[pd.Timestamp("2026-07-11"), "ust_10y"] == 4.54
+
+
+class _RespYahoo:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def json(self):
+        return self._payload
+
+
+def test_yahoo_history_parseia_fechamentos_e_ignora_nulos(monkeypatch):
+    import mercados_globais as mg
+
+    payload = {
+        "chart": {
+            "result": [
+                {
+                    "meta": {"exchangeTimezoneName": "America/New_York"},
+                    "timestamp": [1783728000, 1783814400, 1783900800],
+                    "indicators": {"quote": [{"close": [100.0, None, 102.5]}]},
+                }
+            ]
+        }
+    }
+    monkeypatch.setattr(mg, "ALLOW_NETWORK", True)
+    monkeypatch.setattr(mg, "_get_with_retry", lambda *a, **k: _RespYahoo(payload))
+
+    df = mg._yahoo_history("^GSPC", range_="5d")
+
+    assert list(df["valor"]) == [100.0, 102.5]
+    ref, last, prev = mg._last_two_from_history(df)
+    assert (last, prev) == (102.5, 100.0)
+    assert ref == df["data"].iloc[-1]
+
+
+def test_yahoo_history_falha_retorna_vazio_sem_levantar(monkeypatch):
+    import mercados_globais as mg
+
+    monkeypatch.setattr(mg, "ALLOW_NETWORK", True)
+
+    def _boom(*a, **k):
+        raise TimeoutError("sem rede")
+
+    monkeypatch.setattr(mg, "_get_with_retry", _boom)
+    df = mg._yahoo_history("^TNX")
+    assert df.empty
+    assert list(df.columns) == ["data", "valor"]
+    assert mg._yahoo_quote("^TNX") is None

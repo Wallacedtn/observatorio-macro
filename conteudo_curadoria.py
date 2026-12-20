@@ -278,48 +278,30 @@ def prepare_editorial_news(
     out = out.drop_duplicates(subset=["_title_key"], keep="first")
     links_validos = out["link"].str.lower().str.startswith(("http://", "https://"))
     out = out[links_validos].copy()
+    out = out.drop_duplicates(subset=["link"], keep="first")
     return out[columns].reset_index(drop=True)
 
 
 def select_editorial_highlights(news: pd.DataFrame, limit: int = 3) -> pd.DataFrame:
-    if news is None or news.empty:
+    if news is None or news.empty or limit <= 0:
         return pd.DataFrame(columns=[] if news is None else news.columns)
-    ordered = news.sort_values(["score", "data"], ascending=[False, False])
-    chosen: list[int] = []
-    sources: set[str] = set()
-    theme_order = [str(value) for value in ordered["tema"].dropna().drop_duplicates().tolist()]
-
-    # Mantém variedade temática e, dentro de cada tema, prefere uma fonte que
-    # ainda não apareceu. Assim uma única agência não domina toda a abertura.
-    for theme in theme_order:
-        candidates = ordered[ordered["tema"].astype(str).eq(theme)]
-        picked = None
-        for idx, row in candidates.iterrows():
+    ordered = news.sort_values(["score", "data"], ascending=[False, False]).reset_index(drop=True)
+    # A entrada já passou pelos critérios de recência e relevância.
+    chosen = []
+    sources, themes = set(), set()
+    remaining = list(ordered.index)
+    while remaining and len(chosen) < limit:
+        def diversity(idx):
+            row = ordered.loc[idx]
             source = _normalizar(row.get("fonte", ""))
-            if source and source not in sources:
-                picked = idx
-                break
-        if picked is None and not candidates.empty:
-            picked = candidates.index[0]
-        if picked is not None:
-            chosen.append(picked)
-            sources.add(_normalizar(ordered.loc[picked].get("fonte", "")))
-        if len(chosen) >= limit:
-            break
-
-    if len(chosen) < limit:
-        for idx, row in ordered.iterrows():
-            if idx in chosen:
-                continue
-            source = _normalizar(row.get("fonte", ""))
-            if source and source not in sources:
-                chosen.append(idx)
-                sources.add(source)
-            if len(chosen) >= limit:
-                break
-    if len(chosen) < limit:
-        remaining = [idx for idx in ordered.index if idx not in chosen]
-        chosen.extend(remaining[: limit - len(chosen)])
+            theme = str(row.get("tema", ""))
+            return (bool(source and source not in sources), theme not in themes)
+        # Empates mantêm a ordenação por relevância e recência.
+        picked = max(remaining, key=diversity)
+        chosen.append(picked)
+        remaining.remove(picked)
+        sources.add(_normalizar(ordered.loc[picked].get("fonte", "")))
+        themes.add(str(ordered.loc[picked].get("tema", "")))
     return ordered.loc[chosen].reset_index(drop=True)
 
 

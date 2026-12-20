@@ -31,7 +31,7 @@ def _payload() -> dict:
 
 
 def test_report_uses_audited_sources_as_the_source_of_truth() -> None:
-    report = build_data_trust_report(_payload())
+    report = build_data_trust_report(_payload(), now="2026-08-01")
 
     assert report["total"] == 3
     assert report["ok_count"] == 2
@@ -43,18 +43,18 @@ def test_report_uses_audited_sources_as_the_source_of_truth() -> None:
 
 
 def test_attention_source_explains_impact_and_recovery() -> None:
-    report = build_data_trust_report(_payload())
+    report = build_data_trust_report(_payload(), now="2026-08-01")
     item = report["attention_items"][0]
 
     assert item["name"] == "Diferencial de juros BR–EUA"
-    assert item["institution"] == "ANBIMA / Federal Reserve (FRED)"
+    assert item["institution"] == "ANBIMA / Yahoo Finance (^TNX)"
     assert item["cadence"] == "Diária, em dias úteis"
     assert "Brasil" in item["used_in"]
     assert "automaticamente" in item["action"]
 
 
 def test_groups_catalog_sources_by_use_case() -> None:
-    report = build_data_trust_report(_payload())
+    report = build_data_trust_report(_payload(), now="2026-08-01")
     groups = {group["name"]: [item["name"] for item in group["items"]] for group in report["groups"]}
 
     assert groups["Mercados e juros"] == ["Selic", "Diferencial de juros BR–EUA"]
@@ -84,8 +84,9 @@ def test_compact_summary_uses_the_consolidated_audit_counts() -> None:
     payload = _payload()
     for source in payload["fontes"]:
         source["estado"] = "ok"
+        source["referencia"] = "2026-07-31"
 
-    summary = build_compact_quality_summary(payload)
+    summary = build_compact_quality_summary(payload, now="2026-08-01")
 
     assert summary["tone"] == "ok"
     assert summary["label"] == "Todas as bases auditadas estão aptas"
@@ -93,7 +94,7 @@ def test_compact_summary_uses_the_consolidated_audit_counts() -> None:
 
 
 def test_compact_summary_reports_suspended_sources_without_recounting_indicators() -> None:
-    summary = build_compact_quality_summary(_payload())
+    summary = build_compact_quality_summary(_payload(), now="2026-08-01")
 
     assert summary["tone"] == "attention"
     assert summary["detail"] == "2 aptas · 1 suspensa"

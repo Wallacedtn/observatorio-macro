@@ -218,3 +218,9 @@ def test_dolar_prevalece_sobre_juros_em_manchete_de_mercado():
 def test_tax_is_fiscal_without_matching_taxi():
     assert classify_news("Corporate tax rises") == "Fiscal e política econômica"
     assert classify_news("Taxi fares rise") is None
+
+def test_highlights_include_second_source_even_with_same_theme():
+    news = pd.DataFrame({'data':pd.to_datetime(['2026-07-13']*3), 'tema':['Inflação e juros','Atividade e crédito','Inflação e juros'], 'score':[20,19,18], 'fonte':['A','A','B']},index=[0,0,0])
+    result=select_editorial_highlights(news,limit=2)
+    assert list(result.fonte)==['A','B']
+    assert select_editorial_highlights(news,limit=0).empty

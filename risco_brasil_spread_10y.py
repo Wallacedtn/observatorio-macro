@@ -3,7 +3,8 @@
 O indicador e derivado exclusivamente de bases ja atualizadas pelo projeto:
 
 * curva prefixada zero-cupom da ANBIMA para o Brasil;
-* Treasury de 10 anos (DGS10/FRED) consolidado em mercados_globais.csv.
+* Treasury de 10 anos (^TNX/Yahoo Finance; antes DGS10/FRED) consolidado
+  em mercados_globais.csv.
 
 Ele nao e uma medida de risco-pais como EMBI+ ou CDS.
 """
@@ -61,7 +62,7 @@ def carregar_serie_10y_brasil_historica(
 def carregar_serie_10y_eua_historica(
     caminho: Path | str = MERCADOS_GLOBAIS,
 ) -> pd.DataFrame:
-    """Le o DGS10/FRED ja consolidado pelo pipeline de mercados globais."""
+    """Le o Treasury 10 anos ja consolidado pelo pipeline de mercados globais."""
 
     path = Path(caminho)
     if not path.exists():
@@ -95,7 +96,7 @@ def atualizar_spread_10y(
     eua = carregar_serie_10y_eua_historica(mercados_path)
     frame = pd.merge(brasil, eua, on="data", how="inner").dropna()
     if frame.empty:
-        raise RuntimeError("[diferencial 10Y] Nao ha datas em comum entre ANBIMA e FRED.")
+        raise RuntimeError("[diferencial 10Y] Nao ha datas em comum entre ANBIMA e Treasury 10 anos.")
 
     frame["spread_pb"] = (frame["br_10y"] - frame["us10y"]) * 100.0
     frame = frame.sort_values("data").drop_duplicates(subset=["data"], keep="last")

@@ -8,25 +8,25 @@ import pandas as pd
 
 _THEME_LENSES = {
     "Inflação e juros": {
-        "headline": "Juros e inflação comandam a leitura",
+        "headline": "Juros e inflação em foco",
         "assets": ["Prefixados", "Tesouro IPCA+", "Fundos imobiliários", "Bolsa brasileira"],
         "channel": "Expectativas de inflação alteram juros reais, duration, crédito e taxa de desconto.",
         "watch": "Núcleos e serviços, expectativas, curva de juros e comunicação dos bancos centrais.",
     },
     "Atividade e crédito": {
-        "headline": "Atividade e crédito testam a resiliência do ciclo",
+        "headline": "Atividade e crédito em foco",
         "assets": ["Bolsa brasileira", "Crédito privado", "Fundos imobiliários"],
         "channel": "Emprego, renda e crédito chegam ao consumo, aos lucros e à capacidade de pagamento.",
         "watch": "Renda real, inadimplência, concessões de crédito e revisões para atividade e lucros.",
     },
     "Fiscal e política econômica": {
-        "headline": "O prêmio fiscal volta ao centro das decisões",
+        "headline": "Fiscal e política econômica em foco",
         "assets": ["Prefixados", "Tesouro IPCA+", "Dólar e exterior", "Bolsa brasileira"],
         "channel": "Dívida e execução fiscal afetam a curva longa, o câmbio e o custo de capital.",
         "watch": "Metas fiscais, resultado primário, projeções de dívida e reação da curva longa.",
     },
     "Mercados e cenário global": {
-        "headline": "O ambiente global redefine o prêmio dos ativos",
+        "headline": "Mercados e cenário global em foco",
         "assets": ["Dólar e exterior", "Bolsa brasileira", "Crédito privado"],
         "channel": "Juros globais, commodities e aversão a risco alteram fluxos, câmbio e liquidez.",
         "watch": "Treasuries, dólar, petróleo, volatilidade e direção dos fluxos para emergentes.",
@@ -34,7 +34,7 @@ _THEME_LENSES = {
 }
 
 _DEFAULT_LENS = {
-    "headline": "Novos sinais testam o cenário-base",
+    "headline": "Sinais para acompanhar o cenário",
     "assets": ["Pós-fixados", "Prefixados", "Bolsa brasileira"],
     "channel": "O dado pode alterar expectativas, prêmio de risco e condições financeiras.",
     "watch": "Confirmação em fontes oficiais e reação conjunta de juros, câmbio e ativos de risco.",
@@ -109,7 +109,7 @@ def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
     )
     dominant_lens = _THEME_LENSES.get(dominant_theme, _DEFAULT_LENS)
     top_asset = max(asset_counts, key=asset_counts.get) if asset_counts else "—"
-    sources = sorted({_text(item["source"]) for item in items if _text(item["source"])})
+    sources = sorted({_text(item["source"]) for item in items if _text(item["source"]) and item["source"] != "Fonte não identificada"})
     domestic_count = sum(item["scope"].casefold() == "brasil" for item in items)
     global_count = len(items) - domestic_count
 
@@ -117,7 +117,8 @@ def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
         "title": str(dominant_lens["headline"]),
         "summary": (
             f"A edição organiza {len(items)} sinais pela transmissão para investimentos. "
-            f"{dominant_theme} concentra o maior peso e {top_asset} aparece entre as exposições mais recorrentes."
+            f"{dominant_theme} é o tema mais recorrente nesta seleção. "
+            "A frequência das notícias não mede o impacto econômico nem a reação dos mercados."
         ),
         "signal_count": len(items),
         "source_count": len(sources),
@@ -128,4 +129,3 @@ def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
         "global_count": global_count,
         "items": items,
     }
-

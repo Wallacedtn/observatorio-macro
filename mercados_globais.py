@@ -8,16 +8,29 @@ Arquitetura (offline-first):
 - O Streamlit (runtime) deve apenas ler o CSV gerado.
 
 CSV gerado: `config.MERCADOS_GLOBAIS_CSV`
+
+Fontes (troca preparada em 2026-12-20; ver MERCADOS_GLOBAIS_YAHOO.md):
+- Yahoo Finance (chart API pública, sem chave) para índices, futuros, FX,
+  petróleo (contrato futuro próximo), ouro (futuro COMEX), VIX, bolsas dos
+  EUA e yields de 5/10/30 anos (^FVX/^TNX/^TYX, já em % a.a.).
+- FRED apenas onde não há equivalente Yahoo confiável com a mesma definição:
+  dólar amplo ponderado por comércio (DTWEXBGS), Treasury de 2 anos (DGS2) e
+  minério de ferro mensal (PIORECRUSDM). Uma tentativa curta por série; se o
+  FRED estiver inacessível, a série fica ausente naquela execução e o
+  histórico anterior é preservado (nunca é apagado nem substituído por proxy
+  silencioso).
+- Stooq foi abandonado: passou a responder página-desafio anti-robô e a
+  coleta travava por dezenas de minutos.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-import re
 from io import StringIO
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote as _url_quote
 
 import pandas as pd
 
@@ -47,129 +60,114 @@ def _ensure_parent(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
 
 
+# ---------------------------------------------------------------------------
+# Yahoo Finance (chart API)
+# ---------------------------------------------------------------------------
+# Timeout curto e poucas tentativas: nenhum ativo pode travar o job inteiro.
+_YAHOO_TIMEOUT = 8
+_YAHOO_ATTEMPTS = 1
+_YAHOO_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+    ),
+    "Accept": "application/json",
+}
+
+
+def _yahoo_history(ticker: str, range_: str = "2y") -> pd.DataFrame:
+    """Baixa histórico diário do Yahoo; retorna DF com colunas: data, valor.
+
+    Falha de rede/formato retorna DF vazio (o chamador preserva o histórico
+    local); nunca levanta por um ativo isolado.
+    """
+    vazio = pd.DataFrame(columns=["data", "valor"])
+    if not ALLOW_NETWORK:
+        raise RuntimeError("Rede desabilitada. Rode com TESOURO_ALLOW_NETWORK=1.")
+
+    sym = str(ticker or "").strip()
+    if not sym:
+        return vazio
+
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        f"{_url_quote(sym, safe='')}?range={range_}&interval=1d"
+    )
+    try:
+        resp = _get_with_retry(
+            url,
+            max_attempts=_YAHOO_ATTEMPTS,
+            timeout=_YAHOO_TIMEOUT,
+            headers=_YAHOO_HEADERS,
+        )
+        payload = resp.json()
+        result = (payload.get("chart", {}).get("result") or [None])[0]
+        if not result:
+            return vazio
+        timestamps = result.get("timestamp") or []
+        quote = ((result.get("indicators") or {}).get("quote") or [{}])[0]
+        closes = quote.get("close") or []
+        if not timestamps or not closes:
+            return vazio
+        tz = (result.get("meta") or {}).get("exchangeTimezoneName") or "UTC"
+    except Exception:
+        return vazio
+
+    n = min(len(timestamps), len(closes))
+    datas = pd.to_datetime(pd.Series(timestamps[:n]), unit="s", utc=True, errors="coerce")
+    try:
+        datas = datas.dt.tz_convert(tz).dt.tz_localize(None)
+    except Exception:
+        datas = datas.dt.tz_localize(None)
+    df = pd.DataFrame(
+        {"data": datas.dt.normalize(), "valor": pd.to_numeric(pd.Series(closes[:n]), errors="coerce")}
+    )
+    df = df.dropna(subset=["data", "valor"]).sort_values("data")
+    return df.drop_duplicates(subset=["data"], keep="last").reset_index(drop=True)
+
+
+def _last_two_from_history(
+    df: pd.DataFrame,
+) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
+    if df is None or df.empty:
+        return None, None, None
+    valid = df.dropna(subset=["data", "valor"]).sort_values("data")
+    if valid.empty:
+        return None, None, None
+    last = valid.iloc[-1]
+    prev = valid.iloc[-2] if len(valid) >= 2 else None
+    return (
+        pd.Timestamp(last["data"]),
+        float(last["valor"]),
+        float(prev["valor"]) if prev is not None else None,
+    )
+
+
+# Nome histórico mantido: testes e rotinas antigas importam esta função.
+_fred_last_two_from_history = _last_two_from_history
+
+
+def _yahoo_quote(ticker: str) -> Optional[_Quote]:
+    """Último fechamento diário do Yahoo + variação vs. dia anterior."""
+    ref, last, prev = _last_two_from_history(_yahoo_history(ticker, range_="1mo"))
+    if ref is None or last is None:
+        return None
+    return _Quote(ref_date=ref, close=last, prev_close=prev)
+
+
+# ---------------------------------------------------------------------------
+# FRED (somente séries sem equivalente Yahoo com a mesma definição)
+# ---------------------------------------------------------------------------
+
 def _download_csv_to_df(
     url: str,
     *,
-    max_attempts: int = 3,
-    timeout: int = 20,
+    max_attempts: int = 1,
+    timeout: int = 8,
 ) -> pd.DataFrame:
     resp = _get_with_retry(url, max_attempts=max_attempts, timeout=timeout)
     txt = resp.text
     return pd.read_csv(StringIO(txt))
-
-
-def _stooq_history(symbol: str, tail_rows: int = 90) -> pd.DataFrame:
-    """Baixa histórico diário do Stooq e retorna DF com colunas: data, close.
-
-    Usado para backfill quando o CSV local ainda não tem histórico suficiente.
-    """
-    sym = str(symbol or "").strip().lower()
-    if not sym:
-        return pd.DataFrame(columns=["data", "close"])
-
-    url = f"https://stooq.com/q/d/l/?s={sym}&i=d"
-    try:
-        df = _download_csv_to_df(url)
-    except Exception:
-        return pd.DataFrame(columns=["data", "close"])
-
-    if df is None or df.empty or ("Date" not in df.columns) or ("Close" not in df.columns):
-        return pd.DataFrame(columns=["data", "close"])
-
-    df = df[["Date", "Close"]].copy()
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df["Close"] = pd.to_numeric(df["Close"], errors="coerce")
-    df = df.dropna(subset=["Date", "Close"]).sort_values("Date")
-    if df.empty:
-        return pd.DataFrame(columns=["data", "close"])
-
-    if tail_rows is not None and int(tail_rows) > 0:
-        df = df.tail(int(tail_rows))
-
-    out = df.rename(columns={"Date": "data", "Close": "close"}).reset_index(drop=True)
-    return out
-
-
-def _stooq_daily(symbol: str) -> Optional[_Quote]:
-    """Baixa OHLC diário do Stooq e retorna último close + variação vs dia anterior.
-
-    Observação: alguns tickers (principalmente futuros) não retornam histórico no endpoint
-    CSV (/q/d/l). Nesses casos, usamos fallback por parsing da página /q/?s=... para obter
-    Last e Prev. (dados reais, mas tipicamente intraday).
-    """
-    if not ALLOW_NETWORK:
-        raise RuntimeError("Rede desabilitada. Rode com TESOURO_ALLOW_NETWORK=1.")
-
-    sym = str(symbol or "").strip().lower()
-    if not sym:
-        return None
-
-    def _from_quote_page(sym_norm: str) -> Optional[_Quote]:
-        url_q = f"https://stooq.com/q/?s={sym_norm}"
-        try:
-            resp = _get_with_retry(url_q, max_attempts=3, timeout=20)
-            html = resp.text or ""
-        except Exception:
-            return None
-
-        # IDs no HTML usam o símbolo em minúsculas (ex.: aq_es.f_l, aq_es.f_p)
-        sym_esc = re.escape(sym_norm)
-
-        def _extract_float(field: str) -> Optional[float]:
-            m = re.search(rf"id=aq_{sym_esc}_{field}>([0-9\.,]+)<", html, flags=re.IGNORECASE)
-            if not m:
-                return None
-            s = (m.group(1) or "").strip().replace(",", "")
-            try:
-                return float(s)
-            except Exception:
-                return None
-
-        last = _extract_float("l")
-        prev = _extract_float("p")
-        if last is None:
-            return None
-
-        # Data: usa o primeiro link de "Last Session" (formato YYYYMMDD) se existir
-        ref_date = None
-        m_dt = re.search(rf"q/\?s={sym_esc}&d=(\d{{8}})", html, flags=re.IGNORECASE)
-        if m_dt:
-            try:
-                ref_date = pd.to_datetime(m_dt.group(1), format="%Y%m%d", errors="coerce")
-            except Exception:
-                ref_date = None
-
-        if ref_date is None or pd.isna(ref_date):
-            ref_date = pd.Timestamp(datetime.now().date())
-
-        return _Quote(ref_date=pd.Timestamp(ref_date), close=float(last), prev_close=float(prev) if prev is not None else None)
-
-    url = f"https://stooq.com/q/d/l/?s={sym}&i=d"
-    try:
-        df = _download_csv_to_df(url)
-    except Exception:
-        # Alguns tickers (ex.: futuros) retornam corpo vazio nesse endpoint.
-        return _from_quote_page(sym)
-
-    if df is None or df.empty:
-        return _from_quote_page(sym)
-
-    # Stooq: Date, Open, High, Low, Close, Volume
-    if "Date" not in df.columns or "Close" not in df.columns:
-        return _from_quote_page(sym)
-
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df["Close"] = pd.to_numeric(df["Close"], errors="coerce")
-    df = df.dropna(subset=["Date", "Close"]).sort_values("Date")
-    if df.empty:
-        return _from_quote_page(sym)
-
-    last = df.iloc[-1]
-    prev_close = None
-    if len(df) >= 2:
-        prev_close = float(df.iloc[-2]["Close"])
-
-    return _Quote(ref_date=pd.Timestamp(last["Date"]), close=float(last["Close"]), prev_close=prev_close)
 
 
 def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFrame:
@@ -184,14 +182,12 @@ def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFra
     start = (pd.Timestamp.now().normalize() - pd.Timedelta(days=max(30, int(lookback_days)))).strftime("%Y-%m-%d")
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
     try:
-        # O painel consulta onze séries do FRED. Uma espera longa em cada uma
-        # pode estourar o limite do job inteiro; a rotina diária prefere uma
-        # tentativa curta e preserva o cache quando a fonte está indisponível.
-        df = _download_csv_to_df(url, max_attempts=1, timeout=10)
+        # Uma tentativa curta: se o FRED estiver inacessível, a série fica
+        # ausente nesta execução e o cache anterior é preservado.
+        df = _download_csv_to_df(url, max_attempts=1, timeout=8)
     except Exception:
         return pd.DataFrame(columns=["data", "valor"])
 
-    # colunas típicas: observation_date, <SERIES>
     date_col = None
     for c in ["observation_date", "DATE", "date", "Date"]:
         if c in df.columns:
@@ -222,29 +218,6 @@ def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFra
     )
 
 
-def _fred_last_two_from_history(
-    df: pd.DataFrame,
-) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
-    if df is None or df.empty:
-        return None, None, None
-    valid = df.dropna(subset=["data", "valor"]).sort_values("data")
-    if valid.empty:
-        return None, None, None
-    last = valid.iloc[-1]
-    prev = valid.iloc[-2] if len(valid) >= 2 else None
-
-    return (
-        pd.Timestamp(last["data"]),
-        float(last["valor"]),
-        float(prev["valor"]) if prev is not None else None,
-    )
-
-
-def _fred_series_last_two(series_id: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
-    """Baixa série do FRED e retorna (data_ultima, valor_ultimo, valor_anterior)."""
-    return _fred_last_two_from_history(_fred_series_history(series_id))
-
-
 def _overlay_market_history(base: pd.DataFrame, overlay: pd.DataFrame) -> pd.DataFrame:
     """Sobrepõe séries verificadas por data sem apagar outras colunas do cache."""
     if overlay is None or overlay.empty:
@@ -268,11 +241,11 @@ def _overlay_market_history(base: pd.DataFrame, overlay: pd.DataFrame) -> pd.Dat
             left[col] = right[col].combine_first(left[col])
     return left.reset_index()
 
-
 def atualizar_mercados_globais_csv() -> pd.DataFrame:
     """Atualiza `data/mundo/mercados_globais.csv` com um snapshot diário.
 
-    Não falha o job inteiro: se um ativo não baixar, escreve `NaN`.
+    Não falha o job inteiro: se um ativo não baixar, escreve `NaN` nele e
+    preserva o histórico anterior das demais colunas.
     """
 
     if not ALLOW_NETWORK:
@@ -281,83 +254,118 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         )
 
     _ensure_parent(MERCADOS_GLOBAIS_CSV)
+    ausentes: list[str] = []
 
-    # -----------------
-    # Índices / futuros (Stooq)
-    # -----------------
-    # Observação: símbolos do Stooq podem variar; mantemos lista de tentativas.
-    def pick(symbols: list[str]) -> Optional[_Quote]:
+    def pick(nome: str, symbols: list[str]) -> Optional[_Quote]:
         for s in symbols:
-            q = _stooq_daily(s)
+            q = _yahoo_quote(s)
             if q is not None:
                 return q
+        ausentes.append(nome)
         return None
 
-    # Ásia (tickers válidos no Stooq: ver grupos "Indices Asia" / "Main Indices")
-    nikkei = pick(["^nkx"])
-    kospi = pick(["^kospi"])
-    hang_seng = pick(["^hsi"])
-    taiex = pick(["^twse"])
-    xangai = pick(["^shc"])
-    # Shenzhen: sem proxy. Se não houver ticker do alvo no Stooq, fica vazio.
+    # -----------------
+    # Índices / futuros / FX (Yahoo)
+    # -----------------
+    # Ásia
+    nikkei = pick("nikkei", ["^N225"])
+    kospi = pick("kospi", ["^KS11"])
+    hang_seng = pick("hang_seng", ["^HSI"])
+    taiex = pick("taiex", ["^TWII"])
+    xangai = pick("xangai", ["000001.SS"])  # SSE Composite (mesmo índice do antigo ^shc)
+    # Shenzhen: colunas removidas por política "sem proxy" (ver drop_cols).
+    # Existe ticker Yahoo (399001.SZ); reativar é decisão do dono do painel.
     shenzhen = None
-    # Austrália: índice All Ordinaries.
-    asx = pick(["^aor"])
+    asx = pick("asx", ["^AORD"])  # All Ordinaries
 
     # Europa
-    # Nota: o Stooq não expõe um ticker do "STOXX 600" como índice. Usamos ETFs que replicam o índice.
-    # EXSA.DE = iShares STOXX Europe 600 UCITS ETF (tracking do índice)
-    # SXRT.DE = iShares Core STOXX Europe 600 UCITS ETF (tracking do índice)
-    stoxx = pick(["exsa.de", "sxrt.de"])
-    dax = pick(["^dax"])
-    ftse100 = pick(["^ukx"])  # UK100 (proxy FTSE100)
-    cac40 = pick(["^cac"])
-    ftse_mib = pick(["^fmib"])
+    # Mantém o mesmo instrumento de antes (ETF que replica o STOXX Europe 600)
+    # para não quebrar a série de nível. O índice em si é ^STOXX no Yahoo;
+    # trocar ETF->índice muda o nível (~63 -> ~640) e é decisão do dono.
+    stoxx = pick("stoxx600", ["EXSA.DE", "SXRT.DE"])
+    dax = pick("dax", ["^GDAXI"])
+    ftse100 = pick("ftse100", ["^FTSE"])
+    cac40 = pick("cac40", ["^FCHI"])
+    ftse_mib = pick("ftse_mib", ["FTSEMIB.MI"])
 
-    # Futuros EUA (no Stooq, via página /q/?s=...; o endpoint CSV pode retornar vazio)
-    dow_fut = pick(["ym.f"])
-    sp_fut = pick(["es.f"])
-    nasdaq_fut = pick(["nq.f"])
+    # Futuros EUA (contrato próximo)
+    dow_fut = pick("dow_fut", ["YM=F"])
+    sp_fut = pick("sp_fut", ["ES=F"])
+    nasdaq_fut = pick("nasdaq_fut", ["NQ=F"])
 
-    # FX (Stooq)
-    eurusd = pick(["eurusd", "eurusd.f", "eurusd=x"])
-    gbpusd = pick(["gbpusd", "gbpusd.f", "gbpusd=x"])
-    usdjpy = pick(["usdjpy", "usdjpy.f", "jpy=x"])
-    usdcny = pick(["usdcny", "usdcny.f", "cny=x"])
+    # FX
+    eurusd = pick("eurusd", ["EURUSD=X"])
+    gbpusd = pick("gbpusd", ["GBPUSD=X"])
+    usdjpy = pick("usdjpy", ["JPY=X"])
+    usdcny = pick("usdcny", ["CNY=X"])
 
     # -----------------
-    # Commodities + USD index + Treasuries (FRED)
+    # Séries com histórico sobreposto (janela de ~2 anos a cada execução)
     # -----------------
-    fred_ids = [
-        "DCOILWTICO", "DCOILBRENTEU", "PIORECRUSDM", "DTWEXBGS", "VIXCLS",
-        "SP500", "NASDAQCOM", "DGS2", "DGS5", "DGS10", "DGS30",
-    ]
-    fred_histories = {sid: _fred_series_history(sid) for sid in fred_ids}
+    # Yahoo: petróleo = futuro próximo (antes: spot FRED); ouro = futuro
+    # COMEX GC=F (antes: XAUUSD spot); yields ^FVX/^TNX/^TYX já vêm em % a.a.
+    # (antes: DGS5/DGS10/DGS30 do FRED, par yield H.15 — mesma grandeza,
+    # metodologia/fonte distintas; diferenças típicas de poucos p.b.).
+    yahoo_hist_specs = {
+        "wti": "CL=F",
+        "brent": "BZ=F",
+        "ouro": "GC=F",
+        "vix": "^VIX",
+        "sp500": "^GSPC",
+        "nasdaq": "^IXIC",  # Nasdaq Composite (antes: NASDAQCOM/FRED)
+        "ust_5y": "^FVX",
+        "ust_10y": "^TNX",
+        "ust_30y": "^TYX",
+    }
+    # FRED residual: sem equivalente Yahoo com a mesma definição.
+    # - DTWEXBGS: dólar amplo ponderado por comércio (o DXY/DX-Y.NYB é outro
+    #   índice: 6 moedas, outro nível — não é substituto silencioso).
+    # - DGS2: yield 2 anos (2YY=F é ilíquido, ~1 ponto/mês — não confiável).
+    # - PIORECRUSDM: minério mensal FMI (TIO=F é futuro diário SGX — outra
+    #   definição/frequência).
+    fred_hist_specs = {
+        "minerio": "PIORECRUSDM",
+        "usd_index": "DTWEXBGS",
+        "ust_2y": "DGS2",
+    }
 
-    def fred_last_two(sid: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
-        return _fred_last_two_from_history(fred_histories.get(sid, pd.DataFrame()))
+    histories: dict[str, pd.DataFrame] = {}
+    for chave, ticker in yahoo_hist_specs.items():
+        histories[chave] = _yahoo_history(ticker, range_="2y")
+        if histories[chave].empty:
+            ausentes.append(chave)
+    for chave, sid in fred_hist_specs.items():
+        histories[chave] = _fred_series_history(sid)
+        if histories[chave].empty:
+            ausentes.append(f"{chave} (FRED {sid})")
 
-    wti_dt, wti_last, wti_prev = fred_last_two("DCOILWTICO")
-    brent_dt, brent_last, brent_prev = fred_last_two("DCOILBRENTEU")
-    iron_dt, iron_last, iron_prev = fred_last_two("PIORECRUSDM")
+    def last_two(chave: str) -> tuple[Optional[pd.Timestamp], Optional[float], Optional[float]]:
+        return _last_two_from_history(histories.get(chave, pd.DataFrame()))
 
-    # Ouro: a série do FRED usada anteriormente retornava 404; usamos Stooq (XAUUSD) como proxy.
-    ouro_q = pick(["xauusd"])
+    wti_dt, wti_last, wti_prev = last_two("wti")
+    brent_dt, brent_last, brent_prev = last_two("brent")
+    iron_dt, iron_last, iron_prev = last_two("minerio")
+    ouro_dt, ouro_last, ouro_prev = last_two("ouro")
+    usd_dt, usd_last, usd_prev = last_two("usd_index")
+    vix_dt, vix_last, vix_prev = last_two("vix")
+    sp500_dt, sp500_last, sp500_prev = last_two("sp500")
+    nasdaq_dt, nasdaq_last, nasdaq_prev = last_two("nasdaq")
+    dgs2_dt, dgs2_last, dgs2_prev = last_two("ust_2y")
+    dgs5_dt, dgs5_last, dgs5_prev = last_two("ust_5y")
+    dgs10_dt, dgs10_last, dgs10_prev = last_two("ust_10y")
+    dgs30_dt, dgs30_last, dgs30_prev = last_two("ust_30y")
 
-    usd_dt, usd_last, usd_prev = fred_last_two("DTWEXBGS")  # broad USD index (proxy)
+    class _Ouro:
+        close = ouro_last
+        ref_date = ouro_dt
 
-    # Volatilidade implícita do S&P 500 (CBOE VIX, via FRED).
-    vix_dt, vix_last, vix_prev = fred_last_two("VIXCLS")
+        @property
+        def var_pct(self) -> Optional[float]:
+            if ouro_last is None or not ouro_prev:
+                return None
+            return (ouro_last / ouro_prev - 1.0) * 100.0
 
-    # Bolsas dos EUA à vista. São usadas no painel principal por terem uma
-    # atualização mais estável que os futuros do Stooq.
-    sp500_dt, sp500_last, sp500_prev = fred_last_two("SP500")
-    nasdaq_dt, nasdaq_last, nasdaq_prev = fred_last_two("NASDAQCOM")
-
-    dgs2_dt, dgs2_last, dgs2_prev = fred_last_two("DGS2")
-    dgs5_dt, dgs5_last, dgs5_prev = fred_last_two("DGS5")
-    dgs10_dt, dgs10_last, dgs10_prev = fred_last_two("DGS10")
-    dgs30_dt, dgs30_last, dgs30_prev = fred_last_two("DGS30")
+    ouro_q = _Ouro() if ouro_last is not None else None
 
     def pct(last: Optional[float], prev: Optional[float]) -> Optional[float]:
         if last is None or prev is None:
@@ -368,6 +376,24 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
             return (float(last) / float(prev) - 1.0) * 100.0
         except Exception:
             return None
+
+    if ausentes:
+        print(f"[MERCADOS] Sem dados nesta execução (histórico preservado): {', '.join(ausentes)}")
+
+    # Nenhuma fonte respondeu: não tocar no arquivo (a última base boa
+    # permanece byte a byte como estava).
+    snapshot_ok = any(
+        q is not None
+        for q in (nikkei, kospi, hang_seng, taiex, xangai, asx, stoxx, dax,
+                  ftse100, cac40, ftse_mib, dow_fut, sp_fut, nasdaq_fut,
+                  eurusd, gbpusd, usdjpy, usdcny)
+    )
+    historico_ok = any(not h.empty for h in histories.values())
+    if not snapshot_ok and not historico_ok:
+        raise RuntimeError(
+            "Mercados globais: nenhuma fonte retornou dados; "
+            "historico anterior preservado."
+        )
 
     # Data de referência do snapshot: hoje (local)
     snap_date = pd.Timestamp(datetime.now().date())
@@ -467,7 +493,6 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "ust_30y_var_pp": dgs30_last - dgs30_prev if dgs30_last is not None and dgs30_prev is not None else None,
         "ust_30y_data_ref": dgs30_dt,
     }
-
     # Append/replace por data
     df_new = pd.DataFrame([row])
     df_new["data"] = pd.to_datetime(df_new["data"], errors="coerce")
@@ -482,24 +507,25 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     else:
         df_old = pd.DataFrame()
 
-    # Mantém uma janela histórica real para os gráficos. Antes, várias séries
-    # do FRED só acrescentavam o último ponto, deixando o painel sem trajetória.
-    fred_specs = [
-        ("DCOILWTICO", "wti_usd", "wti_var_pct", "pct", "wti_data_ref"),
-        ("DCOILBRENTEU", "brent_usd", "brent_var_pct", "pct", "brent_data_ref"),
-        ("PIORECRUSDM", "minerio_ferro_usd", "minerio_ferro_var_pct", "pct", "minerio_ferro_data_ref"),
-        ("DTWEXBGS", "usd_index_nivel", "usd_index_var_pct", "pct", "usd_index_data_ref"),
-        ("VIXCLS", "vix_nivel", "vix_var_pct", "pct", "vix_data_ref"),
-        ("SP500", "sp500_nivel", "sp500_var_pct", "pct", "sp500_data_ref"),
-        ("NASDAQCOM", "nasdaq_nivel", "nasdaq_var_pct", "pct", "nasdaq_data_ref"),
-        ("DGS2", "ust_2y", "ust_2y_var_pp", "diff", "ust_2y_data_ref"),
-        ("DGS5", "ust_5y", "ust_5y_var_pp", "diff", "ust_5y_data_ref"),
-        ("DGS10", "ust_10y", "ust_10y_var_pp", "diff", "ust_10y_data_ref"),
-        ("DGS30", "ust_30y", "ust_30y_var_pp", "diff", "ust_30y_data_ref"),
+    # Mantém uma janela histórica real para os gráficos: sobrepõe ~2 anos das
+    # séries com histórico (Yahoo/FRED) sem apagar colunas/datas fora da janela.
+    historico_specs = [
+        ("wti", "wti_usd", "wti_var_pct", "pct", "wti_data_ref"),
+        ("brent", "brent_usd", "brent_var_pct", "pct", "brent_data_ref"),
+        ("minerio", "minerio_ferro_usd", "minerio_ferro_var_pct", "pct", "minerio_ferro_data_ref"),
+        ("ouro", "ouro_usd", "ouro_var_pct", "pct", "ouro_data_ref"),
+        ("usd_index", "usd_index_nivel", "usd_index_var_pct", "pct", "usd_index_data_ref"),
+        ("vix", "vix_nivel", "vix_var_pct", "pct", "vix_data_ref"),
+        ("sp500", "sp500_nivel", "sp500_var_pct", "pct", "sp500_data_ref"),
+        ("nasdaq", "nasdaq_nivel", "nasdaq_var_pct", "pct", "nasdaq_data_ref"),
+        ("ust_2y", "ust_2y", "ust_2y_var_pp", "diff", "ust_2y_data_ref"),
+        ("ust_5y", "ust_5y", "ust_5y_var_pp", "diff", "ust_5y_data_ref"),
+        ("ust_10y", "ust_10y", "ust_10y_var_pp", "diff", "ust_10y_data_ref"),
+        ("ust_30y", "ust_30y", "ust_30y_var_pp", "diff", "ust_30y_data_ref"),
     ]
-    fred_parts: list[pd.DataFrame] = []
-    for sid, value_col, change_col, change_kind, ref_col in fred_specs:
-        history = fred_histories.get(sid, pd.DataFrame())
+    partes_hist: list[pd.DataFrame] = []
+    for chave, value_col, change_col, change_kind, ref_col in historico_specs:
+        history = histories.get(chave, pd.DataFrame())
         if history is None or history.empty:
             continue
         part = history[["data", "valor"]].copy().sort_values("data")
@@ -510,50 +536,13 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
             else part[value_col].diff()
         )
         part[ref_col] = part["data"]
-        fred_parts.append(part)
+        partes_hist.append(part)
 
-    if fred_parts:
-        fred_overlay = fred_parts[0]
-        for part in fred_parts[1:]:
-            fred_overlay = fred_overlay.merge(part, on="data", how="outer")
-        df_old = _overlay_market_history(df_old, fred_overlay)
-
-    # Backfill do OURO (XAUUSD): atualizamos a janela curta em toda execução.
-    # Antes, isso só acontecia quando o arquivo inteiro tinha menos de dez datas;
-    # por isso a série podia congelar silenciosamente enquanto os outros ativos
-    # continuavam sendo acrescentados.
-    try:
-        gold_hist = _stooq_history("xauusd", tail_rows=120)
-        if gold_hist is not None and not gold_hist.empty:
-            gold_hist["data"] = pd.to_datetime(gold_hist["data"], errors="coerce")
-            gold_hist = gold_hist.dropna(subset=["data", "close"]).sort_values("data")
-            gold_hist["ouro_usd"] = gold_hist["close"].astype(float)
-            gold_hist["ouro_var_pct"] = gold_hist["ouro_usd"].pct_change() * 100.0
-            gold_hist["ouro_data_ref"] = gold_hist["data"]
-            gold_hist = gold_hist[["data", "ouro_usd", "ouro_var_pct", "ouro_data_ref"]]
-
-            if df_old is None or df_old.empty:
-                df_old = gold_hist.copy()
-            else:
-                # Atualiza somente colunas do ouro (sem sobrescrever outras colunas existentes)
-                base = df_old.copy()
-                base["data"] = pd.to_datetime(base.get("data"), errors="coerce")
-                base = base.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last")
-                base = base.set_index("data")
-
-                gh = gold_hist.dropna(subset=["data"]).drop_duplicates(subset=["data"], keep="last").set_index("data")
-                # Expande para incluir datas do histórico (senão o combine_first não cria novas linhas)
-                base = base.reindex(base.index.union(gh.index)).sort_index()
-                for col in ["ouro_usd", "ouro_var_pct", "ouro_data_ref"]:
-                    if col in gh.columns:
-                        if col not in base.columns:
-                            base[col] = gh[col]
-                        else:
-                            base[col] = gh[col].combine_first(base[col])
-                df_old = base.reset_index()
-    except Exception:
-        # Backfill é best-effort; não quebra o job.
-        pass
+    if partes_hist:
+        overlay = partes_hist[0]
+        for part in partes_hist[1:]:
+            overlay = overlay.merge(part, on="data", how="outer")
+        df_old = _overlay_market_history(df_old, overlay)
 
     df_new = df_new.drop(columns=[c for c in drop_cols if c in df_new.columns], errors="ignore")
 
@@ -575,6 +564,15 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
 
     # Garante remoção no arquivo final (inclusive se aparecer via concat/union)
     df_all = df_all.drop(columns=[c for c in drop_cols if c in df_all.columns], errors="ignore")
+
+    # Se todas as fontes falharam, nao sobrescrever o historico valido com um
+    # snapshot vazio (offline-first: a ultima base boa permanece publicada).
+    value_columns = [column for column in df_all.columns if column != "data"]
+    if not value_columns or df_all[value_columns].isna().all().all():
+        raise RuntimeError(
+            "Mercados globais: nenhuma fonte retornou dados; "
+            "historico anterior preservado."
+        )
 
     df_all.to_csv(MERCADOS_GLOBAIS_CSV, index=False)
     return df_all
@@ -622,3 +620,4 @@ def ultimo_registro_disponivel(
     if "data" in validos.columns:
         validos = validos.sort_values("data")
     return validos.iloc[-1]
+

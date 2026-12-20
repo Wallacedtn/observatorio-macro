@@ -54,7 +54,7 @@ def test_builds_audit_metrics_and_dominant_theme() -> None:
     assert briefing["domestic_count"] == 2
     assert briefing["global_count"] == 1
     assert briefing["dominant_theme"] == "Inflação e juros"
-    assert briefing["title"] == "Juros e inflação comandam a leitura"
+    assert briefing["title"] == "Juros e inflação em foco"
 
 
 def test_enriches_each_signal_with_an_investment_lens() -> None:
@@ -95,4 +95,3 @@ def test_generated_lens_avoids_imperative_recommendations() -> None:
 
     for forbidden in ("compre", "venda", "recomendamos"):
         assert forbidden not in generated_text
-
