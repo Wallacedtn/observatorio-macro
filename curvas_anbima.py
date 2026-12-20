@@ -385,10 +385,10 @@ def montar_curva_anbima_hoje() -> pd.DataFrame:
         # Juro real vem da curva IPCA+ (TAXA_IPCA)
         real = _extrair_vertice_dia(df_dia, v, "TAXA_IPCA")
 
-        # Breakeven = nominal - real (aprox. inflação implícita)
+        # Breakeven exato de Fisher: (1+nominal)/(1+real) - 1
         breakeven = None
-        if nominal is not None and real is not None:
-            breakeven = nominal - real
+        if nominal is not None and real is not None and v >= 1:
+            breakeven = ((1 + nominal / 100) / (1 + real / 100) - 1) * 100
 
 
         if nominal is None and real is None and breakeven is None:
@@ -475,8 +475,8 @@ def montar_curva_anbima_variacoes(anos: int) -> pd.DataFrame:
             nominal = _extrair_vertice_dia(df_dia, anos, "TAXA_PREF")
             real = _extrair_vertice_dia(df_dia, anos, "TAXA_IPCA")
             breakeven = None
-            if nominal is not None and real is not None:
-                breakeven = nominal - real
+            if nominal is not None and real is not None and anos >= 1:
+                breakeven = ((1 + nominal / 100) / (1 + real / 100) - 1) * 100
 
         linhas.append(
             {

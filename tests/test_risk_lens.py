@@ -67,12 +67,13 @@ def test_linguagem_permanece_informativa():
     text = " ".join(
         value
         for item in lens["risks"]
-        for value in (item["description"], item["transmission"], item["trigger"], item["relief"])
+        for value in (item["trigger"], item["relief"])
     ).casefold()
 
     assert "compre" not in text
     assert "venda" not in text
     assert "recomendamos" not in text
+    assert all("description" not in item and "transmission" not in item for item in lens["risks"])
 
 
 def test_paineis_do_radar_compartilham_a_mesma_base_visual():

@@ -45,7 +45,7 @@ def focus_history(
         out = out[out["detalhe_norm"] == _normalizar(detalhe)]
     out["Data"] = pd.to_datetime(out["Data"], errors="coerce")
     out["Mediana"] = pd.to_numeric(out["Mediana"], errors="coerce")
-    out = out.dropna(subset=["Data", "Mediana"]).sort_values("Data")
+    out = out.dropna(subset=["Data", "Mediana"]).sort_values("Data", kind="stable")  # duplicatas do dia: vale a última linha do arquivo
     if out.empty:
         return pd.DataFrame(columns=colunas)
     return (
@@ -129,7 +129,7 @@ def _por_que_importa(evento: str, regiao: str) -> str:
         return "Afeta renda, consumo, inflação de serviços e a percepção sobre o ciclo econômico."
     if "focus" in texto:
         return "Mostra se o consenso está revisando inflação, crescimento, câmbio e juros."
-    return "Pode produzir surpresa macroeconômica e alterar preços de mercado no curto prazo."
+    return "—"
 
 
 def clean_agenda_event(event: object) -> str:

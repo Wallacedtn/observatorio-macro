@@ -29,6 +29,9 @@ SRC_FOCUS = "Focus"
 SRC_IPCA = "IPCA"
 SRC_IBC = "IBC-Br"
 SRC_NOTICIAS = "Notícias"
+SRC_TESOURO = "Tesouro Direto"
+SRC_CREDITO = "Crédito BCB"
+SRC_AGENDA = "Agenda macro"
 
 
 def fmt_br(value, decimals=2, suffix="", signed=False):
@@ -257,6 +260,10 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
         if value is not None:
             annual = ((1 + value / 100) ** 252 - 1) * 100
             add("CDI a.a.", fmt_br(annual, 2, "%"), None)
+        from paineis_rodada2 import cdi_accumulated_12m
+        accumulated = cdi_accumulated_12m(frame)
+        if accumulated:
+            add("CDI 12m", fmt_br(accumulated["valor"], 2, "%"), None)
     if SRC_IPCA in approved:
         value, delta, _ = _last_and_delta(ipca_12m_series(root))
         if value is not None:
@@ -340,10 +347,17 @@ def kpi_cards(root: Path, approved: set[str], comparisons: dict) -> list[dict]:
         row = comparisons.get("selic")
         if row:
             monthly = series.set_index("data")["valor"].resample("ME").last().dropna()
+            delta_text = ("sem alteração" if abs(row["delta"]) < 0.005
+                          else fmt_br(row["delta"], 2, " p.p.", signed=True))
+            if SRC_CDI in approved:
+                from paineis_rodada2 import cdi_accumulated_12m
+                accumulated = cdi_accumulated_12m(
+                    _series(root, "data/curto_prazo/cdi_diario.csv"))
+                if accumulated:
+                    delta_text += f' · CDI 12m {fmt_br(accumulated["valor"], 2, "%")}'
             card("Meta Selic", fmt_br(row["current"], 2, "% a.a."),
                  row["current_ref"].strftime("%d/%m/%Y"), row["delta"],
-                 "sem alteração" if abs(row["delta"]) < 0.005 else fmt_br(row["delta"], 2, " p.p.", signed=True),
-                 monthly.tail(18), up_is_bad=True)
+                 delta_text, monthly.tail(18), up_is_bad=True)
     if SRC_IBC in approved:
         series = ibc_monthly_series(root)
         row = comparisons.get("ibc")
@@ -436,9 +450,12 @@ def curve_data(root: Path) -> dict | None:
         if previous is not None and not previous.empty:
             prev_row = previous.iloc[(previous["PRAZO_DU"] - years * 252).abs().argsort().iloc[0]]
             delta_bp = (float(row["TAXA_PREF"]) - float(prev_row["TAXA_PREF"])) * 100
+        from paineis_rodada2 import fisher_breakeven
+        real = float(row["TAXA_IPCA"]) if pd.notna(row["TAXA_IPCA"]) else None
         vertices.append({
-            "label": f"{years}a", "rate": float(row["TAXA_PREF"]),
-            "real": float(row["TAXA_IPCA"]) if pd.notna(row["TAXA_IPCA"]) else None,
+            "label": f"{years}a", "years": years, "du": int(row["PRAZO_DU"]),
+            "rate": float(row["TAXA_PREF"]), "real": real,
+            "breakeven": fisher_breakeven(float(row["TAXA_PREF"]), real, int(row["PRAZO_DU"])),
             "delta_bp": delta_bp,
         })
     return {
@@ -446,6 +463,7 @@ def curve_data(root: Path) -> dict | None:
         "previous_date": previous_date,
         "years": (latest["PRAZO_DU"] / 252).tolist(),
         "rates": latest["TAXA_PREF"].tolist(),
+        "real_rates": [float(v) if pd.notna(v) else None for v in latest["TAXA_IPCA"]],
         "previous_years": (previous["PRAZO_DU"] / 252).tolist() if previous is not None else [],
         "previous_rates": previous["TAXA_PREF"].tolist() if previous is not None else [],
         "vertices": vertices,
@@ -508,6 +526,100 @@ def focus_rows(root: Path) -> dict | None:
     if not rows:
         return None
     return {"date": latest_date, "current_year": current_year, "rows": rows}
+
+
+def _focus_annual_last(frame: pd.DataFrame, indicator: str, year: int):
+    """Última mediana do boletim mais recente p/ indicador/ano (convenção do painel)."""
+    if frame is None or frame.empty:
+        return None
+    subset = frame[(frame["Indicador"] == indicator)]
+    if "IndicadorDetalhe" in subset.columns:
+        subset = subset[subset["IndicadorDetalhe"].isna()]
+    subset = subset[subset["ano_ref"] == year].sort_values("Data", kind="stable")
+    if subset.empty:
+        return None
+    latest = subset["Data"].max()
+    return float(subset[subset["Data"] == latest].iloc[-1]["Mediana"])
+
+
+def _focus_annual_frame(root: Path, relative: str) -> pd.DataFrame:
+    frame = read_csv(root, relative)
+    if frame.empty or not {"Indicador", "Data", "DataReferencia", "Mediana"}.issubset(frame.columns):
+        return pd.DataFrame()
+    frame["Data"] = pd.to_datetime(frame["Data"], errors="coerce")
+    frame["Mediana"] = pd.to_numeric(frame["Mediana"], errors="coerce")
+    frame["ano_ref"] = pd.to_numeric(frame["DataReferencia"].astype(str).str[:4], errors="coerce")
+    return frame.dropna(subset=["Data", "Mediana", "ano_ref"])
+
+
+def focus_extra(root: Path) -> dict:
+    """Top5−consenso (ano corrente), IPCA mensal do próximo mês e IPCA 12m à frente.
+
+    Expectativa Focus (BCB), baseCalculo=0 (todos os respondentes) quando
+    a coluna existe. Ausência vira None — nunca número inventado.
+    """
+    out = {"date": None, "divergence": [], "ipca_next_month": None,
+           "ipca_12m_ahead": None, "ipca_12m_months": []}
+    annual = _focus_annual_frame(root, "data/expectativas/focus_expectativas_anuais.csv")
+    if annual.empty:
+        return out
+    latest = annual["Data"].max()
+    out["date"] = latest
+    year = int(latest.year)
+    top5 = _focus_annual_frame(root, "data/expectativas/focus_expectativas_top5_anuais.csv")
+    for label, indicator, suffix in (("IPCA", "IPCA", " p.p."), ("Selic", "Selic", " p.p."),
+                                     ("PIB", "PIB Total", " p.p."), ("Câmbio", "Câmbio", "")):
+        consensus = _focus_annual_last(annual, indicator, year)
+        elite = _focus_annual_last(top5, indicator, year) if not top5.empty else None
+        if consensus is not None and elite is not None:
+            out["divergence"].append({"label": label, "year": year,
+                                      "diff": elite - consensus, "suffix": suffix})
+    monthly = read_csv(root, "data/expectativas/focus_expectativas_mensais.csv")
+    if monthly.empty or "Indicador" not in monthly.columns:
+        return out
+    monthly["Data"] = pd.to_datetime(monthly.get("Data"), errors="coerce")
+    monthly["DataReferencia"] = pd.to_datetime(monthly.get("DataReferencia"), errors="coerce")
+    monthly["Mediana"] = pd.to_numeric(monthly.get("Mediana"), errors="coerce")
+    monthly = monthly.dropna(subset=["Data", "DataReferencia", "Mediana"])
+    if "baseCalculo" in monthly.columns:
+        base_zero = monthly[pd.to_numeric(monthly["baseCalculo"], errors="coerce") == 0]
+        if not base_zero.empty:
+            monthly = base_zero
+    ipca_monthly = monthly[monthly["Indicador"] == "IPCA"].copy()
+    if ipca_monthly.empty:
+        return out
+    ipca_monthly["periodo"] = ipca_monthly["DataReferencia"].dt.to_period("M")
+    latest_monthly_date = ipca_monthly["Data"].max()
+    ipca_monthly = ipca_monthly[ipca_monthly["Data"] == latest_monthly_date]
+    # próximo mês-calendário em relação a hoje; fallback: mês corrente
+    today_period = pd.Timestamp.now().to_period("M")
+    for target in (today_period + 1, today_period):
+        rows = ipca_monthly[ipca_monthly["periodo"] == target]
+        if not rows.empty:
+            row = rows.iloc[-1]
+            out["ipca_next_month"] = {
+                "periodo": target, "mediana": float(row["Mediana"]),
+                "desvio": float(row["DesvioPadrao"]) if pd.notna(row.get("DesvioPadrao")) else None,
+                "minimo": float(row["Minimo"]) if pd.notna(row.get("Minimo")) else None,
+                "maximo": float(row["Maximo"]) if pd.notna(row.get("Maximo")) else None,
+                "respondentes": int(row["numeroRespondentes"]) if pd.notna(row.get("numeroRespondentes")) else None,
+                "data": latest_monthly_date,
+            }
+            start = target
+            break
+    else:
+        start = None
+    if start is not None:
+        from paineis_rodada2 import compound_monthly
+        months = [start + offset for offset in range(12)]
+        values = []
+        for period in months:
+            rows = ipca_monthly[ipca_monthly["periodo"] == period]
+            values.append(float(rows.iloc[-1]["Mediana"]) if not rows.empty else None)
+        if all(value is not None for value in values):
+            out["ipca_12m_ahead"] = compound_monthly(values)
+            out["ipca_12m_months"] = [str(period) for period in months]
+    return out
 
 
 def global_rows(root: Path) -> list[dict]:

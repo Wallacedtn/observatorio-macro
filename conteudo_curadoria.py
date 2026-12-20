@@ -177,9 +177,7 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
     if re.search(r"dolar|dollar|cambio|exchange rate|ibovespa|risco|risk|ouro|gold|bolsa de valores", texto):
         return "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
-    if _normalizar(scope) == "global":
-        return "Pode alterar o ambiente externo para juros, câmbio e ativos de mercados emergentes."
-    return "Ajuda a confirmar ou desafiar o cenário macroeconômico monitorado pelo painel."
+    return "—"
 
 
 def _relevance_score(

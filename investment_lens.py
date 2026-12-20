@@ -63,7 +63,10 @@ def build_global_market_readout(data: dict) -> dict[str, str]:
                 ("Treasury 10 anos", treasury_10y, 2, "%"),
             ]
         ),
-        "watch": "Acompanhar VIX, Treasury de 10 anos e o diferencial de juros BR–EUA.",
+        "watch": (f"VIX {_format_br(vix, 1)} vs limiares 20 (atenção) e 25 (elevado)"
+                  + (f"; distância ao 25: {_format_br(25 - vix, 1)} pontos." if vix is not None else ".")
+                  if vix is not None else
+                  f"Treasury 10 anos {_format_br(treasury_10y, 2, '%')}; sem VIX aprovado, sem limiar de volatilidade."),
     }
 
 
@@ -113,23 +116,17 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
         tone = "neutral"
 
     summary_parts = []
-    if rates_restrictive:
-        summary_parts.append("O carrego da renda fixa segue como âncora da leitura")
-    elif selic is not None:
-        summary_parts.append("O nível de juros reduz o domínio do carrego na leitura")
-    else:
-        summary_parts.append("A leitura dos juros aguarda uma referência válida")
-    if activity_positive:
-        summary_parts.append("a atividade avançou na última leitura mensal")
-    elif ibc is not None:
-        summary_parts.append("o recuo mensal da atividade exige confirmação nas próximas divulgações")
-    if fiscal_pressure and credit_pressure:
-        summary_parts.append("fiscal e crédito exigem seleção de risco")
-    elif fiscal_pressure:
-        summary_parts.append("a pressão fiscal exige atenção aos juros longos")
-    elif credit_pressure:
-        summary_parts.append("as condições de crédito exigem atenção à capacidade de pagamento")
-    summary = "; ".join(summary_parts) + "."
+    if selic is not None:
+        summary_parts.append(f"Selic {_format_br(selic, 2, '%')} (limiar de carrego forte da regra: 10,00%)")
+    if ipca is not None:
+        summary_parts.append(f"IPCA 12m {_format_br(ipca, 2, '%')} (teto da faixa da meta: 4,50%)")
+    if ibc is not None:
+        summary_parts.append(f"IBC-Br {_format_br(ibc, 2, '%')} m/m")
+    if debt_change is not None:
+        summary_parts.append(f"dívida {_format_br(debt_change, 1, ' p.p.')} em 12m")
+    if delinquency is not None:
+        summary_parts.append(f"inadimplência {_format_br(delinquency, 1, '%')} (limiar de pressão: 4,0%)")
+    summary = ("; ".join(summary_parts) + ".") if summary_parts else "Sem insumos aprovados para resumir o regime."
 
     if rates_restrictive:
         carry_state, carry_tone = "forte", "positive"
@@ -191,31 +188,34 @@ def build_investment_lens(data: dict, allocation: list[dict]) -> dict:
     ]
 
     changes = []
-    if inflation_pressure:
-        changes.append("desinflação persistente")
-    if fiscal_pressure:
-        changes.append("estabilização do prêmio fiscal")
-    if rates_restrictive:
-        changes.append("ritmo e extensão dos cortes de juros")
-    if credit_pressure:
-        changes.append("normalização da inadimplência e dos spreads")
+    if ipca is not None:
+        changes.append(f"IPCA 12m {_format_br(ipca, 2, '%')} cruzar o teto de 4,50% "
+                       f"(distância {_format_br(abs(ipca - 4.5), 2, ' p.p.')})")
+    if selic is not None:
+        changes.append(f"Selic {_format_br(selic, 2, '%')} cruzar o limiar de 10,00% da regra "
+                       f"(distância {_format_br(abs(selic - 10), 2, ' p.p.')})")
+    if debt_change is not None:
+        changes.append(f"variação da dívida em 12m ({_format_br(debt_change, 1, ' p.p.')}) inverter de sinal")
+    if delinquency is not None:
+        changes.append(f"inadimplência {_format_br(delinquency, 1, '%')} cruzar 4,0% "
+                       f"(distância {_format_br(abs(delinquency - 4), 1, ' p.p.')})")
     if not changes:
-        changes.append("novas surpresas em inflação, atividade e juros")
+        changes.append("bases aprovadas voltarem a sustentar a leitura")
 
     dominant_assets = ", ".join(favored) if favored else "nenhuma classe com sinal dominante"
     caution_assets = ", ".join(caution) if caution else "nenhuma classe em cautela adicional"
     playbook = [
         {
             "label": "Leitura dominante",
-            "text": f"{dominant_assets}. O sinal resume o cenário-base; não define peso de carteira.",
+            "text": f"{dominant_assets} — {summary} O sinal resume o cenário-base; não define peso de carteira.",
         },
         {
             "label": "Onde exigir prêmio",
-            "text": f"{caution_assets}. Preço, prazo, liquidez e qualidade precisam compensar o risco observado.",
+            "text": f"{caution_assets}. Exigir prêmio enquanto os limiares da linha seguinte não forem cruzados.",
         },
         {
             "label": "O que pode virar a leitura",
-            "text": "; ".join(changes).capitalize() + ".",
+            "text": "; ".join(changes) + ".",
         },
     ]
 
@@ -298,62 +298,48 @@ def build_allocation_view(data: dict) -> list[dict]:
             "asset_class": "Pós-fixados",
             "stance": "favorece" if rates_restrictive else "neutro",
             "rationale": ("Juros elevados sustentam a remuneração corrente dos pós-fixados." if rates_restrictive else "O retorno dos pós-fixados acompanha a taxa básica; a leitura depende da trajetória dos juros."),
-            "horizon": "próximos meses",
-            "confidence": "alta" if rates_restrictive else "média",
             "evidence": f"Selic {selic_text} · IPCA 12m {ipca_text}",
-            "watch": "Perde força se os cortes de juros acelerarem sem nova pressão inflacionária.",
+            f"watch": f"Vira se a Selic ({selic_text}) cair abaixo do limiar de 10,00% da regra (distância {_format_br(abs(selic_value - 10) if selic_value is not None else None, 2, ' p.p.')}).",
         },
         {
             "asset_class": "Prefixados",
             "stance": "pede cautela" if inflation_pressure or fiscal_pressure else "neutro",
             "rationale": ("A pressão fiscal exige prêmio e atenção à sensibilidade dos títulos longos." if fiscal_pressure else "A inflação exige atenção ao prêmio e à trajetória esperada dos juros." if inflation_pressure else "Comparar a taxa contratada com a trajetória esperada dos juros e o prazo de investimento."),
-            "horizon": "próximos meses",
-            "confidence": "média",
             "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
-            "watch": "Melhora com desinflação persistente e estabilização do prêmio fiscal.",
+            f"watch": f"Melhora se o IPCA 12m ({ipca_text}) voltar a ≤4,50% e a dívida parar de subir em 12m (hoje {debt_text}).",
         },
         {
             "asset_class": "Tesouro IPCA+",
             "stance": "neutro",
             "rationale": "A proteção inflacionária continua relevante, mas prazos longos carregam volatilidade quando o prêmio fiscal aumenta.",
-            "horizon": "estrutural",
-            "confidence": "média",
             "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
-            "watch": "Prazos longos ganham atratividade quando a taxa real compensa a volatilidade fiscal.",
+            f"watch": f"Comparar a taxa real do título com o breakeven da curva; pressão fiscal cai se a dívida 12m ({debt_text}) inverter de sinal.",
         },
         {
             "asset_class": "Crédito privado",
             "stance": "pede cautela" if credit_pressure else "neutro",
             "rationale": "Spreads precisam compensar juros ao tomador e inadimplência; seleção de emissores permanece central.",
-            "horizon": "próximos meses",
-            "confidence": "média",
             "evidence": f"Juros ao tomador {juros_text} · inadimplência {inad_text}",
-            "watch": "Melhora com estabilização da inadimplência e prêmio adequado por emissor.",
+            f"watch": f"Melhora se a inadimplência ({inad_text}) voltar a <4,0% e os juros ao tomador ({juros_text}) a <25,0% a.a. (limiares da regra).",
         },
         {
             "asset_class": "Bolsa brasileira",
             "stance": "pede cautela" if ibc is not None and ibc < 0 else "neutro",
             "rationale": ("O avanço mensal da atividade ajuda a leitura de receitas; juros e crédito ainda exigem seleção setorial." if activity_positive else "A atividade aguarda uma referência válida." if ibc is None else "A atividade ficou estável na comparação mensal; acompanhe os demais setores." if ibc == 0 else "O recuo mensal da atividade pede atenção às receitas e margens. Um mês isolado não caracteriza uma tendência."),
-            "horizon": "próximos meses",
-            "confidence": "média",
             "evidence": f"IBC-Br {ibc_text} m/m · Selic {selic_text}",
-            "watch": "Ganha força com queda do custo de capital sem perda relevante de atividade.",
+            f"watch": f"Ganha força se o IBC-Br ({ibc_text} m/m) seguir ≥0 com a Selic ({selic_text}) em queda rumo ao limiar de 10,00%.",
         },
         {
             "asset_class": "Fundos imobiliários",
             "stance": "pede cautela" if rates_restrictive else "neutro",
             "rationale": ("Juros altos elevam a taxa de desconto; renda, contratos e qualidade dos imóveis exigem atenção." if rates_restrictive else "Renda recorrente, vacância, contratos e endividamento orientam a análise dos fundos."),
-            "horizon": "próximos meses",
-            "confidence": "média",
             "evidence": f"Selic {selic_text} · juros ao tomador {juros_text}",
-            "watch": "Melhora com fechamento da curva e preservação da renda e ocupação dos imóveis.",
+            f"watch": f"Melhora se a Selic ({selic_text}) cair abaixo de 10,00% (distância {_format_br(abs(selic_value - 10) if selic_value is not None else None, 2, ' p.p.')}) sem deterioração da renda dos fundos.",
         },
         {
             "asset_class": "Dólar e exterior",
             "stance": "neutro",
             "rationale": "A diversificação externa reduz a concentração doméstica, mas o câmbio permanece sensível ao diferencial de juros e ao fiscal.",
-            "horizon": "estrutural",
-            "confidence": "média",
             "evidence": global_readout["evidence"],
             "watch": global_readout["watch"],
         },

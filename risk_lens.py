@@ -41,10 +41,8 @@ def _risk(
     title: str,
     score: int,
     impact: str,
-    description: str,
     evidence: list[str],
     assets: tuple[str, ...],
-    transmission: str,
     trigger: str,
     relief: str,
 ) -> dict:
@@ -55,13 +53,18 @@ def _risk(
         "level": level,
         "tone": tone,
         "impact": impact,
-        "description": description,
         "evidence": evidence or ["Aguardando série dentro da cadência"],
         "assets": list(assets),
-        "transmission": transmission,
         "trigger": trigger,
         "relief": relief,
     }
+
+
+def _dist(value, threshold, decimals=1, suffix=" p.p."):
+    """Distância atual ao limiar da regra; ausência declarada."""
+    if value is None:
+        return "sem dado aprovado"
+    return f"atual {_format_br(value, decimals, suffix)}, distância {_format_br(abs(value - threshold), decimals, suffix)}"
 
 
 def build_risk_lens(data: dict) -> dict:
@@ -121,7 +124,6 @@ def build_risk_lens(data: dict) -> dict:
             title="Inflação e trajetória dos juros",
             score=inflation_score,
             impact="alto",
-            description="Pressão inflacionária e juros altos mantêm a curva de desconto sensível a novas surpresas.",
             evidence=[
                 value for value in (
                     f"IPCA 12m {_format_br(ipca, 1, '%')}" if ipca is not None else "",
@@ -129,15 +131,13 @@ def build_risk_lens(data: dict) -> dict:
                 ) if value
             ],
             assets=("Prefixados", "Tesouro IPCA+", "Fundos imobiliários", "Bolsa brasileira"),
-            transmission="Inflação persistente adia cortes, eleva juros reais e pressiona ativos de maior duration.",
-            trigger="Nova aceleração de serviços, núcleos ou expectativas de inflação.",
-            relief="Desinflação ampla e expectativas convergindo de forma persistente.",
+            trigger=f"Elevado se IPCA 12m >4,50% ({_dist(ipca, 4.5, 2, '%')}) com Selic ≥10,00% ({_dist(selic, 10, 2, '%')}).",
+            relief=f"Alivia se IPCA 12m ≤4,00% ({_dist(ipca, 4.0, 2, '%')}) e Selic <10,00% ({_dist(selic, 10, 2, '%')}).",
         ),
         _risk(
             title="Prêmio fiscal e curva longa",
             score=fiscal_score,
             impact="alto",
-            description="Nível e direção da dívida influenciam o prêmio exigido para financiar o país e as empresas.",
             evidence=[
                 value for value in (
                     f"Dívida {_format_br(debt_level, 1, '% do PIB')}" if debt_level is not None else "",
@@ -145,15 +145,13 @@ def build_risk_lens(data: dict) -> dict:
                 ) if value
             ],
             assets=("Prefixados", "Tesouro IPCA+", "Dólar e exterior", "Bolsa brasileira"),
-            transmission="Piora fiscal abre a curva longa, encarece capital e pode pressionar câmbio e múltiplos.",
-            trigger="Revisão adversa de metas, resultado primário ou projeção de dívida.",
-            relief="Estabilização crível da dívida acompanhada por execução fiscal consistente.",
+            trigger=f"Elevado se dívida ≥80,0% do PIB ({_dist(debt_level, 80, 1, '%')}) ou alta ≥1,0 p.p. em 12m ({_dist(debt_change, 1, 1)}).",
+            relief=f"Alivia se dívida <75,0% do PIB ({_dist(debt_level, 75, 1, '%')}) e variação 12m ≤0 ({_dist(debt_change, 0, 1)}).",
         ),
         _risk(
             title="Crédito e capacidade de pagamento",
             score=credit_score,
             impact="médio-alto",
-            description="Juros ao tomador e inadimplência mostram quão restritivas permanecem as condições financeiras.",
             evidence=[
                 value for value in (
                     f"Juros {_format_br(borrower_rate, 1, '% a.a.')}" if borrower_rate is not None else "",
@@ -161,20 +159,17 @@ def build_risk_lens(data: dict) -> dict:
                 ) if value
             ],
             assets=("Crédito privado", "Bolsa brasileira", "Fundos imobiliários"),
-            transmission="Crédito caro reduz demanda, aperta caixa e aumenta a dispersão entre emissores e setores.",
-            trigger="Alta adicional da inadimplência, dos spreads ou das recuperações judiciais.",
-            relief="Queda consistente do custo ao tomador com melhora da inadimplência.",
+            trigger=f"Elevado se juros ao tomador ≥30,0% a.a. ({_dist(borrower_rate, 30, 1, '%')}) ou inadimplência ≥4,5% ({_dist(delinquency, 4.5, 1, '%')}).",
+            relief=f"Alivia se juros <25,0% a.a. ({_dist(borrower_rate, 25, 1, '%')}) e inadimplência <4,0% ({_dist(delinquency, 4.0, 1, '%')}).",
         ),
         _risk(
             title="Volatilidade global e câmbio",
             score=global_score,
             impact="alto",
-            description="Aversão global altera fluxos, câmbio, commodities e o prêmio dos ativos brasileiros.",
             evidence=[f"VIX {_format_br(vix, 1)}"] if vix is not None else [],
             assets=("Dólar e exterior", "Bolsa brasileira", "Crédito privado"),
-            transmission="Choques externos fortalecem a busca por proteção e reduzem liquidez para mercados emergentes.",
-            trigger="VIX acima de 25, choque geopolítico ou deterioração simultânea de China e commodities.",
-            relief="Volatilidade abaixo de 20 acompanhada por condições financeiras globais estáveis.",
+            trigger=f"Elevado se VIX ≥25 ({_dist(vix, 25, 1, ' pontos')}).",
+            relief=f"Alivia se VIX <20 ({_dist(vix, 20, 1, ' pontos')}).",
         ),
     ]
     risks.sort(key=lambda item: item["score"], reverse=True)

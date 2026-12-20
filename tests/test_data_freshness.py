@@ -83,7 +83,7 @@ def test_overview_filters_each_source_and_market_reference_independently():
     assert data == before
 
 
-@pytest.mark.parametrize("page", ["Hoje", "Brasil", "Investimentos", "Radar", "Conteúdo", "Dados & Fontes"])
+@pytest.mark.parametrize("page", ["Hoje", "Brasil", "Alocação", "Dados & Fontes"])
 def test_ui_never_reads_economic_values_under_expired_audit(tmp_path, monkeypatch, page):
     import indicadores_macro_br as app
     path = tmp_path / "audit.json"

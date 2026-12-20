@@ -1200,3 +1200,6 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
 [data-testid="stDataFrame"] { font-variant-numeric:tabular-nums; }
 h1, h2, h3, h4 { letter-spacing:.01em; }
 @media (max-width:720px){ .term-section strong{font-size:1rem;} .term-table{font-size:.8rem;} }
+/* rodada 2: agenda destacada + resumo cliente */
+.term-table tr.row-ok td { background: rgba(74,223,161,.06); }
+[data-testid="stCode"] { font-size:.85rem; }

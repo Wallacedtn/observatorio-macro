@@ -13,8 +13,11 @@ def test_sem_codigo_morto_legacy_nem_bug_comparison():
                  "render_bloco_mundo_painel", "render_reference_reports",
                  "render_bloco_noticias", "get_comparacao_tesouro_pre_vs_curva"):
         assert f"def {name}" not in APP
-    # bug P0: `comparison` indefinido quebrava Atividade/Crédito/Expectativas
-    assert APP.count("signal-comparison") == 1  # só em _signal_card, com parâmetro
+    # bug P0: `comparison` indefinido; rodada 2 apagou _signal_card (sem chamador)
+    assert "signal-comparison" not in APP
+    assert "def _signal_card" not in APP
+    assert "def render_sources_methodology" not in APP
+    assert "_INDICATOR_GUIDES" not in APP
 
 
 def test_sem_subnavegacao_redundante():
@@ -22,12 +25,15 @@ def test_sem_subnavegacao_redundante():
     assert '"Agenda macro", "Riscos monitorados"' not in APP
     assert '"Saúde dos dados", "Catálogo de fontes", "Metodologia"' not in APP
     assert '"Painel", "Histórico"' not in APP
-    assert "render_indicator_guide(" not in APP.replace("def render_indicator_guide(", "")
+    assert "render_indicator_guide" not in APP
+    assert '"Mercados", "Atividade", "Crédito", "Expectativas"' not in APP  # Brasil sem sub-abas
+    assert '["Hoje", "Brasil", "Alocação", "Dados & Fontes"]' in APP
 
 
 def test_delta_invertido_onde_subir_e_ruim():
-    assert APP.count("invert_delta_colors=True") >= 8
+    # termômetro de cards saiu na rodada 2; cores de delta vivem no ticker/KPI
     assert "PTAX – dólar (R$) – intraday" not in APP
+    assert "metric_card(" not in APP
 
 
 def _run(code):
@@ -43,7 +49,8 @@ def test_dados_fontes_tabela_unica(tmp_path, monkeypatch):
     path.write_text(json.dumps(payload), encoding="utf-8")
     monkeypatch.setattr(app, "DATA_STATUS_JSON", path)
     text = _run("import indicadores_macro_br as app\napp.render_data_quality({})")
-    assert "bases aptas" in text and "term-table" in text and "Cadência" in text
+    assert "Auditoria das bases" in text and "term-table" in text and "Cadência" in text
+    assert "bases aptas" not in text  # contagem X/Y só no cabeçalho
     assert "data-trust-hero" not in text
 
 

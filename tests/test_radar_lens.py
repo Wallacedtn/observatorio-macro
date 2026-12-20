@@ -69,10 +69,7 @@ def test_linguagem_permanece_informativa():
 
 
 def test_cartao_da_agenda_nao_herda_cor_global_do_selo_de_impacto():
+    # rodada 2: agenda virou tabela única (sem cards); destaque é row-ok
     app = (ROOT / "indicadores_macro_br.py").read_text(encoding="utf-8")
-    css = (ROOT / "css" / "theme_ion.css").read_text(encoding="utf-8")
-
-    assert 'agenda-priority-card agenda-impact-{impact_class}' in app
-    assert 'agenda-priority-card impact-{impact_class}' not in app
-    assert ".agenda-priority-card.agenda-impact-high" in css
-    assert ".agenda-priority-card.agenda-impact-medium" in css
+    assert "agenda-priority-card" not in app
+    assert "row-ok" in app and "position < 6" in app
