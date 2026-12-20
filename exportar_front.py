@@ -1013,7 +1013,8 @@ class Exportador:
                 "mais tempo." if v > 4.5 else
                 f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, dentro da "
                 "faixa da meta (teto de 4,50%): alivia a pressão sobre os juros."),
-            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "regional"))))
+            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "ipca-e", "especial",
+                         "regional"))))
         tiles.append(self._tile(
             g, "IPCA do mês", term.SRC_IPCA,
             "Inflação do mês; composição e núcleos dizem a persistência.",
@@ -1026,7 +1027,8 @@ class Exportador:
                 + (f", {term.fmt_br(d, 2, ' p.p.', signed=True)} vs o mês "
                    "anterior" if d is not None else "")
                 + ": entra na conta do IPCA de 12 meses e da correção do IPCA+."),
-            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "regional"))))
+            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "ipca-e", "especial",
+                         "regional"))))
         tiles.append(self._tile(
             g, "IPCA-15 do mês", None,
             "Prévia do IPCA; antecipa a leitura do mês cheio.",

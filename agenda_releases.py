@@ -29,6 +29,11 @@ BLS_ICS_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
 BEA_ICS_URL = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
 FED_FOMC_CALENDAR_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 IBGE_CALENDAR_URL = "https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html"
+# A página HTML do IBGE fica atrás de desafio anti-bot (Cloudflare) e o
+# parser devolvia 0 eventos: a agenda saía sem IPCA/PIM/PMC/PMS/PNAD/PIB
+# e a grade mostrava "sem divulgação prevista" para o IPCA. A API oficial
+# de calendário (servicodados) é a fonte primária; HTML é só fallback.
+IBGE_CALENDARIO_API_URL = "https://servicodados.ibge.gov.br/api/v3/calendario/"
 ECB_MGCGC_URL = "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
 EUROSTAT_RELEASE_CALENDAR_URL = "https://ec.europa.eu/eurostat/web/main/news/release-calendar"
 EUROSTAT_EVENTS_JSON_URL = "https://ec.europa.eu/eurostat/o/calendars/eventsJson"
@@ -1097,6 +1102,94 @@ def _parse_ibge_calendar(html: str) -> pd.DataFrame:
     return df
 
 
+
+# alias_produto da API -> nome de evento com a palavra que a grade procura
+# (proxima() casa por termo: ipca, ipca-15, pim, pmc, pms, pnad, pib).
+# IPCA-E e INPC ficam fora de propósito: não são o IPCA da grade.
+_IBGE_EVENTOS = {
+    "indice-nacional-de-precos-ao-consumidor-amplo":
+        ("Brasil: IPCA (IBGE)", "inflação", "alta"),
+    "indice-nacional-de-precos-ao-consumidor-amplo-15":
+        ("Brasil: IPCA-15 (IBGE)", "inflação", "alta"),
+    "pesquisa-industrial-mensal-producao-fisica-brasil":
+        ("Brasil: indústria PIM (IBGE)", "atividade", "média"),
+    "pesquisa-mensal-de-comercio":
+        ("Brasil: varejo PMC (IBGE)", "atividade", "média"),
+    "pesquisa-mensal-de-servicos":
+        ("Brasil: serviços PMS (IBGE)", "atividade", "média"),
+    "pesquisa-nacional-por-amostra-de-domicilios-continua-mensal":
+        ("Brasil: desemprego PNAD Contínua (IBGE)", "trabalho", "alta"),
+    "pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral":
+        ("Brasil: desemprego PNAD Contínua trimestral (IBGE)",
+         "trabalho", "alta"),
+    "contas-nacionais-trimestrais":
+        ("Brasil: PIB — contas nacionais trimestrais (IBGE)",
+         "atividade", "alta"),
+}
+
+
+def _parse_ibge_calendario_api(payload: object) -> pd.DataFrame:
+    """API v3 calendário: data_divulgacao vem em UTC (12:00 = 09:00 BRT)."""
+    items = payload.get("items") if isinstance(payload, dict) else None
+    rows: list[dict] = []
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        meta = _IBGE_EVENTOS.get(str(item.get("alias_produto") or ""))
+        if not meta:
+            continue
+        try:
+            dt_utc = datetime.strptime(
+                str(item.get("data_divulgacao") or ""),
+                "%d/%m/%Y %H:%M:%S").replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        dt = dt_utc.astimezone(ZoneInfo("America/Sao_Paulo"))
+        evento, tipo, importancia = meta
+        mes, ano = item.get("mes_referencia_inicio"), \
+            item.get("ano_referencia_inicio")
+        rows.append({
+            "data": dt.date().isoformat(),
+            "hora_local": dt.strftime("%H:%M"),
+            "timezone": "America/Sao_Paulo",
+            "regiao": "BR",
+            "pais": "Brasil",
+            "evento": evento,
+            "referencia": (f"{int(mes):02d}/{int(ano)}"
+                           if mes and ano else ""),
+            "tipo": tipo,
+            "importancia": importancia,
+            "fonte": "IBGE",
+            "url": IBGE_CALENDAR_URL,
+        })
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    return df.drop_duplicates(subset=["data", "evento"]).reset_index(
+        drop=True)
+
+
+def _fetch_ibge_calendario_api() -> pd.DataFrame:
+    hoje = date.today()
+    frames = []
+    pagina = 1
+    while pagina <= 10:
+        payload = _fetch_json(IBGE_CALENDARIO_API_URL, {
+            "de": (hoje - timedelta(days=7)).isoformat(),
+            "ate": (hoje + timedelta(days=400)).isoformat(),
+            "qtd": 100, "page": pagina})
+        frames.append(_parse_ibge_calendario_api(payload))
+        total = payload.get("totalPages") if isinstance(payload, dict) else 1
+        if pagina >= int(total or 1):
+            break
+        pagina += 1
+    frames = [f for f in frames if f is not None and not f.empty]
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, ignore_index=True).drop_duplicates(
+        subset=["data", "evento"]).reset_index(drop=True)
+
+
 def _parse_ecb_mgcgc(html: str) -> pd.DataFrame:
     # Captura "DD/MM/YYYY" seguido de descrição (mesmo que haja tags entre).
     pat = re.compile(
@@ -1178,14 +1271,23 @@ def atualizar_agenda_releases_csv(
     except Exception:
         fontes["Fed_fomc_html"] = 0
 
-    # 2) Brasil — IBGE (página oficial "calendário de divulgações")
+    # 2) Brasil — IBGE: API oficial de calendário (primária; a página
+    # HTML fica atrás de anti-bot e devolvia 0) com HTML de fallback.
+    df_ibge = pd.DataFrame()
     try:
-        ibge_html = _fetch_text(IBGE_CALENDAR_URL)
-        df_ibge = _parse_ibge_calendar(ibge_html)
-        frames.append(df_ibge)
-        fontes["IBGE_html"] = int(len(df_ibge))
+        df_ibge = _fetch_ibge_calendario_api()
+        fontes["IBGE_api"] = int(len(df_ibge))
     except Exception:
-        fontes["IBGE_html"] = 0
+        fontes["IBGE_api"] = 0
+    if df_ibge.empty:
+        try:
+            ibge_html = _fetch_text(IBGE_CALENDAR_URL)
+            df_ibge = _parse_ibge_calendar(ibge_html)
+            fontes["IBGE_html"] = int(len(df_ibge))
+        except Exception:
+            fontes["IBGE_html"] = 0
+    if not df_ibge.empty:
+        frames.append(df_ibge)
 
     # 2b) Brasil — BCB (iCal oficial por calendário temático)
     try:

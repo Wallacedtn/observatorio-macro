@@ -46,6 +46,10 @@ function sinalFmt(v, dec, sufixo) {
    Verde/vermelho ficam só onde há juízo explícito (favorece/pede cautela por
    classe) ou fato de auditoria. */
 function direcaoInfo(d, delta) {
+  /* ausência declarada ("semana indisponível... ~7 dias") não tem direção:
+     sem isto o parse numérico achava o 7 e desenhava ▲ numa ausência. */
+  if (/indisponivel|sem observacao|sem divulgacao|fora da leitura/.test(norm(delta)))
+    return {cls: "mut", seta: "●"};
   const t = norm(d);
   if (/alta|up|sobe|favor|positiv/.test(t)) return {cls: "dir", seta: "▲"};
   if (/baixa|queda|down|cai|desfavor|negativ|fecha|fechando/.test(t)) return {cls: "dir", seta: "▼"};
@@ -58,6 +62,16 @@ function direcaoInfo(d, delta) {
   const n = typeof delta === "number" ? delta : parseNum(delta);
   if (isFinite(n) && n !== 0) return {cls: "dir", seta: n > 0 ? "▲" : "▼"};
   return {cls: "mut", seta: "●"};
+}
+
+/* célula "na semana": número com seta neutra; ausência declarada em texto
+   miúdo, sem seta nem negrito (não é movimento, é falta de observação). */
+function semanaCell(semana) {
+  if (/indisponivel|sem observacao/.test(norm(semana)))
+    return '<td class="mut"><span class="sub">' + esc(semana) + "</span></td>";
+  const ds = direcaoInfo(null, semana);
+  return '<td class="' + ds.cls + '"><strong>' + ds.seta + " " +
+    esc(sinalFmt(semana) || "—") + "</strong></td>";
 }
 function badgeLeitura(leitura) {
   const t = norm(leitura);
@@ -242,7 +256,7 @@ function montarTopo() {
     return '<span class="tick"' + (copia ? ' aria-hidden="true"' : "") + ">" + esc(i.rotulo || i.nome || "") +
       "<b>" + esc(valorFmt(i.valor) || "—") + "</b>" +
       (tem(i.delta) ? '<span class="' + di.cls + '">' + di.seta + " " + esc(sinalFmt(i.delta)) + "</span>" : "") +
-      (tem(i.semana) ? ' <span class="tick-semana">semana ' + esc(sinalFmt(i.semana)) + "</span>" : "") +
+      (tem(i.semana) && /^[+\-−]/.test(String(i.semana).trim()) ? ' <span class="tick-semana">semana ' + esc(sinalFmt(i.semana)) + "</span>" : "") +
       (tem(i.referencia) ? " <small>" + esc(i.referencia) + "</small>" : "") + "</span>";
   };
   $("#ticker").innerHTML = itens.length
@@ -391,7 +405,7 @@ function telaHoje(d) {
             (tem(m.referencia) ? '<span class="sub">' + esc([m.unidade, m.referencia].filter(tem).join(" · ")) + "</span>" : "") +
             "</td><td><strong>" + esc(valorFmt(m.valor) || "—") + "</strong></td>" +
             '<td class="' + di.cls + '"><strong>' + di.seta + " " + esc(sinalFmt(m.delta) || "—") + "</strong></td>" +
-            (temSemana ? '<td class="' + ds.cls + '"><strong>' + ds.seta + " " + esc(sinalFmt(m.semana) || "—") + "</strong></td>" : "") +
+            (temSemana ? semanaCell(m.semana) : "") +
             "</tr>";
         }).join("") + "</tbody></table></div>" +
         '<p class="nota">▲▼ mostram só a direção, sem juízo: dólar caindo ou curva fechando é bom ou ruim conforme a posição do cliente — a leitura por posição está no passo 3.</p>',
@@ -582,7 +596,7 @@ function telaHoje(d) {
         '<span class="sub">' + esc(o.referencia || "") + "</span></td><td>" +
         (tem(o.valor) ? "<strong>" + esc(valorFmt(o.valor)) + "</strong>" : '<span class="mut">só variação</span>') + "</td>" +
         '<td class="' + di.cls + '"><strong>' + di.seta + " " + esc(sinalFmt(o.variacao_pct, 2, "%") || "—") + "</strong></td>" +
-        (temSemana ? '<td class="' + ds.cls + '"><strong>' + ds.seta + " " + esc(sinalFmt(o.semana, 2, "%") || "—") + "</strong></td>" : "") +
+        (temSemana ? semanaCell(o.semana) : "") +
         "</tr>";
     };
     const grupos = [];
