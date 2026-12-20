@@ -20,13 +20,15 @@ const fmt = (v, d = 2) => v == null ? "—" :
 
 /* ---------- camada simples: usa campos novos, deriva dos antigos ---------- */
 const NOME_CURTO = {
-  "Meta Selic": "Selic", "Breakeven 5a (Fisher)": "Inflação de equilíbrio 5a",
+  "Meta Selic": "Selic", "Breakeven 5a (Fisher)": "Inflação que o mercado espera (5 anos)",
   "PTAX venda": "Dólar", "ANBIMA 10a": "Juro longo Brasil 10a",
   "Diferencial BR–EUA 10a": "Diferença de juro BR–EUA", "UST 10a": "Juro EUA 10a",
-  "IBC-Br mensal": "Atividade (IBC-Br)", "Indústria PIM m/m": "Indústria",
+  "IBC-Br mensal": "Atividade mensal", "Indústria PIM m/m": "Indústria",
   "Serviços PMS m/m": "Serviços", "Varejo PMC m/m": "Varejo",
-  "Desemprego PNAD": "Desemprego", "Primário 12m gov. central": "Resultado primário 12m",
+  "Desemprego PNAD": "Desemprego", "Primário 12m gov. central": "Contas do governo 12m",
   "Balança comercial mês": "Balança comercial", "Juros às famílias (PF)": "Juros às famílias",
+  "VIX": "Medo global (VIX)", "PIB t/t": "PIB do trimestre",
+  "Crédito / PIB": "Crédito na economia",
 };
 function barraDe(tile) {
   if (typeof tile.barra === "number") return tile.barra;
@@ -37,7 +39,8 @@ function barraDe(tile) {
   return null;
 }
 function seloDe(tile, valor, barra) {
-  const genericos = ["acima do teto da meta", "perto das máximas",
+  const genericos = ["equilíbrio alto", "equilíbrio baixo", "mercado precifica",
+    "acima do teto da meta", "perto das máximas",
     "longe das máximas", "medo baixo", "parada desde set"];
   if (tile.selo && !genericos.includes(tile.selo)) return tile.selo;
   if (valor == null) return "";
@@ -52,7 +55,7 @@ function seloDe(tile, valor, barra) {
     return m ? `parada desde ${meses[Number(m[1]) - 1]}/${m[2]}` : valor >= 10 ? "juro alto" : "taxa básica";
   }
   if (n === "CDI 12 meses") return "pós-fixado em 12 meses";
-  if (n.startsWith("Breakeven")) return barra >= 85 ? "equilíbrio alto" : barra <= 15 && barra != null ? "equilíbrio baixo" : "mercado precifica";
+  if (n.startsWith("Breakeven")) return valor > 4.5 ? "acima do teto da meta" : valor >= 3 ? "acima da meta (3%)" : "perto da meta (3%)";
   if (n === "PTAX venda") return !sinalDelta ? "dólar oficial" : sinalDelta < 0 ? "dólar mais barato" : "dólar mais caro";
   if (n === "Ibovespa") {
     const m = String(tile.leitura || "").match(/máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2})\/\d{4}\)/);
@@ -66,7 +69,7 @@ function seloDe(tile, valor, barra) {
   if (n === "Dívida bruta") return barra >= 85 ? "perto do recorde" : valor >= 80 ? "dívida alta" : "dívida do governo";
   if (n.startsWith("Primário")) return valor < 0 ? "déficit em 12 meses" : "superávit em 12 meses";
   if (n.startsWith("Balança")) return valor >= 0 ? "superávit no mês" : "déficit no mês";
-  if (n === "Inadimplência total") return barra >= 85 ? "no topo da série" : valor >= 4 ? "crédito sob pressão" : "atraso controlado";
+  if (n === "Inadimplência total") return barra >= 85 ? "no topo da série" : valor >= 4 ? "inadimplência alta" : "atraso controlado";
   if (n.startsWith("Juros às famílias")) return valor >= 30 ? "crédito caro" : "custo do crédito";
   if (n === "Crédito / PIB") return barra >= 75 ? "crédito alto" : "tamanho do crédito";
   const rot = {"IBC-Br mensal":"atividade","PIB t/t":"economia","Indústria PIM m/m":"indústria","Serviços PMS m/m":"serviços","Varejo PMC m/m":"varejo"}[n];
@@ -104,7 +107,10 @@ function simples(tile) {
     const m = String(tile.leitura || "").match(/([\d,]+)% (abaixo|acima) da máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2})\/\d{2}(\d{2})\)/);
     if (m) referencia = `máxima 5a ${m[3]} em ${m[4]}/${m[5]} · ${m[1]}% ${m[2]} dela`;
   }
-  return {nome: tile.nome_curto || NOME_CURTO[tile.nome] || tile.nome,
+  return {nomeOriginal: tile.nome, contexto: tile.contexto || "",
+          explicacao: tile.explicacao || "", leitura: tile.leitura || "",
+          nome: (tile.nome === "Breakeven 5a (Fisher)" ? NOME_CURTO[tile.nome]
+                 : tile.nome_curto || NOME_CURTO[tile.nome] || tile.nome),
           valor: valorCurto, valorNum: valor, delta, barra, prox,
           spark: Array.isArray(tile.spark) ? tile.spark : [],
           referencia, selo: seloDe(tile, valor, barra), grupo: tile.grupo};
@@ -126,9 +132,111 @@ function sparkHTML(valores, grande) {
     <circle cx="${lx}" cy="${ly}" r="3" fill="${cor}"/></svg>`;
 }
 
+
+/* ---------- tripé de cada número (regra do Wallace, 20/12 20:27) ----------
+   Nível + referência pra julgar (alto/baixo vs quê) + consequência.
+   Sem propósito no card, o item sai; difícil de interpretar vira
+   clicável com box de 2-3 linhas. Nada de número solto. */
+const EXPLICA = {
+  "IPCA 12 meses": ["Inflação oficial acumulada em 12 meses (IBGE).",
+    "Meta de 3,00% ao ano, teto de 4,50%: acima do teto, o Banco Central não tem espaço pra baixar a Selic.",
+    "Corrige o IPCA+ e corrói o poder de compra: é contra ela que o rendimento real se mede."],
+  "IPCA do mês": ["Inflação oficial de um mês (IBGE).",
+    "Mês leve fica perto de 0,25% (ritmo da meta); 0,60% ou mais é mês pesado. Um mês isolado oscila com alimento e energia.",
+    "Entra na correção do IPCA+ e na conta dos 12 meses; a tendência aparece nos núcleos."],
+  "IPCA-15 do mês": ["Prévia da inflação do mês, coletada antes do IPCA cheio (IBGE).",
+    "Compare com o mês anterior e com a expectativa do Focus: surpresa pra cima endurece a leitura de juros.",
+    "Antecipa a direção do IPCA; não substitui o número final."],
+  "Meta Selic": ["Taxa básica de juros, definida pelo Copom (Banco Central).",
+    "Dois dígitos é juro alto: pós-fixado rende perto disso, sem precisar correr risco.",
+    "Define o rendimento do pós-fixado (CDI anda colado nela) e o custo do dinheiro na economia."],
+  "CDI 12 meses": ["Quanto rendeu em 12 meses a taxa do pós-fixado (CDB, LCI/LCA e fundo DI acompanham o CDI).",
+    "Compare com a inflação de 12 meses: a diferença é o ganho real de quem ficou no pós.",
+    "É a régua pra julgar qualquer promessa de rentabilidade em renda fixa."],
+  "Breakeven 5a (Fisher)": ["Inflação média dos próximos 5 anos embutida nos preços: pré de 5 anos paga a taxa fixa, IPCA+ paga inflação + taxa real, e a diferença entre os dois é essa inflação esperada.",
+    "Meta de 3,00% ao ano (teto 4,50%): bem acima disso, o mercado não acredita que a inflação volta pra meta tão cedo.",
+    "Se a inflação média de 5 anos ficar abaixo desse número, o pré ganha do IPCA+; acima, o IPCA+ ganha. É a conta pra escolher entre os dois."],
+  "PTAX venda": ["Cotação oficial do dólar apurada pelo Banco Central a cada pregão.",
+    "Julga-se pela faixa de 12 meses e pelo movimento da semana, não pelo nível sozinho.",
+    "Dólar subindo encarece importado e viagem e infla o retorno em reais de ativo lá fora; caindo, o contrário."],
+  "Ibovespa": ["Índice das ações mais negociadas da B3, em pontos, sem contar dividendos.",
+    "Nível sozinho não diz se está caro: compare com a máxima de 5 anos e com o movimento da semana.",
+    "Bolsa subindo com juro alto costuma vir de lucro ou fluxo estrangeiro; caindo, o pós-fixado fica ainda mais atraente na comparação."],
+  "ANBIMA 10a": ["Taxa que o mercado cobra pra emprestar ao governo por 10 anos em taxa fixa (curva ANBIMA).",
+    "Acima de 12,5% ao ano é juro longo alto; a faixa histórica está na box e na barrinha do card.",
+    "Sobe quando a confiança fiscal piora ou a inflação esperada aumenta — e derruba o preço de quem já tem título longo no extrato."],
+  "Diferencial BR–EUA 10a": ["Diferença entre o juro de 10 anos do Brasil e o dos EUA (100 bp = 1 ponto percentual). Não é EMBI+ nem CDS.",
+    "É o prêmio que o mercado cobra pelo risco Brasil: perto do mínimo recente, o prêmio está menor; subindo, o risco percebido aumentou.",
+    "Prêmio subindo pressiona dólar e juro longo daqui; caindo, abre espaço pra taxa longa menor."],
+  "UST 10a": ["Taxa do título de 10 anos do governo americano: o custo do dinheiro no mundo.",
+    "Julga-se pela faixa histórica (na box): perto do topo da faixa, é juro americano alto.",
+    "Juro americano alto puxa o dólar pra cima, segura o juro longo no Brasil e compete com a renda fixa daqui — o investidor global exige mais pra ficar."],
+  "VIX": ["Índice do medo: oscilação esperada da bolsa americana embutida nas opções do S&P 500, em pontos.",
+    "Abaixo de 20, medo baixo; 20 a 25, atenção; acima de 25, medo alto.",
+    "VIX subindo costuma vir com dólar forte e bolsa caindo aqui; baixo, o ambiente pra risco fica mais calmo."],
+  "IBC-Br mensal": ["Índice mensal de atividade do Banco Central; antecede o PIB trimestral. Não é o PIB.",
+    "Perto de zero é atividade parada; negativo vários meses é economia encolhendo.",
+    "Atividade fraca piora lucro e emprego, mas abre espaço pro Banco Central baixar o juro se a inflação deixar."],
+  "PIB t/t": ["Crescimento da economia de um trimestre pro outro (IBGE), descontada a época do ano.",
+    "Negativo é economia encolhendo; dois trimestres negativos seguidos é o critério técnico de recessão.",
+    "Sustenta (ou não) lucro das empresas, emprego e arrecadação do governo."],
+  "Indústria PIM m/m": ["Produção da indústria no mês (IBGE).",
+    "É o setor que mais oscila com juro e crédito; um mês isolado não faz tendência, o trimestre confirma.",
+    "Indústria fraca por vários meses antecipa emprego e lucro industrial piores."],
+  "Serviços PMS m/m": ["Volume de serviços no mês (IBGE), maior pedaço do PIB.",
+    "Serviço é o setor mais ligado a renda e emprego — e o que mais pressiona a inflação de serviços.",
+    "Serviço forte com desemprego baixo segura a inflação e, com ela, a Selic alta."],
+  "Varejo PMC m/m": ["Vendas do varejo no mês (IBGE): termômetro do consumo das famílias.",
+    "Consumo forte sustenta receita das empresas; fraco por vários meses é sinal de renda apertada.",
+    "Varejo aquecido com crédito caro costuma virar inadimplência depois."],
+  "Desemprego PNAD": ["Taxa de desocupação (IBGE), média de três meses: parcela de quem procura trabalho e não encontra.",
+    "Perto do mínimo da série é mercado de trabalho apertado; acima de 8%, folgado.",
+    "Desemprego baixo sustenta renda e consumo — e mantém pressão sobre a inflação de serviços."],
+  "Dívida bruta": ["Tudo que o governo geral deve, em % do PIB (Banco Central).",
+    "O nível importa menos que a trajetória: subindo vários pontos em 12 meses, o mercado cobra juro maior pra financiar o governo.",
+    "Dívida subindo mantém o juro de longo prazo alto — bom pra quem compra título longo hoje, ruim pra quem já tem no extrato."],
+  "Primário 12m gov. central": ["Receitas menos despesas do governo central em 12 meses, antes de pagar juros.",
+    "Negativo é déficit primário: nem antes dos juros a conta fecha, e a dívida sobe pela conta de juros por cima.",
+    "É o esforço fiscal que decide se a dívida estabiliza ou continua subindo."],
+  "Balança comercial mês": ["Exportações menos importações de bens no mês, em dólares.",
+    "Superávit traz dólar ao país; déficit tira. O acumulado de 12 meses diz mais que um mês.",
+    "Superávit consistente ajuda a segurar o câmbio; virando déficit, o dólar fica mais sensível."],
+  "Inadimplência total": ["Parcela do crédito com atraso acima de 90 dias (Banco Central).",
+    "Acima de 4% já é patamar de atenção; no topo da série, o crédito está deteriorando.",
+    "Inadimplência subindo aperta consumo, lucro de banco e varejo — e pede critério com emissor de crédito privado."],
+  "Juros às famílias (PF)": ["Taxa média que as famílias pagam no crédito (Banco Central).",
+    "Bem acima da Selic por risco e prazo: acima de 30% ao ano, crédito muito caro pra família.",
+    "Compete com o consumo e com a renda disponível; é o outro lado do rendimento alto da renda fixa."],
+  "Crédito / PIB": ["Estoque de crédito na economia em relação ao PIB (Banco Central).",
+    "Subindo rápido com inadimplência junto é endividamento; estável é sistema financeiro do mesmo tamanho.",
+    "Crédito crescendo sustenta consumo e investimento hoje — e vira atraso amanhã se a renda não acompanhar."],
+};
+function faixaJulgamento(t) {
+  const ctx = String(t.contexto || "");
+  const m = ctx.match(/faixa de (.+?) a (.+?)[.;]/);
+  const desde = ctx.match(/desde ([a-zç]{3}\/\d{4})/);
+  if (!m) return "";
+  const onde = t.barra == null ? "" : t.barra >= 80 ? " — perto do topo dessa faixa"
+    : t.barra <= 20 ? " — perto do fundo dessa faixa" : " — no meio dessa faixa";
+  return `Pra julgar: faixa de ${m[1]} a ${m[2]}${desde ? ` desde ${desde[1]}` : ""}${onde}.`;
+}
+function explicaTile(t) {
+  const e = EXPLICA[t.nomeOriginal];
+  if (!e) return "";
+  const faixa = faixaJulgamento(t);
+  return `<details class="conceito explica"><summary><span class="palavra">${esc(t.nome)}</span> <span class="info-i" title="o que é, como julgar e o que muda">i</span></summary>
+    <div class="det"><b>${esc(t.nome)} · ${esc(t.valor)}</b><br>${esc(e[0])}<br>${esc(e[1])}${faixa ? `<br>${esc(faixa)}` : ""}<br><b>E daí:</b> ${esc(e[2])}</div></details>`;
+}
+function explicaTexto(rotulo, titulo, linhas) {
+  return `<details class="conceito explica"><summary><span class="palavra">${esc(rotulo)}</span> <span class="info-i" title="o que é, como julgar e o que muda">i</span></summary>
+    <div class="det"><b>${esc(titulo)}</b><br>${linhas.map(esc).join("<br>")}</div></details>`;
+}
+
 /* ---------- glossário mínimo p/ JSON antigo ---------- */
 function glossar(t) {
   return String(t || "")
+    .replace(/inflação de equilíbrio( da curva)?( \(breakeven\))?/gi, "inflação que o mercado espera")
+    .replace(/\bbreakeven\b/gi, "inflação que o mercado espera")
     .replace(/\bPAF\b/g, "plano de financiamento da dívida do Tesouro")
     .replace(/\bBC\b(?=\s+(reduz|eleva|mantém|corta|decide|anuncia))/g, "Banco Central")
     .replace(/papéis corrigidos pela Taxa Selic/g, "papéis atrelados à Selic")
@@ -138,7 +246,7 @@ function glossar(t) {
     .replace(/\s{2,}/g, " ").trim();
 }
 const IMPACTO_CURTO = {
-  fiscal: "Dívida alta mantém o juro longo pressionado — taxa de emissão segue alta.",
+  fiscal: "Dívida alta mantém o juro de longo prazo alto.",
   juros_bc: "Mexe na expectativa de Selic, que é o que define a taxa das emissões.",
   inflacao: "Inflação mexe na expectativa de juros — e na taxa que as emissões pagam.",
   credito: "Crédito apertando pede mais critério com o emissor.",
@@ -346,9 +454,11 @@ function ligarMontador(d) {
 }
 
 /* ---------- blocos da home ---------- */
-function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia) {
+function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile) {
   const grafico = sparkHTML(spark, true);
-  return `<div class="card big"><div class="rot">${esc(rot)}</div>
+  const titulo = tile && EXPLICA[tile.nomeOriginal]
+    ? explicaTile({...tile, nome: rot}) : esc(rot);
+  return `<div class="card big"><div class="rot">${titulo}</div>
     <div class="num">${esc(num)}</div><div class="ctx">${esc(ctx1)}</div>
     ${grafico || barraHTML(barra)}
     <div class="ctx">${esc(ctx2)}</div>
@@ -406,7 +516,7 @@ const EVENTO_SIMPLES = [
   [/Copom|Selic/i, "Copom — decisão de juros"],
   [/Desemprego|PNAD/i, "Desemprego (PNAD)"],
   [/Renda e gastos/i, "Renda e gastos nos EUA"],
-  [/IBC/i, "Atividade (IBC-Br)"],
+  [/IBC/i, "Atividade mensal"],
   [/PIB/i, "PIB — crescimento da economia"],
 ];
 function eventoSimples(e) {
@@ -479,6 +589,15 @@ function mundoHTML(d) {
   const rotulo = {"Stoxx 600 (ETF)": "Europa (Stoxx)", "UST 10a": "Juro EUA 10 anos",
                   "VIX": "VIX — medo do mercado", "Nikkei 225": "Nikkei (Japão)",
                   "S&P 500": "S&P 500 (EUA)", "Nasdaq": "Nasdaq (EUA)", "Petróleo Brent": "Petróleo Brent"};
+  const EXPLICA_MUNDO = {
+    "S&P 500": ["Índice das 500 maiores empresas dos EUA.", "O que importa é a direção do dia e da semana, não o nível em pontos.", "Bolsa americana subindo costuma ajudar a bolsa daqui e segurar o dólar; caindo forte, o contrário."],
+    "Nasdaq": ["Índice das empresas de tecnologia dos EUA.", "É o índice que mais oscila lá fora: direção do dia e da semana é o que conta.", "Tecnologia caindo lá fora costuma pesar no apetite por risco aqui também."],
+    "Nikkei 225": ["Índice da bolsa do Japão, que fecha antes de o Brasil abrir.", "Serve como termômetro da madrugada: direção, não nível.", "Ásia em alta na madrugada tende a abrir o dia com apetite por risco; em queda, cautela."],
+    "Stoxx 600 (ETF)": ["Índice amplo das bolsas da Europa.", "Só a variação interessa aqui: Europa subindo ou caindo no dia.", "Europa em queda costuma vir com dólar forte no mundo todo, inclusive aqui."],
+    "Ouro": ["Preço da onça de ouro em dólar.", "Ouro subindo forte costuma ser busca de proteção em momento de medo; caindo, alívio.", "Não mexe direto na renda fixa daqui, mas confirma (ou não) o clima de medo do VIX."],
+    "Petróleo Brent": ["Preço do barril de petróleo Brent, referência mundial.", "Petróleo subindo pressiona combustível e inflação; caindo, alivia os dois.", "Mexe em Petrobras, inflação esperada e, por tabela, na expectativa de Selic."],
+  };
+  const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
   const sel = quer.map((q) => rows.find((r) => r.ativo === q)).filter(Boolean);
   const ref = sel[0]?.referencia ? String(sel[0].referencia).slice(0, 5) : "";
   const linhas = sel.map((r) => {
@@ -487,22 +606,29 @@ function mundoHTML(d) {
     const extra = r.ativo === "VIX"
       ? (parseNum(r.valor) < 20 ? "medo baixo" : parseNum(r.valor) < 25 ? "medo em atenção" : "medo alto")
       : sem;
-    const valor = r.ativo === "VIX" && !/pts/.test(r.valor) ? `${r.valor} pts` : r.valor;
-    return `<tr><td>${esc(rotulo[r.ativo] || r.ativo)}</td><td>${esc(valor)}</td>
+    const bolsa = ["S&P 500", "Nasdaq", "Nikkei 225", "Stoxx 600 (ETF)"].includes(r.ativo);
+    const valor = bolsa ? "" : r.ativo === "VIX" && !/pts/.test(r.valor) ? `${r.valor} pts` : r.valor;
+    const tile = r.ativo === "UST 10a" ? ind["UST 10a"] : r.ativo === "VIX" ? ind["VIX"] : null;
+    const nome = tile && EXPLICA[tile.nomeOriginal]
+      ? explicaTile({...tile, nome: rotulo[r.ativo] || r.ativo})
+      : EXPLICA_MUNDO[r.ativo]
+        ? explicaTexto(rotulo[r.ativo] || r.ativo, rotulo[r.ativo] || r.ativo, EXPLICA_MUNDO[r.ativo])
+        : esc(rotulo[r.ativo] || r.ativo);
+    return `<tr><td>${nome}</td><td>${esc(valor)}</td>
       <td>${esc(r.variacao_pct || "")}</td><td class="sem">${esc(extra)}</td></tr>`;
   }).join("");
   return `<div class="card"><h2>Lá fora${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
     <table class="mundo">${linhas}</table>
-    <p class="nota">Foto do último fechamento, não é tempo real.</p></div>`;
+    <p class="nota">Foto do último fechamento, não é tempo real. Clique num nome pra ver o que ele muda aqui.</p></div>`;
 }
 function gradeHTML(d) {
   const grupos = {};
   for (const t of d.indicadores || []) (grupos[t.grupo] ||= []).push(simples(t));
   if (!Object.keys(grupos).length) return "";
-  return `<h2 class="secao">Os números · a barrinha mostra onde cada um está na própria história</h2>` +
+  return `<h2 class="secao">Os números</h2><p class="sub">Clique no nome de qualquer número: o que é, como julgar se está alto ou baixo e o que ele muda. O gráfico pequeno mostra a trajetória recente.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
-        `<div class="tile"><div class="t-nome">${esc(t.nome)}</div>
+        `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
           <div class="t-delta">${esc(t.delta)}</div>
           ${sparkHTML(t.spark) || barraHTML(t.barra)}
@@ -535,11 +661,104 @@ function curvaHTML(d) {
     <g fill="#93a1b8" font-size="11"><text x="${X(1) - 12}" y="158">1 ano</text><text x="${X(2) - 4}" y="158">2</text><text x="${X(3) - 4}" y="158">3</text><text x="${X(5) - 4}" y="158">5</text><text x="${X(10) - 34}" y="158">10 anos</text></g>
     ${v10 ? `<g font-size="12" font-weight="700"><text x="428" y="${Y(v10.prefixada) - 6}" fill="#f5b942">${fmt(v10.prefixada)}%</text><text x="428" y="${Y(v10.ipca_mais) - 6}" fill="#4ade80">${fmt(v10.ipca_mais)}%</text></g>` : ""}
     </svg>
-    <div class="legenda"><span>— taxa fixa (pré)</span><span>— IPCA + taxa real</span><span>- - inflação de equilíbrio</span></div>
+    <div class="legenda"><span>— taxa fixa (pré)</span><span>— IPCA + taxa real</span><span>- - inflação que o mercado espera</span></div>
     <p class="curva-num">Em 5 anos: pré paga <b>${fmt(v5.prefixada)}%</b> · IPCA+ paga inflação <b>+ ${fmt(v5.ipca_mais)}%</b></p>
-    <details><summary>O que é isso?</summary><div class="det">É a taxa de cada prazo. Se a inflação média dos próximos 5 anos ficar acima de ${fmt(v5.breakeven)}% ao ano, o IPCA+ ganha do pré; abaixo, o pré ganha. Quem já tem o título vê o preço oscilar no extrato, mas quem fica até o vencimento recebe a taxa contratada.</div></details>
+    <details><summary>O que é isso?</summary><div class="det">Cada linha é a taxa de um prazo. A linha tracejada é a inflação que o mercado espera: em 5 anos, ${fmt(v5.breakeven)}% ao ano — bem acima da meta de 3,00% (teto 4,50%), ou seja, o mercado não acredita que a inflação volta pra meta tão cedo.<br><b>E daí:</b> se a inflação média de 5 anos ficar acima de ${fmt(v5.breakeven)}%, o IPCA+ ganha do pré; abaixo, o pré ganha. Quem já tem o título vê o preço oscilar no extrato, mas quem fica até o vencimento recebe a taxa contratada.</div></details>
   </div>`;
 }
+
+/* ---------- consolidado: para onde a economia está indo ---------- */
+function consolidadoHTML(d) {
+  const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
+  const raw = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, t]));
+  const delta = (n) => { const t = raw[n]; if (!t) return null;
+    const v = parseNum(t.delta); if (v == null) return null;
+    return String(t.delta).trim().startsWith("-") ? -Math.abs(v) : v; };
+  const val = (n) => ind[n]?.valorNum ?? null;
+  const focusRev = (nome) => { const ls=(d.focus?.linhas||[]).filter(l=>l.indicador===nome);
+    const l=ls.sort((a,b)=>b.ano-a.ano)[0]; return l?parseNum(l.revisao_4sem):null; };
+  // sinal: +1 confirma a direção da frente, -1 vai contra, 0 neutro
+  const S = (rotulo, valor, voto, antecedente) => ({rotulo, valor, voto, antecedente: !!antecedente});
+  const frentes = [];
+  { const sinais=[];
+    if (val("IPCA 12 meses")!=null) sinais.push(S("IPCA 12m", ind["IPCA 12 meses"].valor, val("IPCA 12 meses")>4.5?1:val("IPCA 12 meses")<3?-1:0));
+    if (delta("IPCA do mês")!=null) sinais.push(S("IPCA do mês", ind["IPCA do mês"].valor, delta("IPCA do mês")>0.05?1:delta("IPCA do mês")<-0.05?-1:0));
+    if (delta("IPCA-15 do mês")!=null) sinais.push(S("IPCA-15", ind["IPCA-15 do mês"].valor, delta("IPCA-15 do mês")>0.05?1:delta("IPCA-15 do mês")<-0.05?-1:0, true));
+    if (val("Breakeven 5a (Fisher)")!=null) sinais.push(S("Inflação que o mercado espera (5a)", ind["Breakeven 5a (Fisher)"].valor, val("Breakeven 5a (Fisher)")>5?1:val("Breakeven 5a (Fisher)")<4?-1:0, true));
+    const fr=focusRev("IPCA (%)"); if (fr!=null) sinais.push(S("Focus inflação (revisão)", (fr>0?"▲ ":"▼ ")+fmt(Math.abs(fr))+" p.p.", fr>0.02?1:fr<-0.02?-1:0, true));
+    frentes.push({nome:"Inflação", tese:"alta", teseContra:"caindo", cons:"segura a Selic alta por mais tempo", consContra:"abre espaço pra Selic cair", sinais}); }
+  { const sinais=[];
+    if (val("Meta Selic")!=null) sinais.push(S("Selic", ind["Meta Selic"].valor, val("Meta Selic")>=11?1:val("Meta Selic")<8?-1:0));
+    if (val("ANBIMA 10a")!=null) sinais.push(S("Juro longo Brasil 10 anos", ind["ANBIMA 10a"].valor, val("ANBIMA 10a")>=12.5?1:val("ANBIMA 10a")<10.5?-1:0, true));
+    if (val("UST 10a")!=null) sinais.push(S("Juro EUA 10 anos", ind["UST 10a"].valor, val("UST 10a")>=4.3?1:val("UST 10a")<3.5?-1:0));
+    if (val("CDI 12 meses")!=null) sinais.push(S("CDI 12m", ind["CDI 12 meses"].valor, val("CDI 12 meses")>=12?1:val("CDI 12 meses")<8?-1:0));
+    frentes.push({nome:"Juros", tese:"altos", teseContra:"baixos", cons:"pós-fixado e pré curto seguem pagando bem", consContra:"travar taxa longa fica mais importante", sinais}); }
+  { const sinais=[];
+    const neg=(n,r)=>{ if(val(n)!=null) sinais.push(S(r, ind[n].valor, val(n)<-0.1?1:val(n)>0.4?-1:0)); };
+    neg("PIB t/t","PIB do trimestre"); neg("Indústria PIM m/m","Indústria"); neg("Serviços PMS m/m","Serviços");
+    if (val("IBC-Br mensal")!=null) sinais.push(S("Atividade mensal", ind["IBC-Br mensal"].valor, val("IBC-Br mensal")<0.2?1:val("IBC-Br mensal")>0.6?-1:0));
+    if (val("Varejo PMC m/m")!=null) sinais.push(S("Varejo", ind["Varejo PMC m/m"].valor, val("Varejo PMC m/m")<0?1:val("Varejo PMC m/m")>0.5?-1:0));
+    if (val("Desemprego PNAD")!=null) sinais.push(S("Desemprego", ind["Desemprego PNAD"].valor, val("Desemprego PNAD")>8?1:val("Desemprego PNAD")<6?-1:0));
+    const fr=focusRev("PIB Total (%)"); if (fr!=null) sinais.push(S("Focus PIB (revisão)", (fr>0?"▲ ":"▼ ")+fmt(Math.abs(fr))+" p.p.", fr<-0.02?1:fr>0.02?-1:0, true));
+    frentes.push({nome:"Atividade", tese:"caindo", teseContra:"crescendo", cons:"lucro das empresas e emprego tendem a piorar", consContra:"lucro e emprego tendem a melhorar", sinais}); }
+  { const sinais=[];
+    if (val("Dívida bruta")!=null) sinais.push(S("Dívida bruta", ind["Dívida bruta"].valor, val("Dívida bruta")>=80?1:val("Dívida bruta")<65?-1:0));
+    if (delta("Dívida bruta")!=null) sinais.push(S("Dívida (variação)", ind["Dívida bruta"].delta, delta("Dívida bruta")>0?1:delta("Dívida bruta")<0?-1:0));
+    if (val("Primário 12m gov. central")!=null) sinais.push(S("Primário 12m", ind["Primário 12m gov. central"].valor, val("Primário 12m gov. central")<0?1:-1));
+    frentes.push({nome:"Fiscal", tese:"dívida alta", teseContra:"dívida caindo", cons:"juro de longo prazo tende a ficar alto", consContra:"juro de longo prazo pode cair", sinais}); }
+  { const sinais=[];
+    if (val("Inadimplência total")!=null) sinais.push(S("Inadimplência", ind["Inadimplência total"].valor, (ind["Inadimplência total"].barra??0)>=80||delta("Inadimplência total")>0?1:-1, true));
+    if (val("Juros às famílias (PF)")!=null) sinais.push(S("Juros às famílias", ind["Juros às famílias (PF)"].valor, val("Juros às famílias (PF)")>=30?1:val("Juros às famílias (PF)")<20?-1:0, true));
+    if (val("Crédito / PIB")!=null) sinais.push(S("Crédito/PIB", ind["Crédito / PIB"].valor, (ind["Crédito / PIB"].barra??0)>=70?1:-1));
+    frentes.push({nome:"Crédito", tese:"caro", teseContra:"mais barato", cons:"empréstimo caro e inadimplência alta", consContra:"empréstimo mais barato", sinais}); }
+  { const sinais=[];
+    if (val("VIX")!=null) sinais.push(S("Medo global (VIX)", ind["VIX"].valor, val("VIX")>=25?1:val("VIX")<20?-1:0, true));
+    if (delta("PTAX venda")!=null) sinais.push(S("Dólar (dia)", ind["PTAX venda"].valor, delta("PTAX venda")>0.3?1:delta("PTAX venda")<-0.3?-1:0));
+    if (delta("Diferencial BR–EUA 10a")!=null) sinais.push(S("Diferença de juro BR–EUA", ind["Diferencial BR–EUA 10a"].valor, delta("Diferencial BR–EUA 10a")>5?1:delta("Diferencial BR–EUA 10a")<-5?-1:0, true));
+    if (val("Balança comercial mês")!=null) sinais.push(S("Balança comercial", ind["Balança comercial mês"].valor, val("Balança comercial mês")<0?1:-1));
+    if (delta("Ibovespa")!=null) sinais.push(S("Ibovespa (dia)", ind["Ibovespa"].valor, delta("Ibovespa")<-0.5?1:delta("Ibovespa")>0.5?-1:0));
+    frentes.push({nome:"Externo e mercado", tese:"mercado nervoso", teseContra:"mais calmos", cons:"dólar e bolsa sob estresse", consContra:"dólar e bolsa sem sinal de estresse", sinais}); }
+  const validas = frentes.filter(f=>f.sinais.length);
+  if (!validas.length) return "";
+  for (const f of validas) {
+    f.pro = f.sinais.filter(s=>s.voto>0).length;
+    f.contra = f.sinais.filter(s=>s.voto<0).length;
+    f.total = f.sinais.length;
+    f.forca = f.pro - f.contra;
+  }
+  const get=(n)=>validas.find(f=>f.nome===n);
+  const infl=get("Inflação"), ativ=get("Atividade"), ext=get("Externo e mercado");
+  // síntese = implicação prática da soma dos sinais; sem repetir número dos cards
+  let sintese;
+  if (ativ?.forca>0 && infl?.forca>0) sintese="Atividade caindo e inflação alta apontam pra Selic alta por mais tempo";
+  else if (ativ?.forca>0 && infl?.forca<0) sintese="Atividade caindo e inflação caindo abrem espaço pra Selic cair";
+  else if (ativ?.forca<0 && infl?.forca>0) sintese="Economia crescendo com inflação alta: a Selic cai devagar, se cair";
+  else if (ativ?.forca<0 && infl?.forca<0) sintese="Economia crescendo e inflação caindo: cenário pra Selic cair";
+  else sintese="Sinais mistos: ainda não dá pra cravar a direção da Selic";
+  if (ext?.forca<0) sintese += ". Dólar e bolsa não mostram estresse";
+  else if (ext?.forca>0) sintese += ". Dólar e bolsa mostram estresse";
+  const placar = validas.map(f=>{
+    const pct = Math.round(f.pro/f.total*100);
+    const cor = f.forca>0 ? "var(--ambar,#f5b942)" : f.forca<0 ? "#4ade80" : "#93a1b8";
+    const seta = f.forca>0 ? "▲" : f.forca<0 ? "▼" : "●";
+    const top = [...f.sinais].sort((a,b)=>b.voto-a.voto).slice(0,3);
+    const det = f.sinais.map(s=>`<div class="cons-sinal"><span class="${s.voto>0?"cons-pro":s.voto<0?"cons-contra":"cons-neutro"}">${s.voto>0?"▲":s.voto<0?"▼":"●"}</span> ${esc(s.rotulo)} <b>${esc(s.valor)}</b>${s.antecedente?' <span class="cons-ant">antecedente</span>':""}</div>`).join("");
+    return `<details class="cons-frente"><summary>
+      <span class="cons-nome">${esc(f.nome)} <span class="cons-tese">${esc(f.forca>0?f.tese:f.forca<0?f.teseContra:"sinais mistos")}</span></span>
+      <span class="cons-placar" style="color:${cor}">${seta} ${f.pro} de ${f.total} sinais</span>
+      <span class="cons-barra"><span style="width:${pct}%;background:${cor}"></span></span>
+      <span class="cons-top">${top.map(s=>esc(s.rotulo)+" "+esc(s.valor)).join(" · ")}${f.forca!==0?` — <span class="cons-cons">${esc(f.forca>0?f.cons:f.consContra)}</span>`:""}</span>
+      </summary><div class="cons-det">${det}</div></details>`;
+  }).join("");
+  const totalPro = validas.reduce((a,f)=>a+f.pro,0), totalSinais = validas.reduce((a,f)=>a+f.total,0);
+  return `<div class="card"><h2>Para onde a economia está indo</h2>
+    <p class="cons-sintese">${esc(sintese)}.</p>
+    ${placar}
+    <p class="nota">${totalPro} de ${totalSinais} sinais confirmam a direção indicada em cada frente. Toque numa frente para ver um por um.</p>
+    <details><summary>Como calculamos</summary><div class="det">Cada indicador recebe ▲, ▼ ou ● por uma regra fixa no código. Por exemplo: IPCA de 12 meses acima de 4,50% conta como inflação alta; PIB negativo conta como atividade caindo. O placar é só a contagem desses sinais. “Antecedente” é o dado que costuma mudar antes dos outros, como a prévia da inflação e as expectativas do Focus. Isso mostra a direção atual, não é uma previsão.</div></details>
+  </div>`;
+}
+
 function focusHTML(d) {
   const f = d.focus || {};
   if (!f.linhas?.length) return "";
@@ -562,7 +781,7 @@ function focusHTML(d) {
     const revTxt = rv == null || rv === 0 ? "—" : `${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}`;
     return `<tr><td>${esc(rotulo(nome))}</td>${cel}<td>${revTxt}</td></tr>`;
   }).join("");
-  return `<div class="card"><h2>Focus · o que os economistas esperam</h2>
+  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A revisão mostra pra onde a expectativa andou em 4 semanas.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
     <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão*</th></tr>${linhas}</table>
     <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anos[anos.length - 1]}. Expectativa, não promessa.</p></div>`;
 }
@@ -601,56 +820,102 @@ function telaHoje(d) {
   const big4 = [
     selic && bigCard("Selic", selic.valor.replace(" a.a.", ""),
       `ao ano · ${selic.selo}`, selic.barra, "pós-fixado rende perto disso",
-      selic.spark, selic.referencia),
+      selic.spark, selic.referencia, selic),
     ipca && bigCard("Inflação 12 meses", ipca.valor, ipca.selo, ipca.barra,
-      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.spark, ipca.referencia),
+      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.spark, "", ipca),
     ibov && bigCard("Ibovespa", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
-      ibov.spark, ibov.referencia),
+      ibov.spark, "", ibov),
     dolar && bigCard("Dólar", dolar.valorNum != null ? `R$ ${fmt(dolar.valorNum)}` : dolar.valor,
       diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
       c.dolarSemana != null ? (c.dolarSemana < 0 ? "real mais forte na semana" : "real mais fraco na semana") : dolar.selo,
-      dolar.spark, dolar.referencia),
+      dolar.spark, dolar.referencia, dolar),
   ].filter(Boolean).join("");
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
     <section class="grid2">${noticiasHTML(d)}${montadorHTML(d)}</section>
     <section class="grid2">${agendaHTML(d)}${mundoHTML(d)}</section>
     ${gradeHTML(d)}
-    <section class="grid2">${curvaHTML(d)}${focusHTML(d)}</section>`;
+    <section class="grid2">${consolidadoHTML(d)}${focusHTML(d)}</section>`;
 }
+/* Brasil: cada linha com tripé clicável; sigla nunca solta. */
+const EXPLICA_BRASIL = [
+  [/Núcleo EX0/i, "Inflação sem alimento no domicílio e sem energia (exclusão).", "Compare com a meta de 3,00% (teto 4,50%) e com o ritmo de 3 meses anualizado: núcleo acima do teto é inflação resistente.", "Núcleo alto segura a Selic alta; caindo de forma consistente, abre espaço pra corte."],
+  [/Núcleo EX3/i, "Inflação sem alimento, energia, bens semiduráveis e duráveis.", "Mesma régua: meta 3,00%, teto 4,50%, e o ritmo de 3 meses anualizado diz a tendência.", "É um dos núcleos que o Banco Central mais olha pra decidir a Selic."],
+  [/Núcleo MS/i, "Inflação de serviços e bens industriais, sem os itens que mais oscilam (médias aparadas).", "Acima do teto de 4,50% é pressão persistente, não ruído de um mês.", "Serviço pressionado com desemprego baixo é o que mais segura a Selic alta."],
+  [/Núcleo DP/i, "Inflação sem preços administrados e sem alimento no domicílio (dupla ponderação).", "Meta 3,00%, teto 4,50%; o 3 meses anualizado mostra se está acelerando.", "Confirma (ou não) os outros núcleos: todos altos juntos é inflação espalhada."],
+  [/Núcleo P55/i, "Inflação do percentil 55: o item do meio da distribuição de preços.", "Acima do teto de 4,50% indica que a inflação típica, não só a média, está alta.", "Ajuda a separar choque pontual de inflação disseminada."],
+  [/Difusão/i, "Parcela dos itens do IPCA que subiram de preço no mês.", "Acima de 50%, a maioria dos preços subiu: inflação espalhada. Abaixo, concentrada em poucos itens.", "Difusão alta por vários meses é sinal de inflação resistente, que segura a Selic."],
+  [/Saldo Caged/i, "Vagas formais criadas menos fechadas no mês (Ministério do Trabalho).", "Compare com o mês anterior e com o mesmo mês do ano passado: saldo perto de zero é mercado de trabalho esfriando.", "Emprego esfriando reduz renda e consumo — e a pressão sobre a inflação de serviços."],
+  [/Confiança.*Empresarial|\(ICE\)/i, "Confiança empresarial da FGV: indústria, serviços, comércio e construção juntos.", "100 é o nível neutro: abaixo, pessimismo; acima, otimismo. A variação do mês diz a direção.", "Confiança caindo antecipa investimento e contratação menores."],
+  [/Confiança.*Consumidor|\(ICC\)/i, "Confiança do consumidor da FGV: como as famílias veem renda e emprego.", "100 é neutro; abaixo, família pessimista tende a gastar menos.", "Antecipa varejo e serviços — e a disposição pra assumir crédito."],
+  [/Confiança.*Indústria|\(ICI\)/i, "Confiança da indústria da FGV.", "100 é neutro; abaixo, indústria pessimista produz e investe menos.", "Antecipa produção industrial e emprego na indústria."],
+  [/Confiança.*Serviços|\(ICS\)/i, "Confiança de serviços da FGV, maior setor da economia.", "100 é neutro; queda forte no mês é sinal de demanda esfriando.", "Serviço esfriando reduz a pressão sobre a inflação de serviços."],
+  [/Confiança.*Comércio|\(ICOM\)/i, "Confiança do comércio da FGV.", "100 é neutro; bem abaixo, lojista esperando venda fraca.", "Antecipa varejo e inadimplência do consumo."],
+  [/Confiança.*Construção|\(ICST\)/i, "Confiança da construção da FGV.", "100 é neutro; abaixo, obra e lançamento tendem a desacelerar.", "Construção é sensível a juro: confiança baixa com Selic alta é o esperado."],
+  [/Juros ao tomador/i, "Taxa média de todo o crédito na economia, famílias e empresas (Banco Central).", "Compare com a Selic: a diferença é o custo de risco e prazo que o tomador paga.", "Crédito caro freia consumo e investimento — e aumenta a inadimplência depois."],
+  [/Transações correntes/i, "Resultado do Brasil com o exterior em 12 meses: comércio, serviços, juros e dividendos.", "Negativo é déficit: o país gasta mais dólar do que recebe e precisa de financiamento externo.", "Déficit coberto pelo investimento direto é tranquilo; descoberto, o dólar fica sensível."],
+  [/Investimento direto/i, "Dinheiro estrangeiro que entra pra investir no país (fábrica, empresa, participação), em 12 meses.", "Compare com o déficit em transações correntes: cobrindo o déficit, a conta externa fecha sem depender de dinheiro especulativo.", "É o financiamento externo mais estável que existe."],
+  [/Reservas internacionais/i, "Dólares que o Banco Central guarda como colchão.", "Quanto maior, mais fôlego pra enfrentar crise cambial sem o dólar disparar.", "Reserva alta reduz o risco de crise de câmbio — não elimina, mas amortece."],
+  [/Juro real esperado/i, "Selic menos a inflação que o Focus espera pros próximos 12 meses.", "É expectativa, não dado observado: se a inflação vier maior, o ganho real é menor.", "Acima de 6% ao ano é juro real muito alto: pós-fixado pagando bem acima da inflação esperada."],
+  [/Juro real já realizado/i, "CDI de 12 meses menos o IPCA de 12 meses: o que sobrou acima da inflação no ano que passou.", "É o passado, não promessa: serve pra mostrar quanto o pós rendeu de verdade.", "Ganho real dessa ordem é raro no mundo — é o argumento central da renda fixa hoje."],
+  [/IPCA\+ 5a de mercado/i, "Taxa real que o mercado paga no IPCA+ de 5 anos (curva ANBIMA): inflação + esse juro.", "Compare com a inflação que o mercado espera: é a conta pré contra IPCA+.", "Taxa real alta é janela pra travar ganho acima da inflação por anos."],
+  [/Tesouro IPCA\+ 2032/i, "Taxa real do Tesouro IPCA+ com vencimento em 2032, na compra pelo Tesouro Direto.", "A faixa de 12 meses diz se a taxa de hoje está alta ou baixa pro padrão do ano.", "Quem compra e fica até o vencimento trava inflação + essa taxa; antes, o preço oscila no extrato."],
+  [/Tesouro Prefixado 2032/i, "Taxa fixa do Tesouro Prefixado 2032, na compra pelo Tesouro Direto.", "A faixa de 12 meses diz se está pagando bem pro padrão do ano.", "Trava a taxa de hoje: ganha do IPCA+ se a inflação média ficar abaixo da esperada pelo mercado."],
+  [/aberturas/i, "Focus por pedaço da inflação: preços administrados (energia, transporte), livres e serviços.", "Serviços acima do teto de 4,50% é a parte que mais demora a cair.", "Mostra onde a inflação está presa — e por que o Banco Central não baixa a Selic."],
+  [/horizonte longo/i, "O que os economistas do Focus esperam pra inflação e Selic daqui a 2 a 4 anos.", "Inflação esperada acima da meta de 3,00% no longo prazo é descrença na meta.", "Expectativa longa desancorada mantém o juro longo alto."],
+];
 function telaBrasil(d) {
   const secoes = d.brasil?.secoes || [];
-  return `<h1>Brasil em números</h1><p class="sub">Cada número com sua data e fonte. Sem parágrafo.</p>` +
-    secoes.map((s) => `<div class="card secao"><h2>${esc(s.titulo)}</h2><table>` +
-      s.linhas.map((l) => {
-        const delta = String(l.delta || "");
-        let deltaCurto = delta.split("—")[0].split(";")[0].trim();
-        if (deltaCurto.length > 54) deltaCurto = deltaCurto.slice(0, 54).trim() + "…";
-        const valorCurto = String(l.valor || "").length > 34
-          ? String(l.valor).slice(0, 34).trim() + "…" : l.valor;
-        return `<tr><td>${esc(glossar(l.rotulo))}</td><td><b>${esc(valorCurto)}</b></td>
-          <td class="sem">${esc(deltaCurto)}</td>
+  const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
+  const nomeLinha = (l) => {
+    const rot = glossar(l.rotulo);
+    const tile = ind[l.rotulo] || ind[Object.keys(ind).find((k) => rot.startsWith(k.split(" ")[0]) && k.length > 4 && rot.toLowerCase().includes(k.split(" ")[0].toLowerCase()))];
+    const regra = EXPLICA_BRASIL.find(([re]) => re.test(l.rotulo || ""));
+    if (regra) return explicaTexto(rot, rot, regra.slice(1));
+    if (tile && EXPLICA[tile.nomeOriginal]) return explicaTile({...tile, nome: rot});
+    return esc(rot);
+  };
+  return `<h1>Brasil em números</h1><p class="sub">Clique em qualquer nome: o que é, como julgar se está alto ou baixo e o que ele muda.</p><section class="grid2">${curvaHTML(d)}</section>` +
+    secoes.map((sec) => `<div class="card secao"><h2>${esc(sec.titulo)}</h2><table>` +
+      sec.linhas.map((l) => {
+        const delta = glossar(String(l.delta || ""))
+          .replace(/\s*·\s*percentil \d+ em 12 meses \([^)]*\)/g, "")
+          .replace(/\s*·\s*\d+ pregões/g, "");
+        return `<tr><td>${nomeLinha(l)}</td><td><b>${esc(glossar(String(l.valor || "")).replace(/^difusão /i, ""))}</b></td>
+          <td class="sem">${esc(delta)}</td>
           <td class="sem">${esc(l.referencia || "")}${l.fonte ? ` · ${esc(l.fonte)}` : ""}</td></tr>`;
       }).join("") + `</table></div>`).join("");
 }
 function telaAlocacao(d) {
   const a = d.alocacao || {};
-  const matriz = (a.matriz || []).map((m) =>
-    `<tr><td>${esc(m.classe)}</td><td><span class="selo-leitura">${esc(m.leitura)}</span></td>
-     <td>${esc(m.preco || "")}</td><td class="sem">${esc(m.evidencia || "")}</td></tr>`).join("");
+  const matriz = (a.matriz || []).map((m) => {
+    const preco = /sem preço/.test(m.preco || "") ? "" : (m.preco || "")
+      .replace("ANBIMA 10a", "Juro longo Brasil 10 anos")
+      .replace("PTAX", "Dólar")
+      .replace("IBOVESPA", "Ibovespa")
+      .replace("CDI a.a.", "CDI ao ano");
+    return `<tr><td>${esc(m.classe)}</td><td><span class="selo-leitura">${esc(m.leitura)}</span></td>
+     <td>${esc(preco)}</td><td class="sem">${esc(m.evidencia || "")}
+     ${m.gatilho ? `<details class="imp-det"><summary>o que muda essa leitura</summary><div class="det">${esc(glossar(m.gatilho))}</div></details>` : ""}</td></tr>`;
+  }).join("");
   const retornos = (a.retornos || []).map((r) =>
     `<tr><td>${esc(r.ativo.replace(/\s*\(.*\)/, ""))}</td><td><b>${esc(r.retorno_12m)}</b></td></tr>`).join("");
+  const tipoTesouro = (t) => /Selic/.test(t.titulo)
+    ? "Pós-fixado: rende a Selic mais esse ágio. A taxa mostrada é só o ágio, não o rendimento total."
+    : /IPCA/.test(t.titulo)
+    ? "Inflação do período mais essa taxa real. Trava ganho acima da inflação se ficar até o vencimento."
+    : "Taxa fixa travada na compra. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera.";
   const tesouro = (a.tesouro || []).slice(0, 8).map((t) =>
-    `<tr><td>${esc(t.titulo)}</td><td>${esc(t.vencimento)}</td><td><b>${esc(t.taxa)}</b></td></tr>`).join("");
+    `<tr><td>${explicaTexto(t.titulo, t.titulo, [tipoTesouro(t), `Vence em ${t.vencimento}: antes disso o preço oscila no extrato; no vencimento, recebe a taxa contratada.`])}</td><td>${esc(t.vencimento)}</td><td><b>${esc(t.taxa)}</b></td></tr>`).join("");
   const eq = (a.cdi_equivalencia || []).map((e) =>
     `<tr><td>${esc(e.produto)}</td><td><b>${esc(e.percentual_cdi)}</b></td></tr>`).join("");
   return `<h1>Alocação</h1><p class="sub">Leitura por classe, retorno de 12 meses e taxas de hoje. Cenário, não promessa.</p>
     ${matriz ? `<div class="card secao"><h2>Como cada classe está</h2><table>
-      <tr><th>Classe</th><th>Leitura</th><th>Preço</th><th>Evidência</th></tr>${matriz}</table></div>` : ""}
+      <tr><th>Classe</th><th>Leitura</th><th>Taxa de hoje</th><th>Por quê</th></tr>${matriz}</table></div>` : ""}
     <section class="grid2">
       ${retornos ? `<div class="card"><h2>Retorno em 12 meses</h2><table>${retornos}</table>
-        <p class="nota">Passado, não garantia de futuro.</p></div>` : ""}
+        <p class="nota">Passado, não garantia de futuro. Serve pra comparar: quem ficou no pós rendeu quanto, contra inflação, bolsa e dólar no mesmo período.</p></div>` : ""}
       <div class="card"><h2>Quanto rende em 12 meses</h2>
         <div class="sim"><div class="campo"><label for="sim-valor">Valor (R$)</label>
         <input id="sim-valor" type="number" value="100000" min="0" step="1000"></div></div>
@@ -661,7 +926,7 @@ function telaAlocacao(d) {
       ${tesouro ? `<div class="card"><h2>Tesouro Direto · taxas de ${esc(String(a.tesouro_referencia || "").slice(0, 5))}</h2>
         <table><tr><th>Título</th><th>Vence</th><th>Taxa</th></tr>${tesouro}</table></div>` : ""}
       ${eq ? `<div class="card"><h2>CDB × isento: quanto precisa pagar pra empatar</h2>
-        <table>${eq}</table><p class="nota">Comparação líquido de imposto de renda, regra geral.</p></div>` : ""}
+        <table>${eq}</table><p class="nota">LCI/LCA é isenta pra pessoa física; CDB paga imposto de renda sobre o rendimento. A tabela mostra quanto o CDB precisa pagar pra empatar com o isento — compare a taxa da prateleira com esse número.</p></div>` : ""}
     </section>`;
 }
 function ligarSimulador(d) {
@@ -689,12 +954,12 @@ function ligarSimulador(d) {
 function telaDados(d) {
   const aud = d.auditoria || {};
   const bases = (aud.bases || []).map((b) =>
-    `<tr><td>${esc(b.nome)}</td><td class="estado-${esc(b.estado)}">${esc(b.estado)}</td>
+    `<tr><td>${esc(b.nome)}</td><td class="estado-${esc(b.estado)}">${esc({ok: "em dia", atencao: "atenção", erro: "fora"}[b.estado] || b.estado)}</td>
      <td>${esc(b.referencia || "")}</td><td class="sem">${esc(b.fonte || "")}</td></tr>`).join("");
   const ausencias = (d.ausencias || []).map((a) =>
     `<tr><td>${esc(a.secao)}</td><td class="sem">${esc(a.motivo)}</td></tr>`).join("");
   return `<h1>Dados &amp; Fontes</h1>
-    <p class="sub">${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc(aud.gerada_em || "")}. Snapshot datado, sem tempo real.</p>
+    <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc(aud.gerada_em || "")}. Snapshot datado, sem tempo real.</p>
     <div class="card secao"><h2>Bases</h2><table>
       <tr><th>Base</th><th>Estado</th><th>Referência</th><th>Fonte</th></tr>${bases}</table></div>
     ${ausencias ? `<div class="card secao"><h2>Fora desta edição</h2><table>${ausencias}</table></div>` : ""}`;
@@ -739,8 +1004,11 @@ async function iniciar() {
   }
   const aud = DADOS.auditoria || {};
   $("#meta-auditoria").textContent = `● ${aud.ok ?? "—"}/${aud.total ?? "—"} bases em dia`;
+  const TICKER_NOME = {"PTAX": "Dólar", "ANBIMA 10a": "Juro longo BR 10a",
+    "DIF. BR–EUA": "Diferença juro BR–EUA", "UST 10a": "Juro EUA 10a",
+    "IBC-Br m/m": "Atividade (IBC-Br)", "VIX": "VIX (medo)", "CDI a.a.": "CDI ao ano"};
   const itens = (DADOS.ticker || []).slice(0, 10).map((t) =>
-    `<span>${esc(t.rotulo)}<b>${esc(t.valor)}</b></span>`).join("");
+    `<span>${esc(TICKER_NOME[t.rotulo] || t.rotulo)}<b>${esc(t.valor)}${t.rotulo === "VIX" && !/pts/.test(t.valor) ? " pts" : ""}</b></span>`).join("");
   $("#ticker").innerHTML = itens
     ? `<div class="ticker-track">${itens}${itens}</div>` : "";
   $("#rodape").textContent =

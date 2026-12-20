@@ -435,3 +435,18 @@ def test_agenda_campos_curtos_e_conceito(dados):
     for e in dados["agenda"]:
         assert {"anterior_curto", "expectativa_curta", "ano_passado",
                 "conceito"} <= set(e)
+
+
+def test_tripe_numero_referencia_consequencia_no_front():
+    """Regra Wallace 20/12 20:27: nível + referência pra julgar +
+    consequência, clicável; termo difícil não fica solto na tela."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "Inflação que o mercado espera (5 anos)" in app
+    assert '"Inflação de equilíbrio 5a"' not in app  # nome exibido
+    assert "faixaJulgamento" in app and "Pra julgar: faixa de" in app
+    assert "puxa o dólar" in app  # consequência do juro EUA 10a
+    for termo in ("UST 10a", "VIX", "Diferencial BR–EUA 10a", "IBC-Br mensal",
+                  "Breakeven 5a (Fisher)", "Crédito / PIB"):
+        assert f'"{termo}"' in app
+    assert exportar_front._NOME_CURTO["Breakeven 5a (Fisher)"] == \
+        "Inflação que o mercado espera (5 anos)"

@@ -112,8 +112,8 @@ def _sem_jargao(texto: str) -> str:
         ("limiares da regra", "patamares de atenção do painel"),
         ("limiares 20 (atenção) e 25 (elevado)",
          "patamares de atenção do painel: 20 (atenção) e 25 (elevado)"),
-        ("breakeven da curva", "inflação de equilíbrio da curva (breakeven)"),
-        ("breakeven Fisher", "inflação de equilíbrio (breakeven)"),
+        ("breakeven da curva", "inflação que o mercado espera"),
+        ("breakeven Fisher", "inflação que o mercado espera"),
         ("Spreads precisam compensar", "O prêmio pago precisa compensar"),
         ("spreads e a percepção", "o prêmio de risco e a percepção"),
         ("taxa de desconto", "taxa usada para trazer o futuro a valor de hoje"),
@@ -254,20 +254,20 @@ _NOME_CURTO = {
     "IPCA 12 meses": "IPCA 12 meses", "IPCA do mês": "IPCA do mês",
     "IPCA-15 do mês": "IPCA-15 do mês", "Meta Selic": "Selic",
     "CDI 12 meses": "CDI 12 meses",
-    "Breakeven 5a (Fisher)": "Inflação de equilíbrio 5a",
+    "Breakeven 5a (Fisher)": "Inflação que o mercado espera (5 anos)",
     "PTAX venda": "Dólar", "Ibovespa": "Ibovespa",
     "ANBIMA 10a": "Juro longo Brasil 10a",
     "Diferencial BR–EUA 10a": "Diferença de juro BR–EUA",
-    "UST 10a": "Juro EUA 10a", "VIX": "VIX",
-    "IBC-Br mensal": "Atividade (IBC-Br)", "PIB t/t": "PIB t/t",
+    "UST 10a": "Juro EUA 10a", "VIX": "Medo global (VIX)",
+    "IBC-Br mensal": "Atividade mensal", "PIB t/t": "PIB do trimestre",
     "Indústria PIM m/m": "Indústria", "Serviços PMS m/m": "Serviços",
     "Varejo PMC m/m": "Varejo", "Desemprego PNAD": "Desemprego",
     "Dívida bruta": "Dívida bruta",
-    "Primário 12m gov. central": "Resultado primário 12m",
+    "Primário 12m gov. central": "Contas do governo 12m",
     "Balança comercial mês": "Balança comercial",
     "Inadimplência total": "Inadimplência total",
     "Juros às famílias (PF)": "Juros às famílias",
-    "Crédito / PIB": "Crédito / PIB",
+    "Crédito / PIB": "Crédito na economia",
 }
 
 
@@ -321,11 +321,11 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     if nome == "CDI 12 meses":
         return "pós-fixado em 12 meses"
     if nome == "Breakeven 5a (Fisher)":
-        if barra is not None and barra >= 85:
-            return "equilíbrio alto"
-        if barra is not None and barra <= 15:
-            return "equilíbrio baixo"
-        return "mercado precifica"
+        if valor > 4.5:
+            return "bem acima da meta (3%)"
+        if valor >= 3:
+            return "acima da meta (3%)"
+        return "perto/abaixo da meta (3%)"
     if nome == "PTAX venda":
         if delta_num is None or delta_num == 0:
             return "dólar oficial"
@@ -1607,7 +1607,7 @@ class Exportador:
                          f"({breakeven_frame.iloc[-2]['data']:%d/%m/%Y})")
         tiles.append(self._tile(
             g, "Breakeven 5a (Fisher)", term.SRC_CURVAS,
-            "Inflação de equilíbrio em 5 anos: o IPCA médio que empata "
+            "Inflação que o mercado espera em 5 anos: o IPCA médio que empata "
             "prefixado e IPCA+ nesse prazo.",
             valor=v5.get("breakeven") if v5 else None, delta=be_delta,
             delta_sufixo=" bp", delta_decimais=0, delta_rotulo=be_rotulo,
@@ -2001,8 +2001,8 @@ class Exportador:
         explicacao_base = (
             "A curva mostra a taxa que o mercado cobra para emprestar ao "
             "governo em cada prazo. Prefixada: taxa fixa travada na compra. "
-            "IPCA+: inflação do período mais uma taxa real. Inflação de "
-            "equilíbrio (breakeven): a inflação média que empata os dois — "
+            "IPCA+: inflação do período mais uma taxa real. A inflação "
+            "que o mercado espera é a inflação média que empata pré e IPCA+ — "
             "acima dela o IPCA+ tende a ganhar, abaixo o prefixado. Quando "
             "a curva 'fecha' (taxas caem), o preço de quem já tem o título "
             "sobe no extrato; quando 'abre' (taxas sobem), o preço cai. "
@@ -2028,7 +2028,7 @@ class Exportador:
                 f"{term.fmt_br(v5['rate'], 2, '%')} ao ano"
                 + (f", IPCA+ {term.fmt_br(v5['real'], 2, '%')} acima da "
                    "inflação" if v5.get("real") is not None else "")
-                + (f" e inflação de equilíbrio de "
+                + (f" e inflação que o mercado espera de "
                    f"{term.fmt_br(v5['breakeven'], 2, '%')} ao ano"
                    if v5.get("breakeven") is not None else "")
                 + ".")
