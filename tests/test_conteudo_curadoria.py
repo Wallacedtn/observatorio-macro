@@ -248,3 +248,67 @@ def test_agencia_brasil_preferida_e_fresco_complementa():
     assert titulos[0].startswith("Dólar cai")  # Agência principal mesmo 2 dias atrás
     assert any("reforma tributária" in t for t in titulos)  # fresco complementa
     assert not any("enfeites" in t for t in titulos)  # lixo fresco não entra
+
+
+def test_cultura_e_esporte_da_agencia_de_hoje_nao_entram():
+    # Bug 20/12/2026: "tributo" casava com o padrão fiscal "tribut" e o
+    # bônus Agência Brasil + frescor pôs homenagem cultural como nº 1.
+    # Relevância é porta de entrada; bônus só ordena entre relevantes.
+    titulos_fora = [
+        "TV Brasil transmite tributo a Nara Leão neste domingo, no Recordar TV",
+        "Festival de cinema homenageia diretor com tributo especial",
+        "Show arrecada renda para artistas locais neste sábado",
+        "Mercado da bola: clube anuncia jogador por valor recorde",
+        "Brasil vence torneio de futebol e fatura prêmio em dólar",
+        "Novela estreia com serviços de streaming em alta",
+    ]
+    df = pd.DataFrame(
+        [
+            {
+                "data": "2026-12-20 12:00:00",
+                "titulo": titulo,
+                "resumo": "Programação cultural e esportiva do fim de semana.",
+                "link": f"https://agenciabrasil.ebc.com.br/fora-{i}",
+                "fonte": "Agência Brasil",
+                "escopo": "Brasil",
+            }
+            for i, titulo in enumerate(titulos_fora)
+        ]
+        + [
+            {
+                "data": "2026-12-20 12:00:00",
+                "titulo": "Irã amplia ataques para além do Estreito de Ormuz e ameaça restringir o abastecimento global de petróleo",
+                "resumo": "Estratégia pressiona o mercado de energia.",
+                "link": "https://www.cnnbrasil.com.br/ormuz",
+                "fonte": "CNN Brasil",
+                "escopo": "Global",
+            },
+            {
+                "data": "2026-12-19 12:00:00",
+                "titulo": "Governo aceita aumentar período de testes da reforma tributária",
+                "resumo": "Período de testes será prorrogado em dois meses.",
+                "link": "https://agenciabrasil.ebc.com.br/reforma",
+                "fonte": "Agência Brasil",
+                "escopo": "Brasil",
+            },
+            {
+                "data": "2026-12-20 12:00:00",
+                "titulo": "Governo anuncia imposto sobre serviços de streaming",
+                "resumo": "Nova tributação entra em vigor no ano que vem.",
+                "link": "https://agenciabrasil.ebc.com.br/streaming",
+                "fonte": "Agência Brasil",
+                "escopo": "Brasil",
+            },
+        ]
+    )
+
+    news = prepare_editorial_news(df, today=pd.Timestamp("2026-12-20 19:00"), days=7)
+    titulos = list(news["titulo"])
+
+    for titulo in titulos_fora:
+        assert titulo not in titulos
+    assert any("Ormuz" in t for t in titulos)  # geopolítica/commodity entra
+    assert any("reforma tributária" in t for t in titulos)
+    # Cultura com fato fiscal forte no título continua entrando.
+    assert any("imposto sobre serviços de streaming" in t for t in titulos)
+    assert classify_news(titulos_fora[0]) is None

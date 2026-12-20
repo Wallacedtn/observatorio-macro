@@ -27,7 +27,7 @@ _THEMES = (
     ),
     (
         "Fiscal e política econômica",
-        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut|arrecadacao|receita federal|"
+        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|"
         r"tarifa|tariff|orcamento|budget|arcabouco|exporta|exports?|importa|imports?|balanca|trade|comerc",
     ),
     (
@@ -169,7 +169,7 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Ajuda a avaliar consumo, inflação de serviços e capacidade de pagamento das famílias."
     if re.search(r"credito|credit|inadimpl|delinquen", texto):
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
-    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
+    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
     if re.search(r"tarifa|tariff|exporta|exports?|importa|imports?|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
@@ -180,6 +180,56 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
     return "—"
 
 
+_HIGH_SIGNAL = (
+    r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|politica monetaria|interest rates?|arrecadacao|"
+    r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|desocupacao|unemployment|emprego|employment|"
+    r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|"
+    r"tribut(?:aria|ario|acao|os)\b|imposto|\btax(?:es)?\b|arcabouco|tesouro nacional|reforma tributaria"
+)
+_MEDIUM_SIGNAL = (
+    r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
+    r"tarifaco|tarifa de importacao|tariff|commodit|ormuz|trade|"
+    r"atividade|producao|exporta|importa|balanca comercial|deficit|superavit|orcamento|"
+    r"sancoes|sanctions|\bira\b|china|europa|europe|inadimpl|delinquen|igp|inpc|hicp|"
+    r"banco central|central bank"
+)
+# Cultura/esporte/entretenimento: termo econômico acidental no título
+# ("tributo a Nara Leão", "renda do show", "mercado da bola") não é macro.
+# Só escapa se houver sinal econômico forte no próprio título
+# (ex.: "governo anuncia imposto sobre streaming").
+_NON_ECONOMIC_TITLE = (
+    r"\btv\b|transmit|tributo a\b|homenag|show\b|filme|novela|cinema|teatro|festival|"
+    r"cantor|cantora|musica|album|serie de tv|futebol|campeonato|torneio|olimpiad|"
+    r"mercado da bola|gol\b|atleta|jogador|esporte|enfeite|natal\b|carnaval"
+)
+
+
+def _content_relevance(title: str, summary: str) -> float:
+    """Relevância macro/mercado do conteúdo, SEM bônus de fonte/frescor.
+
+    É a porta de entrada: bônus de Agência Brasil/frescor só ordena
+    entre notícias já relevantes, nunca faz uma irrelevante entrar
+    (bug 20/12/2026: tributo cultural da Agência, de hoje, virou nº 1).
+    """
+    texto_titulo = _normalizar(title)
+    texto = _normalizar(f"{title} {summary}")
+    # Escape só com fato macro/política econômica forte no título;
+    # "prêmio em dólar" em esporte não escapa.
+    escape = (
+        r"imposto|tribut(?:aria|ario|acao|os)\b|\btax(?:es)?\b|selic|copom|ipca|"
+        r"inflacao|inflation|fiscal|divida|pib|focus|arrecadacao|credito|"
+        r"emprego|desemprego|desocupacao|arcabouco|politica monetaria|monetary policy"
+    )
+    if re.search(_NON_ECONOMIC_TITLE, texto_titulo) and not re.search(
+        escape, texto_titulo
+    ):
+        return 0.0
+    score = 4.0 * len(re.findall(_HIGH_SIGNAL, texto_titulo))
+    score += 2.0 * len(re.findall(_MEDIUM_SIGNAL, texto_titulo))
+    score += 1.0 * len(re.findall(_HIGH_SIGNAL, texto))
+    return score
+
+
 def _relevance_score(
     title: str,
     summary: str,
@@ -187,21 +237,8 @@ def _relevance_score(
     today: pd.Timestamp,
     source: str = "",
 ) -> float:
-    texto_titulo = _normalizar(title)
-    texto = _normalizar(f"{title} {summary}")
-    score = 0.0
-    high_signal = (
-        r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|politica monetaria|interest rates?|arrecadacao|"
-        r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|desocupacao|unemployment|emprego|employment|"
-        r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|tribut|arcabouco|tesouro nacional|reforma tributaria"
-    )
-    medium_signal = (
-        r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
-        r"tarifaco|tarifa de importacao|tariff|commodit|ormuz|trade"
-    )
-    score += 4.0 * len(re.findall(high_signal, texto_titulo))
-    score += 2.0 * len(re.findall(medium_signal, texto_titulo))
-    score += 1.0 * len(re.findall(high_signal, texto))
+    # Ordenação entre relevantes: conteúdo + frescor + fonte preferida.
+    score = _content_relevance(title, summary)
     age = max(0, int((today.normalize() - date.normalize()).days))
     # Frescor manda: últimas 48h valem muito; depois decai rápido.
     score += {0: 6.0, 1: 4.5, 2: 3.0}.get(age, max(0.0, 3.0 - (age - 2) * 0.8))
@@ -276,7 +313,13 @@ def prepare_editorial_news(
         _relevance_score(t, r, d, hoje, f)
         for t, r, d, f in zip(out["titulo"], out["resumo"], out["data"], out["fonte"])
     ]
-    out = out[out["score"] >= 7.0].copy()
+    # Porta de entrada é relevância de conteúdo (tema + sinal macro no
+    # título/resumo). Bônus de fonte/frescor está no score de ordenação
+    # e NÃO conta aqui: Agência Brasil de hoje sem tema econômico fica fora.
+    relevancia = [
+        _content_relevance(t, r) for t, r in zip(out["titulo"], out["resumo"])
+    ]
+    out = out[[valor >= 2.0 for valor in relevancia]].copy()
     if out.empty:
         return pd.DataFrame(columns=columns)
     out["_title_key"] = out["titulo"].map(_normalizar)
