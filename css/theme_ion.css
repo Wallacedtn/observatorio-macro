@@ -1082,3 +1082,83 @@ tbody tr:hover { background: rgba(124,156,255,.035) !important; }
     .daily-numbers>div>span { min-height:2.8em; }
     .daily-heading h1 { margin-top:.5rem; }
 }
+
+/* ===== Casca terminal (caminho A) — home + shell global =====
+   Grafite/petróleo, âmbar de destaque, cantos retos, números tabulares.
+   Páginas internas herdam barra/ticker/nav; o miolo delas muda na próxima rodada. */
+:root {
+    --term-bg: #0a0f16; --term-panel: #101825; --term-panel-2: #0d141f;
+    --term-line: #1d2a3a; --term-amber: #f5a623; --term-cyan: #4cc3d9;
+    --term-up: #2fbf71; --term-dn: #e5534b; --term-text: #d7e1ee; --term-muted: #9fb0c3;
+}
+[data-testid="stApp"] { background: var(--term-bg); }
+.block-container { max-width: 1680px; padding-top: .6rem !important; }
+.term-topbar { padding-bottom: .45rem; margin-bottom: .35rem; border-bottom: 1px solid var(--term-line); }
+.term-topbar .brand-mark { border-radius: 3px; background: var(--term-amber); color: #14100a; font-weight: 800; }
+.term-topbar .brand-name { letter-spacing: .01em; }
+.term-topbar .brand-tagline { color: var(--term-amber); letter-spacing: .12em; text-transform: uppercase; font-size: .68rem; }
+.term-status { font-variant-numeric: tabular-nums; font-weight: 650; }
+.term-status-ok { color: var(--term-up); }
+.term-status-warn { color: var(--term-amber); }
+.term-ticker { overflow: hidden; border-block: 1px solid var(--term-line); background: var(--term-panel-2); padding: .32rem 0; margin-bottom: .55rem; }
+.term-ticker-track { display: inline-block; white-space: nowrap; animation: term-scroll 55s linear infinite; font-size: .82rem; color: var(--term-muted); font-variant-numeric: tabular-nums; }
+.term-ticker:hover .term-ticker-track { animation-play-state: paused; }
+.term-tick b { color: var(--term-text); font-weight: 700; }
+@keyframes term-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.term-up { color: var(--term-up) !important; }
+.term-dn { color: var(--term-dn) !important; }
+/* navegação como abas de terminal */
+[data-testid="stButtonGroup"] [role="radiogroup"] { border-radius: 3px; border: 1px solid var(--term-line); background: var(--term-panel-2); padding: .2rem; gap: .2rem; }
+[data-testid="stButtonGroup"] button { border-radius: 2px !important; min-height: 38px; text-transform: uppercase; letter-spacing: .06em; }
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] { background: rgba(245,166,35,.14) !important; border-color: var(--term-amber) !important; color: var(--term-amber) !important; }
+.term-edition { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; padding: .15rem 0 .55rem; color: var(--term-muted); font-size: .8rem; }
+.term-edition b { color: var(--term-amber); letter-spacing: .14em; }
+.term-kpis { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .55rem; margin-bottom: .55rem; }
+.term-kpi { background: var(--term-panel); border: 1px solid var(--term-line); border-top: 2px solid var(--term-amber); padding: .6rem .7rem; min-width: 0; }
+.term-kpi label { display: block; color: var(--term-muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+.term-kpi > b { display: block; font-size: 1.45rem; line-height: 1.15; color: var(--term-text); font-variant-numeric: tabular-nums; }
+.term-kpi-sub { display: flex; justify-content: space-between; align-items: flex-end; gap: .4rem; color: var(--term-muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.term-spark { flex: 0 0 auto; }
+.term-panel { background: var(--term-panel); border: 1px solid var(--term-line); padding: .65rem .8rem .8rem; margin-bottom: .55rem; }
+[data-testid="stVerticalBlockBorderWrapper"] { border: 1px solid var(--term-line) !important; border-radius: 0 !important; background: var(--term-panel); padding: .2rem .55rem .55rem; margin-bottom: .55rem; }
+.term-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; border-bottom: 1px solid var(--term-line); padding-bottom: .4rem; margin-bottom: .55rem; }
+.term-panel-head h2 { font-size: .92rem; margin: 0; color: var(--term-text); letter-spacing: .02em; }
+.term-panel-head h2 i { color: var(--term-amber); font-style: normal; margin-right: .35rem; }
+.term-panel-head small { color: var(--term-muted); font-size: .74rem; text-align: right; font-variant-numeric: tabular-nums; }
+.term-table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.term-table th { color: var(--term-muted); font-weight: 600; text-align: left; padding: .28rem .4rem; border-bottom: 1px solid var(--term-line); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; }
+.term-table td { color: var(--term-text); padding: .34rem .4rem; border-bottom: 1px solid rgba(29,42,58,.55); }
+.term-table .num { text-align: right; }
+.term-note { color: var(--term-muted); font-size: .78rem; line-height: 1.5; margin: .55rem 0 0; }
+.term-absence { color: var(--term-amber); font-size: .86rem; line-height: 1.55; margin: .2rem 0; }
+.term-spread { display: flex; align-items: center; gap: .8rem; }
+.term-spread b { font-size: 1.7rem; color: var(--term-text); font-variant-numeric: tabular-nums; }
+.term-change { padding: .45rem 0; border-bottom: 1px solid rgba(29,42,58,.55); }
+.term-change:last-child { border-bottom: 0; }
+.term-change > span { color: var(--term-cyan); font-size: .72rem; letter-spacing: .08em; }
+.term-change h3 { font-size: 1rem; margin: .25rem 0; color: var(--term-text); }
+.term-change-values { font-variant-numeric: tabular-nums; color: var(--term-text); font-weight: 650; }
+.term-change-values small { color: var(--term-muted); font-weight: 400; }
+.term-change p { color: var(--term-muted); font-size: .84rem; line-height: 1.55; margin: .35rem 0; }
+.term-change a, .term-news a { color: var(--term-cyan); text-decoration: none; font-size: .82rem; }
+.term-news { list-style: none; margin: 0; padding: 0; }
+.term-news li { padding: .42rem 0; border-bottom: 1px solid rgba(29,42,58,.55); line-height: 1.45; }
+.term-news li:last-child { border-bottom: 0; }
+.term-news span { display: block; color: var(--term-muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.term-history-head { margin-top: 1.1rem; border-top: 1px solid var(--term-line); padding-top: .7rem; }
+.term-history-head h2 { font-size: 1.05rem; margin: 0; color: var(--term-text); }
+.term-history-head p { color: var(--term-muted); font-size: .84rem; margin: .3rem 0 .5rem; }
+.term-footer { border-top: 1px solid var(--term-line); font-variant-numeric: tabular-nums; }
+@media (max-width: 1200px) {
+    .term-kpis { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+    .term-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .term-kpi > b { font-size: 1.2rem; }
+    .term-panel-head { flex-direction: column; gap: .15rem; }
+    .term-panel-head small { text-align: left; }
+    .term-table { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .term-ticker-track { animation: none; }
+}

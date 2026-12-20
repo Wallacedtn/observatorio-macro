@@ -47,6 +47,7 @@ from config import (
 )
 
 from agenda_releases import carregar_agenda_releases_csv
+import terminal_shell as term
 
 
 from risco_brasil_spread_10y import (
@@ -9398,30 +9399,53 @@ def _summary_inputs_available(data: dict) -> bool:
     return True
 
 
-def render_app_header() -> None:
+def render_app_header(report: dict | None = None) -> None:
+    """Barra fina terminal: marca, data e status real da auditoria."""
     hoje = pd.Timestamp.now()
     meses = [
         "janeiro", "fevereiro", "março", "abril", "maio", "junho",
         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
     ]
     data_extenso = f"{hoje.day} de {meses[hoje.month - 1]} de {hoje.year}"
+    if report and report.get("total"):
+        ok = report["ok_count"]
+        total = report["total"]
+        if report["audit_current"] and not report["error_count"]:
+            status = f'<span class="term-status term-status-ok">● {ok}/{total} bases aptas</span>'
+        elif not report["audit_current"]:
+            status = f'<span class="term-status term-status-warn">● auditoria vencida · {ok}/{total} aptas</span>'
+        else:
+            status = f'<span class="term-status term-status-warn">● {ok}/{total} aptas · {report["error_count"]} erro(s)</span>'
+    else:
+        status = '<span class="term-status term-status-warn">● auditoria indisponível</span>'
     st.markdown(
         f"""
-        <header class="app-topbar">
+        <header class="app-topbar term-topbar">
           <div class="brand-lockup">
             <div class="brand-mark">OM</div>
             <div>
               <div class="brand-name">Observatório Macro</div>
-              <div class="brand-tagline">Inteligência econômica</div>
+              <div class="brand-tagline">Terminal macro · gestores e assessores</div>
             </div>
           </div>
           <div class="topbar-meta">
             <span>{data_extenso}</span>
+            {status}
           </div>
         </header>
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_ticker(report: dict) -> None:
+    """Ticker só com auditoria vigente e sem erro bloqueante."""
+    if not report["audit_current"] or report["error_count"]:
+        return
+    items = term.ticker_items(BASE_DIR, term.approved_sources(report))
+    tape = term.ticker_html(items)
+    if tape:
+        st.markdown(tape, unsafe_allow_html=True)
 
 
 def render_section_intro(kicker: str, title: str, description: str) -> None:
@@ -9886,7 +9910,8 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
     if not _summary_inputs_available(data):
         render_quality_summary(data)
         return
-    render_dashboard(data, on_navigate=_open_primary_page, render_agenda=render_compact_agenda)
+    render_dashboard(data, on_navigate=_open_primary_page, render_agenda=render_compact_agenda,
+                     approved=term.approved_sources(_current_trust_report()))
 
 
 _INDICATOR_GUIDES = {
@@ -10598,7 +10623,9 @@ def main():
         initial_sidebar_state="collapsed",
     )
     load_theme_css()
-    render_app_header()
+    report = _current_trust_report()
+    render_app_header(report)
+    render_ticker(report)
 
     daily_digest = None
     weekly_digest = None
@@ -10608,7 +10635,6 @@ def main():
         key="primary_navigation",
     )
 
-    report = _current_trust_report()
     if (not report["audit_current"] or report["error_count"]) and primary_page != "Dados & Fontes":
         reason = report["audit_message"] if not report["audit_current"] else "A auditoria identificou erros bloqueantes"
         st.warning(reason + ". As leituras atuais ficam suspensas até a atualização e validação das bases.")
@@ -10737,10 +10763,13 @@ def main():
         render_data_quality({}, data_page)
 
     st.markdown(
-        """
-        <footer class="app-footer">
-          <div><strong>Observatório Macro</strong><span>Dados oficiais, leitura independente.</span></div>
-          <span>Conteúdo informativo · sem recomendação de investimento</span>
+        f"""
+        <footer class="app-footer term-footer">
+          <div><strong>Observatório Macro</strong>
+          <span>Fontes: BCB · IBGE · ANBIMA · Tesouro · FGV · Yahoo/FRED</span></div>
+          <span>Auditoria: {report["ok_count"]}/{report["total"]} bases aptas ·
+          observado ≠ expectativa ≠ interpretação ·
+          conteúdo informativo, sem recomendação de investimento</span>
         </footer>
         """,
         unsafe_allow_html=True,
