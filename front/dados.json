@@ -1,0 +1,2474 @@
+{
+ "gerado_em": "2026-12-20T16:04:36-03:00",
+ "auditoria": {
+  "ok": 23,
+  "total": 23,
+  "erros": 0,
+  "atencao": 0,
+  "bases": [
+   {
+    "nome": "Selic",
+    "estado": "ok",
+    "referencia": "20/12/2026",
+    "fonte": "Banco Central do Brasil",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "A cada decisão do Copom"
+   },
+   {
+    "nome": "CDI",
+    "estado": "ok",
+    "referencia": "17/12/2026",
+    "fonte": "B3",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "PTAX",
+    "estado": "ok",
+    "referencia": "18/12/2026",
+    "fonte": "Banco Central do Brasil",
+    "usada_em": "Hoje · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Ibovespa",
+    "estado": "ok",
+    "referencia": "17/12/2026",
+    "fonte": "B3 / IpeaData",
+    "usada_em": "Hoje · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Curvas ANBIMA",
+    "estado": "ok",
+    "referencia": "18/12/2026",
+    "fonte": "ANBIMA",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Diferencial de juros BR–EUA",
+    "estado": "ok",
+    "referencia": "18/12/2026",
+    "fonte": "ANBIMA / Yahoo Finance (^TNX)",
+    "usada_em": "Hoje",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Tesouro Direto",
+    "estado": "ok",
+    "referencia": "18/12/2026",
+    "fonte": "Tesouro Nacional",
+    "usada_em": "Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Mercados globais",
+    "estado": "ok",
+    "referencia": "18/12/2026",
+    "fonte": "Yahoo Finance / FRED",
+    "usada_em": "Hoje · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, em dias úteis"
+   },
+   {
+    "nome": "Focus",
+    "estado": "ok",
+    "referencia": "11/12/2026",
+    "fonte": "Banco Central do Brasil",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Semanal"
+   },
+   {
+    "nome": "IPCA",
+    "estado": "ok",
+    "referencia": "01/11/2026",
+    "fonte": "IBGE",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "IBC-Br",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "Banco Central do Brasil",
+    "usada_em": "Hoje · Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "PIB trimestral",
+    "estado": "ok",
+    "referencia": "30/09/2026",
+    "fonte": "IBGE",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Trimestral"
+   },
+   {
+    "nome": "Indústria",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "IBGE",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Serviços",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "IBGE",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Varejo",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "IBGE",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Crédito BCB",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "Banco Central do Brasil",
+    "usada_em": "Hoje · Brasil · Alocação",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Emprego formal",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "Ministério do Trabalho / Caged",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Desemprego",
+    "estado": "ok",
+    "referencia": "01/10/2026",
+    "fonte": "IBGE / PNAD Contínua",
+    "usada_em": "Hoje · Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Confiança FGV",
+    "estado": "ok",
+    "referencia": "01/11/2026",
+    "fonte": "FGV IBRE",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Notícias",
+    "estado": "ok",
+    "referencia": "20/12/2026",
+    "fonte": "Fontes oficiais e imprensa pública",
+    "usada_em": "Hoje",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Contínua"
+   },
+   {
+    "nome": "Núcleos e difusão IPCA",
+    "estado": "ok",
+    "referencia": "01/11/2026",
+    "fonte": "Banco Central do Brasil (SGS)",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Setor externo BCB",
+    "estado": "ok",
+    "referencia": "01/11/2026",
+    "fonte": "Banco Central do Brasil (SGS)",
+    "usada_em": "Brasil",
+    "mensagem": "dentro da janela esperada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Mensal"
+   },
+   {
+    "nome": "Agenda macro",
+    "estado": "ok",
+    "referencia": "20/12/2026",
+    "fonte": "Calendários oficiais",
+    "usada_em": "Hoje",
+    "mensagem": "cobertura futura confirmada",
+    "acao": "Pode sustentar as leituras publicadas.",
+    "cadencia": "Diária, com horizonte de 30 dias"
+   }
+  ],
+  "gerada_em": "20/12/2026 às 14:00",
+  "vigente": true,
+  "titulo": "Todas as bases monitoradas estão dentro da cadência",
+  "resumo": "O conjunto auditado pode sustentar as leituras publicadas neste momento.",
+  "observacoes": [
+   "Séries fiscais/externas exibidas no painel atual sem base própria na auditoria (dívida, primário, balança, IPCA-15) seguem exibidas com fonte e referência próprias; criar bases próprias para elas é pendência registrada."
+  ]
+ },
+ "veredito": {
+  "regime": "DEFENSIVO COM CARREGO",
+  "risco_prioritario": "Inflação e trajetória dos juros",
+  "juro_real_ex_ante": "7,90% a.a.",
+  "leitura": "Selic 13,75% (limiar de carrego forte da regra: 10,00%); IPCA 12m 4,82% (teto da faixa da meta: 4,50%); IBC-Br 0,12% m/m; dívida 5,4 p.p. em 12m; inadimplência 5,1% (limiar de pressão: 4,0%).",
+  "titulo": "Carrego forte, duration seletiva",
+  "risco_elevados": 3,
+  "juro_real_detalhe": "Selic 13,75% × Focus IPCA 12m à frente 5,42% (boletim 11/12/2026; expectativa, não observado)",
+  "regua_juro_real": [
+   {
+    "rotulo": "Juro real ex-ante (Selic × Focus IPCA 12m à frente)",
+    "valor": "7,90% a.a.",
+    "regua": "Selic 13,75% · expectativa Focus 5,42% — expectativa, não observado"
+   },
+   {
+    "rotulo": "Juro real ex-post (CDI 12m × IPCA 12m)",
+    "valor": "8,84% a.a.",
+    "regua": "CDI 12m 14,09% × IPCA 12m 4,82%"
+   },
+   {
+    "rotulo": "IPCA+ 5a de mercado (curva ANBIMA)",
+    "valor": "7,41% a.a. real",
+    "regua": "breakeven Fisher 5a 6,11% · curva de 18/12/2026 · preço de mercado com prêmio de prazo"
+   },
+   {
+    "rotulo": "Tesouro IPCA+ 2032 (prazo 5,7a)",
+    "valor": "7,47% a.a.",
+    "regua": "faixa 12m 6,65%–8,56% · percentil 11 em 12m · 220 pregões · -46 bp em ~1 mês · taxa de compra Tesouro Direto de 18/12/2026"
+   },
+   {
+    "rotulo": "Tesouro Prefixado 2032 (prazo 5,0a)",
+    "valor": "14,01% a.a.",
+    "regua": "faixa 12m 12,51%–15,78% · percentil 40 em 12m · 247 pregões · -163 bp em ~1 mês · taxa de compra Tesouro Direto de 18/12/2026"
+   }
+  ],
+  "riscos": [
+   {
+    "titulo": "Inflação e trajetória dos juros",
+    "nivel": "elevado",
+    "evidencia": "IPCA 12m 4,8% · Selic 13,75% a.a.",
+    "gatilho": "Elevado se IPCA 12m >4,50% (atual 4,82%, distância 0,32%) com Selic ≥10,00% (atual 13,75%, distância 3,75%).",
+    "alivio": "Alivia se IPCA 12m ≤4,00% (atual 4,82%, distância 0,82%) e Selic <10,00% (atual 13,75%, distância 3,75%)."
+   },
+   {
+    "titulo": "Prêmio fiscal e curva longa",
+    "nivel": "elevado",
+    "evidencia": "Dívida 83,3% do PIB · Variação 12m 5,4 p.p.",
+    "gatilho": "Elevado se dívida ≥80,0% do PIB (atual 83,3%, distância 3,3%) ou alta ≥1,0 p.p. em 12m (atual 5,4 p.p., distância 4,4 p.p.).",
+    "alivio": "Alivia se dívida <75,0% do PIB (atual 83,3%, distância 8,3%) e variação 12m ≤0 (atual 5,4 p.p., distância 5,4 p.p.)."
+   },
+   {
+    "titulo": "Crédito e capacidade de pagamento",
+    "nivel": "elevado",
+    "evidencia": "Juros 32,9% a.a. · Inadimplência 5,1%",
+    "gatilho": "Elevado se juros ao tomador ≥30,0% a.a. (atual 32,9%, distância 2,9%) ou inadimplência ≥4,5% (atual 5,1%, distância 0,6%).",
+    "alivio": "Alivia se juros <25,0% a.a. (atual 32,9%, distância 7,9%) e inadimplência <4,0% (atual 5,1%, distância 1,1%)."
+   },
+   {
+    "titulo": "Volatilidade global e câmbio",
+    "nivel": "controlado",
+    "evidencia": "VIX 17,4",
+    "gatilho": "Elevado se VIX ≥25 (atual 17,4 pontos, distância 7,6 pontos).",
+    "alivio": "Alivia se VIX <20 (atual 17,4 pontos, distância 2,6 pontos)."
+   }
+  ]
+ },
+ "mudou": [
+  {
+   "rotulo": "Ibovespa",
+   "valor": "165.026",
+   "delta": "+0,87% vs pregão anterior",
+   "unidade": "pontos",
+   "referencia": "17/12/2026",
+   "direcao": "alta"
+  },
+  {
+   "rotulo": "Dólar PTAX venda",
+   "valor": "R$ 5,6801",
+   "delta": "-0,78% vs pregão anterior",
+   "unidade": "R$",
+   "referencia": "18/12/2026",
+   "direcao": "queda"
+  },
+  {
+   "rotulo": "Prefixada 2a (ANBIMA)",
+   "valor": "13,51% a.a.",
+   "delta": "-15 bp vs pregão anterior",
+   "unidade": "% a.a.",
+   "referencia": "18/12/2026",
+   "direcao": "estável"
+  },
+  {
+   "rotulo": "Prefixada 5a (ANBIMA)",
+   "valor": "13,98% a.a.",
+   "delta": "-11 bp vs pregão anterior",
+   "unidade": "% a.a.",
+   "referencia": "18/12/2026",
+   "direcao": "estável"
+  },
+  {
+   "rotulo": "IPCA+ 5a (ANBIMA)",
+   "valor": "7,41% a.a. real",
+   "delta": "-37 bp vs pregão anterior",
+   "unidade": "% a.a.",
+   "referencia": "18/12/2026",
+   "direcao": "estável"
+  },
+  {
+   "rotulo": "Prefixada 10a (ANBIMA)",
+   "valor": "14,16% a.a.",
+   "delta": "-2 bp vs pregão anterior",
+   "unidade": "% a.a.",
+   "referencia": "18/12/2026",
+   "direcao": "estável"
+  }
+ ],
+ "agenda": [
+  {
+   "data": "21/12/2026",
+   "hora": "08:30",
+   "evento": "Focus (expectativas)",
+   "regiao": "Brasil",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "BCB",
+   "url": "https://www.bcb.gov.br/acessoinformacao/calendariobc",
+   "dias": 1
+  },
+  {
+   "data": "23/12/2026",
+   "hora": "10:30",
+   "evento": "Renda e gastos pessoais (BEA)",
+   "regiao": "EUA",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "BEA",
+   "url": "https://www.bea.gov/news/schedule",
+   "dias": 3
+  },
+  {
+   "data": "26/12/2026",
+   "hora": "22:30",
+   "evento": "Monthly Report on Industrial Economic Benefits",
+   "regiao": "China",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "NBS",
+   "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+   "dias": 6
+  },
+  {
+   "data": "28/12/2026",
+   "hora": "08:30",
+   "evento": "Focus (expectativas)",
+   "regiao": "Brasil",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "BCB",
+   "url": "https://www.bcb.gov.br/acessoinformacao/calendariobc",
+   "dias": 8
+  },
+  {
+   "data": "30/12/2026",
+   "hora": "22:30",
+   "evento": "PMI (atividade)",
+   "regiao": "China",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "NBS",
+   "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html",
+   "dias": 10
+  },
+  {
+   "data": "06/01/2027",
+   "hora": "08:00",
+   "evento": "Inflação (HICP) (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 17
+  },
+  {
+   "data": "07/01/2027",
+   "hora": "08:00",
+   "evento": "Desemprego (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 18
+  },
+  {
+   "data": "07/01/2027",
+   "hora": "10:30",
+   "evento": "Comércio internacional (BEA)",
+   "regiao": "EUA",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "BEA",
+   "url": "https://www.bea.gov/news/schedule",
+   "dias": 18
+  },
+  {
+   "data": "07/01/2027",
+   "hora": "08:00",
+   "evento": "Preços ao produtor (PPI) (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 18
+  },
+  {
+   "data": "08/01/2027",
+   "hora": "08:00",
+   "evento": "Vendas no varejo (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 19
+  },
+  {
+   "data": "12/01/2027",
+   "hora": "08:00",
+   "evento": "Balanço de pagamentos / conta corrente (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 23
+  },
+  {
+   "data": "14/01/2027",
+   "hora": "08:00",
+   "evento": "Produção industrial (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 25
+  },
+  {
+   "data": "15/01/2027",
+   "hora": "08:00",
+   "evento": "Comércio internacional de bens (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 26
+  },
+  {
+   "data": "18/01/2027",
+   "hora": "09:00",
+   "evento": "IBC-Br (atividade)",
+   "regiao": "Brasil",
+   "impacto": "Alto",
+   "anterior": "IBC-Br mensal (%): 0,12 (10/2026)",
+   "expectativa": "—",
+   "fonte": "BCB",
+   "url": "https://www.bcb.gov.br/acessoinformacao/calendariobc",
+   "dias": 29
+  },
+  {
+   "data": "19/01/2027",
+   "hora": "08:00",
+   "evento": "PIB (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 30
+  },
+  {
+   "data": "19/01/2027",
+   "hora": "08:00",
+   "evento": "Inflação (HICP) (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Alto",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 30
+  },
+  {
+   "data": "19/01/2027",
+   "hora": "08:00",
+   "evento": "Balanço de pagamentos / conta corrente (Eurostat)",
+   "regiao": "Europa",
+   "impacto": "Médio",
+   "anterior": "—",
+   "expectativa": "—",
+   "fonte": "Eurostat",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "dias": 30
+  }
+ ],
+ "overnight": [
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "Nikkei 225",
+   "valor": "60.482",
+   "variacao_pct": "+1,20%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "Kospi",
+   "valor": "5.150",
+   "variacao_pct": "-0,06%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "Hang Seng",
+   "valor": "22.007",
+   "variacao_pct": "+0,61%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "Xangai Comp.",
+   "valor": "3.620",
+   "variacao_pct": "+0,10%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "Taiex",
+   "valor": "38.437",
+   "variacao_pct": "+0,44%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Ásia (fechamento)",
+   "ativo": "ASX All Ord.",
+   "valor": "8.931",
+   "variacao_pct": "+0,78%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Europa",
+   "ativo": "Stoxx 600 (ETF)",
+   "valor": "63,0",
+   "variacao_pct": "+1,12%",
+   "referencia": "17/12/2026",
+   "idade_dias": 3
+  },
+  {
+   "grupo": "Europa",
+   "ativo": "DAX",
+   "valor": "— só variação",
+   "variacao_pct": "+1,15%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Europa",
+   "ativo": "FTSE 100",
+   "valor": "— só variação",
+   "variacao_pct": "+0,84%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Europa",
+   "ativo": "CAC 40",
+   "valor": "— só variação",
+   "variacao_pct": "+0,99%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Europa",
+   "ativo": "FTSE MIB",
+   "valor": "— só variação",
+   "variacao_pct": "+1,08%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Futuros EUA",
+   "ativo": "S&P 500 futuro",
+   "valor": "7.372",
+   "variacao_pct": "+2,44%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Futuros EUA",
+   "ativo": "Nasdaq futuro",
+   "valor": "28.118",
+   "variacao_pct": "+2,67%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Futuros EUA",
+   "ativo": "Dow futuro",
+   "valor": "50.003",
+   "variacao_pct": "+2,11%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "EUA (fechamento anterior)",
+   "ativo": "S&P 500",
+   "valor": "7.301",
+   "variacao_pct": "+1,46%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "EUA (fechamento anterior)",
+   "ativo": "Nasdaq",
+   "valor": "24.888",
+   "variacao_pct": "+1,92%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "EUA (fechamento anterior)",
+   "ativo": "VIX",
+   "valor": "17,4",
+   "variacao_pct": "-14,67%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Juros EUA",
+   "ativo": "UST 5a",
+   "valor": "4,82%",
+   "variacao_pct": "+0,01 p.p.",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Juros EUA",
+   "ativo": "UST 10a",
+   "valor": "4,98%",
+   "variacao_pct": "+0,01 p.p.",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Juros EUA",
+   "ativo": "UST 30a",
+   "valor": "5,37%",
+   "variacao_pct": "+0,01 p.p.",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Commodities",
+   "ativo": "Petróleo Brent",
+   "valor": "US$ 87,80",
+   "variacao_pct": "-2,07%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Commodities",
+   "ativo": "Petróleo WTI",
+   "valor": "US$ 80,69",
+   "variacao_pct": "-1,01%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Commodities",
+   "ativo": "Ouro",
+   "valor": "US$ 3.678",
+   "variacao_pct": "-1,52%",
+   "referencia": "18/12/2026",
+   "idade_dias": 2
+  },
+  {
+   "grupo": "Câmbio global",
+   "ativo": "EUR/USD",
+   "valor": "1,0669",
+   "variacao_pct": "—",
+   "referencia": "20/12/2026",
+   "idade_dias": 0
+  },
+  {
+   "grupo": "Câmbio global",
+   "ativo": "GBP/USD",
+   "valor": "1,2772",
+   "variacao_pct": "—",
+   "referencia": "20/12/2026",
+   "idade_dias": 0
+  },
+  {
+   "grupo": "Câmbio global",
+   "ativo": "USD/JPY",
+   "valor": "161,50",
+   "variacao_pct": "—",
+   "referencia": "20/12/2026",
+   "idade_dias": 0
+  },
+  {
+   "grupo": "Câmbio global",
+   "ativo": "USD/CNY",
+   "valor": "6,7025",
+   "variacao_pct": "—",
+   "referencia": "20/12/2026",
+   "idade_dias": 0
+  }
+ ],
+ "overnight_leitura": "Futuros EUA +2,56% em média (ref. 18/12/2026): vento externo favorável ao risco · VIX -14,67% · UST 10a +0,01 p.p. (snapshot da coleta, não tempo real).",
+ "indicadores": [
+  {
+   "grupo": "Preços e juros",
+   "nome": "IPCA 12 meses",
+   "fonte": "IPCA",
+   "significado": "Inflação oficial acumulada; referência do poder de compra e da meta.",
+   "valor": "4,82%",
+   "delta": "+0,19 p.p. vs ant.",
+   "referencia": "11/2026"
+  },
+  {
+   "grupo": "Preços e juros",
+   "nome": "IPCA do mês",
+   "fonte": "IPCA",
+   "significado": "Inflação do mês; composição e núcleos dizem a persistência.",
+   "valor": "0,36%",
+   "delta": "+0,22 p.p. vs ant.",
+   "referencia": "11/2026"
+  },
+  {
+   "grupo": "Preços e juros",
+   "nome": "IPCA-15 do mês",
+   "fonte": null,
+   "significado": "Prévia do IPCA; antecipa a leitura do mês cheio.",
+   "valor": "0,22%",
+   "delta": "-0,10 p.p. vs ant.",
+   "referencia": "11/2026"
+  },
+  {
+   "grupo": "Preços e juros",
+   "nome": "Meta Selic",
+   "fonte": "Selic",
+   "significado": "Taxa básica; ponto de partida do custo do dinheiro e do carrego.",
+   "valor": "13,75% a.a.",
+   "delta": "sem alteração vs ant.",
+   "referencia": "20/12/2026"
+  },
+  {
+   "grupo": "Preços e juros",
+   "nome": "CDI 12 meses",
+   "fonte": "CDI",
+   "significado": "Referência da renda fixa pós-fixada nos últimos 12 meses.",
+   "valor": "14,09%",
+   "delta": "acumulado 12m",
+   "referencia": "17/12/2026"
+  },
+  {
+   "grupo": "Preços e juros",
+   "nome": "Breakeven 5a (Fisher)",
+   "fonte": "Curvas ANBIMA",
+   "significado": "Inflação implícita na curva: IPCA médio que empata pré e IPCA+ em 5a.",
+   "valor": "6,11%",
+   "delta": "sem Δ na base",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "PTAX venda",
+   "fonte": "PTAX",
+   "significado": "Câmbio oficial de referência do BCB.",
+   "valor": "R$ 5,6801",
+   "delta": "-0,78% vs ant.",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "Ibovespa",
+   "fonte": "Ibovespa",
+   "significado": "Termômetro agregado da bolsa brasileira (preço, sem dividendos).",
+   "valor": "165.026",
+   "delta": "+0,87% vs ant.",
+   "referencia": "17/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "ANBIMA 10a",
+   "fonte": "Curvas ANBIMA",
+   "significado": "Juro nominal longo de mercado; prêmio fiscal e de prazo.",
+   "valor": "14,16%",
+   "delta": "-2 bp vs ant.",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "Diferencial BR–EUA 10a",
+   "fonte": "Diferencial de juros BR–EUA",
+   "significado": "Curvas nominais soberanas de 10a na mesma data; não é EMBI+/CDS.",
+   "valor": "918 bp",
+   "delta": "-19 bp vs ant.",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "UST 10a",
+   "fonte": "Mercados globais",
+   "significado": "Juro americano de 10a; custo global de capital.",
+   "valor": "4,98%",
+   "delta": "+0,01 p.p. vs ant.",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Mercado",
+   "nome": "VIX",
+   "fonte": "Mercados globais",
+   "significado": "Volatilidade implícita do S&P 500; aversão a risco.",
+   "valor": "17,4",
+   "delta": "-14,67% vs ant.",
+   "referencia": "18/12/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "IBC-Br mensal",
+   "fonte": "IBC-Br",
+   "significado": "Sinal antecedente da atividade (não é o PIB).",
+   "valor": "0,12%",
+   "delta": "+0,37 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "PIB t/t",
+   "fonte": "PIB trimestral",
+   "significado": "Produção da economia no trimestre, com ajuste sazonal.",
+   "valor": "-0,4% t/t",
+   "delta": "-0,70 p.p. vs ant.",
+   "referencia": "09/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "Indústria PIM m/m",
+   "fonte": "Indústria",
+   "significado": "Produção industrial; sensível ao ciclo e ao crédito.",
+   "valor": "-0,2%",
+   "delta": "+0,70 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "Serviços PMS m/m",
+   "fonte": "Serviços",
+   "significado": "Setor de maior peso do PIB; ligado a renda e emprego.",
+   "valor": "-0,3%",
+   "delta": "-0,20 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "Varejo PMC m/m",
+   "fonte": "Varejo",
+   "significado": "Força do consumo das famílias.",
+   "valor": "0,1%",
+   "delta": "sem alteração vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Atividade e trabalho",
+   "nome": "Desemprego PNAD",
+   "fonte": "Desemprego",
+   "significado": "Ociosidade do trabalho; renda e pressão sobre serviços.",
+   "valor": "5,1%",
+   "delta": "-0,10 p.p. vs ant.",
+   "referencia": "ago-set-out 2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Dívida bruta",
+   "fonte": null,
+   "significado": "Dívida bruta do governo geral; trajetória pressiona o juro longo.",
+   "valor": "83,3% do PIB",
+   "delta": "+0,82 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Primário 12m gov. central",
+   "fonte": null,
+   "significado": "Resultado primário acumulado; esforço fiscal antes dos juros.",
+   "valor": "R$ -35,9 bi",
+   "delta": "+15,7 bi vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Balança comercial mês",
+   "fonte": null,
+   "significado": "Exportações menos importações no mês.",
+   "valor": "US$ 6,9 bi",
+   "delta": "-1,4 bi vs ant.",
+   "referencia": "11/2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Inadimplência total",
+   "fonte": "Crédito BCB",
+   "significado": "Atrasos acima de 90 dias; qualidade do crédito.",
+   "valor": "5,1%",
+   "delta": "+0,11 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Juros às famílias (PF)",
+   "fonte": "Crédito BCB",
+   "significado": "Custo médio do crédito às famílias (série PF, distinta do total).",
+   "valor": "38,4% a.a.",
+   "delta": "-0,14 p.p. vs ant.",
+   "referencia": "10/2026"
+  },
+  {
+   "grupo": "Fiscal, crédito e externo",
+   "nome": "Crédito / PIB",
+   "fonte": "Crédito BCB",
+   "significado": "Tamanho do sistema de crédito na economia.",
+   "valor": "55,2% do PIB",
+   "delta": "-0,01 p.p. vs ant.",
+   "referencia": "10/2026"
+  }
+ ],
+ "curva": {
+  "data": "18/12/2026",
+  "vertices": [
+   {
+    "anos": 1,
+    "prefixada": "13,46% a.a.",
+    "ipca_mais": "5,54% a.a. real",
+    "breakeven": "7,50%",
+    "delta_pregao_anterior_bp": "+6 bp",
+    "delta_1mes_bp": "+6 bp"
+   },
+   {
+    "anos": 2,
+    "prefixada": "13,51% a.a.",
+    "ipca_mais": "6,95% a.a. real",
+    "breakeven": "6,14%",
+    "delta_pregao_anterior_bp": "-15 bp",
+    "delta_1mes_bp": "-15 bp"
+   },
+   {
+    "anos": 3,
+    "prefixada": "13,68% a.a.",
+    "ipca_mais": "7,30% a.a. real",
+    "breakeven": "5,95%",
+    "delta_pregao_anterior_bp": "-18 bp",
+    "delta_1mes_bp": "-18 bp"
+   },
+   {
+    "anos": 5,
+    "prefixada": "13,98% a.a.",
+    "ipca_mais": "7,41% a.a. real",
+    "breakeven": "6,11%",
+    "delta_pregao_anterior_bp": "-11 bp",
+    "delta_1mes_bp": "-11 bp"
+   },
+   {
+    "anos": 10,
+    "prefixada": "14,16% a.a.",
+    "ipca_mais": "7,36% a.a. real",
+    "breakeven": "6,34%",
+    "delta_pregao_anterior_bp": "-2 bp",
+    "delta_1mes_bp": "-2 bp"
+   }
+  ],
+  "serie": {
+   "anos": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0,
+    8.5,
+    9.0,
+    9.5
+   ],
+   "prefixada": [
+    13.5598,
+    13.4578,
+    13.4574,
+    13.5114,
+    13.591,
+    13.6791,
+    13.766,
+    13.8463,
+    13.9173,
+    13.9782,
+    14.0289,
+    14.07,
+    14.1022,
+    14.1265,
+    14.1437,
+    14.1548,
+    14.1606,
+    14.1618,
+    14.1591
+   ],
+   "ipca_mais": [
+    3.5775,
+    5.538,
+    6.4858,
+    6.9493,
+    7.1797,
+    7.2966,
+    7.357,
+    7.3885,
+    7.4045,
+    7.4116,
+    7.4133,
+    7.4114,
+    7.407,
+    7.4009,
+    7.3935,
+    7.3851,
+    7.376,
+    7.3665,
+    7.3566
+   ],
+   "pregao_anterior_data": "08/09/2026",
+   "mes_anterior_data": "08/09/2026"
+  }
+ },
+ "focus": {
+  "boletim": "11/12/2026",
+  "linhas": [
+   {
+    "indicador": "IPCA (%)",
+    "ano": 2026,
+    "mediana": "5,23",
+    "revisao_4sem": "+0,09"
+   },
+   {
+    "indicador": "IPCA (%)",
+    "ano": 2027,
+    "mediana": "5,40",
+    "revisao_4sem": "+0,39"
+   },
+   {
+    "indicador": "Selic fim de ano (%)",
+    "ano": 2026,
+    "mediana": "13,75",
+    "revisao_4sem": "0,00"
+   },
+   {
+    "indicador": "Selic fim de ano (%)",
+    "ano": 2027,
+    "mediana": "13,00",
+    "revisao_4sem": "0,00"
+   },
+   {
+    "indicador": "PIB Total (%)",
+    "ano": 2026,
+    "mediana": "1,70",
+    "revisao_4sem": "-0,01"
+   },
+   {
+    "indicador": "PIB Total (%)",
+    "ano": 2027,
+    "mediana": "0,57",
+    "revisao_4sem": "-0,43"
+   },
+   {
+    "indicador": "Câmbio fim de ano (R$)",
+    "ano": 2026,
+    "mediana": "5,64",
+    "revisao_4sem": "+0,14"
+   },
+   {
+    "indicador": "Câmbio fim de ano (R$)",
+    "ano": 2027,
+    "mediana": "5,50",
+    "revisao_4sem": "+0,10"
+   }
+  ],
+  "aberturas": [
+   "IPCA 2026 por abertura (Focus): administrados 4,26% · livres 5,60% · serviços 5,54%",
+   "Focus horizonte longo: IPCA 2028 4,01% · 2029 4,00% · 2030 4,00% | Selic 2028 11,00% · 2029 10,50% · 2030 10,00%"
+  ]
+ },
+ "conversa": {
+  "conservador": "Bom dia, [nome]. O mercado respirou no último fechamento: Ibovespa +0,87% e dólar PTAX (-0,78%).\n\nPara a sua carteira, o ponto não é o movimento de um dia: é que a renda fixa segue pagando um juro alto para quem não precisa correr risco. O juro real esperado segue em 7,90% a.a.\n\nO próximo dado que pode mexer com essa leitura é Focus (expectativas) (21/12/2026, 08:30 Brasília, amanhã).\n\nSe quiser, a gente revisa juntos se os prazos seguem casados com o que você pretende usar nos próximos anos.\nFontes: BCB, IBGE e B3, nos fechamentos citados. Informativo, sem recomendação.",
+  "moderado": "Bom dia, [nome]. O último fechamento foi de alívio: Ibovespa +0,87% e dólar PTAX (-0,78%).\n\nPara a sua carteira, que mistura carrego de renda fixa com uma parcela de risco, um dia de alívio ajuda, mas não muda o desenho: quem sustenta o retorno continua sendo o juro, e a parcela de risco segue no tamanho combinado.\n\nO próximo dado que pode mexer com essa leitura é Focus (expectativas) (21/12/2026, 08:30 Brasília, amanhã).\n\nSe quiser, eu te mostro como esse pano de fundo aparece na sua carteira, sem compromisso de mexer em nada.\nFontes: BCB, IBGE e B3, nos fechamentos citados. Informativo, sem recomendação.",
+  "arrojado": "Bom dia, [nome]. O último fechamento foi favorável a risco: Ibovespa +0,87% e dólar PTAX (-0,78%).\n\nPara quem tem bolsa e exterior, como você, dia de alívio com dólar caindo tem os dois lados: a bolsa daqui ajuda e a parcela lá fora devolve um pouco em reais. É o desenho funcionando, não sinal para aumentar a mão.\n\nO próximo dado que pode mexer com essa leitura é Focus (expectativas) (21/12/2026, 08:30 Brasília, amanhã).\n\nSe quiser, a gente revisa o tamanho da parcela de risco com esse pano de fundo — sem pressa e sem apostar no dia.\nFontes: BCB, IBGE e B3, nos fechamentos citados. Informativo, sem recomendação.",
+  "reuniao": "Para a nossa conversa de 20/12/2026: o último fechamento trouxe Ibovespa +0,87% e dólar PTAX (-0,78%); o Focus traz IPCA (%) 2026 5,23 · Selic fim de ano (%) 2026 13,75 · PIB Total (%) 2026 1,70 · Câmbio fim de ano (R$) 2026 5,64 (boletim 11/12/2026) — expectativa, não fato; o juro real está em juro real ex-ante 7,90% a.a.. A leitura que eu faço disso é simples: com esse nível de juro, quem não precisa correr risco continua sendo bem pago para não correr, e quem tem parcela de risco deve mantê-la no tamanho que o seu prazo e o seu sono permitem — sem transformar o movimento de um dia em decisão. O próximo dado que pode mexer com essa leitura é Focus (expectativas) (21/12/2026, 08:30 Brasília, amanhã). O que eu proponho a gente olhar juntos é se os prazos e os pesos da sua carteira seguem casados com os seus objetivos; qualquer mudança sai dessa conversa, não da manchete.\nFontes: BCB, IBGE e B3, nos fechamentos citados. Informativo, sem recomendação.",
+  "pergunta": "“Com o mercado respirando e o juro ainda nesse nível, você prefere travar mais retorno com previsibilidade ou manter espaço para a parcela de risco trabalhar?”"
+ },
+ "brasil": {
+  "secoes": [
+   {
+    "titulo": "Preços e inflação subjacente",
+    "linhas": [
+     {
+      "rotulo": "IPCA 12 meses",
+      "valor": "4,82%",
+      "delta": "+0,19 p.p. vs ant.",
+      "referencia": "11/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "IPCA do mês",
+      "valor": "0,36%",
+      "delta": "+0,22 p.p. vs ant.",
+      "referencia": "11/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "Núcleo EX0",
+      "valor": "4,48%",
+      "delta": "mês 0,06% · 3m anualizado 2,42%",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Núcleo EX3",
+      "valor": "4,65%",
+      "delta": "mês 0,08% · 3m anualizado 2,43%",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Núcleo MS",
+      "valor": "4,34%",
+      "delta": "mês 0,24% · 3m anualizado 3,33%",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Núcleo DP",
+      "valor": "4,14%",
+      "delta": "mês 0,25% · 3m anualizado 3,29%",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Núcleo P55",
+      "valor": "4,65%",
+      "delta": "mês 0,30% · 3m anualizado 4,03%",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Difusão",
+      "valor": "difusão 58,4% dos subitens em alta (11/2026)",
+      "delta": "",
+      "referencia": "",
+      "fonte": "BCB/SGS"
+     }
+    ]
+   },
+   {
+    "titulo": "Atividade e trabalho",
+    "linhas": [
+     {
+      "rotulo": "IBC-Br mensal",
+      "valor": "+0,12%",
+      "delta": "variação mensal",
+      "referencia": "10/2026",
+      "fonte": "BCB"
+     },
+     {
+      "rotulo": "PIB t/t",
+      "valor": "-0,4%",
+      "delta": "a/a 1,1% · 4 trimestres 2,0%",
+      "referencia": "09/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "Indústria PIM m/m",
+      "valor": "-0,2%",
+      "delta": "variação mensal",
+      "referencia": "10/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "Serviços PMS m/m",
+      "valor": "-0,3%",
+      "delta": "variação mensal",
+      "referencia": "10/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "Varejo PMC m/m",
+      "valor": "+0,1%",
+      "delta": "variação mensal",
+      "referencia": "10/2026",
+      "fonte": "IBGE"
+     },
+     {
+      "rotulo": "Desemprego PNAD",
+      "valor": "5,1%",
+      "delta": "",
+      "referencia": "ago-set-out 2026",
+      "fonte": "IBGE/PNAD Contínua"
+     },
+     {
+      "rotulo": "Saldo Caged (mês)",
+      "valor": "3.271 vagas",
+      "delta": "-118.034 vagas vs ant.",
+      "referencia": "10/2026",
+      "fonte": "Ministério do Trabalho/Caged"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "91,7 pts",
+      "delta": "-0,9 pts vs ant.",
+      "referencia": "2026-06",
+      "fonte": "FGV IBRE"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "92,5 pts",
+      "delta": "+0,8 pts vs ant.",
+      "referencia": "2026-07",
+      "fonte": "FGV IBRE"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "91,9 pts",
+      "delta": "-0,6 pts vs ant.",
+      "referencia": "2026-08",
+      "fonte": "FGV IBRE"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "90,5 pts",
+      "delta": "-1,4 pts vs ant.",
+      "referencia": "2026-09",
+      "fonte": "FGV IBRE"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "90,7 pts",
+      "delta": "+0,2 pts vs ant.",
+      "referencia": "2026-10",
+      "fonte": "FGV IBRE"
+     },
+     {
+      "rotulo": "Confiança FGV — Confiança da Construção (ICST)",
+      "valor": "85,8 pts",
+      "delta": "-4,9 pts vs ant.",
+      "referencia": "2026-11",
+      "fonte": "FGV IBRE"
+     }
+    ]
+   },
+   {
+    "titulo": "Fiscal e crédito",
+    "linhas": [
+     {
+      "rotulo": "Dívida bruta",
+      "valor": "83,3% do PIB",
+      "delta": "+5,4 p.p. em 12m",
+      "referencia": "10/2026",
+      "fonte": "BCB"
+     },
+     {
+      "rotulo": "Juros ao tomador (total)",
+      "valor": "32,9% a.a.",
+      "delta": "+0,55 p.p. vs ant.",
+      "referencia": "10/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Juros às famílias (PF)",
+      "valor": "38,4% a.a.",
+      "delta": "-0,14 p.p. vs ant.",
+      "referencia": "10/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Inadimplência total",
+      "valor": "5,1%",
+      "delta": "+0,11 p.p. vs ant.",
+      "referencia": "10/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Crédito / PIB",
+      "valor": "55,2% do PIB",
+      "delta": "-0,01 p.p. vs ant.",
+      "referencia": "10/2026",
+      "fonte": "BCB/SGS"
+     }
+    ]
+   },
+   {
+    "titulo": "Setor externo",
+    "linhas": [
+     {
+      "rotulo": "Transações correntes 12m",
+      "valor": "US$ -61,8 bi",
+      "delta": "",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Investimento direto no país 12m",
+      "valor": "US$ 91,3 bi",
+      "delta": "",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Reservas internacionais (liquidez)",
+      "valor": "US$ 359,8 bi",
+      "delta": "",
+      "referencia": "11/2026",
+      "fonte": "BCB/SGS"
+     },
+     {
+      "rotulo": "Diferencial BR–EUA 10a (não é EMBI+/CDS)",
+      "valor": "918 bp",
+      "delta": "",
+      "referencia": "18/12/2026",
+      "fonte": "ANBIMA × UST 10a"
+     }
+    ]
+   },
+   {
+    "titulo": "Juros reais e expectativas",
+    "linhas": [
+     {
+      "rotulo": "Juro real ex-ante (Selic × Focus IPCA 12m à frente)",
+      "valor": "7,90% a.a.",
+      "delta": "Selic 13,75% · expectativa Focus 5,42% — expectativa, não observado",
+      "referencia": "",
+      "fonte": "cálculo próprio"
+     },
+     {
+      "rotulo": "Juro real ex-post (CDI 12m × IPCA 12m)",
+      "valor": "8,84% a.a.",
+      "delta": "CDI 12m 14,09% × IPCA 12m 4,82%",
+      "referencia": "",
+      "fonte": "cálculo próprio"
+     },
+     {
+      "rotulo": "IPCA+ 5a de mercado (curva ANBIMA)",
+      "valor": "7,41% a.a. real",
+      "delta": "breakeven Fisher 5a 6,11% · curva de 18/12/2026 · preço de mercado com prêmio de prazo",
+      "referencia": "",
+      "fonte": "cálculo próprio"
+     },
+     {
+      "rotulo": "Tesouro IPCA+ 2032 (prazo 5,7a)",
+      "valor": "7,47% a.a.",
+      "delta": "faixa 12m 6,65%–8,56% · percentil 11 em 12m · 220 pregões · -46 bp em ~1 mês · taxa de compra Tesouro Direto de 18/12/2026",
+      "referencia": "",
+      "fonte": "cálculo próprio"
+     },
+     {
+      "rotulo": "Tesouro Prefixado 2032 (prazo 5,0a)",
+      "valor": "14,01% a.a.",
+      "delta": "faixa 12m 12,51%–15,78% · percentil 40 em 12m · 247 pregões · -163 bp em ~1 mês · taxa de compra Tesouro Direto de 18/12/2026",
+      "referencia": "",
+      "fonte": "cálculo próprio"
+     },
+     {
+      "rotulo": "Focus — aberturas/horizonte",
+      "valor": "IPCA 2026 por abertura (Focus): administrados 4,26% · livres 5,60% · serviços 5,54%",
+      "delta": "",
+      "referencia": "",
+      "fonte": "BCB/Focus"
+     },
+     {
+      "rotulo": "Focus — aberturas/horizonte",
+      "valor": "Focus horizonte longo: IPCA 2028 4,01% · 2029 4,00% · 2030 4,00% | Selic 2028 11,00% · 2029 10,50% · 2030 10,00%",
+      "delta": "",
+      "referencia": "",
+      "fonte": "BCB/Focus"
+     }
+    ]
+   }
+  ]
+ },
+ "alocacao": {
+  "matriz": [
+   {
+    "classe": "Pós-fixados",
+    "leitura": "favorece",
+    "preco": "CDI a.a. 13,65%",
+    "evidencia": "Selic 13,75% · IPCA 12m 4,8%",
+    "gatilho": "Vira se a Selic (13,75%) cair abaixo do limiar de 10,00% da regra (distância 3,75 p.p.)."
+   },
+   {
+    "classe": "Prefixados",
+    "leitura": "pede cautela",
+    "preco": "ANBIMA 10a 14,16%",
+    "evidencia": "IPCA 12m 4,8% · dívida 5,4 p.p. em 12m",
+    "gatilho": "Melhora se o IPCA 12m (4,8%) voltar a ≤4,50% e a dívida parar de subir em 12m (hoje 5,4 p.p.)."
+   },
+   {
+    "classe": "Tesouro IPCA+",
+    "leitura": "neutro",
+    "preco": "— sem preço na base (taxas no Tesouro)",
+    "evidencia": "IPCA 12m 4,8% · dívida 5,4 p.p. em 12m",
+    "gatilho": "Comparar a taxa real do título com o breakeven da curva; pressão fiscal cai se a dívida 12m (5,4 p.p.) inverter de sinal."
+   },
+   {
+    "classe": "Crédito privado",
+    "leitura": "pede cautela",
+    "preco": "— sem preço na base",
+    "evidencia": "Juros ao tomador 32,9% a.a. · inadimplência 5,1%",
+    "gatilho": "Melhora se a inadimplência (5,1%) voltar a <4,0% e os juros ao tomador (32,9% a.a.) a <25,0% a.a. (limiares da regra)."
+   },
+   {
+    "classe": "Bolsa brasileira",
+    "leitura": "neutro",
+    "preco": "IBOVESPA 165.026",
+    "evidencia": "IBC-Br 0,12% m/m · Selic 13,75%",
+    "gatilho": "Ganha força se o IBC-Br (0,12% m/m) seguir ≥0 com a Selic (13,75%) em queda rumo ao limiar de 10,00%."
+   },
+   {
+    "classe": "Fundos imobiliários",
+    "leitura": "pede cautela",
+    "preco": "— sem preço na base",
+    "evidencia": "Selic 13,75% · juros ao tomador 32,9% a.a.",
+    "gatilho": "Melhora se a Selic (13,75%) cair abaixo de 10,00% (distância 3,75 p.p.) sem deterioração da renda dos fundos."
+   },
+   {
+    "classe": "Dólar e exterior",
+    "leitura": "neutro",
+    "preco": "PTAX R$ 5,6801",
+    "evidencia": "VIX 17,4",
+    "gatilho": "VIX 17,4 vs limiares 20 (atenção) e 25 (elevado); distância ao 25: 7,6 pontos."
+   }
+  ],
+  "retornos": [
+   {
+    "ativo": "CDI (pós-fixado)",
+    "retorno_12m": "+14,09%",
+    "fonte": "BCB/B3 · CDI diário acumulado"
+   },
+   {
+    "ativo": "CDI real 12m (CDI × IPCA, Fisher)",
+    "retorno_12m": "+8,84%",
+    "fonte": "cálculo próprio"
+   },
+   {
+    "ativo": "Ibovespa (preço, sem dividendos)",
+    "retorno_12m": "+4,89%",
+    "fonte": "B3/IpeaData · até 17/12/2026"
+   },
+   {
+    "ativo": "IPCA 12m (inflação, p/ comparar)",
+    "retorno_12m": "+4,82%",
+    "fonte": "IBGE"
+   },
+   {
+    "ativo": "Dólar PTAX (variação da moeda)",
+    "retorno_12m": "+2,76%",
+    "fonte": "BCB · até 18/12/2026"
+   }
+  ],
+  "tesouro": [
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2029",
+    "taxa": "0,05%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,06%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2031",
+    "taxa": "0,11%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,12%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2029",
+    "taxa": "13,60%",
+    "spread_curva": "+8 bp",
+    "carry_12m_cenario": "13,60%",
+    "breakeven_ipca": "6,20%",
+    "duration_anos": "1,8"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2032",
+    "taxa": "14,01%",
+    "spread_curva": "+3 bp",
+    "carry_12m_cenario": "14,01%",
+    "breakeven_ipca": "6,14%",
+    "duration_anos": "4,4"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2037",
+    "taxa": "14,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "14,13%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2029",
+    "taxa": "7,02%",
+    "spread_curva": "-12 bp",
+    "carry_12m_cenario": "12,80%",
+    "breakeven_ipca": "5,59%",
+    "duration_anos": "2,2"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2032",
+    "taxa": "7,42%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,22%",
+    "breakeven_ipca": "5,19%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2037",
+    "taxa": "7,29%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,09%",
+    "breakeven_ipca": "5,32%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IGPM+ com Juros Semestrais",
+    "tipo": "real s/ IGP-M",
+    "vencimento": "01/01/2031",
+    "taxa": "7,61%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   }
+  ],
+  "tesouro_todos": [
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2027",
+    "taxa": "0,06%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2028",
+    "taxa": "0,04%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,05%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2029",
+    "taxa": "0,05%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,06%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Selic",
+    "tipo": "ágio s/ Selic",
+    "vencimento": "01/03/2031",
+    "taxa": "0,11%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,12%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2027",
+    "taxa": "13,54%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "—",
+    "duration_anos": "0,0"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2027",
+    "taxa": "13,65%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2028",
+    "taxa": "13,53%",
+    "spread_curva": "+7 bp",
+    "carry_12m_cenario": "13,53%",
+    "breakeven_ipca": "7,50%",
+    "duration_anos": "0,9"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2029",
+    "taxa": "13,60%",
+    "spread_curva": "+8 bp",
+    "carry_12m_cenario": "13,60%",
+    "breakeven_ipca": "6,20%",
+    "duration_anos": "1,8"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2029",
+    "taxa": "13,48%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,48%",
+    "breakeven_ipca": "6,09%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2031",
+    "taxa": "13,88%",
+    "spread_curva": "+3 bp",
+    "carry_12m_cenario": "13,88%",
+    "breakeven_ipca": "6,04%",
+    "duration_anos": "3,5"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2031",
+    "taxa": "13,87%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,87%",
+    "breakeven_ipca": "6,03%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2032",
+    "taxa": "14,01%",
+    "spread_curva": "+3 bp",
+    "carry_12m_cenario": "14,01%",
+    "breakeven_ipca": "6,14%",
+    "duration_anos": "4,4"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2033",
+    "taxa": "14,08%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "14,08%",
+    "breakeven_ipca": "6,21%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2035",
+    "taxa": "14,15%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "14,15%",
+    "breakeven_ipca": "6,30%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Prefixado com Juros Semestrais",
+    "tipo": "prefixada",
+    "vencimento": "01/01/2037",
+    "taxa": "14,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "14,13%",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2029",
+    "taxa": "7,02%",
+    "spread_curva": "-12 bp",
+    "carry_12m_cenario": "12,80%",
+    "breakeven_ipca": "5,59%",
+    "duration_anos": "2,2"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2030",
+    "taxa": "7,23%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,02%",
+    "breakeven_ipca": "5,38%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2032",
+    "taxa": "7,42%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,22%",
+    "breakeven_ipca": "5,19%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2032",
+    "taxa": "7,47%",
+    "spread_curva": "+6 bp",
+    "carry_12m_cenario": "13,28%",
+    "breakeven_ipca": "5,15%",
+    "duration_anos": "5,3"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2035",
+    "taxa": "7,39%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,19%",
+    "breakeven_ipca": "5,22%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2035",
+    "taxa": "7,42%",
+    "spread_curva": "+4 bp",
+    "carry_12m_cenario": "13,22%",
+    "breakeven_ipca": "5,19%",
+    "duration_anos": "7,8"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2037",
+    "taxa": "7,29%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "13,09%",
+    "breakeven_ipca": "5,32%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2040",
+    "taxa": "7,15%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,94%",
+    "breakeven_ipca": "5,46%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2040",
+    "taxa": "7,09%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,88%",
+    "breakeven_ipca": "5,52%",
+    "duration_anos": "12,8"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2045",
+    "taxa": "7,15%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,94%",
+    "breakeven_ipca": "5,46%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2045",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,89%",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "17,2"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2050",
+    "taxa": "7,15%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,94%",
+    "breakeven_ipca": "5,46%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2050",
+    "taxa": "7,11%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,90%",
+    "breakeven_ipca": "5,50%",
+    "duration_anos": "22,1"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/05/2055",
+    "taxa": "7,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,92%",
+    "breakeven_ipca": "5,48%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IPCA+ com Juros Semestrais",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/08/2060",
+    "taxa": "7,15%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "12,94%",
+    "breakeven_ipca": "5,46%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2030",
+    "taxa": "6,90%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,71%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2031",
+    "taxa": "7,05%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,56%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2032",
+    "taxa": "7,25%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,36%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2033",
+    "taxa": "7,36%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,25%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2034",
+    "taxa": "7,41%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,20%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2035",
+    "taxa": "7,43%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,18%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2036",
+    "taxa": "7,42%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,19%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2037",
+    "taxa": "7,38%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,23%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2038",
+    "taxa": "7,33%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,28%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2039",
+    "taxa": "7,27%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,34%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2040",
+    "taxa": "7,21%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,40%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2041",
+    "taxa": "7,16%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,45%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2042",
+    "taxa": "7,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,48%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2043",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2044",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2045",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2046",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2047",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Educa+",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2048",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2049",
+    "taxa": "7,21%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,40%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2054",
+    "taxa": "7,14%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,47%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2059",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2064",
+    "taxa": "7,10%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,51%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2069",
+    "taxa": "7,11%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,50%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2074",
+    "taxa": "7,12%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,49%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2079",
+    "taxa": "7,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,48%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro Renda+ Aposentadoria Extra",
+    "tipo": "real s/ IPCA",
+    "vencimento": "15/12/2084",
+    "taxa": "7,13%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "5,48%",
+    "duration_anos": "—"
+   },
+   {
+    "titulo": "Tesouro IGPM+ com Juros Semestrais",
+    "tipo": "real s/ IGP-M",
+    "vencimento": "01/01/2031",
+    "taxa": "7,61%",
+    "spread_curva": "—",
+    "carry_12m_cenario": "—",
+    "breakeven_ipca": "—",
+    "duration_anos": "—"
+   }
+  ],
+  "tesouro_referencia": "18/12/2026",
+  "simulador": {
+   "selic": 13.75,
+   "cdi_aa": 13.65,
+   "prefixado_5a": 13.9782,
+   "ipca_mais_5a": 7.4116,
+   "ipca_12m": 4.8164,
+   "ipca_focus_proximo_ano": 5.4039,
+   "cdi_12m_passado": 14.0852
+  },
+  "simulador_detalhe": {
+   "selic": "Meta Selic vigente mantida por 12m (hipótese); pós-fixado a 100% do CDI ≈ Selic.",
+   "cdi_aa": "CDI diário atual anualizado (252 dias úteis).",
+   "prefixado_5a": "Curva ANBIMA 5a; taxa travada se carregar, marcação a mercado oscila.",
+   "ipca_mais_5a": "Taxa real ANBIMA 5a; compor com o IPCA Focus do próximo ano (expectativa).",
+   "ipca_12m": "Inflação acumulada passada (IBGE), p/ comparar.",
+   "bruto": "Bruto, antes de IR regressivo, custódia e taxas; cenário, não promessa."
+  },
+  "cdi_equivalencia": [
+   {
+    "produto": "CDB p/ empatar LCI/LCA 100% do CDI (até 180 dias)",
+    "percentual_cdi": "129,0% do CDI",
+    "liquido": "IR 22,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "LCI/LCA equivalente a CDB 100% do CDI (até 180 dias)",
+    "percentual_cdi": "77,5% do CDI",
+    "liquido": "IR 22,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 90% do CDI (até 180 dias)",
+    "percentual_cdi": "116,1% do CDI",
+    "liquido": "IR 22,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 100% do CDI (181–360 dias)",
+    "percentual_cdi": "125,0% do CDI",
+    "liquido": "IR 20,0% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "LCI/LCA equivalente a CDB 100% do CDI (181–360 dias)",
+    "percentual_cdi": "80,0% do CDI",
+    "liquido": "IR 20,0% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 90% do CDI (181–360 dias)",
+    "percentual_cdi": "112,5% do CDI",
+    "liquido": "IR 20,0% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 100% do CDI (361–720 dias)",
+    "percentual_cdi": "121,2% do CDI",
+    "liquido": "IR 17,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "LCI/LCA equivalente a CDB 100% do CDI (361–720 dias)",
+    "percentual_cdi": "82,5% do CDI",
+    "liquido": "IR 17,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 90% do CDI (361–720 dias)",
+    "percentual_cdi": "109,1% do CDI",
+    "liquido": "IR 17,5% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 100% do CDI (acima de 720 dias)",
+    "percentual_cdi": "117,6% do CDI",
+    "liquido": "IR 15,0% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "LCI/LCA equivalente a CDB 100% do CDI (acima de 720 dias)",
+    "percentual_cdi": "85,0% do CDI",
+    "liquido": "IR 15,0% sobre o rendimento (regra geral)"
+   },
+   {
+    "produto": "CDB p/ empatar LCI/LCA 90% do CDI (acima de 720 dias)",
+    "percentual_cdi": "105,9% do CDI",
+    "liquido": "IR 15,0% sobre o rendimento (regra geral)"
+   }
+  ],
+  "traducao_perfil": [
+   {
+    "perfil": "Conservador (renda fixa)",
+    "leitura": "Pós-fixados: favorece · Tesouro IPCA+: neutro · Prefixados: pede cautela"
+   },
+   {
+    "perfil": "Moderado",
+    "leitura": "Pós-fixados: favorece · Tesouro IPCA+: neutro · Crédito privado: pede cautela · Bolsa brasileira: neutro · Dólar e exterior: neutro"
+   },
+   {
+    "perfil": "Arrojado / exterior",
+    "leitura": "Bolsa brasileira: neutro · Dólar e exterior: neutro · Fundos imobiliários: pede cautela · Prefixados: pede cautela"
+   }
+  ]
+ },
+ "noticias": [
+  {
+   "titulo": "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões em 2027",
+   "fonte": "Agência Brasil",
+   "data": "18/12/2026",
+   "tema": "Fiscal e política econômica",
+   "resumo": "O novo PAF pretende manter estável a composição da dívida pública, com leve redução do peso dos papéis corrigidos pela Taxa Selic.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/divida-publica-federal-pode-alcancar-ate-r-115-trilhoes-em-2027",
+   "escopo": "Brasil",
+   "por_que_importa": ""
+  },
+  {
+   "titulo": "Dólar cai 0,31% e fecha a semana cotado a R$ 5,65",
+   "fonte": "Agência Brasil",
+   "data": "18/12/2026",
+   "tema": "Mercados e cenário global",
+   "resumo": "Ibovespa fechou em leve alta de 0,02%, aos 165.061,41 pontos, com volume financeiro somando R$ 36,97 bilhões.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-cai-031-e-fecha-semana-cotado-r-565",
+   "escopo": "Brasil",
+   "por_que_importa": "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
+  },
+  {
+   "titulo": "BC reduz de 1,4% para 0,7% previsão de crescimento do PIB em 2027",
+   "fonte": "Agência Brasil",
+   "data": "17/12/2026",
+   "tema": "Atividade e crédito",
+   "resumo": "PIB recuou 0,4% no terceiro trimestre, após crescer 1% no primeiro e 0,3% no segundo, diz Banco Central.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-reduz-de-14-para-07-previsao-de-crescimento-do-pib-em-2027",
+   "escopo": "Brasil",
+   "por_que_importa": ""
+  },
+  {
+   "titulo": "Imposto de 12% sobre exportação de petróleo é estendido por 60 dias",
+   "fonte": "Agência Brasil",
+   "data": "16/12/2026",
+   "tema": "Mercados e cenário global",
+   "resumo": "Tarifa está em vigor desde começo da guerra no Oriente Médio. Medida terá validade de até 60 dias.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias",
+   "escopo": "Brasil",
+   "por_que_importa": "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
+  },
+  {
+   "titulo": "Ibovespa sobe 0,7% e interrompe sequência de quatro quedas",
+   "fonte": "Agência Brasil",
+   "data": "16/12/2026",
+   "tema": "Mercados e cenário global",
+   "resumo": "Dólar tem leve alta, cotado a R$ 5,77, apesar de avanço global. O petróleo fechou com o Brent acima de US$ 86, diante das tensões no Oriente Médio.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ibovespa-sobe-07-e-interrompe-sequencia-de-quatro-quedas",
+   "escopo": "Brasil",
+   "por_que_importa": "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
+  },
+  {
+   "titulo": "Plano para BRB prevê repasse de dívida de R$ 24 bi ao Distrito Federal",
+   "fonte": "Agência Brasil",
+   "data": "17/12/2026",
+   "tema": "Fiscal e política econômica",
+   "resumo": "Ministro salientou que não haverá federalização do banco, tampouco aporte de recursos da União",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/plano-para-brb-preve-repasse-de-divida-de-r-24-bi-ao-distrito-federal",
+   "escopo": "Brasil",
+   "por_que_importa": "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
+  },
+  {
+   "titulo": "PIB do Brasil deve crescer 0,5% em 2027, projeta CNI",
+   "fonte": "Agência Brasil",
+   "data": "15/12/2026",
+   "tema": "Atividade e crédito",
+   "resumo": "Pressionado pelos juros altos e pela provável queda na safra, o Produto Interno Bruto (PIB) brasileiro deve crescer 0,5% em 2027, segundo uma projeção feita pela Confederação Na…",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/pib-do-brasil-deve-crescer-05-em-2027-projeta-cni",
+   "escopo": "Brasil",
+   "por_que_importa": ""
+  },
+  {
+   "titulo": "Mercado financeiro eleva previsão da inflação para 5,2% este ano",
+   "fonte": "Agência Brasil",
+   "data": "14/12/2026",
+   "tema": "Inflação e juros",
+   "resumo": "Para 2027, a projeção da inflação permaneceu em 5,32%. Para 2028 e 2029, as estimativas são de 4,02% e 4%, respectivamente, segundo Banco Central.",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano",
+   "escopo": "Brasil",
+   "por_que_importa": ""
+  }
+ ],
+ "ticker": [
+  {
+   "rotulo": "SELIC",
+   "valor": "13,75%",
+   "delta": ""
+  },
+  {
+   "rotulo": "CDI a.a.",
+   "valor": "13,65%",
+   "delta": ""
+  },
+  {
+   "rotulo": "CDI 12m",
+   "valor": "14,09%",
+   "delta": ""
+  },
+  {
+   "rotulo": "IPCA 12m",
+   "valor": "4,82%",
+   "delta": "▲ 0,19 p.p."
+  },
+  {
+   "rotulo": "IBC-Br m/m",
+   "valor": "0,12%",
+   "delta": "▲ 0,37 p.p."
+  },
+  {
+   "rotulo": "PTAX",
+   "valor": "R$ 5,6801",
+   "delta": "▼ 0,78%"
+  },
+  {
+   "rotulo": "IBOVESPA",
+   "valor": "165.026",
+   "delta": "▲ 0,87%"
+  },
+  {
+   "rotulo": "ANBIMA 10a",
+   "valor": "14,16%",
+   "delta": "▼ 2,08 bp"
+  },
+  {
+   "rotulo": "DIF. BR–EUA",
+   "valor": "918 bp",
+   "delta": "▼ 19,38 bp"
+  },
+  {
+   "rotulo": "UST 10a",
+   "valor": "4,98%",
+   "delta": "▲ 0,01 p.p."
+  },
+  {
+   "rotulo": "S&P 500",
+   "valor": "7.301",
+   "delta": "▲ 1,46%"
+  },
+  {
+   "rotulo": "VIX",
+   "valor": "17,4",
+   "delta": "▼ 14,67%"
+  },
+  {
+   "rotulo": "WTI",
+   "valor": "US$ 80,69",
+   "delta": "▼ 1,01%"
+  }
+ ],
+ "ausencias": [],
+ "notas": [
+  "Fechamento/snapshot com data e fonte; sem tempo real.",
+  "Expectativa (Focus) e interpretação por regras aparecem rotuladas e separadas do dado observado.",
+  "Conteúdo informativo a partir de fontes públicas, sem recomendação de investimento; a decisão depende de perfil, objetivos e prazo."
+ ]
+}

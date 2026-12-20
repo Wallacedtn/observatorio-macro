@@ -13,6 +13,7 @@ recomendação de ativo.
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -433,67 +434,286 @@ def profile_translation(allocation: list[dict]) -> list[dict]:
 
 
 # ------------------------------------------------------ conversa pronta
+# Voz: assessor de alta renda escrevendo para um cliente que ele conhece.
+# Curto, uma ideia por mensagem, número com data, tradução para o perfil
+# sem recomendar ativo. Nada de jargão interno ("regime", "stance"),
+# nada de bullet de relatório, fonte/disclaimer só na última linha.
+# O cenário do dia escolhe a abertura: dado novo > semana de Copom/Focus
+# > queda > alta/alívio > dia calmo. Sem fato, a frase não entra.
+
+
+def _signed_pct_from(text) -> float | None:
+    """Variação assinada de um fato legado em texto ("+0,87% vs pregão")."""
+    if not text:
+        return None
+    match = re.search(r"([+-]\d+[,.]\d+)\s*%", str(text))
+    return float(match.group(1).replace(",", ".")) if match else None
+
+
+def _fact_num(facts: dict, key: str, legacy_key: str | None = None) -> float | None:
+    value = _num(facts.get(key))
+    if value is None and legacy_key:
+        value = _signed_pct_from(facts.get(legacy_key))
+    return value
+
+
+def client_scenario(facts: dict) -> str:
+    """Cenário do dia p/ escolher a abertura (exportador e testes usam).
+
+    ``facts["scenario"]`` força o cenário (exemplo/preview); senão vale a
+    leitura: dado novo relevante, evento Copom/Focus próximo, maior
+    movimento do fechamento (Ibovespa/dólar), ou dia calmo.
+    """
+    forced = str(facts.get("scenario") or "").strip().lower()
+    if forced in ("dado_novo", "copom_focus", "queda", "alta", "calmo"):
+        return forced
+    if facts.get("new_data"):
+        return "dado_novo"
+    # Focus é rotina semanal: só vira cenário se sinalizado (event_kind);
+    # Copom na agenda, sim, muda a conversa da semana.
+    if "copom" in str(facts.get("agenda") or "").lower() or \
+            str(facts.get("event_kind") or "").lower() in ("copom", "focus"):
+        return "copom_focus"
+    ibov_var = _fact_num(facts, "ibov_var_pct", "ibov")
+    ptax_var = _fact_num(facts, "ptax_var_pct", "ptax")
+    if (ibov_var is not None and ibov_var <= -0.8) or (ptax_var is not None and ptax_var >= 0.8):
+        return "queda"
+    if (ibov_var is not None and ibov_var >= 0.8) or (ptax_var is not None and ptax_var <= -0.8):
+        return "alta"
+    return "calmo"
+
+
+def _pct(value, decimals=2, signed=False) -> str:
+    return term.fmt_br(value, decimals, "%", signed=signed)
+
+
+def _join_bits(bits: list[str]) -> str:
+    bits = [b for b in bits if b]
+    if len(bits) <= 1:
+        return "".join(bits)
+    return ", ".join(bits[:-1]) + " e " + bits[-1]
+
+
 def conversation_texts(facts: dict) -> dict[str, str]:
     """Textos copiáveis por perfil + reunião + pergunta de abertura.
 
     ``facts`` só traz números já exibidos na tela (com data/fonte);
     campo ausente simplesmente não entra na frase — nunca é inventado.
+    Aceita os fatos legados em texto (``ibov``/``ptax``/``pre5``/
+    ``overnight``/``focus``/``real_rate``/``agenda``/``regime``) e os
+    estruturados opcionais do front novo: ``selic``, ``ipca12``,
+    ``ibov_nivel``/``ibov_var_pct``/``ibov_ref``, ``ptax_nivel``/
+    ``ptax_var_pct``/``ptax_ref``, ``diferencial_bp``/``diferencial_ref``,
+    ``new_data`` (frase com número+data) e ``event_kind``.
+    ``[nome]`` é o espaço do nome do cliente: o assessor troca antes
+    de enviar — mensagem sem nome é mensagem de robô.
     """
     date_label = facts.get("date_label") or ""
-    regime = facts.get("regime")
-    overnight = facts.get("overnight")
-    close_bits = [b for b in (facts.get("ibov"), facts.get("ptax"), facts.get("pre5")) if b]
     agenda = facts.get("agenda")
-    focus = facts.get("focus")
+    scenario = client_scenario(facts)
+    selic = _num(facts.get("selic"))
+    ipca12 = _num(facts.get("ipca12"))
+    ibov_var = _fact_num(facts, "ibov_var_pct", "ibov")
+    ptax_var = _fact_num(facts, "ptax_var_pct", "ptax")
+    ibov_nivel = _num(facts.get("ibov_nivel"))
+    ptax_nivel = _num(facts.get("ptax_nivel"))
+    diferencial = _num(facts.get("diferencial_bp"))
+
+    # --- frases de fato (só entram se o número veio) ---
+    market_bits = []
+    if ibov_var is not None:
+        bit = f"Ibovespa {_pct(ibov_var, signed=True)}"
+        if ibov_nivel is not None:
+            bit += f" ({term.fmt_br(ibov_nivel, 0)} pontos"
+            bit += f", {facts['ibov_ref']})" if facts.get("ibov_ref") else ")"
+        elif facts.get("ibov_ref"):
+            bit += f" ({facts['ibov_ref']})"
+        market_bits.append(bit)
+    if ptax_var is not None:
+        bit = "dólar PTAX "
+        bit += f"R$ {term.fmt_br(ptax_nivel, 4)} " if ptax_nivel is not None else ""
+        bit += f"({_pct(ptax_var, signed=True)}"
+        bit += f", {facts['ptax_ref']})" if facts.get("ptax_ref") else ")"
+        market_bits.append(bit)
+    if not market_bits:  # legado: usa o texto já formatado pela tela
+        market_bits = [b for b in (facts.get("ibov"), facts.get("ptax")) if b]
+    market = _join_bits(market_bits)
+
+    carry_bits = []
+    if selic is not None:
+        carry_bits.append(f"Selic em {_pct(selic)} a.a." + (f" ({date_label})" if date_label else ""))
+    if ipca12 is not None:
+        carry_bits.append(f"IPCA de {_pct(ipca12)} em 12 meses")
+    carry = _join_bits(carry_bits)
+    spread_pp = (selic - ipca12) if (selic is not None and ipca12 is not None) else None
     real = facts.get("real_rate")
 
-    def base_lines(profile_angle: str) -> list[str]:
-        lines = [f"Bom dia! Leitura rápida do cenário ({date_label}):"]
-        if regime:
-            lines.append(f"• Regime: {regime}.")
-        if overnight:
-            lines.append(f"• Exterior: {overnight}")
-        if close_bits:
-            lines.append("• Fechamento anterior: " + " · ".join(close_bits) + ".")
-        lines.append(f"• Para o seu perfil: {profile_angle}")
-        if agenda:
-            lines.append(f"• No radar: {agenda}.")
-        lines.append("Quer que eu detalhe o que isso significa para a sua carteira?")
-        lines.append(f"Fontes: BCB, IBGE, ANBIMA, Tesouro Nacional e mercados globais (fechamento/snapshot, sem tempo real). {DISCLAIMER}")
-        return lines
+    agenda_sentence = f"O próximo dado que pode mexer com essa leitura sai em {agenda}." \
+        if agenda and re.match(r"^\d{2}/\d{2}", str(agenda)) else \
+        (f"O próximo dado que pode mexer com essa leitura é {agenda}." if agenda else "")
+
+    source_line = "Fontes: BCB, IBGE e B3, nos fechamentos citados. Informativo, sem recomendação."
+
+    # --- abertura por cenário (a primeira frase é a do dia, não do template) ---
+    def lead(profile: str) -> str:
+        if scenario == "dado_novo":
+            return f"Bom dia, [nome]. Saiu um dado que vale a sua atenção: {facts['new_data']}"
+        if scenario == "copom_focus":
+            when = f" — {agenda}" if agenda else ""
+            return (f"Bom dia, [nome]. Esta é semana de decisão de juros{when}. "
+                    "Vale separar o que é expectativa do mercado do que já aconteceu.")
+        if scenario == "queda":
+            mood = {"conservador": "foi dia de queda no mercado",
+                    "moderado": "o mercado caiu no último fechamento",
+                    "arrojado": "foi um fechamento de aversão a risco"}[profile]
+            return f"Bom dia, [nome]. {mood.capitalize()}" + (f": {market}." if market else ".")
+        if scenario == "alta":
+            mood = {"conservador": "o mercado respirou no último fechamento",
+                    "moderado": "o último fechamento foi de alívio",
+                    "arrojado": "o último fechamento foi favorável a risco"}[profile]
+            return f"Bom dia, [nome]. {mood.capitalize()}" + (f": {market}." if market else ".")
+        return ("Bom dia, [nome]. Sem manchete nova hoje — e, para a sua carteira, "
+                "isso também é informação: nada mudou no essencial desde o último fechamento"
+                + (f" ({market})" if market else "") + ".")
+
+    # --- tradução por perfil (o que significa, sem recomendar ativo) ---
+    def translation(profile: str) -> str:
+        if profile == "conservador":
+            if scenario == "queda":
+                text = ("Para a sua carteira, queda de bolsa não muda o que a renda fixa "
+                        "contratou pagar. O que pode aparecer é oscilação no extrato de "
+                        "título mais longo — é marcação a mercado, não perda contratada "
+                        "para quem carrega até o vencimento.")
+            elif scenario == "copom_focus":
+                text = ("Para você, o que importa é o que a decisão faz com o juro que "
+                        "a sua renda fixa já está pagando — expectativa de Focus não é "
+                        "decisão, e a gente só mexe depois do fato, se fizer sentido.")
+            else:
+                text = ("Para a sua carteira, o ponto não é o movimento de um dia: é que "
+                        "a renda fixa segue pagando um juro alto para quem não precisa "
+                        "correr risco.")
+            if carry:
+                text += f" Hoje: {carry}"
+                if spread_pp is not None and spread_pp > 0:
+                    text += f" — quase {term.fmt_br(spread_pp, 0)} pontos acima da inflação de 12 meses"
+                text += "."
+            elif real:
+                numero = str(real).split()[-2] + " " + str(real).split()[-1] if len(str(real).split()) >= 2 else str(real)
+                text += f" O juro real esperado segue em {numero.rstrip('.')}."
+            return text
+        if profile == "moderado":
+            if scenario == "queda":
+                text = ("Numa carteira equilibrada como a sua, um dia assim não pede "
+                        "decisão no susto. O que vale conferir é se a queda mexeu nos "
+                        "pesos a ponto de a carteira ficar diferente do combinado.")
+            elif scenario == "copom_focus":
+                text = ("Na sua carteira, que mistura carrego de renda fixa com uma "
+                        "parcela de risco, a semana pede paciência: o carrego continua "
+                        "trabalhando enquanto a gente espera o dado, sem apostar na decisão.")
+            elif scenario == "alta":
+                text = ("Para a sua carteira, que mistura carrego de renda fixa com uma "
+                        "parcela de risco, um dia de alívio ajuda, mas não muda o desenho: "
+                        "quem sustenta o retorno continua sendo o juro, e a parcela de "
+                        "risco segue no tamanho combinado.")
+            else:
+                text = ("Para a sua carteira, que mistura carrego de renda fixa com uma "
+                        "parcela de risco, dia sem manchete é dia de deixar o carrego "
+                        "trabalhar e não mexer no que está no tamanho combinado.")
+            if carry:
+                text += f" O pano de fundo segue o mesmo: {carry}."
+            return text
+        # arrojado / exterior
+        if scenario == "queda":
+            text = ("Para quem tem bolsa e exterior, como você, queda com dólar em "
+                    "alta tem um amortecedor parcial: a parcela lá fora vale mais em "
+                    "reais justamente no dia em que a bolsa daqui cai. Não é motivo "
+                    "para tentar adivinhar o fundo — é a diversificação fazendo o papel dela.")
+        elif scenario == "copom_focus":
+            text = ("Para a sua parcela de bolsa e exterior, semana de juros aqui e "
+                    "lá fora costuma trazer oscilação antes do fato. A posição é "
+                    "estrutural; o que a gente evita é transformar expectativa em aposta.")
+        elif scenario == "alta":
+            text = ("Para quem tem bolsa e exterior, como você, dia de alívio com "
+                    "dólar caindo tem os dois lados: a bolsa daqui ajuda e a parcela "
+                    "lá fora devolve um pouco em reais. É o desenho funcionando, não "
+                    "sinal para aumentar a mão.")
+        else:
+            text = ("Para quem tem bolsa e exterior, como você, dia calmo não pede "
+                    "movimento: a diversificação é estrutural, não uma aposta no "
+                    "próximo fechamento.")
+        if diferencial is not None:
+            ref = f" ({facts['diferencial_ref']})" if facts.get("diferencial_ref") else ""
+            text += (f" O juro longo daqui paga {term.fmt_br(diferencial, 0)} bp acima do "
+                     f"americano de 10 anos{ref}: é o prêmio que o mercado cobra pelo risco brasileiro.")
+        return text
+
+    closings = {
+        ("conservador", "queda"): "Se o extrato te incomodar, me chama que eu te mostro, título a título, o que é oscilação e o que está contratado.",
+        ("conservador", "copom_focus"): "Depois da decisão eu te mando o que mudou de fato — sem ruído antes da hora.",
+        ("moderado", "queda"): "Quer que eu confira se os pesos saíram do combinado? Leva dois minutos e a gente decide com calma.",
+        ("arrojado", "queda"): "Se quiser, a gente olha juntos quanto a parcela de fora amorteceu o dia na sua carteira.",
+    }
+    default_closing = {
+        "conservador": "Se quiser, a gente revisa juntos se os prazos seguem casados com o que você pretende usar nos próximos anos.",
+        "moderado": "Se quiser, eu te mostro como esse pano de fundo aparece na sua carteira, sem compromisso de mexer em nada.",
+        "arrojado": "Se quiser, a gente revisa o tamanho da parcela de risco com esse pano de fundo — sem pressa e sem apostar no dia.",
+    }
+
+    def whatsapp(profile: str) -> str:
+        parts = [lead(profile), translation(profile)]
+        if agenda_sentence and scenario not in ("copom_focus", "dado_novo"):
+            parts.append(agenda_sentence)
+        parts.append(closings.get((profile, scenario), default_closing[profile]))
+        return "\n\n".join(parts) + "\n" + source_line
 
     texts = {
-        "WhatsApp — conservador": "\n".join(base_lines(
-            "o carrego da renda fixa segue sendo o centro da conversa"
-            + (f" (juro real {real})" if real else "")
-            + "; oscilação de preço em título longo é marcação a mercado — quem leva ao vencimento recebe o contratado.")),
-        "WhatsApp — moderado": "\n".join(base_lines(
-            "equilíbrio entre carrego de renda fixa e risco diversificado; o que muda a leitura é o próximo dado da agenda, não o ruído do dia.")),
-        "WhatsApp — arrojado/exterior": "\n".join(base_lines(
-            "bolsa e exterior dependem do vento global e do juro americano; diversificação segue estrutural, sem apostar o dia.")),
+        "WhatsApp — conservador": whatsapp("conservador"),
+        "WhatsApp — moderado": whatsapp("moderado"),
+        "WhatsApp — arrojado/exterior": whatsapp("arrojado"),
     }
-    meeting = [f"Resumo para reunião — {date_label} (Observatório Macro)"]
-    if regime:
-        meeting.append(f"Regime: {regime}.")
-    if overnight:
-        meeting.append(f"Exterior: {overnight}")
-    if close_bits:
-        meeting.append("Fechamento anterior: " + " · ".join(close_bits) + ".")
-    if focus:
-        meeting.append(f"Expectativas (Focus/BCB): {focus}.")
-    if real:
-        meeting.append(f"Juro real: {real}.")
-    if agenda:
-        meeting.append(f"Próximo catalisador: {agenda}.")
-    meeting.append("Leitura por classe é interpretação por regras sobre dados públicos, sem recomendação de ativo; pesos dependem de perfil, objetivos, prazo e liquidez.")
-    meeting.append(f"Fontes: BCB, IBGE, ANBIMA, Tesouro Nacional, Yahoo/FRED (mercados globais). {DISCLAIMER}")
-    texts["Reunião (1 parágrafo + fontes)"] = "\n".join(meeting)
-    texts["Pergunta para abrir a conversa"] = (
-        "Pergunta de abertura: \"Com o cenário de hoje"
-        + (f" ({regime.lower()})" if regime else "")
-        + ", o que mais te preocupa: a oscilação de curto prazo ou o retorno real da carteira no seu prazo? "
-        "A resposta muda o que a gente prioriza.\""
-    )
+
+    # --- reunião: um parágrafo que se lê em voz alta, sem lista de relatório ---
+    meeting_bits = []
+    if market:
+        meeting_bits.append(f"o último fechamento trouxe {market}")
+    if carry:
+        meeting_bits.append(f"o pano de fundo é {carry}")
+    if facts.get("focus"):
+        meeting_bits.append(f"o Focus traz {facts['focus']} — expectativa, não fato")
+    if real and not carry:
+        meeting_bits.append(f"o juro real está em {real}")
+    meeting = f"Para a nossa conversa de {date_label}: " if date_label else "Para a nossa conversa: "
+    meeting += ("; ".join(meeting_bits) + ". ") if meeting_bits else ""
+    if scenario == "queda":
+        meeting += ("Num dia de queda, a minha leitura é não decidir no susto: o que "
+                    "vale é conferir se os pesos saíram do combinado. ")
+    meeting += ("A leitura que eu faço disso é simples: com esse nível de juro, quem não "
+                "precisa correr risco continua sendo bem pago para não correr, e quem tem "
+                "parcela de risco deve mantê-la no tamanho que o seu prazo e o seu sono "
+                "permitem — sem transformar o movimento de um dia em decisão. ")
+    if agenda_sentence:
+        meeting += agenda_sentence + " "
+    meeting += ("O que eu proponho a gente olhar juntos é se os prazos e os pesos da sua "
+                "carteira seguem casados com os seus objetivos; qualquer mudança sai dessa "
+                "conversa, não da manchete.")
+    texts["Reunião (1 parágrafo + fontes)"] = meeting + "\n" + source_line
+
+    # --- pergunta de abertura: uma só, do cenário, pronta para falar ---
+    questions = {
+        "queda": ("\u201cNum dia de queda como esse, o que mais te incomoda: ver o extrato "
+                  "oscilar ou a sensação de estar perdendo alguma oportunidade? "
+                  "A resposta muda o que a gente prioriza.\u201d"),
+        "alta": ("\u201cCom o mercado respirando e o juro ainda nesse nível, você prefere "
+                 "travar mais retorno com previsibilidade ou manter espaço para a "
+                 "parcela de risco trabalhar?\u201d"),
+        "copom_focus": ("\u201cAntes da decisão de juros, o que você espera dela — e o que "
+                        "faria você mudar de ideia sobre a carteira depois que ela sair?\u201d"),
+        "dado_novo": ("\u201cCom esse dado novo na mesa, mudou alguma coisa no seu prazo ou "
+                      "nos planos para esse dinheiro? É isso que decide se a gente mexe.\u201d"),
+        "calmo": ("\u201cSem manchete nova, a pergunta é outra: esse dinheiro continua com "
+                  "o mesmo prazo e o mesmo objetivo de quando a gente montou a carteira?\u201d"),
+    }
+    texts["Pergunta para abrir a conversa"] = questions[scenario]
     return texts
 
 

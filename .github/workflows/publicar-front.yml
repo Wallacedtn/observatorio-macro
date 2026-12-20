@@ -1,0 +1,96 @@
+# Publicar front novo (Caminho B) no GitHub Pages
+# =================================================
+# COMO USAR (Wallace): copie este arquivo para
+#   .github/workflows/publicar-front.yml
+# no repo, junto de exportar_front.py (raiz) e da pasta front/.
+# Depois, em Settings -> Pages -> Build and deployment -> Source,
+# escolha "GitHub Actions" (uma vez só). O Streamlit atual não é
+# tocado: continua publicado como está durante a transição.
+#
+# O QUE FAZ: roda exportar_front.py sobre data/ já auditado
+# (status_painel.json) gerando front/dados.json fresco e publica a
+# pasta front/ no GitHub Pages com as actions oficiais.
+# O dados.json NÃO é commitado: nasce no CI a cada publicação, então
+# nunca fica um JSON velho disfarçado de atual no repo.
+#
+# QUANDO RODA:
+# - após os workflows de atualização de dados terminarem com sucesso
+#   (workflow_run) — é o caminho normal da manhã. ATENÇÃO: os nomes
+#   em workflow_run são o campo `name:` de atualizar-dados.yml e
+#   atualizar-conteudo.yml; confira e ajuste se forem diferentes
+#   (se não casar, o schedule abaixo ainda publica 2x/dia útil);
+# - schedule em dias úteis 08:20 e 19:10 de Brasília (rede de
+#   segurança se o workflow de dados atrasar/falhar; cron do GitHub
+#   é UTC e pode atrasar alguns minutos em horário de pico);
+# - push que mexa em front/** ou no exportador;
+# - manualmente (workflow_dispatch), p/ testar ou republicar.
+#
+# SEGURANÇA: permissões mínimas (ler o repo + publicar Pages).
+# Nenhum secret é usado; o exportador não acessa rede.
+# Se o exportador falhar, nada é publicado e a versão anterior
+# continua no ar. Base fora da auditoria não derruba a publicação:
+# vira ausência declarada no JSON (ver ARQUITETURA.md).
+name: Publicar front (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Atualizar dados", "Atualizar conteúdo"]
+    types: [completed]
+  schedule:
+    # 11:20 UTC = 08:20 America/Sao_Paulo (antes das 9h, promessa do produto)
+    # 22:10 UTC = 19:10 America/Sao_Paulo (após o fechamento)
+    - cron: "20 11 * * 1-5"
+    - cron: "10 22 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - "front/**"
+      - "exportar_front.py"
+      - ".github/workflows/publicar-front.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    # Em workflow_run, só publica se a atualização de dados deu certo.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Baixar o repo
+        uses: actions/checkout@v4
+
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependência do exportador (só pandas; sem Streamlit)
+        run: pip install "pandas==2.3.3"
+
+      - name: Gerar front/dados.json a partir de data/ auditado
+        run: python exportar_front.py
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar front/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: front
+
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
