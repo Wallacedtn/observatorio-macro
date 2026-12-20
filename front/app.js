@@ -9,9 +9,20 @@ const tem = v => v !== null && v !== undefined && v !== "" && !(Array.isArray(v)
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/* Aceita número ou texto formatado do exportador ("13,46% a.a."): extrai o
+   primeiro número (vírgula decimal BR). Sem número válido, NaN. */
+function parseNum(v) {
+  if (typeof v === "number") return v;
+  if (!tem(v)) return NaN;
+  const s = String(v);
+  const m = s.match(/-?\d[\d.]*(?:,\d+)?/);
+  if (!m) return NaN;
+  return Number(m[0].includes(",") ? m[0].replace(/\./g, "").replace(",", ".") : m[0]);
+}
 function numBR(v, dec) {
-  if (!tem(v) || isNaN(Number(v))) return "—";
-  return Number(v).toLocaleString("pt-BR", {minimumFractionDigits: dec == null ? 2 : dec, maximumFractionDigits: dec == null ? 2 : dec});
+  const n = parseNum(v);
+  if (!isFinite(n)) return "—";
+  return n.toLocaleString("pt-BR", {minimumFractionDigits: dec == null ? 2 : dec, maximumFractionDigits: dec == null ? 2 : dec});
 }
 function moedaBR(v) {
   return Number(v || 0).toLocaleString("pt-BR", {style: "currency", currency: "BRL", maximumFractionDigits: 0});
@@ -413,14 +424,15 @@ function curvaSVG(curva) {
     {campo: "breakeven", nome: "Breakeven (inflação implícita)", cor: "#8b98a9", dash: ' stroke-dasharray="5 4"'}
   ].filter(s => vs.some(v => tem(v[s.campo])));
   const valores = [];
-  series.forEach(s => vs.forEach(v => { if (tem(v[s.campo])) valores.push(Number(v[s.campo])); }));
+  series.forEach(s => vs.forEach(v => { const n = parseNum(v[s.campo]); if (isFinite(n)) valores.push(n); }));
+  if (!valores.length) return ausenciaBloco("Curva fora da leitura aprovada.", "Vértices sem valor numérico, nenhum gráfico é desenhado.");
   let min = Math.floor(Math.min.apply(null, valores));
   let max = Math.ceil(Math.max.apply(null, valores));
   if (max - min < 4) { min -= 1; max += 1; }
-  while ((max - min) % 4 !== 0) max++;
+  max += (4 - ((max - min) % 4)) % 4; /* fecha múltiplo de 4 sem loop */
   const xMax = Math.max.apply(null, vs.map(v => Number(v.anos)));
   const X = anos => m.l + (Number(anos) / xMax) * (W - m.l - m.r);
-  const Y = val => m.t + (1 - (Number(val) - min) / (max - min)) * (H - m.t - m.b);
+  const Y = val => m.t + (1 - (parseNum(val) - min) / (max - min)) * (H - m.t - m.b);
   let svg = '<div class="legenda">' + series.map(s =>
     '<span><i style="background:' + s.cor + '"></i>' + esc(s.nome) + "</span>").join("") + "</div>";
   svg += '<svg class="curva-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico da curva de juros: ' +
@@ -435,7 +447,7 @@ function curvaSVG(curva) {
       esc(v.anos) + (Number(v.anos) === 1 ? " ano" : " anos") + "</text>";
   });
   series.forEach(s => {
-    const pts = vs.filter(v => tem(v[s.campo]));
+    const pts = vs.filter(v => isFinite(parseNum(v[s.campo])));
     svg += '<polyline fill="none" stroke="' + s.cor + '" stroke-width="2.5"' + s.dash + ' points="' +
       pts.map(v => X(v.anos).toFixed(1) + "," + Y(v[s.campo]).toFixed(1)).join(" ") + '"/>';
     pts.forEach(v => {

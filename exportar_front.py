@@ -725,9 +725,11 @@ class Exportador:
             "data": curve["date"].strftime("%d/%m/%Y"),
             "vertices": [{
                 "anos": v["years"],
-                "prefixada": term.fmt_br(v["rate"], 2, "% a.a."),
-                "ipca_mais": term.fmt_br(v["real"], 2, "% a.a. real"),
-                "breakeven": term.fmt_br(v["breakeven"], 2, "%"),
+                # numérico: o front desenha o gráfico com estes valores
+                # (texto formatado aqui já travou a home em produção)
+                "prefixada": _round(v["rate"]),
+                "ipca_mais": _round(v["real"]),
+                "breakeven": _round(v["breakeven"]),
                 "delta_pregao_anterior_bp": (
                     term.fmt_br(v["delta_day_bp"], 0, " bp", signed=True)
                     if v["delta_day_bp"] is not None else AUSENTE),
