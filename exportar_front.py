@@ -2335,7 +2335,7 @@ class Exportador:
             curated = self.m["conteudo_curadoria"].prepare_editorial_news(
                 raw, today=self.pd.Timestamp(self.agora.replace(tzinfo=None)), days=7)
             selected = self.m["conteudo_curadoria"].select_editorial_highlights(
-                curated, limit=16)
+                curated, limit=24)
             items = list(self.m["content_lens"].build_content_briefing(
                 selected)["items"])
         except Exception:
@@ -2348,13 +2348,15 @@ class Exportador:
                                      "inflação e preços —")) or len(texto) < 25
 
         items = [i for i in items if not generico(str(i["title"]))]
-        items.sort(key=lambda i: str(i["scope"]).lower() != "brasil")
+        # Ordem da curadoria (score: Agência Brasil preferida + frescor).
+        # Não reordenar por escopo: isso enterrava fato fresco global e
+        # promovia item brasileiro velho.
         if not items:
             self.ausente("noticias",
                          "nenhuma manchete real nos últimos 7 dias na base")
             return []
         out = []
-        for item in items[:8]:
+        for item in items[:12]:
             resumo = str(item.get("summary") or "").strip()
             if len(resumo) > 280:
                 resumo = resumo[:277].rstrip() + "…"

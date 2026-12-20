@@ -34,6 +34,15 @@ RSS_AGENCIA_BRASIL_POLITICA = "https://agenciabrasil.ebc.com.br/rss/politica/fee
 API_IBGE_NOTICIAS = "https://servicodados.ibge.gov.br/api/v3/noticias/"
 IBGE_NEWS_BASE = "https://agenciadenoticias.ibge.gov.br"
 
+# Complementares brasileiras (RSS público, testados ao vivo 2026-12-20):
+# só complementam a Agência Brasil (fonte principal) quando trazem fato
+# fresco que ela ainda não tem — a preferência é na curadoria.
+RSS_INFOMONEY = "https://www.infomoney.com.br/feed/"
+RSS_CNN_BRASIL = "https://www.cnnbrasil.com.br/feed/"
+RSS_PODER360 = "https://www.poder360.com.br/feed/"
+RSS_NEOFEED = "https://neofeed.com.br/feed/"
+RSS_BRAZIL_JOURNAL = "https://braziljournal.com/feed/"
+
 RSS_BCB_NOTICIAS = "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/noticias"
 RSS_BCB_ATAS_COPOM = "https://www.bcb.gov.br/api/feed/sitebcb/sitefeeds/atascopom"
 
@@ -1522,6 +1531,12 @@ def atualizar_noticias_multifonte_csv(
             "rss_url": RSS_AGENCIA_BRASIL_ULTIMAS,
             "escopo": "Brasil",
         },
+        # Brasil complementar — RSS público; curadoria prefere Agência Brasil.
+        {"fonte": "InfoMoney", "rss_url": RSS_INFOMONEY, "escopo": "Brasil"},
+        {"fonte": "CNN Brasil", "rss_url": RSS_CNN_BRASIL, "escopo": "Brasil"},
+        {"fonte": "Poder360", "rss_url": RSS_PODER360, "escopo": "Brasil"},
+        {"fonte": "NeoFeed", "rss_url": RSS_NEOFEED, "escopo": "Brasil"},
+        {"fonte": "Brazil Journal", "rss_url": RSS_BRAZIL_JOURNAL, "escopo": "Brasil"},
         # Mundo (fontes institucionais primárias; a etapa editorial filtra
         # comunicados sem impacto macroeconômico claro).
         {

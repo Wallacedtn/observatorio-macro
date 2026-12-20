@@ -923,56 +923,62 @@ def conversation_texts(facts: dict) -> dict[str, str]:
         if ipca12 is not None:
             cenario_txt += f" e inflação de {_pct(ipca12)} em 12 meses"
 
-    def gancho(angulo: str) -> str:
+    # Contexto macro na voz do Wallace (20/12/2026): 3 modelos naturais,
+    # número só no terceiro — nunca a mesma frase robótica todo dia.
+    def contexto(modelo: int) -> str:
+        if selic is None:
+            return ["Do jeito que o juro está, ",
+                    "Com o juro nesse nível, ",
+                    "Aproveitando o cenário de juros, "][modelo]
+        if juro_alto:
+            teto = (", acima do teto da meta"
+                    if ipca12 is not None and ipca12 > 4.5 else "")
+            return ["Com a Selic nesses patamares, ",
+                    "Com o juro nesse nível, ",
+                    f"A Selic segue em {_pct(selic)}"
+                    + (f" e a inflação em {_pct(ipca12)} em 12 meses{teto}"
+                       if ipca12 is not None else "")
+                    + ": é uma janela boa, então "][modelo]
+        return [f"Com a Selic em {_pct(selic)}, ",
+                "Mesmo com o juro mais baixo, ",
+                "O juro já não está nos patamares de antes, então "
+                ][modelo]
+
+    def gancho(angulo: str, modelo: int) -> str:
+        ctx = contexto(modelo)
         if angulo == "travar_taxa":  # CDB de terceiros / captação
             if juro_alto:
-                return (f"Com a {cenario_txt}, CDB de banco de terceiros "
-                        "segue saindo com taxa que o mercado não oferece "
-                        "pra sempre — se o juro começar a cair, essa "
-                        "prateleira repricifica rápido. Travar taxa agora "
-                        "é comprar o juro de hoje pelos próximos anos, "
-                        "respeitado o prazo e a cobertura do FGC.")
-            return ("Com o juro no nível atual, vale comparar o que os "
-                    "bancos estão pagando em CDB de terceiros antes de "
-                    "deixar dinheiro parado rendendo pouco.")
+                return (ctx + "dá pra travar CDB de banco de terceiros "
+                        "numa taxa que some quando o juro começar a "
+                        "cair, respeitado o prazo e a cobertura do FGC. "
+                        "Posso te mandar o que está na prateleira hoje "
+                        "pra você comparar?")
+            return (ctx + "vale comparar o que os bancos estão pagando "
+                    "em CDB de terceiros antes de deixar dinheiro "
+                    "parado rendendo pouco. Posso te mandar as opções?")
         if angulo == "liquido_imposto":  # debênture incentivada
-            if juro_alto:
-                return (f"Com a {cenario_txt}, debênture incentivada "
-                        "isenta de imposto de renda pra pessoa física "
-                        "costuma ganhar do CDB tributado no líquido — a "
-                        "comparação certa é depois do imposto, não a taxa "
-                        "do anúncio. O outro lado é o risco da empresa "
-                        "que emite, que precisa entrar na conta.")
-            return ("Debênture incentivada isenta pra pessoa física "
-                    "costuma ganhar do CDB tributado no líquido — a "
-                    "comparação certa é depois do imposto, com o risco "
-                    "do emissor na conta.")
+            return (ctx + "debênture incentivada, isenta de imposto de "
+                    "renda pra pessoa física, costuma ganhar do CDB "
+                    "tributado no líquido — a comparação certa é depois "
+                    "do imposto, com o risco da empresa que emite na "
+                    "conta. Posso montar essa comparação pra você?")
         # premio_credito: CRI/CRA isento
-        if juro_alto:
-            return (f"Com a {cenario_txt}, CRI e CRA isentos de imposto "
-                    "pra pessoa física estão pagando prêmio sobre o CDB "
-                    "— taxa maior porque o risco é do lastro e do "
-                    "emissor, sem cobertura do FGC. Pra quem aceita esse "
-                    "risco com critério, é a prateleira que mais paga "
-                    "hoje; pra quem não aceita, não é o produto.")
-        return ("CRI e CRA isentos pra pessoa física pagam prêmio sobre "
-                "o CDB porque o risco é do lastro e do emissor, sem FGC "
-                "— taxa maior cobra risco maior.")
+        return (ctx + "CRI e CRA isentos pra pessoa física pagam "
+                "prêmio sobre o CDB — taxa maior porque o risco é do "
+                "lastro e do emissor, sem cobertura do FGC. Pra quem "
+                "aceita esse risco com critério, é o que mais paga "
+                "hoje. Posso te passar 2 ou 3 opções com lastro e "
+                "risco explicados?")
 
-    _CHAMADAS = {
-        "travar_taxa": ("Quer que eu te mande as opções de CDB que estão "
-                        "na prateleira hoje — taxa, prazo e banco — pra "
-                        "você comparar sem compromisso?"),
-        "liquido_imposto": ("Quer que eu monte a comparação líquido de "
-                            "imposto entre debênture incentivada e CDB, "
-                            "com taxa, prazo e emissor lado a lado?"),
-        "premio_credito": ("Quer que eu te passe 2 ou 3 CRI/CRA que "
-                           "estão saindo agora, com taxa, lastro e risco "
-                           "explicados, pra você julgar?"),
-    }
-    _ANGULOS = {"conservador": "travar_taxa",
-                "moderado": "liquido_imposto",
-                "arrojado": "premio_credito"}
+    _FECHAMENTOS = [
+        "Se preferir, me sinaliza melhor horário para contato.",
+        "Me fala um horário bom que eu te ligo rapidinho.",
+        "Se quiser, te mando as opções por aqui mesmo e você olha "
+        "com calma.",
+    ]
+    _ANGULOS = {"conservador": ("travar_taxa", 0),
+                "moderado": ("liquido_imposto", 1),
+                "arrojado": ("premio_credito", 2)}
 
     if noticia:
         fonte = str(noticia.get("fonte") or "")
@@ -985,11 +991,11 @@ def conversation_texts(facts: dict) -> dict[str, str]:
                        "recomendação de papel específico.")
 
     def whatsapp(profile: str) -> str:
-        angulo = _ANGULOS[profile]
-        paragrafos = [fato(), gancho(angulo)]
+        angulo, modelo = _ANGULOS[profile]
+        paragrafos = [fato(), gancho(angulo, modelo)]
         if agenda and scenario != "copom_focus" and not noticia:
             paragrafos.append(f"Próximo dado que pode mexer nisso: {agenda}.")
-        paragrafos.append(_CHAMADAS[angulo])
+        paragrafos.append(_FECHAMENTOS[modelo])
         return "\n\n".join(paragrafos) + "\n" + source_line
 
     texts = {

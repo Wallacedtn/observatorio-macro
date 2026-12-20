@@ -140,7 +140,8 @@ const OBJETIVOS = [
   ["previdencia", "Previdência"],
 ];
 const TIPOS = [["", "Sem tipo"], ["pos", "Pós-fixado"], ["pre", "Pré-fixado"], ["inflacao", "Inflação (IPCA+)"]];
-const montador = {objetivo: "captacao", tipo: "", produto: "", nome: ""};
+const montador = {objetivo: "captacao", tipo: "", produto: "", nome: "", modelo: 0};
+const MODELOS = [["0", "Modelo 1"], ["1", "Modelo 2"], ["2", "Modelo 3"]];
 
 function cenario(d) {
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
@@ -165,35 +166,63 @@ function produtoTexto(c) {
   if (montador.tipo === "inflacao") return "papel indexado à inflação (IPCA+), como debênture, CRI ou CRA";
   return "CDB de terceiros, debênture incentivada e CRI/CRA isento";
 }
+/* Voz do Wallace (20/12/2026): pergunta direta de assessor, contexto
+   macro natural em 3 modelos rotativos (número só num deles), fechamento
+   pedindo horário. Nada presumido além do
+   objetivo ticado e do produto digitado. */
+function contextoMacro(c, modelo, acao) {
+  const alta = c.selic != null && c.selic >= 10;
+  const inflacaoAlta = c.ipca != null && c.ipca > 4.5;
+  if (c.selic == null) {
+    return [
+      `Do jeito que o juro está, dá pra ${acao}.`,
+      `Com o juro nesse nível, vale ${acao}.`,
+      `Aproveitando o cenário de juros, dá pra ${acao}.`,
+    ][modelo];
+  }
+  if (alta) {
+    return [
+      `Com a Selic nesses patamares, dá pra ${acao}.`,
+      `Com o juro nesse nível, vale ${acao} — a taxa está na prateleira hoje.`,
+      `A Selic segue em ${fmt(c.selic)}%${c.ipca != null ? ` e a inflação em ${fmt(c.ipca)}% em 12 meses${inflacaoAlta ? ", acima do teto da meta" : ""}` : ""}: é uma janela boa pra ${acao} antes de o juro começar a cair.`,
+    ][modelo];
+  }
+  return [
+    `Com a Selic em ${fmt(c.selic)}%, vale ${acao} comparando com o que o dinheiro rende parado.`,
+    `Mesmo com o juro mais baixo, dá pra ${acao} com critério.`,
+    `O juro já não está nos patamares de antes, então a escolha pesa mais: vale ${acao}.`,
+  ][modelo];
+}
 function montarMensagem(d) {
   const c = cenario(d);
   const nome = montador.nome.trim() || "[nome]";
   const produto = produtoTexto(c);
-  const juro = c.selic != null
-    ? `Com a Selic em ${fmt(c.selic)}%${c.ipca != null ? ` e a inflação em ${fmt(c.ipca)}% em 12 meses` : ""}, `
-    : "";
-  const janela = c.selic != null && c.selic >= 10
-    ? "a taxa que está na prateleira hoje some quando o juro começar a cair"
-    : "vale comparar a taxa de hoje com o que o dinheiro rende parado";
+  const modelo = montador.modelo % 3;
+  // Ação por objetivo: o produto digitado entra natural na frase.
+  const acoes = {
+    captacao: `colocar esse dinheiro pra trabalhar em ${produto}`,
+    saldo_parado: `colocar esse dinheiro pra trabalhar em ${produto}, sem correr risco desnecessário`,
+    realocacao: `olhar ${produto} com calma, comparando taxa, prazo e risco com o que sairia`,
+    dinheiro_novo: `já deixar esse dinheiro aplicado em ${produto}`,
+    liquidez_vencendo: `deixar o destino pronto em ${produto}`,
+    retencao: `te mostrar ${produto} com taxa, prazo e risco lado a lado com o que você tem hoje`,
+    previdencia: `estruturar ${produto} aproveitando o juro de hoje`,
+  };
   const aberturas = {
-    captacao: `Identifiquei algumas oportunidades aqui que valem comparar com o que você tem em outra instituição. ${juro}a prateleira de ${produto} está pagando bem — e ${janela}.`,
-    saldo_parado: `Aquele saldo parado em conta está rendendo pouco ou nada, e tem destino melhor pra ele. ${juro}dá pra colocar esse dinheiro pra trabalhar em ${produto}, sem correr risco desnecessário.`,
-    realocacao: `Vale revisarmos a alocação: com o cenário de hoje, parte do que está concentrado pode render melhor em ${produto}. ${juro}${janela} — por isso o momento de olhar é agora, não depois.`,
-    dinheiro_novo: `Dinheiro novo entrando já pode nascer na taxa de hoje. ${juro}eu colocaria na mesa ${produto} pra esse aporte — e ${janela}.`,
-    liquidez_vencendo: `Sua liquidez que vence em outra instituição já pode ter destino comparado antes de cair na conta. ${juro}a prateleira de ${produto} está pagando taxa que vale travar — ${janela}.`,
-    retencao: `Antes de qualquer movimentação, me dá a chance de comparar: consigo te mostrar aqui ${produto} com taxa, prazo e risco lado a lado com o que você tem hoje. ${juro}ninguém precisa decidir no escuro.`,
-    previdencia: `Um ponto que muita gente deixa passar: previdência bem estruturada pode render benefício fiscal e ainda investir com o juro de hoje. ${juro}${produto} entra nessa conversa — o desenho certo depende de como você declara o imposto.`,
+    captacao: "Identifiquei algumas oportunidades aqui. Posso te mandar pra você comparar com a outra instituição, sem compromisso?",
+    saldo_parado: "Aplicamos parte/totalidade de seu saldo em conta? Podemos dar um destino melhor pra ele.",
+    realocacao: "Faz sentido revisarmos sua alocação? Posso montar uma comparação do que sairia e do que entraria, com taxa e risco.",
+    dinheiro_novo: "Quando esse dinheiro novo cair, já aplicamos direto? Posso deixar as opções separadas pra não ficar parado em conta.",
+    liquidez_vencendo: "Sua liquidez que vence fora já tem destino? Posso deixar as opções prontas pra compararmos antes do vencimento.",
+    retencao: "Antes de você movimentar qualquer valor, posso te mostrar a comparação aqui dentro? Se fizer sentido, resolvemos sem você precisar tirar daqui.",
+    previdencia: "Podemos olhar sua previdência com calma? Dependendo de como você declara o imposto, um plano bem escolhido pode render benefício fiscal além do investimento.",
   };
-  const chamadas = {
-    captacao: "Quer que eu te mande as opções com taxa, prazo e risco do emissor pra você comparar sem compromisso?",
-    saldo_parado: "Quer que eu te mostre 2 ou 3 opções pra esse saldo, com taxa e prazo, sem compromisso?",
-    realocacao: "Quer que eu monte a comparação do que sai e do que entra, com taxa e risco, pra você julgar?",
-    dinheiro_novo: "Quer que eu já deixe as opções separadas pra quando o dinheiro cair?",
-    liquidez_vencendo: "Quer que eu já deixe as opções prontas pra data do vencimento, sem o dinheiro ficar parado?",
-    retencao: "Topa eu te mandar a comparação antes de você decidir qualquer coisa?",
-    previdencia: "Quer que eu simule quanto o benefício fiscal representaria no seu caso?",
-  };
-  return `Bom dia, ${nome}. ${aberturas[montador.objetivo]}\n\n${chamadas[montador.objetivo]}`;
+  const fechamentos = [
+    "Se preferir, me sinaliza melhor horário para contato.",
+    "Me fala um horário bom que eu te ligo rapidinho.",
+    "Se quiser, te mando as opções por aqui mesmo e você olha com calma.",
+  ];
+  return `Bom dia, ${nome}.\n${aberturas[montador.objetivo]} ${contextoMacro(c, modelo, acoes[montador.objetivo])}\n${fechamentos[modelo]}`;
 }
 function montadorHTML(d) {
   const chips = (lista, atual, campo) => lista.map(([v, rot]) =>
@@ -209,8 +238,11 @@ function montadorHTML(d) {
         value="${esc(montador.produto)}" autocomplete="off"></div>
     <div class="campo"><label for="m-nome">Nome do cliente</label>
       <input id="m-nome" type="text" placeholder="Ex.: Carlos" value="${esc(montador.nome)}" autocomplete="off"></div>
+    <div class="campo"><label>Modelo da frase</label>
+      <div class="chips">${chips(MODELOS, String(montador.modelo), "modelo")}</div></div>
     <div class="msg" id="m-msg">${esc(montarMensagem(d))}</div>
     <button type="button" class="btn" id="m-copiar">Copiar mensagem</button>
+    <button type="button" class="btn" id="m-outra">Outra frase</button>
     <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala da prateleira em geral, sem inventar taxa.</p>
   </div>`;
 }
@@ -218,14 +250,21 @@ function ligarMontador(d) {
   const caixa = $("#montador");
   if (!caixa) return;
   const atualizar = () => { $("#m-msg").textContent = montarMensagem(d); };
+  const marcarModelo = () => caixa.querySelectorAll('.chip[data-campo="modelo"]')
+    .forEach((x) => x.classList.toggle("sel", Number(x.dataset.valor) === montador.modelo));
   caixa.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-    montador[b.dataset.campo] = b.dataset.valor;
+    montador[b.dataset.campo] = b.dataset.campo === "modelo" ? Number(b.dataset.valor) : b.dataset.valor;
     caixa.querySelectorAll(`.chip[data-campo="${b.dataset.campo}"]`)
       .forEach((x) => x.classList.toggle("sel", x === b));
     atualizar();
   }));
   $("#m-produto").addEventListener("input", (e) => { montador.produto = e.target.value; atualizar(); });
   $("#m-nome").addEventListener("input", (e) => { montador.nome = e.target.value; atualizar(); });
+  $("#m-outra").addEventListener("click", () => {
+    montador.modelo = (montador.modelo + 1) % 3;
+    marcarModelo();
+    atualizar();
+  });
   $("#m-copiar").addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText($("#m-msg").textContent);
       e.target.textContent = "Copiada ✓";
@@ -241,9 +280,9 @@ function bigCard(rot, num, ctx1, barra, ctx2) {
     ${barraHTML(barra)}<div class="ctx">${esc(ctx2)}</div></div>`;
 }
 function noticiasHTML(d) {
-  const itens = (d.noticias || []).slice(0, 3);
+  const itens = (d.noticias || []).slice(0, 12);
   if (!itens.length) return "";
-  return `<div class="card"><h2>O que importa hoje</h2>` + itens.map((n) => {
+  const render = (n) => {
     const titulo = n.titulo_curto || glossar(n.titulo);
     const resumo = resumoCurto(n);
     const impacto = n.impacto_curto ??
@@ -255,7 +294,12 @@ function noticiasHTML(d) {
       ${resumo ? `<div class="res">${esc(resumo)}</div>` : ""}
       ${impacto ? `<div class="imp">→ ${esc(impacto)}</div>` : ""}
       <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
-  }).join("") + `</div>`;
+  };
+  const resto = itens.slice(6);
+  return `<div class="card"><h2>O que importa hoje</h2>` +
+    itens.slice(0, 6).map(render).join("") +
+    (resto.length ? `<details class="ver-mais"><summary>Ver mais ${resto.length} notícias</summary>${resto.map(render).join("")}</details>` : "") +
+    `</div>`;
 }
 const EVENTO_SIMPLES = [
   [/^Focus/i, "Focus — expectativas dos economistas"],

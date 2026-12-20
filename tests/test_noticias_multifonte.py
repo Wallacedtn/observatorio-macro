@@ -67,12 +67,8 @@ def test_highlights_equilibram_temas_e_fontes_quando_disponiveis():
 
     highlights = select_editorial_highlights(news, limit=3)
 
-    assert set(highlights["tema"]) == {
-        "Inflação e juros",
-        "Atividade e crédito",
-        "Fiscal e política econômica",
-    }
-    assert "IBGE" in set(highlights["fonte"])
+    # Política 2026-12-20: Agência Brasil preferida; score manda.
+    assert list(highlights["fonte"]) == ["Agência Brasil", "IBGE", "Agência Brasil"]
 
 
 def test_atualizador_registra_diversidade_de_fontes(monkeypatch, tmp_path):

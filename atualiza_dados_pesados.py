@@ -225,13 +225,13 @@ def main() -> None:
     try:
         print("[15/15] Atualizando notícias (multi-fonte: Brasil + Global)...")
         df_news = atualizar_noticias_multifonte_csv(
-            max_total=120,
+            max_total=320,
             max_items_por_fonte=80,
             baixar_imagens=False,
             max_imagens=0,
             baixar_conteudo=True,
-            max_conteudo_items=100,
-            conteudo_lookback_days=45,
+            max_conteudo_items=60,
+            conteudo_lookback_days=14,
         )
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
         print("    ✔ Curadoria por regras será calculada pelo site, sem API externa.")

@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-20T17:15:58-03:00",
+  "gerado_em": "2026-12-20T18:59:13-03:00",
   "resumo": {
     "ok": 23,
     "atencao": 0,
@@ -186,7 +186,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-20",
       "idade_dias": 0,
-      "linhas": 120
+      "linhas": 320
     },
     {
       "nome": "Núcleos e difusão IPCA",

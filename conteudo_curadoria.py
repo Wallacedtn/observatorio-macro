@@ -32,8 +32,8 @@ _THEMES = (
     ),
     (
         "Mercados e cenário global",
-        r"cambio|exchange rate|dolar|dollar|ibovespa|petroleo|oil|commodit|ouro|gold|risco|risk|ormuz|"
-        r"china|europa|europe|sanções|sancoes|sanctions|\b(?:ira|eua|usa)\b|"
+        r"cambio|exchange rate|dolar|dollar|ibovespa|petroleo|oil|commodit|ouro|gold|ormuz|risco pais|risco fiscal|"
+        r"china|europa|europe|sanções|sancoes|sanctions|\bira\b|"
         r"\bbolsa\b.{0,50}\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b|"
         r"\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b.{0,50}\bbolsa\b|\bbolsa de valores\b|"
         r"\b(?:stocks?|equities|markets?)\b.{0,50}\b(?:rise|fall|rally|drop|gain|loss)\b|"
@@ -191,21 +191,26 @@ def _relevance_score(
     texto = _normalizar(f"{title} {summary}")
     score = 0.0
     high_signal = (
-        r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|interest rates?|"
+        r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|politica monetaria|interest rates?|arrecadacao|"
         r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|desocupacao|unemployment|emprego|employment|"
-        r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil"
+        r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|tribut|arcabouco|tesouro nacional|reforma tributaria"
     )
     medium_signal = (
         r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
-        r"tarifa|tariff|exporta|exports?|importa|imports?|commodit|ormuz|trade"
+        r"tarifaco|tarifa de importacao|tariff|commodit|ormuz|trade"
     )
     score += 4.0 * len(re.findall(high_signal, texto_titulo))
     score += 2.0 * len(re.findall(medium_signal, texto_titulo))
     score += 1.0 * len(re.findall(high_signal, texto))
     age = max(0, int((today.normalize() - date.normalize()).days))
-    score += max(0, 7 - age) * 0.7
+    # Frescor manda: últimas 48h valem muito; depois decai rápido.
+    score += {0: 6.0, 1: 4.5, 2: 3.0}.get(age, max(0.0, 3.0 - (age - 2) * 0.8))
     source_key = _normalizar(source)
-    if source_key in {"ibge", "banco central do brasil"}:
+    if source_key == "agencia brasil":
+        # Fonte principal (preferência do Wallace): complementar só entra
+        # quando traz fato fresco/relevante que a Agência ainda não tem.
+        score += 6.0
+    elif source_key in {"ibge", "banco central do brasil"}:
         score += 2.5
     elif source_key in {
         "federal reserve",
@@ -271,6 +276,9 @@ def prepare_editorial_news(
         _relevance_score(t, r, d, hoje, f)
         for t, r, d, f in zip(out["titulo"], out["resumo"], out["data"], out["fonte"])
     ]
+    out = out[out["score"] >= 7.0].copy()
+    if out.empty:
+        return pd.DataFrame(columns=columns)
     out["_title_key"] = out["titulo"].map(_normalizar)
     out = out.sort_values(["score", "data"], ascending=[False, False])
     out = out.drop_duplicates(subset=["_title_key"], keep="first")
@@ -284,20 +292,27 @@ def select_editorial_highlights(news: pd.DataFrame, limit: int = 3) -> pd.DataFr
     if news is None or news.empty or limit <= 0:
         return pd.DataFrame(columns=[] if news is None else news.columns)
     ordered = news.sort_values(["score", "data"], ascending=[False, False]).reset_index(drop=True)
-    # A entrada já passou pelos critérios de recência e relevância.
-    chosen = []
-    sources, themes = set(), set()
+    chosen, sources, themes, chosen_tokens = [], set(), set(), []
     remaining = list(ordered.index)
+    stop = {"de", "da", "do", "das", "dos", "em", "no", "na", "a", "o", "e", "para", "com", "por", "que", "se", "ao", "as", "os", "um", "uma"}
+    def tokens(idx):
+        return {t for t in re.findall(r"[a-z0-9]+", _normalizar(ordered.loc[idx].get("titulo", ""))) if t not in stop and len(t) > 2}
     while remaining and len(chosen) < limit:
-        def diversity(idx):
+        def valor(idx):
             row = ordered.loc[idx]
             source = _normalizar(row.get("fonte", ""))
             theme = str(row.get("tema", ""))
-            return (bool(source and source not in sources), theme not in themes)
-        # Empates mantêm a ordenação por relevância e recência.
-        picked = max(remaining, key=diversity)
-        chosen.append(picked)
+            # Score manda; diversidade é só bônus pequeno (antes a
+            # diversidade ignorava o score e puxava item fraco/velho).
+            return float(row.get("score", 0) or 0) + (2.0 if source and source not in sources else 0.0) + (1.5 if theme not in themes else 0.0)
+        picked = max(remaining, key=valor)
         remaining.remove(picked)
+        tk = tokens(picked)
+        # Mesmo fato de outra fonte: fica a primeira (Agência tem bônus).
+        if any(tk and ct and len(tk & ct) / max(1, len(tk | ct)) > 0.5 for ct in chosen_tokens):
+            continue
+        chosen.append(picked)
+        chosen_tokens.append(tk)
         sources.add(_normalizar(ordered.loc[picked].get("fonte", "")))
         themes.add(str(ordered.loc[picked].get("tema", "")))
     return ordered.loc[chosen].reset_index(drop=True)

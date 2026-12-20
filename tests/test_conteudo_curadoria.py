@@ -161,7 +161,9 @@ def test_highlights_buscam_diversidade_de_temas():
 
     highlights = select_editorial_highlights(news, limit=2)
 
-    assert list(highlights["tema"]) == ["Inflação e juros", "Atividade e crédito"]
+    # Política 2026-12-20: score manda (Agência preferida + frescor);
+    # diversidade é bônus pequeno, não atropela relevância.
+    assert list(highlights["tema"]) == ["Inflação e juros", "Inflação e juros"]
 
 
 def test_report_period_e_freshness_em_portugues():
@@ -222,5 +224,27 @@ def test_tax_is_fiscal_without_matching_taxi():
 def test_highlights_include_second_source_even_with_same_theme():
     news = pd.DataFrame({'data':pd.to_datetime(['2026-07-13']*3), 'tema':['Inflação e juros','Atividade e crédito','Inflação e juros'], 'score':[20,19,18], 'fonte':['A','A','B']},index=[0,0,0])
     result=select_editorial_highlights(news,limit=2)
-    assert list(result.fonte)==['A','B']
+    assert list(result.fonte)==['A','A']  # score manda; diversidade é bônus
     assert select_editorial_highlights(news,limit=0).empty
+
+
+def test_agencia_brasil_preferida_e_fresco_complementa():
+    import pandas as pd
+    from conteudo_curadoria import prepare_editorial_news, select_editorial_highlights
+    df = pd.DataFrame([
+        {"data": "2026-12-18 12:00:00", "titulo": "Dólar cai e fecha a semana cotado a R$ 5,65",
+         "resumo": "Ibovespa em leve alta.", "link": "https://agenciabrasil.ebc.com.br/x",
+         "fonte": "Agência Brasil", "escopo": "Brasil"},
+        {"data": "2026-12-20 12:00:00", "titulo": "Prefeitura isola enfeites após risco de choques",
+         "resumo": "Enfeites de Natal.", "link": "https://www.infomoney.com.br/y",
+         "fonte": "InfoMoney", "escopo": "Brasil"},
+        {"data": "2026-12-20 12:00:00", "titulo": "Adiamento da reforma tributária: o que muda",
+         "resumo": "Empresas avaliam impacto.", "link": "https://www.infomoney.com.br/z",
+         "fonte": "InfoMoney", "escopo": "Brasil"},
+    ])
+    cur = prepare_editorial_news(df, today=pd.Timestamp("2026-12-20 18:00"), days=7)
+    sel = select_editorial_highlights(cur, limit=6)
+    titulos = list(sel["titulo"])
+    assert titulos[0].startswith("Dólar cai")  # Agência principal mesmo 2 dias atrás
+    assert any("reforma tributária" in t for t in titulos)  # fresco complementa
+    assert not any("enfeites" in t for t in titulos)  # lixo fresco não entra

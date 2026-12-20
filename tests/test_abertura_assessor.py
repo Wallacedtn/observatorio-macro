@@ -80,19 +80,84 @@ def test_focus_aberturas_e_horizonte_longo():
     assert any("horizonte longo" in line for line in lines)
 
 
+_FATOS_2012 = {
+    "date_label": "20/12/2026", "selic": 13.75, "ipca12": 4.82,
+    "ibov_nivel": 165026, "ibov_var_pct": 0.87, "ibov_ref": "17/12",
+    "ptax_nivel": 5.6801, "ptax_var_pct": -0.78, "ptax_ref": "18/12",
+    "diferencial_bp": 918, "diferencial_ref": "18/12",
+    "focus": "IPCA 2026 5,23% e Selic fim de 2026 13,75% (boletim de 11/12/2026)",
+    "agenda": "23/12, com o dado do BEA nos EUA",
+}
+
+
 def test_conversa_pronta_por_perfil_com_fonte_e_disclaimer():
-    texts = abertura.conversation_texts({
-        "date_label": "20/12/2026", "regime": "DEFENSIVO — carrego forte",
-        "agenda": "Focus (21/12, 08:30 Brasília, em 1 dia(s))",
-    })
+    texts = abertura.conversation_texts(_FATOS_2012)
     assert set(texts) == {"WhatsApp — conservador", "WhatsApp — moderado",
                           "WhatsApp — arrojado/exterior",
                           "Reunião (1 parágrafo + fontes)",
                           "Pergunta para abrir a conversa"}
-    for key in ("WhatsApp — conservador", "Reunião (1 parágrafo + fontes)"):
-        assert "Fontes:" in texts[key] and "sem recomendação" in texts[key]
-    # fato ausente não vira frase inventada
-    assert "Exterior:" not in texts["WhatsApp — moderado"]
+    for key, text in texts.items():
+        # voz de assessor, não de relatório: sem jargão interno nem bullet
+        for jargao in ("Regime:", "DEFENSIVO", "stance", "•", "prezado",
+                       "Para o seu perfil:", "No radar:", "Leitura rápida"):
+            assert jargao not in text, (key, jargao)
+    for key in ("WhatsApp — conservador", "WhatsApp — moderado",
+                "WhatsApp — arrojado/exterior", "Reunião (1 parágrafo + fontes)"):
+        linhas = texts[key].splitlines()
+        assert linhas[-1].startswith("Fontes:") and "sem recomendação" in linhas[-1]
+        # disclaimer só na última linha, nunca colado no meio
+        assert "sem recomendação" not in "\n".join(linhas[:-1])
+    # ângulo estratégico por versão, sem presumir a carteira do cliente;
+    # contexto macro natural em 3 modelos (Wallace 20/12): número só num
+    assert "Com a Selic nesses patamares" in texts["WhatsApp — conservador"]
+    assert "Com o juro nesse nível" in texts["WhatsApp — moderado"]
+    assert "13,75%" in texts["WhatsApp — arrojado/exterior"]
+    assert "Se preferir, me sinaliza melhor horário para contato." in \
+        texts["WhatsApp — conservador"]
+    for text in texts.values():
+        assert "aquele saldo" not in text.lower()
+    assert "CDB" in texts["WhatsApp — conservador"]
+    assert "debênture incentivada" in texts["WhatsApp — moderado"]
+    assert "CRI" in texts["WhatsApp — arrojado/exterior"]
+    for text in texts.values():
+        assert "carteira" not in text.lower()
+        assert "continua o mesmo" not in text.lower()
+    assert len({texts[k] for k in texts}) == 5
+    for key in ("WhatsApp — conservador", "WhatsApp — moderado",
+                "WhatsApp — arrojado/exterior"):
+        assert len(texts[key]) <= 850  # curto: cabe numa tela de WhatsApp
+        assert "[nome]" in texts[key]  # personalização explícita p/ o assessor
+
+
+def test_conversa_cenario_escolhe_abertura_e_pergunta():
+    assert abertura.client_scenario(_FATOS_2012) == "alta"
+    queda = dict(_FATOS_2012, ibov_var_pct=-2.14, ptax_var_pct=1.42)
+    assert abertura.client_scenario(queda) == "queda"
+    textos_queda = abertura.conversation_texts(queda)
+    assert "queda" in textos_queda["WhatsApp — conservador"]
+    assert "não depende do pregão" in textos_queda["WhatsApp — conservador"]
+    # pergunta é de captação: não presume nada do cliente
+    assert "vencimento" in textos_queda["Pergunta para abrir a conversa"]
+    # semana de Copom/Focus e dado novo têm prioridade sobre o fechamento
+    assert abertura.client_scenario(
+        dict(queda, agenda="Copom (10/12, em 2 dias)")) == "copom_focus"
+    # Focus de rotina na agenda não sequestra a conversa da semana
+    assert abertura.client_scenario(
+        dict(_FATOS_2012, agenda="Focus (expectativas) (21 DEZ)")) == "alta"
+    assert abertura.client_scenario(
+        dict(queda, new_data="IPCA de novembro em 0,18% (10/12).")) == "dado_novo"
+    calmo = dict(_FATOS_2012, ibov_var_pct=0.1, ptax_var_pct=0.05)
+    assert abertura.client_scenario(calmo) == "calmo"
+    # legado em texto também escolhe cenário (caller antigo não quebra)
+    assert abertura.client_scenario(
+        {"ibov": "Ibovespa 160.000 (-1,50% vs pregão anterior, 18/12/2026)"}) == "queda"
+
+
+def test_conversa_fato_ausente_nao_vira_frase_inventada():
+    texts = abertura.conversation_texts({"date_label": "20/12/2026"})
+    for text in texts.values():
+        assert "Selic" not in text and "Ibovespa" not in text and "918" not in text
+    assert "Fontes:" in texts["WhatsApp — moderado"]
 
 
 def test_traducao_por_perfil_sem_recomendar_ativo():
@@ -188,4 +253,18 @@ def test_apptest_hoje_abertura_do_assessor(tmp_path):
                   "Inflação subjacente — núcleos e difusão", "Matriz de investimentos"):
         assert moved not in text, moved
     code_text = " ".join(str(c.value) for c in at.code)
-    assert "Bom dia!" in code_text and "sem recomendação" in code_text
+    assert "Bom dia, [nome]." in code_text and "sem recomendação" in code_text
+
+
+def test_montador_front_na_voz_do_wallace():
+    """Montador (app.js): pergunta direta, 3 modelos, sem robô."""
+    from pathlib import Path
+    js = (Path(__file__).resolve().parent.parent
+          / "front" / "app.js").read_text(encoding="utf-8")
+    assert "Aplicamos parte/totalidade de seu saldo em conta?" in js
+    assert "Se preferir, me sinaliza melhor horário para contato." in js
+    assert "Com a Selic nesses patamares" in js
+    assert "Com o juro nesse nível" in js
+    assert "Outra frase" in js and "Modelo 1" in js
+    assert "aquele saldo" not in js.lower()
+    assert "Aquele saldo" not in js
