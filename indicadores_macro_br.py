@@ -5473,11 +5473,28 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict, region: st
     return anterior, consenso
 
 
-def render_compact_agenda() -> None:
-    """Agenda compacta da home: próximos eventos em ordem cronológica.
+def _next_agenda_label() -> str | None:
+    """Próximo catalisador cronológico (p/ conversa pronta da home)."""
+    agenda = _agenda_ranked(30)
+    if agenda.empty:
+        return None
+    agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False])
+    row = agenda.iloc[0]
+    dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
+    quando = "hoje" if dias == 0 else f"em {dias} dia(s)" if dias is not None else ""
+    hora = str(row.get("hora_local") or "").strip()
+    return (f"{clean_agenda_event(row['evento'])} "
+            f"({format_agenda_date(row['data_inicio'], row['data_fim'], compact=True)}"
+            + (f", {hora} Brasília" if hora else "")
+            + (f", {quando}" if quando else "") + ")")
 
-    Score de impacto vira selo (impacto na linha), não ordem oculta — D-3, D-1,
-    D-10, D-8 lia como lista quebrada.
+
+def render_compact_agenda() -> None:
+    """Agenda da abertura: hoje primeiro, com hora de Brasília.
+
+    Ordem cronológica (score oculto lia como lista quebrada); horário já
+    convertido para Brasília em prepare_agenda_events; anterior/consenso
+    Focus só quando comparável, resto declarado sem template.
     """
     agenda = _agenda_ranked(30)
     if not agenda.empty:
@@ -5486,22 +5503,36 @@ def render_compact_agenda() -> None:
         st.info("Agenda indisponível nos próximos 30 dias na base aprovada.")
         return
     overview = _overview_data()
+    hoje = agenda[agenda["_dias"] == 0]
+    # Hoje inteiro (até 6) + próximos até completar 7 linhas: o assessor
+    # precisa do dia, não só dos 4 primeiros eventos do mês.
+    selected = pd.concat([hoje.head(6), agenda[agenda["_dias"] > 0].head(max(0, 7 - min(len(hoje), 6)))])
+    if hoje.empty:
+        st.markdown('<p class="term-note">Sem evento programado para hoje na agenda aprovada; próximos:</p>',
+                    unsafe_allow_html=True)
     rows = []
-    for _, row in agenda.head(4).iterrows():
+    for _, row in selected.iterrows():
         event = clean_agenda_event(row.get("evento", ""))
         dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
         d_label = "hoje" if dias == 0 else f"D-{dias}" if dias is not None and dias > 0 else "—"
+        hora = str(row.get("hora_local") or "").strip()
         anterior, consenso = _agenda_anterior_consenso(event, row.get("data_fim"), overview, region=str(row.get("regiao") or ""))
         detail = " · ".join(part for part in [anterior if anterior != "—" else "",
                                               consenso if consenso != "—" else ""] if part)
+        url = str(row.get("url") or "").strip()
+        event_html = html.escape(event)
+        if url.startswith(("http://", "https://")):
+            event_html = f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{event_html} ↗</a>'
         rows.append(
             f'<div class="agenda-row"><div class="agenda-date"><strong>{html.escape(d_label)}</strong>'
-            f'<span>{html.escape(format_agenda_date(row.get("data_inicio"), row.get("data_fim"), compact=True))}</span></div>'
-            f'<div class="agenda-event"><strong>{html.escape(event)}</strong>'
-            f'<span>{html.escape(str(row.get("regiao") or ""))} · {html.escape(str(row.get("impacto") or ""))}'
+            f'<span>{html.escape(format_agenda_date(row.get("data_inicio"), row.get("data_fim"), compact=True))}'
+            + (f' · {html.escape(hora)}' if hora else "") + '</span></div>'
+            f'<div class="agenda-event"><strong>{event_html}</strong>'
+            f'<span>{html.escape(str(row.get("regiao") or ""))} · impacto {html.escape(str(row.get("impacto") or ""))}'
             + (f'<br>{html.escape(detail)}' if detail else "") + '</span></div></div>'
         )
     st.markdown("<div class='agenda-list'>" + "".join(rows) + "</div>", unsafe_allow_html=True)
+    st.caption("Horários em Brasília. Expectativa = Focus quando comparável; sem consenso comparável, nada é inventado.")
 
 
 def render_full_agenda() -> None:
@@ -6017,7 +6048,8 @@ def render_visao_geral(digest: dict | None = None, data: dict | None = None) -> 
         render_quality_summary(data)
         return
     render_dashboard(data, render_agenda=render_compact_agenda,
-                     approved=term.approved_sources(_current_trust_report()))
+                     approved=term.approved_sources(_current_trust_report()),
+                     agenda_label=_next_agenda_label())
 
 
 

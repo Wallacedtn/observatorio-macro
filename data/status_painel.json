@@ -1,9 +1,9 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-20T11:31:43-03:00",
+  "gerado_em": "2026-12-20T14:00:25-03:00",
   "resumo": {
-    "ok": 21,
+    "ok": 23,
     "atencao": 0,
     "erro": 0
   },
@@ -186,6 +186,24 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-20",
       "idade_dias": 0,
+      "linhas": 120
+    },
+    {
+      "nome": "Núcleos e difusão IPCA",
+      "arquivo": "data/precos/ipca_difusao.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-11-01",
+      "idade_dias": 49,
+      "linhas": 120
+    },
+    {
+      "nome": "Setor externo BCB",
+      "arquivo": "data/setor_externo/transacoes_correntes_usd.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-11-01",
+      "idade_dias": 49,
       "linhas": 120
     },
     {

@@ -28,11 +28,13 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Confiança FGV": {"institution": "FGV IBRE", "cadence": "Mensal", "purpose": "Percepção de consumidores e empresas sobre o ciclo.", "used_in": "Brasil"},
     "Notícias": {"institution": "Fontes oficiais e imprensa pública", "cadence": "Contínua", "purpose": "Fatos recentes com relevância macroeconômica verificável.", "used_in": "Hoje"},
     "Agenda macro": {"institution": "Calendários oficiais", "cadence": "Diária, com horizonte de 30 dias", "purpose": "Eventos capazes de alterar expectativas e preços de ativos.", "used_in": "Hoje · Alocação"},
+    "Núcleos e difusão IPCA": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Inflação subjacente (EX0/EX3/MS/DP/P55) e difusão: qualidade do IPCA para a leitura do Copom.", "used_in": "Hoje"},
+    "Setor externo BCB": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Transações correntes, investimento direto e reservas: financiamento externo do país.", "used_in": "Hoje"},
 }
 
 _GROUPS = (
     ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais"}),
-    ("Economia brasileira", {"Focus", "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV"}),
+    ("Economia brasileira", {"Focus", "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB"}),
     ("Conteúdo e calendário", {"Notícias", "Agenda macro"}),
 )
 

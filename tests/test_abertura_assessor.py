@@ -1,0 +1,192 @@
+"""Abertura do assessor + coletor núcleos/externo (sem rede nos testes)."""
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+import abertura_assessor as abertura
+import nucleos_externo_bcb as nucleos
+import terminal_shell as term
+from verificar_dados import DatasetSpec, check_dataset
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_overnight_usa_colunas_subutilizadas_com_data_ref():
+    rows = abertura.overnight_rows(ROOT, today=pd.Timestamp("2026-12-20"))
+    labels = {r["label"] for r in rows}
+    # Ásia/Europa/futuros/Brent/UST 5a-30a/FX estavam coletados e fora da tela
+    assert {"Nikkei 225", "DAX", "S&P 500 futuro", "Petróleo Brent",
+            "UST 5a", "UST 30a", "EUR/USD"} <= labels
+    nikkei = next(r for r in rows if r["label"] == "Nikkei 225")
+    assert nikkei["ref"] == "18/12/2026" and nikkei["age_days"] == 2
+    dax = next(r for r in rows if r["label"] == "DAX")
+    assert dax["value"] == "— só variação"  # nível não coletado: declarado
+
+
+def test_overnight_reading_declara_snapshot_e_ref():
+    rows = [{"label": "S&P 500 futuro", "variation": 1.0, "ref": "18/12/2026"},
+            {"label": "Nasdaq futuro", "variation": 1.2, "ref": "18/12/2026"},
+            {"label": "VIX", "variation": -5.0, "ref": "18/12/2026"}]
+    text = abertura.overnight_reading(rows)
+    assert "favorável ao risco" in text and "não tempo real" in text
+    assert abertura.overnight_reading([]) is None
+
+
+def test_fechamento_anterior_sem_curva_anterior_declara_ausencia():
+    rows = abertura.brazil_close_rows(ROOT, {term.SRC_IBOV, term.SRC_PTAX, term.SRC_CURVAS})
+    labels = [r["label"] for r in rows]
+    assert "Ibovespa" in labels and any("Prefixada 5a" in l for l in labels)
+    # cópia local tem 1 dia de curva: Δ do dia não pode ser inventado
+    curve = term.curve_data(ROOT)
+    if curve and curve.get("previous_day_date") is None:
+        pre5 = next(r for r in rows if r["label"].startswith("Prefixada 5a"))
+        assert "sem curva do pregão anterior" in pre5["change"]
+
+
+def test_curve_data_delta_pregao_anterior(tmp_path):
+    path = tmp_path / "data/curvas_tesouro/curvas_anbima"
+    path.mkdir(parents=True)
+    frame = pd.DataFrame({
+        "data_curva": ["2026-12-17"] * 3 + ["2026-12-18"] * 3,
+        "PRAZO_DU": [252, 1260, 2520] * 2,
+        "TAXA_PREF": [13.0, 14.0, 14.5, 13.1, 13.8, 14.2],
+        "TAXA_IPCA": [5.0, 7.0, 7.2, 5.1, 6.9, 7.0],
+    })
+    frame.to_csv(path / "curvas_anbima_full.csv", index=False)
+    curve = term.curve_data(tmp_path)
+    assert curve["previous_day_date"] == pd.Timestamp("2026-12-17")
+    v5 = next(v for v in curve["vertices"] if v["years"] == 5)
+    assert v5["delta_day_bp"] == pytest.approx(-20.0)
+    assert v5["real_delta_day_bp"] == pytest.approx(-10.0)
+
+
+def test_percentile_rank_exige_historia():
+    assert abertura.percentile_rank([1, 2, 3], 2) is None
+    assert abertura.percentile_rank(list(range(101)), 50) == pytest.approx(50.0)
+
+
+def test_tesouro_rate_ruler_historico_integral():
+    ruler = abertura.tesouro_rate_ruler(
+        ROOT / "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv")
+    assert ruler is not None
+    assert ruler["min_12m"] <= ruler["taxa"] <= ruler["max_12m"]
+    assert 0 <= ruler["percentil_12m"] <= 100 and ruler["obs"] >= 60
+
+
+def test_focus_aberturas_e_horizonte_longo():
+    lines = abertura.focus_openings(ROOT)
+    assert any("por abertura" in line and "administrados" in line for line in lines)
+    assert any("horizonte longo" in line for line in lines)
+
+
+def test_conversa_pronta_por_perfil_com_fonte_e_disclaimer():
+    texts = abertura.conversation_texts({
+        "date_label": "20/12/2026", "regime": "DEFENSIVO — carrego forte",
+        "agenda": "Focus (21/12, 08:30 Brasília, em 1 dia(s))",
+    })
+    assert set(texts) == {"WhatsApp — conservador", "WhatsApp — moderado",
+                          "WhatsApp — arrojado/exterior",
+                          "Reunião (1 parágrafo + fontes)",
+                          "Pergunta para abrir a conversa"}
+    for key in ("WhatsApp — conservador", "Reunião (1 parágrafo + fontes)"):
+        assert "Fontes:" in texts[key] and "sem recomendação" in texts[key]
+    # fato ausente não vira frase inventada
+    assert "Exterior:" not in texts["WhatsApp — moderado"]
+
+
+def test_traducao_por_perfil_sem_recomendar_ativo():
+    allocation = [{"asset_class": "Pós-fixados", "stance": "favorece"},
+                  {"asset_class": "Bolsa brasileira", "stance": "neutro"}]
+    profiles = abertura.profile_translation(allocation)
+    assert profiles[0]["profile"].startswith("Conservador")
+    assert "Pós-fixados: favorece" in profiles[0]["reading"]
+
+
+def test_nucleos_externo_sem_base_devolve_ausencia(tmp_path):
+    assert abertura.nucleos_rows(tmp_path) is None
+    assert abertura.externo_rows(tmp_path) == []
+
+
+def test_nucleos_rows_com_base_sintetica(tmp_path):
+    dates = pd.date_range("2025-12-01", periods=13, freq="MS")
+    for label, relative in abertura._NUCLEOS:
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame({"data": dates.strftime("%Y-%m-%d"), "valor": [0.3] * 13}).to_csv(path, index=False)
+    dif = tmp_path / "data/precos/ipca_difusao.csv"
+    pd.DataFrame({"data": dates.strftime("%Y-%m-%d"), "valor": [55.0] * 13}).to_csv(dif, index=False)
+    result = abertura.nucleos_rows(tmp_path)
+    assert len(result["rows"]) == 5 and "55,0%" in result["difusao"]
+
+
+# ------------------------------------------------------------- coletor
+def test_coletor_codigos_sgs_conferidos():
+    assert nucleos.SERIES["nucleo_ex0"]["codigo"] == 11427
+    assert nucleos.SERIES["nucleo_ex3"]["codigo"] == 27839
+    assert nucleos.SERIES["nucleo_ms"]["codigo"] == 4466
+    assert nucleos.SERIES["nucleo_dp"]["codigo"] == 16122
+    assert nucleos.SERIES["nucleo_p55"]["codigo"] == 28750
+    assert nucleos.SERIES["difusao"]["codigo"] == 21379
+    assert nucleos.SERIES["transacoes_correntes"]["codigo"] == 22701
+    assert nucleos.SERIES["idp"]["codigo"] == 22885
+    assert nucleos.SERIES["reservas"]["codigo"] == 3546
+
+
+def test_coletor_anti_sobrescrita_vazia_e_regressao(tmp_path):
+    good = pd.DataFrame({"data": ["2026-10-01", "2026-11-01"], "valor": [0.2, 0.3]})
+    path = nucleos.salvar_serie("nucleo_ms", good, base_dir=tmp_path)
+    original = path.read_bytes()
+    with pytest.raises(ValueError):
+        nucleos.salvar_serie("nucleo_ms", pd.DataFrame(columns=["data", "valor"]), base_dir=tmp_path)
+    older = pd.DataFrame({"data": ["2026-09-01"], "valor": [0.1]})
+    with pytest.raises(RuntimeError):
+        nucleos.salvar_serie("nucleo_ms", older, base_dir=tmp_path)
+    assert path.read_bytes() == original  # cache bom intacto
+
+
+def test_coletor_sem_rede_no_runtime(monkeypatch):
+    monkeypatch.setattr(nucleos, "ALLOW_NETWORK", False)
+    with pytest.raises(RuntimeError):
+        nucleos.baixar_serie("difusao")
+
+
+def test_auditoria_base_nova_ausente_nao_bloqueia(tmp_path):
+    spec = DatasetSpec("Núcleos e difusão IPCA", "data/precos/ipca_difusao.csv",
+                       ("data",), 75, 120, 24, bloqueante=False)
+    result = check_dataset(spec, tmp_path, pd.Timestamp("2026-12-20"))
+    assert result["estado"] == "atencao"  # ocultada, site não trava
+    blocking = DatasetSpec("Selic", "data/x.csv", ("data",), 4, 10, 2)
+    assert check_dataset(blocking, tmp_path, pd.Timestamp("2026-12-20"))["estado"] == "erro"
+
+
+def test_apptest_hoje_abertura_do_assessor(tmp_path):
+    import json
+
+    from streamlit.testing.v1 import AppTest
+
+    payload = json.loads((ROOT / "data" / "status_painel.json").read_text(encoding="utf-8"))
+    payload["gerado_em"] = pd.Timestamp.now(tz="America/Sao_Paulo").isoformat()
+    for fonte in payload["fontes"]:
+        fonte["estado"] = "ok"
+        fonte["referencia"] = pd.Timestamp.now().strftime("%Y-%m-%d")
+    path = tmp_path / "status.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    code = (f"import indicadores_macro_br as app\nfrom pathlib import Path\n"
+            f"app.DATA_STATUS_JSON = Path({str(path)!r})\napp.main()")
+    at = AppTest.from_string(code, default_timeout=60)
+    at.session_state["primary_navigation"] = "Hoje"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    text = " ".join(str(m.value) for m in at.markdown)
+    for marker in ("HOJE EM 3 MINUTOS", "O que mudou — fechamento anterior",
+                   "Agenda do dia e próximos", "Overnight global", "Nikkei 225",
+                   "Régua do juro real", "Tradução por perfil",
+                   "Conversa pronta para o cliente",
+                   "Inflação subjacente — núcleos e difusão",
+                   "sem tempo real"):
+        assert marker in text, marker
+    # bases novas ainda sem coleta na cópia: ausência declarada, não número
+    assert "coleta nova no job" in text
+    code_text = " ".join(str(c.value) for c in at.code)
+    assert "Bom dia!" in code_text and "sem recomendação" in code_text

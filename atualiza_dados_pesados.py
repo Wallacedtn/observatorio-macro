@@ -38,6 +38,7 @@ from noticias import atualizar_noticias_multifonte_csv
 from mercados_globais import atualizar_mercados_globais_csv
 from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
 from credito_bcb import atualizar_credito_bcb
+from nucleos_externo_bcb import atualizar_nucleos_externo
 
 
 
@@ -210,6 +211,15 @@ def main() -> None:
         print(f"    ✔ Crédito BCB ok ({len(series_credito)} séries; {total_linhas} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar crédito BCB: {e}")
+
+    # 14c) Núcleos/difusão do IPCA e setor externo realizado – BCB/SGS
+    try:
+        print("[14c] Atualizando núcleos/difusão IPCA e setor externo (BCB/SGS)...")
+        series_ne = atualizar_nucleos_externo()
+        total_linhas = sum(len(df) for df in series_ne.values())
+        print(f"    ✔ Núcleos/externo ok ({len(series_ne)} séries; {total_linhas} linhas).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar núcleos/externo: {e}")
 
     # 15) Notícias – multi-fonte (Brasil + Global)
     try:

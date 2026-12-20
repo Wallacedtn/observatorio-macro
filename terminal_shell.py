@@ -32,6 +32,8 @@ SRC_NOTICIAS = "Notícias"
 SRC_TESOURO = "Tesouro Direto"
 SRC_CREDITO = "Crédito BCB"
 SRC_AGENDA = "Agenda macro"
+SRC_NUCLEOS = "Núcleos e difusão IPCA"
+SRC_EXTERNO = "Setor externo BCB"
 
 
 def fmt_br(value, decimals=2, suffix="", signed=False):
@@ -445,13 +447,31 @@ def curve_data(root: Path) -> dict | None:
     if earlier:
         previous_date = earlier[-1]
         previous = frame[frame["data_curva"] == previous_date].sort_values("PRAZO_DU")
+    # Pregão anterior: segunda data mais recente da base acumulada. Sem ela
+    # (ex.: cópia com 1 dia de curva), delta_day fica None e a UI declara.
+    previous_day = None
+    previous_day_date = None
+    if len(dates) >= 2:
+        previous_day_date = pd.Timestamp(dates[-2])
+        previous_day = frame[frame["data_curva"] == previous_day_date].sort_values("PRAZO_DU")
+
+    def _vertex_row(frame_part, years):
+        return frame_part.iloc[(frame_part["PRAZO_DU"] - years * 252).abs().argsort().iloc[0]]
+
     vertices = []
     for years in (1, 2, 3, 5, 10):
-        row = latest.iloc[(latest["PRAZO_DU"] - years * 252).abs().argsort().iloc[0]]
+        row = _vertex_row(latest, years)
         delta_bp = None
         if previous is not None and not previous.empty:
-            prev_row = previous.iloc[(previous["PRAZO_DU"] - years * 252).abs().argsort().iloc[0]]
+            prev_row = _vertex_row(previous, years)
             delta_bp = (float(row["TAXA_PREF"]) - float(prev_row["TAXA_PREF"])) * 100
+        delta_day_bp = None
+        real_delta_day_bp = None
+        if previous_day is not None and not previous_day.empty:
+            prev_day_row = _vertex_row(previous_day, years)
+            delta_day_bp = (float(row["TAXA_PREF"]) - float(prev_day_row["TAXA_PREF"])) * 100
+            if pd.notna(row["TAXA_IPCA"]) and pd.notna(prev_day_row["TAXA_IPCA"]):
+                real_delta_day_bp = (float(row["TAXA_IPCA"]) - float(prev_day_row["TAXA_IPCA"])) * 100
         from paineis_rodada2 import fisher_breakeven
         real = float(row["TAXA_IPCA"]) if pd.notna(row["TAXA_IPCA"]) else None
         vertices.append({
@@ -459,10 +479,13 @@ def curve_data(root: Path) -> dict | None:
             "rate": float(row["TAXA_PREF"]), "real": real,
             "breakeven": fisher_breakeven(float(row["TAXA_PREF"]), real, int(row["PRAZO_DU"])),
             "delta_bp": delta_bp,
+            "delta_day_bp": delta_day_bp,
+            "real_delta_day_bp": real_delta_day_bp,
         })
     return {
         "date": latest_date,
         "previous_date": previous_date,
+        "previous_day_date": previous_day_date,
         "years": (latest["PRAZO_DU"] / 252).tolist(),
         "rates": latest["TAXA_PREF"].tolist(),
         "real_rates": [float(v) if pd.notna(v) else None for v in latest["TAXA_IPCA"]],

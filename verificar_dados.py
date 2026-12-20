@@ -123,6 +123,27 @@ DATASETS: tuple[DatasetSpec, ...] = (
         24,
     ),
     DatasetSpec("Notícias", "data/noticias/noticias.csv", ("data",), 3, 8, 20),
+    # Bases novas (núcleos/difusão e externo SGS): não bloqueantes — até a
+    # primeira coleta do job, o painel declara a ausência em vez de travar
+    # o site inteiro; depois, defasagem vira atenção, nunca número velho.
+    DatasetSpec(
+        "Núcleos e difusão IPCA",
+        "data/precos/ipca_difusao.csv",
+        ("data",),
+        75,
+        120,
+        24,
+        bloqueante=False,
+    ),
+    DatasetSpec(
+        "Setor externo BCB",
+        "data/setor_externo/transacoes_correntes_usd.csv",
+        ("data",),
+        75,
+        120,
+        24,
+        bloqueante=False,
+    ),
 )
 
 
@@ -159,21 +180,22 @@ def _result(nome: str, arquivo: str, estado: str, mensagem: str, **extra: object
 
 def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dict:
     path = base_dir / spec.arquivo
+    ausente_estado = "erro" if spec.bloqueante else "atencao"
     if not path.exists():
-        return _result(spec.nome, spec.arquivo, "erro", "arquivo ausente")
+        return _result(spec.nome, spec.arquivo, ausente_estado, "arquivo ausente")
     if path.stat().st_size == 0:
-        return _result(spec.nome, spec.arquivo, "erro", "arquivo vazio")
+        return _result(spec.nome, spec.arquivo, ausente_estado, "arquivo vazio")
 
     try:
         frame = _read_csv(path)
     except Exception as exc:
-        return _result(spec.nome, spec.arquivo, "erro", f"não foi possível ler o arquivo: {exc}")
+        return _result(spec.nome, spec.arquivo, ausente_estado, f"não foi possível ler o arquivo: {exc}")
 
     if len(frame) < spec.minimo_linhas:
         return _result(
             spec.nome,
             spec.arquivo,
-            "erro",
+            ausente_estado,
             f"apenas {len(frame)} linhas; mínimo esperado: {spec.minimo_linhas}",
             linhas=len(frame),
         )
