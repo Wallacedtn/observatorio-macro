@@ -56,8 +56,10 @@ a:hover{text-decoration:underline}
 .tabs a:hover{color:var(--txt);text-decoration:none}
 .tabs a[aria-current="page"]{color:#fff;background:var(--panel);border-bottom-color:var(--acc)}
 .tabs-note{margin-left:auto;align-self:center;font-size:11px;color:var(--dim);white-space:nowrap;padding-left:16px}
-.ticker{display:flex;gap:0;overflow-x:auto;background:#070b10;border-bottom:1px solid var(--line);scrollbar-width:none}
-.ticker::-webkit-scrollbar{display:none}
+.ticker{overflow:hidden;background:#070b10;border-bottom:1px solid var(--line)}
+.ticker-track{display:flex;width:max-content;animation:ticker-rola 60s linear infinite}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+@keyframes ticker-rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker .tick{flex:none;padding:6px 16px;border-right:1px solid var(--line2);font-size:12px;color:var(--mut);white-space:nowrap}
 .ticker .tick b{color:var(--txt);font-weight:700;margin:0 6px}
 .ticker .tick small{color:var(--dim);font-size:10px}
@@ -95,8 +97,8 @@ td.fonte,td.ref{color:var(--dim);font-size:11px;white-space:nowrap}
 .badge-neu{color:var(--mut);border-color:var(--line);background:var(--panel2)}
 .badge-cau{color:#ff9d97;border-color:#5c2b28;background:var(--dn-bg)}
 .badge-ate{color:var(--warn);border-color:#57491c;background:var(--warn-bg)}
-.badge-alto{color:#ff9d97;border-color:#5c2b28;background:var(--dn-bg)}
-.badge-medio{color:var(--warn);border-color:#57491c;background:var(--warn-bg)}
+.badge-alto{color:var(--acc);border-color:#6b4d1c;background:rgba(232,163,61,.12)}
+.badge-medio{color:var(--cy);border-color:#234a55;background:rgba(76,195,217,.08)}
 .badge-baixo{color:var(--mut);border-color:var(--line);background:var(--panel2)}
 
 /* ---------- veredito ---------- */
@@ -154,7 +156,7 @@ td.fonte,td.ref{color:var(--dim);font-size:11px;white-space:nowrap}
 /* ---------- conversa pronta ---------- */
 .conversa-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .conversa-texto{background:#070b10;border:1px solid var(--line);border-radius:2px;padding:14px 16px;
-  font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-width:88ch}
+  font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-width:105ch}
 .conversa-acoes{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .copiado{color:var(--up);font-weight:700;font-size:12px}
 
@@ -228,4 +230,59 @@ tr.base-erro td{background:var(--dn-bg)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .flash{animation:none;box-shadow:0 0 0 2px var(--acc)}
+  .ticker{overflow-x:auto;scrollbar-width:none}
+  .ticker::-webkit-scrollbar{display:none}
+  .ticker-track{animation:none}
 }
+
+/* ---------- narrativa + interpretação (feedback Wallace) ---------- */
+/* direção neutra: ▲▼ sem juízo de bom/ruim */
+.dir{color:var(--txt)}
+.ticker .tick-semana{color:var(--dim);font-size:11px}
+.narrativa{grid-column:span 12;display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+.narrativa:first-child{margin-top:0}
+.narrativa-num{flex:none;width:30px;height:30px;border:2px solid var(--acc);border-radius:50%;color:var(--acc);
+  font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.narrativa h2{font-size:17px;font-weight:800;letter-spacing:.02em;line-height:1.2}
+.narrativa p{font-size:12.5px;color:var(--mut);margin-top:2px;max-width:110ch}
+.painel-leitura{font-size:13px;line-height:1.65;margin-bottom:10px;max-width:120ch}
+.regime-tecnico{font-size:11.5px;color:var(--dim);margin-top:5px;letter-spacing:.04em}
+.detalhe-tecnico{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+.detalhe-tecnico summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--mut);padding:4px 0}
+.detalhe-tecnico summary:hover{color:var(--txt)}
+.detalhe-tecnico p{font-size:12.5px;color:var(--mut);line-height:1.6;margin-top:6px;max-width:120ch}
+td .sub-leitura{color:var(--mut);font-size:11.5px;line-height:1.5;margin-top:2px;max-width:62ch}
+/* explicação de termo: botão i tocável/focável + balão */
+.info-wrap{position:relative;display:inline-block;vertical-align:baseline;margin-left:5px}
+.info-btn{width:17px;height:17px;border-radius:50%;border:1px solid var(--dim);background:transparent;color:var(--mut);
+  font:italic 700 11px/1 Georgia,serif;cursor:pointer;padding:0;vertical-align:middle}
+.info-btn:hover,.info-btn[aria-expanded="true"]{border-color:var(--acc);color:var(--acc)}
+.info-pop{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 7px);z-index:45;width:min(300px,78vw);
+  background:#16202e;border:1px solid var(--acc);border-radius:2px;padding:10px 12px;font-size:12px;font-weight:400;
+  letter-spacing:0;text-transform:none;line-height:1.6;color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.6);text-align:left;white-space:normal}
+.tile .info-pop,.classe-card .info-pop{left:0;transform:none}
+/* impacto por posição */
+.classes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.classe-card{background:var(--panel2);border:1px solid var(--line);border-top:2px solid var(--acc);border-radius:2px;padding:11px 13px;min-width:0}
+.classe-card h3{font-size:13px;font-weight:800;margin-bottom:6px}
+.classe-card p{font-size:12.5px;line-height:1.6;color:var(--txt)}
+.classe-card .classe-gatilho{font-size:11.5px;color:var(--dim);margin-top:7px}
+/* notícias com resumo/relevância/impacto */
+.noticias .n-relevancia{font-size:12px;color:var(--mut);line-height:1.55;margin-top:5px}
+.noticias .n-relevancia strong{color:var(--acc)}
+.noticias .n-sem-resumo{color:var(--warn)}
+.n-impactos{list-style:none;margin-top:7px;border-left:2px solid var(--line);padding-left:11px;display:grid;gap:4px}
+.n-impactos li{font-size:12px;color:var(--mut);line-height:1.55;padding:0;border:none}
+.n-impactos strong{color:var(--txt)}
+/* grade interpretada */
+.tile .tile-leitura{font-size:12px;font-weight:600;line-height:1.5;margin-top:6px}
+.tile .tile-proxima{font-size:11px;color:var(--cy);margin-top:6px}
+.tile label .info-btn{margin-left:2px}
+@media (max-width:680px){
+  .narrativa h2{font-size:15px}
+  .narrativa-num{width:26px;height:26px;font-size:13px}
+  .info-btn{width:20px;height:20px;font-size:12px}
+  .info-pop{width:min(280px,82vw)}
+  .classes-grid{grid-template-columns:1fr}
+}
+.veredito-num .info-pop{left:auto;right:0;transform:none}

@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+import abertura_assessor as abertura
 import exportar_front
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,24 +55,41 @@ def test_schema_obrigatorio(dados):
         assert {"nome", "estado", "referencia", "fonte", "usada_em"} <= set(base)
         assert base["estado"] in {"ok", "atencao", "erro"}
     assert {"regime", "risco_prioritario", "juro_real_ex_ante",
-            "leitura"} <= set(dados["veredito"])
+            "leitura", "titulo_simples", "resumo",
+            "significado_classes"} <= set(dados["veredito"])
+    assert dados["veredito"]["titulo_simples"]
+    assert dados["veredito"]["resumo"]
+    for item in dados["veredito"]["significado_classes"]:
+        assert {"classe", "leitura"} <= set(item) and item["leitura"]
     for item in dados["mudou"]:
         assert {"rotulo", "valor", "delta", "unidade", "referencia",
-                "direcao"} <= set(item)
+                "direcao", "semana", "leitura"} <= set(item)
+        assert item["semana"] and item["leitura"]
     for item in dados["agenda"]:
-        assert {"data", "hora", "evento", "regiao", "impacto", "anterior",
-                "expectativa", "fonte"} <= set(item)
+        assert {"data", "hora", "evento", "regiao", "impacto", "porque",
+                "anterior", "expectativa", "fonte"} <= set(item)
+        assert item["porque"]
+        # ausência rotulada, nunca vazio nem consenso inventado
+        assert item["anterior"] not in ("", "—")
+        assert item["expectativa"] not in ("", "—")
     for item in dados["overnight"]:
-        assert {"grupo", "ativo", "valor", "variacao_pct",
-                "referencia"} <= set(item)
+        assert {"grupo", "ativo", "valor", "variacao_pct", "referencia",
+                "semana", "motivo"} <= set(item)
+        assert item["semana"] and item["motivo"]
     assert len(dados["indicadores"]) == 24  # grade fixa 4 grupos x 6
     for item in dados["indicadores"]:
         assert {"grupo", "nome", "valor", "delta", "referencia", "fonte",
-                "significado"} <= set(item)
-    assert {"data", "vertices"} <= set(dados["curva"])
+                "significado", "delta_rotulo", "proxima", "contexto",
+                "leitura", "explicacao"} <= set(item)
+        for campo in ("delta_rotulo", "proxima", "contexto", "leitura",
+                      "explicacao"):
+            assert item[campo], (item["nome"], campo)
+    assert {"data", "vertices", "explicacao"} <= set(dados["curva"])
+    assert "prefixada" in dados["curva"]["explicacao"].lower()
     for vertice in dados["curva"]["vertices"]:
         assert {"anos", "prefixada", "ipca_mais", "breakeven"} <= set(vertice)
-    assert {"boletim", "linhas"} <= set(dados["focus"])
+    assert {"boletim", "linhas", "leitura"} <= set(dados["focus"])
+    assert dados["focus"]["leitura"]
     for linha in dados["focus"]["linhas"]:
         assert {"indicador", "ano", "mediana", "revisao_4sem"} <= set(linha)
     assert {"conservador", "moderado", "arrojado", "reuniao",
@@ -98,8 +116,13 @@ def test_schema_obrigatorio(dados):
     for item in aloc["cdi_equivalencia"]:
         assert {"produto", "percentual_cdi", "liquido"} <= set(item)
     for item in dados["noticias"]:
-        assert {"titulo", "fonte", "data", "tema", "resumo",
-                "url"} <= set(item)
+        assert {"titulo", "fonte", "data", "tema", "resumo", "url",
+                "relevancia", "impacto_posicoes"} <= set(item)
+        assert item["resumo"] and item["relevancia"]
+        for impacto in item["impacto_posicoes"]:
+            assert impacto["posicao"] in ("pós-fixado", "pré-fixado",
+                                          "IPCA+", "bolsa", "câmbio")
+            assert impacto["leitura"]
 
 
 def test_base_fora_da_leitura_vira_ausencia_declarada(dados):
@@ -110,7 +133,9 @@ def test_base_fora_da_leitura_vira_ausencia_declarada(dados):
         assert dados["overnight_leitura"] is None
         assert "overnight" in secoes_ausentes
     if estados.get("Curvas ANBIMA") != "ok":
-        assert dados["curva"] == {"data": None, "vertices": []}
+        assert dados["curva"]["data"] is None
+        assert dados["curva"]["vertices"] == []
+        assert dados["curva"]["explicacao"]  # definição mesmo sem curva
         assert dados["alocacao"]["simulador"]["prefixado_5a"] is None
         assert dados["alocacao"]["simulador"]["ipca_mais_5a"] is None
         breakeven = next(i for i in dados["indicadores"]
@@ -135,7 +160,8 @@ def test_auditoria_vencida_suspende_tudo():
     assert dados["focus"]["linhas"] == []
     assert dados["agenda"] == []
     assert dados["noticias"] == []
-    assert dados["veredito"]["regime"] == "—"
+    assert dados["veredito"]["regime"] == \
+        "Sem dados aprovados para resumir o cenário"
     assert dados["alocacao"]["tesouro"] == []
     # Tiles com base auditada: ausência; sem base própria (fiscal/IPCA-15)
     # seguem a paridade do painel, declarada em auditoria.observacoes.
@@ -171,3 +197,190 @@ def test_cli_escreve_json_valido(tmp_path):
     dados = json.loads(saida.read_text(encoding="utf-8"))
     assert set(SCHEMA) <= set(dados)
     assert not saida.with_suffix(".json.tmp").exists()
+
+
+# ------------------------------------- contrato dados/textos (feedback)
+_JARGAO_BANIDO = ("carrego", "ex-ante", "ex-post", "limiar da regra",
+                  "regra de 10", "nossa última conversa",
+                  "abertura do assessor", "DEFENSIVO COM")
+
+
+def test_textos_publicos_sem_jargao(dados):
+    textos = [dados["veredito"]["titulo_simples"], dados["veredito"]["resumo"],
+              dados["veredito"]["leitura"], dados["veredito"]["regime"],
+              dados["veredito"]["juro_real_detalhe"],
+              dados["focus"]["leitura"], dados["curva"]["explicacao"]]
+    textos += [c["leitura"]
+               for c in dados["veredito"]["significado_classes"]]
+    textos += list(dados["conversa"].values())
+    textos += [i["leitura"] + i["explicacao"] + i["contexto"]
+               for i in dados["indicadores"]]
+    for texto in textos:
+        for jargao in _JARGAO_BANIDO:
+            assert jargao.lower() not in texto.lower(), (jargao, texto[:120])
+
+
+def test_conversa_noticia_resumo_relevancia_posicao(dados):
+    conversa = dados["conversa"]
+    relevantes = [n for n in dados["noticias"] if n["impacto_posicoes"]]
+    if relevantes:
+        noticia = relevantes[0]
+        primeiras = set()
+        for perfil in ("conservador", "moderado", "arrojado"):
+            texto = conversa[perfil]
+            assert noticia["titulo"] in texto
+            assert "Por que importa:" in texto
+            assert "Por posição —" in texto
+            assert noticia["fonte"] in texto
+            primeiras.add(texto.splitlines()[0])
+        # mesmo fato nos três perfis; só a ênfase de posição muda
+        assert len(primeiras) == 1
+        assert len({conversa[p] for p in
+                    ("conservador", "moderado", "arrojado")}) == 3
+    else:
+        # sem notícia relevante: declara, não inventa manchete
+        assert "não apareceu notícia relevante" in conversa["moderado"]
+    for perfil in ("conservador", "moderado", "arrojado"):
+        assert conversa[perfil].splitlines()[-1].startswith("Fontes:")
+        assert "sem recomendação" in conversa[perfil].splitlines()[-1]
+
+
+def test_conversa_sem_noticia_usa_semana_e_declara():
+    textos = abertura.conversation_texts({
+        "date_label": "20/12/2026", "sem_noticia_relevante": True,
+        "semana": ["Ibovespa -0,33% na semana (vs 10/12)"],
+        "selic": 13.75, "ipca12": 4.82})
+    moderado = textos["WhatsApp — moderado"]
+    assert "não apareceu notícia relevante" in moderado
+    assert "-0,33% na semana" in moderado
+    for jargao in _JARGAO_BANIDO:
+        assert jargao.lower() not in moderado.lower()
+
+
+def test_noticia_impacto_por_tema_e_sem_canal():
+    inflacao = abertura.news_impact(
+        "IPCA sobe acima do esperado em novembro", "", "Inflação e juros",
+        "Brasil")
+    assert inflacao["categoria"] == "inflacao"
+    posicoes = {i["posicao"] for i in inflacao["impacto_posicoes"]}
+    assert {"pós-fixado", "pré-fixado", "IPCA+", "bolsa"} <= posicoes
+    fiscal = abertura.news_impact("Dívida pública sobe e déficit preocupa")
+    assert fiscal["categoria"] == "fiscal"
+    outro = abertura.news_impact("Festival de cinema anuncia programação")
+    assert outro["impacto_posicoes"] == []
+    assert "Não identifiquei canal direto" in outro["relevancia"]
+
+
+def test_semana_rotulada_e_ausencia_declarada():
+    texto, delta = abertura.week_text(
+        [("2026-12-10", 100.0), ("2026-12-17", 101.2)])
+    assert texto == "+1,20% na semana (vs 10/12)" and delta == pytest.approx(1.2)
+    texto, delta = abertura.week_text([("2026-12-17", 100.0)])
+    assert delta is None and "semana indisponível" in texto
+    # observação velha demais não vira "semana"
+    texto, delta = abertura.week_text(
+        [("2026-11-20", 100.0), ("2026-12-17", 101.0)])
+    assert delta is None
+
+
+def test_motivo_overnight_so_com_fonte():
+    noticias = [{"titulo": "Fed sinaliza juros altos", "fonte": "Federal Reserve",
+                 "data": "18/12/2026", "resumo": ""}]
+    motivo = exportar_front.motivo_overnight("UST 10a", noticias)
+    assert "Federal Reserve" in motivo and "não causa confirmada" in motivo
+    assert exportar_front.motivo_overnight("VIX", noticias) == \
+        "sem motivo identificado nas fontes coletadas"
+    assert exportar_front.motivo_overnight("UST 10a", []) == \
+        "sem motivo identificado nas fontes coletadas"
+
+
+def test_agenda_porque_por_tema():
+    assert "expectativa de juros" in exportar_front.agenda_porque(
+        "IPCA (mês)", "Brasil")
+    assert "revisaram" in exportar_front.agenda_porque(
+        "Focus (expectativas)", "Brasil")
+    fora = exportar_front.agenda_porque("Inflação (HICP) (Eurostat)", "Europa")
+    assert "dado de fora" in fora
+
+
+def _exportador_forcado(aprovadas):
+    from zoneinfo import ZoneInfo
+    exp = exportar_front.Exportador(
+        ROOT, _agora_da_auditoria().replace(tzinfo=ZoneInfo("America/Sao_Paulo")))
+    exp.auditoria()
+    exp.approved = set(exp.approved) | set(aprovadas)
+    return exp
+
+
+def test_overnight_e_curva_caminho_pc():
+    """Na cópia local mundo/curva estão fora da auditoria; no PC, ok.
+
+    Força a aprovação sobre os arquivos locais e confere semana, motivo
+    e explicação com número — o código tem de funcionar lá.
+    """
+    exp = _exportador_forcado({"Mercados globais", "Curvas ANBIMA"})
+    noticias = [{"titulo": "Fed sinaliza juros altos por mais tempo",
+                 "fonte": "Federal Reserve", "data": "18/12/2026",
+                 "resumo": ""}]
+    overnight, _ = exp.overnight(noticias)
+    assert overnight
+    vix = next(r for r in overnight if r["ativo"] == "VIX")
+    assert "na semana" in vix["semana"]  # histórico local tem ~2 anos
+    ust = next(r for r in overnight if r["ativo"] == "UST 10a")
+    assert "Federal Reserve" in ust["motivo"]
+    curva = exp.curva()
+    assert curva["vertices"] and "Em 5 anos" in curva["explicacao"]
+    tiles = {t["nome"]: t for t in exp.indicadores([])}
+    assert "abaixo de 20" in tiles["VIX"]["leitura"] or \
+        "patamar" in tiles["VIX"]["leitura"]
+    assert "Percentil" in tiles["VIX"]["contexto"]
+    assert tiles["Breakeven 5a (Fisher)"]["valor"] != "—"
+
+
+def test_diferencial_sintetico_contexto_e_semana(tmp_path):
+    pasta = tmp_path / "data/curto_prazo"
+    pasta.mkdir(parents=True)
+    linhas = ["data,br_10y,us10y,spread_pb"]
+    for i in range(30):
+        linhas.append(f"2026-11-{i + 1:02d},14.0,5.0,{800 + i * 4}")
+    linhas.append("2026-12-11,14.16,4.98,918")
+    linhas.append("2026-12-18,14.16,4.98,918")
+    (pasta / "risco_brasil_spread_10y.csv").write_text(
+        "\n".join(linhas), encoding="utf-8")
+    from zoneinfo import ZoneInfo
+    exp = exportar_front.Exportador(
+        tmp_path, _agora_da_auditoria().replace(
+            tzinfo=ZoneInfo("America/Sao_Paulo")))
+    exp.approved = {"Diferencial de juros BR–EUA"}
+    tile = next(t for t in exp.indicadores([])
+                if t["nome"] == "Diferencial BR–EUA 10a")
+    assert tile["valor"] == "918 bp"
+    assert "918 bp" in tile["leitura"] and "na semana" in tile["leitura"]
+    assert "Percentil" in tile["contexto"]
+
+
+def test_fgv_seis_indices_leitura_mais_recente(tmp_path):
+    pasta = tmp_path / "data/sondagens_fgv"
+    pasta.mkdir(parents=True)
+    siglas = ["ICE", "ICC", "ICI", "ICS", "ICOM", "ICST"]
+    linhas = ["sigla,nome,mes_ref,data_divulgacao,pontos,delta_pts,url,titulo"]
+    # consolidado ordenado por (sigla, mes_ref), como o coletor grava
+    for sigla in siglas:
+        for mes, pontos in (("2026-10", 90.0), ("2026-11", 91.0),
+                            ("2026-12", 92.5)):
+            linhas.append(f"{sigla},Índice {sigla},{mes},2026-12-20,"
+                          f"{pontos},1.5,,")
+    (pasta / "sondagens_fgv_consolidado.csv").write_text(
+        "\n".join(linhas), encoding="utf-8")
+    from zoneinfo import ZoneInfo
+    exp = exportar_front.Exportador(
+        tmp_path, _agora_da_auditoria().replace(
+            tzinfo=ZoneInfo("America/Sao_Paulo")))
+    exp.approved = {"Confiança FGV"}
+    brasil = exp.brasil({})
+    fgv = [linha for secao in brasil["secoes"] for linha in secao["linhas"]
+           if linha["rotulo"].startswith("Confiança FGV —")]
+    assert len(fgv) == 6
+    assert [linha["rotulo"].split("Índice ")[-1] for linha in fgv] == siglas
+    assert all(linha["referencia"] == "2026-12" for linha in fgv)
+    assert all(linha["valor"] == "92,5 pts" for linha in fgv)

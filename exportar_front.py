@@ -85,6 +85,164 @@ def _sem_acento(texto: str) -> str:
     return "".join(c for c in bruto if not unicodedata.combining(c)).lower()
 
 
+_MESES = ("jan", "fev", "mar", "abr", "mai", "jun",
+          "jul", "ago", "set", "out", "nov", "dez")
+
+
+def _mes_ano(stamp) -> str:
+    return f"{_MESES[stamp.month - 1]}/{stamp.year}"
+
+
+def _sem_jargao(texto: str) -> str:
+    """Traduz o jargão interno que vaza dos módulos de leitura.
+
+    Campo público não pode falar "carrego", "limiar da regra" ou
+    "breakeven" sem explicar na hora — foi o feedback direto do usuário.
+    """
+    substituicoes = [
+        ("limiar de carrego forte da regra: 10,00%", "patamar de dois dígitos"),
+        ("limiar de pressão: 4,0%", "patamar de atenção do painel: 4,0%"),
+        ("limiar de 10,00% da regra", "patamar de dois dígitos (10,00%)"),
+        ("rumo ao limiar de 10,00%", "rumo a um dígito"),
+        ("limiar de 10,00%", "patamar de dois dígitos (10,00%)"),
+        ("abaixo de 10,00%", "abaixo de dois dígitos (10,00%)"),
+        ("Selic ≥10,00%", "Selic em dois dígitos (≥10,00%)"),
+        ("Selic <10,00%", "Selic abaixo de dois dígitos (<10,00%)"),
+        ("com o inflação", "com a inflação"),
+        ("limiares da regra", "patamares de atenção do painel"),
+        ("limiares 20 (atenção) e 25 (elevado)",
+         "patamares de atenção do painel: 20 (atenção) e 25 (elevado)"),
+        ("breakeven da curva", "inflação de equilíbrio da curva (breakeven)"),
+        ("breakeven Fisher", "inflação de equilíbrio (breakeven)"),
+        ("Spreads precisam compensar", "O prêmio pago precisa compensar"),
+        ("spreads e a percepção", "o prêmio de risco e a percepção"),
+        ("taxa de desconto", "taxa usada para trazer o futuro a valor de hoje"),
+        ("duration seletiva", "prazo longo com cautela"),
+        ("carrego forte", "juro alto pagando bem"),
+        ("Carrego forte", "Juro alto pagando bem"),
+        ("carrego de renda fixa", "rendimento da renda fixa"),
+        ("carrego continua trabalhando", "rendimento continua entrando"),
+        ("carrego trabalhando", "rendimento entrando"),
+        ("o carrego", "o rendimento"),
+        ("carrego", "rendimento"),
+        ("ex-ante", "esperado"),
+        ("ex-post", "já realizado"),
+        ("stance", "leitura"),
+        ("Elevado se", "Piora se"),
+        ("Alivia se", "Melhora se"),
+        ("distância ", "diferença de "),
+    ]
+    out = str(texto or "")
+    for antes, depois in substituicoes:
+        out = out.replace(antes, depois)
+    return out
+
+
+def agenda_porque(evento: str, regiao: str = "") -> str:
+    """Por que o evento importa, em linguagem simples (regra por tema)."""
+    texto = _sem_acento(evento)
+    fora = _sem_acento(regiao) not in ("", "br", "brasil")
+    if "focus" in texto:
+        base = ("Mostra para onde os economistas revisaram inflação, Selic, "
+                "PIB e câmbio; revisão de inflação/juro para cima costuma "
+                "pressionar taxa longa e dólar.")
+    elif "copom" in texto or ("selic" in texto and "focus" not in texto):
+        base = ("É a decisão da taxa básica: muda o rendimento do "
+                "pós-fixado daqui para frente e a expectativa embutida "
+                "nos prefixados, na bolsa e no câmbio.")
+    elif any(t in texto for t in ("ipca", "inflacao", "hicp", "cpi",
+                                  "precos ao produtor", "ppi", "inpc")):
+        base = ("Inflação é o dado que mais mexe com a expectativa de "
+                "juros: acima do esperado, o banco central demora a "
+                "aliviar; abaixo, abre espaço para juro menor — e isso "
+                "precifica pré-fixado, IPCA+, bolsa e câmbio.")
+    elif any(t in texto for t in ("politica monetaria", "bce", "ecb",
+                                  "fomc", "fed", "banco central")):
+        base = ("Decisão de juros lá fora muda o custo global do dinheiro "
+                "e o fluxo para emergentes: chega aqui pelo dólar e pelo "
+                "juro longo.")
+    elif any(t in texto for t in ("pib", "gdp", "ibc", "pmi", "industrial",
+                                  "producao", "atividade")):
+        base = ("Mede o ritmo da economia: atividade forte sustenta lucro "
+                "das empresas e pode manter o juro alto; fraqueza "
+                "prolongada faz o contrário.")
+    elif any(t in texto for t in ("desemprego", "emprego", "trabalho")):
+        base = ("Emprego sustenta renda e consumo — e pressiona preço de "
+                "serviços; é peça central para inflação e para o lucro "
+                "de varejo e bancos.")
+    elif any(t in texto for t in ("varejo", "consumo", "renda", "gastos",
+                                  "servicos", "comercio")):
+        base = ("Mostra a força do consumo das famílias, que puxa receita "
+                "de varejo e serviços e ajuda a ler a inflação de serviços.")
+    elif any(t in texto for t in ("balanca", "conta corrente",
+                                  "comercio internacional", "exporta")):
+        base = ("Fluxo de comércio e de dólares: superávit maior tende a "
+                "segurar o câmbio; deterioração pressiona.")
+    elif "credito" in texto or "inadimpl" in texto:
+        base = ("Crédito e atraso mostram se famílias e empresas estão "
+                "pagando: piora aperta consumo e lucro de quem empresta.")
+    elif "fiscal" in texto or "divida" in texto or "primario" in texto:
+        base = ("Conta pública mexe com a confiança: dívida subindo rápido "
+                "faz o mercado cobrar juro maior pelo prazo longo e "
+                "pressiona o câmbio.")
+    else:
+        base = ("Divulgação oficial acompanhada pelo mercado; sem canal "
+                "direto mapeado nas regras, o impacto depende da surpresa "
+                "em relação ao que já está no preço.")
+    if fora and "lá fora" not in base:
+        base += (" É dado de fora: o canal para o Brasil é dólar, fluxo e "
+                 "juro global.")
+    return base
+
+
+_MOTIVO_PALAVRAS = [
+    (("nikkei",), ("japao", "nikkei", "boj", "toquio")),
+    (("kospi",), ("coreia", "kospi", "seul")),
+    (("hang seng", "xangai"), ("china", "xangai", "hang seng", "pequim")),
+    (("taiex",), ("taiwan", "taiex")),
+    (("asx",), ("australia", "asx", "sidney")),
+    (("stoxx", "dax", "ftse", "cac", "mib"),
+     ("europa", "bce", "ecb", "eurozona", "alemanha", "reino unido",
+      "franca", "italia")),
+    (("s&p", "nasdaq", "dow"), ("fed", "fomc", "wall street", "eua",
+                                "estados unidos", "s&p", "nasdaq")),
+    (("vix",), ("volatilidade", "vix", "aversao a risco")),
+    (("ust",), ("treasury", "treasuries", "fed", "fomc", "juros americanos",
+                "juro americano")),
+    (("brent", "wti", "petroleo"), ("petroleo", "oil", "opep", "opec",
+                                    "brent", "wti")),
+    (("ouro",), ("ouro", "gold")),
+    (("eur/usd",), ("euro", "bce", "ecb")),
+    (("gbp/usd",), ("libra", "banco da inglaterra", "bank of england")),
+    (("usd/jpy",), ("iene", "japao", "boj")),
+    (("usd/cny",), ("yuan", "china", "pequim")),
+]
+
+
+def motivo_overnight(ativo: str, noticias: list[dict]) -> str:
+    """Motivo só com notícia coletada citando a fonte; senão, ausência.
+
+    Relação possível, nunca causa afirmada: a notícia é citada como
+    contexto das fontes coletadas, não como explicação do movimento.
+    """
+    nome = _sem_acento(ativo)
+    palavras: tuple = ()
+    for chaves, termos in _MOTIVO_PALAVRAS:
+        if any(chave in nome for chave in chaves):
+            palavras = termos
+            break
+    if palavras:
+        for noticia in noticias or []:
+            texto = _sem_acento(
+                f"{noticia.get('titulo', '')} {noticia.get('resumo', '')}")
+            if any(termo in texto for termo in palavras):
+                return (f"Nas fontes coletadas: “{noticia.get('titulo', '')}” "
+                        f"({noticia.get('fonte', 'fonte não identificada')}, "
+                        f"{noticia.get('data', 'sem data')}) — contexto "
+                        "possível, não causa confirmada do movimento.")
+    return "sem motivo identificado nas fontes coletadas"
+
+
 class Exportador:
     def __init__(self, raiz: Path, agora: datetime):
         self.raiz = Path(raiz)
@@ -157,6 +315,88 @@ class Exportador:
         delta = (float(last["valor"]) - float(frame.iloc[-2]["valor"])
                  if len(frame) >= 2 else None)
         return float(last["valor"]), delta, last["data"]
+
+    def _contexto(self, frame, *, decimais=2, sufixo="%", prefixo="",
+                  janela_anos=None, min_obs=12) -> str:
+        """Onde o nível está na própria história: percentil + faixa.
+
+        Percentil sem janela declarada é precisão falsa: o texto diz a
+        janela, o nº de observações e a faixa. Série curta/ausente vira
+        ausência declarada, nunca contexto inventado.
+        """
+        term = self.m["term"]
+        if frame is None or frame.empty or "valor" not in frame.columns:
+            return ("sem série histórica na base aprovada para "
+                    "contextualizar o nível")
+        serie = frame.dropna(subset=["data", "valor"]).sort_values("data")
+        if janela_anos:
+            corte = serie.iloc[-1]["data"] - self.pd.DateOffset(years=janela_anos)
+            janela = serie[serie["data"] > corte]
+            if len(janela) >= min_obs:
+                serie = janela
+        valores = [float(v) for v in serie["valor"]]
+        if len(valores) < min_obs:
+            return (f"série curta na base ({len(valores)} "
+                    f"{'observação' if len(valores) == 1 else 'observações'} desde "
+                    f"{_mes_ano(serie.iloc[0]['data'])}): sem percentil "
+                    "confiável para contextualizar")
+        atual = valores[-1]
+        pct = self.m["abertura"].percentile_rank(valores, atual)
+        inicio = _mes_ano(serie.iloc[0]["data"])
+        faixa = (f"faixa de {prefixo}{term.fmt_br(min(valores), decimais, sufixo)} "
+                 f"a {prefixo}{term.fmt_br(max(valores), decimais, sufixo)}")
+        if pct is None:
+            return f"{faixa} desde {inicio} ({len(valores)} observações)."
+        if pct < 1:
+            posicao = "é a menor leitura da janela"
+        elif pct > 99:
+            posicao = "é a maior leitura da janela"
+        else:
+            posicao = (f"só cerca de {term.fmt_br(pct, 0)}% das leituras "
+                       "foram menores")
+        ponto = "" if faixa.endswith(".") else "."
+        return (f"Percentil {term.fmt_br(pct, 0)} desde {inicio} "
+                f"({len(valores)} observações): {posicao}; {faixa}{ponto}")
+
+    def _serie_mundo(self, coluna: str):
+        """Série (data_ref, valor) de uma coluna de mercados globais."""
+        term = self.m["term"]
+        if not self.ok(term.SRC_MUNDO):
+            return self.pd.DataFrame(columns=["data", "valor"])
+        frame = term._world_frame(self.raiz)
+        if frame.empty or coluna not in frame.columns:
+            return self.pd.DataFrame(columns=["data", "valor"])
+        base = coluna
+        for ending in ("_nivel", "_usd"):
+            if base.endswith(ending):
+                base = base[: -len(ending)]
+                break
+        ref = f"{base}_data_ref"
+        datas = frame[ref] if ref in frame.columns else frame["data"]
+        serie = self.pd.DataFrame({
+            "data": self.pd.to_datetime(datas, errors="coerce"),
+            "valor": self.pd.to_numeric(frame[coluna], errors="coerce"),
+        }).dropna().sort_values("data").drop_duplicates("data", keep="last")
+        return serie.reset_index(drop=True)
+
+    def _serie_curva(self, anos: int, coluna: str):
+        """Série do vértice da curva ANBIMA por data (se houver histórico)."""
+        term = self.m["term"]
+        if not self.ok(term.SRC_CURVAS):
+            return self.pd.DataFrame(columns=["data", "valor"])
+        frame = term._curve_frame(self.raiz)
+        if frame.empty or coluna not in frame.columns:
+            return self.pd.DataFrame(columns=["data", "valor"])
+        linhas = []
+        for data_curva, parte in frame.groupby("data_curva"):
+            nearest = parte.iloc[
+                (parte["PRAZO_DU"] - anos * 252).abs().argsort().iloc[0]]
+            valor = _num(nearest[coluna])
+            if valor is not None:
+                linhas.append({"data": data_curva, "valor": valor})
+        if not linhas:
+            return self.pd.DataFrame(columns=["data", "valor"])
+        return self.pd.DataFrame(linhas).sort_values("data").reset_index(drop=True)
 
     def retrato(self) -> dict:
         """Monta o ``data`` que investment_lens/risk_lens/abertura consomem.
@@ -273,29 +513,140 @@ class Exportador:
         lens = self.m["investment_lens"].build_investment_lens(data, allocation)
         risks = self.m["risk_lens"].build_risk_lens(data)
         selic = _num((data.get("selic") or {}).get("valor"))
+        ipca12 = _num((data.get("ipca") or {}).get("acum_12m"))
+        ibc = _num((data.get("ibc") or {}).get("mm_pct"))
+        divida_12m = _num((data.get("divida") or {}).get("d12_pp"))
+        inad = _num(((data.get("credito") or {}).get("inadimplencia_total")
+                     or {}).get("valor"))
         ex_ante, detalhe = None, AUSENTE
         if self.ok(term.SRC_FOCUS) and selic is not None:
             extra = term.focus_extra(self.raiz)
             if extra["ipca_12m_ahead"] is not None:
                 ex_ante = self.m["paineis"].real_rate_fisher(
                     selic, extra["ipca_12m_ahead"])
-                detalhe = (f"Selic {term.fmt_br(selic, 2, '%')} × Focus IPCA "
-                           f"12m à frente {term.fmt_br(extra['ipca_12m_ahead'], 2, '%')} "
-                           f"(boletim {extra['date']:%d/%m/%Y}; expectativa, "
-                           "não observado)")
+                detalhe = (
+                    f"Juro real esperado de {term.fmt_br(ex_ante, 2, '% a.a.')}: "
+                    f"Selic {term.fmt_br(selic, 2, '%')} descontada a inflação "
+                    f"que o Focus espera para os próximos 12 meses "
+                    f"({term.fmt_br(extra['ipca_12m_ahead'], 2, '%')}, boletim "
+                    f"{extra['date']:%d/%m/%Y}) — expectativa, não dado observado")
         if ex_ante is None:
             self.ausente("juro_real_ex_ante",
                          "Selic ou Focus fora da leitura aprovada")
-        sem_insumo = selic is None and _num(
-            (data.get("ipca") or {}).get("acum_12m")) is None
+            detalhe = ("sem juro real esperado nesta edição: Selic ou Focus "
+                       "fora da leitura aprovada")
+        sem_insumo = selic is None and ipca12 is None
+
+        # Título simples: o regime interno traduzido para o cliente.
+        titulos = {
+            "DEFENSIVO COM CARREGO":
+                "Juro alto pagando bem quem fica na renda fixa; "
+                "cautela com prazo longo",
+            "CARREGO DOMINANTE":
+                "O juro alto continua mandando no retorno",
+            "CONSTRUTIVO SELETIVO":
+                "A atividade ajuda, mas seleção continua importando",
+            "CENÁRIO EQUILIBRADO":
+                "Proteção e risco em equilíbrio; os próximos dados decidem",
+        }
+        titulo_simples = ("Sem dados aprovados para resumir o cenário"
+                          if sem_insumo else
+                          titulos.get(lens["regime"], _sem_jargao(lens["title"])))
+
+        # Resumo comercial (2–3 frases), só com número aprovado.
+        if sem_insumo:
+            resumo = ("Sem insumos aprovados nesta edição para resumir o "
+                      "cenário; as seções abaixo declaram o que falta.")
+            leitura = "Sem insumos aprovados para resumir o cenário."
+        else:
+            frases = []
+            if selic is not None and ipca12 is not None:
+                relacao = ("acima do teto da meta (4,50%)" if ipca12 > 4.5
+                           else "dentro da faixa da meta (teto de 4,50%)")
+                frases.append(
+                    f"A Selic está em {term.fmt_br(selic, 2, '%')} ao ano e a "
+                    f"inflação de 12 meses, em {term.fmt_br(ipca12, 2, '%')}, "
+                    f"{relacao}.")
+                frases.append(
+                    "Na prática, a renda fixa pós-fixada segue pagando um "
+                    "juro bem acima da inflação, enquanto título longo "
+                    "continua sensível a qualquer piora fiscal ou de inflação.")
+            elif selic is not None:
+                frases.append(
+                    f"A Selic está em {term.fmt_br(selic, 2, '%')} ao ano; "
+                    "sem inflação aprovada nesta edição, não fecho a conta "
+                    "do ganho acima da inflação.")
+            if divida_12m is not None and divida_12m > 0:
+                frases.append(
+                    f"O ponto de atenção é a dívida pública, que subiu "
+                    f"{term.fmt_br(divida_12m, 1, ' p.p.')} em 12 meses e "
+                    "mantém o juro longo pressionado.")
+            elif ibc is not None:
+                frases.append(
+                    f"A atividade (IBC-Br) variou "
+                    f"{term.fmt_br(ibc, 2, '%', signed=True)} no mês, sinal "
+                    "antecedente — não é o PIB.")
+            resumo = " ".join(frases[:3])
+            partes = []
+            if selic is not None:
+                partes.append(f"Selic {term.fmt_br(selic, 2, '% a.a.')}")
+            if ipca12 is not None:
+                partes.append(f"IPCA 12 meses {term.fmt_br(ipca12, 2, '%')} "
+                              "(teto da meta: 4,50%)")
+            if ibc is not None:
+                partes.append(f"IBC-Br {term.fmt_br(ibc, 2, '%', signed=True)} no mês")
+            if divida_12m is not None:
+                partes.append(f"dívida {term.fmt_br(divida_12m, 1, ' p.p.', signed=True)} em 12 meses")
+            if inad is not None:
+                partes.append(f"inadimplência {term.fmt_br(inad, 1, '%')}")
+            leitura = " · ".join(partes) + "."
+
+        # O que o cenário significa por classe (sem recomendar ativo).
+        textos_classe = {
+            "Pós-fixados":
+                "Rende perto da Selic/CDI: com juro em dois dígitos, é onde "
+                "o retorno aparece sem depender de queda de taxa.",
+            "Prefixados":
+                "Taxa travada na compra: ganha se o juro cair, oscila no "
+                "extrato se a taxa de mercado subir — prazo longo oscila mais.",
+            "Tesouro IPCA+":
+                "Paga inflação mais uma taxa real: protege poder de compra, "
+                "mas o preço oscila antes do vencimento quando a taxa real sobe.",
+            "Crédito privado":
+                "O prêmio pago precisa compensar o risco do emissor; com "
+                "inadimplência alta, seleção importa mais que taxa.",
+            "Bolsa brasileira":
+                "Depende de lucro das empresas e do juro: juro alto por "
+                "mais tempo pesa no valor das ações.",
+            "Fundos imobiliários":
+                "Renda de aluguel compete com a renda fixa: juro alto "
+                "pressiona a cota, renda e contratos sustentam.",
+            "Dólar e exterior":
+                "Diversifica o risco Brasil; o retorno em reais depende do "
+                "ativo lá fora e do câmbio ao mesmo tempo.",
+        }
+        significado_classes = []
+        for item in allocation or []:
+            classe = str(item.get("asset_class") or "")
+            base = textos_classe.get(classe)
+            if base is None:
+                base = _sem_jargao(item.get("rationale") or "")
+            evidencia = _sem_jargao(item.get("evidence") or "").rstrip(".")
+            significado_classes.append({
+                "classe": classe,
+                "leitura": base + (f" ({evidencia}.)" if evidencia else ""),
+            })
+
         return {
-            "regime": AUSENTE if sem_insumo else lens["regime"],
+            "regime": titulo_simples,
+            "titulo_simples": titulo_simples,
+            "resumo": resumo,
+            "significado_classes": significado_classes,
             "risco_prioritario": risks["priority"],
             "juro_real_ex_ante": (term.fmt_br(ex_ante, 2, "% a.a.")
                                   if ex_ante is not None else AUSENTE),
-            "leitura": (lens["summary"] if not sem_insumo else
-                        "Sem insumos aprovados para resumir o regime."),
-            "titulo": lens["title"],
+            "leitura": leitura,
+            "titulo": titulo_simples,
             "risco_elevados": risks["elevated_count"],
             "juro_real_detalhe": detalhe,
             "regua_juro_real": [
@@ -305,8 +656,9 @@ class Exportador:
                     self.raiz, self.approved, data)],
             "riscos": [{
                 "titulo": r["title"], "nivel": r["level"],
-                "evidencia": " · ".join(r["evidence"]),
-                "gatilho": r["trigger"], "alivio": r["relief"],
+                "evidencia": _sem_jargao(" · ".join(r["evidence"])),
+                "gatilho": _sem_jargao(r["trigger"]),
+                "alivio": _sem_jargao(r["relief"]),
             } for r in risks["risks"]],
         }
 
@@ -316,6 +668,8 @@ class Exportador:
         out = []
         for row in rows:
             delta_raw = row.get("raw_delta_pct")
+            semana = row.get("week_text") or (
+                "semana indisponível na base aprovada")
             out.append({
                 "rotulo": row["label"],
                 "valor": row["value"],
@@ -327,8 +681,34 @@ class Exportador:
                 "direcao": (_direcao(delta_raw) if delta_raw is not None
                             else "ausente" if row["value"] == AUSENTE
                             else "estável"),
+                "semana": semana,
+                "leitura": self._leitura_mudou(row, semana),
             })
         return out
+
+    @staticmethod
+    def _leitura_mudou(row, semana: str) -> str:
+        """Uma frase do que o movimento significa, sem juízo de posição."""
+        rotulo = row["label"]
+        if row["value"] == AUSENTE:
+            return ("Sem leitura nesta edição: base fora da leitura "
+                    "aprovada, número não exibido.")
+        if rotulo == "Ibovespa":
+            return (f"Bolsa em {row['value']} pontos ({row['change']}; "
+                    f"{semana}): é o nível agregado das ações, sem dividendos.")
+        if rotulo.startswith("Dólar"):
+            return (f"Dólar oficial em {row['value']} ({row['change']}; "
+                    f"{semana}): câmbio menor barateia importados e reduz o "
+                    "valor em reais de ativos no exterior, e vice-versa.")
+        if rotulo.startswith("Prefixada"):
+            return (f"Taxa prefixada em {row['value']} ({row['change']}; "
+                    f"{semana}): taxa de mercado menor significa preço maior "
+                    "para quem já tem o título, e o contrário quando ela sobe.")
+        if rotulo.startswith("IPCA+"):
+            return (f"Taxa real do IPCA+ em {row['value']} ({row['change']}; "
+                    f"{semana}): é o ganho acima da inflação embutido no "
+                    "preço de mercado desse prazo.")
+        return f"{rotulo} em {row['value']} ({row['change']}; {semana})."
 
     def _focus_value(self, indicador: str, ano: int):
         term = self.m["term"]
@@ -368,6 +748,7 @@ class Exportador:
                 "evento": evento,
                 "regiao": regiao,
                 "impacto": str(row.get("impacto") or ""),
+                "porque": agenda_porque(evento, regiao),
                 "anterior": anterior,
                 "expectativa": expectativa,
                 "fonte": str(row.get("fonte") or ""),
@@ -434,6 +815,26 @@ class Exportador:
                 f"{pontual['measure']}: {term.fmt_br(pontual['current'], 2, '%')} → "
                 f"{term.fmt_br(pontual['expected'], 2, '%')} esperado "
                 f"({pontual['expectation_label']})")
+        # Focus é a própria divulgação de expectativas: o comparável é o
+        # boletim anterior, rotulado como tal — não consenso da reunião.
+        if is_br and "focus" in texto and anterior == AUSENTE \
+                and self.ok(term.SRC_FOCUS):
+            focus = term.focus_rows(self.raiz)
+            if focus:
+                bits = [f"{r['label'].split(' (')[0]} {focus['current_year']} "
+                        f"{term.fmt_br(r['current'], r['decimals'])}"
+                        for r in focus["rows"]]
+                anterior = (f"Boletim Focus anterior "
+                            f"({focus['date']:%d/%m/%Y}): "
+                            + " · ".join(bits))
+                if expectativa == AUSENTE:
+                    expectativa = ("é a própria divulgação das expectativas; "
+                                   "sem consenso prévio coletado")
+        # Ausência rotulada, nunca vazio disfarçado nem consenso inventado.
+        if anterior == AUSENTE:
+            anterior = "sem dado anterior comparável na base coletada"
+        if expectativa == AUSENTE:
+            expectativa = "sem consenso coletado nesta base"
         return anterior, expectativa
 
     def _focus_ipca_mensal(self, data_fim):
@@ -465,7 +866,7 @@ class Exportador:
                 f"{term.fmt_br(item['Mediana'], 2, '%')} "
                 f"(boletim {self.pd.Timestamp(item['Data']):%d/%m/%Y})")
 
-    def overnight(self):
+    def overnight(self, noticias=None):
         term, abertura = self.m["term"], self.m["abertura"]
         if not self.ok(term.SRC_MUNDO):
             self.ausente("overnight", FORA)
@@ -479,6 +880,9 @@ class Exportador:
             "grupo": r["group"], "ativo": r["label"], "valor": r["value"],
             "variacao_pct": r["variation_text"], "referencia": r["ref"],
             "idade_dias": r["age_days"],
+            "semana": r.get("week_text") or
+                      "semana indisponível na base aprovada",
+            "motivo": motivo_overnight(r["label"], noticias or []),
         } for r in rows]
         return out, abertura.overnight_reading(rows)
 
@@ -486,27 +890,48 @@ class Exportador:
     def _tile(self, grupo, nome, fonte, significado, frame=None, *,
               decimais=2, sufixo="%", delta_sufixo=" p.p.", prefixo="",
               delta_modo="pp", ref_fmt="%m/%Y", valor=None, delta=None,
-              referencia=None, delta_decimais=2, delta_texto=None):
+              referencia=None, delta_decimais=2, delta_texto=None,
+              explicacao="", leitura="", contexto="", contexto_frame=None,
+              contexto_kwargs=None, delta_rotulo=None, proxima=None):
         term = self.m["term"]
         base = {"grupo": grupo, "nome": nome, "fonte": fonte,
-                "significado": significado}
+                "significado": significado, "explicacao": explicacao,
+                "proxima": proxima or
+                "sem divulgação prevista na agenda de 30 dias"}
         if fonte is not None and not self.ok(fonte):
             return {**base, "valor": AUSENTE, "delta": FORA,
-                    "referencia": AUSENTE}
+                    "referencia": AUSENTE,
+                    "delta_rotulo": "sem delta: base fora da leitura aprovada",
+                    "contexto": "sem contexto histórico nesta edição: "
+                                "base fora da leitura aprovada",
+                    "leitura": "Sem leitura nesta edição: base fora da "
+                               "leitura aprovada, número não exibido."}
+        anterior_ref = None
         if frame is not None:
             valor, delta_pp, ref = self._ultimo(frame)
             if valor is None:
                 return {**base, "valor": AUSENTE, "delta": "sem dado na base",
-                        "referencia": AUSENTE}
+                        "referencia": AUSENTE,
+                        "delta_rotulo": "sem delta: sem dado na base",
+                        "contexto": "sem série histórica na base aprovada "
+                                    "para contextualizar o nível",
+                        "leitura": "Sem leitura nesta edição: sem dado na base."}
             if delta_modo == "pct" and len(frame) >= 2:
                 anterior = float(frame.iloc[-2]["valor"])
                 delta = (valor / anterior - 1) * 100 if anterior else None
             else:
                 delta = delta_pp
             referencia = ref.strftime(ref_fmt)
+            if len(frame) >= 2:
+                anterior_ref = frame.iloc[-2]["data"].strftime(ref_fmt)
         if valor is None:
             return {**base, "valor": AUSENTE, "delta": FORA,
-                    "referencia": AUSENTE}
+                    "referencia": AUSENTE,
+                    "delta_rotulo": "sem delta: base fora da leitura aprovada",
+                    "contexto": "sem contexto histórico nesta edição: "
+                                "base fora da leitura aprovada",
+                    "leitura": "Sem leitura nesta edição: número não "
+                               "disponível na base aprovada."}
         if delta_texto is not None:
             pass
         elif delta is None:
@@ -516,161 +941,498 @@ class Exportador:
         else:
             delta_texto = (term.fmt_br(delta, delta_decimais, delta_sufixo,
                                        signed=True) + " vs ant.")
+        if delta_rotulo is None:
+            if delta is None:
+                delta_rotulo = "sem delta comparável na base"
+            elif anterior_ref:
+                delta_rotulo = f"vs {anterior_ref}"
+            else:
+                delta_rotulo = "vs leitura anterior"
+        if not contexto:
+            fonte_contexto = contexto_frame if contexto_frame is not None else frame
+            if fonte_contexto is not None:
+                kwargs = {"decimais": decimais, "sufixo": sufixo,
+                          "prefixo": prefixo}
+                kwargs.update(contexto_kwargs or {})
+                contexto = self._contexto(fonte_contexto, **kwargs)
+            else:
+                contexto = ("sem série histórica na base aprovada para "
+                            "contextualizar o nível")
+        if callable(leitura):
+            leitura = leitura(valor, delta)
         return {**base,
                 "valor": prefixo + term.fmt_br(valor, decimais, sufixo),
-                "delta": delta_texto, "referencia": referencia or AUSENTE}
+                "delta": delta_texto, "referencia": referencia or AUSENTE,
+                "delta_rotulo": delta_rotulo, "contexto": contexto,
+                "leitura": leitura or significado}
 
-    def indicadores(self):
-        """Grade fixa de 24 (4 grupos × 6), identidade estável como na home."""
+    def indicadores(self, agenda=None):
+        """Grade fixa de 24 (4 grupos × 6), identidade estável como na home.
+
+        Cada tile carrega delta rotulado (vs quando), próxima divulgação
+        da agenda de 30 dias (ou ausência declarada), contexto histórico
+        (percentil/faixa da própria série), leitura de 1 frase e
+        explicação do indicador para tooltip.
+        """
         term = self.m["term"]
         paineis = self.m["paineis"]
+        abertura = self.m["abertura"]
         tiles = []
+
+        def proxima(termos, excluir=(), sufixo=""):
+            for evento in agenda or []:
+                if _sem_acento(evento.get("regiao")) not in ("brasil", "br", ""):
+                    continue
+                texto = _sem_acento(evento.get("evento"))
+                if any(t in texto for t in excluir):
+                    continue
+                if any(t in texto for t in termos):
+                    quando = evento["data"]
+                    if evento.get("hora"):
+                        quando += f", {evento['hora']} Brasília"
+                    return f"{evento['evento']} em {quando}{sufixo}"
+            return "sem divulgação prevista na agenda de 30 dias"
+
+        mercado = "preço de mercado, sem divulgação agendada"
+        ipca12_frame = term.ipca_12m_series(self.raiz)
+        ipca12_valor, _, _ = self._ultimo(ipca12_frame)
+
         g = "Preços e juros"
+        anterior12 = (f"vs 12 meses até {_mes_ano(ipca12_frame.iloc[-2]['data'])}"
+                      if len(ipca12_frame) >= 2 else None)
         tiles.append(self._tile(
             g, "IPCA 12 meses", term.SRC_IPCA,
             "Inflação oficial acumulada; referência do poder de compra e da meta.",
-            frame=term.ipca_12m_series(self.raiz)))
+            frame=ipca12_frame, delta_rotulo=anterior12,
+            explicacao="Quanto os preços subiram em 12 meses (IBGE). É a "
+                       "inflação que corrói o poder de compra e que a meta "
+                       "do Banco Central tenta manter perto de 3% (teto de 4,50%).",
+            leitura=lambda v, d: (
+                f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, acima do "
+                "teto da meta (4,50%): mantém pressão para juro alto por "
+                "mais tempo." if v > 4.5 else
+                f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, dentro da "
+                "faixa da meta (teto de 4,50%): alivia a pressão sobre os juros."),
+            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "regional"))))
         tiles.append(self._tile(
             g, "IPCA do mês", term.SRC_IPCA,
             "Inflação do mês; composição e núcleos dizem a persistência.",
-            frame=self._serie("data/precos/ipca_mensal_ibge.csv")))
+            frame=self._serie("data/precos/ipca_mensal_ibge.csv"),
+            explicacao="Inflação oficial de um mês (IBGE). Um mês isolado "
+                       "oscila com alimento e energia; a tendência aparece "
+                       "nos núcleos e no acumulado de 12 meses.",
+            leitura=lambda v, d: (
+                f"Preços subiram {term.fmt_br(v, 2, '%')} no mês"
+                + (f", {term.fmt_br(d, 2, ' p.p.', signed=True)} vs o mês "
+                   "anterior" if d is not None else "")
+                + ": entra na conta do IPCA de 12 meses e da correção do IPCA+."),
+            proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "regional"))))
         tiles.append(self._tile(
             g, "IPCA-15 do mês", None,
             "Prévia do IPCA; antecipa a leitura do mês cheio.",
-            frame=self._serie("data/precos/ipca15_mensal_ibge.csv")))
+            frame=self._serie("data/precos/ipca15_mensal_ibge.csv"),
+            explicacao="Prévia da inflação do mês, coletada antes do IPCA "
+                       "cheio (IBGE). Antecipa a direção, não substitui o "
+                       "número final.",
+            leitura=lambda v, d: (
+                f"Prévia de {term.fmt_br(v, 2, '%')} no mês: se o IPCA cheio "
+                "confirmar, é esse ritmo que entra na correção do IPCA+."),
+            proxima=proxima(("ipca-15", "ipca 15"))))
+        selic_frame = self._serie("data/curto_prazo/selic_meta_aa.csv")
+        selic_valor, _, _ = self._ultimo(selic_frame)
+        parada_desde = None
+        if selic_valor is not None and not selic_frame.empty:
+            diferentes = selic_frame[selic_frame["valor"] != selic_valor]
+            if not diferentes.empty:
+                depois = selic_frame[
+                    selic_frame["data"] > diferentes.iloc[-1]["data"]]
+                if not depois.empty:
+                    parada_desde = depois.iloc[0]["data"]
         tiles.append(self._tile(
             g, "Meta Selic", term.SRC_SELIC,
-            "Taxa básica; ponto de partida do custo do dinheiro e do carrego.",
-            frame=self._serie("data/curto_prazo/selic_meta_aa.csv"),
-            sufixo="% a.a.", ref_fmt="%d/%m/%Y"))
+            "Taxa básica de juros; referência do rendimento do pós-fixado.",
+            frame=selic_frame, sufixo="% a.a.", ref_fmt="%d/%m/%Y",
+            explicacao="Taxa básica definida pelo Copom (Banco Central). "
+                       "É a referência do rendimento do pós-fixado (CDI "
+                       "anda colado nela) e do custo do dinheiro na economia.",
+            leitura=lambda v, d: (
+                f"Selic em {term.fmt_br(v, 2, '%')} ao ano"
+                + (f", sem mudança desde {parada_desde:%d/%m/%Y}"
+                   if parada_desde is not None else "")
+                + ": é o rendimento de referência de quem está no pós-fixado."),
+            proxima=proxima(("copom", "selic"), excluir=("focus",))))
         acumulado = (paineis.cdi_accumulated_12m(
             self._serie("data/curto_prazo/cdi_diario.csv"))
             if self.ok(term.SRC_CDI) else None)
+        cdi_frame = self._serie("data/curto_prazo/cdi_diario.csv")
+        cdi12_frame = self.pd.DataFrame(columns=["data", "valor"])
+        if len(cdi_frame) >= 200:
+            # Mesma janela de calendário do acumulado exibido (12 meses),
+            # via produto acumulado: valor[i] = cum[i]/cum[corte] - 1.
+            datas = list(cdi_frame["data"])
+            cum = (1 + cdi_frame["valor"] / 100).cumprod().tolist()
+            linhas_cdi = []
+            for i, data_i in enumerate(datas):
+                corte = data_i - self.pd.DateOffset(months=12)
+                j = cdi_frame["data"].searchsorted(corte, side="right") - 1
+                if j >= 0 and datas[j + 1] <= corte + self.pd.Timedelta(days=10):
+                    linhas_cdi.append({
+                        "data": data_i,
+                        "valor": (cum[i] / cum[j] - 1) * 100})
+            if linhas_cdi:
+                cdi12_frame = self.pd.DataFrame(linhas_cdi)
+
+        def leitura_cdi(v, d):
+            texto = (f"Quem ficou no pós-fixado rendeu {term.fmt_br(v, 2, '%')} "
+                     "em 12 meses")
+            if ipca12_valor is not None:
+                real = paineis.real_rate_fisher(v, ipca12_valor)
+                texto += (f", ou {term.fmt_br(real, 2, '%')} acima da "
+                          f"inflação de 12 meses ({term.fmt_br(ipca12_valor, 2, '%')})")
+            return texto + "."
         tiles.append(self._tile(
             g, "CDI 12 meses", term.SRC_CDI,
             "Referência da renda fixa pós-fixada nos últimos 12 meses.",
             valor=acumulado["valor"] if acumulado else None,
             referencia=(acumulado["referencia"].strftime("%d/%m/%Y")
                         if acumulado else None),
-            delta_texto="acumulado 12m"))
+            delta_texto="acumulado 12m",
+            delta_rotulo=(f"acumulado de 12 meses até "
+                          f"{acumulado['referencia']:%d/%m/%Y}"
+                          if acumulado else None),
+            contexto_frame=cdi12_frame,
+            explicacao="Quanto rendeu, em 12 meses, a taxa que remunera a "
+                       "maior parte da renda fixa pós-fixada (CDB, LCI/LCA "
+                       "e fundos DI acompanham o CDI).",
+            leitura=leitura_cdi,
+            proxima=proxima(("copom",), excluir=("focus",),
+                            sufixo=" (decisão da Selic, que guia o CDI)")))
         curve = term.curve_data(self.raiz) if self.ok(term.SRC_CURVAS) else None
         v5 = next((v for v in (curve or {}).get("vertices", [])
                    if v["years"] == 5), None)
+        pref5 = self._serie_curva(5, "TAXA_PREF")
+        real5 = self._serie_curva(5, "TAXA_IPCA")
+        breakeven_frame = self.pd.DataFrame(columns=["data", "valor"])
+        if not pref5.empty and not real5.empty:
+            juntos = pref5.merge(real5, on="data", suffixes=("_pre", "_real"))
+            juntos["valor"] = [paineis.fisher_breakeven(pre, real, 1260)
+                               for pre, real in zip(juntos["valor_pre"],
+                                                    juntos["valor_real"])]
+            breakeven_frame = juntos[["data", "valor"]].dropna().reset_index(drop=True)
+        be_delta = None
+        be_rotulo = None
+        if len(breakeven_frame) >= 2:
+            be_delta = float(breakeven_frame.iloc[-1]["valor"]
+                             - breakeven_frame.iloc[-2]["valor"]) * 100
+            be_rotulo = (f"vs curva anterior "
+                         f"({breakeven_frame.iloc[-2]['data']:%d/%m/%Y})")
         tiles.append(self._tile(
             g, "Breakeven 5a (Fisher)", term.SRC_CURVAS,
-            "Inflação implícita na curva: IPCA médio que empata pré e IPCA+ em 5a.",
-            valor=v5.get("breakeven") if v5 else None,
-            referencia=curve["date"].strftime("%d/%m/%Y") if curve else None))
+            "Inflação de equilíbrio em 5 anos: o IPCA médio que empata "
+            "prefixado e IPCA+ nesse prazo.",
+            valor=v5.get("breakeven") if v5 else None, delta=be_delta,
+            delta_sufixo=" bp", delta_decimais=0, delta_rotulo=be_rotulo,
+            referencia=curve["date"].strftime("%d/%m/%Y") if curve else None,
+            contexto_frame=breakeven_frame,
+            explicacao="Não é previsão de inflação: é a inflação média de "
+                       "5 anos embutida nos preços, aquela que empata o "
+                       "prefixado com o IPCA+. Inflação acima disso favorece "
+                       "o IPCA+; abaixo, o prefixado.",
+            leitura=lambda v, d: (
+                f"O mercado precifica inflação média de {term.fmt_br(v, 2, '%')} "
+                "ao ano em 5 anos: acima disso o IPCA+ tende a ganhar do "
+                "prefixado, abaixo acontece o contrário."),
+            proxima=mercado))
 
         g = "Mercado"
+        ptax_frame = self._serie("data/curto_prazo/ptax_venda.csv")
+        ptax_semana, _ = abertura.week_text(
+            list(zip(ptax_frame["data"], ptax_frame["valor"]))) \
+            if not ptax_frame.empty else ("semana indisponível na base", None)
         tiles.append(self._tile(
             g, "PTAX venda", term.SRC_PTAX,
             "Câmbio oficial de referência do BCB.",
-            frame=self._serie("data/curto_prazo/ptax_venda.csv"),
-            decimais=4, sufixo="", delta_sufixo="%", delta_modo="pct",
-            ref_fmt="%d/%m/%Y", prefixo="R$ "))
+            frame=ptax_frame, decimais=4, sufixo="", delta_sufixo="%",
+            delta_modo="pct", ref_fmt="%d/%m/%Y", prefixo="R$ ",
+            explicacao="Cotação oficial do dólar apurada pelo Banco Central "
+                       "a cada pregão; referência para contratos e para o "
+                       "valor em reais de ativos no exterior.",
+            leitura=lambda v, d: (
+                f"Dólar oficial em R$ {term.fmt_br(v, 4)} ({ptax_semana}): "
+                "câmbio menor barateia importados e reduz o retorno em "
+                "reais de ativos lá fora, e vice-versa."),
+            proxima=mercado))
+        ibov_frame = self._serie("data/curto_prazo/ibovespa_ipea.csv")
+        ibov_semana, _ = abertura.week_text(
+            list(zip(ibov_frame["data"], ibov_frame["valor"]))) \
+            if not ibov_frame.empty else ("semana indisponível na base", None)
+
+        def leitura_ibov(v, d):
+            texto = f"Ibovespa em {term.fmt_br(v, 0)} pontos ({ibov_semana})"
+            if not ibov_frame.empty:
+                janela = ibov_frame[
+                    ibov_frame["data"] > ibov_frame.iloc[-1]["data"]
+                    - self.pd.DateOffset(years=5)]
+                if not janela.empty:
+                    maxima = janela.loc[janela["valor"].idxmax()]
+                    distancia = (v / float(maxima["valor"]) - 1) * 100
+                    texto += (f", {term.fmt_br(abs(distancia), 1, '%')} "
+                              f"{'abaixo' if distancia < 0 else 'acima'} da "
+                              f"máxima de 5 anos ({term.fmt_br(float(maxima['valor']), 0)} "
+                              f"em {maxima['data']:%d/%m/%Y})")
+            return texto + "."
         tiles.append(self._tile(
             g, "Ibovespa", term.SRC_IBOV,
             "Termômetro agregado da bolsa brasileira (preço, sem dividendos).",
-            frame=self._serie("data/curto_prazo/ibovespa_ipea.csv"),
-            decimais=0, sufixo="", delta_sufixo="%", delta_modo="pct",
-            ref_fmt="%d/%m/%Y"))
+            frame=ibov_frame, decimais=0, sufixo="", delta_sufixo="%",
+            delta_modo="pct", ref_fmt="%d/%m/%Y",
+            contexto_kwargs={"janela_anos": 5},
+            explicacao="Índice das ações mais negociadas da B3, em pontos. "
+                       "Mede preço, sem contar dividendos; nível sozinho "
+                       "não diz se está caro ou barato.",
+            leitura=leitura_ibov, proxima=mercado))
         anbima, anbima_delta, anbima_ref = (
             term.anbima_10y(self.raiz) if self.ok(term.SRC_CURVAS)
             else (None, None, None))
+        anbima10_frame = self._serie_curva(10, "TAXA_PREF")
+        anbima_semana, _ = abertura.week_text(
+            list(zip(anbima10_frame["data"], anbima10_frame["valor"])),
+            mode="bp", decimals=0, suffix=" bp") \
+            if not anbima10_frame.empty else ("semana indisponível na base", None)
         tiles.append(self._tile(
             g, "ANBIMA 10a", term.SRC_CURVAS,
-            "Juro nominal longo de mercado; prêmio fiscal e de prazo.",
+            "Juro nominal de mercado para 10 anos; embute prêmio fiscal e de prazo.",
             valor=anbima, delta=anbima_delta, delta_sufixo=" bp",
-            delta_decimais=0,
-            referencia=anbima_ref.strftime("%d/%m/%Y") if anbima_ref else None))
+            delta_decimais=0, sufixo="% a.a.",
+            delta_rotulo=("vs pregão anterior da curva"
+                          if anbima_delta is not None else None),
+            referencia=anbima_ref.strftime("%d/%m/%Y") if anbima_ref else None,
+            contexto_frame=anbima10_frame,
+            explicacao="Taxa que o mercado cobra para emprestar ao governo "
+                       "por 10 anos em taxa fixa. Sobe quando a confiança "
+                       "fiscal piora ou a inflação esperada aumenta.",
+            leitura=lambda v, d: (
+                f"Juro longo em {term.fmt_br(v, 2, '%')} ao ano "
+                f"({anbima_semana}): é o preço do prazo e do risco fiscal "
+                "embutido nos títulos longos."),
+            proxima=mercado))
         spread = (term.spread_series(self.raiz)
                   if self.ok(term.SRC_DIFERENCIAL) else self.pd.DataFrame())
         if not spread.empty:
             last = spread.iloc[-1]
             delta = (float(last["spread_pb"] - spread.iloc[-2]["spread_pb"])
                      if len(spread) >= 2 else None)
+            spread_frame = self.pd.DataFrame({
+                "data": spread["data"], "valor": spread["spread_pb"]})
+            spread_semana, _ = abertura.week_text(
+                list(zip(spread_frame["data"], spread_frame["valor"])),
+                mode="pp", decimals=0, suffix=" bp")
             tiles.append(self._tile(
                 g, "Diferencial BR–EUA 10a", term.SRC_DIFERENCIAL,
-                "Curvas nominais soberanas de 10a na mesma data; não é EMBI+/CDS.",
+                "Diferença entre o juro de 10 anos do Brasil e o dos EUA "
+                "na mesma data (não é EMBI+/CDS).",
                 valor=float(last["spread_pb"]), delta=delta, decimais=0,
                 sufixo=" bp", delta_sufixo=" bp", delta_decimais=0,
-                referencia=self.pd.Timestamp(last["data"]).strftime("%d/%m/%Y")))
+                delta_rotulo=(f"vs {spread.iloc[-2]['data']:%d/%m/%Y}"
+                              if len(spread) >= 2 else None),
+                referencia=self.pd.Timestamp(last["data"]).strftime("%d/%m/%Y"),
+                contexto_frame=spread_frame,
+                contexto_kwargs={"decimais": 0, "sufixo": " bp"},
+                explicacao="Quantos pontos percentuais o juro longo daqui "
+                           "paga acima do americano (100 bp = 1 p.p.). É o "
+                           "prêmio que o mercado cobra pelo risco Brasil; "
+                           "não é o EMBI+ nem o CDS.",
+                leitura=lambda v, d: (
+                    f"Diferença de {term.fmt_br(v, 0, ' bp')} "
+                    f"({term.fmt_br(v / 100, 2, ' p.p.')}) entre o juro "
+                    f"longo daqui e o dos EUA ({spread_semana})."),
+                proxima=mercado))
         else:
             tiles.append(self._tile(
                 g, "Diferencial BR–EUA 10a", term.SRC_DIFERENCIAL,
-                "Curvas nominais soberanas de 10a na mesma data; não é EMBI+/CDS.",
-                valor=None))
+                "Diferença entre o juro de 10 anos do Brasil e o dos EUA "
+                "na mesma data (não é EMBI+/CDS).",
+                valor=None,
+                explicacao="Quantos pontos percentuais o juro longo daqui "
+                           "paga acima do americano (100 bp = 1 p.p.). É o "
+                           "prêmio que o mercado cobra pelo risco Brasil.",
+                proxima=mercado))
         world = ({r["label"]: r for r in term.global_rows(self.raiz)}
                  if self.ok(term.SRC_MUNDO) else {})
-        for nome, significado in (
-                ("UST 10a", "Juro americano de 10a; custo global de capital."),
-                ("VIX", "Volatilidade implícita do S&P 500; aversão a risco.")):
+        for nome, significado, coluna, explicacao, leitura_fn in (
+                ("UST 10a", "Juro americano de 10 anos; custo global do dinheiro.",
+                 "ust_10y",
+                 "Taxa do título de 10 anos do governo americano. Quando "
+                 "sobe, o dinheiro fica mais caro no mundo e sobra menos "
+                 "fluxo para emergentes como o Brasil.",
+                 lambda v, semana: (
+                     f"Juro americano de 10 anos em {term.fmt_br(v, 2, '%')} "
+                     f"({semana}): custo global do dinheiro que compete com "
+                     "o Brasil pelo fluxo.")),
+                ("VIX", "Medo precificado nas opções do S&P 500; aversão a risco.",
+                 "vix_nivel",
+                 "Índice do medo: mede a oscilação esperada da bolsa "
+                 "americana embutida nas opções. Abaixo de 20 é o patamar "
+                 "que o painel trata como atenção; 25 ou mais, elevado.",
+                 lambda v, semana: (
+                     f"VIX em {term.fmt_br(v, 1)} ({semana}): "
+                     + ("acima de 25, patamar elevado de medo precificado."
+                        if v >= 25 else
+                        "entre 20 e 25, patamar de atenção do painel."
+                        if v >= 20 else
+                        "abaixo de 20, patamar de atenção do painel — medo "
+                        "precificado baixo/moderado, não ausência de risco.")))):
             row = world.get(nome)
-            tiles.append({
-                "grupo": g, "nome": nome, "fonte": term.SRC_MUNDO,
-                "significado": significado,
-                "valor": row["value"] if row else AUSENTE,
-                "delta": (f"{row['variation_text']} vs ant." if row else FORA),
-                "referencia": row["ref"] if row else AUSENTE})
+            serie = self._serie_mundo(coluna)
+            valor_mundo, _, _ = self._ultimo(serie)
+            semana_mundo, _ = abertura.week_text(
+                list(zip(serie["data"], serie["valor"])),
+                mode="pp" if nome == "UST 10a" else "pct",
+                suffix=" p.p." if nome == "UST 10a" else "%") \
+                if not serie.empty else ("semana indisponível na base", None)
+            if row and valor_mundo is not None:
+                tiles.append({
+                    "grupo": g, "nome": nome, "fonte": term.SRC_MUNDO,
+                    "significado": significado, "explicacao": explicacao,
+                    "valor": row["value"],
+                    "delta": f"{row['variation_text']} vs ant.",
+                    "referencia": row["ref"],
+                    "delta_rotulo": "vs observação anterior na base",
+                    "contexto": self._contexto(
+                        serie, decimais=2 if nome == "UST 10a" else 1,
+                        sufixo="%" if nome == "UST 10a" else ""),
+                    "leitura": leitura_fn(valor_mundo, semana_mundo),
+                    "proxima": mercado})
+            else:
+                tiles.append(self._tile(
+                    g, nome, term.SRC_MUNDO, significado, valor=None,
+                    explicacao=explicacao, proxima=mercado))
 
         g = "Atividade e trabalho"
         tiles.append(self._tile(
             g, "IBC-Br mensal", term.SRC_IBC,
             "Sinal antecedente da atividade (não é o PIB).",
-            frame=term.ibc_monthly_series(self.raiz)))
-        pib_frame = self.pd.DataFrame()
+            frame=term.ibc_monthly_series(self.raiz),
+            contexto_kwargs={"janela_anos": 10},
+            explicacao="Índice mensal de atividade do Banco Central, "
+                       "antecede o PIB trimestral. Um mês isolado oscila; "
+                       "o trimestre diz a tendência.",
+            leitura=lambda v, d: (
+                f"Atividade variou {term.fmt_br(v, 2, '%', signed=True)} no "
+                "mês: sinal antecedente para lucro das empresas e para a "
+                "pressa do Banco Central."),
+            proxima=proxima(("ibc",))))
+        pib_frame = self.pd.DataFrame(columns=["data", "valor"])
         pib = term.read_csv(self.raiz, "data/atividade/pib_trimestral.csv")
         if not pib.empty and "pib_qoq" in pib.columns:
             pib_frame = self.pd.DataFrame({
                 "data": self.pd.to_datetime(pib["data"], errors="coerce"),
                 "valor": self.pd.to_numeric(pib["pib_qoq"], errors="coerce"),
-            }).dropna()
+            }).dropna().reset_index(drop=True)
         tiles.append(self._tile(
             g, "PIB t/t", "PIB trimestral",
             "Produção da economia no trimestre, com ajuste sazonal.",
-            frame=pib_frame, decimais=1, sufixo="% t/t"))
-        for nome, fonte, caminho, significado in (
+            frame=pib_frame, decimais=1, sufixo="% t/t",
+            explicacao="Crescimento da economia de um trimestre para o "
+                       "outro (IBGE), já descontado o efeito da época do ano.",
+            leitura=lambda v, d: (
+                f"Economia variou {term.fmt_br(v, 1, '%', signed=True)} no "
+                "trimestre: ritmo que sustenta (ou não) lucro, emprego e "
+                "arrecadação."),
+            proxima=proxima(("pib",))))
+        for nome, fonte, caminho, significado, explicacao, termos in (
                 ("Indústria PIM m/m", "Indústria", "data/atividade/pim_pf.csv",
-                 "Produção industrial; sensível ao ciclo e ao crédito."),
+                 "Produção industrial; sensível ao ciclo e ao crédito.",
+                 "Produção da indústria no mês (IBGE). É o setor que mais "
+                 "oscila com juro e crédito.",
+                 ("industria", "producao industrial", "pim")),
                 ("Serviços PMS m/m", "Serviços", "data/atividade/pms.csv",
-                 "Setor de maior peso do PIB; ligado a renda e emprego."),
+                 "Setor de maior peso do PIB; ligado a renda e emprego.",
+                 "Volume de serviços no mês (IBGE), maior pedaço do PIB e "
+                 "o mais ligado a renda, emprego e inflação de serviços.",
+                 ("servicos", "pms")),
                 ("Varejo PMC m/m", "Varejo", "data/atividade/pmc.csv",
-                 "Força do consumo das famílias.")):
+                 "Força do consumo das famílias.",
+                 "Vendas do varejo no mês (IBGE): termômetro do consumo "
+                 "das famílias.",
+                 ("varejo", "comercio", "pmc"))):
             frame = term.read_csv(self.raiz, caminho)
-            serie = self.pd.DataFrame()
+            serie = self.pd.DataFrame(columns=["data", "valor"])
             if not frame.empty and "var_mom" in frame.columns:
                 serie = self.pd.DataFrame({
                     "data": self.pd.to_datetime(frame["data"], errors="coerce"),
                     "valor": self.pd.to_numeric(frame["var_mom"], errors="coerce"),
-                }).dropna()
-            tiles.append(self._tile(g, nome, fonte, significado,
-                                    frame=serie, decimais=1))
+                }).dropna().reset_index(drop=True)
+            tiles.append(self._tile(
+                g, nome, fonte, significado, frame=serie, decimais=1,
+                explicacao=explicacao,
+                leitura=lambda v, d, nome=nome: (
+                    f"{nome.split(' ')[0]} variou "
+                    f"{term.fmt_br(v, 1, '%', signed=True)} no mês: um mês "
+                    "isolado não faz tendência, o trimestre confirma."),
+                proxima=proxima(termos)))
         pnad = term.read_csv(self.raiz, "data/mercado_trabalho/pnad_desemprego.csv")
         if self.ok("Desemprego") and not pnad.empty and "valor" in pnad.columns:
             valores = self.pd.to_numeric(pnad["valor"], errors="coerce").dropna()
             delta = (float(valores.iloc[-1] - valores.iloc[-2])
                      if len(valores) >= 2 else None)
+            pnad_frame = self.pd.DataFrame(columns=["data", "valor"])
+            if "periodo_codigo" in pnad.columns:
+                codigos = self.pd.to_numeric(pnad["periodo_codigo"],
+                                             errors="coerce")
+                pnad_frame = self.pd.DataFrame({
+                    "data": self.pd.to_datetime(
+                        codigos.dropna().astype(int).astype(str) + "01",
+                        format="%Y%m%d", errors="coerce"),
+                    "valor": valores.loc[codigos.dropna().index],
+                }).dropna().reset_index(drop=True)
             tiles.append(self._tile(
                 g, "Desemprego PNAD", "Desemprego",
-                "Ociosidade do trabalho; renda e pressão sobre serviços.",
+                "Parcela de quem procura trabalho e não encontra; renda e "
+                "pressão sobre serviços.",
                 valor=float(valores.iloc[-1]), delta=delta, decimais=1,
-                referencia=str(pnad.iloc[-1].get("periodo_label") or AUSENTE)))
+                referencia=str(pnad.iloc[-1].get("periodo_label") or AUSENTE),
+                delta_rotulo="vs trimestre móvel anterior",
+                contexto_frame=pnad_frame,
+                contexto_kwargs={"decimais": 1},
+                explicacao="Taxa de desocupação da PNAD Contínua (IBGE), "
+                           "média de três meses. Desemprego baixo sustenta "
+                           "renda e consumo — e pressiona preço de serviços.",
+                leitura=lambda v, d: (
+                    f"Desemprego em {term.fmt_br(v, 1, '%')}: sustenta renda "
+                    "e consumo, e mantém pressão sobre a inflação de serviços."),
+                proxima=proxima(("desemprego", "pnad"))))
         else:
             tiles.append(self._tile(
                 g, "Desemprego PNAD", "Desemprego",
-                "Ociosidade do trabalho; renda e pressão sobre serviços.",
-                valor=None))
+                "Parcela de quem procura trabalho e não encontra; renda e "
+                "pressão sobre serviços.",
+                valor=None,
+                explicacao="Taxa de desocupação da PNAD Contínua (IBGE), "
+                           "média de três meses.",
+                proxima=proxima(("desemprego", "pnad"))))
 
         g = "Fiscal, crédito e externo"
+        divida_frame = self._serie("data/fiscal/divida_bruta_pct_pib.csv")
+        divida_12m = (float(divida_frame.iloc[-1]["valor"]
+                            - divida_frame.iloc[-13]["valor"])
+                      if len(divida_frame) >= 13 else None)
         tiles.append(self._tile(
             g, "Dívida bruta", None,
             "Dívida bruta do governo geral; trajetória pressiona o juro longo.",
-            frame=self._serie("data/fiscal/divida_bruta_pct_pib.csv"),
-            decimais=1, sufixo="% do PIB"))
+            frame=divida_frame, decimais=1, sufixo="% do PIB",
+            explicacao="Tudo que o governo geral deve, em % do PIB (Banco "
+                       "Central). O nível importa menos que a trajetória: "
+                       "subindo rápido, o mercado cobra juro maior.",
+            leitura=lambda v, d: (
+                f"Dívida em {term.fmt_br(v, 1, '%')} do PIB"
+                + (f", {term.fmt_br(divida_12m, 1, ' p.p.', signed=True)} em "
+                   "12 meses" if divida_12m is not None else "")
+                + ": trajetória que mantém o juro longo pressionado."),
+            proxima=proxima(("divida", "fiscal"))))
         primario = term.read_csv(
             self.raiz, "data/fiscal/resultado_primario_gc_bi.csv")
-        frame = self.pd.DataFrame()
+        frame = self.pd.DataFrame(columns=["data", "valor"])
         if not primario.empty and "valor_bi" in primario.columns:
             primario = primario.copy()
             primario["data"] = self.pd.to_datetime(primario["data"], errors="coerce")
@@ -684,45 +1446,124 @@ class Exportador:
             g, "Primário 12m gov. central", None,
             "Resultado primário acumulado; esforço fiscal antes dos juros.",
             frame=frame, decimais=1, sufixo=" bi", delta_sufixo=" bi",
-            prefixo="R$ ", delta_decimais=1))
+            prefixo="R$ ", delta_decimais=1,
+            contexto_kwargs={"decimais": 1, "sufixo": " bi", "prefixo": "R$ ",
+                             "janela_anos": 10},
+            explicacao="Receitas menos despesas do governo central em 12 "
+                       "meses, antes de pagar juros. Negativo é déficit "
+                       "primário: nem antes dos juros a conta fecha.",
+            leitura=lambda v, d: (
+                f"{'Déficit' if v < 0 else 'Superávit'} primário de "
+                f"R$ {term.fmt_br(abs(v), 1, ' bi')} em 12 meses: é o esforço "
+                "fiscal antes da conta de juros."),
+            proxima=proxima(("primario", "fiscal"))))
         balanca = term.read_csv(
             self.raiz, "data/setor_externo/balanca_comercial_mensal_usd.csv")
-        frame = self.pd.DataFrame()
+        frame = self.pd.DataFrame(columns=["data", "valor"])
         if not balanca.empty and "saldo_usd_milhoes" in balanca.columns:
             frame = self.pd.DataFrame({
                 "data": self.pd.to_datetime(balanca["data"], errors="coerce"),
                 "valor": self.pd.to_numeric(
                     balanca["saldo_usd_milhoes"], errors="coerce") / 1000,
-            }).dropna()
+            }).dropna().reset_index(drop=True)
         tiles.append(self._tile(
             g, "Balança comercial mês", None,
             "Exportações menos importações no mês.",
             frame=frame, decimais=1, sufixo=" bi", delta_sufixo=" bi",
-            prefixo="US$ ", delta_decimais=1))
-        for nome, arquivo, sufixo, significado in (
+            prefixo="US$ ", delta_decimais=1,
+            contexto_kwargs={"decimais": 1, "sufixo": " bi", "prefixo": "US$ ",
+                             "janela_anos": 10},
+            explicacao="Exportações menos importações de bens no mês. "
+                       "Superávit traz dólar ao país e tende a segurar o câmbio.",
+            leitura=lambda v, d: (
+                f"{'Superávit' if v >= 0 else 'Déficit'} comercial de "
+                f"US$ {term.fmt_br(abs(v), 1, ' bi')} no mês: fluxo de dólar "
+                "que ajuda (ou pressiona) o câmbio."),
+            proxima=proxima(("balanca", "comercio exterior"))))
+        for nome, arquivo, sufixo, significado, explicacao, leitura_fn in (
                 ("Inadimplência total", "inadimplencia_total.csv", "%",
-                 "Atrasos acima de 90 dias; qualidade do crédito."),
+                 "Atrasos acima de 90 dias; qualidade do crédito.",
+                 "Parcela do crédito com atraso acima de 90 dias (Banco "
+                 "Central). Subindo, aperta consumo e lucro de quem empresta.",
+                 lambda v, d: (
+                     f"Inadimplência em {term.fmt_br(v, 1, '%')}"
+                     + (", acima do patamar de atenção do painel (4,0%)"
+                        if v >= 4 else ", abaixo do patamar de atenção do "
+                        "painel (4,0%)")
+                     + ": qualidade do crédito que bancos e varejo sentem.")),
                 ("Juros às famílias (PF)", "taxa_media_juros_pf.csv", "% a.a.",
-                 "Custo médio do crédito às famílias (série PF, distinta do total)."),
+                 "Custo médio do crédito às famílias (série PF, distinta do total).",
+                 "Taxa média que as famílias pagam no crédito (Banco "
+                 "Central), bem acima da Selic por risco e prazo.",
+                 lambda v, d: (
+                     f"Família pagando {term.fmt_br(v, 1, '%')} ao ano em "
+                     "média no crédito: custo que compete com consumo e "
+                     "com a renda disponível.")),
                 ("Crédito / PIB", "credito_em_relacao_ao_pib.csv", "% do PIB",
-                 "Tamanho do sistema de crédito na economia.")):
+                 "Tamanho do sistema de crédito na economia.",
+                 "Estoque de crédito em relação ao PIB (Banco Central): "
+                 "tamanho do sistema financeiro na economia.",
+                 lambda v, d: (
+                     f"Crédito de {term.fmt_br(v, 1, '%')} do PIB: tamanho "
+                     "do sistema que financia consumo e investimento."))):
             tiles.append(self._tile(
                 g, nome, term.SRC_CREDITO, significado,
                 frame=self._serie(f"data/credito/{arquivo}"),
-                decimais=1, sufixo=sufixo))
+                decimais=1, sufixo=sufixo, explicacao=explicacao,
+                leitura=leitura_fn,
+                proxima=proxima(("credito", "inadimpl"))))
         return tiles
 
     def curva(self):
         term = self.m["term"]
+        explicacao_base = (
+            "A curva mostra a taxa que o mercado cobra para emprestar ao "
+            "governo em cada prazo. Prefixada: taxa fixa travada na compra. "
+            "IPCA+: inflação do período mais uma taxa real. Inflação de "
+            "equilíbrio (breakeven): a inflação média que empata os dois — "
+            "acima dela o IPCA+ tende a ganhar, abaixo o prefixado. Quando "
+            "a curva 'fecha' (taxas caem), o preço de quem já tem o título "
+            "sobe no extrato; quando 'abre' (taxas sobem), o preço cai. "
+            "Quem carrega até o vencimento recebe a taxa contratada: a "
+            "oscilação é do caminho, não do contrato.")
         if not self.ok(term.SRC_CURVAS):
             self.ausente("curva", FORA)
-            return {"data": None, "vertices": []}
+            return {"data": None, "vertices": [],
+                    "explicacao": explicacao_base + " Nesta edição a curva "
+                    "está fora da leitura aprovada, então nenhum vértice é "
+                    "exibido."}
         curve = term.curve_data(self.raiz)
         if not curve:
             self.ausente("curva", "sem curva na base aprovada")
-            return {"data": None, "vertices": []}
+            return {"data": None, "vertices": [],
+                    "explicacao": explicacao_base + " Nesta edição não há "
+                    "curva na base aprovada."}
+        v5 = next((v for v in curve["vertices"] if v["years"] == 5), None)
+        explicacao = explicacao_base
+        if v5:
+            explicacao += (
+                f" Em 5 anos ({curve['date']:%d/%m/%Y}): prefixada "
+                f"{term.fmt_br(v5['rate'], 2, '%')} ao ano"
+                + (f", IPCA+ {term.fmt_br(v5['real'], 2, '%')} acima da "
+                   "inflação" if v5.get("real") is not None else "")
+                + (f" e inflação de equilíbrio de "
+                   f"{term.fmt_br(v5['breakeven'], 2, '%')} ao ano"
+                   if v5.get("breakeven") is not None else "")
+                + ".")
+            if v5.get("delta_bp") is not None:
+                movimento = ("fechou" if v5["delta_bp"] < 0 else
+                             "abriu" if v5["delta_bp"] > 0 else "ficou estável")
+                explicacao += (
+                    f" No vértice de 5 anos a curva {movimento} "
+                    f"{term.fmt_br(abs(v5['delta_bp']), 0, ' bp')} em ~1 mês "
+                    f"({term.fmt_br(v5['delta_bp'] / 100, 2, ' p.p.', signed=True)}): "
+                    + ("preço de quem já tinha o título subiu no extrato."
+                       if v5["delta_bp"] < 0 else
+                       "preço de quem já tinha o título caiu no extrato."
+                       if v5["delta_bp"] > 0 else "sem efeito de preço."))
         return {
             "data": curve["date"].strftime("%d/%m/%Y"),
+            "explicacao": explicacao,
             "vertices": [{
                 "anos": v["years"],
                 # numérico: o front desenha o gráfico com estes valores
@@ -754,11 +1595,15 @@ class Exportador:
         term, abertura = self.m["term"], self.m["abertura"]
         if not self.ok(term.SRC_FOCUS):
             self.ausente("focus", FORA)
-            return {"boletim": None, "linhas": []}
+            return {"boletim": None, "linhas": [],
+                    "leitura": "Sem leitura do Focus nesta edição: base "
+                               "fora da leitura aprovada."}
         focus = term.focus_rows(self.raiz)
         if not focus:
             self.ausente("focus", "sem boletim na base aprovada")
-            return {"boletim": None, "linhas": []}
+            return {"boletim": None, "linhas": [],
+                    "leitura": "Sem leitura do Focus nesta edição: nenhum "
+                               "boletim na base aprovada."}
         linhas = []
         for row in focus["rows"]:
             for ano, mediana, revisao in (
@@ -770,38 +1615,106 @@ class Exportador:
                     "mediana": term.fmt_br(mediana, row["decimals"]),
                     "revisao_4sem": term.fmt_br(revisao, 2, signed=True),
                 })
+        # Leitura simples: o que os economistas revisaram em 4 semanas.
+        revisoes = []
+        for row in focus["rows"]:
+            nome = (row["label"].split(" (")[0]
+                    .replace(" fim de ano", "").replace(" Total", ""))
+            for ano, mediana, revisao in (
+                    (focus["current_year"], row["current"], row["revision"]),
+                    (focus["current_year"] + 1, row["next"],
+                     row["revision_next"])):
+                if revisao is not None and abs(revisao) >= 0.05:
+                    revisoes.append((abs(revisao), nome, ano, mediana, revisao,
+                                     row["decimals"]))
+        revisoes.sort(reverse=True)
+        if revisoes:
+            partes = []
+            for _, nome, ano, mediana, revisao, decimais in revisoes[:3]:
+                direcao = "para cima" if revisao > 0 else "para baixo"
+                unidade = "R$ " if "Câmbio" in nome else ""
+                partes.append(
+                    f"{nome} de {ano} {direcao} "
+                    f"({term.fmt_br(revisao, 2, signed=True)}, para "
+                    f"{unidade}{term.fmt_br(mediana, decimais)})")
+            leitura = ("Nas últimas 4 semanas, os economistas do Focus "
+                       "revisaram " + "; ".join(partes) + ".")
+        else:
+            leitura = ("Nas últimas 4 semanas, sem revisão relevante nas "
+                       "medianas do Focus (variações abaixo de 0,05).")
+        selic_proximo = next(
+            (r for r in focus["rows"] if "Selic" in r["label"]), None)
+        if selic_proximo and selic_proximo["next"] is not None:
+            leitura += (
+                f" A Selic esperada para o fim de {focus['current_year'] + 1} "
+                f"é {term.fmt_br(selic_proximo['next'], 2, '%')}: é "
+                "expectativa de mercado, não decisão do Banco Central.")
+        leitura += f" Boletim de {focus['date']:%d/%m/%Y}."
         return {"boletim": focus["date"].strftime("%d/%m/%Y"),
                 "linhas": linhas,
+                "leitura": leitura,
                 "aberturas": abertura.focus_openings(self.raiz)}
 
-    def conversa(self, data, agenda_rotulo, overnight_leitura):
+    def conversa(self, data, agenda_rotulo, overnight_leitura,
+                 noticias=None, mudou=None):
+        """Conversa pronta: notícia real do dia + semana, por perfil.
+
+        A notícia escolhida é a primeira com canal mapeado para posição
+        (Brasil primeiro, como na lista); sem nenhuma, o gerador declara
+        a ausência e usa o dado da semana. Nada de relação inventada.
+        """
         term, abertura = self.m["term"], self.m["abertura"]
         facts = {"date_label": self.agora.strftime("%d/%m/%Y"),
                  "agenda": agenda_rotulo, "overnight": overnight_leitura}
-        allocation = self.m["investment_lens"].build_allocation_view(data)
-        lens = self.m["investment_lens"].build_investment_lens(data, allocation)
-        if (data.get("selic") or {}).get("valor") is not None:
-            facts["regime"] = f"{lens['regime']} — {lens['title']}"
+        facts["selic"] = (data.get("selic") or {}).get("valor")
+        facts["ipca12"] = (data.get("ipca") or {}).get("acum_12m")
+        semana = []
+        for row in (mudou if mudou is not None else self.mudou()):
+            if row["rotulo"] == "Ibovespa" and row["valor"] != AUSENTE:
+                facts["ibov_nivel"] = _num(
+                    row["valor"].replace(".", "").replace(",", "."))
+                semana.append(f"Ibovespa {row['semana']}")
+            if row["rotulo"].startswith("Dólar") and row["valor"] != AUSENTE:
+                semana.append(f"dólar PTAX {row['semana']}")
+            if row["rotulo"].startswith("Prefixada 5a") \
+                    and row["valor"] != AUSENTE:
+                semana.append(f"taxa prefixada de 5 anos {row['semana']}")
+        # Números estruturados do fechamento (nível/variação com data).
         for row in abertura.brazil_close_rows(self.raiz, self.approved):
             if row["label"] == "Ibovespa" and row["value"] != AUSENTE:
                 facts["ibov"] = (f"Ibovespa {row['value']} "
                                  f"({row['change']}, {row['ref']})")
+                facts["ibov_nivel"] = row.get("raw_value")
+                facts["ibov_var_pct"] = row.get("raw_delta_pct")
+                facts["ibov_ref"] = row["ref"][:5]
             if row["label"].startswith("Dólar") and row["value"] != AUSENTE:
                 facts["ptax"] = f"dólar PTAX {row['value']} ({row['change']})"
-            if row["label"].startswith("Prefixada 5a") and row["value"] != AUSENTE:
-                facts["pre5"] = f"prefixada 5a {row['value']} ({row['change']})"
+                facts["ptax_nivel"] = row.get("raw_value")
+                facts["ptax_var_pct"] = row.get("raw_delta_pct")
+                facts["ptax_ref"] = row["ref"][:5]
+        if self.ok(term.SRC_DIFERENCIAL):
+            spread = term.spread_series(self.raiz)
+            if not spread.empty:
+                last = spread.iloc[-1]
+                facts["diferencial_bp"] = float(last["spread_pb"])
+                facts["diferencial_ref"] = self.pd.Timestamp(
+                    last["data"]).strftime("%d/%m")
         if self.ok(term.SRC_FOCUS):
             focus = term.focus_rows(self.raiz)
             if focus:
-                bits = [f"{r['label']} {focus['current_year']} "
+                bits = [f"{r['label'].split(' (')[0].lower()} "
+                        f"{focus['current_year']} "
                         f"{term.fmt_br(r['current'], r['decimals'])}"
                         for r in focus["rows"]]
                 facts["focus"] = (" · ".join(bits)
                                   + f" (boletim {focus['date']:%d/%m/%Y})")
-        regua = abertura.real_rate_ruler(self.raiz, self.approved, data)
-        if regua:
-            facts["real_rate"] = (f"{regua[0]['label'].split(' (')[0].lower()} "
-                                  f"{regua[0]['value']}")
+        facts["semana"] = semana
+        escolhida = next(
+            (n for n in (noticias or []) if n.get("impacto_posicoes")), None)
+        if escolhida:
+            facts["noticia"] = escolhida
+        else:
+            facts["sem_noticia_relevante"] = True
         textos = abertura.conversation_texts(facts)
         return {
             "conservador": textos["WhatsApp — conservador"],
@@ -825,13 +1738,13 @@ class Exportador:
             valor, delta, ref = self._ultimo(term.ipca_12m_series(self.raiz))
             linhas.append(self._linha(
                 "IPCA 12 meses", term.fmt_br(valor, 2, "%"),
-                term.fmt_br(delta, 2, " p.p.", signed=True) + " vs ant.",
+                term.fmt_br(delta, 2, " p.p.", signed=True) + " vs mês anterior",
                 ref.strftime("%m/%Y"), "IBGE"))
             valor, delta, ref = self._ultimo(
                 self._serie("data/precos/ipca_mensal_ibge.csv"))
             linhas.append(self._linha(
                 "IPCA do mês", term.fmt_br(valor, 2, "%"),
-                term.fmt_br(delta, 2, " p.p.", signed=True) + " vs ant.",
+                term.fmt_br(delta, 2, " p.p.", signed=True) + " vs mês anterior",
                 ref.strftime("%m/%Y"), "IBGE"))
         else:
             linhas.append(self._linha("IPCA", AUSENTE, FORA, AUSENTE, "IBGE"))
@@ -882,7 +1795,7 @@ class Exportador:
                 "data/mercado_trabalho/caged_saldo_brasil.csv"))
             linhas.append(self._linha(
                 "Saldo Caged (mês)", term.fmt_br(valor, 0, " vagas"),
-                term.fmt_br(delta, 0, " vagas", signed=True) + " vs ant.",
+                term.fmt_br(delta, 0, " vagas", signed=True) + " vs mês anterior",
                 ref.strftime("%m/%Y"), "Ministério do Trabalho/Caged"))
         else:
             linhas.append(self._linha("Saldo Caged (mês)", AUSENTE, FORA,
@@ -890,12 +1803,30 @@ class Exportador:
         if self.ok("Confiança FGV"):
             fgv = term.read_csv(
                 self.raiz, "data/sondagens_fgv/sondagens_fgv_consolidado.csv")
-            for _, row in fgv.tail(6).iterrows():
+            # O consolidado é ordenado por (sigla, mes_ref): tail(6)
+            # pegaria os últimos 6 meses de UM índice. O certo é a
+            # leitura mais recente de cada índice (ICE/ICC/ICI/ICS/
+            # ICOM/ICST), nesta ordem de apresentação.
+            ordem = {"ICE": 0, "ICC": 1, "ICI": 2, "ICS": 3,
+                     "ICOM": 4, "ICST": 5}
+            if fgv is not None and not fgv.empty and "sigla" in fgv.columns:
+                fgv = (fgv.sort_values("mes_ref")
+                          .groupby("sigla", as_index=False).tail(1))
+                fgv = fgv.assign(
+                    _ordem=fgv["sigla"].map(ordem).fillna(99)
+                ).sort_values(["_ordem", "sigla"])
+            else:
+                fgv = self.pd.DataFrame()
+            if fgv.empty:
+                linhas.append(self._linha(
+                    "Confiança FGV (6 índices)", AUSENTE,
+                    "sem leitura na base aprovada", AUSENTE, "FGV IBRE"))
+            for _, row in fgv.iterrows():
                 linhas.append(self._linha(
                     f"Confiança FGV — {row.get('nome') or row.get('sigla')}",
                     term.fmt_br(_num(row.get("pontos")), 1, " pts"),
                     term.fmt_br(_num(row.get("delta_pts")), 1, " pts",
-                                signed=True) + " vs ant.",
+                                signed=True) + " vs mês anterior",
                     str(row.get("mes_ref") or AUSENTE), "FGV IBRE"))
         else:
             linhas.append(self._linha("Confiança FGV", AUSENTE, FORA,
@@ -918,7 +1849,7 @@ class Exportador:
             linhas.append(self._linha(
                 nome, term.fmt_br(item.get("valor"), 1, sufixo),
                 (term.fmt_br(item.get("var_mensal_pp"), 2, " p.p.",
-                             signed=True) + " vs ant."
+                             signed=True) + " vs mês anterior"
                  if item.get("var_mensal_pp") is not None else FORA),
                 item.get("referencia") or AUSENTE, "BCB/SGS"))
         secoes.append({"titulo": "Fiscal e crédito", "linhas": linhas})
@@ -940,13 +1871,13 @@ class Exportador:
         if not spread.empty:
             last = spread.iloc[-1]
             linhas.append(self._linha(
-                "Diferencial BR–EUA 10a (não é EMBI+/CDS)",
+                "Diferencial BR–EUA 10a (diferença de juro longo; não é EMBI+/CDS)",
                 term.fmt_br(last["spread_pb"], 0, " bp"), "",
                 self.pd.Timestamp(last["data"]).strftime("%d/%m/%Y"),
                 "ANBIMA × UST 10a"))
         else:
             linhas.append(self._linha(
-                "Diferencial BR–EUA 10a (não é EMBI+/CDS)", AUSENTE, FORA,
+                "Diferencial BR–EUA 10a (diferença de juro longo; não é EMBI+/CDS)", AUSENTE, FORA,
                 AUSENTE, "ANBIMA × UST 10a"))
         secoes.append({"titulo": "Setor externo", "linhas": linhas})
 
@@ -991,8 +1922,9 @@ class Exportador:
             "classe": item["asset_class"],
             "leitura": item["stance"],
             "preco": self._preco_classe(item["asset_class"], precos),
-            "evidencia": item.get("evidence") or item.get("rationale") or AUSENTE,
-            "gatilho": item.get("watch") or AUSENTE,
+            "evidencia": _sem_jargao(item.get("evidence")
+                                     or item.get("rationale") or AUSENTE),
+            "gatilho": _sem_jargao(item.get("watch") or AUSENTE),
         } for item in allocation]
 
         def retorno_12m(frame):
@@ -1030,7 +1962,7 @@ class Exportador:
             retornos.append(("IPCA 12m (inflação, p/ comparar)",
                              ipca_valor, "IBGE"))
         if acumulado and ipca_valor is not None:
-            retornos.append(("CDI real 12m (CDI × IPCA, Fisher)",
+            retornos.append(("CDI acima da inflação em 12m (CDI menos IPCA)",
                              paineis.real_rate_fisher(
                                  acumulado["valor"], ipca_valor),
                              "cálculo próprio"))
@@ -1133,7 +2065,7 @@ class Exportador:
             duration = paineis.tesouro_duration_years(tipo, prazo, taxa)
             linhas.append((kind, bool(amortizante), prazo, {
                 "titulo": tipo,
-                "tipo": {"pos": "ágio s/ Selic", "pre": "prefixada",
+                "tipo": {"pos": "Selic + ágio", "pre": "prefixada",
                          "ipca": "real s/ IPCA",
                          "igpm": "real s/ IGP-M"}.get(kind, "taxa"),
                 "vencimento": self.pd.Timestamp(
@@ -1191,7 +2123,7 @@ class Exportador:
                      "pós-fixado a 100% do CDI ≈ Selic.",
             "cdi_aa": "CDI diário atual anualizado (252 dias úteis).",
             "prefixado_5a": "Curva ANBIMA 5a; taxa travada se carregar, "
-                            "marcação a mercado oscila."
+                            "preço no extrato oscila antes do vencimento (marcação a mercado)."
                             if v5 else FORA,
             "ipca_mais_5a": "Taxa real ANBIMA 5a; compor com o IPCA Focus "
                             "do próximo ano (expectativa)."
@@ -1233,18 +2165,24 @@ class Exportador:
         out = []
         for item in items[:8]:
             resumo = str(item.get("summary") or "").strip()
-            if len(resumo) > 180:
-                resumo = resumo[:177].rstrip() + "…"
-            why = str(item["why_it_matters"] or "")
-            if why.startswith(("Pode mudar a trajetória", "Pode alterar a leitura",
-                               "Afeta renda", "Testa a desinflação",
-                               "Mexe com o custo")):
-                why = ""  # template genérico não é análise
+            if len(resumo) > 280:
+                resumo = resumo[:277].rstrip() + "…"
+            if not resumo:
+                # Só título no feed: declarar, nunca completar a história.
+                resumo = ("A fonte publicou só o título, sem resumo no "
+                          "feed coletado.")
+            impacto = self.m["abertura"].news_impact(
+                item["title"], item.get("summary") or "",
+                item.get("theme") or "", item.get("scope") or "")
             out.append({
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
-                "escopo": str(item["scope"]), "por_que_importa": why,
+                "escopo": str(item["scope"]),
+                "por_que_importa": impacto["relevancia"],
+                "relevancia": impacto["relevancia"],
+                "categoria": impacto["categoria"],
+                "impacto_posicoes": impacto["impacto_posicoes"],
             })
         return out
 
@@ -1254,23 +2192,26 @@ class Exportador:
         data = self.retrato()
         allocation = self.m["investment_lens"].build_allocation_view(data)
         agenda, agenda_rotulo = self.agenda(data)
-        overnight, overnight_leitura = self.overnight()
+        noticias = self.noticias()
+        overnight, overnight_leitura = self.overnight(noticias)
+        mudou = self.mudou()
         term = self.m["term"]
         return {
             "gerado_em": self.agora.isoformat(timespec="seconds"),
             "auditoria": auditoria,
             "veredito": self.veredito(data, allocation),
-            "mudou": self.mudou(),
+            "mudou": mudou,
             "agenda": agenda,
             "overnight": overnight,
             "overnight_leitura": overnight_leitura,
-            "indicadores": self.indicadores(),
+            "indicadores": self.indicadores(agenda),
             "curva": self.curva(),
             "focus": self.focus(),
-            "conversa": self.conversa(data, agenda_rotulo, overnight_leitura),
+            "conversa": self.conversa(data, agenda_rotulo, overnight_leitura,
+                                      noticias, mudou),
             "brasil": self.brasil(data),
             "alocacao": self.alocacao(data, allocation),
-            "noticias": self.noticias(),
+            "noticias": noticias,
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
             } for i in term.ticker_items(self.raiz, self.approved)],
