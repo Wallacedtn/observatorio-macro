@@ -139,8 +139,11 @@ def _fetch_json(url: str, params: dict, timeout: int = 30) -> object:
             "Chrome/120.0.0.0 Safari/537.36"
         ),
         "Accept": "application/json,text/plain,*/*",
-        "Referer": EUROSTAT_RELEASE_CALENDAR_URL,
     }
+    # Referer só para o Eurostat: mandar referer de outro domínio para a
+    # API do IBGE é ruído que um WAF pode recusar sem explicação.
+    if "ec.europa.eu" in str(url):
+        headers["Referer"] = EUROSTAT_RELEASE_CALENDAR_URL
 
     resp = requests.get(url, params=params, timeout=timeout, headers=headers)
     resp.raise_for_status()
@@ -1170,24 +1173,84 @@ def _parse_ibge_calendario_api(payload: object) -> pd.DataFrame:
 
 
 def _fetch_ibge_calendario_api() -> pd.DataFrame:
+    """API oficial com retry e janelas alternativas.
+
+    Em 21/12/2026 a coleta do CI voltou IBGE=0 sem nenhum log (a exceção
+    era engolida) e a agenda publicada ficou sem IPCA-15/PNAD/IPCA,
+    embora a mesma API respondesse 200 fora do CI. Uma tentativa só, sem
+    registrar o erro, transforma falha transitória em ausência silenciosa.
+    """
     hoje = date.today()
-    frames = []
-    pagina = 1
-    while pagina <= 10:
-        payload = _fetch_json(IBGE_CALENDARIO_API_URL, {
-            "de": (hoje - timedelta(days=7)).isoformat(),
-            "ate": (hoje + timedelta(days=400)).isoformat(),
-            "qtd": 100, "page": pagina})
-        frames.append(_parse_ibge_calendario_api(payload))
-        total = payload.get("totalPages") if isinstance(payload, dict) else 1
-        if pagina >= int(total or 1):
-            break
-        pagina += 1
-    frames = [f for f in frames if f is not None and not f.empty]
-    if not frames:
-        return pd.DataFrame()
-    return pd.concat(frames, ignore_index=True).drop_duplicates(
-        subset=["data", "evento"]).reset_index(drop=True)
+    janelas = [(7, 400), (7, 120), (30, 180)]
+    ultimo_erro: Optional[Exception] = None
+    for tentativa, (antes, depois) in enumerate(janelas, start=1):
+        try:
+            frames = []
+            pagina = 1
+            while pagina <= 10:
+                payload = _fetch_json(IBGE_CALENDARIO_API_URL, {
+                    "de": (hoje - timedelta(days=antes)).isoformat(),
+                    "ate": (hoje + timedelta(days=depois)).isoformat(),
+                    "qtd": 1000, "page": pagina})
+                frames.append(_parse_ibge_calendario_api(payload))
+                total = payload.get("totalPages") \
+                    if isinstance(payload, dict) else 1
+                if pagina >= int(total or 1):
+                    break
+                pagina += 1
+            frames = [f for f in frames if f is not None and not f.empty]
+            if frames:
+                return pd.concat(frames, ignore_index=True).drop_duplicates(
+                    subset=["data", "evento"]).reset_index(drop=True)
+            ultimo_erro = RuntimeError(
+                "API IBGE respondeu sem nenhum evento macro conhecido")
+        except Exception as e:  # registra e tenta a próxima janela
+            ultimo_erro = e
+        print(f"⚠️ IBGE API tentativa {tentativa}/{len(janelas)} falhou: "
+              f"{ultimo_erro!r}")
+    raise RuntimeError(f"IBGE API indisponível: {ultimo_erro!r}")
+
+
+# Calendário oficial conhecido, conferido ao vivo na API v3 em 21/12/2026.
+# Último recurso quando API + HTML voltam 0 E a agenda anterior também já
+# estava sem IBGE (a trava de preservação não tem o que preservar).
+# Só entram datas futuras; a lista expira sozinha e nunca substitui a API.
+# (data, alias, mes_referencia, ano_referencia)
+_IBGE_CALENDARIO_CONHECIDO = [
+    ("2026-12-23", "indice-nacional-de-precos-ao-consumidor-amplo-15", 12, 2026),
+    ("2026-12-29",
+     "pesquisa-nacional-por-amostra-de-domicilios-continua-mensal", 11, 2026),
+    ("2027-01-07", "pesquisa-industrial-mensal-producao-fisica-brasil", 11, 2026),
+    ("2027-01-12", "indice-nacional-de-precos-ao-consumidor-amplo", 12, 2026),
+    ("2027-01-13", "pesquisa-mensal-de-servicos", 11, 2026),
+    ("2027-01-15", "pesquisa-mensal-de-comercio", 11, 2026),
+    ("2027-01-29",
+     "pesquisa-nacional-por-amostra-de-domicilios-continua-mensal", 12, 2026),
+    ("2027-02-03", "pesquisa-industrial-mensal-producao-fisica-brasil", 12, 2026),
+    ("2027-02-16", "pesquisa-mensal-de-servicos", 12, 2026),
+    ("2027-02-17", "pesquisa-mensal-de-comercio", 12, 2026),
+    ("2027-02-19",
+     "pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral", 10, 2026),
+    ("2027-03-02", "contas-nacionais-trimestrais", 10, 2026),
+]
+
+
+def _ibge_calendario_conhecido(hoje: Optional[date] = None) -> pd.DataFrame:
+    hoje = hoje or date.today()
+    rows = []
+    for data_iso, alias, mes, ano in _IBGE_CALENDARIO_CONHECIDO:
+        if date.fromisoformat(data_iso) < hoje:
+            continue
+        evento, tipo, importancia = _IBGE_EVENTOS[alias]
+        rows.append({
+            "data": data_iso, "hora_local": "09:00",
+            "timezone": "America/Sao_Paulo", "regiao": "BR",
+            "pais": "Brasil", "evento": evento,
+            "referencia": f"{mes:02d}/{ano}", "tipo": tipo,
+            "importancia": importancia, "fonte": "IBGE",
+            "url": IBGE_CALENDAR_URL,
+        })
+    return pd.DataFrame(rows)
 
 
 def _parse_ecb_mgcgc(html: str) -> pd.DataFrame:
@@ -1277,15 +1340,21 @@ def atualizar_agenda_releases_csv(
     try:
         df_ibge = _fetch_ibge_calendario_api()
         fontes["IBGE_api"] = int(len(df_ibge))
-    except Exception:
+    except Exception as e:
         fontes["IBGE_api"] = 0
+        fontes["IBGE_api_erro"] = repr(e)[:300]
+        print(f"⚠️⚠️ FONTE ESSENCIAL ZEROU: IBGE API = 0 ({e!r})")
     if df_ibge.empty:
         try:
             ibge_html = _fetch_text(IBGE_CALENDAR_URL)
             df_ibge = _parse_ibge_calendar(ibge_html)
             fontes["IBGE_html"] = int(len(df_ibge))
-        except Exception:
+        except Exception as e:
             fontes["IBGE_html"] = 0
+            fontes["IBGE_html_erro"] = repr(e)[:300]
+            print(f"⚠️⚠️ FONTE ESSENCIAL ZEROU: IBGE HTML = 0 ({e!r})")
+    # Fallback conhecido entra depois da preservação (abaixo): se a
+    # coleta inteira zerou, a guarda de agenda anterior tem prioridade.
     if not df_ibge.empty:
         frames.append(df_ibge)
 
@@ -1419,6 +1488,31 @@ def atualizar_agenda_releases_csv(
             if not velhos.empty:
                 df = pd.concat([df, velhos], ignore_index=True)
                 fontes[f"{fonte_essencial}_preservado"] = int(len(velhos))
+                print(f"⚠️⚠️ {fonte_essencial} zerou nesta rodada: "
+                      f"{len(velhos)} eventos futuros preservados da "
+                      "agenda anterior.")
+            else:
+                # Anterior também sem a fonte: preservação não resolve.
+                fontes[f"{fonte_essencial}_ausente"] = 1
+                print(f"⚠️⚠️ FONTE ESSENCIAL AUSENTE: {fonte_essencial} "
+                      "zerou e a agenda anterior também não tinha "
+                      "eventos futuros dela.")
+
+    # IBGE zerou, preservação não tinha o que preservar, mas o resto da
+    # coleta veio: calendário oficial conhecido em vez de agenda sem
+    # IPCA-15/PNAD/IPCA. Coleta inteira vazia não passa por aqui — a
+    # guarda abaixo preserva a agenda anterior.
+    tem_ibge = (not df.empty and "fonte" in df.columns
+                and bool((df["fonte"] == "IBGE").any()))
+    if not df.empty and not tem_ibge:
+        conhecido = _ibge_calendario_conhecido()
+        if not conhecido.empty:
+            df = pd.concat([df, conhecido], ignore_index=True)
+            fontes["IBGE_fallback_conhecido"] = int(len(conhecido))
+            fontes.pop("IBGE_ausente", None)
+            print("⚠️⚠️ IBGE API+HTML zerados: usando calendário "
+                  f"oficial conhecido ({len(conhecido)} eventos "
+                  "futuros). Investigar a coleta, não é o caminho normal.")
 
     # Normalização e ordenação
     if not df.empty:
@@ -1500,9 +1594,16 @@ def atualizar_agenda_releases_csv(
         eventos_proximos_60d=eventos_prox_60d,
         fontes=fontes,
         observacao=(
-            "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
-            if (fontes.get("CN") or 0) > 0
-            else "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB). China falhou ao obter NBS/GACC."
+            ("⚠️ IBGE via calendário conhecido (API+HTML zerados). "
+             if fontes.get("IBGE_fallback_conhecido") else "")
+            + ("⚠️ Fonte essencial ausente: "
+               + ", ".join(f for f in ("IBGE", "BCB")
+                           if fontes.get(f"{f}_ausente")) + ". "
+               if any(fontes.get(f"{f}_ausente")
+                      for f in ("IBGE", "BCB")) else "")
+            + ("Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
+               if (fontes.get("CN") or 0) > 0
+               else "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB). China falhou ao obter NBS/GACC.")
         ),
     )
 

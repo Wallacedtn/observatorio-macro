@@ -608,6 +608,16 @@ def test_spark_janela_por_frequencia():
     assert "em ${t.janelaRotulo}" in app
     assert "spark_revisao" in app
     assert "histórico: ${esc(t.sparkJanela)}" not in app
+    # Wallace 21/12 15:20: dia/semana e delta vs anterior neutros com
+    # seta; uma cor de direção por bloco (gráfico da janela longa).
+    assert "variacoesNeutras(ctx1)" in app
+    assert "colorirVariacoes" not in app
+    assert '<span class="neutro-txt">${seta}' in app
+    # Wallace 21/12 15:37 (opção A): seta não substitui sinal —
+    # dia/semana neutros com +/− e seta, cards, grade e Focus.
+    assert '"▲ +" : "▼ -"' in app  # cards (variacoesNeutras) e Focus
+    assert 'replace(/^[+-]/, "")' not in app  # grade não apaga o sinal
+    assert 'q.acumulado < 0 ? "-"' in app  # sequência Focus com sinal
 
 
 def test_spark_delta_e_semana_janela_exata():

@@ -1501,8 +1501,16 @@ class Exportador:
             self.raiz, "data/expectativas/focus_expectativas_anuais.csv")
         return term._focus_annual_last(frame, indicador, ano)
 
-    def _agenda_curto(self, evento, anterior, expectativa):
-        """Anterior/expectativa em número curto + mesmo mês ano passado."""
+    def _agenda_curto(self, evento, anterior, expectativa, data_evento=None):
+        """Anterior/expectativa em número curto + mesmo mês ano passado.
+
+        Wallace 21/12: número curto não pode apagar o rótulo que diz o
+        que ele é. Focus do IPCA cheio não vira "esperado" do IPCA-15,
+        Focus de fim de ano não vira consenso do Copom, e "ano passado"
+        é o mesmo mês de referência da divulgação que vem (IPCA-15 de
+        23/12 refere dez; IPCA de 12/01 refere dez) — não 12 meses
+        antes da última observação, que é o mês errado.
+        """
         term = self.m["term"]
         texto = _sem_acento(evento)
         def numero(txt):
@@ -1513,6 +1521,13 @@ class Exportador:
             return f"{m.group(1)}%" if m else ""
         anterior_curto = numero(anterior)
         expectativa_curta = numero(expectativa)
+        if expectativa_curta and "focus" in _sem_acento(expectativa):
+            if "ipca-15" in texto or "ipca 15" in texto:
+                expectativa_curta += " · Focus IPCA cheio"
+            elif "copom" in texto or "selic" in texto:
+                expectativa_curta += " · Focus fim de ano"
+            elif "pib" in texto:
+                expectativa_curta += " · Focus PIB no ano"
         if "focus" in texto and anterior and ":" in str(anterior):
             anterior_curto = str(anterior).split(":", 1)[1].strip()[:44]
         ano_passado = ""
@@ -1522,9 +1537,26 @@ class Exportador:
             if chave in texto and not (chave == "ipca" and "ipca-15" in texto):
                 frame = self._serie(caminho)
                 if frame is not None and len(frame) >= 13:
-                    ref = frame.iloc[-13]
-                    ano_passado = (f"{term.fmt_br(float(ref['valor']), 2, '%')} "
-                                   f"em {ref['data']:%m/%y}")
+                    # Mês de referência da divulgação que vem: IPCA-15
+                    # sai no próprio mês de referência; IPCA sai no mês
+                    # seguinte. Sem data do evento, é o mês seguinte à
+                    # última observação.
+                    if data_evento is not None:
+                        ref_mes = self.pd.Timestamp(
+                            data_evento).to_period("M")
+                        if chave == "ipca":
+                            ref_mes -= 1
+                    else:
+                        ref_mes = (self.pd.Timestamp(
+                            frame.iloc[-1]["data"]).to_period("M") + 1)
+                    alvo = ref_mes - 12
+                    datas = self.pd.to_datetime(frame["data"])
+                    casou = frame[datas.dt.to_period("M") == alvo]
+                    if not casou.empty:
+                        ref = casou.iloc[-1]
+                        ano_passado = (
+                            f"{term.fmt_br(float(ref['valor']), 2, '%')} "
+                            f"em {self.pd.Timestamp(ref['data']):%m/%y}")
                     if not anterior_curto:
                         ultimo = frame.iloc[-1]
                         anterior_curto = term.fmt_br(
@@ -1572,7 +1604,8 @@ class Exportador:
                 evento, row.get("data_fim"), data, regiao)
             inicio = self.pd.Timestamp(row["data_inicio"])
             anterior_curto, expectativa_curta, ano_passado = \
-                self._agenda_curto(evento, anterior, expectativa)
+                self._agenda_curto(evento, anterior, expectativa,
+                                   data_evento=inicio)
             out.append({
                 "anterior_curto": anterior_curto,
                 "expectativa_curta": expectativa_curta,

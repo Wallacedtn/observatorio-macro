@@ -66,3 +66,22 @@ def test_ibge_api_calendario_macro_e_horario_brasilia():
     # 12:00 UTC = 09:00 em Brasília, horário oficial de divulgação
     assert set(df["hora_local"]) == {"09:00"}
     assert set(df["fonte"]) == {"IBGE"}
+
+
+def test_ibge_fallback_conhecido_quando_api_e_html_zeram():
+    """Regressão 21/12/2026: coleta sucesso, agenda publicada sem IBGE.
+
+    A exceção da API era engolida (fontes=0, sem log) e a trava de
+    preservação não tinha o que preservar (anterior já sem IBGE).
+    Fallback = calendário oficial conhecido, só datas futuras.
+    """
+    from datetime import date
+    df = agenda_releases._ibge_calendario_conhecido(date(2026, 12, 21))
+    eventos = dict(zip(df["evento"], df["data"]))
+    assert eventos["Brasil: IPCA-15 (IBGE)"] == "2026-12-23"
+    assert eventos["Brasil: IPCA (IBGE)"] == "2027-01-12"
+    assert "2026-12-29" in set(df["data"])  # PNAD
+    assert set(df["hora_local"]) == {"09:00"}
+    # expira sozinho: depois da última data conhecida, nada inventado
+    assert agenda_releases._ibge_calendario_conhecido(
+        date(2027, 3, 3)).empty

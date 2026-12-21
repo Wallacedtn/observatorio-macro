@@ -85,7 +85,8 @@ function seloDe(tile, valor, barra) {
    últimos 30 pregões, mensal últimos 12 meses, trimestral últimos
    8 trimestres. Cor do gráfico = variação dessa janela, e o número
    embaixo do gráfico é essa mesma variação, rotulada. O delta vs
-   anterior continua acima, rotulado, sem brigar. JSON antigo (spark
+   anterior (e dia/semana nos cards) vai neutro com seta ▲▼, pra
+   uma cor de direção por bloco. JSON antigo (spark
    amostrado 90 pregões/24 meses/24 trimestres) é recortado pra mesma
    janela; exportador novo já manda o caminho exato com ponto-base. */
 function caminhoDe(tile) {
@@ -114,7 +115,8 @@ function janelaDeltaDe(tile, caminho, delta) {
   } else { // p.p. (inclui CDI acumulado e "sem mudança")
     valor = b - a; texto = `${fmt(Math.abs(valor))} p.p.`;
   }
-  return {valor, texto, cls: valor > 0 ? "sobe" : "cai",
+  return {valor, texto: (valor > 0 ? "+" : "-") + texto,
+          cls: valor > 0 ? "sobe" : "cai",
           seta: valor > 0 ? "▲" : "▼"};
 }
 function sparkDeltaDe(tile, valor, delta) {
@@ -545,10 +547,14 @@ function ligarMontador(d) {
 }
 
 /* ---------- blocos da home ---------- */
-function colorirVariacoes(texto) {
-  /* Verde subiu, vermelho caiu — só no número, que carrega a janela dele. */
-  return esc(texto).replace(/([+-]\d[\d.,]*%)/g, (m) =>
-    `<span class="${m.startsWith("-") ? "cai" : "sobe"}">${m}</span>`);
+function variacoesNeutras(texto) {
+  /* Decisão Wallace 21/12 15:20: dia/semana (e vs anterior) em cor
+     neutra, seta ▲▼ mostra a direção. A única cor de direção do
+     bloco é a do gráfico da janela longa (30 pregões/12 meses) com
+     o número dela embaixo — número curto colorido brigava com ele. */
+  /* Seta não substitui sinal (Wallace 21/12): ▲ +0,87% · ▼ -0,78%. */
+  return esc(texto).replace(/([+\-−])(\d[\d.,]*\s*(?:%|p\.p\.|bp|bi))/g, (m, sinal, num) =>
+    `<span class="neutro-txt">${sinal === "+" ? "▲ +" : "▼ -"}${num}</span>`);
 }
 function janelaHTML(t) {
   return t && t.janelaDelta
@@ -563,9 +569,9 @@ function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile, janelaGra
   const titulo = tile && EXPLICA[tile.nomeOriginal]
     ? explicaTile({...tile, nome: rot}) : esc(rot);
   return `<div class="card big"><div class="rot">${titulo}</div>
-    <div class="num">${esc(num)}</div><div class="ctx">${colorirVariacoes(ctx1)}</div>
+    <div class="num">${esc(num)}</div><div class="ctx">${variacoesNeutras(ctx1)}</div>
     ${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${janelaGrafico}</div>` : ""}
-    <div class="ctx">${colorirVariacoes(ctx2)}</div>
+    <div class="ctx">${variacoesNeutras(ctx2)}</div>
     ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
 }
 function expectativasAgenda(d) {
@@ -852,7 +858,9 @@ function agendaHTML(d) {
         ? `${fmt(parseNum(e.expectativa))}%` : "");
     const antN = parseNum(ant), espN = parseNum(esp);
     let seta = "";
-    if (antN != null && espN != null && espN !== antN) {
+    /* Focus proxy (IPCA cheio p/ IPCA-15, fim de ano p/ Copom) não é
+       comparável ao anterior do evento: sem seta de direção. */
+    if (antN != null && espN != null && espN !== antN && !/Focus/.test(esp)) {
       const sobe = espN > antN;
       seta = ` <span class="${sobe ? "sobe" : "cai"}">${sobe ? "▲" : "▼"}</span>`;
     }
@@ -904,7 +912,9 @@ function mundoHTML(d) {
     const neg = String(txt).trim().startsWith("-");
     const cls = v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
     const seta = v == null || v === 0 ? "●" : neg ? "▼" : "▲";
-    return `<span class="var-pill ${cls}"><small>${rot}</small> ${seta} ${esc(String(txt).replace(/^[+-]/, ""))}</span>`;
+    /* Seta não substitui sinal, pill do Lá fora idem: ▲ +1,20% · ▼ -0,06%. */
+    const sinal = v == null || v === 0 ? "" : neg ? "-" : "+";
+    return `<span class="var-pill ${cls}"><small>${rot}</small> ${seta} ${sinal}${esc(String(txt).trim().replace(/^[+\-−]/, ""))}</span>`;
   };
   const linhas = sel.map((r) => {
     const semTxt = /na semana/.test(r.semana || "") && !/indisponível/.test(r.semana)
@@ -939,15 +949,18 @@ function gradeHTML(d) {
   for (const t of d.indicadores || []) (grupos[t.grupo] ||= []).push(simples(t));
   if (!Object.keys(grupos).length) return "";
   const deltaHTML = (t) => {
+    /* Uma cor de direção por bloco (Wallace 21/12 15:20): o delta vs
+       anterior vai neutro com seta; a cor é do gráfico da janela
+       longa e do número dela embaixo do gráfico. */
     if (!t.delta) return "";
     const neg = String(t.delta).trim().startsWith("-");
     const pos = String(t.delta).trim().startsWith("+");
-    const cls = neg ? "cai" : pos ? "sobe" : "neutro-txt";
     const seta = neg ? "▼ " : pos ? "▲ " : "";
     const sufixo = pos || neg ? " vs anterior" : "";
-    return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>${sufixo}`;
+    /* Seta não substitui sinal: ▲ +0,19 p.p. · ▼ -0,10 p.p. */
+    return `<span class="neutro-txt">${seta}${esc(String(t.delta).trim())}</span>${sufixo}`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Verde subiu, vermelho caiu — gráfico com caminho real (30 pregões no diário, 12 meses no mensal, 8 trimestres no trimestral); cor e número embaixo do gráfico são a variação dessa janela, último ponto é o número grande. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Gráfico com caminho real (30 pregões no diário, 12 meses no mensal, 8 trimestres no trimestral): verde subiu, vermelho caiu nessa janela, com o número dela embaixo do gráfico e o último ponto igual ao número grande. A variação vs anterior vai neutra, com seta. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
@@ -1096,9 +1109,11 @@ function focusHTML(d) {
   const seqTxt = (l) => {
     const q = l?.sequencia;
     if (!q || !q.semanas) return "";
-    const acum = q.acumulado != null ? `${q.acumulado > 0 ? "+" : ""}${fmt(q.acumulado)} p.p. em ${q.semanas} semanas` : "";
-    if (q.sobe >= 3 && q.sobe > q.cai && q.acumulado > 0) return `<span class="sobe">▲ subiu em ${q.sobe} das últimas ${q.semanas} semanas</span> · ${acum}`;
-    if (q.cai >= 3 && q.cai > q.sobe && q.acumulado < 0) return `<span class="cai">▼ caiu em ${q.cai} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    const acum = q.acumulado != null ? `${q.acumulado > 0 ? "+" : q.acumulado < 0 ? "-" : ""}${fmt(Math.abs(q.acumulado))} p.p. em ${q.semanas} semanas` : "";
+    /* Sequência de 9 semanas neutra com seta: a cor do bloco é a da
+       revisão de 4 semanas e do gráfico, mesma janela. */
+    if (q.sobe >= 3 && q.sobe > q.cai && q.acumulado > 0) return `<span class="neutro-txt">▲ subiu em ${q.sobe} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    if (q.cai >= 3 && q.cai > q.sobe && q.acumulado < 0) return `<span class="neutro-txt">▼ caiu em ${q.cai} das últimas ${q.semanas} semanas</span> · ${acum}`;
     return `sem direção clara em ${q.semanas} semanas · ${acum}`;
   };
   const linhas = nomes.map((nome) => {
@@ -1111,7 +1126,7 @@ function focusHTML(d) {
     }).join("");
     const rev = f.linhas.find((x) => x.indicador === nome && x.ano === anoSeq);
     const rv = parseNum(rev?.revisao_4sem);
-    const revTxt = rv == null || rv === 0 ? "—" : `<span class="${rv > 0 ? "sobe" : "cai"}">${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}</span>`;
+    const revTxt = rv == null || rv === 0 ? "—" : `<span class="${rv > 0 ? "sobe" : "cai"}">${rv > 0 ? "▲ +" : "▼ -"}${fmt(Math.abs(rv))}</span>`;
     // Gráfico = janela da revisão exibida (4 semanas), verde/vermelho.
     // JSON antigo sem spark_revisao: últimos 5 boletins semanais.
     const janelaRev = rev?.spark_revisao?.length >= 2 ? rev.spark_revisao
