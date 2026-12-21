@@ -3,13 +3,13 @@
   "frases": {
     "captacao": {
       "direto": [
-        "Quarta sai a prévia da inflação (IPCA-15) e o mercado espera 0,70% no mês, pelo Focus do IPCA cheio. Se vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraco, a condição boa some da mesa.",
+        "Quarta sai a prévia da inflação (IPCA-15) e o Focus do IPCA cheio de dezembro está em 0,70% (não é consenso da prévia). Se vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraco, a condição boa some da mesa.",
         "Por isso não vale esperar quarta pra decidir: tenho {produto} pra te mostrar hoje e a gente decide antes do dado, com a condição de hoje na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."
       ],
       "consultivo": [
-        "Queria te mostrar uma operação antes de quarta, quando sai a prévia da inflação. O Focus espera 0,70% no mês, no IPCA cheio, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
+        "Queria te mostrar uma operação antes de quarta, quando sai a prévia da inflação. O Focus tem o Focus do IPCA cheio de dezembro em 0,70%, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
         "Se a gente esperar o número, decide junto com todo mundo — e condição boa de {produto} não fica esperando. Decidindo hoje, você usa a condição atual, sem depender do número de quarta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente olhar isso com calma, com os números na mesa."
@@ -37,7 +37,7 @@
         "Me sinaliza o melhor horário pra gente olhar os números juntos."
       ],
       "consultivo": [
-        "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus espera 0,70% no mês no IPCA cheio e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
+        "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus tem o Focus do IPCA cheio de dezembro em 0,70% e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
         "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo hoje, a troca é feita com ela na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente comparar com o que você tem hoje, posição a posição."

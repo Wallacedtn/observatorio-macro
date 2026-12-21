@@ -253,4 +253,19 @@ table td{overflow-wrap:break-word}
   .dados-tab th:nth-child(5),.dados-tab td:nth-child(5){display:none}
 }
 
-.curva-svg{width:100%;height:300px;display:block}
+.curva-svg{width:100%;height:auto;aspect-ratio:520/170;display:block}
+
+/* Rodada 20:37: terminal consistente */
+.txt-cell{text-align:left!important;line-height:1.45}
+.matriz-tab{font-variant-numeric:tabular-nums}
+.var-pill.favorece{background:#123324;color:#7ee2a8;border:1px solid #1f5c3d}
+.nota-celula{color:#a7b4c8;font-size:12.5px;text-align:left!important}
+.t-valor,.big-num,.ticker,.tile .t-delta{font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .matriz-tab tr{display:block;padding:8px 0;border-bottom:1px solid #1a2740}
+  .matriz-tab td{display:block;text-align:left!important;border:0;padding:2px 0}
+  .matriz-tab th{display:none}
+  .brasil-tab .c-nome{width:34%}.brasil-tab .c-valor{width:18%}
+  .brasil-tab .c-leitura{width:48%}.brasil-tab .c-ref{display:none}
+  .brasil-tab td:nth-child(4),.brasil-tab th:nth-child(4){display:none}
+}

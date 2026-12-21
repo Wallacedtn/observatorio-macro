@@ -64,7 +64,13 @@ def approved_sources(report: dict | None) -> set[str]:
 @lru_cache(maxsize=32)
 def _read_csv_cached(path: str, modified_ns: int, size: int, columns: tuple) -> pd.DataFrame:
     del modified_ns, size  # fazem parte da chave de cache
-    return pd.read_csv(path, usecols=list(columns) if columns else None)
+    if columns:
+        # Coluna opcional nova (ex.: baseCalculo) não pode derrubar a
+        # leitura de CSV antigo: lê as que existem.
+        header = pd.read_csv(path, nrows=0).columns
+        use = [c for c in columns if c in header]
+        return pd.read_csv(path, usecols=use or None)
+    return pd.read_csv(path)
 
 
 def read_csv(root: Path, relative: str, columns: tuple = ()) -> pd.DataFrame:
@@ -434,7 +440,7 @@ def _focus_base_oficial(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def focus_rows(root: Path) -> dict | None:
-    """Medianas Focus (expectativa) do ano corrente e do próximo + revisão 4 sem.
+    """Medianas Focus (expectativa) do ano corrente e do próximo + sequência 9 sem.
 
     Mediana da base do boletim (baseCalculo=0, últimos 30 dias) —
     ver _focus_base_oficial. A data é a da coleta (sexta), não a da
@@ -443,7 +449,7 @@ def focus_rows(root: Path) -> dict | None:
     frame = read_csv(
         root,
         "data/expectativas/focus_expectativas_anuais.csv",
-        ("Indicador", "IndicadorDetalhe", "Data", "DataReferencia", "Mediana"),
+        ("Indicador", "IndicadorDetalhe", "Data", "DataReferencia", "Mediana", "baseCalculo"),
     )
     if frame.empty:
         return None

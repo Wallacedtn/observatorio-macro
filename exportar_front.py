@@ -568,9 +568,14 @@ def expectativas_agenda(agenda) -> dict:
         if "ipca-15" in str(a.get("evento", "")).lower() and \
                 a.get("expectativa_curta") and a.get("anterior_curto"):
             def num(s):
+                # "0,70% · Focus IPCA cheio (...)" -> 0.70: o rótulo da
+                # fonte não pode apagar o número da expectativa.
+                import re as _re
+                m = _re.search(r"-?\d[\d.]*,\d+|-?\d+", str(s or ""))
+                if not m:
+                    return None
                 try:
-                    return float(str(s).replace(".", "").replace(",", ".")
-                                 .replace("%", ""))
+                    return float(m.group(0).replace(".", "").replace(",", "."))
                 except ValueError:
                     return None
             out["ipca-15"] = {"valor": num(a["expectativa_curta"]),
@@ -615,8 +620,11 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 porque += (" Número projetado no título: "
                            + m.group(0).strip()
                            + " (fonte: título da notícia).")
-            elif _re.search(r"[\d.,]+\s*%|R\$\s*[\d.,]+", porque or ""):
-                pass  # número+fonte já no porquê (ex.: Focus na base)
+            elif _re.search(r"(?:projetad[oa]|esperad[oa]|focus|consenso)"
+                            r"[^.]{0,60}(?:[\d.,]+\s*%|R\$\s*[\d.,]+)",
+                            porque or "", _re.I):
+                pass  # número PROJETADO+fonte no porquê; número do
+                # cenário base sozinho não autoriza azul.
             elif m:
                 porque += (" Número projetado no título: "
                            + m.group(0).strip()
@@ -1076,6 +1084,20 @@ class Exportador:
     def _serie(self, relativa: str):
         return self.m["term"]._series(self.raiz, relativa)
 
+    def _primario12(self):
+        """Primário 12m: CSV é data,valor_bi (mensal); _serie lê
+        data,valor e nunca traria valor_bi — linha/base sumiam."""
+        term = self.m["term"]
+        prim = term.read_csv(
+            self.raiz, "data/fiscal/resultado_primario_gc_bi.csv")
+        if prim.empty or "valor_bi" not in prim.columns:
+            return prim
+        prim = prim.copy()
+        prim["data"] = self.pd.to_datetime(prim["data"], errors="coerce")
+        prim["acum12"] = self.pd.to_numeric(
+            prim["valor_bi"], errors="coerce").rolling(12).sum()
+        return prim.dropna(subset=["data", "acum12"]).sort_values("data")
+
     def _ultimo(self, frame):
         if frame is None or frame.empty:
             return None, None, None
@@ -1237,9 +1259,14 @@ class Exportador:
                 data["pnad"] = {
                     "nivel": _num(last.get("valor")),
                     "referencia": str(last.get("periodo_label") or AUSENTE),
-                    # período móvel: data aproximada só p/ filtro de recência
-                    "data": self.pd.Timestamp(
-                        int(last["ano"]), 10, 1) if _num(last.get("ano")) else None,
+                    # período móvel: mês final do trimestre (periodo_codigo
+                    # YYYYMM), nunca outubro fixo do ano da observação.
+                    "data": (self.pd.Timestamp(
+                        int(str(last.get("periodo_codigo"))[:4]),
+                        int(str(last.get("periodo_codigo"))[4:6]), 1)
+                        if str(last.get("periodo_codigo") or "").isdigit()
+                        and len(str(last.get("periodo_codigo"))) == 6
+                        else None),
                 }
         # Dívida: sem base própria na auditoria (paridade com o painel);
         # o filtro de recência abaixo ainda pode retirá-la se vencer.
@@ -1271,7 +1298,10 @@ class Exportador:
                 valor, _, ref = term._world_last(world, coluna)
                 if valor is not None:
                     data["world"][coluna] = valor
-                    data["world"][coluna.rsplit("_", 1)[0] + "_data_ref"] = ref
+                    # Chave explícita: ust_10y -> ust_10y_data_ref (o
+                    # rsplit gerava ust_data_ref e o filtro de recência
+                    # nunca enxergava o UST velho).
+                    data["world"][coluna + "_data_ref"] = ref
         # Recência por cadência: valor vencido sai antes de qualquer leitura.
         return self.m["data_freshness"].filter_overview(data, now=self.agora)
 
@@ -1304,13 +1334,16 @@ class Exportador:
         # Fato brasileiro primeiro: dado do Brasil de alto impacto em até
         # 5 dias manda na manchete, mesmo se um dado de fora sair antes
         # (23/12/2026: IPCA-15 no mesmo dia do BEA virou "renda e gastos").
+        def _dias(e):
+            d = e.get("dias")
+            return 99 if d is None else d
         alto_br = [e for e in agenda if "alto" in _sem_acento(e.get("impacto"))
                    and _sem_acento(e.get("regiao")) in ("brasil", "br")
-                   and (e.get("dias") or 99) <= 5]
+                   and _dias(e) <= 5]
         alto = alto_br or [e for e in agenda
                            if "alto" in _sem_acento(e.get("impacto"))
-                           and (e.get("dias") or 99) <= 3]
-        alto.sort(key=lambda e: e.get("dias") or 99)
+                           and _dias(e) <= 3]
+        alto.sort(key=_dias)
         proximo = agenda[0] if agenda else None
         def quando(e):
             return ("hoje" if e.get("dias") == 0 else
@@ -2635,27 +2668,32 @@ class Exportador:
                                "boletim na base aprovada."}
         linhas = []
         for row in focus["rows"]:
-            for ano, mediana, revisao in (
-                    (focus["current_year"], row["current"], row["revision"]),
-                    (focus["current_year"] + 1, row["next"],
-                     row["revision_next"])):
+            for ano, mediana in (
+                    (focus["current_year"], row["current"]),
+                    (focus["current_year"] + 1, row["next"])):
+                seq = (row.get("sequencia") or {}).get(ano) or {}
                 linhas.append({
                     "indicador": row["label"], "ano": ano,
                     "mediana": term.fmt_br(mediana, row["decimals"]),
-                    "revisao_4sem": term.fmt_br(revisao, 2, signed=True),
+                    # Uma janela só (9 semanas): consolidado, bloco Focus
+                    # e leitura dizem o mesmo número. A revisão de 4
+                    # semanas brigava com a sequência e saiu.
+                    "revisao_9sem": term.fmt_br(
+                        seq.get("acumulado"), 2, signed=True),
                     "spark": (row.get("serie") or {}).get(ano, []),
-                    "spark_revisao": (row.get("serie_revisao") or {}).get(ano, []),
-                    "sequencia": (row.get("sequencia") or {}).get(ano),
+                    "sequencia": seq or None,
                 })
-        # Leitura simples: o que os economistas revisaram em 4 semanas.
+        # Leitura simples: revisão acumulada das últimas 9 semanas,
+        # a mesma janela do gráfico e do consolidado.
         revisoes = []
         for row in focus["rows"]:
             nome = (row["label"].split(" (")[0]
                     .replace(" fim de ano", "").replace(" Total", ""))
-            for ano, mediana, revisao in (
-                    (focus["current_year"], row["current"], row["revision"]),
-                    (focus["current_year"] + 1, row["next"],
-                     row["revision_next"])):
+            for ano, mediana in (
+                    (focus["current_year"], row["current"]),
+                    (focus["current_year"] + 1, row["next"])):
+                seq = (row.get("sequencia") or {}).get(ano) or {}
+                revisao = seq.get("acumulado")
                 if revisao is not None and abs(revisao) >= 0.05:
                     revisoes.append((abs(revisao), nome, ano, mediana, revisao,
                                      row["decimals"]))
@@ -2669,10 +2707,10 @@ class Exportador:
                     f"{nome} de {ano} {direcao} "
                     f"({term.fmt_br(revisao, 2, signed=True)}, para "
                     f"{unidade}{term.fmt_br(mediana, decimais)})")
-            leitura = ("Nas últimas 4 semanas, os economistas do Focus "
+            leitura = ("Nas últimas 9 semanas, os economistas do Focus "
                        "revisaram " + "; ".join(partes) + ".")
         else:
-            leitura = ("Nas últimas 4 semanas, sem revisão relevante nas "
+            leitura = ("Nas últimas 9 semanas, sem revisão relevante nas "
                        "medianas do Focus (variações abaixo de 0,05).")
         selic_proximo = next(
             (r for r in focus["rows"] if "Selic" in r["label"]), None)
@@ -2788,15 +2826,15 @@ class Exportador:
                 linhas.append(self._linha(
                     f"Núcleo {r['label']}", r["annual"],
                     f"mês {r['month']} · 3m anualizado {r['mm3_annualized']}",
-                    nucleos["ref"].strftime("%m/%Y"), "BCB/SGS"))
+                    nucleos["ref"].strftime("%m/%Y"), "Banco Central"))
             if nucleos.get("difusao"):
                 linhas.append(self._linha(
-                    "Difusão", nucleos["difusao"], "", "", "BCB/SGS"))
+                    "Difusão", nucleos["difusao"], "", "", "Banco Central"))
         else:
             self.ausente("nucleos", FORA)
             linhas.append(self._linha(
                 "Núcleos e difusão (EX0/EX3/MS/DP/P55)", AUSENTE, FORA,
-                AUSENTE, "BCB/SGS"))
+                AUSENTE, "Banco Central"))
         secoes.append({"titulo": "Preços e inflação subjacente",
                        "linhas": linhas})
 
@@ -2880,7 +2918,7 @@ class Exportador:
         credito = data.get("credito") or {}
         for chave, nome, sufixo in (
                 ("juros_total", "Juros ao tomador (total)", "% a.a."),
-                ("juros_pf", "Juros às famílias (PF)", "% a.a."),
+                ("juros_pf", "Juros às famílias", "% a.a."),
                 ("inadimplencia_total", "Inadimplência total", "%"),
                 ("credito_pib", "Crédito / PIB", "% do PIB")):
             item = credito.get(chave) or {}
@@ -2889,16 +2927,12 @@ class Exportador:
                 (term.fmt_br(item.get("var_mensal_pp"), 2, " p.p.",
                              signed=True) + " vs mês anterior"
                  if item.get("var_mensal_pp") is not None else FORA),
-                item.get("referencia") or AUSENTE, "BCB/SGS"))
+                item.get("referencia") or AUSENTE, "Banco Central"))
         # Primário 12m existe na base: entra na seção fiscal.
         try:
-            prim = self._serie("data/fiscal/resultado_primario_gc_bi.csv")
-            if prim is not None and "valor_bi" in prim.columns:
-                prim = prim.copy()
-                prim["acum12"] = self.pd.to_numeric(
-                    prim["valor_bi"], errors="coerce").rolling(12).sum()
-                prim = prim.dropna(subset=["acum12"])
-                if not prim.empty:
+            prim = self._primario12()
+            if prim is not None and not prim.empty:
+                if True:
                     valor_p = float(prim.iloc[-1]["acum12"])
                     delta_p = (valor_p - float(prim.iloc[-2]["acum12"])
                                if len(prim) >= 2 else None)
@@ -2919,12 +2953,12 @@ class Exportador:
         if externo:
             for r in externo:
                 linhas.append(self._linha(r["label"], r["value"], "",
-                                          r["ref"], "BCB/SGS"))
+                                          r["ref"], "Banco Central"))
         else:
             self.ausente("setor_externo", FORA)
             linhas.append(self._linha(
                 "Transações correntes / IDP / reservas", AUSENTE, FORA,
-                AUSENTE, "BCB/SGS"))
+                AUSENTE, "Banco Central"))
         spread = (term.spread_series(self.raiz)
                   if self.ok(term.SRC_DIFERENCIAL) else self.pd.DataFrame())
         if not spread.empty:
@@ -3284,12 +3318,8 @@ class Exportador:
                 f"IPCA do mês anterior {ipca['mensal']:.2f}% "
                 f"({ipca.get('referencia', '')})").replace(".", ",")
         try:
-            _prim = self._serie("data/fiscal/resultado_primario_gc_bi.csv")
-            _prim = _prim.copy()
-            _prim["acum12"] = self.pd.to_numeric(
-                _prim["valor_bi"], errors="coerce").rolling(12).sum()
-            _prim = _prim.dropna(subset=["acum12"])
-            if not _prim.empty:
+            _prim = self._primario12()
+            if _prim is not None and not _prim.empty:
                 bases["primario"] = (
                     "resultado primário do governo central em 12 meses "
                     f"R$ {float(_prim.iloc[-1]['acum12']):.1f} bi"

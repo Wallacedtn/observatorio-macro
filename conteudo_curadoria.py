@@ -205,7 +205,7 @@ _NON_ECONOMIC_TITLE = (
 )
 
 
-def _content_relevance(title: str, summary: str) -> float:
+def _content_relevance(title: str, summary: str, url: str = "") -> float:
     """Relevância macro/mercado do conteúdo, SEM bônus de fonte/frescor.
 
     É a porta de entrada: bônus de Agência Brasil/frescor só ordena
@@ -228,8 +228,12 @@ def _content_relevance(title: str, summary: str) -> float:
     # Branded content e fato corporativo solto sem canal macro no
     # título (leilão de empresa, resultado de companhia) não é
     # notícia macro, mesmo com "petróleo" no nome da empresa.
+    # URL também denuncia: /branded-content/ e /esportes/futebol/
+    # não viram macro porque o título cita dívida/déficit.
+    if re.search(r"/(branded-content|esportes|futebol)/", str(url or "").lower()):
+        return 0.0
     if re.search(
-        r"branded content|conteudo patrocinado|publicidade|"
+        r"branded[- ]content|conteudo patrocinado|publicidade|"
         r"informe publicitario|publieditorial",
         texto,
     ):
@@ -257,9 +261,10 @@ def _relevance_score(
     date: pd.Timestamp,
     today: pd.Timestamp,
     source: str = "",
+    url: str = "",
 ) -> float:
     # Ordenação entre relevantes: conteúdo + frescor + fonte preferida.
-    score = _content_relevance(title, summary)
+    score = _content_relevance(title, summary, url)
     age = max(0, int((today.normalize() - date.normalize()).days))
     # Frescor manda: últimas 48h valem muito; depois decai rápido.
     score += {0: 6.0, 1: 4.5, 2: 3.0}.get(age, max(0.0, 3.0 - (age - 2) * 0.8))
@@ -331,14 +336,16 @@ def prepare_editorial_news(
     ]
     hoje = pd.Timestamp(today)
     out["score"] = [
-        _relevance_score(t, r, d, hoje, f)
-        for t, r, d, f in zip(out["titulo"], out["resumo"], out["data"], out["fonte"])
+        _relevance_score(t, r, d, hoje, f, u)
+        for t, r, d, f, u in zip(out["titulo"], out["resumo"], out["data"],
+                                 out["fonte"], out["link"])
     ]
     # Porta de entrada é relevância de conteúdo (tema + sinal macro no
     # título/resumo). Bônus de fonte/frescor está no score de ordenação
     # e NÃO conta aqui: Agência Brasil de hoje sem tema econômico fica fora.
     relevancia = [
-        _content_relevance(t, r) for t, r in zip(out["titulo"], out["resumo"])
+        _content_relevance(t, r, u)
+        for t, r, u in zip(out["titulo"], out["resumo"], out["link"])
     ]
     out = out[[valor >= 2.0 for valor in relevancia]].copy()
     if out.empty:

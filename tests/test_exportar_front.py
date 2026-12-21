@@ -91,7 +91,7 @@ def test_schema_obrigatorio(dados):
     assert {"boletim", "linhas", "leitura"} <= set(dados["focus"])
     assert dados["focus"]["leitura"]
     for linha in dados["focus"]["linhas"]:
-        assert {"indicador", "ano", "mediana", "revisao_4sem"} <= set(linha)
+        assert {"indicador", "ano", "mediana", "revisao_9sem"} <= set(linha)
     assert {"conservador", "moderado", "arrojado", "reuniao",
             "pergunta"} <= set(dados["conversa"])
     assert all(dados["conversa"][chave] for chave in
@@ -786,8 +786,8 @@ def test_montador_frase_do_dia_dois_tons():
     assert "FRASES_DIA" in app and "montador_dia" in app
     assert '"direto", "Direto"' in app and '"consultivo", "Consultivo"' in app
     assert "uma operação de renda fixa" in app
-    assert "renda fixa de banco bom" in app
-    assert "um título pré-fixado mais longo" in app
+    assert "um título de renda fixa" in app and "banco bom" not in app
+    assert "um título pré-fixado" in app
     for banida in ("sem compromisso", "sem pressa", "rapidinho"):
         assert banida not in app
     frases = json.loads((ROOT / "data/montador/frases_dia.json")
@@ -810,7 +810,7 @@ def test_montador_frase_do_dia_dois_tons():
     # Argumento curto de vendedor, sem aula pro cliente (21/12 17:57).
     assert "trava a taxa de hoje" in app         # pré
     assert "acompanha a Selic enquanto ela estiver alta" in app  # pós
-    assert "protege da inflação e ainda paga ganho real" in app  # IPCA+
+    assert "protege da inflação e paga ganho real se ficar até o vencimento" in app  # IPCA+
     for aula in ("Sendo pré-fixado", "Sendo pós-fixado", "Sendo IPCA+",
                  "a lógica é", "poder de compra: ele paga"):
         assert aula not in app
@@ -870,7 +870,7 @@ def test_proximos_dias_igual_prototipo_opcao1():
     assert 'replace(/\\s*um ano atrás\\s*$/i, "")' in app
     # Consequência curta igual ao protótipo, cadeia completa.
     assert "boletim anterior:" not in app and "base de comparação:" not in app
-    assert "Subirem segura o corte; caírem, a curva fecha" in app
+    assert "subirem segura o corte; caírem, a curva fecha" in app
     assert "Acima do esperado, segura o corte da Selic; a curva abre" in app
     assert "Consumo forte segura o juro dos EUA alto; canal aqui:" in app
     assert "China forte sustenta <b>minério e exportação</b>" in app
@@ -938,3 +938,40 @@ def test_proativa_2017_gap_selos_agenda_montador():
         "PRIO vence cargas de petróleo em leilão", "") == 0.0
     assert _content_relevance(
         "Branded content: invista com juros altos", "") == 0.0
+
+
+def test_rodada_2037_focus9_manchete_hoje_primario_url():
+    """Rodada 21/12 20:37: Focus uma janela (9 sem.), manchete de
+    hoje (dias=0), primário valor_bi, UST/PNAD, azul só com número
+    projetado, notícia branded/esporte por URL, montador CRI/prazo."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "revisao_4sem" not in app and "(Focus, 4 sem.)" not in app
+    assert "sequencia?.acumulado" in app and "(Focus, 9 sem.)" in app
+    assert "\\b(cri|cra)\\b" in app  # sem FGC em CRI/CRA
+    assert "\x08" not in app
+    assert "prazos.reduce" in app  # prazo composto soma
+    assert 'replaceAll("{produto}", () => prod)' in app
+    assert "America/Sao_Paulo" in app and "(Brasília)" in app
+    assert "branded[- ]content" in app and "esportes|futebol" in app
+    exp = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    assert "revisao_4sem" not in exp and "revisao_9sem" in exp
+    assert "Nas últimas 9 semanas" in exp
+    assert "return 99 if d is None else d" in exp  # dias=0 é hoje
+    assert "_primario12" in exp and "valor_bi" in exp
+    assert 'coluna + "_data_ref"' in exp  # ust_10y_data_ref
+    assert "periodo_codigo" in exp
+    # Expectativa IPCA-15: número extraído mesmo com rótulo da fonte.
+    agenda = [{"evento": "IPCA-15 (IBGE)", "expectativa_curta":
+               "0,70% · Focus IPCA cheio (não é consenso da prévia)",
+               "anterior_curto": "0,22%", "expectativa": "Focus IPCA cheio"}]
+    got = exportar_front.expectativas_agenda(agenda)
+    assert got["ipca-15"]["valor"] == 0.70
+    assert got["ipca-15"]["anterior"] == 0.22
+    # Curadoria: URL denuncia branded/esporte mesmo com dívida no título.
+    from conteudo_curadoria import _content_relevance
+    assert _content_relevance(
+        "Inflação nos EUA antecipa altas de juros", "",
+        "https://x.com/branded-content/itau") == 0.0
+    assert _content_relevance(
+        "Santos tem dívida e déficit recorde", "",
+        "https://x.com/esportes/futebol/santos") == 0.0
