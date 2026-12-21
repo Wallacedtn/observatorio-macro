@@ -358,16 +358,21 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             week, week_delta = week_text(
                 pairs, mode="pp" if var_pp else "pct",
                 suffix=" p.p." if var_pp else "%")
-        # Sparkline: últimas observações por data de referência (sem repetir snapshot)
+        # Sparkline: últimos 24 pregões por data de referência (sem repetir
+        # snapshot). Referência inválida/ausente NÃO entra: linhas antigas
+        # sem data_ref viravam a chave "NaT", que ordena depois de qualquer
+        # data e aparecia como último ponto falso do gráfico (Ouro 4.489
+        # contra fechamento 3.678, Brent 69,56 contra 87,80 — 21/12).
         spark = []
         if not column.endswith("_var_pct") and column in frame.columns:
             _vals = pd.to_numeric(frame[column], errors="coerce")
             _refs = frame[ref_column] if ref_column in frame.columns else frame["data"]
             _por_ref = {}
             for _r, _v in zip(_refs, _vals):
-                if pd.notna(_v):
-                    _por_ref[str(_r)[:10]] = float(_v)
-            spark = [round(v, 4) for _, v in sorted(_por_ref.items())][-24:]
+                _stamp = pd.to_datetime(_r, errors="coerce")
+                if pd.notna(_v) and pd.notna(_stamp):
+                    _por_ref[pd.Timestamp(_stamp).normalize()] = float(_v)
+            spark = [round(_por_ref[d], 4) for d in sorted(_por_ref)][-24:]
         rows.append({
             "spark": spark,
             "group": group,

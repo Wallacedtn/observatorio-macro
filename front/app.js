@@ -129,7 +129,10 @@ function sparkHTML(valores, grande, corForcada) {
   const v = (valores || []).filter((x) => typeof x === "number" && Number.isFinite(x));
   if (v.length < 4) return "";
   const w = grande ? 260 : 150, h = grande ? 44 : 30;
-  const min = Math.min(...v), max = Math.max(...v), faixa = (max - min) || 1;
+  // Escala com folga de 15% da faixa: min–max colado nas bordas exagera
+  // qualquer oscilação pequena e faz o gráfico gritar o que o número não diz.
+  const bruto = Math.max(...v) - Math.min(...v), folga = (bruto || 1) * 0.15;
+  const min = Math.min(...v) - folga, max = Math.max(...v) + folga, faixa = max - min;
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
   const subiu = v[v.length - 1] >= v[0];
@@ -821,12 +824,12 @@ function mundoHTML(d) {
       ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}${semTxt ? ` · semana ${esc(semTxt)}` : ""}</div>` : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, semTxt ? (String(semTxt).trim().startsWith("-") ? "#f87171" : "#4ade80") : null) || `<span class="mundo-sem">sem histórico na base</span>`}</div>
+      <div class="mundo-spark">${sparkHTML(spark, false) || `<span class="mundo-sem">sem histórico na base</span>`}</div>
       <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${r.ativo !== "VIX" ? (pill(semTxt, "semana") || `<span class="var-pill neutro"><small>semana</small> —</span>`) : ""}</div></div>`;
   }).join("");
   return `<div class="card"><h2>Lá fora · dia e semana${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
     ${linhas}
-    <p class="nota">Foto do último fechamento, não é tempo real. Verde subiu, vermelho caiu — no dia e na semana.</p></div>`;
+    <p class="nota">Foto do último fechamento, não é tempo real. Verde subiu, vermelho caiu — no dia e na semana. O gráfico mostra os últimos 24 pregões e a cor dele é a variação nesse período, que pode diferir da semana.</p></div>`;
 }
 function gradeHTML(d) {
   const grupos = {};

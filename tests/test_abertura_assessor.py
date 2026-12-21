@@ -304,3 +304,20 @@ def test_overnight_semana_e_spark_com_historico_asia_europa(monkeypatch):
     for label in ("Nikkei 225", "Stoxx 600 (ETF)", "DAX"):
         assert "na semana" in rows[label]["week_text"], label
         assert len(rows[label]["spark"]) == 24, label
+
+
+def test_spark_sem_data_ref_nao_vira_ultimo_ponto(monkeypatch):
+    """Regressão 21/12: linha antiga sem data_ref virava chave "NaT", que
+    ordena depois de qualquer data e entrava como último ponto falso
+    (Ouro 4.489 contra fechamento 3.678; Brent 69,56 contra 87,80)."""
+    datas = pd.bdate_range("2026-11-16", periods=24)
+    frame = pd.DataFrame({"data": list(datas) + [pd.Timestamp("2026-05-31")]})
+    frame["ouro_usd"] = [3600.0 + i for i in range(24)] + [4489.29]
+    frame["ouro_var_pct"] = -1.52
+    frame["ouro_data_ref"] = list(datas) + [None]
+    monkeypatch.setattr(term, "_world_frame", lambda root: frame)
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    spark = rows["Ouro"]["spark"]
+    assert len(spark) == 24
+    assert spark[-1] == 3623.0  # último fechamento, não o ponto sem data
+    assert 4489.29 not in spark
