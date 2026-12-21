@@ -112,7 +112,7 @@ def build_risk_lens(data: dict) -> dict:
 
     if vix is None:
         global_score = 0
-    elif vix >= 25:
+    elif vix >= 30:
         global_score = 3
     elif vix >= 20:
         global_score = 2
@@ -168,7 +168,7 @@ def build_risk_lens(data: dict) -> dict:
             impact="alto",
             evidence=[f"VIX {_format_br(vix, 1)}"] if vix is not None else [],
             assets=("Dólar e exterior", "Bolsa brasileira", "Crédito privado"),
-            trigger=f"Elevado se VIX ≥25 ({_dist(vix, 25, 1, ' pontos')}).",
+            trigger=f"Elevado se VIX ≥30 ({_dist(vix, 30, 1, ' pontos')}).",
             relief=f"Alivia se VIX <20 ({_dist(vix, 20, 1, ' pontos')}).",
         ),
     ]

@@ -110,8 +110,8 @@ def _sem_jargao(texto: str) -> str:
         ("Selic <10,00%", "Selic abaixo de dois dígitos (<10,00%)"),
         ("com o inflação", "com a inflação"),
         ("limiares da regra", "patamares de atenção do painel"),
-        ("limiares 20 (atenção) e 25 (elevado)",
-         "patamares de atenção do painel: 20 (atenção) e 25 (elevado)"),
+        ("limiares 20 (atenção) e 30 (medo alto)",
+         "régua do VIX: 20 (atenção) e 30 (medo alto)"),
         ("breakeven da curva", "inflação que o mercado espera"),
         ("breakeven Fisher", "inflação que o mercado espera"),
         ("Spreads precisam compensar", "O prêmio pago precisa compensar"),
@@ -130,7 +130,6 @@ def _sem_jargao(texto: str) -> str:
         ("stance", "leitura"),
         ("Elevado se", "Piora se"),
         ("Alivia se", "Melhora se"),
-        ("distância ", "diferença de "),
     ]
     out = str(texto or "")
     for antes, depois in substituicoes:
@@ -311,24 +310,23 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
                 "dentro da meta (teto 4,50%)" if valor >= 1.5
                 else "abaixo da meta (piso 1,50%)")
     if nome == "IPCA do mês":
-        return ("mês pesado" if valor >= 0.6 else
-                "mês leve" if valor <= 0.25 else "inflação do mês")
+        return ("acima do ritmo do teto" if valor > 0.37 else
+                "ritmo da meta" if valor <= 0.25 else "inflação do mês")
     if nome == "IPCA-15 do mês":
         return "prévia da inflação"
     if nome == "Meta Selic":
         m = _re.search(r"sem mudança desde \d{2}/(\d{2})/(\d{4})", leitura or "")
         if m:
             return f"parada desde {_MESES[int(m.group(1)) - 1]}/{m.group(2)}"
-        return "juro alto" if valor >= 10 else "juro em queda" \
-            if (delta_num or 0) < 0 else "taxa básica"
+        return "juro em queda" if (delta_num or 0) < 0 else "taxa básica"
     if nome == "CDI 12 meses":
         return "pós-fixado em 12 meses"
     if nome == "Breakeven 5a (Fisher)":
         if valor > 4.5:
-            return "bem acima da meta (3%)"
+            return "acima do teto (4,50%)"
         if valor >= 3:
             return "acima da meta (3%)"
-        return "perto/abaixo da meta (3%)"
+        return "abaixo da meta (3%)"
     if nome == "PTAX venda":
         if delta_num is None or delta_num == 0:
             return "dólar oficial"
@@ -340,8 +338,9 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
             return f"máxima 5a: {m.group(1)} ({m.group(2)[:5]})"
         return "bolsa brasileira"
     if nome == "ANBIMA 10a":
-        return "juro longo alto" if valor >= 13 else \
-            "juro longo menor" if valor < 11 else "juro de 10 anos"
+        return ("perto do topo da faixa" if barra is not None and barra >= 85
+                else "perto do fundo da faixa" if barra is not None and barra <= 15
+                else "juro de 10 anos")
     if nome == "Diferencial BR–EUA 10a":
         if barra is not None and barra <= 15:
             return "perto do mínimo recente"
@@ -349,26 +348,27 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
             return "perto do máximo recente"
         return "prêmio pelo risco Brasil"
     if nome == "UST 10a":
-        return "juro americano alto" if valor >= 4.5 else \
-            "juro americano baixo" if valor < 3.5 else "juro americano"
+        return ("perto do topo da faixa" if barra is not None and barra >= 85
+                else "perto do fundo da faixa" if barra is not None and barra <= 15
+                else "juro americano")
     if nome == "VIX":
         return ("medo baixo (<20)" if valor < 20 else
-                "atenção (20–25)" if valor < 25 else
-                "medo alto (>25)" if valor < 35 else "medo muito alto (>35)")
+                "atenção (20–30)" if valor < 30 else
+                "medo alto (30–40)" if valor < 40 else "medo extremo (>40)")
     if nome in ("IBC-Br mensal", "PIB t/t", "Indústria PIM m/m",
                 "Serviços PMS m/m", "Varejo PMC m/m"):
         rotulo = {"IBC-Br mensal": "atividade", "PIB t/t": "economia",
                   "Indústria PIM m/m": "indústria",
                   "Serviços PMS m/m": "serviços",
                   "Varejo PMC m/m": "varejo"}[nome]
-        if valor < -0.3:
+        if valor < 0:
             return f"{rotulo} encolheu" if nome == "PIB t/t" \
-                else f"{rotulo} fraca" if rotulo in ("atividade", "indústria") \
-                else f"{rotulo} fracos" if rotulo == "serviços" \
+                else f"{rotulo} caiu" if rotulo in ("atividade", "indústria") \
+                else f"{rotulo} caíram" if rotulo == "serviços" \
                 else f"{rotulo} caiu"
-        if valor > 0.5:
-            return f"{rotulo} forte" if rotulo in ("atividade", "indústria", "economia") \
-                else f"{rotulo} fortes" if rotulo == "serviços" \
+        if valor > 0:
+            return f"{rotulo} cresceu" if rotulo in ("atividade", "indústria", "economia") \
+                else f"{rotulo} cresceram" if rotulo == "serviços" \
                 else f"{rotulo} cresceu"
         return f"{rotulo} quase parada" if rotulo == "atividade" \
             else f"{rotulo} estável" if rotulo in ("varejo", "economia") \
@@ -383,19 +383,23 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     if nome == "Dívida bruta":
         if barra is not None and barra >= 85:
             return "perto do recorde"
-        return "dívida alta" if valor >= 80 else "dívida do governo"
+        return "dívida do governo"
     if nome == "Primário 12m gov. central":
         return "déficit em 12 meses" if valor < 0 else "superávit em 12 meses"
     if nome == "Balança comercial mês":
         return "superávit no mês" if valor >= 0 else "déficit no mês"
     if nome == "Inadimplência total":
         if barra is not None and barra >= 85:
-            return "no topo da série"
-        return "crédito sob pressão" if valor >= 4 else "atraso controlado"
+            return "no topo da faixa"
+        if barra is not None and barra <= 15:
+            return "perto do fundo da faixa"
+        return "atraso no crédito"
     if nome == "Juros às famílias (PF)":
-        return "crédito caro" if valor >= 30 else "custo do crédito"
+        return ("perto do topo da faixa" if barra is not None and barra >= 85
+                else "perto do fundo da faixa" if barra is not None and barra <= 15
+                else "custo do crédito")
     if nome == "Crédito / PIB":
-        return "crédito alto" if (barra or 0) >= 75 else "tamanho do crédito"
+        return "perto do topo da faixa" if (barra or 0) >= 85 else "tamanho do crédito"
     return ""
 
 
@@ -533,7 +537,7 @@ def _referencia_detalhe(nome, frame, valor, leitura=""):
         return (f"faixa 12m R$ {float(janela['valor'].min()):.2f}–"
                 f"{float(janela['valor'].max()):.2f}").replace(".", ",")
     if nome == "VIX":
-        return "atenção a partir de 20 · medo alto >25"
+        return "abaixo de 20 calmo · 20–30 atenção · acima de 30 medo"
     if nome == "Desemprego PNAD":
         minimo = float(serie["valor"].min())
         return f"mínimo da série: {minimo:.1f}%".replace(".", ",")
@@ -2261,16 +2265,17 @@ class Exportador:
                 ("VIX", "Medo precificado nas opções do S&P 500; aversão a risco.",
                  "vix_nivel",
                  "Índice do medo: mede a oscilação esperada da bolsa "
-                 "americana embutida nas opções. Abaixo de 20 é o patamar "
-                 "que o painel trata como atenção; 25 ou mais, elevado.",
+                 "americana embutida nas opções. Convenção de mercado: "
+                 "abaixo de 20, medo baixo; 20 a 30, atenção; acima de "
+                 "30, medo alto. Média histórica perto de 19–20.",
                  lambda v, semana: (
                      f"VIX em {term.fmt_br(v, 1)} ({semana}): "
-                     + ("acima de 25, patamar elevado de medo precificado."
-                        if v >= 25 else
-                        "entre 20 e 25, patamar de atenção do painel."
+                     + ("acima de 30, medo alto precificado."
+                        if v >= 30 else
+                        "entre 20 e 30, patamar de atenção."
                         if v >= 20 else
-                        "abaixo de 20, patamar de atenção do painel — medo "
-                        "precificado baixo/moderado, não ausência de risco.")))):
+                        "abaixo de 20, medo precificado baixo — "
+                        "não ausência de risco.")))):
             row = world.get(nome)
             serie = self._serie_mundo(coluna)
             valor_mundo, _, _ = self._ultimo(serie)
@@ -2480,11 +2485,9 @@ class Exportador:
                  "Parcela do crédito com atraso acima de 90 dias (Banco "
                  "Central). Subindo, aperta consumo e lucro de quem empresta.",
                  lambda v, d: (
-                     f"Inadimplência em {term.fmt_br(v, 1, '%')}"
-                     + (", acima do patamar de atenção do painel (4,0%)"
-                        if v >= 4 else ", abaixo do patamar de atenção do "
-                        "painel (4,0%)")
-                     + ": qualidade do crédito que bancos e varejo sentem.")),
+                     f"Inadimplência em {term.fmt_br(v, 1, '%')}: "
+                     "qualidade do crédito que bancos e varejo sentem; "
+                     "julga-se pela faixa histórica e pela direção.")),
                 ("Juros às famílias (PF)", "taxa_media_juros_pf.csv", "% a.a.",
                  "Custo médio do crédito às famílias (série PF, distinta do total).",
                  "Taxa média que as famílias pagam no crédito (Banco "

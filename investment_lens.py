@@ -63,8 +63,8 @@ def build_global_market_readout(data: dict) -> dict[str, str]:
                 ("Treasury 10 anos", treasury_10y, 2, "%"),
             ]
         ),
-        "watch": (f"VIX {_format_br(vix, 1)} vs limiares 20 (atenção) e 25 (elevado)"
-                  + (f"; distância ao 25: {_format_br(25 - vix, 1)} pontos." if vix is not None else ".")
+        "watch": (f"VIX {_format_br(vix, 1)} vs limiares 20 (atenção) e 30 (medo alto)"
+                  + (f"; distância ao 30: {_format_br(30 - vix, 1)} pontos." if vix is not None else ".")
                   if vix is not None else
                   f"Treasury 10 anos {_format_br(treasury_10y, 2, '%')}; sem VIX aprovado, sem limiar de volatilidade."),
     }

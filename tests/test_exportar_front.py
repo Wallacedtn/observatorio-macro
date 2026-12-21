@@ -283,6 +283,16 @@ def test_tiles_simples_selo_barra_proxima(dados):
         "proxima": "preço de mercado, sem divulgação agendada"})
     assert vix["valor_curto"] == "17,4 pts" and vix["selo"] == "medo baixo (<20)"
     assert vix["barra"] == 50 and vix["proxima_curta"] is None
+    # Régua VIX = convenção sólida: <20 calmo, 20–30 atenção, >30 medo.
+    for valor, selo in ((17.4, "medo baixo (<20)"), (25.0, "atenção (20–30)"),
+                        (31.0, "medo alto (30–40)"), (45.0, "medo extremo (>40)")):
+        assert exportar_front._selo_tile("VIX", valor, None, 50, "") == selo
+    # Corte absoluto inventado não volta: juro julga-se pela faixa histórica.
+    assert exportar_front._selo_tile("UST 10a", 4.98, None, 50, "") == "juro americano"
+    assert exportar_front._selo_tile("UST 10a", 4.98, None, 90, "") == "perto do topo da faixa"
+    assert exportar_front._selo_tile("Inadimplência total", 4.2, None, 50, "") == "atraso no crédito"
+    assert exportar_front._selo_tile("IPCA do mês", 0.36, None, 50, "") == "inflação do mês"
+    assert exportar_front._selo_tile("IPCA do mês", 0.60, None, 50, "") == "acima do ritmo do teto"
 
 
 def test_noticia_impacto_por_tema_e_sem_canal():

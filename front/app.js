@@ -47,35 +47,35 @@ function seloDe(tile, valor, barra) {
   const n = tile.nome, d = parseNum(tile.delta);
   const sinalDelta = String(tile.delta || "").trim().startsWith("-") && d != null ? -Math.abs(d) : d;
   if (n === "IPCA 12 meses") return valor > 4.5 ? "acima do teto (4,50%)" : valor >= 1.5 ? "dentro da meta (teto 4,50%)" : "abaixo da meta (piso 1,50%)";
-  if (n === "IPCA do mês") return valor >= 0.6 ? "mês pesado" : valor <= 0.25 ? "mês leve" : "inflação do mês";
+  if (n === "IPCA do mês") return valor > 0.37 ? "acima do ritmo do teto" : valor <= 0.25 ? "ritmo da meta" : "inflação do mês";
   if (n === "IPCA-15 do mês") return "prévia da inflação";
   if (n === "Meta Selic") {
     const m = String(tile.leitura || "").match(/sem mudança desde \d{2}\/(\d{2})\/(\d{4})/);
     const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-    return m ? `parada desde ${meses[Number(m[1]) - 1]}/${m[2]}` : valor >= 10 ? "juro alto" : "taxa básica";
+    return m ? `parada desde ${meses[Number(m[1]) - 1]}/${m[2]}` : "taxa básica";
   }
   if (n === "CDI 12 meses") return "pós-fixado em 12 meses";
-  if (n.startsWith("Breakeven")) return valor > 4.5 ? "acima do teto da meta" : valor >= 3 ? "acima da meta (3%)" : "perto da meta (3%)";
+  if (n.startsWith("Breakeven")) return valor > 4.5 ? "acima do teto (4,50%)" : valor >= 3 ? "acima da meta (3%)" : "abaixo da meta (3%)";
   if (n === "PTAX venda") return !sinalDelta ? "dólar oficial" : sinalDelta < 0 ? "dólar mais barato" : "dólar mais caro";
   if (n === "Ibovespa") {
     const m = String(tile.leitura || "").match(/máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2})\/\d{4}\)/);
     return m ? `máxima 5a: ${m[1]} (${m[2]})` : "bolsa brasileira";
   }
-  if (n === "ANBIMA 10a") return valor >= 13 ? "juro longo alto" : valor < 11 ? "juro longo menor" : "juro de 10 anos";
+  if (n === "ANBIMA 10a") return barra >= 85 && barra != null ? "perto do topo da faixa" : barra <= 15 && barra != null ? "perto do fundo da faixa" : "juro de 10 anos";
   if (n.startsWith("Diferencial")) return barra <= 15 && barra != null ? "perto do mínimo recente" : barra >= 85 ? "perto do máximo recente" : "prêmio pelo risco Brasil";
-  if (n === "UST 10a") return valor >= 4.5 ? "juro americano alto" : valor < 3.5 ? "juro americano baixo" : "juro americano";
-  if (n === "VIX") return valor < 20 ? "medo baixo (<20)" : valor < 25 ? "atenção (20–25)" : valor < 35 ? "medo alto (>25)" : "medo muito alto (>35)";
+  if (n === "UST 10a") return barra >= 85 && barra != null ? "perto do topo da faixa" : barra <= 15 && barra != null ? "perto do fundo da faixa" : "juro americano";
+  if (n === "VIX") return valor < 20 ? "medo baixo (<20)" : valor < 30 ? "atenção (20–30)" : valor < 40 ? "medo alto (30–40)" : "medo extremo (>40)";
   if (n === "Desemprego PNAD") return barra <= 15 && barra != null ? "perto do mínimo histórico" : barra >= 85 ? "desemprego alto" : "mercado de trabalho";
-  if (n === "Dívida bruta") return barra >= 85 ? "perto do recorde" : valor >= 80 ? "dívida alta" : "dívida do governo";
+  if (n === "Dívida bruta") return barra >= 85 && barra != null ? "perto do recorde" : "dívida do governo";
   if (n.startsWith("Primário")) return valor < 0 ? "déficit em 12 meses" : "superávit em 12 meses";
   if (n.startsWith("Balança")) return valor >= 0 ? "superávit no mês" : "déficit no mês";
-  if (n === "Inadimplência total") return barra >= 85 ? "no topo da série" : valor >= 4 ? "inadimplência alta" : "atraso controlado";
-  if (n.startsWith("Juros às famílias")) return valor >= 30 ? "crédito caro" : "custo do crédito";
-  if (n === "Crédito / PIB") return barra >= 75 ? "crédito alto" : "tamanho do crédito";
+  if (n === "Inadimplência total") return barra >= 85 && barra != null ? "no topo da faixa" : barra <= 15 && barra != null ? "perto do fundo da faixa" : "atraso no crédito";
+  if (n.startsWith("Juros às famílias")) return barra >= 85 && barra != null ? "perto do topo da faixa" : barra <= 15 && barra != null ? "perto do fundo da faixa" : "custo do crédito";
+  if (n === "Crédito / PIB") return barra >= 85 && barra != null ? "perto do topo da faixa" : "tamanho do crédito";
   const rot = {"IBC-Br mensal":"atividade","PIB t/t":"economia","Indústria PIM m/m":"indústria","Serviços PMS m/m":"serviços","Varejo PMC m/m":"varejo"}[n];
   if (rot) {
-    if (valor < -0.3) return rot === "economia" ? "economia encolheu" : rot === "serviços" ? "serviços fracos" : rot === "varejo" ? "varejo caiu" : `${rot} fraca`;
-    if (valor > 0.5) return rot === "serviços" ? "serviços fortes" : rot === "varejo" ? "varejo cresceu" : `${rot} forte`;
+    if (valor < 0) return rot === "economia" ? "economia encolheu" : rot === "serviços" ? "serviços caíram" : rot === "varejo" ? "varejo caiu" : `${rot} caiu`;
+    if (valor > 0) return rot === "serviços" ? "serviços cresceram" : rot === "varejo" ? "varejo cresceu" : `${rot} cresceu`;
     return rot === "atividade" ? "atividade quase parada" : rot === "serviços" ? "serviços estáveis" : `${rot} estável`;
   }
   return "";
@@ -175,7 +175,7 @@ function simples(tile) {
   let refEsp = "";
   if (tile.nome === "IPCA 12 meses") refEsp = "meta 3,00% · teto 4,50%";
   else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50% · pré ganha se inflação média < isso";
-  else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–25 atenção · acima de 25 medo";
+  else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–30 atenção · acima de 30 medo";
   else if (faixaM) refEsp = `faixa ${faixaM[1]}–${faixaM[2]}${desdeM ? " desde " + desdeM[1] : ""}`;
   const caminho = caminhoDe(tile);
   return {nomeOriginal: tile.nome, contexto: tile.contexto || "", refEsp,
@@ -260,13 +260,13 @@ const EXPLICA = {
     "Meta de 3,00% ao ano, teto de 4,50%: acima do teto, o Banco Central não tem espaço pra baixar a Selic.",
     "Corrige o IPCA+ e corrói o poder de compra: é contra ela que o rendimento real se mede."],
   "IPCA do mês": ["Inflação oficial de um mês (IBGE).",
-    "Mês leve fica perto de 0,25% (ritmo da meta); 0,60% ou mais é mês pesado. Um mês isolado oscila com alimento e energia.",
+    "A meta de 3,00% ao ano equivale a cerca de 0,25% ao mês; o teto de 4,50%, a cerca de 0,37% ao mês. Mês isolado oscila com alimento, energia e época do ano: a tendência aparece nos 12 meses e nos núcleos.",
     "Entra na correção do IPCA+ e na conta dos 12 meses; a tendência aparece nos núcleos."],
   "IPCA-15 do mês": ["Prévia da inflação do mês, coletada antes do IPCA cheio (IBGE).",
     "Compare com o mês anterior e com a expectativa do Focus: surpresa pra cima endurece a leitura de juros.",
     "Antecipa a direção do IPCA; não substitui o número final."],
   "Meta Selic": ["Taxa básica de juros, definida pelo Copom (Banco Central).",
-    "Dois dígitos é juro alto: pós-fixado rende perto disso, sem precisar correr risco.",
+    "Julga-se contra a inflação: Selic bem acima do IPCA de 12 meses é juro real alto, e o pós-fixado rende perto dela sem precisar correr risco de prazo.",
     "Define o rendimento do pós-fixado (CDI anda colado nela) e o custo do dinheiro na economia."],
   "CDI 12 meses": ["Quanto rendeu em 12 meses a taxa do pós-fixado (CDB, LCI/LCA e fundo DI acompanham o CDI).",
     "Compare com a inflação de 12 meses: a diferença é o ganho real de quem ficou no pós.",
@@ -281,7 +281,7 @@ const EXPLICA = {
     "Nível sozinho não diz se está caro: compare com a máxima de 5 anos e com o movimento da semana.",
     "Bolsa subindo com juro alto costuma vir de lucro ou fluxo estrangeiro; caindo, o pós-fixado fica ainda mais atraente na comparação."],
   "ANBIMA 10a": ["Taxa que o mercado cobra pra emprestar ao governo por 10 anos em taxa fixa (curva ANBIMA).",
-    "Acima de 12,5% ao ano é juro longo alto; a faixa histórica está na box e na barrinha do card.",
+    "Julga-se pela faixa histórica (na box e na barrinha do card): perto do topo da faixa, é juro longo alto pra história recente.",
     "Se o governo parece menos capaz de pagar, ou a inflação esperada sobe, o investidor exige taxa maior pra emprestar por 10 anos. Taxa maior hoje significa preço menor pra quem já comprou título longo antes: é a queda que aparece no extrato. Quem fica até o vencimento recebe a taxa combinada."],
   "Diferencial BR–EUA 10a": ["Diferença entre o juro de 10 anos do Brasil e o dos EUA (100 bp = 1 ponto percentual). Não é EMBI+ nem CDS.",
     "É quanto a mais o Brasil paga de juro que os EUA pra atrair o mesmo investidor. Perto do mínimo recente, o investidor aceita menos a mais; subindo, ele exige mais pra ficar.",
@@ -290,7 +290,7 @@ const EXPLICA = {
     "Julga-se pela faixa histórica (na box): perto do topo da faixa, é juro americano alto.",
     "Juro americano alto puxa o dólar pra cima, segura o juro longo no Brasil e compete com a renda fixa daqui — o investidor global exige mais pra ficar."],
   "VIX": ["Índice do medo: oscilação esperada da bolsa americana embutida nas opções do S&P 500, em pontos.",
-    "Abaixo de 20, medo baixo; 20 a 25, atenção; acima de 25, medo alto.",
+    "Convenção de mercado (não é régua oficial): abaixo de 20, medo baixo; 20 a 30, atenção; acima de 30, medo alto. A média histórica fica perto de 19–20 e a mediana, perto de 17,6.",
     "VIX subindo costuma vir com dólar forte e bolsa caindo aqui; baixo, o ambiente pra risco fica mais calmo."],
   "IBC-Br mensal": ["Índice mensal de atividade do Banco Central; antecede o PIB trimestral. Não é o PIB.",
     "Perto de zero é atividade parada; negativo vários meses é economia encolhendo.",
@@ -308,7 +308,7 @@ const EXPLICA = {
     "Consumo forte sustenta receita das empresas; fraco por vários meses é sinal de renda apertada.",
     "Varejo aquecido com crédito caro costuma virar inadimplência depois."],
   "Desemprego PNAD": ["Taxa de desocupação (IBGE), média de três meses: parcela de quem procura trabalho e não encontra.",
-    "Perto do mínimo da série é mercado de trabalho apertado; acima de 8%, folgado.",
+    "Julga-se pela própria história: perto do mínimo da série é mercado de trabalho apertado; perto do topo da faixa, folgado. Não há um nível oficial de desemprego “certo”.",
     "Desemprego baixo sustenta renda e consumo — e mantém pressão sobre a inflação de serviços."],
   "Dívida bruta": ["Tudo que o governo geral deve, em % do PIB (Banco Central).",
     "O nível importa menos que a trajetória: subindo vários pontos em 12 meses, o mercado cobra juro maior pra financiar o governo.",
@@ -320,10 +320,10 @@ const EXPLICA = {
     "Superávit traz dólar ao país; déficit tira. O acumulado de 12 meses diz mais que um mês.",
     "Superávit consistente ajuda a segurar o câmbio; virando déficit, o dólar fica mais sensível."],
   "Inadimplência total": ["Parcela do crédito com atraso acima de 90 dias (Banco Central).",
-    "Acima de 4% já é patamar de atenção; no topo da série, o crédito está deteriorando.",
+    "Julga-se pela faixa histórica e pela direção: subindo e perto do topo da faixa, o crédito está deteriorando; caindo, o atraso está cedendo.",
     "Inadimplência subindo aperta consumo, lucro de banco e varejo — e pede critério com emissor de crédito privado."],
   "Juros às famílias (PF)": ["Taxa média que as famílias pagam no crédito (Banco Central).",
-    "Bem acima da Selic por risco e prazo: acima de 30% ao ano, crédito muito caro pra família.",
+    "Bem acima da Selic por risco e prazo. Julga-se pela faixa histórica (na box): perto do topo, o crédito está no mais caro da história recente.",
     "Compete com o consumo e com a renda disponível; é o outro lado do rendimento alto da renda fixa."],
   "Crédito / PIB": ["Estoque de crédito na economia em relação ao PIB (Banco Central).",
     "Subindo rápido com inadimplência junto é endividamento; estável é sistema financeiro do mesmo tamanho.",
@@ -1088,7 +1088,7 @@ function mundoHTML(d) {
     const spark = r.spark_semana?.length >= 2 ? r.spark_semana
       : r.spark?.length >= 4 ? r.spark.slice(-6) : [];
     const vixNota = r.ativo === "VIX"
-      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}</div>` : "";
+      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 30 ? "20–30: atenção" : "acima de 30: medo alto"}</div>` : "";
     const refLinha = r.referencia ? String(r.referencia).slice(0, 5) : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}${refLinha ? ` · ${esc(refLinha)}` : ""}</span>` : refLinha ? `<span class="mundo-valor">${esc(refLinha)}</span>` : ""}${vixNota}</div>
@@ -1203,7 +1203,7 @@ function consolidadoHTML(d) {
     if (val("Juros às famílias (PF)")!=null) sinais.push(S("Juros às famílias", ind["Juros às famílias (PF)"].valor, val("Juros às famílias (PF)")>=30?1:val("Juros às famílias (PF)")<20?-1:0));
     frentes.push({nome:"Crédito", tese:"caro", teseContra:"mais barato", cons:"empréstimo caro e inadimplência alta", consContra:"empréstimo mais barato", sinais}); }
   { const sinais=[];
-    if (val("VIX")!=null) sinais.push(S("Medo global (VIX)", ind["VIX"].valor, val("VIX")>=25?1:val("VIX")<20?-1:0, true));
+    if (val("VIX")!=null) sinais.push(S("Medo global (VIX)", ind["VIX"].valor, val("VIX")>=30?1:val("VIX")<20?-1:0, true));
     if (delta("PTAX venda")!=null) sinais.push(S("Dólar (dia)", ind["PTAX venda"].valor, delta("PTAX venda")>0.3?1:delta("PTAX venda")<-0.3?-1:0));
     if (delta("Diferencial BR–EUA 10a")!=null) sinais.push(S("Diferença de juro BR–EUA", ind["Diferencial BR–EUA 10a"].valor, delta("Diferencial BR–EUA 10a")>5?1:delta("Diferencial BR–EUA 10a")<-5?-1:0));
     if (val("Balança comercial mês")!=null) sinais.push(S("Balança comercial", ind["Balança comercial mês"].valor, val("Balança comercial mês")<0?1:-1));
@@ -1252,7 +1252,7 @@ function consolidadoHTML(d) {
     <p class="cons-sintese">${esc(sintese)}.</p>
     ${placar}
     <p class="nota">Placar por frente, sem índice único: barra âmbar confirma a direção escrita na frente, cinza vai contra, resto neutro. Cor aqui não diz bom ou ruim. Toque numa frente para ver um por um.</p>
-    <details><summary>Como calculamos</summary><div class="det">Cada indicador confirma, vai contra ou fica neutro por uma regra fixa no código. Por exemplo: IPCA de 12 meses acima de 4,50% confirma inflação alta; PIB do trimestre abaixo de -0,1% confirma atividade caindo. “Antecedente” é o dado que costuma mudar antes dos outros, como a prévia da inflação e as expectativas do Focus. Isso mostra a direção atual, não é uma previsão.</div></details>
+    <details><summary>Como calculamos</summary><div class="det">Cada indicador confirma, vai contra ou fica neutro por uma regra fixa do painel — os cortes são do painel, não réguas oficiais. Por exemplo: IPCA de 12 meses acima de 4,50% confirma inflação alta; PIB do trimestre abaixo de -0,1% confirma atividade caindo. “Antecedente” é o dado que costuma mudar antes dos outros, como a prévia da inflação e as expectativas do Focus. Isso mostra a direção atual, não é uma previsão.</div></details>
   </div>`;
 }
 
