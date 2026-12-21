@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-21T15:51:07-03:00",
+  "gerado_em": "2026-12-21T16:57:28-03:00",
   "resumo": {
     "ok": 23,
     "atencao": 1,
@@ -220,7 +220,7 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 18,
+      "eventos_30d": 24,
       "regioes": [
         "BR",
         "CN",
