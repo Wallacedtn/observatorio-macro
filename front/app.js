@@ -991,8 +991,8 @@ const EVENTO_SIMPLES = [
   [/IPCA-15/i, "IPCA-15 — prévia da inflação"],
   [/^IPCA/i, "IPCA — inflação do mês"],
   [/Copom|Selic/i, "Copom — decisão de juros"],
-  [/Desemprego|PNAD/i, "Desemprego (PNAD)"],
-  [/Renda e gastos/i, "Renda e gastos das famílias nos EUA"],
+  [/Desemprego|PNAD/i, "Desemprego — PNAD"],
+  [/Renda e gastos/i, "Renda e gastos das famílias — EUA"],
   [/PMI/i, "PMI da China — atividade"],
   [/HICP|Inflação.*Eurostat/i, "Inflação na Europa (HICP)"],
   [/IBC/i, "Atividade mensal"],
@@ -1065,21 +1065,20 @@ function agendaHTML(d) {
       .replace(/\s*um ano atrás\s*$/i, "").replace(/\s+em \d{2}\/\d{2}$/, "");
     const [espValor, ...espRef] = String(esp || "").split(" · ");
     const temNum = Boolean(ant || espValor);
-    /* Delta só quando esperado e anterior são comparáveis (Focus
-       proxy não é): sinal sempre, cor só na direção. */
+    /* Variação esperado vs. anterior, como no protótipo aprovado:
+       sinal sempre, cor só na direção (verde subiu, vermelho caiu). */
     let delta = "";
-    if (antN != null && espN != null && espN !== antN && !/Focus/.test(esp)) {
+    if (antN != null && espN != null && espN !== antN) {
       const dif = espN - antN;
       delta = `<span class="ag-delta ${dif > 0 ? "sobe" : "cai"}">${dif > 0 ? "▲ +" : "▼ -"}${fmt(Math.abs(dif))} p.p.</span>`;
     }
-    const numeros = temNum
-      ? `<div class="ag-nums">` +
-        (ant ? `<div class="ag-num-linha"><span class="ag-lab">anterior</span><b class="dim">${esc(ant)}</b></div>` : "") +
-        (espValor ? `<div class="ag-num-linha"><span class="ag-lab">esperado</span><b>${esc(espValor)}</b>${delta}</div>` : "") +
-        (espRef.length ? `<div class="ag-ref">${esc(espRef.join(" · "))}</div>` : "") +
-        (anoPassado ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : "") +
-        `</div>`
-      : "";
+    /* Anterior e esperado lado a lado, cada um na sua coluna, numa
+       linha só — igual ao protótipo aprovado (Opção 1). Sem número,
+       travessão discreto na coluna; no mobile o bloco some. */
+    const numeros = `<div class="ag-nums-m${temNum ? "" : " vazio"}">
+      <div class="ag-num"><span class="ag-lab">Anterior</span><div class="ag-v dim">${ant ? esc(ant) : '<span class="ag-dash">—</span>'}</div>${anoPassado && !espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
+      <div class="ag-num"><span class="ag-lab">Esperado</span><div class="ag-v">${espValor ? esc(espValor) : '<span class="ag-dash">—</span>'}</div>${delta ? `<div>${delta}</div>` : ""}${espRef.length ? `<div class="ag-ref">${esc(espRef.join(" · "))}</div>` : ""}${anoPassado && espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
+    </div>`;
     const conceito = e.conceito ||
       (CONCEITOS.find(([re]) => re.test(e.evento || "")) || [])[1] || "";
     const importancia = String(e.porque || "").split(". ")[0];
@@ -1091,17 +1090,22 @@ function agendaHTML(d) {
     /* Consequência em toda linha, cadeia completa e curta: número
        sem utilidade prática não serve. Boletim anterior do Focus só
        como base de comparação, com % e o que olhar na revisão. */
+    /* Base do Focus curta, como no protótipo: "Base: IPCA 2026
+       5,22% · Selic 13,75%. Subirem segura o corte; caírem, a
+       curva fecha." */
     const baseFocus = antLongo
-      ? `base de comparação: ${antLongo.replace(/(\d+,\d+)(?!\s*%)/g, "$1%")}` +
-        (/focus/i.test(e.evento || "") ? " — se inflação e Selic subirem de novo, segura o corte e a curva abre; se caírem, o contrário" : "")
+      ? "Base: " + antLongo.replace(/Selic fim de ano \d{4}/, "Selic")
+          .replace(/(\d+,\d+)(?!\s*%)/g, "$1%")
+          .split(" · ").map((t) => `<b>${esc(t)}</b>`).join(" · ") +
+        (/focus/i.test(e.evento || "") ? ". Subirem segura o corte; caírem, a curva fecha" : "")
       : "";
     let consequencia = baseFocus ||
-      (/ipca-15/i.test(e.evento || "") ? "acima do esperado, segura o corte da Selic; a curva abre e o pré longo perde na marcação"
-      : /renda e gastos/i.test(e.evento || "") ? "consumo forte lá segura o juro americano alto por mais tempo; aqui o canal é dólar e juro longo"
-      : /pmi/i.test(e.evento || "") && /china/i.test(e.regiao || e.evento || "") ? "China forte sustenta minério e exportação brasileira; fraca pesa em minério, Vale e dólar"
-      : /pmi/i.test(e.evento || "") ? "acima de 50, atividade expandindo; abaixo, contraindo — mexe em dólar e apetite por risco"
-      : /desemprego|pnad/i.test(e.evento || "") && /brasil|^br$/i.test(e.regiao || "") ? "emprego forte sustenta renda e consumo — e segura o corte da Selic"
-      : porqueImporta(e));
+      (/ipca-15/i.test(e.evento || "") ? "Acima do esperado, segura o corte da Selic; a curva abre e o pré longo perde na marcação"
+      : /renda e gastos/i.test(e.evento || "") ? "Consumo forte segura o juro dos EUA alto; canal aqui: <b>dólar e juro longo</b>"
+      : /pmi/i.test(e.evento || "") && /china/i.test(e.regiao || e.evento || "") ? "China forte sustenta <b>minério e exportação</b>; fraca pesa em Vale e dólar"
+      : /pmi/i.test(e.evento || "") ? "Acima de 50, atividade expandindo; abaixo, contraindo — mexe em dólar e apetite por risco"
+      : /desemprego|pnad/i.test(e.evento || "") && /brasil|^br$/i.test(e.regiao || "") ? "Emprego forte sustenta renda e consumo — e segura o corte da Selic"
+      : esc(porqueImporta(e)));
     consequencia = consequencia.charAt(0).toUpperCase() + consequencia.slice(1);
     if (!/[.!?]$/.test(consequencia)) consequencia += ".";
     const imp = /alto/i.test(e.impacto) ? ["alto", 3] : /médio|medio/i.test(e.impacto) ? ["médio", 2] : ["baixo", 1];
@@ -1109,17 +1113,18 @@ function agendaHTML(d) {
     const mesmoDia = e.data && e.data === agendaHTML._ultimaData;
     agendaHTML._ultimaData = e.data;
     return `<div class="ag-row">
-      <div class="ag-data${mesmoDia ? " mesmo" : ""}"><span class="ag-dow">${esc(semana)}</span><span class="ag-dia">${esc(String(e.data || "").slice(0, 5))}</span>${e.hora ? `<span class="ag-hora">${esc(e.hora)}</span>` : ""}</div>
-      <div class="ag-ev${temNum ? "" : " sem-num"}">${titulo}<div class="ag-cons">${esc(consequencia)}</div></div>
+      <div class="ag-data${mesmoDia ? " mesmo" : ""}"><span class="ag-dow">${esc(semana)}</span><span class="ag-dia">${esc(String(e.data || "").slice(0, 5))}</span></div>
+      <div class="ag-hora">${esc(e.hora || "")}</div>
+      <div class="ag-ev">${titulo}<div class="ag-cons">${consequencia}</div></div>
       ${numeros}
       <div class="ag-imp">${ticks}<span>${imp[0]}</span></div></div>`;
   }).join("");
   agendaHTML._ultimaData = null;
   return `<div class="card agenda-card">
     <div class="ag-head"><h2>Próximos dias</h2><span class="ag-head-sub">o que pode mexer no preço</span><span class="ag-head-dir">horário de Brasília</span></div>
-    <div class="ag-cols"><span>Data</span><span>Dado</span><span class="r">Anterior → esperado</span><span class="r">Impacto</span></div>
+    <div class="ag-cols"><span>Data</span><span>Hora</span><span>Dado</span><span class="r">Anterior</span><span class="r">Esperado</span><span class="r">Impacto</span></div>
     ${linhas}
-    <p class="nota">Toque no nome do dado: o que é e por que importa.</p></div>`;
+    <div class="ag-foot"><span><b>Impacto</b> = quanto o dado costuma mexer em juro, dólar e bolsa</span><span>Toque no nome do dado: o que é e por que importa</span></div></div>`;
 }
 function mundoHTML(d) {
   const rows = d.overnight || [];
