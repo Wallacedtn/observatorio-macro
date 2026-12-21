@@ -3,16 +3,20 @@ name: Atualizar notícias e curadoria
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 5 * * 1-5"
-      timezone: "America/Sao_Paulo"
     - cron: "47 6 * * 1-5"
       timezone: "America/Sao_Paulo"
     - cron: "17 7 * * 1-5"
       timezone: "America/Sao_Paulo"
+    - cron: "17 8 * * 1-5"
+      timezone: "America/Sao_Paulo"
     - cron: "37 12 * * 1-5"
       timezone: "America/Sao_Paulo"
-    - cron: "17 18 * * 1-5"
+    - cron: "37 14 * * 1-5"
       timezone: "America/Sao_Paulo"
+    - cron: "37 16 * * 1-5"
+    timezone: "America/Sao_Paulo"
+    - cron: "37 17 * * 1-5"
+    timezone: "America/Sao_Paulo"
 
 permissions:
   contents: write
