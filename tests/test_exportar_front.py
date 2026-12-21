@@ -843,33 +843,32 @@ def test_focus_didatico_consequencia_sem_repetir_periodo():
         assert txt in app, txt
 
 
-def test_proximos_dias_sem_corte_ambar_nem_linha_vazia():
-    """Wallace 21/12 19:25: esperado cortado na direita, IMPACTO
-    MÉDIO amarelo (regra antiga .medio vazava o fundo), "ano
-    passado: 5,4% um ano atrás", boletim anterior sem utilidade,
-    EUA/PMI sem número nem consequência e nota de rodapé longa."""
+def test_proximos_dias_grade_terminal_compacta():
+    """Wallace 21/12 19:44: opção 1 (grade de terminal), mas sem
+    parte vazia — linha sem anterior/esperado não deixa coluna em
+    branco, a consequência usa o espaço. Impacto discreto em
+    tracinhos neutros, sem pílula nem âmbar."""
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     css = (ROOT / "front" / "app.css").read_text(encoding="utf-8")
-    # Impacto não é direção: selo neutro com fundo próprio.
-    assert ".ag-imp.medio{color:#c3cede;border:1px solid #2b3d5c;" \
-        "background:#101a2e}" in css
-    assert ".ag-imp.baixo{color:#93a1b8;border:1px solid #2b3d5c;" \
-        "background:#101a2e}" in css
-    # Sem corte: grade encolhe e números quebram linha.
-    assert "grid-template-columns:86px minmax(0,1fr) minmax(0,auto)" in css
-    assert ".ag-nums{display:flex;flex-wrap:wrap" in css
-    assert "white-space:nowrap}.ag-lab" not in css
-    # Redundância fora na origem e na tela (JSON antigo).
-    assert "um ano atrás" not in (
-        ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    # Grade compacta com cabeçalho de colunas.
+    assert "grid-template-columns:58px minmax(0,1fr) 138px 62px" in css
+    assert "Anterior → esperado" in app
+    # Sem parte vazia: sem número, evento ocupa a coluna dos números.
+    assert ".ag-ev.sem-num{grid-column:2/4}" in css
+    assert 'temNum ? "" : " sem-num"' in app
+    # Impacto: tracinhos neutros, sem pílula/âmbar de direção.
+    assert ".ag-ticks i.on{background:#c9d4e4}" in css
+    assert ".ag-imp.medio" not in css and "impacto alto" not in app
+    # Redundância fora na tela (JSON antigo) e ruído de mês idem.
     assert 'replace(/\\s*um ano atrás\\s*$/i, "")' in app
     # Boletim anterior vira base de comparação com % e o que olhar.
     assert "boletim anterior:" not in app
     assert "base de comparação:" in app
     assert "se inflação e Selic subirem de novo" in app
-    # Linha sem anterior/esperado ganha consequência prática.
+    # Consequência em toda linha, cadeia completa.
+    assert "acima do esperado, segura o corte da Selic; a curva abre" in app
     assert "consumo forte lá segura o juro americano alto" in app
     assert "China forte sustenta minério e exportação brasileira" in app
-    # Nota curta.
-    assert "Impacto é quanto o dado costuma mexer" not in app
-    assert "Horários de Brasília · toque no nome do dado" in app
+    # Nota curta; clique no conceito preservado.
+    assert "Toque no nome do dado: o que é e por que importa." in app
+    assert '<details class="conceito">' in app
