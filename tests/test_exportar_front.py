@@ -576,3 +576,19 @@ def test_matriz_sem_celula_em_branco(dados):
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert "Quanto paga hoje" in app and "precoClasse" in app
     assert 'test(/sem preço/.test(m.preco' not in app  # não apaga mais
+
+
+def test_spark_janela_por_frequencia():
+    """Wallace 21/12: gráfico tem que declarar a janela e terminar no
+    valor exibido. Mensal não pode virar 90 meses (7,5 anos)."""
+    import pandas as pd
+    for freq, rotulo in (("D", "90 pregões"), ("M", "24 meses"),
+                         ("Q", "24 trimestres")):
+        frame = pd.DataFrame({
+            "data": pd.date_range("2020-01-01", periods=200, freq=freq),
+            "valor": range(200)})
+        spark, janela = exportar_front._spark_com_janela(frame)
+        assert rotulo in janela and spark[-1] == 199
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert 'corForcada === "direcao"' in app  # verde/vermelho só Lá fora
+    assert "gráfico: ${esc(t.sparkJanela)}" in app

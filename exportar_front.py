@@ -397,21 +397,42 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
 
 
 def _spark(frame, pontos: int = 36) -> list:
-    """Série curta p/ sparkline: últimos ~90 pregões ou 24 meses."""
+    return _spark_com_janela(frame, pontos)[0]
+
+
+def _spark_com_janela(frame, pontos: int = 36):
+    """Sparkline + janela declarada, pela frequência real da série.
+
+    Antes: série com >80 observações pegava 90 pontos — mensal virava
+    7,5 anos (desemprego 12,4 -> 5,1) sem declarar, ao lado de diária
+    de 90 pregões. Agora: diária 90 pregões, mensal 24 meses,
+    trimestral 24 trimestres. Último ponto é sempre o valor exibido.
+    """
     if frame is None:
-        return []
+        return [], ""
     try:
         serie = frame.dropna(subset=["data", "valor"]).sort_values("data")
+        serie = serie[serie["data"].notna()]
     except Exception:
-        return []
+        return [], ""
     if len(serie) < 4:
-        return []
-    janela = serie.tail(90 if len(serie) > 80 else 24)
+        return [], ""
+    gaps = serie["data"].diff().dt.days.dropna()
+    gap = float(gaps.median()) if len(gaps) else 30
+    if gap <= 10:
+        n, rotulo = 90, "últimos 90 pregões"
+    elif gap <= 45:
+        n, rotulo = 24, "últimos 24 meses"
+    else:
+        n, rotulo = 24, "últimos 24 trimestres"
+    janela = serie.tail(n)
+    if len(janela) < n:
+        rotulo = f"últimas {len(janela)} observações"
     valores = [float(v) for v in janela["valor"]]
     if len(valores) > pontos:
         passo = (len(valores) - 1) / (pontos - 1)
         valores = [valores[round(i * passo)] for i in range(pontos)]
-    return [_round(v, 4) for v in valores]
+    return [_round(v, 4) for v in valores], rotulo
 
 
 def _referencia_detalhe(nome, frame, valor, leitura=""):
@@ -1706,7 +1727,8 @@ class Exportador:
                             "contextualizar o nível")
         if callable(leitura):
             leitura = leitura(valor, delta)
-        return {**base, "spark": _spark(spark_frame),
+        spark, spark_janela = _spark_com_janela(spark_frame)
+        return {**base, "spark": spark, "spark_janela": spark_janela,
                 "referencia_detalhe": _referencia_detalhe(
                     nome, spark_frame, valor, leitura or ""),
                 "valor": prefixo + term.fmt_br(valor, decimais, sufixo),
@@ -2052,7 +2074,7 @@ class Exportador:
                         serie, decimais=2 if nome == "UST 10a" else 1,
                         sufixo="%" if nome == "UST 10a" else ""),
                     "leitura": leitura_fn(valor_mundo, semana_mundo),
-                    "spark": _spark(serie),
+                    "spark": _spark(serie), "spark_janela": _spark_com_janela(serie)[1],
                     "referencia_detalhe": _referencia_detalhe(
                         nome, serie, valor_mundo),
                     "proxima": mercado})
