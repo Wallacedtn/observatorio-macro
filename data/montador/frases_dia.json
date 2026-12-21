@@ -10,7 +10,7 @@
       ],
       "consultivo": [
         "Queria te mostrar uma operação antes de quarta, quando sai a prévia da inflação. O Focus espera 0,70% no mês, no IPCA cheio, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
-        "Se a gente esperar o número, decide junto com todo mundo — e condição boa de {produto} não fica esperando. Decidindo hoje, você usa a condição atual, sem depender do número de quarta. O dólar caiu 1,61% na semana, mas isso não segura essa condição até lá.",
+        "Se a gente esperar o número, decide junto com todo mundo — e condição boa de {produto} não fica esperando. Decidindo hoje, você usa a condição atual, sem depender do número de quarta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente olhar isso com calma, com os números na mesa."
       ]
@@ -38,7 +38,7 @@
       ],
       "consultivo": [
         "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus espera 0,70% no mês no IPCA cheio e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
-        "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo hoje, a troca é feita com ela na mesa. O dólar caiu 1,61% na semana, mas não é ele que decide essa troca.",
+        "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo hoje, a troca é feita com ela na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente comparar com o que você tem hoje, posição a posição."
       ]
@@ -79,7 +79,7 @@
         "Me sinaliza o melhor horário que eu te mando os números."
       ],
       "consultivo": [
-        "Se a decisão for pelos números, queria que você visse a conta completa antes de movimentar. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses, dólar caindo 1,61% na semana e, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
+        "Se a decisão for pelos números, queria que você visse a conta completa antes de movimentar. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
         "Esperar quarta não melhora a comparação: o dado mexe com a expectativa de juro pra todo mundo ao mesmo tempo, e a condição de {produto} que tenho hoje pode mudar junto com as taxas. Comparando agora, você decide com a condição real na mesa, não com uma promessa pós-dado.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente passar item a item."
@@ -94,7 +94,7 @@
       ],
       "consultivo": [
         "Queria revisitar sua previdência com o calendário a favor: aporte até o fim do ano, no PGBL, deduz até 12% da renda tributável de quem declara no modelo completo, e ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o aporte também entra num juro alto, não num dinheiro parado.",
-        "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio, e faz sentido olhar o dado — mas ele não é motivo pra adiar o aporte: o benefício fiscal é do ano-calendário e não volta em janeiro. A gente escolhe {produto} agora, garante a dedução deste ano e a gente ajusta a carteira depois do dado.",
+        "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio, e faz sentido olhar o dado — mas ele não é motivo pra adiar o aporte: o benefício fiscal é do ano-calendário e não volta em janeiro. A gente escolhe {produto} agora, preserva a chance da dedução deste ano, pra quem declara no modelo completo, e a gente ajusta a carteira depois do dado.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário pra gente montar os dois cenários com os seus números."
       ]

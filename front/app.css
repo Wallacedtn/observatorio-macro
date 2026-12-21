@@ -122,7 +122,7 @@ details.imp-det{margin-top:3px}
 .cons-top{grid-column:1/-1;color:#93a1b8;font-size:.85rem}
 .cons-det{padding:.4rem 0 .2rem;display:grid;gap:.25rem}
 .cons-pro{color:#f5b942}.cons-contra{color:#93a1b8}.cons-neutro{color:#93a1b8}
-.cons-ant{color:#7aa2f7;font-size:.75rem;border:1px solid #2b3f63;border-radius:99px;padding:0 .4rem}
+.cons-ant{color:#93a1b8;font-size:.75rem;border:1px solid #2b3f63;border-radius:99px;padding:0 .4rem}
 .cons-cons{color:#e8edf5}
 /* tripé clicável: nível + referência + consequência */
 details.explica .det{background:#0b1220;border:1px solid #2b3d5c;border-radius:9px;padding:9px 11px;max-width:460px;line-height:1.55;text-align:left;white-space:normal}
@@ -144,8 +144,8 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .ag-ev{font-size:14.5px;font-weight:600;line-height:1.35}
 .ag-sub{color:#93a1b8;font-weight:400}
 .ag-imp{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:2px}
-.ag-imp.alto{color:#f87171;border:1px solid #4a2323;background:#241114}
-.ag-imp.medio{color:#f5b942;border:1px solid #4a3a14;background:#241c0c}
+.ag-imp.alto{color:#e8edf5;border:1px solid #5b6b85;background:#1a2740}
+.ag-imp.medio{color:#c3cede;border:1px solid #2b3d5c}
 .ag-imp.baixo{color:#93a1b8;border:1px solid #2b3d5c}
 .ag-dir{text-align:right}
 .ag-nums{display:flex;gap:6px;align-items:baseline;justify-content:flex-end;font-size:14px;white-space:nowrap}

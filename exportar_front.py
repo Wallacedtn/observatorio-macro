@@ -543,7 +543,7 @@ def _referencia_detalhe(nome, frame, valor, leitura=""):
         return f"mínimo da série: {minimo:.1f}%".replace(".", ",")
     if nome == "Dívida bruta" and len(serie) >= 13:
         d12 = float(serie.iloc[-1]["valor"] - serie.iloc[-13]["valor"])
-        return f"{d12:+.1f} p.p. em 12 meses".replace(".", ",")
+        return f"{d12:+.1f}".replace(".", ",") + " p.p. em 12 meses"
     return ""
 
 
@@ -597,7 +597,13 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                            r"bilhões|bilhão|milhões|milhão)?|"
                            r"[\d.,]+\s*%|[\d.,]+\s*(?:pontos|p\.p\.)",
                            titulo or "", _re.I)
-            if m:
+            if m and m.group(0).strip() not in (porque or ""):
+                porque += (" Número projetado no título: "
+                           + m.group(0).strip()
+                           + " (fonte: título da notícia).")
+            elif _re.search(r"[\d.,]+\s*%|R\$\s*[\d.,]+", porque or ""):
+                pass  # número+fonte já no porquê (ex.: Focus na base)
+            elif m:
                 porque += (" Número projetado no título: "
                            + m.group(0).strip()
                            + " (fonte: título da notícia; sem consenso "
@@ -648,7 +654,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 "aumenta", "aumentou", "sobe", "subiu", "eleva", "elevou"):
             selo("pré", "pressiona",
                  "Fato: inflação esperada maior (revisão publicada) "
-                 "segura a Selic alta e pressiona a taxa longa.")
+                 "segura a Selic alta; a curva tende a abrir e quem tem pré longo perde na marcação.")
         if (tem("inflacao nos eua", "inflacao dos eua",
                 "inflacao americana") and tem(
                     "subiu", "sobe", "acelerou", "acelera",
@@ -659,7 +665,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 "juros americanos sobem", "fed elevou",
                 "fed eleva os juros", "fed aumentou os juros"):
             selo("pré", "pressiona",
-                 "Fato: inflação/juro americano maior puxa a taxa longa.")
+                 "Fato: juro americano maior puxa o juro longo no Brasil pra cima; quem tem pré longo perde na marcação.")
         if tem("ipca acima", "inflacao acima do esperado"):
             selo("pré", "pressiona",
                  "Fato: inflação acima do esperado adia corte de Selic.")
@@ -714,7 +720,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                "subir os juros"):
             espera = "pressiona"
             nota = ("a projeção publicada é de juro americano maior, "
-                    "que puxa a taxa longa aqui.")
+                    "que puxaria o juro longo aqui e faria quem tem pré longo perder na marcação.")
         elif tem("corte de juros", "cortar os juros", "deve cair",
                  "pode cair"):
             espera = "favorece"
@@ -839,16 +845,16 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                  "azul é o lado projetado.", "selic"))
     if tem("ipca-15", "ipca", "inflacao") and not tem("eua", "americana"):
         espera = None
-        nota = ("quando sair, acima do esperado pressiona a taxa longa "
-                "e abaixo alivia.")
+        nota = ("quando sair, acima do esperado abre a curva e quem tem "
+                "pré longo perde na marcação; abaixo, o contrário.")
         if tem("pode acelerar", "deve acelerar", "acelerar"):
             espera = "pressiona"
-            nota = ("a projeção publicada é de aceleração, que "
-                    "pressiona a taxa longa.")
+            nota = ("a projeção publicada é de aceleração, que abriria a "
+                    "curva e faria quem tem pré longo perder na marcação.")
         elif tem("pode desacelerar", "deve desacelerar", "desacelerar"):
             espera = "favorece"
-            nota = ("a projeção publicada é de desaceleração, que "
-                    "alivia a taxa longa.")
+            nota = ("a projeção publicada é de desaceleração, que fecharia "
+                    "a curva e faria quem tem pré longo ganhar na marcação.")
         elif tem("ipca-15") and exp.get("ipca-15"):
             e = exp["ipca-15"]
             if e.get("valor") is not None and e.get("anterior") is not None:
@@ -1761,7 +1767,7 @@ class Exportador:
                                f"{term.fmt_br(valor, 2, '%')} "
                                "(não é consenso da reunião)")
         elif is_br and "ipca" in texto and "regional" not in texto:
-            expectativa = self._focus_ipca_mensal(data_fim) or expectativa
+            expectativa = self._focus_ipca_mensal(data_fim, previa="15" in texto) or expectativa
         elif is_br and "pib" in texto:
             valor = self._focus_value("PIB Total", ano)
             if valor is not None:
@@ -1784,8 +1790,8 @@ class Exportador:
                 bits = [f"{r['label'].split(' (')[0]} {focus['current_year']} "
                         f"{term.fmt_br(r['current'], r['decimals'])}"
                         for r in focus["rows"]]
-                anterior = (f"Boletim Focus anterior "
-                            f"({focus['date']:%d/%m/%Y}): "
+                anterior = (f"Focus anterior "
+                            f"(coleta até {focus['date']:%d/%m/%Y}): "
                             + " · ".join(bits))
                 if expectativa == AUSENTE:
                     expectativa = ("é a própria divulgação das expectativas; "
@@ -1797,7 +1803,7 @@ class Exportador:
             expectativa = "sem consenso coletado nesta base"
         return anterior, expectativa
 
-    def _focus_ipca_mensal(self, data_fim):
+    def _focus_ipca_mensal(self, data_fim, previa=False):
         term = self.m["term"]
         if not self.ok(term.SRC_FOCUS):
             return None
@@ -1817,8 +1823,10 @@ class Exportador:
             if not base_zero.empty:
                 frame = base_zero
         # IPCA cheio sai no mês seguinte ao de referência (12/01 divulga
-        # dez): o esperado é o do mês de referência, não o do evento.
-        alvo = self.pd.Timestamp(data_fim).to_period("M") - 1
+        # dez): esperado do mês anterior. IPCA-15 sai no próprio mês de
+        # referência (23/12 divulga dez): esperado do mês do evento.
+        # Trocar os dois punha novembro já realizado como "esperado".
+        alvo = self.pd.Timestamp(data_fim).to_period("M") - (0 if previa else 1)
         subset = frame[(frame["Indicador"] == "IPCA")
                        & (frame["DataReferencia"].dt.to_period("M") == alvo)]
         if subset.empty:
@@ -1826,7 +1834,7 @@ class Exportador:
         item = subset.sort_values("Data").iloc[-1]
         return (f"Focus IPCA {alvo.strftime('%m/%Y')}: "
                 f"{term.fmt_br(item['Mediana'], 2, '%')} "
-                f"(boletim {self.pd.Timestamp(item['Data']):%d/%m/%Y})")
+                f"(coleta até {self.pd.Timestamp(item['Data']):%d/%m/%Y})")
 
     def overnight(self, noticias=None):
         term, abertura = self.m["term"], self.m["abertura"]
@@ -2649,7 +2657,8 @@ class Exportador:
                 f" A Selic esperada para o fim de {focus['current_year'] + 1} "
                 f"é {term.fmt_br(selic_proximo['next'], 2, '%')}: é "
                 "expectativa de mercado, não decisão do Banco Central.")
-        leitura += f" Boletim de {focus['date']:%d/%m/%Y}."
+        leitura += (f" Coleta até {focus['date']:%d/%m/%Y}; mediana de quem "
+                    "respondeu nos últimos 30 dias, a base do boletim semanal.")
         return {"boletim": focus["date"].strftime("%d/%m/%Y"),
                 "linhas": linhas,
                 "leitura": leitura,
@@ -2707,7 +2716,7 @@ class Exportador:
                         f"{term.fmt_br(r['current'], r['decimals'])}"
                         for r in focus["rows"]]
                 facts["focus"] = (" · ".join(bits)
-                                  + f" (boletim {focus['date']:%d/%m/%Y})")
+                                  + f" (coleta até {focus['date']:%d/%m/%Y})")
         facts["semana"] = semana
         escolhida = next(
             (n for n in (noticias or []) if n.get("impacto_posicoes")), None)
@@ -2832,7 +2841,7 @@ class Exportador:
                     term.fmt_br(_num(row.get("pontos")), 1, " pts"),
                     term.fmt_br(_num(row.get("delta_pts")), 1, " pts",
                                 signed=True) + " vs mês anterior",
-                    str(row.get("mes_ref") or AUSENTE), "FGV IBRE"))
+                    (lambda m: f"{m[5:7]}/{m[:4]}" if len(m)==7 and m[4]=="-" else m)(str(row.get("mes_ref") or AUSENTE)), "FGV IBRE"))
         else:
             linhas.append(self._linha("Confiança FGV", AUSENTE, FORA,
                                       AUSENTE, "FGV IBRE"))
@@ -3320,6 +3329,11 @@ class Exportador:
                     if any(b in junto for b in
                            ("sem compromisso", "sem pressa", "rapidinho")):
                         return None
+            from datetime import timedelta
+            validas = {self.agora.date().isoformat(),
+                       (self.agora.date() + timedelta(days=1)).isoformat()}
+            if bruto.get("data") not in validas:
+                return None  # frase vencida não finge ser de hoje
             return {"data": bruto.get("data"), "frases": frases}
         except Exception:
             return None

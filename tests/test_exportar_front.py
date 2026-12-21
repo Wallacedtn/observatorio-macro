@@ -420,7 +420,7 @@ def test_fgv_seis_indices_leitura_mais_recente(tmp_path):
            if linha["rotulo"].startswith("Confiança FGV —")]
     assert len(fgv) == 6
     assert [linha["rotulo"].split("Índice ")[-1] for linha in fgv] == siglas
-    assert all(linha["referencia"] == "2026-12" for linha in fgv)
+    assert all(linha["referencia"] == "12/2026" for linha in fgv)
     assert all(linha["valor"] == "92,5 pts" for linha in fgv)
 
 
@@ -457,7 +457,7 @@ def test_selos_noticia_seta_e_classe():
     assert "Cenário base" in div[0]["porque"]
     assert "83,3% do PIB" in div[0]["porque"]
     assert "sem azul" in div[0]["porque"]
-    assert "pré perde (▼)" in div[0]["porque"]
+    assert "derruba o preço de quem já tem título prefixado longo" in div[0]["porque"]
     # Com cenário base nominal (estoque DPF): nominal futuro > hoje
     # é aritmética, não expectativa — sem azul, hover com horizonte,
     # crescimento implícito e os dois números.
@@ -516,12 +516,14 @@ def test_selos_noticia_seta_e_classe():
     # Projeção com direção publicada: azul no lado esperado.
     eua = exportar_front.selos_noticia(
         "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda")
+    # Sem número projetado, sem azul: direção publicada sem tamanho
+    # não marca lado esperado (regra Wallace 21/12).
     assert [(x["classe"], x["estado"], x["espera"]) for x in eua] == [
-        ("pré", "projecao", "pressiona")]
+        ("pré", "projecao", None)]
     # Azul sempre diz o número/fonte ou avisa que não há consenso:
     # dívida traz R$ 11,5 trilhões do título; EUA sem número avisa.
     assert "cenário base" in div[0]["porque"]
-    assert "sem número de consenso" in eua[0]["porque"]
+    assert "sem número" in eua[0]["porque"] and "sem lado esperado" in eua[0]["porque"]
     selic = exportar_front.selos_noticia(
         "juros", "Selic cai para 13,25% em 2027, projeta Focus", bases)
     assert "Selic hoje 13,75%" in selic[0]["porque"]
@@ -781,7 +783,7 @@ def test_montador_frase_do_dia_dois_tons():
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert "FRASES_DIA" in app and "montador_dia" in app
     assert '"direto", "Direto"' in app and '"consultivo", "Consultivo"' in app
-    assert "um título de crédito privado" in app
+    assert "uma operação de renda fixa" in app
     assert "renda fixa de banco bom" in app
     assert "um título pré-fixado mais longo" in app
     for banida in ("sem compromisso", "sem pressa", "rapidinho"):
@@ -829,13 +831,13 @@ def test_focus_didatico_consequencia_sem_repetir_periodo():
     assert "rev.spark.slice(-10)" in app
     # Câmbio acumula em R$, não em p.p. (erro da tela antiga).
     assert 'sinal}R$ ${fmt(Math.abs(q.acumulado))}' in app
-    for cons in ("segura o corte da Selic", "pós continua pagando bem",
+    for cons in ("segura o corte da Selic", "Pós segue acompanhando a Selic",
                  "derruba o lucro das empresas e aumenta o risco de quem emprestou pra elas",
-                 "pressiona a inflação importada"):
+                 "encarece o que o Brasil importa"):
         assert cons in app, cons
     # Varredura: número sem utilidade ganha consequência ou sai.
     for txt in ("ritmo recente:", "praticamente parado no mês",
                 "colchão do BC contra saída de dólar",
                 "a mais que o juro longo dos EUA",
-                "inflação difícil de cair"):
+                "parte que demora a cair"):
         assert txt in app, txt
