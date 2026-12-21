@@ -434,7 +434,21 @@ def _spark_com_janela(frame, pontos: int = 36):
     else:
         n, rotulo = 9, "últimos 8 trimestres"
     janela = serie.tail(n)
-    if len(janela) < n:
+    if gap <= 10 and len(janela) >= 2:
+        # Buraco na base (curva 08/09 -> 18/12): desenhar os pontos
+        # como 30 pregões contínuos mente o caminho. Trunca depois
+        # do último gap > 10 dias; sobrando < 4 pontos, suprime.
+        datas = list(janela["data"])
+        corte = 0
+        for i in range(1, len(datas)):
+            if (datas[i] - datas[i - 1]).days > 10:
+                corte = i
+        if corte:
+            janela = janela.iloc[corte:]
+            if len(janela) < 4:
+                return [], ""
+            rotulo = f"últimos {len(janela) - 1} pregões (base com buraco antes)"
+    if len(janela) < n and "buraco" not in rotulo:
         rotulo = f"últimas {len(janela)} observações"
     valores = [float(v) for v in janela["valor"]]
     return [_round(v, 4) for v in valores], rotulo
@@ -628,24 +642,30 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                       "preveem", "tende a", "sinaliza", "deve fechar",
                       "fechar o ano", "ameaca", "risco de", "quer ",
                       "pretende", "planeja", "promete")
+    def sobe_txt(a):
+        return tem(a + " sobe", a + " subiu", a + " em alta", a + " alta",
+                   a + " avanca", a + " avancou", a + " engata alta",
+                   a + " fecha em alta", a + " fecha no azul",
+                   a + " opera em alta")
+    def cai_txt(a):
+        return tem(a + " cai", a + " caiu", a + " recua", a + " recuou",
+                   a + " em queda", a + " queda", a + " engata queda",
+                   a + " fecha em queda", a + " fecha no vermelho",
+                   a + " opera em queda", a + " desaba")
     if not tem("bolsa deve", "ibovespa deve", "bolsa pode",
                "ibovespa pode") and (
-            tem("ibovespa sobe", "bolsa sobe", "ibovespa alta",
-                "bolsa em alta", "bolsa avanca") or
+            sobe_txt("ibovespa") or sobe_txt("bolsa") or
             (tem("inicio positivo") and tem("ibovespa", "bolsa"))):
         selo("bolsa", "favorece",
              "Fato: bolsa subindo no pregão, quem está em ações ganha.")
-    if tem("ibovespa cai", "bolsa cai", "ibovespa recua",
-           "bolsa em queda") and not tem(
+    if (cai_txt("ibovespa") or cai_txt("bolsa")) and not tem(
             "bolsa deve", "ibovespa deve", "bolsa pode", "ibovespa pode"):
         selo("bolsa", "pressiona",
              "Fato: bolsa caindo no pregão, quem está em ações perde.")
-    if tem("dolar cai", "dolar recua", "dolar fecha em queda") and \
-            not tem("dolar deve", "dolar pode"):
+    if cai_txt("dolar") and not tem("dolar deve", "dolar pode"):
         selo("câmbio", "pressiona",
              "Fato: dólar caindo, quem tem dólar perde na conversão.")
-    if tem("dolar sobe", "dolar alta", "dolar avanca") and \
-            not tem("dolar deve", "dolar pode"):
+    if sobe_txt("dolar") and not tem("dolar deve", "dolar pode"):
         selo("câmbio", "favorece",
              "Fato: dólar subindo, quem tem dólar ganha na conversão.")
     if not expectativa:
@@ -856,17 +876,18 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             nota = ("a projeção publicada é de desaceleração, que fecharia "
                     "a curva e faria quem tem pré longo ganhar na marcação.")
         elif tem("ipca-15") and exp.get("ipca-15"):
+            # Focus do IPCA cheio não é consenso da prévia: comparar
+            # com o IPCA-15 anterior inventava direção. Sem azul.
             e = exp["ipca-15"]
-            if e.get("valor") is not None and e.get("anterior") is not None:
-                espera = ("pressiona" if e["valor"] > e["anterior"]
-                          else "favorece" if e["valor"] < e["anterior"]
-                          else None)
-                nota = ("mercado espera %s%% (%s), contra %s%% no mês "
-                        "anterior." % (
+            if e.get("valor") is not None:
+                nota = ("o Focus espera %s%% pro IPCA cheio do mês "
+                        "(%s) — não é consenso da prévia, por isso sem "
+                        "lado esperado marcado. Acima do que o mercado "
+                        "precifica, a curva abre e quem tem pré longo "
+                        "perde na marcação; abaixo, fecha e ganha." % (
                             str(e["valor"]).replace(".", ","),
-                            e.get("rotulo", "Focus"),
-                            str(e["anterior"]).replace(".", ",")))
-        proj("pré", espera, "Projeção: inflação " + nota if "mercado espera" in nota else com_base("Projeção: inflação " + nota, "ipca_mensal"))
+                            e.get("rotulo", "Focus")))
+        proj("pré", espera, "Projeção: inflação — " + nota if "Focus espera" in nota else com_base("Projeção: inflação " + nota, "ipca_mensal"))
     if tem("dolar deve cair", "dolar pode cair"):
         proj("câmbio", "pressiona",
              com_base("Projeção: dólar menor reduziria o ganho de quem tem "
@@ -1601,9 +1622,9 @@ class Exportador:
         expectativa_curta = numero(expectativa)
         if expectativa_curta and "focus" in _sem_acento(expectativa):
             if "ipca-15" in texto or "ipca 15" in texto:
-                expectativa_curta += " · Focus IPCA cheio"
+                expectativa_curta += " · Focus IPCA cheio (não é consenso da prévia)"
             elif "copom" in texto or "selic" in texto:
-                expectativa_curta += " · Focus fim de ano"
+                expectativa_curta += " · Focus fim de ano (não é consenso da decisão)"
             elif "pib" in texto:
                 expectativa_curta += " · Focus PIB no ano"
         if "focus" in texto and anterior and ":" in str(anterior):
@@ -2207,8 +2228,9 @@ class Exportador:
             "Juro nominal de mercado para 10 anos; embute prêmio fiscal e de prazo.",
             valor=anbima, delta=anbima_delta, delta_sufixo=" bp",
             delta_decimais=0, sufixo="% a.a.",
-            delta_rotulo=("vs pregão anterior da curva"
-                          if anbima_delta is not None else None),
+            delta_rotulo=(f"vs curva anterior ({anbima10_frame.iloc[-2]['data']:%d/%m/%Y})"
+                          if anbima_delta is not None
+                          and len(anbima10_frame) >= 2 else None),
             referencia=anbima_ref.strftime("%d/%m/%Y") if anbima_ref else None,
             contexto_frame=anbima10_frame,
             explicacao="Taxa que o mercado cobra para emprestar ao governo "
@@ -2868,6 +2890,27 @@ class Exportador:
                              signed=True) + " vs mês anterior"
                  if item.get("var_mensal_pp") is not None else FORA),
                 item.get("referencia") or AUSENTE, "BCB/SGS"))
+        # Primário 12m existe na base: entra na seção fiscal.
+        try:
+            prim = self._serie("data/fiscal/resultado_primario_gc_bi.csv")
+            if prim is not None and "valor_bi" in prim.columns:
+                prim = prim.copy()
+                prim["acum12"] = self.pd.to_numeric(
+                    prim["valor_bi"], errors="coerce").rolling(12).sum()
+                prim = prim.dropna(subset=["acum12"])
+                if not prim.empty:
+                    valor_p = float(prim.iloc[-1]["acum12"])
+                    delta_p = (valor_p - float(prim.iloc[-2]["acum12"])
+                               if len(prim) >= 2 else None)
+                    linhas.append(self._linha(
+                        "Primário 12m gov. central",
+                        "R$ " + term.fmt_br(valor_p, 1, " bi"),
+                        (term.fmt_br(delta_p, 1, " bi", signed=True)
+                         + " vs mês anterior" if delta_p is not None else ""),
+                        self.pd.Timestamp(prim.iloc[-1]["data"]).strftime("%m/%Y"),
+                        "Tesouro Nacional"))
+        except Exception:
+            pass
         secoes.append({"titulo": "Fiscal e crédito", "linhas": linhas})
 
         linhas = []
@@ -2895,18 +2938,61 @@ class Exportador:
             linhas.append(self._linha(
                 "Diferencial BR–EUA 10a (diferença de juro longo; não é EMBI+/CDS)", AUSENTE, FORA,
                 AUSENTE, "ANBIMA × UST 10a"))
+        # Balança do mês existe na base: entra no setor externo.
+        try:
+            bal = term.read_csv(
+                self.raiz, "data/setor_externo/balanca_comercial_mensal_usd.csv")
+            if not bal.empty and "saldo_usd_milhoes" in bal.columns:
+                bal = bal.copy()
+                bal["data"] = self.pd.to_datetime(bal["data"], errors="coerce")
+                bal["valor"] = self.pd.to_numeric(
+                    bal["saldo_usd_milhoes"], errors="coerce") / 1000
+                bal = bal.dropna(subset=["data", "valor"]).sort_values("data")
+                if not bal.empty:
+                    valor_b = float(bal.iloc[-1]["valor"])
+                    delta_b = (valor_b - float(bal.iloc[-2]["valor"])
+                               if len(bal) >= 2 else None)
+                    linhas.append(self._linha(
+                        "Balança comercial mês",
+                        "US$ " + term.fmt_br(valor_b, 1, " bi"),
+                        (term.fmt_br(delta_b, 1, " bi", signed=True)
+                         + " vs mês anterior" if delta_b is not None else ""),
+                        self.pd.Timestamp(bal.iloc[-1]["data"]).strftime("%m/%Y"),
+                        "MDIC"))
+        except Exception:
+            pass
         secoes.append({"titulo": "Setor externo", "linhas": linhas})
 
+        def ref_fonte_juros(label):
+            # Ref/fonte reais por linha, nunca "cálculo próprio" solto.
+            if "esperado" in label:
+                return "", "Selic × Focus (BCB)"
+            if "realizado" in label:
+                return "12 meses", "CDI × IPCA (BCB/IBGE)"
+            if "IPCA+ 5a de mercado" in label:
+                curva = term.curve_data(self.raiz) if self.ok(term.SRC_CURVAS) else None
+                return (curva["date"].strftime("%d/%m/%Y") if curva else "",
+                        "curva ANBIMA")
+            if label.startswith("Tesouro"):
+                return "", "Tesouro Direto"
+            return "", "cálculo próprio"
         linhas = [{
             "rotulo": linha["label"], "valor": linha["value"],
-            "delta": linha["ruler"], "referencia": "", "fonte": "cálculo próprio",
+            "delta": linha["ruler"],
+            "referencia": ref_fonte_juros(linha["label"])[0],
+            "fonte": ref_fonte_juros(linha["label"])[1],
         } for linha in abertura.real_rate_ruler(self.raiz, self.approved, data)]
         if self.ok(term.SRC_FOCUS):
             for texto in abertura.focus_openings(self.raiz):
                 rotulo = ("Focus — horizonte longo (2 a 4 anos)"
                           if "horizonte longo" in texto
                           else "Focus — inflação por pedaço")
-                linhas.append(self._linha(rotulo, texto, "", "", "BCB/Focus"))
+                boletim = (term.focus_rows(self.raiz) or {}).get("date") \
+                    if self.ok(term.SRC_FOCUS) else None
+                linhas.append(self._linha(
+                    rotulo, texto, "",
+                    f"coleta até {boletim:%d/%m}" if boletim else "",
+                    "BCB/Focus"))
         secoes.append({"titulo": "Juros reais e expectativas",
                        "linhas": linhas})
         return {"secoes": secoes}
@@ -2933,7 +3019,9 @@ class Exportador:
         if "pos" in texto:
             chaves = ["cdi a.a.", "selic"]
         elif "prefix" in texto:
-            chaves = ["anbima 10a", "pre", "prefix"]
+            # Horizonte único 5a é do simulador/front; aqui sem curva
+            # 5a no ticker, não vender 10a como se fosse o mesmo prazo.
+            return "Pré 5 anos na curva da edição (ver simulador)"
         elif "bolsa" in texto:
             chaves = ["ibovespa"]
         elif "dolar" in texto or "exterior" in texto:
@@ -3244,7 +3332,7 @@ class Exportador:
         try:
             raw = term.read_csv(self.raiz, "data/noticias/noticias.csv")
             curated = self.m["conteudo_curadoria"].prepare_editorial_news(
-                raw, today=self.pd.Timestamp(self.agora.replace(tzinfo=None)), days=7)
+                raw, today=self.pd.Timestamp(self.agora.replace(tzinfo=None)), days=2)
             selected = self.m["conteudo_curadoria"].select_editorial_highlights(
                 curated, limit=24)
             items = list(self.m["content_lens"].build_content_briefing(
@@ -3264,7 +3352,7 @@ class Exportador:
         # promovia item brasileiro velho.
         if not items:
             self.ausente("noticias",
-                         "nenhuma manchete real nos últimos 7 dias na base")
+                         "nenhuma manchete real nos últimos 3 dias na base")
             return []
         out = []
         for item in items[:12]:
@@ -3303,6 +3391,9 @@ class Exportador:
                 "escopo": str(item["scope"]),
                 "por_que_importa": impacto["relevancia"],
                 "relevancia": impacto["relevancia"],
+                # Relevância numérica da curadoria p/ o front ordenar
+                # (texto de impacto não é número).
+                "relevancia_num": item.get("score"),
                 "categoria": impacto["categoria"],
                 "impacto_posicoes": impacto["impacto_posicoes"],
             })
@@ -3379,6 +3470,7 @@ class Exportador:
             "montador_dia": self.montador_dia(),
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
+                "referencia": i.get("referencia", ""),
             } for i in term.ticker_items(self.raiz, self.approved)],
             "ausencias": self.ausencias,
             "notas": [

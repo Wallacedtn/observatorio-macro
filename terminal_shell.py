@@ -247,55 +247,65 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
     """Itens do ticker com valores reais e fonte aprovada; resto é omitido."""
     items: list[dict] = []
 
-    def add(label, value_text, delta, *, up_is_bad=False, delta_suffix=""):
+    def add(label, value_text, delta, *, up_is_bad=False, delta_suffix="",
+            referencia=None):
         tone = _tone(delta, up_is_bad=up_is_bad)
         delta_text = ""
         if delta is not None and math.isfinite(delta) and abs(delta) >= 1e-9:
             delta_text = f"{_arrow(delta)} {fmt_br(abs(delta), 2, delta_suffix)}"
-        items.append({"label": label, "value": value_text, "delta": delta_text, "tone": tone})
+        # Data de referência junto: número velho não se vende como de hoje.
+        ref_txt = ""
+        if referencia is not None:
+            try:
+                ref_txt = pd.Timestamp(referencia).strftime("%d/%m/%Y")
+            except Exception:
+                ref_txt = str(referencia)
+        items.append({"label": label, "value": value_text, "delta": delta_text,
+                      "tone": tone, "referencia": ref_txt})
 
     if SRC_SELIC in approved:
-        value, delta, _ = _last_and_delta(_series(root, "data/curto_prazo/selic_meta_aa.csv"))
+        value, delta, ref = _last_and_delta(_series(root, "data/curto_prazo/selic_meta_aa.csv"))
         if value is not None:
-            add("SELIC", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.")
+            add("SELIC", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.", referencia=ref)
     if SRC_CDI in approved:
         frame = _series(root, "data/curto_prazo/cdi_diario.csv")
-        value, _, _ = _last_and_delta(frame)
+        value, _, ref = _last_and_delta(frame)
         if value is not None:
             annual = ((1 + value / 100) ** 252 - 1) * 100
-            add("CDI a.a.", fmt_br(annual, 2, "%"), None)
+            add("CDI a.a.", fmt_br(annual, 2, "%"), None, referencia=ref)
         from paineis_rodada2 import cdi_accumulated_12m
         accumulated = cdi_accumulated_12m(frame)
         if accumulated:
-            add("CDI 12m", fmt_br(accumulated["valor"], 2, "%"), None)
+            add("CDI 12m", fmt_br(accumulated["valor"], 2, "%"), None,
+                referencia=accumulated.get("referencia"))
     if SRC_IPCA in approved:
-        value, delta, _ = _last_and_delta(ipca_12m_series(root))
+        value, delta, ref = _last_and_delta(ipca_12m_series(root))
         if value is not None:
-            add("IPCA 12m", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.")
+            add("IPCA 12m", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.", referencia=ref)
     if SRC_IBC in approved:
-        value, delta, _ = _last_and_delta(ibc_monthly_series(root))
+        value, delta, ref = _last_and_delta(ibc_monthly_series(root))
         if value is not None:
-            add("IBC-Br m/m", fmt_br(value, 2, "%"), delta, delta_suffix=" p.p.")
+            add("IBC-Br m/m", fmt_br(value, 2, "%"), delta, delta_suffix=" p.p.", referencia=ref)
     if SRC_PTAX in approved:
         frame = _series(root, "data/curto_prazo/ptax_venda.csv")
-        value, _, _ = _last_and_delta(frame)
+        value, _, ref = _last_and_delta(frame)
         if value is not None:
-            add("PTAX", "R$ " + fmt_br(value, 4), _pct_delta(frame), up_is_bad=True, delta_suffix="%")
+            add("PTAX", "R$ " + fmt_br(value, 4), _pct_delta(frame), up_is_bad=True, delta_suffix="%", referencia=ref)
     if SRC_IBOV in approved:
         frame = _series(root, "data/curto_prazo/ibovespa_ipea.csv")
-        value, _, _ = _last_and_delta(frame)
+        value, _, ref = _last_and_delta(frame)
         if value is not None:
-            add("IBOVESPA", fmt_br(value, 0), _pct_delta(frame), delta_suffix="%")
+            add("IBOVESPA", fmt_br(value, 0), _pct_delta(frame), delta_suffix="%", referencia=ref)
     if SRC_CURVAS in approved:
-        value, delta_bp, _ = anbima_10y(root)
+        value, delta_bp, ref = anbima_10y(root)
         if value is not None:
-            add("ANBIMA 10a", fmt_br(value, 2, "%"), delta_bp, up_is_bad=True, delta_suffix=" bp")
+            add("ANBIMA 10a", fmt_br(value, 2, "%"), delta_bp, up_is_bad=True, delta_suffix=" bp", referencia=ref)
     if SRC_DIFERENCIAL in approved:
         frame = spread_series(root)
         if not frame.empty:
             value = float(frame.iloc[-1]["spread_pb"])
             delta = value - float(frame.iloc[-2]["spread_pb"]) if len(frame) >= 2 else None
-            add("DIF. BR–EUA", fmt_br(value, 0, " bp"), delta, up_is_bad=True, delta_suffix=" bp")
+            add("DIF. BR–EUA", fmt_br(value, 0, " bp"), delta, up_is_bad=True, delta_suffix=" bp", referencia=frame.iloc[-1]["data"])
     if SRC_MUNDO in approved:
         world = _world_frame(root)
         for label, column, decimals, suffix, up_is_bad in (
@@ -304,11 +314,12 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
             ("VIX", "vix_nivel", 1, "", True),
             ("WTI", "wti_usd", 2, "", False),
         ):
-            value, variation, _ = _world_last(world, column)
+            value, variation, ref = _world_last(world, column)
             if value is not None:
                 prefix = "US$ " if label == "WTI" else ""
                 add(label, prefix + fmt_br(value, decimals, suffix), variation,
-                    up_is_bad=up_is_bad, delta_suffix=" p.p." if label == "UST 10a" else "%")
+                    up_is_bad=up_is_bad, delta_suffix=" p.p." if label == "UST 10a" else "%",
+                    referencia=ref)
     return items
 
 

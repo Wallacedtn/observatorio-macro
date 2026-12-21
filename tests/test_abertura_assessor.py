@@ -262,10 +262,12 @@ def test_montador_front_na_voz_do_wallace():
     from pathlib import Path
     js = (Path(__file__).resolve().parent.parent
           / "front" / "app.js").read_text(encoding="utf-8")
-    assert "Aplicamos parte/totalidade de seu saldo em conta?" in js
-    assert "me sinaliza o melhor horário para contato" in js
-    assert "2 · Comparação" in js and "3 · Contexto do dia" in js
-    assert "Outra frase" in js and "1 · Direto" in js
+    # Frase do dia vem do arquivo (montador_dia), não de texto
+    # congelado no front; voz: pergunta direta + horário.
+    assert "montador_dia" in js and "estadoFraseDia" in js
+    assert "Me sinaliza o melhor horário" in (
+        Path(__file__).resolve().parent.parent
+        / "data/montador/frases_dia.json").read_text(encoding="utf-8")
     # conta só com taxa/prazo digitados; sem produto, sem taxa inventada
     assert "contaProduto" in js and "líquidos de IR" in js
     # parágrafos com linha em branco (tela e cópia) — Wallace 20/12 19:21

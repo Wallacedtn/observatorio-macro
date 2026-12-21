@@ -141,7 +141,7 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .ag-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#eef2f8}
 .ag-head-sub{font-size:12px;color:#67788f}
 .ag-head-dir{margin-left:auto;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#67788f;white-space:nowrap}
-.ag-cols,.ag-row{display:grid;grid-template-columns:50px 42px minmax(0,1fr) 72px 90px 54px;column-gap:10px;padding-left:14px;padding-right:14px;align-items:start}
+.ag-cols,.ag-row{display:grid;grid-template-columns:50px 42px minmax(0,1fr) 64px 118px 54px;column-gap:10px;padding-left:14px;padding-right:14px;align-items:start}
 .ag-cols{padding-top:9px;padding-bottom:8px;border-bottom:1px solid #1b2942;background:#0a1220}
 .ag-cols span{font-size:9.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#67788f}
 .ag-cols .r{text-align:right}
@@ -219,3 +219,38 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .ret-barra span{display:block;height:100%}
 
 .secao td:nth-child(2) b{white-space:nowrap}
+
+/* rodada proativa 21/12 20:17 */
+.ticker-ref{color:#71809a;font-size:11px;margin-left:5px}
+.estado-atencao{color:#f5b942}.estado-erro{color:#f87171}
+.ag-row.sem-nums{grid-template-columns:50px 42px minmax(0,1fr) 54px}
+.ag-row.sem-nums .ag-cons{max-width:none}
+.curva-cheia{margin-top:12px}
+.curva-cheia .card{width:100%}
+.brasil-tab{font-variant-numeric:tabular-nums;table-layout:fixed}
+.brasil-tab .c-nome{width:30%}.brasil-tab .c-valor{width:15%}
+.brasil-tab .c-leitura{width:37%}.brasil-tab .c-ref{width:18%}
+.brasil-tab td:nth-child(2){text-align:right;white-space:nowrap}
+.brasil-tab .leitura-cell{text-align:left;line-height:1.45}
+.brasil-tab .ref-cell{text-align:right;white-space:normal}
+.brasil-tab th.th-leitura{text-align:left}
+.var-pill.cautela{color:#f5b942;border-color:#4a3a14;background:#241c0d}
+.aviso-conflito{color:#f5b942}
+.dados-tab{font-variant-numeric:tabular-nums}
+.dados-tab td,.dados-tab th{text-align:left}
+.dados-tab td:nth-child(2){white-space:nowrap;font-weight:700}
+.estado-real{font-size:13px;color:#c3cede;margin-bottom:8px}
+/* Focus sem overflow: texto da sequencia quebra, tabela cabe */
+.focus-seq{white-space:normal;overflow-wrap:break-word;max-width:520px}
+table td{overflow-wrap:break-word}
+@media(max-width:760px){
+  .ag-row.sem-nums{grid-template-columns:62px minmax(0,1fr) auto}
+  .brasil-tab{font-size:12.5px}
+  .brasil-tab .c-nome{width:28%}.brasil-tab .c-valor{width:16%}
+  .brasil-tab .c-leitura{width:36%}.brasil-tab .c-ref{width:20%}
+  .brasil-tab td:nth-child(2){white-space:normal}
+  .dados-tab th:nth-child(4),.dados-tab td:nth-child(4),
+  .dados-tab th:nth-child(5),.dados-tab td:nth-child(5){display:none}
+}
+
+.curva-svg{width:100%;height:300px;display:block}

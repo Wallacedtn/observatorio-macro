@@ -530,15 +530,17 @@ def test_selos_noticia_seta_e_classe():
     assert [(x["classe"], x["estado"], x["espera"]) for x in selic] == [
         ("pré", "projecao", "favorece"),
         ("pós", "projecao", "pressiona")]
-    # Expectativa na base (Focus/agenda): IPCA-15 esperado 0,70%
-    # contra 0,22% anterior -> azul ▼ pré, com fonte no porquê.
+    # Focus do IPCA cheio (0,70%) não é consenso da prévia: comparar
+    # com o IPCA-15 anterior (0,22%) inventava azul. Sem lado marcado,
+    # número rotulado pelo que é (rodada 21/12 20:17).
     exp = {"ipca-15": {"valor": 0.70, "anterior": 0.22,
                        "rotulo": "Focus IPCA 12/2026 (boletim 11/12)"}}
     ipca15 = exportar_front.selos_noticia(
         "inflacao", "Mercado à espera do IPCA-15, que sai amanhã", exp)
     assert [(x["classe"], x["estado"], x["espera"]) for x in ipca15] == [
-        ("pré", "projecao", "pressiona")]
+        ("pré", "projecao", None)]
     assert "Focus" in ipca15[0]["porque"]
+    assert "não é consenso da prévia" in ipca15[0]["porque"]
     # Sem expectativa na base, projeção fica sem azul.
     sem = exportar_front.selos_noticia(
         "inflacao", "Mercado à espera do IPCA-15, que sai amanhã")
@@ -586,7 +588,7 @@ def test_matriz_sem_celula_em_branco(dados):
     for item in dados["alocacao"]["matriz"]:
         assert item["preco"] and "sem preço" not in item["preco"], item
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert "Quanto paga hoje" in app and "precoClasse" in app
+    assert "Quanto paga (data na linha)" in app and "precoClasse" in app
     assert 'test(/sem preço/.test(m.preco' not in app  # não apaga mais
 
 
@@ -701,7 +703,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
         "Focus IPCA 12/2026: 0,70% (coleta até 15/12/2026)",
         data_evento=pd.Timestamp("2026-12-23"))
     assert ant == "0,22%"
-    assert esp == "0,70% · Focus IPCA cheio"
+    assert esp == "0,70% · Focus IPCA cheio (não é consenso da prévia)"
     assert ano == "0,25% em 12/25"
     # IPCA cheio: Focus mensal é comparável, sem qualificador; a
     # divulgação de 12/01 refere dez, ano passado é dez/25.
@@ -715,10 +717,10 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
         "Copom (BCB)", "",
         "Focus Selic fim de 2026: 13,75% (não é consenso da reunião)",
         data_evento=pd.Timestamp("2027-01-27"))
-    assert esp == "13,75% · Focus fim de ano"
+    assert esp == "13,75% · Focus fim de ano (não é consenso da decisão)"
     # Front: sem seta de direção comparando proxy Focus ao anterior.
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert "!/Focus/.test(esp)" in app
+    assert "espOutraSerie" in app
 
 def test_escada_selic_decisoes_24_meses():
     """Wallace 21/12: Selic sem gráfico ficou ruim. Escada de decisões
@@ -743,7 +745,7 @@ def test_proativa_1716_faixa_selo_e_linguagem():
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert r"faixa de (.+?) a (.+?)(?:;|\.(?:\s|$))" in app
     assert "tem IPCA+ longo no extrato" in app
-    assert "prateleira" not in app
+    assert "some da prateleira" not in app
     selos = exportar_front.selos_noticia(
         "fiscal",
         "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões em 2027",
@@ -838,7 +840,7 @@ def test_focus_didatico_consequencia_sem_repetir_periodo():
     # Varredura: número sem utilidade ganha consequência ou sai.
     for txt in ("ritmo recente:", "praticamente parado no mês",
                 "colchão do BC contra saída de dólar",
-                "a mais que o juro longo dos EUA",
+                "prêmio pra ficar no Brasil",
                 "parte que demora a cair"):
         assert txt in app, txt
 
@@ -851,13 +853,13 @@ def test_proximos_dias_igual_prototipo_opcao1():
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     css = (ROOT / "front" / "app.css").read_text(encoding="utf-8")
     # Grade de 6 colunas do protótipo, cabeçalho completo.
-    assert "grid-template-columns:50px 42px minmax(0,1fr) 72px 90px 54px" in css
+    assert "grid-template-columns:50px 42px minmax(0,1fr) 64px 118px 54px" in css
     assert "<span>Data</span><span>Hora</span><span>Dado</span>" in app
     assert '<span class="r">Anterior</span><span class="r">Esperado</span>' in app
     assert "Anterior → esperado" not in app
     # Números lado a lado: duas células próprias, sem empilhar.
     assert 'class="ag-nums-m' in app and ".ag-nums-m{display:contents}" in css
-    assert "ag-num-linha" not in app and "sem-num" not in app
+    assert "ag-num-linha" not in app  # sem-nums: linha sem número, sem travessão
     # Variação com sinal e cor, inclusive no Focus proxy do protótipo.
     assert "▲ +" in app and "▼ -" in app
     assert "!/Focus/.test(esp)" not in app
@@ -891,3 +893,48 @@ def test_noticia_horario_visivel_e_frescor_sem_hora_inventada():
     # Meia-noite = só data; futuro = relógio errado, hora suprimida.
     assert "(ts.hour, ts.minute, ts.second) == (0, 0, 0)" in lens
     assert "Timedelta(minutes=10)" in exportador
+
+
+def test_proativa_2017_gap_selos_agenda_montador():
+    """Rodada 21/12 20:17: gap de curva não vira 30 pregões, IPCA-15
+    sem delta/azul de série errada, selo alta/recua/engata, montador
+    Selic+ágio pós, amortização sem conta, VGBL sem dedução."""
+    import pandas as pd
+    # Spark diário com buraco de 3 meses: suprime (sobram 2 pontos).
+    datas = pd.bdate_range("2026-08-03", periods=29).tolist() + \
+        [pd.Timestamp("2026-12-17"), pd.Timestamp("2026-12-18")]
+    frame = pd.DataFrame({"data": datas, "valor": range(len(datas))})
+    spark, rotulo = exportar_front._spark_com_janela(frame)
+    assert spark == [] and rotulo == ""
+    # Selos: padrões de pregão alta/recua/engata.
+    for titulo, classe, direcao in (
+            ("Ibovespa engata alta com dólar em queda", "bolsa", "favorece"),
+            ("Bolsa recua e dólar sobe no pregão", "bolsa", "pressiona"),
+            ("Dólar recua com fluxo estrangeiro", "câmbio", "pressiona")):
+        selos = exportar_front.selos_noticia("mercado", titulo, {})
+        assert any(s["classe"] == classe and s["direcao"] == direcao
+                   for s in selos), (titulo, selos)
+    # IPCA-15: Focus cheio não é consenso da prévia, sem azul.
+    selos = exportar_front.selos_noticia(
+        "inflacao", "IPCA-15 no radar do mercado",
+        {"ipca-15": {"valor": 0.70, "anterior": 0.22,
+                     "rotulo": "Focus IPCA cheio"},
+         "bases": {}})
+    assert selos and all(s["espera"] is None for s in selos)
+    assert "não é consenso da prévia" in selos[0]["porque"]
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "const FRASES_DIA" not in app  # código morto removido
+    assert "tesouro selic|selic" in app  # Selic+ágio é pós
+    assert "amortiza|cupom" in app  # sem conta bullet
+    assert "No VGBL não há dedução" in app
+    assert "avisoConflito" in app and "estadoFraseDia" in app
+    assert "209.067" not in app and "R$ 5,70" not in app  # sem hardcoded
+    assert "taxas de hoje" not in app
+    assert "idadeDias(n) <= 2" in app  # teto de idade do hoje
+    assert "relevancia_num" in app
+    # Curadoria: branded/corporativo sem canal macro fora.
+    from conteudo_curadoria import _content_relevance
+    assert _content_relevance(
+        "PRIO vence cargas de petróleo em leilão", "") == 0.0
+    assert _content_relevance(
+        "Branded content: invista com juros altos", "") == 0.0

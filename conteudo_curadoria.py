@@ -225,6 +225,26 @@ def _content_relevance(title: str, summary: str) -> float:
         escape, texto_titulo
     ):
         return 0.0
+    # Branded content e fato corporativo solto sem canal macro no
+    # título (leilão de empresa, resultado de companhia) não é
+    # notícia macro, mesmo com "petróleo" no nome da empresa.
+    if re.search(
+        r"branded content|conteudo patrocinado|publicidade|"
+        r"informe publicitario|publieditorial",
+        texto,
+    ):
+        return 0.0
+    if re.search(
+        r"leilao|vencem cargas|vence cargas|resultado do trimestre|"
+        r"resultado da companhia|anuncia compra|anuncia aquisicao|"
+        r"anuncia fusao",
+        texto_titulo,
+    ) and not re.search(
+        r"selic|ipca|inflacao|juros|dolar|ibovespa|bolsa|divida|pib|"
+        r"focus|fiscal|reforma tributaria|cambio",
+        texto_titulo,
+    ):
+        return 0.0
     score = 4.0 * len(re.findall(_HIGH_SIGNAL, texto_titulo))
     score += 2.0 * len(re.findall(_MEDIUM_SIGNAL, texto_titulo))
     score += 1.0 * len(re.findall(_HIGH_SIGNAL, texto))

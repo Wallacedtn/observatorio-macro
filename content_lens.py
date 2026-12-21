@@ -113,6 +113,7 @@ def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
                 "date": _date_label(row.get("data")),
                 "published_at": _published_at(row.get("data")),
                 "link": _text(row.get("link")),
+                "score": score,
                 "assets": list(lens["assets"]),
                 "channel": str(lens["channel"]),
                 "watch": str(lens["watch"]),
