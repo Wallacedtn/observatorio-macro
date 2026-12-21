@@ -438,7 +438,26 @@ def focus_rows(root: Path) -> dict | None:
             older = year_rows[year_rows["Data"] <= latest_date - pd.Timedelta(days=28)]
             revisions[year] = (values[year] - float(older.iloc[-1]["Mediana"])
                                if values[year] is not None and not older.empty else None)
+        # Série semanal da mediana (última observação de cada semana ISO)
+        # + sequência de revisões: quantas das últimas 9 revisões semanais
+        # foram na mesma direção e quanto acumulou — foto parada não basta.
+        serie, sequencia = {}, {}
+        for year in (current_year, current_year + 1):
+            year_rows = subset[subset["ano_ref"] == year].sort_values("Data", kind="stable")
+            semanal = {}
+            for _, r in year_rows.iterrows():
+                semanal[r["Data"].isocalendar()[:2]] = float(r["Mediana"])
+            valores = list(semanal.values())[-16:]
+            serie[year] = valores
+            diffs = [valores[i] - valores[i - 1] for i in range(1, len(valores))][-9:]
+            sobe = sum(1 for x in diffs if x > 0.005)
+            cai = sum(1 for x in diffs if x < -0.005)
+            sequencia[year] = {
+                "semanas": len(diffs), "sobe": sobe, "cai": cai,
+                "acumulado": round(sum(diffs), 4) if diffs else None,
+            }
         rows.append({
+            "serie": serie, "sequencia": sequencia,
             "label": label,
             "current": values[current_year],
             "next": values[current_year + 1],

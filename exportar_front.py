@@ -495,6 +495,17 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
     def proj(classe, espera, porque):
         if any(x["classe"] == classe for x in selos):
             return
+        if espera:
+            import re as _re
+            m = _re.search(r"R\$\s*[\d.,]+\s*(?:trilhões|trilhão|"
+                           r"bilhões|bilhão|milhões|milhão)?|"
+                           r"[\d.,]+\s*%|[\d.,]+\s*(?:pontos|p\.p\.)",
+                           titulo or "", _re.I)
+            porque += (" Número projetado no título: " + m.group(0).strip()
+                       + " (fonte: título da notícia; sem consenso "
+                       "coletado na base)." if m else
+                       " Projeção publicada sem número de consenso — "
+                       "azul só marca o lado projetado no título.")
         selos.append({"classe": classe, "estado": "projecao",
                       "direcao": None, "espera": espera, "porque": porque})
 
@@ -507,7 +518,8 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                       "semana que vem", "projeta", "projetam", "projecao",
                       "estima ", "estimam", "estimativa", "preve ",
                       "preveem", "tende a", "sinaliza", "deve fechar",
-                      "fechar o ano", "ameaca", "risco de")
+                      "fechar o ano", "ameaca", "risco de", "quer ",
+                      "pretende", "planeja", "promete")
     if not tem("bolsa deve", "ibovespa deve", "bolsa pode",
                "ibovespa pode") and (
             tem("ibovespa sobe", "bolsa sobe", "ibovespa alta",
@@ -567,15 +579,22 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                  "Fato: Selic maior aumenta o carrego do pós-fixado.")
             selo("pré", "pressiona",
                  "Fato: Selic maior puxa a curva, pré perde na marcação.")
-        if tem("divida publica", "divida bruta", "deficit") and tem(
-                "sobe", "subiu", "aumenta", "aumentou", "recorde",
-                "atinge", "atingiu"):
+        if tem("divida publica", "divida bruta") and not tem(
+                "arrecadacao", "reduzir a divida", "quer ", "pretende") and tem(
+                "divida sobe", "divida subiu", "federal sobe", "federal subiu", "bruta sobe", "bruta subiu", "atinge recorde", "atingiu recorde", "divida aumenta",
+                "divida aumentou", "divida recorde", "divida atinge",
+                "divida atingiu"):
             selo("pré", "pressiona",
                  "Fato: dívida maior exige prêmio maior na taxa longa.")
             selo("IPCA+", "pressiona",
                  "Fato: dívida maior exige prêmio maior na taxa real.")
         return selos[:3]
     exp = expectativas or {}
+    bases = exp.get("bases") or {}
+    def com_base(nota, chave):
+        base = bases.get(chave)
+        return nota + (f" Cenário base: {base}." if base else
+                       " Sem cenário base coletado na base.")
     if tem("inflacao nos eua", "inflacao dos eua", "inflacao americana",
            "juros nos eua", "juros americanos", " fed ",
            "fed eleva", "fed corta"):
@@ -592,40 +611,111 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             espera = "favorece"
             nota = ("a projeção publicada é de juro americano menor, "
                     "que alivia a taxa longa aqui.")
-        proj("pré", espera, "Projeção: inflação/juro dos EUA " + nota)
-    if tem("divida publica", "divida bruta", "deficit"):
+        proj("pré", espera, com_base("Projeção: inflação/juro dos EUA " + nota, "ust10"))
+    if tem("deficit") and not tem("divida publica", "divida bruta"):
+        # Déficit é fluxo, não estoque: base é o primário, sem azul.
+        base_prim = bases.get("primario")
+        proj("pré", None,
+             "Projeção: déficit é fluxo (quanto falta no período), não "
+             "o estoque da dívida. Maior que o cenário base pressiona "
+             "a taxa longa (▼); menor, alivia."
+             + (f" Cenário base: {base_prim} (pode ser conceito "
+                "diferente do déficit do título)." if base_prim else
+                " Sem cenário base coletado."))
+    elif tem("divida publica", "divida bruta", "deficit"):
+        # Nível projetado sem cenário base comparável NÃO ganha azul.
+        # Dívida maior pressiona a taxa longa: pré/IPCA+ perdem (▼).
+        import re as _re2
         espera = None
-        if tem("pode alcancar", "alcancar", "sobe", "subir", "recorde",
-               "aumentar", "maior"):
+        pct = _re2.search(r"([\d.,]+)\s*%\s*(?:do\s*)?PIB",
+                          titulo or "", _re2.I)
+        base_div = bases.get("divida")
+        base_num = None
+        if base_div:
+            m = _re2.search(r"([\d.,]+)%", base_div)
+            if m:
+                base_num = float(m.group(1).replace(".", "")
+                                 .replace(",", "."))
+        if tem("quer ", "pretende", "planeja", "promete"):
+            espera = None
+        elif tem("deve subir", "pode subir", "vai subir", "aumentar",
+               "crescer"):
             espera = "pressiona"
-        if tem("cair", "queda", "menor", "reduzir"):
+        elif tem("deve cair", "pode cair", "vai cair", "reduzir",
+                 "queda da divida"):
             espera = "favorece"
-        porque = ("Projeção: dívida futura mexe com o prêmio da taxa "
-                  "longa" + ("; a projeção publicada aponta dívida " +
-                             ("maior." if espera == "pressiona"
-                              else "menor.") if espera
-                             else ", pra qualquer lado."))
+        elif pct and base_num is not None:
+            proj_num = float(pct.group(1).replace(".", "")
+                             .replace(",", "."))
+            espera = ("pressiona" if proj_num > base_num else
+                      "favorece" if proj_num < base_num else None)
+        # Cenário base nominal: estoque DPF em mercado (Tesouro).
+        base_dpf = bases.get("divida_dpf")
+        tri = _re2.search(r"R\$\s*([\d.,]+)\s*(?:trilhões|trilhão)",
+                          titulo or "", _re2.I)
+        dpf_num = None
+        if base_dpf:
+            md = _re2.search(r"R\$\s*([\d.,]+)\s*tri", base_dpf)
+            if md:
+                dpf_num = float(md.group(1).replace(".", "")
+                                .replace(",", "."))
+        # Nominal futuro > hoje é aritmética, não expectativa: sem azul.
+        if tri and dpf_num is not None:
+            espera = None
+            _h = _re2.search(r"em (20\d\d)", titulo or "")
+            _pt = float(tri.group(1).replace(".", "").replace(",", "."))
+            _cresc = round((_pt / dpf_num - 1) * 100)
+            nota_base = (f" Cenário base: {base_dpf}; projeção de "
+                         f"{tri.group(0)}"
+                         + (f" em {_h.group(1)}" if _h else "")
+                         + f" (+{_cresc}% sobre o estoque de hoje). "
+                         "Dívida nominal cresce com inflação e PIB: sem "
+                         "a trajetória esperada, maior que hoje não diz "
+                         "se é pior que o esperado — por isso sem azul.")
+        elif espera and pct:
+            nota_base = (f" Cenário base: {base_div}; projeção de "
+                         f"{pct.group(0)} difere dela na direção do azul.")
+        elif espera:
+            nota_base = (f" Cenário base: {base_div or 'sem cenário base coletado'}"
+                         "; azul é a direção explícita do título.")
+        elif base_div:
+            nota_base = (f" Cenário base: {base_div} — conceito "
+                         "diferente da Dívida Pública Federal nominal "
+                         "do título; sem o nível atual dela na base, "
+                         "não dá pra dizer se o número projetado é "
+                         "maior que o cenário base, por isso sem azul.")
+        else:
+            nota_base = (" Sem cenário base coletado na base, por "
+                         "isso sem azul.")
+        _mnum = _re2.search(r"R\$\s*[\d.,]+\s*(?:trilhões|trilhão|"
+                            r"bilhões|bilhão)?", titulo or "", _re2.I)
+        if _mnum and not espera:
+            nota_base = (f" Número projetado no título: "
+                         f"{_mnum.group(0).strip()}." + nota_base)
+        porque = ("Projeção: se a dívida vier maior que o cenário "
+                  "base, o prêmio da taxa longa sobe e o pré perde "
+                  "(▼); menor, o contrário." + nota_base)
         proj("pré", espera, porque)
-        proj("IPCA+", espera, porque.replace("taxa longa",
-                                             "taxa real longa"))
+        proj("IPCA+", espera, porque.replace("o pré perde",
+                                             "o IPCA+ perde"))
     if tem("selic", "juros") and not tem("eua", "americanos", " fed "):
-        if tem("selic sobe", "selic subir", "alta da selic",
+        if tem("selic sobe", "selic subir", "selic deve subir", "selic pode subir", "alta da selic",
                "elevar a selic", "subir a selic", "juros sobem",
                "alta de juros"):
             proj("pós", "favorece",
-                 "Projeção: Selic maior aumentaria o carrego do pós; "
-                 "azul é o lado projetado.")
+                 com_base("Projeção: Selic maior aumentaria o carrego do pós; "
+                 "azul é o lado projetado.", "selic"))
             proj("pré", "pressiona",
-                 "Projeção: Selic maior puxaria a curva; azul é o lado "
-                 "projetado.")
-        elif tem("selic cai", "selic cair", "corte", "cortar a selic",
+                 com_base("Projeção: Selic maior puxaria a curva; azul é o lado "
+                 "projetado.", "selic"))
+        elif tem("selic cai", "selic cair", "selic deve cair", "selic pode cair", "deve cair para", "corte", "cortar a selic",
                  "juros caem", "queda de juros", "reduzir a selic"):
             proj("pré", "favorece",
-                 "Projeção: Selic menor valorizaria o pré travado; "
-                 "azul é o lado projetado.")
+                 com_base("Projeção: Selic menor valorizaria o pré travado; "
+                 "azul é o lado projetado.", "selic"))
             proj("pós", "pressiona",
-                 "Projeção: Selic menor reduziria o carrego do pós; "
-                 "azul é o lado projetado.")
+                 com_base("Projeção: Selic menor reduziria o carrego do pós; "
+                 "azul é o lado projetado.", "selic"))
     if tem("ipca-15", "ipca", "inflacao") and not tem("eua", "americana"):
         espera = None
         nota = ("quando sair, acima do esperado pressiona a taxa longa "
@@ -649,29 +739,30 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                             str(e["valor"]).replace(".", ","),
                             e.get("rotulo", "Focus"),
                             str(e["anterior"]).replace(".", ",")))
-        proj("pré", espera, "Projeção: inflação " + nota)
+        proj("pré", espera, "Projeção: inflação " + nota if "mercado espera" in nota else com_base("Projeção: inflação " + nota, "ipca_mensal"))
     if tem("dolar deve cair", "dolar pode cair"):
         proj("câmbio", "pressiona",
-             "Projeção: dólar menor reduziria o ganho de quem tem "
-             "dólar; azul é o lado projetado.")
+             com_base("Projeção: dólar menor reduziria o ganho de quem tem "
+             "dólar; azul é o lado projetado.", "ptax"))
     if tem("dolar deve subir", "dolar pode subir"):
         proj("câmbio", "favorece",
-             "Projeção: dólar maior aumentaria o ganho de quem tem "
-             "dólar; azul é o lado projetado.")
+             com_base("Projeção: dólar maior aumentaria o ganho de quem tem "
+             "dólar; azul é o lado projetado.", "ptax"))
     if tem("bolsa deve subir", "ibovespa deve subir", "bolsa pode subir",
            "ibovespa pode subir"):
         proj("bolsa", "favorece",
-             "Projeção: bolsa maior beneficiaria quem está em ações; "
-             "azul é o lado projetado.")
+             com_base("Projeção: bolsa maior beneficiaria quem está em ações; "
+             "azul é o lado projetado.", "ibovespa"))
     if tem("bolsa deve cair", "ibovespa deve cair", "bolsa pode cair",
            "ibovespa pode cair"):
         proj("bolsa", "pressiona",
-             "Projeção: bolsa menor prejudicaria quem está em ações; "
-             "azul é o lado projetado.")
+             com_base("Projeção: bolsa menor prejudicaria quem está em ações; "
+             "azul é o lado projetado.", "ibovespa"))
     if tem("ormuz", "petroleo") and tem("ameaca", "restringir", "risco"):
-        proj("pré", "pressiona",
+        proj("pré", None,
              "Projeção: choque de petróleo pressionaria a inflação e "
-             "a taxa longa; azul é o lado do risco publicado.")
+             "a taxa longa; sem choque, o contrário. É risco publicado, "
+             "não expectativa de mercado — por isso sem azul.")
     return selos[:3]
 
 
@@ -1532,6 +1623,7 @@ class Exportador:
             "idade_dias": r["age_days"],
             "semana": r.get("week_text") or
                       "semana indisponível na base aprovada",
+            "spark": r.get("spark") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
         } for r in rows]
         return out, abertura.overnight_reading(rows)
@@ -2275,6 +2367,8 @@ class Exportador:
                     "indicador": row["label"], "ano": ano,
                     "mediana": term.fmt_br(mediana, row["decimals"]),
                     "revisao_4sem": term.fmt_br(revisao, 2, signed=True),
+                    "spark": (row.get("serie") or {}).get(ano, []),
+                    "sequencia": (row.get("sequencia") or {}).get(ano),
                 })
         # Leitura simples: o que os economistas revisaram em 4 semanas.
         revisoes = []
@@ -2809,7 +2903,77 @@ class Exportador:
         }
         return simulador, detalhe
 
-    def noticias(self, agenda=None):
+    def _bases_selos(self, data):
+        """Cenário base p/ selos de projeção: nível atual comparável."""
+        bases = {}
+        selic = data.get("selic") or {}
+        if selic.get("valor") is not None:
+            bases["selic"] = (f"Selic hoje {selic['valor']:.2f}% a.a. "
+                              f"({selic.get('referencia', '')})"
+                              ).replace(".", ",")
+        divida = data.get("divida") or {}
+        if divida.get("nivel") is not None:
+            bases["divida"] = (
+                f"dívida bruta do governo geral hoje "
+                f"{divida['nivel']:.1f}% do PIB "
+                f"({divida.get('referencia', '')})").replace(".", ",")
+        try:
+            valor, _, ref = self._ultimo(self._serie(
+                "data/fiscal/divida_publica_federal_tri.csv"))
+        except Exception:
+            valor, ref = None, None
+        if valor is not None:
+            bases["divida_dpf"] = (
+                f"estoque da Dívida Pública Federal em mercado hoje "
+                f"R$ {valor:.2f} tri ({ref.strftime('%m/%Y')}, "
+                "Tesouro Nacional)").replace(".", ",", 1)
+        ipca = data.get("ipca") or {}
+        if ipca.get("mensal") is not None:
+            bases["ipca_mensal"] = (
+                f"IPCA do mês anterior {ipca['mensal']:.2f}% "
+                f"({ipca.get('referencia', '')})").replace(".", ",")
+        try:
+            _prim = self._serie("data/fiscal/resultado_primario_gc_bi.csv")
+            _prim = _prim.copy()
+            _prim["acum12"] = self.pd.to_numeric(
+                _prim["valor_bi"], errors="coerce").rolling(12).sum()
+            _prim = _prim.dropna(subset=["acum12"])
+            if not _prim.empty:
+                bases["primario"] = (
+                    "resultado primário do governo central em 12 meses "
+                    f"R$ {float(_prim.iloc[-1]['acum12']):.1f} bi"
+                ).replace(".", ",")
+        except Exception:
+            pass
+        world = data.get("world") or {}
+        if world.get("ust_10y") is not None:
+            bases["ust10"] = f"juro EUA 10 anos hoje {world['ust_10y']:.2f}%".replace(".", ",")
+        for chave, caminho, rotulo, dec in (
+                ("ptax", "data/curto_prazo/ptax_venda.csv", "dólar hoje R$", 4),
+                ("ibovespa", "data/curto_prazo/ibovespa_ipea.csv", "Ibovespa hoje", 0)):
+            try:
+                valor, _, ref = self._ultimo(self._serie(caminho))
+            except Exception:
+                valor, ref = None, None
+            if valor is not None:
+                bases[chave] = (f"{rotulo} {valor:,.{dec}f} "
+                                f"({ref.strftime('%d/%m/%Y')})"
+                                ).replace(",", "X").replace(".", ",").replace("X", ".")
+        return bases
+
+    def _divida_dpf(self):
+        try:
+            valor, _, ref = self._ultimo(self._serie(
+                "data/fiscal/divida_publica_federal_tri.csv"))
+        except Exception:
+            return None
+        if valor is None:
+            return None
+        return {"valor_tri": round(valor, 3),
+                "referencia": ref.strftime("%m/%Y"),
+                "fonte": "Tesouro Nacional (Tesouro Transparente)"}
+
+    def noticias(self, agenda=None, data=None):
         term = self.m["term"]
         if not self.ok(term.SRC_NOTICIAS):
             self.ausente("noticias", FORA)
@@ -2858,7 +3022,8 @@ class Exportador:
                 "impacto_curto": "",
                 "impacto_selos": selos_noticia(
                     impacto["categoria"], str(item["title"]),
-                    expectativas_agenda(agenda)),
+                    {**expectativas_agenda(agenda),
+                     "bases": self._bases_selos(data or {})}),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
@@ -2876,7 +3041,7 @@ class Exportador:
         data = self.retrato()
         allocation = self.m["investment_lens"].build_allocation_view(data)
         agenda, agenda_rotulo = self.agenda(data)
-        noticias = self.noticias(agenda)
+        noticias = self.noticias(agenda, data)
         overnight, overnight_leitura = self.overnight(noticias)
         mudou = self.mudou()
         term = self.m["term"]
@@ -2896,6 +3061,7 @@ class Exportador:
             "brasil": self.brasil(data),
             "alocacao": self.alocacao(data, allocation),
             "noticias": noticias,
+            "divida_dpf": self._divida_dpf(),
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
             } for i in term.ticker_items(self.raiz, self.approved)],

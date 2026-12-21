@@ -352,7 +352,18 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             week, week_delta = week_text(
                 pairs, mode="pp" if var_pp else "pct",
                 suffix=" p.p." if var_pp else "%")
+        # Sparkline: últimas observações por data de referência (sem repetir snapshot)
+        spark = []
+        if not column.endswith("_var_pct") and column in frame.columns:
+            _vals = pd.to_numeric(frame[column], errors="coerce")
+            _refs = frame[ref_column] if ref_column in frame.columns else frame["data"]
+            _por_ref = {}
+            for _r, _v in zip(_refs, _vals):
+                if pd.notna(_v):
+                    _por_ref[str(_r)[:10]] = float(_v)
+            spark = [round(v, 4) for _, v in sorted(_por_ref.items())][-24:]
         rows.append({
+            "spark": spark,
             "group": group,
             "label": label,
             "value": (prefix + term.fmt_br(value, decimals, suffix)) if value is not None else "— só variação",
@@ -628,7 +639,7 @@ def real_rate_ruler(root: Path, approved: set[str], data: dict) -> list[dict]:
             lines.append({
                 "label": "IPCA+ 5a de mercado (curva ANBIMA)",
                 "value": term.fmt_br(vertex5["real"], 2, "% a.a. real"),
-                "ruler": (f"inflação de equilíbrio em 5 anos (breakeven) "
+                "ruler": (f"inflação embutida no preço em 5 anos "
                           f"{term.fmt_br(vertex5.get('breakeven'), 2, '%')}: é a inflação "
                           "média que empata o prefixado com o IPCA+ nesse prazo · "
                           f"curva de {curve['date']:%d/%m/%Y}"),

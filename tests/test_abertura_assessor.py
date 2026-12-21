@@ -262,10 +262,11 @@ def test_montador_front_na_voz_do_wallace():
     js = (Path(__file__).resolve().parent.parent
           / "front" / "app.js").read_text(encoding="utf-8")
     assert "Aplicamos parte/totalidade de seu saldo em conta?" in js
-    assert "Se preferir, me sinaliza melhor horário para contato." in js
-    assert "Com a Selic nesses patamares" in js
-    assert "Com o juro nesse nível" in js
-    assert "Outra frase" in js and "1 · Direto" in js and "3 · Janela" in js
+    assert "me sinaliza o melhor horário para contato" in js
+    assert "2 · Comparação" in js and "3 · Contexto do dia" in js
+    assert "Outra frase" in js and "1 · Direto" in js
+    # conta só com taxa/prazo digitados; sem produto, sem taxa inventada
+    assert "contaProduto" in js and "líquidos de IR" in js
     # parágrafos com linha em branco (tela e cópia) — Wallace 20/12 19:21
     assert '.join("\\n\\n")' in js
     css = (Path(__file__).resolve().parent.parent / "front" / "app.css").read_text(encoding="utf-8")

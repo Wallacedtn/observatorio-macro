@@ -107,7 +107,15 @@ function simples(tile) {
     const m = String(tile.leitura || "").match(/([\d,]+)% (abaixo|acima) da máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2})\/\d{2}(\d{2})\)/);
     if (m) referencia = `máxima 5a ${m[3]} em ${m[4]}/${m[5]} · ${m[1]}% ${m[2]} dela`;
   }
-  return {nomeOriginal: tile.nome, contexto: tile.contexto || "",
+  // Frase dourada genérica não entra: referência numérica específica do dia.
+  const faixaM = String(tile.contexto || "").match(/faixa de (.+?) a ([^;]+);/);
+  const desdeM = String(tile.contexto || "").match(/desde ([a-zç]{3}\/\d{4})/);
+  let refEsp = "";
+  if (tile.nome === "IPCA 12 meses") refEsp = "meta 3,00% · teto 4,50%";
+  else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50% · pré ganha se inflação média < isso";
+  else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–25 atenção · acima de 25 medo";
+  else if (faixaM) refEsp = `faixa ${faixaM[1]}–${faixaM[2]}${desdeM ? " desde " + desdeM[1] : ""}`;
+  return {nomeOriginal: tile.nome, contexto: tile.contexto || "", refEsp,
           explicacao: tile.explicacao || "", leitura: tile.leitura || "",
           nome: (tile.nome === "Breakeven 5a (Fisher)" ? NOME_CURTO[tile.nome]
                  : tile.nome_curto || NOME_CURTO[tile.nome] || tile.nome),
@@ -117,7 +125,7 @@ function simples(tile) {
 }
 const barraHTML = (pos) => pos == null ? "" :
   `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>`;
-function sparkHTML(valores, grande) {
+function sparkHTML(valores, grande, corForcada) {
   const v = (valores || []).filter((x) => typeof x === "number" && Number.isFinite(x));
   if (v.length < 4) return "";
   const w = grande ? 260 : 150, h = grande ? 44 : 30;
@@ -125,7 +133,7 @@ function sparkHTML(valores, grande) {
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
   const subiu = v[v.length - 1] >= v[0];
-  const cor = subiu ? "#4ade80" : "#f87171";
+  const cor = corForcada || (subiu ? "#4ade80" : "#f87171");
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>
@@ -256,8 +264,8 @@ const IMPACTO_CURTO = {
   comercio_tarifas: "Comércio exterior mexe em dólar e inflação.",
 };
 function resumoCurto(n) {
-  if (n.resumo_curto !== undefined) return n.resumo_curto;
-  let r = glossar(n.resumo || "");
+  if (n.resumo_curto) return glossar(n.resumo_curto).replace(/\s*The post .*$/i, "").replace(/\s*appeared first on .*$/i, "");
+  let r = glossar(n.resumo || "").replace(/\s*The post .*$/i, "").replace(/\s*appeared first on .*$/i, "");
   if (r.startsWith("A fonte publicou só o título")) return "";
   if (r.length > 190) {
     const corte = r.slice(0, 190);
@@ -279,7 +287,7 @@ const OBJETIVOS = [
 ];
 const TIPOS = [["", "Sem tipo"], ["pos", "Pós-fixado"], ["pre", "Pré-fixado"], ["inflacao", "Inflação (IPCA+)"]];
 const montador = {objetivo: "captacao", tipo: "", produto: "", nome: "", modelo: 0};
-const MODELOS = [["0", "1 · Direto"], ["1", "2 · Consultivo"], ["2", "3 · Janela"]];
+const MODELOS = [["0", "1 · Direto"], ["1", "2 · Comparação"], ["2", "3 · Contexto do dia"]];
 
 function cenario(d) {
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
@@ -298,108 +306,92 @@ function cenario(d) {
 function produtoTexto(c) {
   const digitado = montador.produto.trim();
   if (digitado) return digitado;
-  if (montador.objetivo === "previdencia") return "um plano de previdência bem escolhido";
+  if (montador.objetivo === "previdencia") return "um plano de previdência adequado ao seu perfil";
   if (montador.tipo === "pos") return "CDB pós-fixado de banco de terceiros, atrelado ao CDI";
-  if (montador.tipo === "pre") return "papel prefixado, travando a taxa de hoje";
+  if (montador.tipo === "pre") return "papel prefixado, com a taxa travada na compra";
   if (montador.tipo === "inflacao") return "papel indexado à inflação (IPCA+), como debênture, CRI ou CRA";
-  return "CDB de terceiros, debênture incentivada e CRI/CRA isento";
+  return null; // sem produto digitado: fala de opções, sem inventar taxa nem empilhar produto
 }
-/* Voz do Wallace (20/12/2026): 3 modelos com ESTRUTURA diferente, não
-   troca de palavras. Modelo 1 = direto/curto (pergunta + produto +
-   horário). Modelo 2 = contexto de mercado primeiro, gancho depois,
-   tom consultivo. Modelo 3 = janela de prateleira com número,
-   sóbrio, sem urgência barata (alta renda). Parágrafos separados por linha em
-   branco, como WhatsApp de verdade. Nada presumido além do objetivo
-   ticado e do produto digitado. */
+/* Voz do Wallace: pergunta direta, produto digitado, objetivo ticado,
+   nada presumido, sem frase fuleira. 3 modelos com estrutura diferente:
+   1 Direto (pergunta + produto + horário), 2 Comparação (conta lado a
+   lado; número só quando o produto digitado traz taxa e prazo),
+   3 Contexto (um dado do dia que justifica ligar hoje). */
+function contaProduto() {
+  const t = montador.produto;
+  const taxa = t.match(/(\d+(?:,\d+)?)\s*%/);
+  const prazo = t.match(/(\d+(?:,\d+)?)\s*anos?/i);
+  if (!taxa || !prazo) return null;
+  const r = parseFloat(taxa[1].replace(",", ".")) / 100;
+  const anos = parseFloat(prazo[1].replace(",", "."));
+  if (!(r > 0 && anos > 0)) return null;
+  const aliq = anos > 2 ? 0.15 : anos > 1 ? 0.175 : anos > 0.5 ? 0.20 : 0.225;
+  const bruto = Math.pow(1 + r, anos) - 1;
+  const liq = bruto * (1 - aliq);
+  const liqAno = Math.pow(1 + liq, 1 / anos) - 1;
+  const mil = (v) => "R$ " + Math.round(v * 100000).toLocaleString("pt-BR");
+  return {taxa: r * 100, anos, liqAno: liqAno * 100, por100: mil(liq),
+          selicPor100: null};
+}
 function montarMensagem(d) {
   const c = cenario(d);
   const nome = montador.nome.trim() || "[nome]";
   const p = produtoTexto(c);
   const modelo = montador.modelo % 3;
-  const alta = c.selic != null && c.selic >= 10;
-  const nivel = alta ? "Com a Selic nesses patamares"
-    : c.selic != null ? `Mesmo com a Selic em ${fmt(c.selic)}%`
-    : "Com o juro do jeito que está";
-  const numeros = c.selic != null
-    ? `A Selic segue em ${fmt(c.selic)}%${c.ipca != null ? ` e a inflação em ${fmt(c.ipca)}% em 12 meses${c.ipca > 4.5 ? ", acima do teto da meta" : ""}` : ""}.`
-    : "O cenário de juros segue favorável pra travar taxa.";
+  const conta = contaProduto();
+  const curva5 = (d.curva?.vertices || []).find((v) => v.anos === 5);
+  const focusSelic = (d.focus?.linhas || []).find((l) => /Selic/.test(l.indicador) && l.ano === Math.max(...(d.focus?.linhas || [{ano: 0}]).map((l) => l.ano)));
+  const horario = "Se preferir, me sinaliza o melhor horário para contato.";
+  const prod = p || "opções de CDB de terceiros e papel isento que estão pagando bem hoje";
+  const comparacao = conta
+    ? `A cada R$ 100 mil, ${prod} rende ${conta.por100} líquidos de IR no vencimento — equivale a ${fmt(conta.liqAno)}% ao ano já líquido.`
+    : `Posso te mandar taxa, prazo, risco e o rendimento líquido de IR de ${prod}, lado a lado com a alternativa.`;
+  const contexto = {
+    captacao: curva5 ? `O pré de 5 anos está pagando ${fmt(curva5.prefixada)}% hoje. É contra essa curva que qualquer proposta de fora tem que ser comparada — e ${prod} é o que tenho pra te mostrar nessa comparação.` : null,
+    saldo_parado: c.ipca != null ? `A inflação em 12 meses está em ${fmt(c.ipca)}%${c.ipca > 4.5 ? ", acima do teto da meta, de 4,50%" : ""}. Saldo em conta não captura nada disso; ${prod} trava a taxa de hoje.` : null,
+    realocacao: focusSelic ? `O Focus projeta a Selic em ${focusSelic.mediana}% no fim de ${focusSelic.ano}${c.selic != null ? `, abaixo dos ${fmt(c.selic)}% de hoje` : ""}. Quem fica só no pós-fixado acompanha a queda; travar taxa agora não acompanha.` : null,
+    dinheiro_novo: c.dolarSemana != null && Math.abs(c.dolarSemana) >= 0.5 ? `O dólar ${c.dolarSemana < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(c.dolarSemana))}% nesta semana. Definir o destino antes de o recurso chegar evita ele ficar parado na conta.` : null,
+    liquidez_vencendo: focusSelic ? `A Selic está em ${c.selic != null ? fmt(c.selic) + "%" : "dois dígitos"}, mas o Focus já projeta ${focusSelic.mediana}% para o fim de ${focusSelic.ano}. Reaplicar o vencimento travando a taxa de hoje tira você dessa trajetória.` : null,
+    retencao: curva5 ? `Hoje o IPCA+ de 5 anos paga inflação + ${fmt(curva5.ipca_mais)}% e o pré de 5 anos, ${fmt(curva5.prefixada)}%. É com esses números que qualquer proposta de fora precisa ser comparada — ${prod} entra nessa conta.` : null,
+    previdencia: focusSelic ? `O Focus projeta a Selic em ${focusSelic.mediana}% no fim de ${focusSelic.ano}${c.selic != null ? `, abaixo dos ${fmt(c.selic)}% atuais` : ""}. Para dinheiro de longo prazo, benefício fiscal e taxa travada pesam mais que o rendimento do mês.` : null,
+  };
+  const ctx = contexto[montador.objetivo] ||
+    (c.selic != null ? `Com a Selic em ${fmt(c.selic)}%${c.ipca != null ? ` e a inflação em ${fmt(c.ipca)}% em 12 meses` : ""}, dá pra travar taxa em ${prod} sem depender de o juro continuar onde está.` : `Tenho ${prod} pra te apresentar com os números de hoje.`);
   const T = {
     captacao: [
-      ["Identifiquei algumas oportunidades aqui e lembrei de você.",
-       `Posso te mandar pra comparar com a outra instituição? Uma delas é ${p}.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, a prateleira de renda fixa está pagando bem.`,
-       `Separei algumas opções pra você comparar com o que tem na outra instituição, entre elas ${p}. Posso te mandar taxa, prazo e risco lado a lado?`,
-       "Você avalia e me diz o que achou."],
-      [numeros,
-       `É uma janela boa pra travar taxa: ${p} está na prateleira hoje, nas condições atuais de mercado.`,
-       "Posso te mandar a comparação? Se preferir, me sinaliza melhor horário para contato."],
+      [`Você topa trazer parte dos recursos que estão fora pra cá? Tenho ${prod} pra te apresentar.`, horario],
+      [`Posso te mandar a conta de trazer esse recurso pra cá? ${comparacao}`, "Quer que eu monte essa comparação com o valor que você cogita trazer?"],
+      [ctx, "Posso te passar os detalhes? " + horario],
     ],
     saldo_parado: [
-      ["Aplicamos parte/totalidade de seu saldo em conta? Podemos dar um destino melhor pra ele.",
-       `${nivel}, dá pra colocar esse dinheiro pra trabalhar em ${p}, sem correr risco desnecessário.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      ["Com o juro nesse nível, saldo parado em conta perde pra inflação mês a mês.",
-       `Que tal aplicarmos esse saldo em ${p}? Posso te mostrar quanto renderia e em quanto tempo você pode resgatar, se precisar.`,
-       "Te mando a simulação por aqui e você avalia."],
-      [numeros,
-       `Saldo em conta não rende. Temos ${p} na prateleira hoje e posso aplicar parte ou a totalidade do saldo, como você preferir.`,
-       "Me confirma por aqui ou me sinaliza melhor horário para contato."],
+      ["Aplicamos parte/totalidade de seu saldo em conta? Podemos dar um destino melhor pra ele" + (p ? `: ${p}.` : "."), horario],
+      [`Te mostro a conta do saldo parado? ${comparacao}`, "Aplicamos parte/totalidade do saldo nessa condição?"],
+      [ctx, "Aplicamos parte/totalidade dele? " + horario],
     ],
     realocacao: [
-      ["Faz sentido revisarmos sua alocação?",
-       `Posso montar uma comparação simples: o que sairia, o que entraria — ${p} é uma das opções — com taxa, prazo e risco de cada um.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, vale revisar o que está rendendo pouco e o que dá pra melhorar sem aumentar o risco.`,
-       `Montei um olhar rápido sobre ${p} pra compararmos com a posição atual. Posso te mandar?`,
-       "Sem mexer em nada por enquanto — primeiro você vê os números e decide."],
-      [numeros,
-       `Parte do que rende pouco hoje pode migrar pra ${p}, travando a taxa atual.`,
-       "Posso te ligar pra gente olhar isso junto? Me sinaliza melhor horário."],
+      [`Podemos revisar sua alocação atual? Quero te propor mover uma parte para ${prod}.`, "Me sinaliza o melhor horário pra gente olhar isso junto."],
+      [`Antes de mexer em qualquer posição, te mando o comparativo? ${comparacao}`, "Quer que eu coloque lado a lado com o que você tem hoje e a gente decide a partir dos números?"],
+      [ctx, "Vale revisarmos sua alocação com isso em mente? " + horario],
     ],
     dinheiro_novo: [
-      ["Quando esse dinheiro novo cair, já aplicamos direto?",
-       `Posso deixar ${p} separado pra não ficar parado em conta nem um dia.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, dinheiro novo já entra rendendo bem se for aplicado logo na chegada.`,
-       `Quer que eu deixe as opções prontas, incluindo ${p}, pra você só aprovar quando cair?`,
-       "Te mando antes, com taxa e prazo, e você escolhe."],
-      [numeros,
-       `${p} está na prateleira hoje; se deixar pra depois que o dinheiro cair, a taxa pode não ser a mesma.`,
-       "Me confirma o valor aproximado e a data que eu deixo tudo pronto?"],
+      [`Quando esse recurso novo entrar, já deixamos o destino definido? Minha sugestão é ${prod}, pra ele já começar rendendo.`, "Me sinaliza o melhor horário pra gente alinhar valor e data."],
+      [`Pra esse recurso novo, te passo a conta antes de ele chegar? ${comparacao}`, "Quer que eu já deixe a aplicação preparada pra quando o dinheiro cair?"],
+      [ctx, `Quer que a gente defina valor e data pra aplicar em ${prod} sem deixar o dinheiro parado na chegada?`],
     ],
     liquidez_vencendo: [
-      ["Sua liquidez que vence fora já tem destino?",
-       `Posso deixar ${p} pronto pra compararmos antes do vencimento.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, o vencimento é uma boa hora pra renegociar onde esse dinheiro fica.`,
-       `Separei ${p} pra você comparar com a renovação lá fora: taxa, prazo e risco lado a lado. Posso te mandar?`,
-       "Você decide com os números na mão."],
-      [numeros,
-       `Quando vencer, esse dinheiro não precisa ficar parado nem um dia. ${p} está na prateleira hoje e a taxa pode mudar até lá.`,
-       "Quer que eu deixe a comparação pronta? Se preferir, me sinaliza melhor horário para contato."],
+      [`Com esse vencimento chegando fora, você topa trazer o recurso pra cá? Tenho ${prod} pra reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.`, "Me sinaliza o melhor horário pra gente combinar a transferência."],
+      [`Posso te mostrar o que esse vencimento rende se vier pra cá? ${comparacao}`, "Quer que eu monte a comparação com o valor exato que vai vencer?"],
+      [ctx, `Trazemos o recurso pra cá no vencimento, pra ${prod}? ` + horario],
     ],
     retencao: [
-      ["Antes de você movimentar qualquer valor, posso te mostrar a comparação aqui dentro?",
-       `Temos ${p} na prateleira. Se fizer sentido, resolvemos sem você precisar tirar daqui.`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, vale comparar antes de decidir qualquer movimentação.`,
-       `Posso te mandar ${p} com taxa, prazo e risco lado a lado com a outra opção? Aí você decide com tudo na mão.`,
-       "Meu papel é te mostrar os números; a decisão é sua."],
-      [numeros,
-       `Nesse cenário, ${p} é um exemplo do que está na prateleira hoje.`,
-       "Posso te ligar pra gente comparar antes de qualquer decisão? Me sinaliza melhor horário."],
+      [`Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? ${prod.charAt(0).toUpperCase() + prod.slice(1)}.`, horario],
+      [`Se a decisão for pelos números, te mando a conta completa? ${comparacao}`, "Quer comparar isso com qualquer outra proposta, item a item?"],
+      [ctx, "Vale você ver essa conta antes de decidir? " + horario],
     ],
     previdencia: [
-      ["Podemos olhar sua previdência?",
-       `Dependendo de como você declara o imposto, o benefício fiscal pode fazer diferença. Posso te mostrar a comparação com ${p}, já líquido de imposto?`,
-       "Se preferir, me sinaliza melhor horário para contato."],
-      [`${nivel}, previdência bem estruturada rende bem e ainda pode abater imposto, dependendo da sua declaração.`,
-       `Quer que eu monte a comparação com ${p}, mostrando o efeito do benefício fiscal ano a ano?`,
-       "Te mando por aqui e você avalia."],
-      [numeros,
-       `É uma janela boa pra estruturar a previdência aproveitando o juro de hoje. Posso comparar com ${p} e te mostrar os números dos dois caminhos?`,
-       "Me sinaliza um horário bom que a gente olha isso junto."],
+      [`Podemos falar do seu aporte em previdência? Quero te mostrar ${prod} e como ele se combina com o benefício fiscal e a sucessão.`, "Me sinaliza o melhor horário pra gente desenhar isso."],
+      [`Te mando a comparação antes de você aportar? ${comparacao} Na previdência, o PGBL deduz até 12% da renda tributável — mas só compensa se você declara no modelo completo.`, "Quer que eu monte os dois cenários com os seus números?"],
+      [ctx, `Podemos revisar ${prod} com isso em mente? ` + horario],
     ],
   };
   return [`Bom dia, ${nome}.`, ...T[montador.objetivo][modelo]].join("\n\n");
@@ -493,9 +485,19 @@ function selosNoticia(n, d) {
       return; }
     selos.push({classe, estado: "fato", direcao, espera: null, porque});
   };
+  const numeroTitulo = () => {
+    const m = String(n.titulo || "").match(/R\$\s*[\d.,]+\s*(?:trilhões|trilhão|bilhões|bilhão|milhões|milhão)?|[\d.,]+\s*%|[\d.,]+\s*(?:pontos|p\.p\.)/i);
+    return m ? m[0].trim() : null;
+  };
   const proj = (classe, espera, porque) => {
     const x = selos.find((y) => y.classe === classe);
     if (x) return; /* fato já selado manda */
+    if (espera && !(numeroTitulo() && porque.includes(numeroTitulo()))) {
+      const num = numeroTitulo();
+      porque += num
+        ? " Número projetado no título: " + num + " (fonte: " + (n.fonte || "notícia") + "; sem consenso coletado na base)."
+        : " Projeção publicada sem número de consenso — azul só marca o lado projetado no título.";
+    }
     selos.push({classe, estado: "projecao", direcao: null, espera: espera || null, porque});
   };
   const tem = (...ks) => ks.some((k) => t.includes(k));
@@ -503,7 +505,7 @@ function selosNoticia(n, d) {
     "pode ","podem ","deve ","devem ","espera ","esperam ","aposta",
     "antecipa","amanha","semana que vem","projeta","projetam","projecao",
     "estima ","estimam","estimativa","preve ","preveem","tende a",
-    "sinaliza","deve fechar","fechar o ano","ameaca","risco de");
+    "sinaliza","deve fechar","fechar o ano","ameaca","risco de","quer ","pretende","planeja","promete");
   /* Fatos de pregão */
   if (!tem("bolsa deve","ibovespa deve","bolsa pode","ibovespa pode") &&
       (tem("ibovespa sobe","bolsa sobe","ibovespa alta","bolsa em alta","bolsa avanca") ||
@@ -541,8 +543,9 @@ function selosNoticia(n, d) {
       selo("pós","favorece","Fato: Selic maior aumenta o carrego do pós-fixado.");
       selo("pré","pressiona","Fato: Selic maior puxa a curva, pré travado perde na marcação.");
     }
-    if (tem("divida publica","divida bruta","deficit") &&
-        tem("sobe","subiu","aumenta","aumentou","recorde","atinge","atingiu")) {
+    if (tem("divida publica","divida bruta") &&
+        !tem("arrecadacao","reduzir a divida","reduzir divida","quer ","pretende") &&
+        tem("divida sobe","divida subiu","federal sobe","federal subiu","bruta sobe","bruta subiu","atinge recorde","atingiu recorde","divida aumenta","divida aumentou","divida recorde","divida atinge","divida atingiu","endividamento sobe","endividamento subiu")) {
       selo("pré","pressiona","Fato: dívida maior exige prêmio maior na taxa longa.");
       selo("IPCA+","pressiona","Fato: dívida maior exige prêmio maior também na taxa real longa.");
     }
@@ -550,6 +553,17 @@ function selosNoticia(n, d) {
   }
   /* Projeções: classe influenciada com ▲▼; azul = lado esperado. */
   const exp = expectativasAgenda(d);
+  const ind = (nome) => (d.indicadores || []).find((x) => x.nome === nome) || {};
+  const baseTxt = (nome, rotulo) => { const x = ind(nome);
+    return x.valor ? rotulo + " " + x.valor + (x.referencia ? " (" + x.referencia + ")" : "") : null; };
+  const baseSelic = baseTxt("Meta Selic", "Selic hoje");
+  const baseDivida = baseTxt("Dívida bruta", "dívida bruta do governo geral hoje");
+  const baseIpca = baseTxt("IPCA do mês", "IPCA do mês anterior");
+  const baseUst = baseTxt("UST 10a", "juro EUA 10 anos hoje");
+  const basePtax = baseTxt("PTAX venda", "dólar hoje");
+  const baseIbov = baseTxt("Ibovespa", "Ibovespa hoje");
+  const comBase = (nota, base) => nota + (base ? " Cenário base: " + base + "." :
+    " Sem cenário base coletado na base.");
   if (tem("inflacao nos eua","inflacao dos eua","inflacao americana","juros nos eua","juros americanos"," fed ","fed eleva","fed corta")) {
     let espera = null, nota = "ainda não saiu: quando sair, pode puxar a taxa longa pra qualquer lado.";
     if (tem("acima do esperado","antecipa altas","alta de juros","altas de juros","deve subir","pode subir","elevar os juros","subir os juros")) {
@@ -557,24 +571,54 @@ function selosNoticia(n, d) {
     } else if (tem("corte de juros","cortar os juros","deve cair","pode cair")) {
       espera = "favorece"; nota = "a projeção publicada é de juro americano menor, que alivia a taxa longa aqui.";
     }
-    proj("pré", espera, "Projeção: inflação/juro dos EUA " + nota);
+    proj("pré", espera, comBase("Projeção: inflação/juro dos EUA " + nota, baseUst));
   }
-  if (tem("divida publica","divida bruta","deficit")) {
-    let espera = null;
-    if (tem("pode alcancar","alcancar","sobe","subir","recorde","aumentar","maior")) espera = "pressiona";
-    if (tem("cair","queda","menor","reduzir")) espera = "favorece";
-    const porque = "Projeção: dívida futura mexe com o prêmio da taxa longa" +
-      (espera ? "; a projeção publicada aponta dívida " + (espera === "pressiona" ? "maior." : "menor.") : ", pra qualquer lado.");
+  if (tem("deficit") && !tem("divida publica","divida bruta")) {
+    const prim = ind("Primário 12m gov. central");
+    proj("pré", null, "Projeção: déficit é fluxo (quanto falta no período), não o estoque da dívida. Se vier maior que o cenário base, pressiona a taxa longa (▼); menor, alivia." + (prim.valor ? " Cenário base: resultado primário do governo central em 12 meses " + prim.valor + " (pode ser conceito diferente do déficit do título)." : " Sem cenário base coletado."));
+  } else if (tem("divida publica","divida bruta","deficit")) {
+    /* Nível projetado (ex.: R$ 11,5 tri) sem cenário base comparável
+       NÃO ganha azul: não dá pra dizer se é maior que o esperado.
+       Azul só com direção explícita (subir/cair) ou % do PIB
+       comparável à dívida bruta da base. Dívida maior pressiona a
+       taxa longa: pré/IPCA+ perdem (▼), nunca inflação pra baixo. */
+    let espera = null, notaBase;
+    const pctPib = String(n.titulo || "").match(/([\d.,]+)\s*%\s*(?:do\s*)?PIB/i);
+    const divNum = parseFloat(String(ind("Dívida bruta").valor || "").replace(".", "").replace(",", "."));
+    if (tem("quer ","pretende","planeja","promete")) espera = null;
+    else if (tem("deve subir","pode subir","vai subir","aumentar","crescer")) espera = "pressiona";
+    else if (tem("deve cair","pode cair","vai cair","reduzir","queda da divida")) espera = "favorece";
+    else if (pctPib && isFinite(divNum)) {
+      const projNum = parseFloat(pctPib[1].replace(".", "").replace(",", "."));
+      espera = projNum > divNum ? "pressiona" : projNum < divNum ? "favorece" : null;
+    }
+    const tri = String(n.titulo || "").match(/R\$\s*([\d.,]+)\s*(?:trilhões|trilhão)/i);
+    const dpf = d.divida_dpf || null;
+    const baseDpf = dpf && isFinite(dpf.valor_tri)
+      ? "estoque da Dívida Pública Federal em mercado hoje R$ " +
+        String(dpf.valor_tri.toFixed(2)).replace(".", ",") + " tri (" +
+        dpf.referencia + ", Tesouro Nacional)" : null;
+    /* Nominal futuro > estoque hoje é aritmética (cresce com inflação/
+       PIB), não expectativa: sem trajetória esperada, sem azul. */
+    const numTit = numeroTitulo();
+    notaBase = baseDivida
+      ? " Cenário base: " + baseDivida + " — conceito diferente da Dívida Pública Federal nominal do título" + (numTit ? " (" + numTit + " projetados)" : "") + "; sem o nível atual dela na base, não dá pra dizer se é maior que o cenário base, por isso sem azul."
+      : " Sem cenário base coletado na base, por isso sem azul.";
+    if (tri && baseDpf) { const _h = String(n.titulo||"").match(/em (20\d\d)/); const _pt = parseFloat(tri[1].replace(".","").replace(",",".")); const _cresc = isFinite(_pt) && dpf.valor_tri ? Math.round((_pt/dpf.valor_tri-1)*100) : null;
+      notaBase = " Cenário base: " + baseDpf + "; projeção de " + tri[0] + (_h ? " em " + _h[1] : "") + (_cresc != null ? " (+" + _cresc + "% sobre o estoque de hoje)" : "") + ". Dívida nominal cresce com inflação e PIB: sem a trajetória que o mercado esperava, maior que hoje não diz se é pior que o esperado — por isso sem azul."; espera = null; }
+    else if (espera && pctPib) notaBase = " Cenário base: " + baseDivida + "; projeção de " + pctPib[0] + " difere dela na direção do azul.";
+    else if (espera) notaBase = " Cenário base: " + (baseDivida || "sem cenário base coletado") + "; azul é a direção explícita do título.";
+    const porque = "Projeção: se a dívida vier maior que o cenário base, o prêmio da taxa longa sobe e o pré perde (▼); menor, o contrário." + notaBase;
     proj("pré", espera, porque);
-    proj("IPCA+", espera, porque.replace("taxa longa", "taxa real longa"));
+    proj("IPCA+", espera, porque.replace("o pré perde", "o IPCA+ perde"));
   }
   if (tem("selic","juros") && !tem("eua","americanos"," fed ")) {
-    if (tem("selic sobe","selic subir","alta da selic","elevar a selic","subir a selic","juros sobem","alta de juros")) {
-      proj("pós","favorece","Projeção: Selic maior aumentaria o carrego do pós; azul é o lado projetado.");
-      proj("pré","pressiona","Projeção: Selic maior puxaria a curva; azul é o lado projetado.");
-    } else if (tem("selic cai","selic cair","corte","cortar a selic","juros caem","queda de juros","reduzir a selic")) {
-      proj("pré","favorece","Projeção: Selic menor valorizaria o pré travado; azul é o lado projetado.");
-      proj("pós","pressiona","Projeção: Selic menor reduziria o carrego do pós; azul é o lado projetado.");
+    if (tem("selic sobe","selic subir","selic deve subir","selic pode subir","alta da selic","elevar a selic","subir a selic","juros sobem","juros devem subir","alta de juros")) {
+      proj("pós","favorece",comBase("Projeção: Selic maior aumentaria o carrego do pós; azul é o lado projetado.", baseSelic));
+      proj("pré","pressiona",comBase("Projeção: Selic maior puxaria a curva; azul é o lado projetado.", baseSelic));
+    } else if (tem("selic cai","selic cair","selic deve cair","selic pode cair","deve cair para","corte","cortar a selic","juros caem","juros devem cair","queda de juros","reduzir a selic")) {
+      proj("pré","favorece",comBase("Projeção: Selic menor valorizaria o pré travado; azul é o lado projetado.", baseSelic));
+      proj("pós","pressiona",comBase("Projeção: Selic menor reduziria o carrego do pós; azul é o lado projetado.", baseSelic));
     }
   }
   if (tem("ipca-15","ipca","inflacao") && !tem("eua","americana")) {
@@ -587,18 +631,18 @@ function selosNoticia(n, d) {
       nota = "mercado espera " + String(e.valor).replace(".", ",") + "% (" + e.rotulo + "), contra " +
         String(e.anterior).replace(".", ",") + "% no mês anterior.";
     }
-    proj("pré", espera, "Projeção: inflação " + nota);
+    proj("pré", espera, nota.includes("mercado espera") ? "Projeção: inflação " + nota : comBase("Projeção: inflação " + nota, baseIpca));
   }
   if (tem("dolar deve cair","dolar pode cair"))
-    proj("câmbio","pressiona","Projeção: dólar menor reduziria o ganho de quem tem dólar; azul é o lado projetado.");
+    proj("câmbio","pressiona",comBase("Projeção: dólar menor reduziria o ganho de quem tem dólar; azul é o lado projetado.", basePtax));
   if (tem("dolar deve subir","dolar pode subir"))
-    proj("câmbio","favorece","Projeção: dólar maior aumentaria o ganho de quem tem dólar; azul é o lado projetado.");
+    proj("câmbio","favorece",comBase("Projeção: dólar maior aumentaria o ganho de quem tem dólar; azul é o lado projetado.", basePtax));
   if (tem("bolsa deve subir","ibovespa deve subir","bolsa pode subir","ibovespa pode subir"))
-    proj("bolsa","favorece","Projeção: bolsa maior beneficiaria quem está em ações; azul é o lado projetado.");
+    proj("bolsa","favorece",comBase("Projeção: bolsa maior beneficiaria quem está em ações; azul é o lado projetado.", baseIbov));
   if (tem("bolsa deve cair","ibovespa deve cair","bolsa pode cair","ibovespa pode cair"))
-    proj("bolsa","pressiona","Projeção: bolsa menor prejudicaria quem está em ações; azul é o lado projetado.");
+    proj("bolsa","pressiona",comBase("Projeção: bolsa menor prejudicaria quem está em ações; azul é o lado projetado.", baseIbov));
   if (tem("ormuz","petroleo") && tem("ameaca","restringir","risco"))
-    proj("pré","pressiona","Projeção: choque de petróleo pressionaria a inflação e a taxa longa; azul é o lado do risco publicado.");
+    proj("pré",null,"Projeção: choque de petróleo pressionaria a inflação e a taxa longa; sem choque, o contrário. É risco publicado, não expectativa de mercado — por isso sem azul. Sem cenário base de preço do petróleo coletado para comparar.");
   return selos.slice(0, 3);
 }
 function noticiasHTML(d) {
@@ -615,10 +659,10 @@ function noticiasHTML(d) {
       if (x.estado === "projecao") {
         const cima = x.espera === "favorece" ? '<span class="seta-espera">▲</span>' : "▲";
         const baixo = x.espera === "pressiona" ? '<span class="seta-espera">▼</span>' : "▼";
-        return `<span class="selo-classe projecao" title="${esc(x.porque)}">${cima}${baixo} ${esc(x.classe)}</span>`;
+        return `<details class="selo-det"><summary class="selo-classe projecao" title="${esc(x.porque)}">${cima}${baixo} ${esc(x.classe)}</summary><div class="selo-porque">${esc(x.porque)}</div></details>`;
       }
       const seta = x.direcao === "favorece" ? "▲" : "▼";
-      return `<span class="selo-classe ${esc(x.direcao)}" title="${esc(x.porque)}">${seta} ${esc(x.classe)}</span>`;
+      return `<details class="selo-det"><summary class="selo-classe ${esc(x.direcao)}" title="${esc(x.porque)}">${seta} ${esc(x.classe)}</summary><div class="selo-porque">${esc(x.porque)}</div></details>`;
     }).join("");
     const data = String(n.data || "").slice(0, 5);
     return `<div class="noticia"><div class="tit">${n.url
@@ -628,7 +672,7 @@ function noticiasHTML(d) {
       <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
   };
   const resto = itens.slice(6);
-  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado que o mercado espera</div>` +
+  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado (número no hover, quando houver)</div>` +
     itens.slice(0, 6).map(render).join("") +
     (resto.length ? `<details class="ver-mais"><summary>Ver mais ${resto.length} notícias</summary>${resto.map(render).join("")}</details>` : "") +
     `</div>`;
@@ -685,26 +729,29 @@ function agendaHTML(d) {
       const sobe = espN > antN;
       seta = ` <span class="${sobe ? "sobe" : "cai"}">${sobe ? "▲" : "▼"}</span>`;
     }
+    const antLongo = ant && ant.length > 22 ? ant : "";
+    if (antLongo) ant = "";
     const numeros = ant || esp
-      ? `<div class="ag-num"><span>ant. <b>${esc(ant || "—")}</b></span>` +
-        `<span>esp. <b>${esc(esp || "—")}</b>${seta}</span></div>` +
+      ? `<div class="ag-nums"><span class="ag-lab">anterior</span><b>${esc(ant || "—")}</b>` +
+        `<span class="ag-seta">→</span><span class="ag-lab">esperado</span><b>${esc(esp || "—")}</b>${seta}</div>` +
         (e.ano_passado ? `<div class="ag-ano">ano passado: ${esc(e.ano_passado)}</div>` : "")
-      : "";
+      : (e.ano_passado ? `<div class="ag-ano">ano passado: ${esc(e.ano_passado)}</div>` : "");
     const conceito = e.conceito ||
       (CONCEITOS.find(([re]) => re.test(e.evento || "")) || [])[1] || "";
     const importancia = String(e.porque || "").split(". ")[0];
     const nome = eventoSimples(e);
     const [conceitoNome, ...restoNome] = nome.split(" — ");
     const titulo = conceito
-      ? `<details class="conceito"><summary><span class="palavra">${esc(conceitoNome)}</span>${restoNome.length ? ` — ${esc(restoNome.join(" — "))}` : ""}</summary><div class="det">${esc(conceito)}</div></details>`
+      ? `<details class="conceito"><summary><span class="palavra">${esc(conceitoNome)}</span>${restoNome.length ? ` <span class="ag-sub">— ${esc(restoNome.join(" — "))}</span>` : ""}</summary><div class="det">${esc(conceito)}${importancia ? `<br><b>Por que importa:</b> ${esc(importancia)}.` : ""}</div></details>`
       : esc(nome);
-    return `<tr><td class="hora">${esc(semana)} ${esc(String(e.data || "").slice(0, 5))}${e.hora ? `<br>${esc(e.hora)}` : ""}</td>
-      <td class="ev"><span class="dot ${/alto/i.test(e.impacto) ? "alto" : /médio|medio/i.test(e.impacto) ? "medio" : "baixo"}"></span>${titulo}
-      ${importancia ? `<details class="imp-det"><summary><span class="info-i" title="importância">i</span> importância</summary><div class="det">${esc(importancia)}.</div></details>` : ""}</td>
-      <td class="ag-dir">${numeros}</td></tr>`;
+    const imp = /alto/i.test(e.impacto) ? ["alto", "impacto alto"] : /médio|medio/i.test(e.impacto) ? ["medio", "impacto médio"] : ["baixo", "impacto baixo"];
+    return `<div class="ag-row">
+      <div class="ag-data"><span class="ag-dia">${esc(semana)} ${esc(String(e.data || "").slice(0, 5))}</span>${e.hora ? `<span class="ag-hora">${esc(e.hora)}</span>` : ""}</div>
+      <div class="ag-ev">${titulo}<span class="ag-imp ${imp[0]}">${imp[1]}</span>${antLongo ? `<div class="ag-ant-longo">boletim anterior: ${esc(antLongo)}</div>` : ""}</div>
+      <div class="ag-dir">${numeros}</div></div>`;
   }).join("");
-  return `<div class="card"><h2>Próximos dias</h2><table class="agenda">${linhas}</table>
-    <p class="nota">● impacto alto &nbsp; ● médio &nbsp;·&nbsp; ant. = leitura anterior · esp. = expectativa (Focus/consenso coletado)</p></div>`;
+  return `<div class="card"><h2>Próximos dias · o que pode mexer no preço</h2>${linhas}
+    <p class="nota">Toque no nome do dado pra ver o que é e por que importa. Esperado = Focus/consenso coletado, com fonte na agenda.</p></div>`;
 }
 function mundoHTML(d) {
   const rows = d.overnight || [];
@@ -724,12 +771,17 @@ function mundoHTML(d) {
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
   const sel = quer.map((q) => rows.find((r) => r.ativo === q)).filter(Boolean);
   const ref = sel[0]?.referencia ? String(sel[0].referencia).slice(0, 5) : "";
+  const pill = (txt, rot) => {
+    if (!txt) return "";
+    const v = parseNum(txt);
+    const neg = String(txt).trim().startsWith("-");
+    const cls = v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
+    const seta = v == null || v === 0 ? "●" : neg ? "▼" : "▲";
+    return `<span class="var-pill ${cls}"><small>${rot}</small> ${seta} ${esc(String(txt).replace(/^[+-]/, ""))}</span>`;
+  };
   const linhas = sel.map((r) => {
-    const sem = /na semana/.test(r.semana || "") && !/indisponível/.test(r.semana)
-      ? `${r.semana.replace(" na semana", "").replace(/\s*\(vs.*\)/, "")} sem.` : "";
-    const extra = r.ativo === "VIX"
-      ? (parseNum(r.valor) < 20 ? "medo baixo" : parseNum(r.valor) < 25 ? "medo em atenção" : "medo alto")
-      : sem;
+    const semTxt = /na semana/.test(r.semana || "") && !/indisponível/.test(r.semana)
+      ? r.semana.replace(" na semana", "").replace(/\s*\(vs.*\)/, "") : "";
     const bolsa = ["S&P 500", "Nasdaq", "Nikkei 225", "Stoxx 600 (ETF)"].includes(r.ativo);
     const valor = bolsa ? "" : r.ativo === "VIX" && !/pts/.test(r.valor) ? `${r.valor} pts` : r.valor;
     const tile = r.ativo === "UST 10a" ? ind["UST 10a"] : r.ativo === "VIX" ? ind["VIX"] : null;
@@ -738,26 +790,39 @@ function mundoHTML(d) {
       : EXPLICA_MUNDO[r.ativo]
         ? explicaTexto(rotulo[r.ativo] || r.ativo, rotulo[r.ativo] || r.ativo, EXPLICA_MUNDO[r.ativo])
         : esc(rotulo[r.ativo] || r.ativo);
-    return `<tr><td>${nome}</td><td>${esc(valor)}</td>
-      <td>${esc(r.variacao_pct || "")}</td><td class="sem">${esc(extra)}</td></tr>`;
+    const spark = (r.spark && r.spark.length >= 4) ? r.spark : (tile ? tile.spark : []);
+    const vixNota = r.ativo === "VIX"
+      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}${semTxt ? ` · semana ${esc(semTxt)}` : ""}</div>` : "";
+    return `<div class="mundo-row">
+      <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}</span>` : ""}${vixNota}</div>
+      <div class="mundo-spark">${sparkHTML(spark, false, semTxt ? (String(semTxt).trim().startsWith("-") ? "#f87171" : "#4ade80") : null)}</div>
+      <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${r.ativo !== "VIX" ? pill(semTxt, "semana") : ""}</div></div>`;
   }).join("");
-  return `<div class="card"><h2>Lá fora${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
-    <table class="mundo">${linhas}</table>
-    <p class="nota">Foto do último fechamento, não é tempo real. Clique num nome pra ver o que ele muda aqui.</p></div>`;
+  return `<div class="card"><h2>Lá fora · dia e semana${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
+    ${linhas}
+    <p class="nota">Foto do último fechamento, não é tempo real. Verde subiu, vermelho caiu — no dia e na semana.</p></div>`;
 }
 function gradeHTML(d) {
   const grupos = {};
   for (const t of d.indicadores || []) (grupos[t.grupo] ||= []).push(simples(t));
   if (!Object.keys(grupos).length) return "";
-  return `<h2 class="secao">Os números</h2><p class="sub">Clique no nome de qualquer número: o que é, como julgar se está alto ou baixo e o que ele muda. O gráfico pequeno mostra a trajetória recente.</p>` +
+  const deltaHTML = (t) => {
+    if (!t.delta) return "";
+    const neg = String(t.delta).trim().startsWith("-");
+    const pos = String(t.delta).trim().startsWith("+");
+    const cls = neg ? "cai" : pos ? "sobe" : "neutro-txt";
+    const seta = neg ? "▼ " : pos ? "▲ " : "";
+    return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>`;
+  };
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
-          <div class="t-delta">${esc(t.delta)}</div>
+          <div class="t-delta">${deltaHTML(t)}</div>
           ${sparkHTML(t.spark) || barraHTML(t.barra)}
-          <div class="t-selo">${esc(t.selo)}</div>
-          ${t.prox ? `<div class="t-prox">próximo: ${esc(t.prox)}</div>` : ""}</div>`
+          <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
+          ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
 }
 function curvaHTML(d) {
@@ -892,22 +957,33 @@ function focusHTML(d) {
     .replace("Selic fim de ano (%)", "Selic no fim do ano")
     .replace("PIB Total (%)", "Crescimento (PIB)")
     .replace("Câmbio fim de ano (R$)", "Dólar no fim do ano");
+  const anoSeq = anos[anos.length - 1];
+  const seqTxt = (l) => {
+    const q = l?.sequencia;
+    if (!q || !q.semanas) return "";
+    const acum = q.acumulado != null ? `${q.acumulado > 0 ? "+" : ""}${fmt(q.acumulado)} p.p. em ${q.semanas} semanas` : "";
+    if (q.sobe >= 3 && q.sobe > q.cai && q.acumulado > 0) return `<span class="sobe">▲ subiu em ${q.sobe} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    if (q.cai >= 3 && q.cai > q.sobe && q.acumulado < 0) return `<span class="cai">▼ caiu em ${q.cai} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    return `sem direção clara em ${q.semanas} semanas · ${acum}`;
+  };
   const linhas = nomes.map((nome) => {
     const cel = anos.map((ano) => {
       const l = f.linhas.find((x) => x.indicador === nome && x.ano === ano);
       if (!l) return "<td>—</td>";
       const prefixo = /Câmbio/.test(nome) ? "R$ " : "";
       const sufixo = /Câmbio/.test(nome) ? "" : "%";
-      return `<td>${prefixo}${esc(l.mediana)}${sufixo}</td>`;
+      return `<td><b>${prefixo}${esc(l.mediana)}${sufixo}</b></td>`;
     }).join("");
-    const rev = f.linhas.find((x) => x.indicador === nome && x.ano === anos[anos.length - 1]);
+    const rev = f.linhas.find((x) => x.indicador === nome && x.ano === anoSeq);
     const rv = parseNum(rev?.revisao_4sem);
-    const revTxt = rv == null || rv === 0 ? "—" : `${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}`;
-    return `<tr><td>${esc(rotulo(nome))}</td>${cel}<td>${revTxt}</td></tr>`;
+    const revTxt = rv == null || rv === 0 ? "—" : `<span class="${rv > 0 ? "sobe" : "cai"}">${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}</span>`;
+    const spark = rev?.spark?.length >= 4 ? sparkHTML(rev.spark) : "";
+    const seq = seqTxt(rev);
+    return `<tr><td>${esc(rotulo(nome))}${seq ? `<div class="focus-seq">${seq}</div>` : ""}</td>${cel}<td>${revTxt}</td><td class="focus-spark">${spark}</td></tr>`;
   }).join("");
-  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A revisão mostra pra onde a expectativa andou em 4 semanas.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
-    <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão*</th></tr>${linhas}</table>
-    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anos[anos.length - 1]}. Expectativa, não promessa.</p></div>`;
+  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
+    <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>mediana ${anoSeq}</th></tr>${linhas}</table>
+    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência e gráfico: medianas semanais do próprio Focus. Expectativa, não promessa.</p></div>`;
 }
 
 /* ---------- telas ---------- */
@@ -942,18 +1018,19 @@ function telaHoje(d) {
     return dia + sem;
   };
   const big4 = [
-    selic && bigCard("Selic", selic.valor.replace(" a.a.", ""),
-      `ao ano · ${selic.selo}`, selic.barra, "pós-fixado rende perto disso",
+    selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
+      `ao ano · ${selic.selo}`, selic.barra,
+      c.ind["CDI 12 meses"] ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor}` : "",
       selic.spark, selic.referencia, selic),
-    ipca && bigCard("Inflação 12 meses", ipca.valor, ipca.selo, ipca.barra,
-      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.spark, "", ipca),
-    ibov && bigCard("Ibovespa", ibov.valor.replace(" pts", ""),
+    ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor, ipca.selo, ipca.barra,
+      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.spark, "meta 3,00% · teto 4,50%", ipca),
+    ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
       ibov.spark, "", ibov),
-    dolar && bigCard("Dólar", dolar.valorNum != null ? `R$ ${fmt(dolar.valorNum)}` : dolar.valor,
+    dolar && bigCard("Dólar · PTAX venda", dolar.valorNum != null ? `R$ ${fmt(dolar.valorNum)}` : dolar.valor,
       diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
-      c.dolarSemana != null ? (c.dolarSemana < 0 ? "real mais forte na semana" : "real mais fraco na semana") : dolar.selo,
-      dolar.spark, dolar.referencia, dolar),
+      dolar.referencia || "",
+      dolar.spark, "", dolar),
   ].filter(Boolean).join("");
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>

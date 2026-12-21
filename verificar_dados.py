@@ -136,6 +136,15 @@ DATASETS: tuple[DatasetSpec, ...] = (
         bloqueante=False,
     ),
     DatasetSpec(
+        "Dívida Pública Federal (estoque)",
+        "data/fiscal/divida_publica_federal_tri.csv",
+        ("data",),
+        75,
+        120,
+        24,
+        bloqueante=False,
+    ),
+    DatasetSpec(
         "Setor externo BCB",
         "data/setor_externo/transacoes_correntes_usd.csv",
         ("data",),

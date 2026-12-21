@@ -430,14 +430,64 @@ def test_selos_noticia_seta_e_classe():
                and x["direcao"] == "pressiona" and x["porque"]
                for x in fiscal)
     assert not any(x["classe"] == "pós" for x in fiscal)
-    # Projeção de dívida: ▲▼ com azul no lado projetado (maior).
+    # Projeção de dívida em nível nominal SEM cenário base
+    # comparável: ▲▼ neutro, sem azul (Wallace 21/12: 11,5 tri
+    # maior que o quê?). Hover diz o cenário base e o mecanismo:
+    # dívida maior pressiona a taxa, pré/IPCA+ perdem (▼).
+    bases = {"bases": {"divida": "dívida bruta do governo geral hoje "
+                        "83,3% do PIB (10/2026)",
+                       "selic": "Selic hoje 13,75% a.a. (20/12/2026)"}}
     div = exportar_front.selos_noticia(
         "fiscal",
         "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões "
-        "em 2027")
+        "em 2027", bases)
     assert [(x["classe"], x["estado"], x["espera"]) for x in div] == [
-        ("pré", "projecao", "pressiona"),
-        ("IPCA+", "projecao", "pressiona")]
+        ("pré", "projecao", None),
+        ("IPCA+", "projecao", None)]
+    assert "Cenário base" in div[0]["porque"]
+    assert "83,3% do PIB" in div[0]["porque"]
+    assert "sem azul" in div[0]["porque"]
+    assert "pré perde (▼)" in div[0]["porque"]
+    # Com cenário base nominal (estoque DPF): nominal futuro > hoje
+    # é aritmética, não expectativa — sem azul, hover com horizonte,
+    # crescimento implícito e os dois números.
+    bases_dpf = {"bases": {**bases["bases"], "divida_dpf":
+        "estoque da Dívida Pública Federal em mercado hoje "
+        "R$ 9,50 tri (10/2026, Tesouro Nacional)"}}
+    div_dpf = exportar_front.selos_noticia(
+        "fiscal",
+        "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões "
+        "em 2027", bases_dpf)
+    assert [(x["classe"], x["espera"]) for x in div_dpf] == [
+        ("pré", None), ("IPCA+", None)]
+    assert "R$ 9,50 tri (10/2026" in div_dpf[0]["porque"]
+    assert "R$ 11,5 trilhões" in div_dpf[0]["porque"]
+    assert "em 2027" in div_dpf[0]["porque"]
+    assert "sem azul" in div_dpf[0]["porque"]
+    # Auditoria adversarial 21/12: intenção não é fato nem azul;
+    # Ormuz risco sem azul; Selic deve cair projeta com número;
+    # déficit fluxo != estoque.
+    gov = exportar_front.selos_noticia(
+        "fiscal", "Governo quer aumentar arrecadação para reduzir dívida pública", bases)
+    assert gov and all(x["estado"] == "projecao" and x["espera"] is None for x in gov)
+    ormuz = exportar_front.selos_noticia(
+        "commodities", "Irã ameaça restringir petróleo no Estreito de Ormuz")
+    assert ormuz[0]["espera"] is None
+    selic12 = exportar_front.selos_noticia(
+        "juros", "Selic deve cair para 12% em 2027, projeta Focus", bases)
+    assert selic12[0]["espera"] == "favorece" and "12%" in selic12[0]["porque"]
+    defic = exportar_front.selos_noticia(
+        "fiscal", "Déficit deve aumentar para R$ 100 bilhões", bases)
+    assert defic[0]["espera"] is None and "fluxo" in defic[0]["porque"]
+    # % do PIB comparável à base: azul no lado certo.
+    div_pct = exportar_front.selos_noticia(
+        "fiscal", "Dívida bruta pode chegar a 90% do PIB em 2027",
+        bases)
+    assert div_pct[0]["espera"] == "pressiona"
+    div_pct_menor = exportar_front.selos_noticia(
+        "fiscal", "Dívida bruta pode cair para 75% do PIB em 2027",
+        bases)
+    assert div_pct_menor[0]["espera"] == "favorece"
     dolar = exportar_front.selos_noticia(
         "cambio_bolsa", "Dólar cai 0,31% e fecha a semana a R$ 5,65")
     assert [(x["classe"], x["estado"], x["direcao"]) for x in dolar] == [
@@ -458,8 +508,13 @@ def test_selos_noticia_seta_e_classe():
         "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda")
     assert [(x["classe"], x["estado"], x["espera"]) for x in eua] == [
         ("pré", "projecao", "pressiona")]
+    # Azul sempre diz o número/fonte ou avisa que não há consenso:
+    # dívida traz R$ 11,5 trilhões do título; EUA sem número avisa.
+    assert "cenário base" in div[0]["porque"]
+    assert "sem número de consenso" in eua[0]["porque"]
     selic = exportar_front.selos_noticia(
-        "juros", "Selic cai para 13,25% em 2027, projeta Focus")
+        "juros", "Selic cai para 13,25% em 2027, projeta Focus", bases)
+    assert "Selic hoje 13,75%" in selic[0]["porque"]
     assert [(x["classe"], x["estado"], x["espera"]) for x in selic] == [
         ("pré", "projecao", "favorece"),
         ("pós", "projecao", "pressiona")]

@@ -39,6 +39,7 @@ from mercados_globais import atualizar_mercados_globais_csv
 from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
 from credito_bcb import atualizar_credito_bcb
 from nucleos_externo_bcb import atualizar_nucleos_externo
+from divida_dpf_tesouro import atualizar_divida_dpf
 
 
 
@@ -220,6 +221,15 @@ def main() -> None:
         print(f"    ✔ Núcleos/externo ok ({len(series_ne)} séries; {total_linhas} linhas).")
     except Exception as e:
         print(f"    ❌ Erro ao atualizar núcleos/externo: {e}")
+
+    # 14d) Estoque DPF nominal (mercado) – Tesouro Transparente/CKAN
+    try:
+        print("[14d] Atualizando estoque da Dívida Pública Federal (Tesouro)...")
+        df_dpf = atualizar_divida_dpf()
+        print(f"    ✔ DPF ok ({len(df_dpf)} meses; último "
+              f"R$ {df_dpf['valor'].iloc[-1]:.2f} tri).")
+    except Exception as e:
+        print(f"    ❌ Erro ao atualizar DPF: {e}")
 
     # 15) Notícias – multi-fonte (Brasil + Global)
     try:
