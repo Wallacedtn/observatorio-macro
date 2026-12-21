@@ -582,24 +582,30 @@ def test_spark_janela_por_frequencia():
     """Wallace 21/12: gráfico tem que declarar a janela e terminar no
     valor exibido. Mensal não pode virar 90 meses (7,5 anos)."""
     import pandas as pd
-    for freq, rotulo in (("D", "90 pregões"), ("M", "24 meses"),
-                         ("Q", "24 trimestres")):
+    # Wallace 21/12 (tarde): caminho real, não reta de 2 pontos.
+    # Diário 30 pregões, mensal 12 meses, trimestral 8 trimestres,
+    # com ponto-base (31/13/9) pra variação ser exatamente a janela.
+    for freq, rotulo, n in (("D", "30 pregões", 31), ("M", "12 meses", 13),
+                            ("Q", "8 trimestres", 9)):
         frame = pd.DataFrame({
             "data": pd.date_range("2020-01-01", periods=200, freq=freq),
             "valor": range(200)})
         spark, janela = exportar_front._spark_com_janela(frame)
         assert rotulo in janela and spark[-1] == 199
+        assert len(spark) == n and spark[0] == 199 - (n - 1)
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     # Combinado Wallace 21/12, sem desvio: verde subiu, vermelho caiu,
-    # em tudo, gráfico na MESMA janela do número ao lado (semana do
-    # card, delta da grade, revisão do Focus). Linha branca foi desvio
-    # e saiu; sem variação, sem gráfico (Selic parada).
+    # em tudo, gráfico com caminho real na janela rotulada e número
+    # da mesma janela embaixo. Linha branca foi desvio e saiu; reta
+    # de 2 pontos (sparkDelta na grade/card) também saiu.
     assert '"#e5e7eb"' not in app
     assert "linha branca" not in app.lower().replace(
         "nada de linha branca/âmbar/cinza", "")
-    assert "sparkHTML(t.sparkDelta)" in app
-    assert "ibov.sparkSemana" in app and "dolar.sparkSemana" in app
-    assert "ipca.sparkDelta" in app
+    assert "sparkHTML(t.caminho)" in app
+    assert "ibov.caminho" in app and "dolar.caminho" in app
+    assert "ipca.caminho" in app
+    assert "sparkHTML(t.sparkDelta)" not in app
+    assert "em ${t.janelaRotulo}" in app
     assert "spark_revisao" in app
     assert "histórico: ${esc(t.sparkJanela)}" not in app
 

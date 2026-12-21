@@ -81,10 +81,42 @@ function seloDe(tile, valor, barra) {
   return "";
 }
 /* Combinado Wallace 21/12, sem desvio: verde subiu, vermelho caiu,
-   em tudo, gráfico na MESMA janela do número ao lado. Exportador manda
-   spark_delta/spark_semana exatos; JSON antigo deriva os extremos do
-   próprio número exibido (anterior -> atual), nunca do histórico longo
-   amostrado, que contradizia o delta (VIX, dólar, Ibovespa). */
+   em tudo. Gráfico com CAMINHO real (não reta de 2 pontos): diário
+   últimos 30 pregões, mensal últimos 12 meses, trimestral últimos
+   8 trimestres. Cor do gráfico = variação dessa janela, e o número
+   embaixo do gráfico é essa mesma variação, rotulada. O delta vs
+   anterior continua acima, rotulado, sem brigar. JSON antigo (spark
+   amostrado 90 pregões/24 meses/24 trimestres) é recortado pra mesma
+   janela; exportador novo já manda o caminho exato com ponto-base. */
+function caminhoDe(tile) {
+  const s = (Array.isArray(tile.spark) ? tile.spark : [])
+    .filter((x) => typeof x === "number" && Number.isFinite(x));
+  const j = tile.spark_janela || "";
+  if (/30 pregões/.test(j)) return {pontos: s.slice(-31), rotulo: "30 pregões"};
+  if (/pregões/.test(j)) return {pontos: s.slice(-13), rotulo: "30 pregões"}; // amostrado antigo
+  if (/meses/.test(j)) return {pontos: s.slice(-13), rotulo: "12 meses"};
+  if (/trimestres/.test(j)) return {pontos: s.slice(-9), rotulo: "8 trimestres"};
+  return {pontos: [], rotulo: ""};
+}
+function janelaDeltaDe(tile, caminho, delta) {
+  const v = caminho.pontos;
+  if (v.length < 2) return null;
+  const a = v[0], b = v[v.length - 1];
+  if (a === b) return null; // sem direção líquida na janela: sem número
+  let valor, texto;
+  if (/bp/.test(delta || "")) {
+    valor = /^Diferencial/.test(tile.nome) ? b - a : (b - a) * 100;
+    texto = `${fmt(Math.abs(valor), 0)} bp`;
+  } else if (/bi/.test(delta || "")) {
+    valor = b - a; texto = `${fmt(Math.abs(valor), 1)} bi`;
+  } else if (/%/.test(delta || "") && a > 0) {
+    valor = (b / a - 1) * 100; texto = `${fmt(Math.abs(valor))}%`;
+  } else { // p.p. (inclui CDI acumulado e "sem mudança")
+    valor = b - a; texto = `${fmt(Math.abs(valor))} p.p.`;
+  }
+  return {valor, texto, cls: valor > 0 ? "sobe" : "cai",
+          seta: valor > 0 ? "▲" : "▼"};
+}
 function sparkDeltaDe(tile, valor, delta) {
   if (Array.isArray(tile.spark_delta) && tile.spark_delta.length >= 2)
     return tile.spark_delta;
@@ -143,7 +175,10 @@ function simples(tile) {
   else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50% · pré ganha se inflação média < isso";
   else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–25 atenção · acima de 25 medo";
   else if (faixaM) refEsp = `faixa ${faixaM[1]}–${faixaM[2]}${desdeM ? " desde " + desdeM[1] : ""}`;
+  const caminho = caminhoDe(tile);
   return {nomeOriginal: tile.nome, contexto: tile.contexto || "", refEsp,
+          caminho: caminho.pontos, janelaRotulo: caminho.rotulo,
+          janelaDelta: janelaDeltaDe(tile, caminho, delta),
           explicacao: tile.explicacao || "", leitura: tile.leitura || "",
           nome: (tile.nome === "Breakeven 5a (Fisher)" ? NOME_CURTO[tile.nome]
                  : tile.nome_curto || NOME_CURTO[tile.nome] || tile.nome),
@@ -158,7 +193,7 @@ const barraHTML = (pos) => pos == null ? "" :
   `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>`;
 function sparkHTML(valores, grande, minPontos = 2) {
   const v = (valores || []).filter((x) => typeof x === "number" && Number.isFinite(x));
-  if (v.length < minPontos || v[v.length - 1] === v[0]) return "";
+  if (v.length < minPontos || Math.max(...v) === Math.min(...v)) return "";
   const w = grande ? 260 : 150, h = grande ? 44 : 30;
   // Escala com folga de 15% da faixa: min–max colado nas bordas exagera
   // qualquer oscilação pequena e faz o gráfico gritar o que o número não diz.
@@ -167,9 +202,8 @@ function sparkHTML(valores, grande, minPontos = 2) {
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
   // Combinado Wallace 21/12: verde subiu, vermelho caiu, em tudo.
-  // Quem chama passa só a janela do número ao lado (semana do card,
-  // delta da grade, revisão do Focus, semana do Lá fora). Sem
-  // variação não há gráfico — nada de linha branca/âmbar/cinza.
+  // Cor = variação da janela do gráfico (primeiro -> último ponto do
+  // caminho); o número dessa janela vai rotulado embaixo dele.
   const cor = v[v.length - 1] > v[0] ? "#4ade80" : "#f87171";
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
@@ -516,15 +550,21 @@ function colorirVariacoes(texto) {
   return esc(texto).replace(/([+-]\d[\d.,]*%)/g, (m) =>
     `<span class="${m.startsWith("-") ? "cai" : "sobe"}">${m}</span>`);
 }
+function janelaHTML(t) {
+  return t && t.janelaDelta
+    ? `últimos ${t.janelaRotulo} · <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto} em ${t.janelaRotulo}</span>`
+    : "";
+}
 function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile, janelaGrafico) {
-  /* Gráfico = janela do número exibido no card (semana; IPCA, vs mês
-     anterior), verde subiu/vermelho caiu. Selic parada: sem gráfico. */
+  /* Gráfico = caminho real (30 pregões / 12 meses), verde subiu/
+     vermelho caiu na janela, número da janela embaixo. Selic parada:
+     sem gráfico. janelaGrafico é HTML montado aqui dentro (números). */
   const grafico = sparkHTML(spark, true);
   const titulo = tile && EXPLICA[tile.nomeOriginal]
     ? explicaTile({...tile, nome: rot}) : esc(rot);
   return `<div class="card big"><div class="rot">${titulo}</div>
     <div class="num">${esc(num)}</div><div class="ctx">${colorirVariacoes(ctx1)}</div>
-    ${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${esc(janelaGrafico)}</div>` : ""}
+    ${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${janelaGrafico}</div>` : ""}
     <div class="ctx">${colorirVariacoes(ctx2)}</div>
     ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
 }
@@ -904,15 +944,16 @@ function gradeHTML(d) {
     const pos = String(t.delta).trim().startsWith("+");
     const cls = neg ? "cai" : pos ? "sobe" : "neutro-txt";
     const seta = neg ? "▼ " : pos ? "▲ " : "";
-    return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>`;
+    const sufixo = pos || neg ? " vs anterior" : "";
+    return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>${sufixo}`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Verde subiu, vermelho caiu — gráfico na mesma janela da variação exibida, último ponto é o número. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Verde subiu, vermelho caiu — gráfico com caminho real (30 pregões no diário, 12 meses no mensal, 8 trimestres no trimestral); cor e número embaixo do gráfico são a variação dessa janela, último ponto é o número grande. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
           <div class="t-delta">${deltaHTML(t)}</div>
-          ${sparkHTML(t.sparkDelta)}${t.sparkDelta.length >= 2 ? `<div class="t-janela">gráfico: ${t.delta === "em 12 meses" ? "acumulado em 12 meses" : "vs anterior"}</div>` : ""}
+          ${sparkHTML(t.caminho)}${t.caminho.length >= 2 && t.janelaDelta ? `<div class="t-janela">gráfico: últimos ${t.janelaRotulo} · <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto} em ${t.janelaRotulo}</span></div>` : ""}
           <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
           ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
@@ -1130,15 +1171,15 @@ function telaHoje(d) {
     ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
       ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
       ipca.barra,
-      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.sparkDelta,
-      "meta 3,00% · teto 4,50%", ipca, "vs mês anterior"),
+      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.caminho,
+      "meta 3,00% · teto 4,50%", ipca, janelaHTML(ipca)),
     ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
-      ibov.sparkSemana, "", ibov, "semana"),
+      ibov.caminho, "", ibov, janelaHTML(ibov)),
     dolar && bigCard("Dólar · PTAX venda", dolar.valorNum != null ? `R$ ${fmt(dolar.valorNum)}` : dolar.valor,
       diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
       dolar.referencia || "",
-      dolar.sparkSemana, "", dolar, "semana"),
+      dolar.caminho, "", dolar, janelaHTML(dolar)),
   ].filter(Boolean).join("");
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>

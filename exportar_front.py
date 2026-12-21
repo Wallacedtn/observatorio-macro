@@ -403,10 +403,11 @@ def _spark(frame, pontos: int = 36) -> list:
 def _spark_com_janela(frame, pontos: int = 36):
     """Sparkline + janela declarada, pela frequência real da série.
 
-    Antes: série com >80 observações pegava 90 pontos — mensal virava
-    7,5 anos (desemprego 12,4 -> 5,1) sem declarar, ao lado de diária
-    de 90 pregões. Agora: diária 90 pregões, mensal 24 meses,
-    trimestral 24 trimestres. Último ponto é sempre o valor exibido.
+    Wallace 21/12: gráfico com CAMINHO real, não reta de 2 pontos.
+    Diária: últimos 30 pregões; mensal: últimos 12 meses; trimestral:
+    últimos 8 trimestres. Inclui o ponto-base (31/13/9 pontos) pra
+    variação da janela ser exatamente esse período. Último ponto é
+    sempre o valor exibido; cor e número da janela saem dele.
     """
     if frame is None:
         return [], ""
@@ -420,18 +421,15 @@ def _spark_com_janela(frame, pontos: int = 36):
     gaps = serie["data"].diff().dt.days.dropna()
     gap = float(gaps.median()) if len(gaps) else 30
     if gap <= 10:
-        n, rotulo = 90, "últimos 90 pregões"
+        n, rotulo = 31, "últimos 30 pregões"
     elif gap <= 45:
-        n, rotulo = 24, "últimos 24 meses"
+        n, rotulo = 13, "últimos 12 meses"
     else:
-        n, rotulo = 24, "últimos 24 trimestres"
+        n, rotulo = 9, "últimos 8 trimestres"
     janela = serie.tail(n)
     if len(janela) < n:
         rotulo = f"últimas {len(janela)} observações"
     valores = [float(v) for v in janela["valor"]]
-    if len(valores) > pontos:
-        passo = (len(valores) - 1) / (pontos - 1)
-        valores = [valores[round(i * passo)] for i in range(pontos)]
     return [_round(v, 4) for v in valores], rotulo
 
 
