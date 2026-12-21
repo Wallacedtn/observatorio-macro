@@ -40,12 +40,18 @@ def _fmt_max_date(df: pd.DataFrame) -> str:
 
 
 def _baixar_focus_anuais() -> pd.DataFrame:
+    # baseCalculo=0 é a base do boletim semanal (quem respondeu nos
+    # últimos 30 dias); baseCalculo=1 é só quem respondeu nos últimos
+    # 5 dias úteis. Sem o filtro vinham as duas medianas por dia e o
+    # leitor pegava a última linha do arquivo = base de 5 dias, que
+    # diverge do boletim oficial (auditoria 21/12/2026).
     url = (
         f"{FOCUS_BASE_URL}"
         "?$top=50000"
         "&$orderby=Data%20desc"
         "&$format=json"
-        "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana"
+        "&$filter=baseCalculo%20eq%200"
+        "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana,baseCalculo"
     )
     resp = _get_with_retry(url)
     dados = resp.json().get("value", [])
@@ -61,7 +67,9 @@ def _baixar_focus_top5() -> pd.DataFrame:
         "?$top=50000"
         "&$orderby=Data%20desc"
         "&$format=json"
-        "&$select=Indicador,Data,DataReferencia,Mediana"
+        # tipoCalculo distingue Top5 curto/médio/longo prazo (C/M/L);
+        # sem a coluna vinham 3 medianas por dia sem identificação.
+        "&$select=Indicador,Data,DataReferencia,Mediana,tipoCalculo"
     )
     resp = _get_with_retry(url)
     dados = resp.json().get("value", [])

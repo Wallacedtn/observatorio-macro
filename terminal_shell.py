@@ -391,11 +391,43 @@ def curve_data(root: Path) -> dict | None:
     }
 
 
+def _focus_base_oficial(frame: pd.DataFrame) -> pd.DataFrame:
+    """Uma mediana por indicador/data/ano: a da base do boletim.
+
+    O Olinda publica duas medianas por dia nas anuais: baseCalculo=0
+    (respondeu nos últimos 30 dias — é a mediana do boletim semanal)
+    e baseCalculo=1 (últimos 5 dias úteis). A coleta antiga descartava
+    a coluna e o leitor pegava a última linha do arquivo, ou seja, a
+    base de 5 dias: em 18/12/2026 o site mostrava IPCA 5,22/5,41 e
+    PIB 1,65/0,52 contra 5,20/5,38 e 1,69/0,60 do boletim de 21/12.
+    No Top5 a duplicidade é tipoCalculo C/M/L; vale o curto prazo.
+    CSV antigo sem a coluna: na coleta anuais ($orderby=Data desc) o
+    bloco base 0 vem antes do base 1 — conferido em 11/12/2026 contra
+    o boletim de 14/12 — então vale a primeira ocorrência da chave.
+    """
+    if frame is None or frame.empty:
+        return frame
+    if "baseCalculo" in frame.columns:
+        base_zero = frame[pd.to_numeric(frame["baseCalculo"], errors="coerce") == 0]
+        if not base_zero.empty:
+            return base_zero
+    if "tipoCalculo" in frame.columns:
+        curto = frame[frame["tipoCalculo"].astype(str).str.strip() == "C"]
+        if not curto.empty:
+            return curto
+    chaves = [c for c in ("Indicador", "IndicadorDetalhe", "Data", "DataReferencia")
+              if c in frame.columns]
+    if chaves:
+        return frame.drop_duplicates(subset=chaves, keep="first")
+    return frame
+
+
 def focus_rows(root: Path) -> dict | None:
     """Medianas Focus (expectativa) do ano corrente e do próximo + revisão 4 sem.
 
-    Segue a convenção existente do painel: dentro da mesma data, vale a
-    última linha do arquivo (base de cálculo mais recente do BCB).
+    Mediana da base do boletim (baseCalculo=0, últimos 30 dias) —
+    ver _focus_base_oficial. A data é a da coleta (sexta), não a da
+    divulgação do boletim (primeiro dia útil seguinte).
     """
     frame = read_csv(
         root,
@@ -410,6 +442,7 @@ def focus_rows(root: Path) -> dict | None:
         frame["DataReferencia"].astype(str).str[:4], errors="coerce"
     )
     frame = frame.dropna(subset=["Data", "Mediana", "ano_ref"])
+    frame = _focus_base_oficial(frame)
     if frame.empty:
         return None
     latest_date = frame["Data"].max()
@@ -431,6 +464,7 @@ def focus_rows(root: Path) -> dict | None:
             continue
         values = {}
         revisions = {}
+        serie_revisao = {}
         for year in (current_year, current_year + 1):
             year_rows = subset[subset["ano_ref"] == year]
             values[year] = float(year_rows.iloc[-1]["Mediana"]) if not year_rows.empty else None
@@ -438,6 +472,18 @@ def focus_rows(root: Path) -> dict | None:
             older = year_rows[year_rows["Data"] <= latest_date - pd.Timedelta(days=28)]
             revisions[year] = (values[year] - float(older.iloc[-1]["Mediana"])
                                if values[year] is not None and not older.empty else None)
+            # Gráfico = janela da revisão exibida (combinado Wallace):
+            # do ponto-base de 28 dias atrás até a mediana atual, uma
+            # observação por data (última do dia). Nada de 16 semanas
+            # coloridas ao lado de revisão de 4.
+            if revisions[year] is None or revisions[year] == 0:
+                serie_revisao[year] = []
+            else:
+                janela = year_rows[year_rows["Data"] >= older.iloc[-1]["Data"]]
+                por_data = {}
+                for _, r in janela.iterrows():
+                    por_data[r["Data"]] = float(r["Mediana"])
+                serie_revisao[year] = [por_data[d] for d in sorted(por_data)]
         # Série semanal da mediana (última observação de cada semana ISO)
         # + sequência de revisões: quantas das últimas 9 revisões semanais
         # foram na mesma direção e quanto acumulou — foto parada não basta.
@@ -457,7 +503,8 @@ def focus_rows(root: Path) -> dict | None:
                 "acumulado": round(sum(diffs), 4) if diffs else None,
             }
         rows.append({
-            "serie": serie, "sequencia": sequencia,
+            "serie": serie, "serie_revisao": serie_revisao,
+            "sequencia": sequencia,
             "label": label,
             "current": values[current_year],
             "next": values[current_year + 1],
@@ -492,13 +539,13 @@ def _focus_annual_frame(root: Path, relative: str) -> pd.DataFrame:
     frame["Data"] = pd.to_datetime(frame["Data"], errors="coerce")
     frame["Mediana"] = pd.to_numeric(frame["Mediana"], errors="coerce")
     frame["ano_ref"] = pd.to_numeric(frame["DataReferencia"].astype(str).str[:4], errors="coerce")
-    return frame.dropna(subset=["Data", "Mediana", "ano_ref"])
+    return _focus_base_oficial(frame.dropna(subset=["Data", "Mediana", "ano_ref"]))
 
 
 def focus_extra(root: Path) -> dict:
     """Top5−consenso (ano corrente), IPCA mensal do próximo mês e IPCA 12m à frente.
 
-    Expectativa Focus (BCB), baseCalculo=0 (todos os respondentes) quando
+    Expectativa Focus (BCB), baseCalculo=0 (respondeu nos últimos 30 dias, a base do boletim) quando
     a coluna existe. Ausência vira None — nunca número inventado.
     """
     out = {"date": None, "divergence": [], "ipca_next_month": None,

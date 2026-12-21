@@ -31,11 +31,23 @@ def focus_history(
     selected_columns = list(requeridas)
     if "IndicadorDetalhe" in df.columns:
         selected_columns.append("IndicadorDetalhe")
+    for extra in ("baseCalculo", "tipoCalculo"):
+        if extra in df.columns:
+            selected_columns.append(extra)
     out = df[selected_columns].copy()
     out["indicador_norm"] = out["Indicador"].map(_normalizar)
     out["ano_ref"] = pd.to_numeric(
         out["DataReferencia"].astype(str).str.slice(0, 4), errors="coerce"
     )
+    if "baseCalculo" in out.columns:
+        # base do boletim semanal (30 dias); baseCalculo=1 é 5 dias úteis
+        base_zero = out[pd.to_numeric(out["baseCalculo"], errors="coerce") == 0]
+        if not base_zero.empty:
+            out = base_zero
+    if "tipoCalculo" in out.columns:
+        curto = out[out["tipoCalculo"].astype(str).str.strip() == "C"]
+        if not curto.empty:
+            out = curto
     alvo = _normalizar(indicador)
     out = out[(out["indicador_norm"] == alvo) & (out["ano_ref"] == int(ano))]
     if detalhe:
@@ -45,12 +57,12 @@ def focus_history(
         out = out[out["detalhe_norm"] == _normalizar(detalhe)]
     out["Data"] = pd.to_datetime(out["Data"], errors="coerce")
     out["Mediana"] = pd.to_numeric(out["Mediana"], errors="coerce")
-    out = out.dropna(subset=["Data", "Mediana"]).sort_values("Data", kind="stable")  # duplicatas do dia: vale a última linha do arquivo
+    out = out.dropna(subset=["Data", "Mediana"]).sort_values("Data", kind="stable")  # CSV antigo sem baseCalculo: 1ª ocorrência do dia é a base 0 (coleta anuais)
     if out.empty:
         return pd.DataFrame(columns=colunas)
     return (
         out.groupby("Data", as_index=False)["Mediana"]
-        .last()
+        .first()
         .sort_values("Data")
         .reset_index(drop=True)
     )
