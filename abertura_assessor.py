@@ -336,8 +336,17 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             continue
         ref_ts = pd.to_datetime(ref, errors="coerce")
         age = int((today_ts - ref_ts.normalize()).days) if pd.notna(ref_ts) else None
-        # Semana: histórico da própria coluna, datado pela referência de
-        # cada observação (snapshot repetido não vira observação nova).
+        # Semana e gráfico: histórico da própria coluna, datado pela
+        # referência de cada observação (snapshot repetido não vira
+        # observação nova). Referência inválida/ausente NÃO entra: linhas
+        # antigas sem data_ref viravam a chave "NaT", que ordena depois de
+        # qualquer data e aparecia como último ponto falso do gráfico
+        # (Ouro 4.489 contra fechamento 3.678, Brent 69,56 contra 87,80).
+        # O gráfico do Lá fora é a MESMA semana do número ao lado — do
+        # ponto-base da variação semanal até o fechamento. Janela de 24
+        # pregões pintava vermelho ao lado de semana verde (S&P, 21/12):
+        # leitor via contradição, e era contradição visual mesmo.
+        spark, spark_semana = [], []
         if column.endswith("_var_pct"):
             week, week_delta = ("semana indisponível: só a variação do dia "
                                 "é coletada, sem nível"), None
@@ -348,33 +357,32 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
                     base = base[: -len(ending)]
                     break
             ref_column = f"{base}_data_ref"
-            pairs = []
+            por_ref = {}
             if column in frame.columns:
                 values = pd.to_numeric(frame[column], errors="coerce")
                 refs = (frame[ref_column] if ref_column in frame.columns
                         else frame["data"])
-                pairs = [(r, v) for r, v in zip(refs, values)
-                         if pd.notna(v)]
-            week, week_delta = week_text(
-                pairs, mode="pp" if var_pp else "pct",
-                suffix=" p.p." if var_pp else "%")
-        # Sparkline: últimos 24 pregões por data de referência (sem repetir
-        # snapshot). Referência inválida/ausente NÃO entra: linhas antigas
-        # sem data_ref viravam a chave "NaT", que ordena depois de qualquer
-        # data e aparecia como último ponto falso do gráfico (Ouro 4.489
-        # contra fechamento 3.678, Brent 69,56 contra 87,80 — 21/12).
-        spark = []
-        if not column.endswith("_var_pct") and column in frame.columns:
-            _vals = pd.to_numeric(frame[column], errors="coerce")
-            _refs = frame[ref_column] if ref_column in frame.columns else frame["data"]
-            _por_ref = {}
-            for _r, _v in zip(_refs, _vals):
-                _stamp = pd.to_datetime(_r, errors="coerce")
-                if pd.notna(_v) and pd.notna(_stamp):
-                    _por_ref[pd.Timestamp(_stamp).normalize()] = float(_v)
-            spark = [round(_por_ref[d], 4) for d in sorted(_por_ref)][-24:]
+                for _r, _v in zip(refs, values):
+                    _stamp = pd.to_datetime(_r, errors="coerce")
+                    if pd.notna(_v) and pd.notna(_stamp):
+                        por_ref[pd.Timestamp(_stamp).normalize()] = float(_v)
+            pairs = sorted(por_ref.items())
+            resultado = week_change(pairs, mode="pp" if var_pp else "pct")
+            if resultado is None:
+                week, week_delta = ("semana indisponível na base "
+                                    "(sem observação de ~7 dias atrás)"), None
+            else:
+                week_delta = resultado["delta"]
+                week = (term.fmt_br(week_delta, 2,
+                                    " p.p." if var_pp else "%", signed=True)
+                        + f" na semana (vs {resultado['base_date']:%d/%m})")
+                spark_semana = [round(por_ref[d], 4) for d in sorted(por_ref)
+                                if resultado["base_date"] <= d
+                                <= resultado["last_date"]]
+            spark = [round(por_ref[d], 4) for d in sorted(por_ref)][-24:]
         rows.append({
             "spark": spark,
+            "spark_semana": spark_semana,
             "group": group,
             "label": label,
             "value": (prefix + term.fmt_br(value, decimals, suffix)) if value is not None else "— só variação",

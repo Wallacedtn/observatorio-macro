@@ -590,5 +590,7 @@ def test_spark_janela_por_frequencia():
         spark, janela = exportar_front._spark_com_janela(frame)
         assert rotulo in janela and spark[-1] == 199
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert 'corForcada === "direcao"' in app  # verde/vermelho só Lá fora
+    # Wallace 21/12: verde subiu, vermelho caiu em tudo, sem âmbar/cinza
+    assert 'const cor = subiu ? "#4ade80" : "#f87171"' in app
+    assert "ehValor" not in app and "seta cinza" not in app
     assert "gráfico: ${esc(t.sparkJanela)}" in app

@@ -321,3 +321,28 @@ def test_spark_sem_data_ref_nao_vira_ultimo_ponto(monkeypatch):
     assert len(spark) == 24
     assert spark[-1] == 3623.0  # último fechamento, não o ponto sem data
     assert 4489.29 not in spark
+
+
+def test_grafico_la_fora_e_a_semana_do_pill(monkeypatch):
+    """Regressão 21/12: S&P gráfico vermelho (24 pregões) ao lado de
+    DIA/SEMANA verdes. Gráfico agora é a semana do pill, ponto-base
+    idêntico; cor verde subiu / vermelho caiu em tudo, sem âmbar/cinza."""
+    datas = pd.bdate_range("2026-11-16", periods=24)
+    # 18 pregões caindo de 100 -> 90, depois semana subindo 90 -> 94,33
+    valores = [100 - 10 * i / 17 for i in range(18)] + \
+              [90, 91, 92, 93, 94, 94.33]
+    frame = pd.DataFrame({"data": datas, "sp500_nivel": valores,
+                          "sp500_var_pct": 0.27, "sp500_data_ref": datas})
+    monkeypatch.setattr(term, "_world_frame", lambda root: frame)
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    sp = rows["S&P 500"]
+    assert sp["week_delta"] > 0
+    assert sp["spark"][-1] < sp["spark"][0]  # 24 pregões: caiu
+    semana = sp["spark_semana"]
+    assert semana[-1] > semana[0]  # gráfico da semana: subiu, igual ao pill
+    assert abs((semana[-1] / semana[0] - 1) * 100
+               - sp["week_delta"]) < 0.01
+    js = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "Verde subiu, vermelho caiu — gráfico da semana" in js
+    assert "spark_semana" in js and "ehValor" not in js
+    assert "24 pregões — a cor dele" not in js

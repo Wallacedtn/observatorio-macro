@@ -1655,6 +1655,7 @@ class Exportador:
             "semana": r.get("week_text") or
                       "semana indisponível na base aprovada",
             "spark": r.get("spark") or [],
+            "spark_semana": r.get("spark_semana") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
         } for r in rows]
         return out, abertura.overnight_reading(rows)
