@@ -422,13 +422,73 @@ def test_manchete_especifica_nao_obvia(dados):
 
 
 def test_selos_noticia_seta_e_classe():
+    # Sistema do Wallace (21/12): fato = seta única; projeção = ▲▼
+    # juntas; azul (espera) só com expectativa conhecida.
     fiscal = exportar_front.selos_noticia(
-        "fiscal", "Dívida Pública Federal pode alcançar R$ 11,5 trilhões")
-    assert {"classe": "pré", "direcao": "pressiona"} in fiscal
+        "fiscal", "Dívida Pública Federal sobe e atinge recorde")
+    assert any(x["classe"] == "pré" and x["estado"] == "fato"
+               and x["direcao"] == "pressiona" and x["porque"]
+               for x in fiscal)
+    assert not any(x["classe"] == "pós" for x in fiscal)
+    # Projeção de dívida: ▲▼ com azul no lado projetado (maior).
+    div = exportar_front.selos_noticia(
+        "fiscal",
+        "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões "
+        "em 2027")
+    assert [(x["classe"], x["estado"], x["espera"]) for x in div] == [
+        ("pré", "projecao", "pressiona"),
+        ("IPCA+", "projecao", "pressiona")]
     dolar = exportar_front.selos_noticia(
         "cambio_bolsa", "Dólar cai 0,31% e fecha a semana a R$ 5,65")
-    assert {"classe": "bolsa", "direcao": "favorece"} in dolar
-    assert exportar_front.selos_noticia("sem_canal", "Festival de cinema") == []
+    assert [(x["classe"], x["estado"], x["direcao"]) for x in dolar] == [
+        ("câmbio", "fato", "pressiona")]
+    # Caso Wallace: fatos do pregão + inflação EUA "no radar" como
+    # projeção ▲▼ pré SEM azul (dado não saiu, sem direção esperada).
+    caso = exportar_front.selos_noticia(
+        "inflacao",
+        "Ibovespa sobe com reforma tributária e inflação dos EUA no "
+        "radar; dólar cai")
+    assert [(x["classe"], x["estado"], x["direcao"], x["espera"])
+            for x in caso] == [
+        ("bolsa", "fato", "favorece", None),
+        ("câmbio", "fato", "pressiona", None),
+        ("pré", "projecao", None, None)]
+    # Projeção com direção publicada: azul no lado esperado.
+    eua = exportar_front.selos_noticia(
+        "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda")
+    assert [(x["classe"], x["estado"], x["espera"]) for x in eua] == [
+        ("pré", "projecao", "pressiona")]
+    selic = exportar_front.selos_noticia(
+        "juros", "Selic cai para 13,25% em 2027, projeta Focus")
+    assert [(x["classe"], x["estado"], x["espera"]) for x in selic] == [
+        ("pré", "projecao", "favorece"),
+        ("pós", "projecao", "pressiona")]
+    # Expectativa na base (Focus/agenda): IPCA-15 esperado 0,70%
+    # contra 0,22% anterior -> azul ▼ pré, com fonte no porquê.
+    exp = {"ipca-15": {"valor": 0.70, "anterior": 0.22,
+                       "rotulo": "Focus IPCA 12/2026 (boletim 11/12)"}}
+    ipca15 = exportar_front.selos_noticia(
+        "inflacao", "Mercado à espera do IPCA-15, que sai amanhã", exp)
+    assert [(x["classe"], x["estado"], x["espera"]) for x in ipca15] == [
+        ("pré", "projecao", "pressiona")]
+    assert "Focus" in ipca15[0]["porque"]
+    # Sem expectativa na base, projeção fica sem azul.
+    sem = exportar_front.selos_noticia(
+        "inflacao", "Mercado à espera do IPCA-15, que sai amanhã")
+    assert sem[0]["espera"] is None
+    # Fato publicado segue seta única.
+    fato = exportar_front.selos_noticia(
+        "inflacao", "Inflação nos EUA subiu acima do esperado")
+    assert [(x["classe"], x["estado"], x["direcao"]) for x in fato] == [
+        ("pré", "fato", "pressiona")]
+    # Sem mecanismo defensável, sem selo; aceleração sem surpresa e
+    # "início positivo" fora de bolsa também não selam.
+    for titulo in (
+            "IPCA acelera dentro do esperado em dezembro",
+            "Início positivo do ano para o crédito imobiliário",
+            "Setor produtivo elogia adiamento da reforma tributária",
+            "Festival de cinema"):
+        assert exportar_front.selos_noticia("fiscal", titulo) == [], titulo
 
 
 def test_agenda_campos_curtos_e_conceito(dados):

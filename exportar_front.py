@@ -451,49 +451,228 @@ def _referencia_detalhe(nome, frame, valor, leitura=""):
     return ""
 
 
-def selos_noticia(categoria: str, titulo: str) -> list:
-    """Seta + classe influenciada, sem frase genérica repetida.
 
-    ▲ favorece a classe · ▼ pressiona · ● mexe (direção depende do fato).
-    Só entra classe com canal claro; sem canal, lista vazia.
-    """
+def expectativas_agenda(agenda) -> dict:
+    out = {}
+    for a in agenda or []:
+        if "ipca-15" in str(a.get("evento", "")).lower() and \
+                a.get("expectativa_curta") and a.get("anterior_curto"):
+            def num(s):
+                try:
+                    return float(str(s).replace(".", "").replace(",", ".")
+                                 .replace("%", ""))
+                except ValueError:
+                    return None
+            out["ipca-15"] = {"valor": num(a["expectativa_curta"]),
+                              "anterior": num(a["anterior_curto"]),
+                              "rotulo": a.get("expectativa") or
+                              "Focus " + str(a["expectativa_curta"])}
+    return out
+
+
+def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
+    """Sistema do Wallace (21/12): FATO publicado = seta única verde/
+    vermelha. PROJEÇÃO de fato futuro = as duas setas juntas ▲▼
+    neutras (pode puxar pra qualquer lado quando virar fato); se há
+    expectativa de mercado conhecida (direção projetada no título ou
+    Focus/agenda na base, via `expectativas`), a seta do lado
+    esperado fica azul no front. Sem mecanismo defensável, sem selo.
+    Espelho de selosNoticia no front."""
     t = _sem_acento(titulo)
-    sobe = any(k in t for k in ("sobe", "alta", "acelera", "recorde",
-                                "aumenta", "eleva", "pressiona", "acima"))
-    cai = any(k in t for k in ("cai", "queda", "reduz", "corta", "desacelera",
-                               "abaixo", "alivia", "recua"))
-    def selo(classe, direcao):
-        return {"classe": classe, "direcao": direcao}
-    if categoria == "fiscal":
-        return [selo("pré", "pressiona"), selo("IPCA+", "pressiona"),
-                selo("pós", "favorece")]
-    if categoria in ("inflacao", "juros_bc"):
-        if cai and not sobe:
-            return [selo("pré", "favorece"), selo("bolsa", "favorece"),
-                    selo("pós", "pressiona")]
-        return [selo("pós", "favorece"), selo("pré", "pressiona"),
-                selo("IPCA+", "mexe")]
-    if categoria == "cambio_bolsa":
-        if "dolar cai" in t or "dolar recua" in t:
-            return [selo("câmbio", "pressiona"), selo("bolsa", "favorece")]
-        if "dolar sobe" in t or "dolar alta" in t:
-            return [selo("câmbio", "favorece"), selo("bolsa", "pressiona")]
-        if "ibovespa sobe" in t or "bolsa sobe" in t:
-            return [selo("bolsa", "favorece"), selo("câmbio", "mexe")]
-        if "ibovespa cai" in t or "bolsa cai" in t:
-            return [selo("bolsa", "pressiona"), selo("câmbio", "mexe")]
-        return [selo("bolsa", "mexe"), selo("câmbio", "mexe")]
-    if categoria == "atividade_emprego":
-        if cai or "fraca" in t or "encolhe" in t:
-            return [selo("bolsa", "pressiona"), selo("pré", "favorece")]
-        return [selo("bolsa", "mexe"), selo("pré", "mexe")]
-    if categoria == "credito":
-        return [selo("bolsa", "pressiona"), selo("pré", "mexe")]
-    if categoria == "commodities":
-        return [selo("câmbio", "mexe"), selo("IPCA+", "mexe")]
-    if categoria == "comercio_tarifas":
-        return [selo("câmbio", "mexe"), selo("bolsa", "pressiona")]
-    return []
+    selos: list = []
+
+    def selo(classe, direcao, porque):
+        for x in selos:
+            if x["classe"] == classe:
+                if x["estado"] == "projecao":
+                    x.update(estado="fato", direcao=direcao, porque=porque)
+                elif x["direcao"] != direcao:
+                    selos.remove(x)
+                return
+        selos.append({"classe": classe, "estado": "fato",
+                      "direcao": direcao, "espera": None, "porque": porque})
+
+    def proj(classe, espera, porque):
+        if any(x["classe"] == classe for x in selos):
+            return
+        selos.append({"classe": classe, "estado": "projecao",
+                      "direcao": None, "espera": espera, "porque": porque})
+
+    def tem(*ks):
+        return any(k in t for k in ks)
+
+    expectativa = tem("no radar", "a espera", "aguarda", "aguardando",
+                      "pode ", "podem ", "deve ", "devem ", "espera ",
+                      "esperam ", "aposta", "antecipa", "amanha",
+                      "semana que vem", "projeta", "projetam", "projecao",
+                      "estima ", "estimam", "estimativa", "preve ",
+                      "preveem", "tende a", "sinaliza", "deve fechar",
+                      "fechar o ano", "ameaca", "risco de")
+    if not tem("bolsa deve", "ibovespa deve", "bolsa pode",
+               "ibovespa pode") and (
+            tem("ibovespa sobe", "bolsa sobe", "ibovespa alta",
+                "bolsa em alta", "bolsa avanca") or
+            (tem("inicio positivo") and tem("ibovespa", "bolsa"))):
+        selo("bolsa", "favorece",
+             "Fato: bolsa subindo no pregão, quem está em ações ganha.")
+    if tem("ibovespa cai", "bolsa cai", "ibovespa recua",
+           "bolsa em queda") and not tem(
+            "bolsa deve", "ibovespa deve", "bolsa pode", "ibovespa pode"):
+        selo("bolsa", "pressiona",
+             "Fato: bolsa caindo no pregão, quem está em ações perde.")
+    if tem("dolar cai", "dolar recua", "dolar fecha em queda") and \
+            not tem("dolar deve", "dolar pode"):
+        selo("câmbio", "pressiona",
+             "Fato: dólar caindo, quem tem dólar perde na conversão.")
+    if tem("dolar sobe", "dolar alta", "dolar avanca") and \
+            not tem("dolar deve", "dolar pode"):
+        selo("câmbio", "favorece",
+             "Fato: dólar subindo, quem tem dólar ganha na conversão.")
+    if not expectativa:
+        if tem("expectativa de inflacao", "previsao de inflacao",
+               "inflacao em 2027") and tem(
+                "aumenta", "aumentou", "sobe", "subiu", "eleva", "elevou"):
+            selo("pré", "pressiona",
+                 "Fato: inflação esperada maior (revisão publicada) "
+                 "segura a Selic alta e pressiona a taxa longa.")
+        if (tem("inflacao nos eua", "inflacao dos eua",
+                "inflacao americana") and tem(
+                    "subiu", "sobe", "acelerou", "acelera",
+                    "acima do esperado", "veio acima", "surpreendeu")
+                and not tem("menos que o esperado", "abaixo do esperado",
+                            "veio abaixo", "desacelerou")) or tem(
+                "juros nos eua sobem", "juros nos eua subiram",
+                "juros americanos sobem", "fed elevou",
+                "fed eleva os juros", "fed aumentou os juros"):
+            selo("pré", "pressiona",
+                 "Fato: inflação/juro americano maior puxa a taxa longa.")
+        if tem("ipca acima", "inflacao acima do esperado"):
+            selo("pré", "pressiona",
+                 "Fato: inflação acima do esperado adia corte de Selic.")
+        if tem("ipca abaixo", "inflacao abaixo do esperado"):
+            selo("pré", "favorece",
+                 "Fato: inflação abaixo do esperado abre espaço pra "
+                 "Selic cair.")
+        if tem("reduz previsao para juros", "reduz a de juros",
+               "previsao de juros cai", "selic cai", "selic caiu",
+               "corta a selic", "cortou a selic", "decide cortar"):
+            selo("pré", "favorece",
+                 "Fato: juro esperado menor, pré travado valoriza.")
+            selo("pós", "pressiona",
+                 "Fato: Selic esperada menor reduz o carrego do pós.")
+        if tem("selic sobe", "selic subiu", "eleva a selic",
+               "elevou a selic", "aumenta a selic", "aumentou a selic",
+               "anuncia alta da selic"):
+            selo("pós", "favorece",
+                 "Fato: Selic maior aumenta o carrego do pós-fixado.")
+            selo("pré", "pressiona",
+                 "Fato: Selic maior puxa a curva, pré perde na marcação.")
+        if tem("divida publica", "divida bruta", "deficit") and tem(
+                "sobe", "subiu", "aumenta", "aumentou", "recorde",
+                "atinge", "atingiu"):
+            selo("pré", "pressiona",
+                 "Fato: dívida maior exige prêmio maior na taxa longa.")
+            selo("IPCA+", "pressiona",
+                 "Fato: dívida maior exige prêmio maior na taxa real.")
+        return selos[:3]
+    exp = expectativas or {}
+    if tem("inflacao nos eua", "inflacao dos eua", "inflacao americana",
+           "juros nos eua", "juros americanos", " fed ",
+           "fed eleva", "fed corta"):
+        espera, nota = None, ("ainda não saiu: quando sair, pode puxar "
+                              "a taxa longa pra qualquer lado.")
+        if tem("acima do esperado", "antecipa altas", "alta de juros", "altas de juros",
+               "deve subir", "pode subir", "elevar os juros",
+               "subir os juros"):
+            espera = "pressiona"
+            nota = ("a projeção publicada é de juro americano maior, "
+                    "que puxa a taxa longa aqui.")
+        elif tem("corte de juros", "cortar os juros", "deve cair",
+                 "pode cair"):
+            espera = "favorece"
+            nota = ("a projeção publicada é de juro americano menor, "
+                    "que alivia a taxa longa aqui.")
+        proj("pré", espera, "Projeção: inflação/juro dos EUA " + nota)
+    if tem("divida publica", "divida bruta", "deficit"):
+        espera = None
+        if tem("pode alcancar", "alcancar", "sobe", "subir", "recorde",
+               "aumentar", "maior"):
+            espera = "pressiona"
+        if tem("cair", "queda", "menor", "reduzir"):
+            espera = "favorece"
+        porque = ("Projeção: dívida futura mexe com o prêmio da taxa "
+                  "longa" + ("; a projeção publicada aponta dívida " +
+                             ("maior." if espera == "pressiona"
+                              else "menor.") if espera
+                             else ", pra qualquer lado."))
+        proj("pré", espera, porque)
+        proj("IPCA+", espera, porque.replace("taxa longa",
+                                             "taxa real longa"))
+    if tem("selic", "juros") and not tem("eua", "americanos", " fed "):
+        if tem("selic sobe", "selic subir", "alta da selic",
+               "elevar a selic", "subir a selic", "juros sobem",
+               "alta de juros"):
+            proj("pós", "favorece",
+                 "Projeção: Selic maior aumentaria o carrego do pós; "
+                 "azul é o lado projetado.")
+            proj("pré", "pressiona",
+                 "Projeção: Selic maior puxaria a curva; azul é o lado "
+                 "projetado.")
+        elif tem("selic cai", "selic cair", "corte", "cortar a selic",
+                 "juros caem", "queda de juros", "reduzir a selic"):
+            proj("pré", "favorece",
+                 "Projeção: Selic menor valorizaria o pré travado; "
+                 "azul é o lado projetado.")
+            proj("pós", "pressiona",
+                 "Projeção: Selic menor reduziria o carrego do pós; "
+                 "azul é o lado projetado.")
+    if tem("ipca-15", "ipca", "inflacao") and not tem("eua", "americana"):
+        espera = None
+        nota = ("quando sair, acima do esperado pressiona a taxa longa "
+                "e abaixo alivia.")
+        if tem("pode acelerar", "deve acelerar", "acelerar"):
+            espera = "pressiona"
+            nota = ("a projeção publicada é de aceleração, que "
+                    "pressiona a taxa longa.")
+        elif tem("pode desacelerar", "deve desacelerar", "desacelerar"):
+            espera = "favorece"
+            nota = ("a projeção publicada é de desaceleração, que "
+                    "alivia a taxa longa.")
+        elif tem("ipca-15") and exp.get("ipca-15"):
+            e = exp["ipca-15"]
+            if e.get("valor") is not None and e.get("anterior") is not None:
+                espera = ("pressiona" if e["valor"] > e["anterior"]
+                          else "favorece" if e["valor"] < e["anterior"]
+                          else None)
+                nota = ("mercado espera %s%% (%s), contra %s%% no mês "
+                        "anterior." % (
+                            str(e["valor"]).replace(".", ","),
+                            e.get("rotulo", "Focus"),
+                            str(e["anterior"]).replace(".", ",")))
+        proj("pré", espera, "Projeção: inflação " + nota)
+    if tem("dolar deve cair", "dolar pode cair"):
+        proj("câmbio", "pressiona",
+             "Projeção: dólar menor reduziria o ganho de quem tem "
+             "dólar; azul é o lado projetado.")
+    if tem("dolar deve subir", "dolar pode subir"):
+        proj("câmbio", "favorece",
+             "Projeção: dólar maior aumentaria o ganho de quem tem "
+             "dólar; azul é o lado projetado.")
+    if tem("bolsa deve subir", "ibovespa deve subir", "bolsa pode subir",
+           "ibovespa pode subir"):
+        proj("bolsa", "favorece",
+             "Projeção: bolsa maior beneficiaria quem está em ações; "
+             "azul é o lado projetado.")
+    if tem("bolsa deve cair", "ibovespa deve cair", "bolsa pode cair",
+           "ibovespa pode cair"):
+        proj("bolsa", "pressiona",
+             "Projeção: bolsa menor prejudicaria quem está em ações; "
+             "azul é o lado projetado.")
+    if tem("ormuz", "petroleo") and tem("ameaca", "restringir", "risco"):
+        proj("pré", "pressiona",
+             "Projeção: choque de petróleo pressionaria a inflação e "
+             "a taxa longa; azul é o lado do risco publicado.")
+    return selos[:3]
 
 
 def _tile_simples(tile: dict) -> dict:
@@ -2630,7 +2809,7 @@ class Exportador:
         }
         return simulador, detalhe
 
-    def noticias(self):
+    def noticias(self, agenda=None):
         term = self.m["term"]
         if not self.ok(term.SRC_NOTICIAS):
             self.ausente("noticias", FORA)
@@ -2678,7 +2857,8 @@ class Exportador:
                 "resumo_curto": abertura.resumo_curto(resumo),
                 "impacto_curto": "",
                 "impacto_selos": selos_noticia(
-                    impacto["categoria"], str(item["title"])),
+                    impacto["categoria"], str(item["title"]),
+                    expectativas_agenda(agenda)),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
@@ -2696,7 +2876,7 @@ class Exportador:
         data = self.retrato()
         allocation = self.m["investment_lens"].build_allocation_view(data)
         agenda, agenda_rotulo = self.agenda(data)
-        noticias = self.noticias()
+        noticias = self.noticias(agenda)
         overnight, overnight_leitura = self.overnight(noticias)
         mudou = self.mudou()
         term = self.m["term"]

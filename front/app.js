@@ -464,23 +464,142 @@ function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile) {
     <div class="ctx">${esc(ctx2)}</div>
     ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
 }
-function selosNoticia(n) {
-  if (Array.isArray(n.impacto_selos) && n.impacto_selos.length) return n.impacto_selos;
-  const t = String(n.titulo || "").toLowerCase();
-  const cat = n.categoria || "";
-  const S = (classe, direcao) => ({classe, direcao});
-  if (cat === "fiscal") return [S("pré", "pressiona"), S("IPCA+", "pressiona"), S("pós", "favorece")];
-  if (cat === "inflacao" || cat === "juros_bc") return [S("pós", "favorece"), S("pré", "pressiona"), S("IPCA+", "mexe")];
-  if (cat === "cambio_bolsa") {
-    if (/dólar cai|dolar cai/.test(t)) return [S("câmbio", "pressiona"), S("bolsa", "favorece")];
-    if (/dólar sobe|dolar sobe/.test(t)) return [S("câmbio", "favorece"), S("bolsa", "pressiona")];
-    return [S("bolsa", "mexe"), S("câmbio", "mexe")];
+function expectativasAgenda(d) {
+  const out = {};
+  for (const a of (d && d.agenda) || []) {
+    if (/ipca-15/i.test(a.evento || "") && a.expectativa_curta && a.anterior_curto) {
+      const num = (s) => parseFloat(String(s).replace(".", "").replace(",", "."));
+      out["ipca-15"] = {valor: num(a.expectativa_curta), anterior: num(a.anterior_curto),
+        rotulo: a.expectativa || ("Focus " + a.expectativa_curta)};
+    }
   }
-  if (cat === "atividade_emprego") return [S("bolsa", "mexe"), S("pré", "mexe")];
-  if (cat === "credito") return [S("bolsa", "pressiona"), S("pré", "mexe")];
-  if (cat === "commodities") return [S("câmbio", "mexe"), S("IPCA+", "mexe")];
-  if (cat === "comercio_tarifas") return [S("câmbio", "mexe"), S("bolsa", "pressiona")];
-  return [];
+  return out;
+}
+function selosNoticia(n, d) {
+  /* Sistema do Wallace (21/12): FATO publicado = seta única verde/
+     vermelha. PROJEÇÃO de fato futuro = as duas setas juntas ▲▼
+     neutras (pode puxar pra qualquer lado quando virar fato); se há
+     expectativa de mercado conhecida (título com direção projetada
+     ou Focus/agenda na base), a seta do lado esperado fica azul.
+     Sem mecanismo defensável, sem selo. Recalcula sempre.
+     Espelho de selos_noticia no exportador. */
+  const t = String(n.titulo || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const selos = [];
+  const selo = (classe, direcao, porque) => {
+    const x = selos.find((y) => y.classe === classe);
+    if (x) { if (x.estado === "projecao") { x.estado = "fato"; x.direcao = direcao; x.porque = porque; }
+      else if (x.direcao !== direcao) selos.splice(selos.indexOf(x), 1);
+      return; }
+    selos.push({classe, estado: "fato", direcao, espera: null, porque});
+  };
+  const proj = (classe, espera, porque) => {
+    const x = selos.find((y) => y.classe === classe);
+    if (x) return; /* fato já selado manda */
+    selos.push({classe, estado: "projecao", direcao: null, espera: espera || null, porque});
+  };
+  const tem = (...ks) => ks.some((k) => t.includes(k));
+  const expectativa = tem("no radar","a espera","aguarda","aguardando",
+    "pode ","podem ","deve ","devem ","espera ","esperam ","aposta",
+    "antecipa","amanha","semana que vem","projeta","projetam","projecao",
+    "estima ","estimam","estimativa","preve ","preveem","tende a",
+    "sinaliza","deve fechar","fechar o ano","ameaca","risco de");
+  /* Fatos de pregão */
+  if (!tem("bolsa deve","ibovespa deve","bolsa pode","ibovespa pode") &&
+      (tem("ibovespa sobe","bolsa sobe","ibovespa alta","bolsa em alta","bolsa avanca") ||
+       (tem("inicio positivo") && tem("ibovespa","bolsa"))))
+    selo("bolsa","favorece","Fato: bolsa subindo no pregão, quem está em ações ganha.");
+  if (tem("ibovespa cai","bolsa cai","ibovespa recua","bolsa em queda") &&
+      !tem("bolsa deve","ibovespa deve","bolsa pode","ibovespa pode"))
+    selo("bolsa","pressiona","Fato: bolsa caindo no pregão, quem está em ações perde.");
+  if (tem("dolar cai","dolar recua","dolar fecha em queda") &&
+      !tem("dolar deve","dolar pode"))
+    selo("câmbio","pressiona","Fato: dólar caindo, quem tem dólar perde na conversão pra real.");
+  if (tem("dolar sobe","dolar alta","dolar avanca") && !tem("dolar deve","dolar pode"))
+    selo("câmbio","favorece","Fato: dólar subindo, quem tem dólar ganha na conversão pra real.");
+  if (!expectativa) {
+    if (tem("expectativa de inflacao","previsao de inflacao","inflacao em 2027") &&
+        tem("aumenta","aumentou","sobe","subiu","eleva","elevou"))
+      selo("pré","pressiona","Fato: inflação esperada maior (revisão publicada) segura a Selic alta e pressiona a taxa longa.");
+    if ((tem("inflacao nos eua","inflacao dos eua","inflacao americana") &&
+         tem("subiu","sobe","acelerou","acelera","acima do esperado","veio acima","surpreendeu") &&
+         !tem("menos que o esperado","abaixo do esperado","veio abaixo","desacelerou")) ||
+        tem("juros nos eua sobem","juros nos eua subiram","juros americanos sobem",
+            "fed elevou","fed eleva os juros","fed aumentou os juros"))
+      selo("pré","pressiona","Fato: inflação/juro americano maior puxa a taxa longa no Brasil.");
+    if (tem("ipca acima","inflacao acima do esperado"))
+      selo("pré","pressiona","Fato: inflação acima do esperado adia corte de Selic e pressiona a taxa longa.");
+    if (tem("ipca abaixo","inflacao abaixo do esperado"))
+      selo("pré","favorece","Fato: inflação abaixo do esperado abre espaço pra Selic cair.");
+    if (tem("reduz previsao para juros","reduz a de juros","previsao de juros cai",
+            "selic cai","selic caiu","corta a selic","cortou a selic","decide cortar")) {
+      selo("pré","favorece","Fato: juro esperado menor (revisão publicada ou corte decidido), pré travado valoriza.");
+      selo("pós","pressiona","Fato: Selic esperada menor reduz o carrego futuro do pós-fixado.");
+    }
+    if (tem("selic sobe","selic subiu","eleva a selic","elevou a selic",
+            "aumenta a selic","aumentou a selic","anuncia alta da selic")) {
+      selo("pós","favorece","Fato: Selic maior aumenta o carrego do pós-fixado.");
+      selo("pré","pressiona","Fato: Selic maior puxa a curva, pré travado perde na marcação.");
+    }
+    if (tem("divida publica","divida bruta","deficit") &&
+        tem("sobe","subiu","aumenta","aumentou","recorde","atinge","atingiu")) {
+      selo("pré","pressiona","Fato: dívida maior exige prêmio maior na taxa longa.");
+      selo("IPCA+","pressiona","Fato: dívida maior exige prêmio maior também na taxa real longa.");
+    }
+    return selos.slice(0, 3);
+  }
+  /* Projeções: classe influenciada com ▲▼; azul = lado esperado. */
+  const exp = expectativasAgenda(d);
+  if (tem("inflacao nos eua","inflacao dos eua","inflacao americana","juros nos eua","juros americanos"," fed ","fed eleva","fed corta")) {
+    let espera = null, nota = "ainda não saiu: quando sair, pode puxar a taxa longa pra qualquer lado.";
+    if (tem("acima do esperado","antecipa altas","alta de juros","altas de juros","deve subir","pode subir","elevar os juros","subir os juros")) {
+      espera = "pressiona"; nota = "a projeção publicada é de juro americano maior, que puxa a taxa longa aqui.";
+    } else if (tem("corte de juros","cortar os juros","deve cair","pode cair")) {
+      espera = "favorece"; nota = "a projeção publicada é de juro americano menor, que alivia a taxa longa aqui.";
+    }
+    proj("pré", espera, "Projeção: inflação/juro dos EUA " + nota);
+  }
+  if (tem("divida publica","divida bruta","deficit")) {
+    let espera = null;
+    if (tem("pode alcancar","alcancar","sobe","subir","recorde","aumentar","maior")) espera = "pressiona";
+    if (tem("cair","queda","menor","reduzir")) espera = "favorece";
+    const porque = "Projeção: dívida futura mexe com o prêmio da taxa longa" +
+      (espera ? "; a projeção publicada aponta dívida " + (espera === "pressiona" ? "maior." : "menor.") : ", pra qualquer lado.");
+    proj("pré", espera, porque);
+    proj("IPCA+", espera, porque.replace("taxa longa", "taxa real longa"));
+  }
+  if (tem("selic","juros") && !tem("eua","americanos"," fed ")) {
+    if (tem("selic sobe","selic subir","alta da selic","elevar a selic","subir a selic","juros sobem","alta de juros")) {
+      proj("pós","favorece","Projeção: Selic maior aumentaria o carrego do pós; azul é o lado projetado.");
+      proj("pré","pressiona","Projeção: Selic maior puxaria a curva; azul é o lado projetado.");
+    } else if (tem("selic cai","selic cair","corte","cortar a selic","juros caem","queda de juros","reduzir a selic")) {
+      proj("pré","favorece","Projeção: Selic menor valorizaria o pré travado; azul é o lado projetado.");
+      proj("pós","pressiona","Projeção: Selic menor reduziria o carrego do pós; azul é o lado projetado.");
+    }
+  }
+  if (tem("ipca-15","ipca","inflacao") && !tem("eua","americana")) {
+    let espera = null, nota = "quando sair, acima do esperado pressiona a taxa longa e abaixo alivia.";
+    if (tem("pode acelerar","deve acelerar","acelerar")) { espera = "pressiona"; nota = "a projeção publicada é de aceleração, que pressiona a taxa longa."; }
+    else if (tem("pode desacelerar","deve desacelerar","desacelerar")) { espera = "favorece"; nota = "a projeção publicada é de desaceleração, que alivia a taxa longa."; }
+    else if (tem("ipca-15") && exp["ipca-15"] && isFinite(exp["ipca-15"].valor) && isFinite(exp["ipca-15"].anterior)) {
+      const e = exp["ipca-15"];
+      espera = e.valor > e.anterior ? "pressiona" : e.valor < e.anterior ? "favorece" : null;
+      nota = "mercado espera " + String(e.valor).replace(".", ",") + "% (" + e.rotulo + "), contra " +
+        String(e.anterior).replace(".", ",") + "% no mês anterior.";
+    }
+    proj("pré", espera, "Projeção: inflação " + nota);
+  }
+  if (tem("dolar deve cair","dolar pode cair"))
+    proj("câmbio","pressiona","Projeção: dólar menor reduziria o ganho de quem tem dólar; azul é o lado projetado.");
+  if (tem("dolar deve subir","dolar pode subir"))
+    proj("câmbio","favorece","Projeção: dólar maior aumentaria o ganho de quem tem dólar; azul é o lado projetado.");
+  if (tem("bolsa deve subir","ibovespa deve subir","bolsa pode subir","ibovespa pode subir"))
+    proj("bolsa","favorece","Projeção: bolsa maior beneficiaria quem está em ações; azul é o lado projetado.");
+  if (tem("bolsa deve cair","ibovespa deve cair","bolsa pode cair","ibovespa pode cair"))
+    proj("bolsa","pressiona","Projeção: bolsa menor prejudicaria quem está em ações; azul é o lado projetado.");
+  if (tem("ormuz","petroleo") && tem("ameaca","restringir","risco"))
+    proj("pré","pressiona","Projeção: choque de petróleo pressionaria a inflação e a taxa longa; azul é o lado do risco publicado.");
+  return selos.slice(0, 3);
 }
 function noticiasHTML(d) {
   const cultura = /tributo a|festival|show |cinema|novela|futebol|recordar tv/i;
@@ -492,9 +611,14 @@ function noticiasHTML(d) {
   const render = (n) => {
     const titulo = n.titulo_curto || glossar(n.titulo);
     const resumo = resumoCurto(n);
-    const selos = selosNoticia(n).map((x) => {
-      const seta = x.direcao === "favorece" ? "▲" : x.direcao === "pressiona" ? "▼" : "●";
-      return `<span class="selo-classe ${esc(x.direcao)}" title="${esc(x.direcao)} ${esc(x.classe)}">${seta} ${esc(x.classe)}</span>`;
+    const selos = selosNoticia(n, d).map((x) => {
+      if (x.estado === "projecao") {
+        const cima = x.espera === "favorece" ? '<span class="seta-espera">▲</span>' : "▲";
+        const baixo = x.espera === "pressiona" ? '<span class="seta-espera">▼</span>' : "▼";
+        return `<span class="selo-classe projecao" title="${esc(x.porque)}">${cima}${baixo} ${esc(x.classe)}</span>`;
+      }
+      const seta = x.direcao === "favorece" ? "▲" : "▼";
+      return `<span class="selo-classe ${esc(x.direcao)}" title="${esc(x.porque)}">${seta} ${esc(x.classe)}</span>`;
     }).join("");
     const data = String(n.data || "").slice(0, 5);
     return `<div class="noticia"><div class="tit">${n.url
@@ -504,7 +628,7 @@ function noticiasHTML(d) {
       <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
   };
   const resto = itens.slice(6);
-  return `<div class="card"><h2>O que importa hoje</h2>` +
+  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado que o mercado espera</div>` +
     itens.slice(0, 6).map(render).join("") +
     (resto.length ? `<details class="ver-mais"><summary>Ver mais ${resto.length} notícias</summary>${resto.map(render).join("")}</details>` : "") +
     `</div>`;
