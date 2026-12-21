@@ -793,6 +793,10 @@ def test_montador_frase_do_dia_dois_tons():
             assert "pré longo cai" not in junto
     assert "function argumentoTipo(c)" in app
     assert "if (montador.tipo) return montador.tipo;" in app
-    assert "travar a taxa de hoje" in app        # pré
-    assert "acompanha a Selic/CDI" in app        # pós, sem travar
-    assert "proteger o poder de compra" in app   # IPCA+
+    # Argumento curto de vendedor, sem aula pro cliente (21/12 17:57).
+    assert "trava a taxa de hoje" in app         # pré
+    assert "acompanha a Selic enquanto ela estiver alta" in app  # pós
+    assert "protege da inflação e ainda paga ganho real" in app  # IPCA+
+    for aula in ("Sendo pré-fixado", "Sendo pós-fixado", "Sendo IPCA+",
+                 "a lógica é", "poder de compra: ele paga"):
+        assert aula not in app

@@ -427,9 +427,9 @@ function produtoTexto(c) {
   if (montador.objetivo === "previdencia" && digitado &&
       !/prev|pgbl|vgbl/i.test(digitado)) return "um plano de previdência";
   if (digitado) return digitado;
-  if (montador.tipo === "pos") return "renda fixa pós-fixada de banco bom, atrelada ao CDI";
-  if (montador.tipo === "pre") return "um título pré-fixado mais longo, com a taxa travada na compra";
-  if (montador.tipo === "inflacao") return "um título indexado à inflação, que paga inflação mais uma taxa real";
+  if (montador.tipo === "pos") return "renda fixa pós-fixada de banco bom";
+  if (montador.tipo === "pre") return "um título pré-fixado mais longo";
+  if (montador.tipo === "inflacao") return "um título IPCA+";
   /* Genérico inteligente por objetivo: abrange a prateleira sem
      prometer produto que o assessor não tem. Específico, só digitado. */
   return {
@@ -456,12 +456,13 @@ function tipoEfetivo() {
   return "";
 }
 function argumentoTipo(c) {
-  /* Argumento econômico do tipo, inserido em {argumento_tipo} nas
-     frases do dia. É ele que muda quando o chip muda. */
+  /* Argumento do tipo em {argumento_tipo}: uma frase de vendedor,
+     sem aula pro cliente (Wallace 21/12 17:57). É ele que muda
+     quando o chip muda. */
   const tipo = tipoEfetivo();
-  if (tipo === "pre") return "Sendo pré-fixado, a lógica é travar a taxa de hoje: se o dado vier fraco e as taxas caírem, você já entrou numa ótima operação e a taxa que travou não vai estar mais lá; se vier forte, a taxa combinada continua valendo até o vencimento.";
-  if (tipo === "pos") return `Sendo pós-fixado, a lógica é outra: ele acompanha a Selic/CDI enquanto o juro estiver alto${c.selic != null ? `, com a Selic em ${fmt(c.selic)}%` : ""}, sem travar taxa fixa — se o Banco Central cortar o juro depois, o rendimento acompanha a queda.`;
-  if (tipo === "inflacao") return `Sendo IPCA+, a lógica é proteger o poder de compra: ele paga a inflação mais uma taxa real combinada na compra${c.ipca != null ? `, com a inflação em ${fmt(c.ipca)}% em 12 meses` : ""} — o ganho acima dos preços fica definido desde o início.`;
+  if (tipo === "pre") return "E trava a taxa de hoje: se o dado vier fraco, você já entrou numa ótima operação.";
+  if (tipo === "pos") return "E acompanha a Selic enquanto ela estiver alta.";
+  if (tipo === "inflacao") return "E protege da inflação e ainda paga ganho real.";
   return "";
 }
 /* Voz do Wallace: pergunta direta, produto digitado, objetivo ticado,
