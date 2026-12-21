@@ -50,7 +50,7 @@ jobs:
       - name: Publicar somente notícias atualizadas
         shell: bash
         run: |
-          git add -- data/noticias
+          git add -- data/noticias data/expectativas
           if git diff --cached --quiet; then
             echo "Nenhuma notícia nova para publicar."
             exit 0
