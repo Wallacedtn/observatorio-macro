@@ -136,10 +136,12 @@ function sparkHTML(valores, grande, corForcada) {
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
   const subiu = v[v.length - 1] >= v[0];
-  // Verde/vermelho só onde subir/cair é o fato (Lá fora, declarado na
-  // nota). Indicador subindo não é "bom" (inflação, desemprego caindo
-  // é bom e pintava vermelho): grade/cards/Focus em âmbar neutro.
-  const cor = corForcada === "direcao" ? (subiu ? "#4ade80" : "#f87171")
+  // SISTEMA DE COR (21/12): verde/vermelho = ganhou/perdeu valor,
+  // só onde isso é inequívoco (bolsa, ouro, petróleo, dólar, retorno,
+  // selo de classe). Juro, VIX, inflação, desemprego, Focus, agenda:
+  // subir não é "bom" nem "ruim" pra todo mundo — seta neutra, gráfico
+  // âmbar. Cor nunca diz bom/ruim de indicador.
+  const cor = corForcada === "valor" ? (subiu ? "#4ade80" : "#f87171")
     : corForcada || "#f5b942";
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
@@ -705,7 +707,7 @@ function noticiasHTML(d) {
       <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
   };
   const resto = itens.slice(6);
-  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado · toque no selo pra ver o número e o porquê</div>` +
+  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span> classe ganha · <span class="cai">▼</span> classe perde (fato) &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado · toque no selo pra ver o número e o porquê</div>` +
     itens.slice(0, 6).map(render).join("") +
     (resto.length ? `<details class="ver-mais"><summary>Ver mais ${resto.length} notícias</summary>${resto.map(render).join("")}</details>` : "") +
     `</div>`;
@@ -760,7 +762,7 @@ function agendaHTML(d) {
     let seta = "";
     if (antN != null && espN != null && espN !== antN) {
       const sobe = espN > antN;
-      seta = ` <span class="${sobe ? "sobe" : "cai"}">${sobe ? "▲" : "▼"}</span>`;
+      seta = ` <span class="neutro-txt">${sobe ? "▲" : "▼"}</span>`;
     }
     const antLongo = ant && ant.length > 22 ? ant : "";
     if (antLongo) ant = "";
@@ -804,11 +806,11 @@ function mundoHTML(d) {
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
   const sel = quer.map((q) => rows.find((r) => r.ativo === q)).filter(Boolean);
   const ref = sel[0]?.referencia ? String(sel[0].referencia).slice(0, 5) : "";
-  const pill = (txt, rot) => {
+  const pill = (txt, rot, ehValor) => {
     if (!txt) return "";
     const v = parseNum(txt);
     const neg = String(txt).trim().startsWith("-");
-    const cls = v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
+    const cls = v == null || v === 0 || !ehValor ? "neutro" : neg ? "cai" : "sobe";
     const seta = v == null || v === 0 ? "●" : neg ? "▼" : "▲";
     return `<span class="var-pill ${cls}"><small>${rot}</small> ${seta} ${esc(String(txt).replace(/^[+-]/, ""))}</span>`;
   };
@@ -816,6 +818,7 @@ function mundoHTML(d) {
     const semTxt = /na semana/.test(r.semana || "") && !/indisponível/.test(r.semana)
       ? r.semana.replace(" na semana", "").replace(/\s*\(vs.*\)/, "") : "";
     const bolsa = ["S&P 500", "Nasdaq", "Nikkei 225", "Stoxx 600 (ETF)"].includes(r.ativo);
+    const ehValor = bolsa || ["Ouro", "Petróleo Brent"].includes(r.ativo);
     const valor = bolsa ? "" : r.ativo === "VIX" && !/pts/.test(r.valor) ? `${r.valor} pts` : r.valor;
     const tile = r.ativo === "UST 10a" ? ind["UST 10a"] : r.ativo === "VIX" ? ind["VIX"] : null;
     const nome = tile && EXPLICA[tile.nomeOriginal]
@@ -825,15 +828,15 @@ function mundoHTML(d) {
         : esc(rotulo[r.ativo] || r.ativo);
     const spark = (r.spark && r.spark.length >= 4) ? r.spark : (tile ? tile.spark : []);
     const vixNota = r.ativo === "VIX"
-      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}${semTxt ? ` · semana ${esc(semTxt)}` : ""}</div>` : "";
+      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}</div>` : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, "direcao") || `<span class="mundo-sem">sem histórico na base</span>`}</div>
-      <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${r.ativo !== "VIX" ? (pill(semTxt, "semana") || `<span class="var-pill neutro"><small>semana</small> —</span>`) : ""}</div></div>`;
+      <div class="mundo-spark">${sparkHTML(spark, false, ehValor ? "valor" : null) || `<span class="mundo-sem">sem histórico na base</span>`}</div>
+      <div class="mundo-vars">${pill(r.variacao_pct, "dia", ehValor)}${pill(semTxt, "semana", ehValor) || `<span class="var-pill neutro"><small>semana</small> —</span>`}</div></div>`;
   }).join("");
   return `<div class="card"><h2>Lá fora · dia e semana${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
     ${linhas}
-    <p class="nota">Foto do último fechamento, não é tempo real. Verde subiu, vermelho caiu — no dia e na semana. O gráfico mostra os últimos 24 pregões e a cor dele é a variação nesse período, que pode diferir da semana.</p></div>`;
+    <p class="nota">Foto do último fechamento, não é tempo real. Verde e vermelho só onde é ganho ou perda de valor (bolsa, ouro, petróleo): verde ganhou, vermelho perdeu, no dia e na semana. Juro e VIX em cinza com seta: juro subindo não é bom nem ruim pra todo mundo — quem já tem pré perde, quem compra agora trava taxa maior. Gráfico: últimos 24 pregões — a cor dele é a variação nesse período, que pode diferir da semana.</p></div>`;
 }
 function gradeHTML(d) {
   const grupos = {};
@@ -843,11 +846,12 @@ function gradeHTML(d) {
     if (!t.delta) return "";
     const neg = String(t.delta).trim().startsWith("-");
     const pos = String(t.delta).trim().startsWith("+");
-    const cls = neg ? "cai" : pos ? "sobe" : "neutro-txt";
+    const ehValor = /Ibovespa|PTAX/.test(t.nomeOriginal || t.nome || "");
+    const cls = !ehValor ? "neutro-txt" : neg ? "cai" : pos ? "sobe" : "neutro-txt";
     const seta = neg ? "▼ " : pos ? "▲ " : "";
     return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Gráfico de cada cartão: janela escrita embaixo dele, último ponto é o número exibido. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Gráfico de cada cartão: janela escrita embaixo dele, último ponto é o número exibido. A linha de baixo é a referência pra julgar o número — não frase pronta. Verde e vermelho só em bolsa e dólar (ganho ou perda de valor); no resto, seta cinza: inflação ou desemprego subindo não é “bom”.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
@@ -879,12 +883,12 @@ function curvaHTML(d) {
     <line x1="40" y1="140" x2="500" y2="140" stroke="#24344f"/><line x1="40" y1="20" x2="40" y2="140" stroke="#24344f"/>
     ${[min, Math.round((min + max) / 2), max].map((g) => `<g font-size="10" fill="#93a1b8"><line x1="40" y1="${Y(g)}" x2="500" y2="${Y(g)}" stroke="#1a2740"/><text x="2" y="${Y(g) + 3}">${g}%</text></g>`).join("")}
     <polyline fill="none" stroke="#f5b942" stroke-width="2.5" points="${linha(pref, anos)}"/>
-    <polyline fill="none" stroke="#4ade80" stroke-width="2.5" points="${linha(real, anos)}"/>
+    <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${linha(real, anos)}"/>
     <polyline fill="none" stroke="#7aa2f7" stroke-width="2" stroke-dasharray="5 4" points="${linha(be, v.map((x) => x.anos))}"/>
     <g fill="#93a1b8" font-size="11"><text x="${X(1) - 12}" y="158">1 ano</text><text x="${X(2) - 4}" y="158">2</text><text x="${X(3) - 4}" y="158">3</text><text x="${X(5) - 4}" y="158">5</text><text x="${X(10) - 34}" y="158">10 anos</text></g>
-    ${v10 ? `<g font-size="12" font-weight="700"><text x="428" y="${Y(v10.prefixada) - 6}" fill="#f5b942">${fmt(v10.prefixada)}%</text><text x="428" y="${Y(v10.ipca_mais) - 6}" fill="#4ade80">${fmt(v10.ipca_mais)}%</text></g>` : ""}
+    ${v10 ? `<g font-size="12" font-weight="700"><text x="428" y="${Y(v10.prefixada) - 6}" fill="#f5b942">${fmt(v10.prefixada)}%</text><text x="428" y="${Y(v10.ipca_mais) - 6}" fill="#38bdf8">${fmt(v10.ipca_mais)}%</text></g>` : ""}
     </svg>
-    <div class="legenda"><span>— taxa fixa (pré)</span><span>— IPCA + taxa real</span><span>- - inflação que o mercado espera</span></div>
+    <div class="legenda"><span style="color:#f5b942">— taxa fixa (pré)</span><span style="color:#38bdf8">— IPCA + taxa real</span><span>- - inflação que o mercado espera</span></div>
     <p class="nota">Eixo de baixo: prazo em anos. Eixo da esquerda: taxa ao ano. Linha tracejada só nos prazos marcados (1, 2, 3, 5 e 10 anos).</p>
     <p class="curva-num">Em 5 anos: pré paga <b>${fmt(v5.prefixada)}%</b> · IPCA+ paga inflação <b>+ ${fmt(v5.ipca_mais)}%</b></p>
     <details><summary>O que é isso?</summary><div class="det">Cada linha é a taxa de um prazo. A linha tracejada é a inflação que o mercado espera: em 5 anos, ${fmt(v5.breakeven)}% ao ano — bem acima da meta de 3,00% (teto 4,50%), ou seja, o mercado não acredita que a inflação volta pra meta tão cedo.<br><b>E daí:</b> se a inflação média de 5 anos ficar acima de ${fmt(v5.breakeven)}%, o IPCA+ ganha do pré; abaixo, o pré ganha. Quem já tem o título vê o preço oscilar no extrato, mas quem fica até o vencimento recebe a taxa contratada.</div></details>
@@ -963,14 +967,14 @@ function consolidadoHTML(d) {
   else if (ext?.forca>0) sintese += ". Dólar e bolsa mostram estresse";
   const placar = validas.map(f=>{
     const pct = Math.round(f.pro/f.total*100);
-    const cor = f.forca>0 ? "var(--ambar,#f5b942)" : f.forca<0 ? "#4ade80" : "#93a1b8";
+    const cor = f.forca>0 ? "var(--ambar,#f5b942)" : "#93a1b8";
     const seta = f.forca>0 ? "▲" : f.forca<0 ? "▼" : "●";
     const top = [...f.sinais].sort((a,b)=>b.voto-a.voto).slice(0,3);
     const det = f.sinais.map(s=>`<div class="cons-sinal"><span class="${s.voto>0?"cons-pro":s.voto<0?"cons-contra":"cons-neutro"}">${s.voto>0?"▲":s.voto<0?"▼":"●"}</span> ${esc(s.rotulo)} <b>${esc(s.valor)}</b>${s.antecedente?' <span class="cons-ant">antecedente</span>':""}</div>`).join("");
     return `<details class="cons-frente"><summary>
       <span class="cons-nome">${esc(f.nome)} <span class="cons-tese">${esc(f.forca>0?f.tese:f.forca<0?f.teseContra:"sinais mistos")}</span></span>
       <span class="cons-placar" style="color:${cor}">${seta} ${f.pro} de ${f.total} sinais</span>
-      <span class="cons-barra" title="${f.pro} confirmam, ${f.contra} vão contra, ${f.total - f.pro - f.contra} neutros"><span style="width:${pct}%;background:${cor}"></span><span style="width:${Math.round(f.contra/f.total*100)}%;background:#f87171;opacity:.55"></span></span>
+      <span class="cons-barra" title="${f.pro} confirmam, ${f.contra} vão contra, ${f.total - f.pro - f.contra} neutros"><span style="width:${pct}%;background:${cor}"></span><span style="width:${Math.round(f.contra/f.total*100)}%;background:#5b6b85;opacity:.7"></span></span>
       <span class="cons-top">${top.map(s=>esc(s.rotulo)+" "+esc(s.valor)).join(" · ")}${f.forca!==0?` — <span class="cons-cons">${esc(f.forca>0?f.cons:f.consContra)}</span>`:""}</span>
       </summary><div class="cons-det">${det}</div></details>`;
   }).join("");
@@ -978,7 +982,7 @@ function consolidadoHTML(d) {
   return `<div class="card"><h2>Para onde a economia está indo</h2>
     <p class="cons-sintese">${esc(sintese)}.</p>
     ${placar}
-    <p class="nota">${totalPro} de ${totalSinais} sinais confirmam a direção indicada em cada frente. Barra: parte colorida confirma, parte vermelha vai contra, resto neutro. Toque numa frente para ver um por um.</p>
+    <p class="nota">${totalPro} de ${totalSinais} sinais confirmam a direção indicada em cada frente. Barra: parte âmbar confirma a direção da frente, parte cinza vai contra, resto neutro. Cor aqui não diz bom ou ruim. Toque numa frente para ver um por um.</p>
     <details><summary>Como calculamos</summary><div class="det">Cada indicador recebe ▲, ▼ ou ● por uma regra fixa no código. Por exemplo: IPCA de 12 meses acima de 4,50% conta como inflação alta; PIB negativo conta como atividade caindo. O placar é só a contagem desses sinais. “Antecedente” é o dado que costuma mudar antes dos outros, como a prévia da inflação e as expectativas do Focus. Isso mostra a direção atual, não é uma previsão.</div></details>
   </div>`;
 }
@@ -995,11 +999,10 @@ function focusHTML(d) {
   const anoSeq = anos[anos.length - 1];
   const seqTxt = (l) => {
     const q = l?.sequencia;
-    const sobeBom = /PIB/.test(l?.indicador || "");
     if (!q || !q.semanas) return "";
     const acum = q.acumulado != null ? `${q.acumulado > 0 ? "+" : ""}${fmt(q.acumulado)} p.p. em ${q.semanas} semanas` : "";
-    if (q.sobe >= 3 && q.sobe > q.cai && q.acumulado > 0) return `<span class="${sobeBom ? "sobe" : "cai"}">▲ subiu em ${q.sobe} das últimas ${q.semanas} semanas</span> · ${acum}`;
-    if (q.cai >= 3 && q.cai > q.sobe && q.acumulado < 0) return `<span class="${sobeBom ? "cai" : "sobe"}">▼ caiu em ${q.cai} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    if (q.sobe >= 3 && q.sobe > q.cai && q.acumulado > 0) return `<span class="neutro-txt">▲ subiu em ${q.sobe} das últimas ${q.semanas} semanas</span> · ${acum}`;
+    if (q.cai >= 3 && q.cai > q.sobe && q.acumulado < 0) return `<span class="neutro-txt">▼ caiu em ${q.cai} das últimas ${q.semanas} semanas</span> · ${acum}`;
     return `sem direção clara em ${q.semanas} semanas · ${acum}`;
   };
   const linhas = nomes.map((nome) => {
@@ -1012,15 +1015,14 @@ function focusHTML(d) {
     }).join("");
     const rev = f.linhas.find((x) => x.indicador === nome && x.ano === anoSeq);
     const rv = parseNum(rev?.revisao_4sem);
-    const revBom = /PIB/.test(nome) ? rv > 0 : rv < 0;
-    const revTxt = rv == null || rv === 0 ? "—" : `<span class="${revBom ? "sobe" : "cai"}">${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}</span>`;
+    const revTxt = rv == null || rv === 0 ? "—" : `<span class="neutro-txt">${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}</span>`;
     const spark = rev?.spark?.length >= 4 ? sparkHTML(rev.spark) : "";
     const seq = seqTxt(rev);
     return `<tr><td>${esc(rotulo(nome))}${seq ? `<div class="focus-seq">${seq}</div>` : ""}</td>${cel}<td>${revTxt}</td><td class="focus-spark">${spark}</td></tr>`;
   }).join("");
   return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
     <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>mediana ${anoSeq}</th></tr>${linhas}</table>
-    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Gráfico: mediana de ${anoSeq} nas últimas 16 semanas, último ponto é o número da tabela. Expectativa, não promessa.</p></div>`;
+    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Gráfico: mediana de ${anoSeq} nas últimas 16 semanas, último ponto é o número da tabela. Expectativa, não promessa. Seta cinza: expectativa subindo não é “bom” — inflação esperada maior e PIB esperado maior são coisas opostas.</p></div>`;
 }
 
 /* ---------- telas ---------- */
@@ -1189,7 +1191,7 @@ function telaAlocacao(d) {
       <tr><th>Classe</th><th>Leitura</th><th>Quanto paga hoje</th><th>Por quê</th></tr>${matriz}</table></div>` : ""}
     <section class="grid2">
       ${retornos ? `<div class="card"><h2>Retorno em 12 meses</h2><table>${retornos}</table>
-        <p class="nota">Barra proporcional ao retorno, a partir do zero. Passado, não garantia de futuro. Serve pra comparar: quem ficou no pós rendeu quanto, contra inflação, bolsa e dólar no mesmo período.</p></div>` : ""}
+        <p class="nota">Verde ganhou, vermelho perdeu em 12 meses. Barra proporcional ao retorno, a partir do zero. Passado, não garantia de futuro. Serve pra comparar: quem ficou no pós rendeu quanto, contra inflação, bolsa e dólar no mesmo período.</p></div>` : ""}
       <div class="card"><h2>Quanto rende em 12 meses</h2>
         <div class="sim"><div class="campo"><label for="sim-valor">Valor (R$)</label>
         <input id="sim-valor" type="number" value="100000" min="0" step="1000"></div></div>
