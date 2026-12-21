@@ -161,8 +161,12 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         base = ("Decisão de juros lá fora muda o custo global do dinheiro "
                 "e o fluxo para emergentes: chega aqui pelo dólar e pelo "
                 "juro longo.")
+    elif any(t in texto for t in ("comercio internacional", "balanca",
+                                  "conta corrente", "exporta")):
+        base = ("Fluxo de comércio e de dólares: superávit maior tende a "
+                "segurar o câmbio; deterioração pressiona.")
     elif any(t in texto for t in ("pib", "gdp", "ibc", "pmi", "industrial",
-                                  "producao", "atividade")):
+                                  "industria", "producao", "atividade")):
         base = ("Mede o ritmo da economia: atividade forte sustenta lucro "
                 "das empresas e pode manter o juro alto; fraqueza "
                 "prolongada faz o contrário.")
@@ -170,14 +174,13 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         base = ("Emprego sustenta renda e consumo — e pressiona preço de "
                 "serviços; é peça central para inflação e para o lucro "
                 "de varejo e bancos.")
-    elif any(t in texto for t in ("varejo", "consumo", "renda", "gastos",
-                                  "servicos", "comercio")):
+    elif "servicos" in texto or "pms" in texto:
+        base = ("Serviços são o maior setor da economia e o que mais "
+                "pressiona a inflação persistente: volume forte sustenta "
+                "renda e segura a Selic; fraco, o contrário.")
+    elif any(t in texto for t in ("varejo", "consumo", "renda", "gastos")):
         base = ("Mostra a força do consumo das famílias, que puxa receita "
                 "de varejo e serviços e ajuda a ler a inflação de serviços.")
-    elif any(t in texto for t in ("balanca", "conta corrente",
-                                  "comercio internacional", "exporta")):
-        base = ("Fluxo de comércio e de dólares: superávit maior tende a "
-                "segurar o câmbio; deterioração pressiona.")
     elif "credito" in texto or "inadimpl" in texto:
         base = ("Crédito e atraso mostram se famílias e empresas estão "
                 "pagando: piora aperta consumo e lucro de quem empresta.")
@@ -186,9 +189,9 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
                 "faz o mercado cobrar juro maior pelo prazo longo e "
                 "pressiona o câmbio.")
     else:
-        base = ("Divulgação oficial acompanhada pelo mercado; sem canal "
-                "direto mapeado nas regras, o impacto depende da surpresa "
-                "em relação ao que já está no preço.")
+        base = ("Divulgação oficial acompanhada pelo mercado: o que mexe "
+                "no preço é a surpresa em relação ao que já está "
+                "precificado, não o número sozinho.")
     if fora and "lá fora" not in base:
         base += (" É dado de fora: o canal para o Brasil é dólar, fluxo e "
                  "juro global.")
@@ -941,17 +944,36 @@ _CONCEITOS = [
 
 def _CONCEITO_AGENDA(evento: str, regiao: str = "") -> str:
     texto = _sem_acento(evento)
-    if _sem_acento(regiao) not in ("", "br", "brasil") and \
-            "renda e gastos" not in texto:
-        # Conceito de indicador brasileiro não cola em evento de fora
-        # (indústria da China herdando "(IBGE)").
-        if "eurostat" in texto or _sem_acento(regiao) == "europa":
-            return ("Dado da zona do euro (Eurostat). É dado de fora: o canal "
-                    "para o Brasil é dólar, fluxo e juro global.")
+    # Conceito pelo dado, não pela fonte: Eurostat genérico não explica
+    # HICP, desemprego nem varejo. Conceito brasileiro só em evento do
+    # Brasil (indústria da China não herda "(IBGE)").
+    fora = _sem_acento(regiao) not in ("", "br", "brasil")
+    especificos = (
+        ("pmi", "Pesquisa com gerentes de compras: acima de 50, "
+                "atividade expandindo; abaixo, contraindo."),
+        ("hicp", "Inflação ao consumidor da zona do euro (Eurostat)."),
+        ("desemprego", "Taxa de desemprego da zona do euro (Eurostat)."),
+        ("precos ao produtor", "Preços na porta da fábrica na zona do "
+                               "euro (Eurostat): antecedem a inflação "
+                               "ao consumidor."),
+        ("varejo", "Vendas do varejo na zona do euro (Eurostat)."),
+        ("producao industrial", "Produção industrial da zona do euro "
+                                "(Eurostat)."),
+        ("comercio internacional", "Exportações menos importações: "
+                                   "saldo do comércio com o exterior."),
+        ("conta corrente", "Resultado com o exterior: comércio, "
+                           "serviços, juros e dividendos."),
+        ("pib", "Produção da economia da zona do euro no trimestre "
+                "(Eurostat)."),
+    )
+    if fora:
+        for chave, conceito in especificos:
+            if chave in texto:
+                return conceito
+        if "renda e gastos" in texto:
+            return ("Renda e consumo das famílias nos EUA; termômetro "
+                    "da inflação de serviços americana.")
         return ""
-    if "eurostat" in texto:
-        return ("Dado da zona do euro (Eurostat). É dado de fora: o canal "
-                "para o Brasil é dólar, fluxo e juro global.")
     for chave, conceito in _CONCEITOS:
         if chave in texto:
             return conceito
@@ -1790,13 +1812,11 @@ class Exportador:
                 frame["baseCalculo"], errors="coerce") == 0]
             if not base_zero.empty:
                 frame = base_zero
-        alvo = self.pd.Timestamp(data_fim).to_period("M")
+        # IPCA cheio sai no mês seguinte ao de referência (12/01 divulga
+        # dez): o esperado é o do mês de referência, não o do evento.
+        alvo = self.pd.Timestamp(data_fim).to_period("M") - 1
         subset = frame[(frame["Indicador"] == "IPCA")
                        & (frame["DataReferencia"].dt.to_period("M") == alvo)]
-        if subset.empty:
-            alvo = alvo - 1
-            subset = frame[(frame["Indicador"] == "IPCA")
-                           & (frame["DataReferencia"].dt.to_period("M") == alvo)]
         if subset.empty:
             return None
         item = subset.sort_values("Data").iloc[-1]

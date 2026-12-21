@@ -744,3 +744,23 @@ def test_proativa_1716_faixa_selo_e_linguagem():
     selos_eua = exportar_front.selos_noticia(
         "inflacao", "Inflação nos EUA antecipa altas de juros", {})
     assert "EUA a projeção" not in selos_eua[0]["porque"]
+
+def test_proativa_1724_montador_consolidado_agenda():
+    """Rodada 21/12 17:24: pós nunca é travar taxa, carência não é
+    prazo, consolidado sem total mágico, agenda comércio/serviços."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "function tipoEfetivo()" in app
+    assert "car[êe]ncia" in app
+    assert "pagando bem hoje" not in app
+    assert "confirma a direção escrita na frente" in app
+    assert "de ${totalSinais} sinais confirmam" not in app
+    assert "inflação esperada" in app  # simulador compõe com Focus
+    assert "tesouro_todos" in app  # filtro por tipo, sem corte silencioso
+    assert "consumo das famílias" in exportar_front.agenda_porque(
+        "Varejo PMC (IBGE)", "Brasil")
+    assert "Fluxo de comércio" in exportar_front.agenda_porque(
+        "Comércio internacional (BEA)", "EUA")
+    assert "maior setor" in exportar_front.agenda_porque(
+        "Serviços PMS (IBGE)", "Brasil")
+    assert "gerentes de compras" in exportar_front._CONCEITO_AGENDA(
+        "PMI (atividade)", "China")
