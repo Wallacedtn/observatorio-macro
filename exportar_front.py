@@ -680,9 +680,16 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 "divida aumentou", "divida recorde", "divida atinge",
                 "divida atingiu"):
             selo("pré", "pressiona",
-                 "Fato: dívida maior exige prêmio maior na taxa longa.")
+                 "Fato: dívida maior faz o investidor exigir juro maior "
+                 "pra emprestar ao governo por muitos anos. Juro longo "
+                 "maior derruba o preço de quem já tem título prefixado "
+                 "longo — é a perda que aparece no extrato. Quem fica "
+                 "até o vencimento recebe a taxa combinada.")
             selo("IPCA+", "pressiona",
-                 "Fato: dívida maior exige prêmio maior na taxa real.")
+                 "Fato: dívida maior faz o investidor exigir juro real "
+                 "maior no IPCA+ longo. Taxa real maior derruba o preço "
+                 "de quem já tem IPCA+ longo no extrato; quem fica até "
+                 "o vencimento recebe inflação mais a taxa combinada.")
         return selos[:3]
     exp = expectativas or {}
     bases = exp.get("bases") or {}
@@ -706,7 +713,9 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             espera = "favorece"
             nota = ("a projeção publicada é de juro americano menor, "
                     "que alivia a taxa longa aqui.")
-        proj("pré", espera, com_base("Projeção: inflação/juro dos EUA " + nota, "ust10"))
+        proj("pré", espera, com_base(
+            ("Projeção: " + nota) if nota.startswith("a projeção")
+            else ("Projeção: inflação/juro dos EUA " + nota), "ust10"))
     if tem("deficit") and not tem("divida publica", "divida bruta"):
         # Déficit é fluxo, não estoque: base é o primário, sem azul.
         base_prim = bases.get("primario")
@@ -787,12 +796,22 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
         if _mnum and not espera:
             nota_base = (f" Número projetado no título: "
                          f"{_mnum.group(0).strip()}." + nota_base)
-        porque = ("Projeção: se a dívida vier maior que o cenário "
-                  "base, o prêmio da taxa longa sobe e o pré perde "
-                  "(▼); menor, o contrário." + nota_base)
-        proj("pré", espera, porque)
-        proj("IPCA+", espera, porque.replace("o pré perde",
-                                             "o IPCA+ perde"))
+        porque_pre = ("Projeção: se a dívida vier maior que o cenário "
+                      "base, o investidor vai exigir juro maior pra "
+                      "emprestar ao governo por muitos anos. Juro longo "
+                      "maior derruba o preço de quem já tem título "
+                      "prefixado longo no extrato (▼); menor que o base, "
+                      "o preço sobe. Quem fica até o vencimento recebe "
+                      "a taxa combinada." + nota_base)
+        porque_ipca = ("Projeção: se a dívida vier maior que o cenário "
+                       "base, o investidor vai exigir juro real maior "
+                       "no IPCA+ longo. Taxa real maior derruba o preço "
+                       "de quem já tem IPCA+ longo no extrato (▼); menor "
+                       "que o base, o preço sobe. Quem fica até o "
+                       "vencimento recebe inflação mais a taxa "
+                       "combinada." + nota_base)
+        proj("pré", espera, porque_pre)
+        proj("IPCA+", espera, porque_ipca)
     if tem("selic", "juros") and not tem("eua", "americanos", " fed "):
         if tem("selic sobe", "selic subir", "selic deve subir", "selic pode subir", "alta da selic",
                "elevar a selic", "subir a selic", "juros sobem",

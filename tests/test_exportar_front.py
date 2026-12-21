@@ -724,3 +724,23 @@ def test_escada_selic_decisoes_24_meses():
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert "escadaHTML(tile.escada, true)" in app
     assert "escada de decisões" in app and "selic.caminho" in app
+
+def test_proativa_1716_faixa_selo_e_linguagem():
+    """Varredura 21/12 17:16: faixa truncada no ponto de milhar,
+    selo IPCA+ com texto de pré, frase EUA quebrada, prateleira."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert r"faixa de (.+?) a (.+?)(?:;|\.(?:\s|$))" in app
+    assert "tem IPCA+ longo no extrato" in app
+    assert "prateleira" not in app
+    selos = exportar_front.selos_noticia(
+        "fiscal",
+        "Dívida Pública Federal pode alcançar até R$ 11,5 trilhões em 2027",
+        {"bases": {"divida_dpf": "estoque da Dívida Pública Federal em "
+                   "mercado hoje R$ 9,50 tri (10/2026, Tesouro Nacional)"}})
+    por_classe = {s["classe"]: s["porque"] for s in selos}
+    assert "título prefixado longo" in por_classe["pré"]
+    assert "tem IPCA+ longo" in por_classe["IPCA+"]
+    assert "prêmio da taxa longa sobe" not in por_classe["pré"]
+    selos_eua = exportar_front.selos_noticia(
+        "inflacao", "Inflação nos EUA antecipa altas de juros", {})
+    assert "EUA a projeção" not in selos_eua[0]["porque"]

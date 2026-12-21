@@ -312,3 +312,10 @@ def test_cultura_e_esporte_da_agencia_de_hoje_nao_entram():
     # Cultura com fato fiscal forte no título continua entrando.
     assert any("imposto sobre serviços de streaming" in t for t in titulos)
     assert classify_news(titulos_fora[0]) is None
+
+def test_curiosidade_historica_salario_minimo_fora():
+    """13º triplica desde 2010 é curiosidade histórica, não fato do dia."""
+    from conteudo_curadoria import _content_relevance
+    assert _content_relevance(
+        "13º do salário mínimo triplica em reais desde 2010, mas perde "
+        "força em dólar", "Vale US$ 281 neste Natal.") == 0.0

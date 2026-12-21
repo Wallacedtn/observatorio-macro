@@ -200,7 +200,8 @@ _MEDIUM_SIGNAL = (
 _NON_ECONOMIC_TITLE = (
     r"\btv\b|transmit|tributo a\b|homenag|show\b|filme|novela|cinema|teatro|festival|"
     r"cantor|cantora|musica|album|serie de tv|futebol|campeonato|torneio|olimpiad|"
-    r"mercado da bola|gol\b|atleta|jogador|esporte|enfeite|natal\b|carnaval"
+    r"mercado da bola|gol\b|atleta|jogador|esporte|enfeite|natal\b|carnaval|"
+    r"triplica em reais|perde forca em dolar|vale us\$.*natal"
 )
 
 

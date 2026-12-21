@@ -828,7 +828,10 @@ def glossar_texto(texto: str) -> str:
             ("composição da dívida pública", "mistura de papéis da dívida"),
             ("leve redução do peso", "redução leve da parcela"),
             ("pretende manter estável", "quer manter estável"),
-            ("Taxa Selic", "Selic")):
+            ("Taxa Selic", "Selic"),
+            ("para o inflação", "para a inflação"),
+            ("crescimento do crescimento da economia (PIB)",
+             "crescimento da economia (PIB)")):
         saida = saida.replace(tecnico, simples)
     return re.sub(r"\s{2,}", " ", saida).strip()
 
@@ -836,6 +839,9 @@ def glossar_texto(texto: str) -> str:
 def resumo_curto(texto: str, limite: int = 190) -> str:
     """Resumo de no máximo ~2 linhas, sem sigla, cortado em frase."""
     limpo = glossar_texto(texto)
+    limpo = re.sub(r"\s*The post .*?$", "", limpo, flags=re.I)
+    limpo = re.sub(r"\s*appeared first on .*?$", "", limpo, flags=re.I)
+    limpo = re.sub(r"[,;:]\s*$", ".", limpo)
     if limpo.startswith("A fonte publicou só o título"):
         return ""
     if len(limpo) <= limite:

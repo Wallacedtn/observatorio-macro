@@ -331,7 +331,7 @@ const EXPLICA = {
 };
 function faixaJulgamento(t) {
   const ctx = String(t.contexto || "");
-  const m = ctx.match(/faixa de (.+?) a (.+?)[.;]/);
+  const m = ctx.match(/faixa de (.+?) a (.+?)(?:;|\.(?:\s|$))/);
   const desde = ctx.match(/desde ([a-zç]{3}\/\d{4})/);
   if (!m) return "";
   const onde = t.barra == null ? "" : t.barra >= 80 ? " — perto do topo dessa faixa"
@@ -361,6 +361,9 @@ function glossar(t) {
     .replace(/composição da dívida pública/g, "mistura de papéis da dívida")
     .replace(/leve redução do peso/g, "redução leve da parcela")
     .replace(/pretende manter estável/g, "quer manter estável")
+    .replace(/para o inflação/g, "para a inflação")
+    .replace(/crescimento do crescimento da economia \(PIB\)/g, "crescimento da economia (PIB)")
+    .replace(/previsão de crescimento do PIB/g, "previsão de crescimento da economia (PIB)")
     .replace(/\s{2,}/g, " ").trim();
 }
 const IMPACTO_CURTO = {
@@ -374,8 +377,10 @@ const IMPACTO_CURTO = {
   comercio_tarifas: "Comércio exterior mexe em dólar e inflação.",
 };
 function resumoCurto(n) {
-  if (n.resumo_curto) return glossar(n.resumo_curto).replace(/\s*The post .*$/i, "").replace(/\s*appeared first on .*$/i, "");
-  let r = glossar(n.resumo || "").replace(/\s*The post .*$/i, "").replace(/\s*appeared first on .*$/i, "");
+  const limpa = (r) => r.replace(/\s*The post .*$/i, "").replace(/\s*appeared first on .*$/i, "")
+    .replace(/[,;:]\s*$/, ".").replace(/\b(no|na|de|do|da|e|para|com)…$/, "…");
+  if (n.resumo_curto) return limpa(glossar(n.resumo_curto));
+  let r = limpa(glossar(n.resumo || ""));
   if (r.startsWith("A fonte publicou só o título")) return "";
   if (r.length > 190) {
     const corte = r.slice(0, 190);
@@ -553,7 +558,7 @@ function montadorHTML(d) {
     <div class="msg" id="m-msg">${esc(montarMensagem(d))}</div>
     <button type="button" class="btn" id="m-copiar">Copiar mensagem</button>
     <button type="button" class="btn" id="m-outra">Outra frase</button>
-    <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala da prateleira em geral, sem inventar taxa.</p>
+    <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala das opções em geral, sem inventar taxa.</p>
   </div>`;
 }
 function ligarMontador(d) {
@@ -727,7 +732,7 @@ function selosNoticia(n, d) {
     } else if (tem("corte de juros","cortar os juros","deve cair","pode cair")) {
       espera = "favorece"; nota = "a projeção publicada é de juro americano menor, que alivia a taxa longa aqui.";
     }
-    proj("pré", espera, comBase("Projeção: inflação/juro dos EUA " + nota, baseUst));
+    proj("pré", espera, comBase(nota.startsWith("a projeção") ? "Projeção: " + nota : "Projeção: inflação/juro dos EUA " + nota, baseUst));
   }
   if (tem("deficit") && !tem("divida publica","divida bruta")) {
     const prim = ind("Primário 12m gov. central");
@@ -764,9 +769,10 @@ function selosNoticia(n, d) {
       notaBase = " Cenário base: " + baseDpf + "; projeção de " + tri[0] + (_h ? " em " + _h[1] : "") + (_cresc != null ? " (+" + _cresc + "% sobre o estoque de hoje)" : "") + ". Dívida nominal cresce com inflação e PIB: sem a trajetória que o mercado esperava, maior que hoje não diz se é pior que o esperado — por isso sem azul."; espera = null; }
     else if (espera && pctPib) notaBase = " Cenário base: " + baseDivida + "; projeção de " + pctPib[0] + " difere dela na direção do azul.";
     else if (espera) notaBase = " Cenário base: " + (baseDivida || "sem cenário base coletado") + "; azul é a direção explícita do título.";
-    const porque = "Projeção: se a dívida vier maior que o cenário base, o investidor vai exigir juro maior pra emprestar ao governo por muitos anos. Juro longo maior derruba o preço de quem já tem título prefixado longo no extrato (▼); menor que o base, o preço sobe. Quem fica até o vencimento recebe a taxa combinada." + notaBase;
-    proj("pré", espera, porque);
-    proj("IPCA+", espera, porque.replace("o pré perde", "o IPCA+ perde"));
+    const porquePre = "Projeção: se a dívida vier maior que o cenário base, o investidor vai exigir juro maior pra emprestar ao governo por muitos anos. Juro longo maior derruba o preço de quem já tem título prefixado longo no extrato (▼); menor que o base, o preço sobe. Quem fica até o vencimento recebe a taxa combinada." + notaBase;
+    const porqueIpca = "Projeção: se a dívida vier maior que o cenário base, o investidor vai exigir juro real maior no IPCA+ longo. Taxa real maior derruba o preço de quem já tem IPCA+ longo no extrato (▼); menor que o base, o preço sobe. Quem fica até o vencimento recebe inflação mais a taxa combinada." + notaBase;
+    proj("pré", espera, porquePre);
+    proj("IPCA+", espera, porqueIpca);
   }
   if (tem("selic","juros") && !tem("eua","americanos"," fed ")) {
     if (tem("selic sobe","selic subir","selic deve subir","selic pode subir","alta da selic","elevar a selic","subir a selic","juros sobem","juros devem subir","alta de juros")) {
@@ -802,14 +808,19 @@ function selosNoticia(n, d) {
   return selos.slice(0, 3);
 }
 function noticiasHTML(d) {
-  const cultura = /tributo a|festival|show |cinema|novela|futebol|recordar tv/i;
+  const cultura = /tributo a|festival|show |cinema|novela|futebol|recordar tv|triplica em reais|perde força em dólar/i;
+  const diaNum = (n) => { const [dd, mm, aa] = String(n.data || "").split("/").map(Number);
+    return aa ? aa * 10000 + mm * 100 + dd : 0; };
   const itens = (d.noticias || [])
     .filter((n) => !cultura.test(n.titulo || "") ||
             /imposto|taxa|orçamento|orcamento/i.test(n.titulo || ""))
+    .map((n, i) => [n, i])
+    .sort((a, b) => diaNum(b[0]) - diaNum(a[0]) || a[1] - b[1])
+    .map(([n]) => n)
     .slice(0, 12);
   if (!itens.length) return "";
   const render = (n) => {
-    const titulo = n.titulo_curto || glossar(n.titulo);
+    const titulo = glossar(n.titulo_curto || n.titulo);
     const resumo = resumoCurto(n);
     const selos = selosNoticia(n, d).map((x) => {
       if (x.estado === "projecao") {
@@ -906,8 +917,8 @@ function agendaHTML(d) {
     const antLongo = ant && ant.length > 22 ? ant : "";
     if (antLongo) ant = "";
     const numeros = ant || esp
-      ? `<div class="ag-nums"><span class="ag-lab">anterior</span><b>${esc(ant || "—")}</b>` +
-        `<span class="ag-seta">→</span><span class="ag-lab">esperado</span><b>${esc(esp || "—")}</b>${seta}</div>` +
+      ? `<div class="ag-nums">${ant ? `<span class="ag-lab">anterior</span><b>${esc(ant)}</b>` : ""}` +
+        `${ant && esp ? `<span class="ag-seta">→</span>` : ""}${esp ? `<span class="ag-lab">esperado</span><b>${esc(esp)}</b>${seta}` : ""}</div>` +
         (e.ano_passado ? `<div class="ag-ano">ano passado: ${esc(e.ano_passado)}</div>` : "")
       : (e.ano_passado ? `<div class="ag-ano">ano passado: ${esc(e.ano_passado)}</div>` : "");
     const conceito = e.conceito ||
@@ -916,7 +927,7 @@ function agendaHTML(d) {
     const nome = eventoSimples(e);
     const [conceitoNome, ...restoNome] = nome.split(" — ");
     const titulo = conceito
-      ? `<details class="conceito"><summary><span class="palavra">${esc(conceitoNome)}</span>${restoNome.length ? ` <span class="ag-sub">— ${esc(restoNome.join(" — "))}</span>` : ""}</summary><div class="det">${esc(conceito)}${importancia ? `<br><b>Por que importa:</b> ${esc(importancia)}.` : ""}</div></details>`
+      ? `<details class="conceito"><summary><span class="palavra">${esc(conceitoNome)}</span>${restoNome.length ? ` <span class="ag-sub">— ${esc(restoNome.join(" — "))}</span>` : ""}</summary><div class="det">${esc(conceito)}${importancia ? `<br><b>Por que importa:</b> ${esc(importancia.replace(/\.$/, ""))}.` : ""}</div></details>`
       : esc(nome);
     const imp = /alto/i.test(e.impacto) ? ["alto", "impacto alto"] : /médio|medio/i.test(e.impacto) ? ["medio", "impacto médio"] : ["baixo", "impacto baixo"];
     return `<div class="ag-row">
@@ -949,7 +960,9 @@ function mundoHTML(d) {
     if (!txt) return "";
     const v = parseNum(txt);
     const neg = String(txt).trim().startsWith("-");
-    const cls = v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
+    /* Uma cor por bloco: gráfico é da semana, então só o pill da
+       semana é colorido; o do dia vai neutro com seta e sinal. */
+    const cls = rot === "dia" || v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
     const seta = v == null || v === 0 ? "●" : neg ? "▼" : "▲";
     /* Seta não substitui sinal, pill do Lá fora idem: ▲ +1,20% · ▼ -0,06%. */
     const sinal = v == null || v === 0 ? "" : neg ? "-" : "+";
@@ -999,7 +1012,7 @@ function gradeHTML(d) {
     /* Seta não substitui sinal: ▲ +0,19 p.p. · ▼ -0,10 p.p. */
     return `<span class="neutro-txt">${seta}${esc(String(t.delta).trim())}</span>${sufixo}`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Gráfico com caminho real (30 pregões no diário, 12 meses no mensal, 8 trimestres no trimestral): verde subiu, vermelho caiu nessa janela, com o número dela embaixo do gráfico e o último ponto igual ao número grande. A variação vs anterior vai neutra, com seta. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome pra ver o que é e como julgar. Verde subiu, vermelho caiu na janela do gráfico, escrita embaixo dele.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
@@ -1174,7 +1187,7 @@ function focusHTML(d) {
     const seq = seqTxt(rev);
     return `<tr><td>${esc(rotulo(nome))}${seq ? `<div class="focus-seq">${seq}</div>` : ""}</td>${cel}<td>${revTxt}</td><td class="focus-spark">${spark}</td></tr>`;
   }).join("");
-  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
+  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a taxa dos prefixados novos; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
     <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>gráfico: revisão 4 sem.</th></tr>${linhas}</table>
     <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Verde subiu, vermelho caiu — gráfico na mesma janela da revisão, último ponto é a mediana de ${anoSeq} da tabela. Expectativa, não promessa.</p></div>`;
 }
@@ -1200,7 +1213,10 @@ function telaHoje(d) {
         (dolarSem != null && Math.abs(dolarSem) >= 0.7
           ? `; dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}% na semana` : "");
       const importa = porqueImporta(alto);
-      sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${importa ? ` — ${importa}.` : "."}`;
+      const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}` : "",
+        alto.expectativa_curta ? `esperado ${alto.expectativa_curta}` : "",
+        alto.ano_passado ? `ano passado ${alto.ano_passado}` : ""].filter(Boolean).join(" · ");
+      sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}`;
     } else if (!frase) {
       frase = "Sem gatilho novo hoje";
       sub = "Nenhum dado de alto impacto nos próximos 3 dias.";
@@ -1225,7 +1241,9 @@ function telaHoje(d) {
     ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
       ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
       ipca.barra,
-      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.caminho,
+      (() => { const prox15 = (d.agenda || []).find((e) => /IPCA-15/i.test(e.evento || ""));
+        return prox15 ? `próxima prévia (IPCA-15): ${String(prox15.data || "").slice(0, 5)}`
+          : ipca.prox ? `próximo IPCA cheio: ${ipca.prox}` : ""; })(), ipca.caminho,
       "meta 3,00% · teto 4,50%", ipca, janelaHTML(ipca)),
     ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
@@ -1283,10 +1301,22 @@ function telaBrasil(d) {
   };
   return `<h1>Brasil em números</h1><p class="sub">Clique em qualquer nome: o que é, como julgar se está alto ou baixo e o que ele muda.</p><section class="grid2">${curvaHTML(d)}</section>` +
     secoes.map((sec) => `<div class="card secao"><h2>${esc(sec.titulo)}</h2><table>` +
+      (sec.titulo === "Setor externo" ? (() => {
+        const tc = sec.linhas.find((l) => /Transações correntes/.test(l.rotulo));
+        const idp = sec.linhas.find((l) => /Investimento direto/.test(l.rotulo));
+        const a = parseNum(tc?.valor), b = parseNum(idp?.valor);
+        return a != null && b != null && a < 0
+          ? `<p class="nota">Conexão: o investimento direto (${esc(idp.valor)}) ${b >= Math.abs(a) ? "cobre" : "não cobre"} o déficit com o exterior (${esc(tc.valor)}) em 12 meses.</p>` : "";
+      })() : "") +
       sec.linhas.map((l) => {
-        const delta = glossar(String(l.delta || ""))
+        let delta = glossar(String(l.delta || ""))
           .replace(/\s*·\s*percentil \d+ em 12 meses \([^)]*\)/g, "")
-          .replace(/\s*·\s*\d+ pregões/g, "");
+          .replace(/\s*·\s*\d+ pregões/g, "")
+          .replace(/(-?\d+) bp \((-?[\d,]+) p\.p\.\)/g, "$2 p.p.")
+          .replace(/^mês (\d)/, "mês +$1");
+        if (/^Núcleo/.test(l.rotulo || "")) delta += " · meta 3,00% · teto 4,50%";
+        if (/^Difusão/.test(l.rotulo || "")) delta = "acima de 50%: maioria dos preços subiu";
+        if (/Confiança FGV/.test(l.rotulo || "")) delta += " · 100 = neutro";
         return `<tr><td>${nomeLinha(l)}</td><td><b>${esc(glossar(String(l.valor || "")).replace(/^difusão /i, ""))}</b></td>
           <td class="sem">${esc(delta)}</td>
           <td class="sem">${esc(l.referencia || "")}${l.fonte ? ` · ${esc(l.fonte)}` : ""}</td></tr>`;
@@ -1339,7 +1369,8 @@ function telaAlocacao(d) {
   const retMax = Math.max(1, ...(a.retornos || []).map((r) => Math.abs(parseNum(r.retorno_12m) || 0)));
   const retornos = (a.retornos || []).map((r) => {
     const v = parseNum(r.retorno_12m) || 0;
-    return `<tr><td>${esc(r.ativo.replace(/\s*\(.*\)/, ""))}<div class="ret-barra"><span style="width:${Math.round(Math.abs(v) / retMax * 100)}%;background:${v >= 0 ? "#4ade80" : "#f87171"}"></span></div></td><td><b>${esc(r.retorno_12m)}</b></td></tr>`;
+    const ehInflacao = /IPCA/.test(r.ativo);
+    return `<tr><td>${esc(r.ativo.replace(/\s*\(.*\)/, ""))}${ehInflacao ? " (inflação, pra comparar)" : ""}<div class="ret-barra"><span style="width:${Math.round(Math.abs(v) / retMax * 100)}%;background:${ehInflacao ? "#e8edf5" : v >= 0 ? "#4ade80" : "#f87171"}"></span></div></td><td><b>${esc(r.retorno_12m)}</b></td></tr>`;
   }).join("");
   const tipoTesouro = (t) => /Selic/.test(t.titulo)
     ? "Pós-fixado: rende a Selic mais esse ágio. A taxa mostrada é só o ágio, não o rendimento total."
@@ -1347,7 +1378,7 @@ function telaAlocacao(d) {
     ? "Inflação do período mais essa taxa real. Trava ganho acima da inflação se ficar até o vencimento."
     : "Taxa fixa travada na compra. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera.";
   const tesouro = (a.tesouro || []).slice(0, 8).map((t) =>
-    `<tr><td>${explicaTexto(t.titulo, t.titulo, [tipoTesouro(t), `Vence em ${t.vencimento}: antes disso o preço oscila no extrato; no vencimento, recebe a taxa contratada.`])}</td><td>${esc(t.vencimento)}</td><td><b>${esc(t.taxa)}</b></td></tr>`).join("");
+    `<tr><td>${explicaTexto(t.titulo, t.titulo, [tipoTesouro(t), `Vence em ${t.vencimento}: antes disso o preço oscila no extrato; no vencimento, recebe a taxa contratada.`])}</td><td>${esc(t.vencimento)}</td><td><b>${esc(/Selic/.test(t.titulo) ? `Selic + ${String(t.taxa).replace("%", " p.p.")}` : t.taxa)}</b></td></tr>`).join("");
   const eq = (a.cdi_equivalencia || []).map((e) =>
     `<tr><td>${esc(e.produto)}</td><td><b>${esc(e.percentual_cdi)}</b></td></tr>`).join("");
   return `<h1>Alocação</h1><p class="sub">Leitura por classe, retorno de 12 meses e taxas de hoje. Cenário, não promessa.</p>
@@ -1360,13 +1391,13 @@ function telaAlocacao(d) {
         <div class="sim"><div class="campo"><label for="sim-valor">Valor (R$)</label>
         <input id="sim-valor" type="number" value="100000" min="0" step="1000"></div></div>
         <table id="sim-tabela"></table>
-        <p class="nota">Cenário com as taxas de hoje, antes de imposto salvo onde indicado. Não é promessa de rentabilidade.</p></div>
+        <p class="nota">Cenário com as taxas de hoje, já líquido de IR de 17,5% (alíquota de 12 meses). Não é promessa de rentabilidade.</p></div>
     </section>
     <section class="grid2">
       ${tesouro ? `<div class="card"><h2>Tesouro Direto · taxas de ${esc(String(a.tesouro_referencia || "").slice(0, 5))}</h2>
         <table><tr><th>Título</th><th>Vence</th><th>Taxa</th></tr>${tesouro}</table></div>` : ""}
       ${eq ? `<div class="card"><h2>CDB × isento: quanto precisa pagar pra empatar</h2>
-        <table>${eq}</table><p class="nota">LCI/LCA é isenta pra pessoa física; CDB paga imposto de renda sobre o rendimento. A tabela mostra quanto o CDB precisa pagar pra empatar com o isento — compare a taxa da prateleira com esse número.</p></div>` : ""}
+        <table>${eq}</table><p class="nota">LCI/LCA é isenta pra pessoa física; CDB paga imposto de renda sobre o rendimento. A tabela mostra quanto o CDB precisa pagar pra empatar com o isento — compare a taxa oferecida com esse número.</p></div>` : ""}
     </section>`;
 }
 function ligarSimulador(d) {
@@ -1393,11 +1424,17 @@ function ligarSimulador(d) {
 }
 function telaDados(d) {
   const aud = d.auditoria || {};
+  const refCurta = (r) => { const m = String(r || "").match(/^01\/(\d{2})\/(\d{4})$/);
+    return m ? `${m[1]}/${m[2]}` : String(r || ""); };
   const bases = (aud.bases || []).map((b) =>
     `<tr><td>${esc(b.nome)}</td><td class="estado-${esc(b.estado)}">${esc({ok: "em dia", atencao: "atenção", erro: "fora"}[b.estado] || b.estado)}</td>
-     <td>${esc(b.referencia || "")}</td><td class="sem">${esc(b.fonte || "")}</td></tr>`).join("");
+     <td>${esc(refCurta(b.referencia))}</td><td class="sem">${esc(String(b.fonte || "").replace(/\s*\(\^TNX\)/, ""))}</td></tr>`).join("");
+  const motivoHumano = (m) => String(m || "")
+    .replace(/^atencao:\s*verificar defasagem:\s*(\d+) dias \(referência ([^)]+)\)$/,
+      "em atenção: último dado de $2, há $1 dias — usado só com a data declarada")
+    .replace(/^atencao:/, "atenção:");
   const ausencias = (d.ausencias || []).map((a) =>
-    `<tr><td>${esc(a.secao)}</td><td class="sem">${esc(a.motivo)}</td></tr>`).join("");
+    `<tr><td>${esc(a.secao)}</td><td class="sem">${esc(motivoHumano(a.motivo))}</td></tr>`).join("");
   return `<h1>Dados &amp; Fontes</h1>
     <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc((d.gerado_em || "").slice(8,10) + "/" + (d.gerado_em || "").slice(5,7) + "/" + (d.gerado_em || "").slice(0,4) + " às " + (d.gerado_em || "").slice(11,16))} · auditoria das bases de ${esc(aud.gerada_em || "")}. Foto do fechamento, com data — não é tempo real.</p>
     <div class="card secao"><h2>Bases</h2><table>
@@ -1447,8 +1484,12 @@ async function iniciar() {
   const TICKER_NOME = {"PTAX": "Dólar", "ANBIMA 10a": "Juro longo BR 10a",
     "DIF. BR–EUA": "Diferença juro BR–EUA", "UST 10a": "Juro EUA 10a",
     "IBC-Br m/m": "Atividade (IBC-Br)", "VIX": "VIX (medo)", "CDI a.a.": "CDI ao ano"};
-  const itens = (DADOS.ticker || []).slice(0, 10).map((t) =>
-    `<span>${esc(TICKER_NOME[t.rotulo] || t.rotulo)}<b>${esc(t.valor)}${t.rotulo === "VIX" && !/pts/.test(t.valor) ? " pts" : ""}</b></span>`).join("");
+  const itens = (DADOS.ticker || []).slice(0, 10).map((t) => {
+    const dl = String(t.delta || "").trim();
+    const dm = dl.match(/^([▲▼])\s*(.+)$/);
+    const deltaTxt = dm ? ` <span class="neutro-txt">${dm[1]} ${dm[1] === "▼" ? "-" : "+"}${esc(dm[2])}</span>` : "";
+    return `<span>${esc(TICKER_NOME[t.rotulo] || t.rotulo)}<b>${esc(t.valor)}${t.rotulo === "VIX" && !/pts/.test(t.valor) ? " pts" : ""}</b>${deltaTxt}</span>`;
+  }).join("");
   $("#ticker").innerHTML = itens
     ? `<div class="ticker-track">${itens}${itens}</div>` : "";
   $("#rodape").textContent =
