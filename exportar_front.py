@@ -1648,8 +1648,10 @@ class Exportador:
                 valores = self.pd.to_numeric(
                     pnad["valor"], errors="coerce").dropna()
                 if len(valores) >= 13:
-                    ano_passado = (f"{term.fmt_br(float(valores.iloc[-13]), 1, '%')} "
-                                   "um ano atrás")
+                    # Front prefixa "ano passado:"; valor puro, sem
+                    # repetir a referência temporal na mesma linha.
+                    ano_passado = term.fmt_br(
+                        float(valores.iloc[-13]), 1, "%")
                 if not anterior_curto and len(valores):
                     anterior_curto = term.fmt_br(float(valores.iloc[-1]), 1, "%")
         return anterior_curto, expectativa_curta, ano_passado
