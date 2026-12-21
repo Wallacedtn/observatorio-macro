@@ -187,3 +187,5 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .cons-barra{display:flex}
 .ret-barra{height:5px;background:#1a2740;border-radius:99px;overflow:hidden;margin-top:4px;max-width:220px}
 .ret-barra span{display:block;height:100%}
+
+.secao td:nth-child(2) b{white-space:nowrap}
