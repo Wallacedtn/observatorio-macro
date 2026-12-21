@@ -401,8 +401,8 @@ const OBJETIVOS = [
   ["previdencia", "Previdência"],
 ];
 const TIPOS = [["", "Sem tipo"], ["pos", "Pós-fixado"], ["pre", "Pré-fixado"], ["inflacao", "Inflação (IPCA+)"]];
-const montador = {objetivo: "captacao", tipo: "", produto: "", nome: "", modelo: 0};
-const MODELOS = [["0", "1 · Direto"], ["1", "2 · Comparação"], ["2", "3 · Contexto do dia"]];
+const montador = {objetivo: "captacao", tipo: "", produto: "", nome: "", tom: "direto"};
+const TONS = [["direto", "Direto"], ["consultivo", "Consultivo"]];
 
 function cenario(d) {
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
@@ -427,11 +427,20 @@ function produtoTexto(c) {
   if (montador.objetivo === "previdencia" && digitado &&
       !/prev|pgbl|vgbl/i.test(digitado)) return "um plano de previdência";
   if (digitado) return digitado;
-  if (montador.objetivo === "previdencia") return "um plano de previdência adequado ao seu perfil";
-  if (montador.tipo === "pos") return "CDB pós-fixado de banco de terceiros, atrelado ao CDI";
-  if (montador.tipo === "pre") return "papel prefixado, com a taxa travada na compra";
-  if (montador.tipo === "inflacao") return "papel indexado à inflação (IPCA+), como debênture, CRI ou CRA";
-  return null; // sem produto digitado: fala de opções, sem inventar taxa nem empilhar produto
+  if (montador.tipo === "pos") return "renda fixa pós-fixada de banco bom, atrelada ao CDI";
+  if (montador.tipo === "pre") return "um título pré-fixado mais longo, com a taxa travada na compra";
+  if (montador.tipo === "inflacao") return "um título indexado à inflação, que paga inflação mais uma taxa real";
+  /* Genérico inteligente por objetivo: abrange a prateleira sem
+     prometer produto que o assessor não tem. Específico, só digitado. */
+  return {
+    captacao: "um título de crédito privado",
+    saldo_parado: "renda fixa de banco bom",
+    realocacao: "um título pré-fixado mais longo",
+    dinheiro_novo: "renda fixa de banco bom",
+    liquidez_vencendo: "um título de crédito privado",
+    retencao: "renda fixa de banco bom",
+    previdencia: "um plano de previdência adequado ao seu perfil",
+  }[montador.objetivo];
 }
 function tipoEfetivo() {
   /* O produto digitado manda no sinal econômico; o chip só vale sem
@@ -494,94 +503,103 @@ function contaProduto(d) {
   const mil = (v) => "R$ " + Math.round(v * 100000).toLocaleString("pt-BR");
   return {anos, liqAno: liqAno * 100, por100: mil(liq), premissa, isento, aliq};
 }
+/* Frase do dia escrita (não modelo fixo): toda manhã entram textos
+   novos por objetivo x tom, com o fato do dia e a objeção "vamos
+   esperar" respondida. O exportador pode mandar d.montador_dia.frases
+   (arquivo do dia); sem ele, vale este texto escrito em 21/12/2026
+   para 22/12: IPCA-15 quarta, esperado 0,70% (Focus IPCA cheio),
+   dólar -1,61% na semana, Selic 13,75%, inflação 12m 4,82%.
+   {produto} = genérico do objetivo, ou o específico digitado. */
+const FRASES_DIA = {
+  captacao: {
+    direto: [
+      "Quarta sai a prévia da inflação (IPCA-15) e o mercado espera 0,70% no mês, pelo Focus do IPCA cheio. Se vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraco, a taxa boa some da prateleira.",
+      "Por isso não vale esperar quarta pra decidir: tenho {produto} pra te mostrar hoje e a gente trava a condição antes do dado. Se o número confirmar o esperado, você já entrou; se surpreender pra baixo, entrou melhor ainda.",
+      "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."],
+    consultivo: [
+      "Queria te mostrar uma coisa antes de quarta, quando sai a prévia da inflação. O Focus espera 0,70% no mês, no IPCA cheio, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
+      "Se a gente esperar o número, decide junto com todo mundo — e taxa boa de {produto} não fica esperando. Decidindo hoje, você trava a condição atual e o dado de quarta vira só confirmação, não risco. O dólar caiu 1,61% na semana, o que ajuda a inflação na margem, mas não muda esse raciocínio.",
+      "Me sinaliza o melhor horário pra gente olhar isso com calma, com os números na mesa."],
+  },
+  saldo_parado: {
+    direto: [
+      "Aplicamos parte ou a totalidade do seu saldo em conta? Quarta sai a prévia da inflação, com o mercado esperando 0,70% no mês, e saldo parado não captura nada disso — a inflação em 12 meses está em 4,82%.",
+      "Esperar o dado não melhora sua posição: se a inflação confirmar, a Selic segue em 13,75% e você perdeu dias de rendimento; se vier menor, a taxa de {produto} que tenho hoje pode cair junto. Melhor dar destino ao saldo agora.",
+      "Me sinaliza o melhor horário que eu te mostro as opções."],
+    consultivo: [
+      "Podemos dar um destino melhor pro seu saldo em conta? Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio. Esperar pra decidir parece cautela, mas aqui custa dos dois lados: inflação forte mantém o juro alto e você ficou fora; inflação fraca derruba a taxa de {produto} que dá pra travar hoje. Aplicar agora resolve os dois cenários.",
+      "Me sinaliza o melhor horário pra gente definir quanto aplicar e em qual prazo."],
+  },
+  realocacao: {
+    direto: [
+      "Podemos revisar uma parte da sua alocação antes de quarta? Sai a prévia da inflação, esperado 0,70% no mês, e é esse dado que mexe na expectativa de quando a Selic sai dos 13,75%.",
+      "Minha proposta é mover uma parte para {produto}. Esperar quarta parece prudente, mas é o contrário: se o dado vier fraco, o pré longo cai na hora e a taxa que você travaria hoje desaparece. Se vier forte, você já está posicionado.",
+      "Me sinaliza o melhor horário pra gente olhar os números juntos."],
+    consultivo: [
+      "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus espera 0,70% no mês no IPCA cheio e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa, e o pré longo se mexe antes da decisão do Banco Central.",
+      "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só trava a taxa se ela sobreviver ao número; decidindo hoje, trava a taxa atual e deixa o dado trabalhar a seu favor nos dois cenários. O dólar em queda na semana, -1,61%, ajuda na margem, mas não é o que decide aqui.",
+      "Me sinaliza o melhor horário pra gente comparar com o que você tem hoje, posição a posição."],
+  },
+  dinheiro_novo: {
+    direto: [
+      "Quando esse recurso novo entrar, já deixamos o destino definido? Quarta sai a prévia da inflação, esperado 0,70% no mês, e é esse dado que pode mexer nas taxas antes mesmo de o dinheiro chegar.",
+      "Minha sugestão é {produto}, pra ele já começar rendendo na chegada. Esperar o dado e depois decidir significa dinheiro parado na conta nos primeiros dias — justamente com a Selic em 13,75%, quando cada dia parado custa caro.",
+      "Me sinaliza o melhor horário pra gente alinhar valor e data."],
+    consultivo: [
+      "Pra esse recurso novo, vale a gente definir o destino antes de ele entrar. O cenário de hoje é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
+      "Se esperarmos o dado pra só então pensar, o dinheiro chega, fica parado e a gente decide correndo — possivelmente com taxa pior, se a inflação vier menor e o pré cair. Deixando {produto} escolhido agora, o recurso entra já trabalhando e a decisão fica tomada com calma, não na pressa.",
+      "Me sinaliza o melhor horário pra gente alinhar valor, data e prazo."],
+  },
+  liquidez_vencendo: {
+    direto: [
+      "Com esse vencimento chegando fora, você topa trazer o recurso pra cá? Tenho {produto} pra reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.",
+      "E tem o timing: quarta sai a prévia da inflação, esperado 0,70% no mês. Esperar o dado pra reaplicar deixa o dinheiro parado e ainda corre o risco de a taxa cair se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
+      "Me sinaliza o melhor horário pra gente combinar a transferência."],
+    consultivo: [
+      "Queria te propor o destino desse vencimento antes de ele cair na conta. Hoje a Selic está em 13,75%, a inflação em 12 meses em 4,82% e, quarta, sai a prévia da inflação com o Focus esperando 0,70% no mês no IPCA cheio.",
+      "Se a gente esperar o vencimento e o dado pra decidir, o recurso fica parado justamente no juro mais alto — e, se a inflação surpreender pra baixo, a taxa de {produto} que consigo hoje pode não estar mais lá. Trazendo pra cá com a reaplicação já combinada, você não perde um dia de rendimento nem a condição atual.",
+      "Me sinaliza o melhor horário pra gente combinar valor e data da transferência."],
+  },
+  retencao: {
+    direto: [
+      "Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? Tenho {produto} e te passo taxa, prazo, risco e rendimento líquido pra comparar item a item.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês, mas esperar o dado não muda essa comparação — só pode mudar a taxa, e pra pior, se a inflação vier menor. Com a Selic em 13,75%, a conta de hoje é a que vale comparar.",
+      "Me sinaliza o melhor horário que eu te mando os números."],
+    consultivo: [
+      "Se a decisão for pelos números, queria que você visse a conta completa antes de movimentar. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses, dólar caindo 1,61% na semana e, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
+      "Esperar quarta não melhora a comparação: o dado mexe com a expectativa de juro pra todo mundo ao mesmo tempo, e a condição de {produto} que tenho hoje pode cair junto com o pré. Comparando agora, você decide com a taxa real na mesa, não com uma promessa pós-dado.",
+      "Me sinaliza o melhor horário pra gente passar item a item."],
+  },
+  previdencia: {
+    direto: [
+      "Podemos falar do seu aporte em previdência ainda este ano? Quero te mostrar {produto} e como ele se combina com o benefício fiscal e a sucessão.",
+      "Aqui esperar tem custo concreto: o aporte feito até o fim do ano é o que deduz no Imposto de Renda, até 12% da renda tributável no PGBL, pra quem declara no modelo completo. Quarta sai a prévia da inflação e o dado pode mexer nas taxas, mas não muda esse prazo — dezembro é o limite.",
+      "Me sinaliza o melhor horário pra gente desenhar isso."],
+    consultivo: [
+      "Queria revisitar sua previdência com o calendário a favor: aporte até o fim do ano, no PGBL, deduz até 12% da renda tributável de quem declara no modelo completo, e ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o dinheiro de longo prazo também rende bem enquanto espera.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio, e faz sentido olhar o dado — mas ele não é motivo pra adiar o aporte: o benefício fiscal é do ano-calendário e não volta em janeiro. A gente escolhe {produto} agora, garante a dedução deste ano e ajusta a carteira depois, com calma.",
+      "Me sinaliza o melhor horário pra gente montar os dois cenários com os seus números."],
+  },
+};
 function montarMensagem(d) {
-  const c = cenario(d);
   const nomeBruto = montador.nome.trim();
   const nome = nomeBruto ? nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1) : "[nome]";
-  const p = produtoTexto(c);
-  const modelo = montador.modelo % 3;
-  const conta = contaProduto(d);
-  const curva5 = (d.curva?.vertices || []).find((v) => v.anos === 5);
-  const focusSelic = (d.focus?.linhas || []).find((l) => /Selic/.test(l.indicador) && l.ano === Math.max(...(d.focus?.linhas || [{ano: 0}]).map((l) => l.ano)));
-  const horario = "Se preferir, me sinaliza o melhor horário para contato.";
-  const prod = p || "uma opção selecionada pra você";
-  const tipo = tipoEfetivo();
-  const ehCredito = /\b(cri|cra)\b|deb[êe]nture/i.test(montador.produto);
-  const riscoCredito = ehCredito
-    ? " Sem FGC: o risco é do emissor e do lastro, então a gente confere isso antes de qualquer decisão." : "";
-  const focusFrase = focusSelic && c.selic != null
-    ? `O Focus projeta a Selic em ${focusSelic.mediana}% no fim de ${focusSelic.ano}, ${parseNum(focusSelic.mediana) < c.selic ? "abaixo" : parseNum(focusSelic.mediana) > c.selic ? "acima" : "no mesmo nível"} dos ${fmt(c.selic)}% de hoje`
-    : null;
-  const comparacao = conta && montador.objetivo !== "previdencia"
-    ? `A cada R$ 100 mil, ${prod} rende ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"} no vencimento${conta.premissa ? `, ${conta.premissa}` : ""} — equivale a ${fmt(conta.liqAno)}% ao ano já líquido.${riscoCredito}`
-    : `Te mando taxa, prazo, risco e o rendimento líquido de IR de ${prod} pra você comparar com calma.${riscoCredito}`;
-  const travaFrase = tipo === "pos"
-    ? `${prod} acompanha o CDI: rende perto da Selic de hoje e segue o juro se ele cair`
-    : tipo === "inflacao"
-    ? `${prod} trava o ganho acima da inflação: inflação do período mais a taxa real combinada`
-    : tipo === "pre"
-    ? `${prod} trava a taxa de hoje pelo prazo todo, sem depender de o juro continuar onde está`
-    : `${prod} entra nessa comparação com taxa, prazo e risco na mesa`;
-  const contexto = {
-    captacao: tipo === "pos" && c.selic != null
-      ? `A Selic está em ${fmt(c.selic)}% e o CDI perto disso: ${travaFrase}. É contra esse rendimento que qualquer proposta de fora tem que ser comparada.`
-      : curva5 && tipo !== "pos" ? `O pré de 5 anos está pagando ${fmt(curva5.prefixada)}% hoje e o IPCA+ de 5 anos, inflação + ${fmt(curva5.ipca_mais)}%. É contra esses números que qualquer proposta de fora tem que ser comparada — e ${prod} é o que tenho pra te mostrar nessa comparação.` : null,
-    saldo_parado: c.ipca != null ? `A inflação em 12 meses está em ${fmt(c.ipca)}%${c.ipca > 4.5 ? ", acima do teto da meta, de 4,50%" : ""}. Saldo em conta não captura nada disso; ${travaFrase}.` : null,
-    realocacao: focusFrase ? (tipo === "pos"
-      ? `${focusFrase}. No pós-fixado, o rendimento acompanha essa trajetória — hoje ele rende perto da Selic, e a gente compara com travar taxa antes de decidir qualquer movimento.`
-      : `${focusFrase}. Quem fica só no pós-fixado acompanha essa trajetória; ${travaFrase}.`) : null,
-    dinheiro_novo: c.selic != null
-      ? `Com a Selic em ${fmt(c.selic)}%, dinheiro parado na conta perde a melhor parte do rendimento. Definir o destino antes de o recurso chegar evita ele ficar parado — e ${travaFrase}.` : null,
-    liquidez_vencendo: focusFrase ? (tipo === "pos"
-      ? `${focusFrase}. Reaplicar no pós acompanha essa trajetória, rendendo perto da Selic enquanto ela estiver nesse nível.`
-      : `${focusFrase}. Reaplicar o vencimento agora muda a trajetória: ${travaFrase}.`) : null,
-    retencao: tipo === "pos" && c.selic != null
-      ? `A Selic está em ${fmt(c.selic)}% hoje. É com o rendimento do pós nesse nível que qualquer proposta de fora precisa ser comparada — ${prod} entra nessa conta.`
-      : curva5 ? `Hoje o IPCA+ de 5 anos paga inflação + ${fmt(curva5.ipca_mais)}% e o pré de 5 anos, ${fmt(curva5.prefixada)}%. É com esses números que qualquer proposta de fora precisa ser comparada — ${prod} entra nessa conta.` : null,
-    previdencia: focusFrase ? `${focusFrase}. Para dinheiro de longo prazo, benefício fiscal e sucessão pesam mais que o rendimento do mês.` : null,
-  };
-  const ctx = contexto[montador.objetivo] ||
-    (c.selic != null ? `Com a Selic em ${fmt(c.selic)}%${c.ipca != null ? ` e a inflação em ${fmt(c.ipca)}% em 12 meses` : ""}, ${travaFrase}.` : `Tenho ${prod} pra te apresentar com os números de hoje.`);
-  const T = {
-    captacao: [
-      [`Posso te mostrar uma forma de trazer parte dos recursos que estão fora pra cá? Tenho ${prod} pra te apresentar.`, horario],
-      [`Posso te mandar a conta de trazer esse recurso pra cá? ${comparacao}`, "Quer que eu monte essa comparação com o valor que você cogita trazer?"],
-      [ctx, "Posso te passar os detalhes? " + horario],
-    ],
-    saldo_parado: [
-      ["Aplicamos parte ou a totalidade do seu saldo em conta? Podemos dar um destino melhor pra ele" + (p ? `: ${p}.` : "."), horario],
-      [`Te mostro a conta do saldo parado? ${comparacao}`, "Aplicamos parte ou a totalidade do saldo nessa condição?"],
-      [ctx, "Aplicamos parte ou a totalidade dele? " + horario],
-    ],
-    realocacao: [
-      [`Podemos revisar sua alocação atual? Quero te propor mover uma parte para ${prod}.`, "Me sinaliza o melhor horário pra gente olhar isso junto."],
-      [`Antes de mexer em qualquer posição, te mando o comparativo? ${comparacao}`, "Quer que eu coloque lado a lado com o que você tem hoje e a gente decide a partir dos números?"],
-      [ctx, "Vale revisarmos sua alocação com isso em mente? " + horario],
-    ],
-    dinheiro_novo: [
-      [`Quando esse recurso novo entrar, já deixamos o destino definido? Minha sugestão é ${prod}, pra ele já começar rendendo.`, "Me sinaliza o melhor horário pra gente alinhar valor e data."],
-      [`Pra esse recurso novo, te passo a conta antes de ele chegar? ${comparacao}`, "Quer que eu já deixe a aplicação preparada pra quando o dinheiro cair?"],
-      [ctx, `Quer que a gente defina valor e data pra aplicar em ${prod} sem deixar o dinheiro parado na chegada?`],
-    ],
-    liquidez_vencendo: [
-      [`Com esse vencimento chegando fora, você topa trazer o recurso pra cá? Tenho ${prod} pra reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.`, "Me sinaliza o melhor horário pra gente combinar a transferência."],
-      [`Posso te mostrar o que esse vencimento rende se vier pra cá? ${comparacao}`, "Quer que eu monte a comparação com o valor exato que vai vencer?"],
-      [ctx, `Trazemos o recurso pra cá no vencimento, pra ${prod}? ` + horario],
-    ],
-    retencao: [
-      [`Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui: ${prod}?`, horario],
-      [`Se a decisão for pelos números, te mando a conta completa? ${comparacao}`, "Quer comparar isso com qualquer outra proposta, item a item?"],
-      [ctx, "Vale você ver essa conta antes de decidir? " + horario],
-    ],
-    previdencia: [
-      [`Podemos falar do seu aporte em previdência? Quero te mostrar ${prod} e como ele se combina com o benefício fiscal e a sucessão.`, "Me sinaliza o melhor horário pra gente desenhar isso."],
-      [`Te mando a comparação antes de você aportar? ${comparacao} Na previdência, o PGBL deduz até 12% da renda tributável — mas só compensa se você declara no modelo completo.`, "Quer que eu monte os dois cenários com os seus números?"],
-      [ctx, `Podemos revisar ${prod} com isso em mente? ` + horario],
-    ],
-  };
+  const prod = produtoTexto(cenario(d));
+  const frases = d.montador_dia?.frases || FRASES_DIA;
+  const texto = frases[montador.objetivo]?.[montador.tom] || FRASES_DIA[montador.objetivo][montador.tom];
+  const paragrafos = texto.map((t) => t.replaceAll("{produto}", prod));
+  /* Conta só quando o produto digitado traz taxa e prazo com certeza;
+     genérico nunca ganha número inventado. */
+  const conta = montador.produto.trim() && montador.objetivo !== "previdencia" ? contaProduto(d) : null;
+  if (conta) {
+    const ehCredito = /(cri|cra)|deb[êe]nture/i.test(montador.produto);
+    paragrafos.splice(paragrafos.length - 1, 0,
+      `Na conta: a cada R$ 100 mil, são ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"} no vencimento${conta.premissa ? `, ${conta.premissa}` : ""} — ${fmt(conta.liqAno)}% ao ano já líquido.${ehCredito ? " Sem FGC: o risco é do emissor e do lastro, e a gente confere isso antes de qualquer decisão." : ""}`);
+  }
   const h = new Date().getHours();
   const saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
-  return [`${saudacao}, ${nome}.`, ...T[montador.objetivo][modelo]].join("\n\n");
+  return [`${saudacao}, ${nome}.`, ...paragrafos].join("\n\n");
 }
 function montadorHTML(d) {
   const chips = (lista, atual, campo) => lista.map(([v, rot]) =>
@@ -597,33 +615,25 @@ function montadorHTML(d) {
         value="${esc(montador.produto)}" autocomplete="off"></div>
     <div class="campo"><label for="m-nome">Nome do cliente</label>
       <input id="m-nome" type="text" placeholder="Ex.: Carlos" value="${esc(montador.nome)}" autocomplete="off"></div>
-    <div class="campo"><label>Modelo da frase</label>
-      <div class="chips">${chips(MODELOS, String(montador.modelo), "modelo")}</div></div>
+    <div class="campo"><label>Tom da mensagem</label>
+      <div class="chips">${chips(TONS, montador.tom, "tom")}</div></div>
     <div class="msg" id="m-msg">${esc(montarMensagem(d))}</div>
     <button type="button" class="btn" id="m-copiar">Copiar mensagem</button>
-    <button type="button" class="btn" id="m-outra">Outra frase</button>
-    <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala das opções em geral, sem inventar taxa.</p>
+    <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala do tipo de título em geral, sem inventar taxa; o específico só entra se você digitar. A frase do dia é escrita toda manhã com o fato do dia.</p>
   </div>`;
 }
 function ligarMontador(d) {
   const caixa = $("#montador");
   if (!caixa) return;
   const atualizar = () => { $("#m-msg").textContent = montarMensagem(d); };
-  const marcarModelo = () => caixa.querySelectorAll('.chip[data-campo="modelo"]')
-    .forEach((x) => x.classList.toggle("sel", Number(x.dataset.valor) === montador.modelo));
   caixa.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => {
-    montador[b.dataset.campo] = b.dataset.campo === "modelo" ? Number(b.dataset.valor) : b.dataset.valor;
+    montador[b.dataset.campo] = b.dataset.valor;
     caixa.querySelectorAll(`.chip[data-campo="${b.dataset.campo}"]`)
       .forEach((x) => x.classList.toggle("sel", x === b));
     atualizar();
   }));
   $("#m-produto").addEventListener("input", (e) => { montador.produto = e.target.value; atualizar(); });
   $("#m-nome").addEventListener("input", (e) => { montador.nome = e.target.value; atualizar(); });
-  $("#m-outra").addEventListener("click", () => {
-    montador.modelo = (montador.modelo + 1) % 3;
-    marcarModelo();
-    atualizar();
-  });
   $("#m-copiar").addEventListener("click", async (e) => {
     try { await navigator.clipboard.writeText($("#m-msg").textContent);
       e.target.textContent = "Copiada ✓";

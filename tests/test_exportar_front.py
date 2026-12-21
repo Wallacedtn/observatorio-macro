@@ -764,3 +764,24 @@ def test_proativa_1724_montador_consolidado_agenda():
         "Serviços PMS (IBGE)", "Brasil")
     assert "gerentes de compras" in exportar_front._CONCEITO_AGENDA(
         "PMI (atividade)", "China")
+
+def test_montador_frase_do_dia_dois_tons():
+    """Montador novo 21/12: genérico por objetivo, frase do dia
+    escrita, objeção esperar respondida, tons direto/consultivo."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "FRASES_DIA" in app and "montador_dia" in app
+    assert '"direto", "Direto"' in app and '"consultivo", "Consultivo"' in app
+    assert "um título de crédito privado" in app
+    assert "renda fixa de banco bom" in app
+    assert "um título pré-fixado mais longo" in app
+    for banida in ("sem compromisso", "sem pressa", "rapidinho"):
+        assert banida not in app
+    frases = json.loads((ROOT / "data/montador/frases_dia.json")
+                        .read_text(encoding="utf-8"))
+    assert len(frases["frases"]) == 7
+    for tons in frases["frases"].values():
+        assert set(tons) == {"direto", "consultivo"}
+        for paragrafos in tons.values():
+            junto = " ".join(paragrafos)
+            assert "{produto}" in junto
+            assert "Me sinaliza o melhor horário" in junto

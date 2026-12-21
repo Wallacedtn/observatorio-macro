@@ -3285,6 +3285,37 @@ class Exportador:
         return out
 
     # ------------------------------------------------------------- montar
+    def montador_dia(self):
+        """Frase do dia do montador: textos escritos toda manhã em
+        data/montador/frases_dia.json (objetivo x tom, {produto} é o
+        genérico do objetivo ou o específico digitado). Arquivo
+        ausente ou inválido = None e o front usa o texto embutido;
+        frase velha nunca finge ser de hoje: a data vai junto."""
+        caminho = self.raiz / "data/montador/frases_dia.json"
+        try:
+            bruto = json.loads(caminho.read_text(encoding="utf-8"))
+            frases = bruto["frases"]
+            objetivos = {"captacao", "saldo_parado", "realocacao",
+                         "dinheiro_novo", "liquidez_vencendo", "retencao",
+                         "previdencia"}
+            if set(frases) != objetivos:
+                return None
+            for tons in frases.values():
+                if set(tons) != {"direto", "consultivo"}:
+                    return None
+                for paragrafos in tons.values():
+                    if not (isinstance(paragrafos, list) and paragrafos
+                            and all(isinstance(t, str) and t.strip()
+                                    for t in paragrafos)):
+                        return None
+                    junto = " ".join(paragrafos).lower()
+                    if any(b in junto for b in
+                           ("sem compromisso", "sem pressa", "rapidinho")):
+                        return None
+            return {"data": bruto.get("data"), "frases": frases}
+        except Exception:
+            return None
+
     def exportar(self) -> dict:
         auditoria = self.auditoria()
         data = self.retrato()
@@ -3311,6 +3342,7 @@ class Exportador:
             "alocacao": self.alocacao(data, allocation),
             "noticias": noticias,
             "divida_dpf": self._divida_dpf(),
+            "montador_dia": self.montador_dia(),
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
             } for i in term.ticker_items(self.raiz, self.approved)],
