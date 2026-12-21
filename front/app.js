@@ -125,7 +125,7 @@ function simples(tile) {
 }
 const barraHTML = (pos) => pos == null ? "" :
   `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>`;
-function sparkHTML(valores, grande, minPontos = 4) {
+function sparkHTML(valores, grande, minPontos = 4, corDirecao = false) {
   const v = (valores || []).filter((x) => typeof x === "number" && Number.isFinite(x));
   if (v.length < minPontos) return "";
   const w = grande ? 260 : 150, h = grande ? 44 : 30;
@@ -135,10 +135,15 @@ function sparkHTML(valores, grande, minPontos = 4) {
   const min = Math.min(...v) - folga, max = Math.max(...v) + folga, faixa = max - min;
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
-  const subiu = v[v.length - 1] >= v[0];
-  // SISTEMA DE COR (Wallace, 21/12): verde subiu, vermelho caiu. Em
-  // tudo — gráfico, dia, semana, juro, VIX. Sem âmbar, sem cinza.
-  const cor = subiu ? "#4ade80" : "#f87171";
+  // REGRA DEFINITIVA (Wallace, 21/12): gráfico nenhum contradiz o
+  // número ao lado. Linha de histórico (cards, grade, Focus) é branca:
+  // a janela dela (90 pregões, 24 meses, 16 semanas) não é a janela do
+  // número ao lado (dia, semana, vs anterior, revisão 4 sem.), então
+  // verde/vermelho nela mentia — dólar subindo em 90 pregões ao lado de
+  // semana -1,05%. Verde/vermelho no gráfico só onde gráfico e número
+  // são a MESMA janela: Lá fora, gráfico da semana = pill da semana.
+  const cor = !corDirecao ? "#e5e7eb"
+    : v[v.length - 1] > v[0] ? "#4ade80" : v[v.length - 1] < v[0] ? "#f87171" : "#e5e7eb";
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>
@@ -485,7 +490,7 @@ function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile) {
     ? explicaTile({...tile, nome: rot}) : esc(rot);
   return `<div class="card big"><div class="rot">${titulo}</div>
     <div class="num">${esc(num)}</div><div class="ctx">${esc(ctx1)}</div>
-    ${grafico || barraHTML(barra)}${grafico && tile?.sparkJanela ? `<div class="t-janela">gráfico: ${esc(tile.sparkJanela)}</div>` : ""}
+    ${grafico || barraHTML(barra)}${grafico && tile?.sparkJanela ? `<div class="t-janela">histórico: ${esc(tile.sparkJanela)}</div>` : ""}
     <div class="ctx">${esc(ctx2)}</div>
     ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
 }
@@ -832,7 +837,7 @@ function mundoHTML(d) {
     const refLinha = r.referencia ? String(r.referencia).slice(0, 5) : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}${refLinha ? ` · ${esc(refLinha)}` : ""}</span>` : refLinha ? `<span class="mundo-valor">${esc(refLinha)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, 2)}</div>
+      <div class="mundo-spark">${sparkHTML(spark, false, 2, true)}</div>
       <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${pill(semTxt, "semana") || `<span class="var-pill neutro"><small>semana</small> —</span>`}</div></div>`;
   }).join("");
   return `<div class="card"><h2>Lá fora · dia e semana</h2>
@@ -851,13 +856,13 @@ function gradeHTML(d) {
     const seta = neg ? "▼ " : pos ? "▲ " : "";
     return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Gráfico de cada cartão: janela escrita embaixo dele, último ponto é o número exibido. A linha de baixo é a referência pra julgar o número — não frase pronta. Verde subiu, vermelho caiu.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Linha branca é o histórico da janela escrita embaixo dela, último ponto é o número exibido. Verde e vermelho só no número da variação ao lado. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
           <div class="t-delta">${deltaHTML(t)}</div>
-          ${sparkHTML(t.spark) || barraHTML(t.barra)}${t.spark.length >= 4 && t.sparkJanela ? `<div class="t-janela">gráfico: ${esc(t.sparkJanela)}</div>` : ""}
+          ${sparkHTML(t.spark) || barraHTML(t.barra)}${t.spark.length >= 4 && t.sparkJanela ? `<div class="t-janela">histórico: ${esc(t.sparkJanela)}</div>` : ""}
           <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
           ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
@@ -1022,7 +1027,7 @@ function focusHTML(d) {
   }).join("");
   return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
     <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>mediana ${anoSeq}</th></tr>${linhas}</table>
-    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Gráfico: mediana de ${anoSeq} nas últimas 16 semanas, último ponto é o número da tabela. Expectativa, não promessa. Verde subiu, vermelho caiu.</p></div>`;
+    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Linha branca: mediana de ${anoSeq} nas últimas 16 semanas, último ponto é o número da tabela. Expectativa, não promessa. Verde e vermelho só nos números de revisão.</p></div>`;
 }
 
 /* ---------- telas ---------- */
