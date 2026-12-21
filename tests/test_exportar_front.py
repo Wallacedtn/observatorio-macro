@@ -615,8 +615,8 @@ def test_spark_janela_por_frequencia():
     assert "ibov.caminho" in app and "dolar.caminho" in app
     assert "ipca.caminho" in app
     assert "sparkHTML(t.sparkDelta)" not in app
-    assert "em ${t.janelaRotulo}" in app
-    assert "spark_revisao" in app
+    assert "gráfico ${t.janelaRotulo}:" in app  # sem repetir o período
+    assert "em ${t.janelaRotulo}" not in app
     assert "histórico: ${esc(t.sparkJanela)}" not in app
     # Wallace 21/12 15:20: dia/semana e delta vs anterior neutros com
     # seta; uma cor de direção por bloco (gráfico da janela longa).
@@ -696,7 +696,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
     exp._serie = lambda caminho: series[caminho]
     ant, esp, ano = exp._agenda_curto(
         "Brasil: IPCA-15 (IBGE)", "IPCA-15 (%): 0,22 (11/2026)",
-        "Focus IPCA 12/2026: 0,70% (boletim 15/12/2026)",
+        "Focus IPCA 12/2026: 0,70% (coleta até 15/12/2026)",
         data_evento=pd.Timestamp("2026-12-23"))
     assert ant == "0,22%"
     assert esp == "0,70% · Focus IPCA cheio"
@@ -705,7 +705,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
     # divulgação de 12/01 refere dez, ano passado é dez/25.
     ant, esp, ano = exp._agenda_curto(
         "Brasil: IPCA (IBGE)", "IPCA (%): 0,36 (11/2026)",
-        "Focus IPCA 12/2026: 0,70% (boletim 15/12/2026)",
+        "Focus IPCA 12/2026: 0,70% (coleta até 15/12/2026)",
         data_evento=pd.Timestamp("2027-01-12"))
     assert (ant, esp, ano) == ("0,36%", "0,70%", "0,33% em 12/25")
     # Copom: Focus de fim de ano não vira consenso da reunião.
@@ -810,3 +810,32 @@ def test_montador_frase_do_dia_dois_tons():
     for aula in ("Sendo pré-fixado", "Sendo pós-fixado", "Sendo IPCA+",
                  "a lógica é", "poder de compra: ele paga"):
         assert aula not in app
+
+
+def test_focus_didatico_consequencia_sem_repetir_periodo():
+    """Wallace 21/12 18:34: "subiu em 7 das últimas 9 semanas
+    +1,09 p.p. em 9 semanas" não dizia quem subiu o quê nem pra quê.
+    Agora: mercado subiu/cortou a projeção, acumulado uma vez no
+    período, consequência prática, gráfico na mesma janela (9 sem.)
+    e sem a coluna revisão 4 sem. que brigava com a sequência."""
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "Mercado subiu a projeção de" in app
+    assert "Mercado cortou a projeção de" in app
+    assert "no período" in app
+    assert "p.p. em ${q.semanas} semanas" not in app
+    assert "revisão 4 sem.*" not in app
+    assert "gráfico: 9 semanas" in app
+    assert "pesa em lucro, emprego e crédito" not in app
+    assert "rev.spark.slice(-10)" in app
+    # Câmbio acumula em R$, não em p.p. (erro da tela antiga).
+    assert 'sinal}R$ ${fmt(Math.abs(q.acumulado))}' in app
+    for cons in ("segura o corte da Selic", "pós continua pagando bem",
+                 "derruba o lucro das empresas e aumenta o risco de quem emprestou pra elas",
+                 "pressiona a inflação importada"):
+        assert cons in app, cons
+    # Varredura: número sem utilidade ganha consequência ou sai.
+    for txt in ("ritmo recente:", "praticamente parado no mês",
+                "colchão do BC contra saída de dólar",
+                "a mais que o juro longo dos EUA",
+                "inflação difícil de cair"):
+        assert txt in app, txt

@@ -1054,7 +1054,7 @@ function mundoHTML(d) {
     "Nikkei 225": ["Índice da bolsa do Japão, que fecha antes de o Brasil abrir.", "Serve como termômetro da madrugada: direção, não nível.", "Ásia em alta na madrugada tende a abrir o dia com apetite por risco; em queda, cautela."],
     "Stoxx 600 (ETF)": ["Índice amplo das bolsas da Europa.", "Só a variação interessa aqui: Europa subindo ou caindo no dia.", "Europa em queda costuma vir com dólar forte no mundo todo, inclusive aqui."],
     "Ouro": ["Preço da onça de ouro em dólar.", "Ouro subindo forte costuma ser busca de proteção em momento de medo; caindo, alívio.", "Não mexe direto na renda fixa daqui, mas confirma (ou não) o clima de medo do VIX."],
-    "Petróleo Brent": ["Preço do barril de petróleo Brent, referência mundial.", "Petróleo subindo pressiona combustível e inflação; caindo, alivia os dois.", "Mexe em Petrobras, inflação esperada e, por tabela, na expectativa de Selic."],
+    "Petróleo Brent": ["Preço do barril de petróleo Brent, referência mundial.", "Petróleo subindo encarece combustível e empurra a inflação; caindo, barateia os dois.", "Mexe em Petrobras, inflação esperada e, por tabela, na expectativa de Selic."],
   };
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
   const sel = quer.map((q) => rows.find((r) => r.ativo === q)).filter(Boolean);
@@ -1293,8 +1293,8 @@ function focusHTML(d) {
       ? sobe ? "Selic alta por mais tempo: pós-fixado continua pagando perto de 13,75% ao ano; pré longo só ganha na marcação se o corte vier maior que o esperado."
              : "Mercado vê o corte da Selic chegando: a taxa do pré novo tende a cair, então travar pré hoje ganha sentido antes da queda."
       : /PIB/.test(nome)
-      ? sobe ? "Economia mais forte ajuda lucro das empresas e emprego, mas também segura o corte da Selic; bolsa ganha pelo lucro, pré longo não ganha pela taxa."
-             : "Economia mais fraca pesa em lucro, emprego e crédito, então bolsa e crédito privado sofrem; em compensação ajuda a Selic a cair, e quem tem pré longo ganha na marcação."
+      ? sobe ? "Economia mais forte eleva o lucro das empresas e reduz o risco de quem emprestou pra elas — bolsa e crédito privado ganham. Em compensação, segura o corte da Selic, então pré longo não ganha pela taxa."
+             : "Economia mais fraca derruba o lucro das empresas e aumenta o risco de quem emprestou pra elas — bolsa e crédito privado sofrem. Em compensação, ajuda a Selic a cair, e quem tem pré longo ganha na marcação."
       : sobe ? "Dólar esperado mais alto encarece o que o Brasil importa e empurra a inflação pra cima; quem tem gasto ou dívida em dólar paga mais caro."
              : "Dólar esperado mais baixo barateia o que o Brasil importa e ajuda a inflação a cair; quem tem gasto em dólar paga menos.";
     return `<span class="neutro-txt">${fato}</span> ${cons}`;
@@ -1317,9 +1317,9 @@ function focusHTML(d) {
     const seq = seqTxt(rev, nome);
     return `<tr><td>${esc(rotulo(nome))}${seq ? `<div class="focus-seq">${seq}</div>` : ""}</td>${cel}<td class="focus-spark">${spark}</td></tr>`;
   }).join("");
-  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. Embaixo de cada linha, o que o mercado mudou na projeção nas últimas 9 semanas e o que isso muda pra você.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a taxa dos prefixados novos; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
+  return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. Embaixo de cada linha, o que o mercado mudou na projeção nas últimas 9 semanas e o que isso muda pra você.", "E daí: inflação esperada subindo segura a Selic e pode abrir a curva, derrubando quem tem pré longo na marcação; inflação esperada caindo faz o contrário e abre espaço pra travar taxa antes de ela cair."])}</h2>
     <table><tr><th>projeção do mercado</th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>gráfico: 9 semanas</th></tr>${linhas}</table>
-    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))}. Verde subiu, vermelho caiu no gráfico das últimas 9 semanas — a mesma janela do texto embaixo de cada linha, último ponto é a projeção de ${anoSeq} da tabela. Expectativa, não promessa.</p></div>`;
+    <p class="nota">Coleta até ${esc(String(f.boletim || "").slice(0, 5))} · mediana de quem respondeu nos últimos 30 dias, a base do boletim semanal. Verde subiu, vermelho caiu no gráfico das últimas 9 semanas — a mesma janela do texto embaixo de cada linha, último ponto é a projeção de ${anoSeq} da tabela. Expectativa, não promessa.</p></div>`;
 }
 
 /* ---------- telas ---------- */
@@ -1466,7 +1466,7 @@ function telaBrasil(d) {
           delta = delta.replace(/^mês [+-]?[\d.,]+% · 3m anualizado ([+-]?[\d.,]+%)/,
             "ritmo recente: $1 ao ano (3 meses anualizado)");
         if (/^Difusão/.test(l.rotulo || "")) delta = "acima de 50%: maioria dos preços subiu";
-        if (/^Dívida bruta/.test(l.rotulo || "")) delta += " · dívida subindo pressiona o juro longo";
+        if (/^Dívida bruta/.test(l.rotulo || "")) delta += " · dívida subindo faz investidor exigir juro maior no prazo longo; quem tem pré longo perde na marcação se a curva abrir";
         if (/^Inadimplência/.test(l.rotulo || "") && /^\+/.test(delta))
           delta += " · crédito privado tem que pagar prêmio maior pelo risco";
         if (/^Crédito \/ PIB/.test(l.rotulo || "") && Math.abs(parseNum(delta) || 0) < 0.05)
