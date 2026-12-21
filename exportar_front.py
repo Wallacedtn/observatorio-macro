@@ -435,6 +435,49 @@ def _spark_com_janela(frame, pontos: int = 36):
     return [_round(v, 4) for v in valores], rotulo
 
 
+def _serie_limpa(frame):
+    if frame is None:
+        return None
+    try:
+        serie = frame.dropna(subset=["data", "valor"]).sort_values("data")
+        serie = serie[serie["data"].notna()]
+    except Exception:
+        return None
+    return serie if len(serie) >= 2 else None
+
+
+def _spark_delta(frame):
+    """Janela exata do delta exibido: observação anterior -> atual.
+
+    Combinado Wallace 21/12: verde subiu, vermelho caiu, gráfico na
+    MESMA janela do número ao lado. Histórico longo colorido mentia
+    (dólar subindo em 90 pregões ao lado de semana -1,05%); linha
+    branca também não é o combinado. Sem variação, sem gráfico.
+    """
+    serie = _serie_limpa(frame)
+    if serie is None:
+        return []
+    anterior, atual = float(serie.iloc[-2]["valor"]), float(serie.iloc[-1]["valor"])
+    if anterior == atual:
+        return []
+    return [_round(anterior, 4), _round(atual, 4)]
+
+
+def _spark_semana(frame, abertura):
+    """Pontos da semana exibida, do ponto-base do week_change ao atual."""
+    serie = _serie_limpa(frame)
+    if serie is None:
+        return []
+    resultado = abertura.week_change(
+        list(zip(serie["data"], serie["valor"])))
+    if not resultado:
+        return []
+    janela = serie[(serie["data"] >= resultado["base_date"])
+                   & (serie["data"] <= resultado["last_date"])]
+    valores = [_round(float(v), 4) for v in janela["valor"]]
+    return valores if len(valores) >= 2 and valores[0] != valores[-1] else []
+
+
 def _referencia_detalhe(nome, frame, valor, leitura=""):
     """Número de referência que dá sentido ao selo (meta, máxima, faixa)."""
     if nome == "IPCA 12 meses":
@@ -852,8 +895,16 @@ _CONCEITOS = [
 ]
 
 
-def _CONCEITO_AGENDA(evento: str) -> str:
+def _CONCEITO_AGENDA(evento: str, regiao: str = "") -> str:
     texto = _sem_acento(evento)
+    if _sem_acento(regiao) not in ("", "br", "brasil") and \
+            "renda e gastos" not in texto:
+        # Conceito de indicador brasileiro não cola em evento de fora
+        # (indústria da China herdando "(IBGE)").
+        if "eurostat" in texto or _sem_acento(regiao) == "europa":
+            return ("Dado da zona do euro (Eurostat). É dado de fora: o canal "
+                    "para o Brasil é dólar, fluxo e juro global.")
+        return ""
     if "eurostat" in texto:
         return ("Dado da zona do euro (Eurostat). É dado de fora: o canal "
                 "para o Brasil é dólar, fluxo e juro global.")
@@ -1153,18 +1204,26 @@ class Exportador:
         if ibov and ibov[0] is not None and abs(ibov[0]) >= 1.0:
             mov.append(f"bolsa {'caiu' if ibov[0] < 0 else 'subiu'} "
                        f"{term.fmt_br(abs(ibov[0]), 2, '%')} na semana")
-        alto = [e for e in agenda if "alto" in _sem_acento(e.get("impacto"))
-                and (e.get("dias") or 99) <= 3]
-        alto.sort(key=lambda e: (
-            0 if _sem_acento(e.get("regiao")) in ("brasil", "br", "") else 1,
-            e.get("dias") or 99))
+        # Fato brasileiro primeiro: dado do Brasil de alto impacto em até
+        # 5 dias manda na manchete, mesmo se um dado de fora sair antes
+        # (23/12/2026: IPCA-15 no mesmo dia do BEA virou "renda e gastos").
+        alto_br = [e for e in agenda if "alto" in _sem_acento(e.get("impacto"))
+                   and _sem_acento(e.get("regiao")) in ("brasil", "br")
+                   and (e.get("dias") or 99) <= 5]
+        alto = alto_br or [e for e in agenda
+                           if "alto" in _sem_acento(e.get("impacto"))
+                           and (e.get("dias") or 99) <= 3]
+        alto.sort(key=lambda e: e.get("dias") or 99)
         proximo = agenda[0] if agenda else None
         def quando(e):
             return ("hoje" if e.get("dias") == 0 else
                     "amanhã" if e.get("dias") == 1 else
                     f"em {e.get('dias')} dias ({str(e.get('data'))[:5]})")
         def nome_evento(e):
+            # Nome completo, com país: "renda e gastos pessoais" solto não
+            # diz onde nem o que é (Wallace, 21/12/2026).
             texto = _sem_acento(e.get("evento"))
+            regiao = _sem_acento(e.get("regiao"))
             if "ipca-15" in texto or "ipca 15" in texto:
                 return "prévia da inflação (IPCA-15)"
             if "copom" in texto:
@@ -1173,7 +1232,34 @@ class Exportador:
                 return "IPCA do mês"
             if "focus" in texto:
                 return "Focus dos economistas"
-            return str(e.get("evento") or "dado").split("(")[0].strip().lower()
+            if "renda e gastos" in texto:
+                return "renda e gastos das famílias nos EUA"
+            if "pmi" in texto and regiao == "china":
+                return "PMI da China (atividade da indústria e dos serviços)"
+            nome = str(e.get("evento") or "dado").split("(")[0].strip().lower()
+            pais = {"eua": " nos EUA", "china": " na China",
+                    "europa": " na Europa"}.get(regiao, "")
+            if pais and pais.strip().split()[-1].lower() not in nome:
+                nome += pais
+            return nome
+        def porque_importa(e):
+            texto = _sem_acento(e.get("evento"))
+            if "ipca-15" in texto or "ipca 15" in texto:
+                return ("é a prévia do IPCA: antecipa a inflação do mês e "
+                        "mexe na expectativa de quando a Selic cai")
+            if "copom" in texto:
+                return "decide a Selic e o tom do comunicado move a curva inteira"
+            if "ipca" in texto:
+                return ("é a inflação oficial: acima do esperado, o Banco "
+                        "Central demora a baixar a Selic")
+            if "focus" in texto:
+                return ("mostra se os economistas revisaram inflação e Selic "
+                        "pra cima ou pra baixo")
+            if "renda e gastos" in texto:
+                return ("termômetro do consumo e da inflação de serviços nos "
+                        "EUA, que puxa o juro americano e o dólar")
+            porque = str(e.get("porque") or "").split(". ")[0].strip()
+            return porque[:1].lower() + porque[1:] if porque else ""
         if alto:
             e = alto[0]
             manchete = f"{quando(e).capitalize()} sai {nome_evento(e)}"
@@ -1186,8 +1272,8 @@ class Exportador:
                 bits.append(f"anterior {ant}")
             if esp:
                 bits.append(f"esperado {esp}")
-            subtitulo = " · ".join(bits) + \
-                " — é o dado que pode mexer na prateleira antes do próximo pregão."
+            importa = porque_importa(e)
+            subtitulo = " · ".join(bits) + (f" — {importa}." if importa else ".")
             return manchete, subtitulo
         if mov:
             manchete = "; ".join(mov).capitalize()
@@ -1199,7 +1285,7 @@ class Exportador:
             return (f"Sem gatilho novo hoje; próximo dado é "
                     f"{nome_evento(proximo)}, {quando(proximo)}",
                     "Semana sem movimento relevante em dólar e bolsa — "
-                    "prateleira segue como está até esse dado.")
+                    "nada muda na leitura até esse dado sair.")
         return ("Sem gatilho novo hoje",
                 "Nenhum dado de alto impacto na agenda de 30 dias.")
 
@@ -1480,6 +1566,9 @@ class Exportador:
         out = []
         for _, row in eventos.iterrows():
             evento = clean(row.get("evento", ""))
+            if "monthly report" in _sem_acento(evento) or \
+                    "economic benefits" in _sem_acento(evento):
+                continue  # relatório burocrático da NBS, não é dado de mercado
             regiao = str(row.get("regiao") or "")
             anterior, expectativa = self._anterior_expectativa(
                 evento, row.get("data_fim"), data, regiao)
@@ -1490,7 +1579,7 @@ class Exportador:
                 "anterior_curto": anterior_curto,
                 "expectativa_curta": expectativa_curta,
                 "ano_passado": ano_passado,
-                "conceito": _CONCEITO_AGENDA(evento),
+                "conceito": _CONCEITO_AGENDA(evento, regiao),
                 "data": inicio.strftime("%d/%m/%Y"),
                 "hora": str(row.get("hora_local") or ""),
                 "evento": evento,
@@ -1739,7 +1828,22 @@ class Exportador:
         if callable(leitura):
             leitura = leitura(valor, delta)
         spark, spark_janela = _spark_com_janela(spark_frame)
+        # Gráfico de direção = janela do número ao lado (combinado
+        # Wallace): grade usa o delta, card grande usa a semana.
+        if delta_texto == "acumulado 12m":
+            spark_delta = [0, _round(valor, 4)] if valor else []
+        else:
+            spark_delta = _spark_delta(spark_frame)
+            if spark_delta:
+                spark_delta[-1] = _round(valor, 4)
+                if delta is not None and delta != 0 and (
+                        (spark_delta[-1] - spark_delta[0]) * delta < 0):
+                    spark_delta = []  # front deriva dos extremos exibidos
+        spark_semana = _spark_semana(spark_frame, self.m["abertura"])
+        if spark_semana:
+            spark_semana[-1] = _round(valor, 4)
         return {**base, "spark": spark, "spark_janela": spark_janela,
+                "spark_delta": spark_delta, "spark_semana": spark_semana,
                 "referencia_detalhe": _referencia_detalhe(
                     nome, spark_frame, valor, leitura or ""),
                 "valor": prefixo + term.fmt_br(valor, decimais, sufixo),
@@ -2086,6 +2190,8 @@ class Exportador:
                         sufixo="%" if nome == "UST 10a" else ""),
                     "leitura": leitura_fn(valor_mundo, semana_mundo),
                     "spark": _spark(serie), "spark_janela": _spark_com_janela(serie)[1],
+                    "spark_delta": _spark_delta(serie),
+                    "spark_semana": _spark_semana(serie, abertura),
                     "referencia_detalhe": _referencia_detalhe(
                         nome, serie, valor_mundo),
                     "proxima": mercado})
@@ -2401,6 +2507,7 @@ class Exportador:
                     "mediana": term.fmt_br(mediana, row["decimals"]),
                     "revisao_4sem": term.fmt_br(revisao, 2, signed=True),
                     "spark": (row.get("serie") or {}).get(ano, []),
+                    "spark_revisao": (row.get("serie_revisao") or {}).get(ano, []),
                     "sequencia": (row.get("sequencia") or {}).get(ano),
                 })
         # Leitura simples: o que os economistas revisaram em 4 semanas.

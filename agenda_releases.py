@@ -1399,6 +1399,27 @@ def atualizar_agenda_releases_csv(
 
     df = pd.concat([f for f in frames if f is not None and not f.empty], ignore_index=True) if frames else pd.DataFrame()
 
+    # Fonte essencial que caiu nesta rodada (IBGE/BCB voltando 0) não apaga
+    # os eventos futuros dela da agenda anterior: em 21/12/2026 a coleta
+    # perdeu o IBGE em silêncio, o IPCA-15 de 23/12 sumiu da agenda e a
+    # manchete virou um dado dos EUA. Preserva e registra em fontes.
+    try:
+        anterior = pd.read_csv(out_csv, dtype=str).fillna("")
+    except Exception:
+        anterior = pd.DataFrame()
+    if not anterior.empty and "fonte" in anterior.columns:
+        hoje_iso = date.today().isoformat()
+        for fonte_essencial in ("IBGE", "BCB"):
+            tem_novo = (not df.empty and "fonte" in df.columns
+                        and bool((df["fonte"] == fonte_essencial).any()))
+            if tem_novo:
+                continue
+            velhos = anterior[(anterior["fonte"] == fonte_essencial)
+                              & (anterior["data"] >= hoje_iso)]
+            if not velhos.empty:
+                df = pd.concat([df, velhos], ignore_index=True)
+                fontes[f"{fonte_essencial}_preservado"] = int(len(velhos))
+
     # Normalização e ordenação
     if not df.empty:
         df["data"] = pd.to_datetime(df["data"], errors="coerce")

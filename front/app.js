@@ -80,6 +80,34 @@ function seloDe(tile, valor, barra) {
   }
   return "";
 }
+/* Combinado Wallace 21/12, sem desvio: verde subiu, vermelho caiu,
+   em tudo, gráfico na MESMA janela do número ao lado. Exportador manda
+   spark_delta/spark_semana exatos; JSON antigo deriva os extremos do
+   próprio número exibido (anterior -> atual), nunca do histórico longo
+   amostrado, que contradizia o delta (VIX, dólar, Ibovespa). */
+function sparkDeltaDe(tile, valor, delta) {
+  if (Array.isArray(tile.spark_delta) && tile.spark_delta.length >= 2)
+    return tile.spark_delta;
+  if (valor == null) return [];
+  if (delta === "em 12 meses") return valor ? [0, valor] : [];
+  const d0 = parseNum(delta);
+  if (d0 == null || d0 === 0 || /sem mudança/.test(delta || "")) return [];
+  const d = String(delta).trim().startsWith("-") ? -Math.abs(d0) : Math.abs(d0);
+  let anterior;
+  if (/%/.test(delta)) anterior = valor / (1 + d / 100);
+  else if (/bp/.test(delta))
+    anterior = /^Diferencial/.test(tile.nome) ? valor - d : valor - d / 100;
+  else anterior = valor - d; // p.p., bi: mesma unidade do valor
+  return anterior === valor ? [] : [anterior, valor];
+}
+function sparkSemanaDe(tile, valor) {
+  const m = String(tile.leitura || "").match(/([+-][\d.,]+)% na semana/);
+  if (!m || valor == null) return [];
+  const d = parseNum(m[1]);
+  if (d == null || d === 0) return [];
+  const sinal = m[1].startsWith("-") ? -Math.abs(d) : Math.abs(d);
+  return [valor / (1 + sinal / 100), valor];
+}
 function simples(tile) {
   const valor = parseNum(tile.valor);
   const barra = valor == null ? null : barraDe(tile);
@@ -121,13 +149,16 @@ function simples(tile) {
                  : tile.nome_curto || NOME_CURTO[tile.nome] || tile.nome),
           valor: valorCurto, valorNum: valor, delta, barra, prox,
           spark: Array.isArray(tile.spark) ? tile.spark : [], sparkJanela: tile.spark_janela || "",
+          sparkDelta: sparkDeltaDe(tile, valor, delta),
+          sparkSemana: Array.isArray(tile.spark_semana) && tile.spark_semana.length >= 2
+            ? tile.spark_semana : sparkSemanaDe(tile, valor),
           referencia, selo: seloDe(tile, valor, barra), grupo: tile.grupo};
 }
 const barraHTML = (pos) => pos == null ? "" :
   `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>`;
-function sparkHTML(valores, grande, minPontos = 4, corDirecao = false) {
+function sparkHTML(valores, grande, minPontos = 2) {
   const v = (valores || []).filter((x) => typeof x === "number" && Number.isFinite(x));
-  if (v.length < minPontos) return "";
+  if (v.length < minPontos || v[v.length - 1] === v[0]) return "";
   const w = grande ? 260 : 150, h = grande ? 44 : 30;
   // Escala com folga de 15% da faixa: min–max colado nas bordas exagera
   // qualquer oscilação pequena e faz o gráfico gritar o que o número não diz.
@@ -135,15 +166,11 @@ function sparkHTML(valores, grande, minPontos = 4, corDirecao = false) {
   const min = Math.min(...v) - folga, max = Math.max(...v) + folga, faixa = max - min;
   const pts = v.map((x, i) =>
     `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - min) / faixa * (h - 6)).toFixed(1)}`).join(" ");
-  // REGRA DEFINITIVA (Wallace, 21/12): gráfico nenhum contradiz o
-  // número ao lado. Linha de histórico (cards, grade, Focus) é branca:
-  // a janela dela (90 pregões, 24 meses, 16 semanas) não é a janela do
-  // número ao lado (dia, semana, vs anterior, revisão 4 sem.), então
-  // verde/vermelho nela mentia — dólar subindo em 90 pregões ao lado de
-  // semana -1,05%. Verde/vermelho no gráfico só onde gráfico e número
-  // são a MESMA janela: Lá fora, gráfico da semana = pill da semana.
-  const cor = !corDirecao ? "#e5e7eb"
-    : v[v.length - 1] > v[0] ? "#4ade80" : v[v.length - 1] < v[0] ? "#f87171" : "#e5e7eb";
+  // Combinado Wallace 21/12: verde subiu, vermelho caiu, em tudo.
+  // Quem chama passa só a janela do número ao lado (semana do card,
+  // delta da grade, revisão do Focus, semana do Lá fora). Sem
+  // variação não há gráfico — nada de linha branca/âmbar/cinza.
+  const cor = v[v.length - 1] > v[0] ? "#4ade80" : "#f87171";
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>
@@ -484,14 +511,21 @@ function ligarMontador(d) {
 }
 
 /* ---------- blocos da home ---------- */
-function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile) {
+function colorirVariacoes(texto) {
+  /* Verde subiu, vermelho caiu — só no número, que carrega a janela dele. */
+  return esc(texto).replace(/([+-]\d[\d.,]*%)/g, (m) =>
+    `<span class="${m.startsWith("-") ? "cai" : "sobe"}">${m}</span>`);
+}
+function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile, janelaGrafico) {
+  /* Gráfico = janela do número exibido no card (semana; IPCA, vs mês
+     anterior), verde subiu/vermelho caiu. Selic parada: sem gráfico. */
   const grafico = sparkHTML(spark, true);
   const titulo = tile && EXPLICA[tile.nomeOriginal]
     ? explicaTile({...tile, nome: rot}) : esc(rot);
   return `<div class="card big"><div class="rot">${titulo}</div>
-    <div class="num">${esc(num)}</div><div class="ctx">${esc(ctx1)}</div>
-    ${grafico || barraHTML(barra)}${grafico && tile?.sparkJanela ? `<div class="t-janela">histórico: ${esc(tile.sparkJanela)}</div>` : ""}
-    <div class="ctx">${esc(ctx2)}</div>
+    <div class="num">${esc(num)}</div><div class="ctx">${colorirVariacoes(ctx1)}</div>
+    ${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${esc(janelaGrafico)}</div>` : ""}
+    <div class="ctx">${colorirVariacoes(ctx2)}</div>
     ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
 }
 function expectativasAgenda(d) {
@@ -720,13 +754,29 @@ const EVENTO_SIMPLES = [
   [/^IPCA/i, "IPCA — inflação do mês"],
   [/Copom|Selic/i, "Copom — decisão de juros"],
   [/Desemprego|PNAD/i, "Desemprego (PNAD)"],
-  [/Renda e gastos/i, "Renda e gastos nos EUA"],
+  [/Renda e gastos/i, "Renda e gastos das famílias nos EUA"],
+  [/PMI/i, "PMI da China — atividade"],
+  [/HICP|Inflação.*Eurostat/i, "Inflação na Europa (HICP)"],
   [/IBC/i, "Atividade mensal"],
   [/PIB/i, "PIB — crescimento da economia"],
 ];
 function eventoSimples(e) {
   for (const [re, rot] of EVENTO_SIMPLES) if (re.test(e.evento || "")) return rot;
-  return String(e.evento || "").replace(/\s*\((IBGE|BEA|BCB|Eurostat)\)\s*/g, "").trim();
+  let nome = String(e.evento || "").replace(/\s*\((IBGE|BEA|BCB|Eurostat)\)\s*/g, "").trim();
+  const pais = {EUA: " nos EUA", China: " na China", Europa: " na Europa"}[e.regiao];
+  if (pais && !nome.toLowerCase().includes(pais.trim().split(" ").pop().toLowerCase()))
+    nome += pais;
+  return nome;
+}
+function porqueImporta(e) {
+  const t = String(e.evento || "").toLowerCase();
+  if (/ipca-15/.test(t)) return "é a prévia do IPCA: antecipa a inflação do mês e mexe na expectativa de quando a Selic cai";
+  if (/copom/.test(t)) return "decide a Selic e o tom do comunicado move a curva inteira";
+  if (/ipca/.test(t)) return "é a inflação oficial: acima do esperado, o Banco Central demora a baixar a Selic";
+  if (/focus/.test(t)) return "mostra se os economistas revisaram inflação e Selic pra cima ou pra baixo";
+  if (/renda e gastos/.test(t)) return "termômetro do consumo e da inflação de serviços nos EUA, que puxa o juro americano e o dólar";
+  const p = String(e.porque || "").split(". ")[0].trim();
+  return p ? p.charAt(0).toLowerCase() + p.slice(1) : "";
 }
 const CONCEITOS = [
   [/focus/i, "Pesquisa semanal do Banco Central com economistas de mercado: o que eles esperam para inflação, Selic, PIB e câmbio."],
@@ -837,7 +887,7 @@ function mundoHTML(d) {
     const refLinha = r.referencia ? String(r.referencia).slice(0, 5) : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}${refLinha ? ` · ${esc(refLinha)}` : ""}</span>` : refLinha ? `<span class="mundo-valor">${esc(refLinha)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, 2, true)}</div>
+      <div class="mundo-spark">${sparkHTML(spark, false)}</div>
       <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${pill(semTxt, "semana") || `<span class="var-pill neutro"><small>semana</small> —</span>`}</div></div>`;
   }).join("");
   return `<div class="card"><h2>Lá fora · dia e semana</h2>
@@ -856,13 +906,13 @@ function gradeHTML(d) {
     const seta = neg ? "▼ " : pos ? "▲ " : "";
     return `<span class="${cls}">${seta}${esc(String(t.delta).replace(/^[+-]/, ""))}</span>`;
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Linha branca é o histórico da janela escrita embaixo dela, último ponto é o número exibido. Verde e vermelho só no número da variação ao lado. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome: o que é, como julgar se está alto ou baixo e o que ele muda. Verde subiu, vermelho caiu — gráfico na mesma janela da variação exibida, último ponto é o número. A linha de baixo é a referência pra julgar o número — não frase pronta.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
           <div class="t-delta">${deltaHTML(t)}</div>
-          ${sparkHTML(t.spark) || barraHTML(t.barra)}${t.spark.length >= 4 && t.sparkJanela ? `<div class="t-janela">histórico: ${esc(t.sparkJanela)}</div>` : ""}
+          ${sparkHTML(t.sparkDelta)}${t.sparkDelta.length >= 2 ? `<div class="t-janela">gráfico: ${t.delta === "em 12 meses" ? "acumulado em 12 meses" : "vs anterior"}</div>` : ""}
           <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
           ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
@@ -1021,13 +1071,17 @@ function focusHTML(d) {
     const rev = f.linhas.find((x) => x.indicador === nome && x.ano === anoSeq);
     const rv = parseNum(rev?.revisao_4sem);
     const revTxt = rv == null || rv === 0 ? "—" : `<span class="${rv > 0 ? "sobe" : "cai"}">${rv > 0 ? "▲" : "▼"} ${fmt(Math.abs(rv))}</span>`;
-    const spark = rev?.spark?.length >= 4 ? sparkHTML(rev.spark) : "";
+    // Gráfico = janela da revisão exibida (4 semanas), verde/vermelho.
+    // JSON antigo sem spark_revisao: últimos 5 boletins semanais.
+    const janelaRev = rev?.spark_revisao?.length >= 2 ? rev.spark_revisao
+      : rev?.spark?.length >= 5 ? rev.spark.slice(-5) : [];
+    const spark = sparkHTML(janelaRev);
     const seq = seqTxt(rev);
     return `<tr><td>${esc(rotulo(nome))}${seq ? `<div class="focus-seq">${seq}</div>` : ""}</td>${cel}<td>${revTxt}</td><td class="focus-spark">${spark}</td></tr>`;
   }).join("");
   return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. A sequência mostra há quantas semanas a expectativa anda na mesma direção.", "E daí: expectativa piorando (inflação pra cima, PIB pra baixo) pressiona a taxa longa e a prateleira de pré; melhorando, abre espaço pra travar taxa antes de ela cair."])}</h2>
-    <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>mediana ${anoSeq}</th></tr>${linhas}</table>
-    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Linha branca: mediana de ${anoSeq} nas últimas 16 semanas, último ponto é o número da tabela. Expectativa, não promessa. Verde e vermelho só nos números de revisão.</p></div>`;
+    <table><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>revisão 4 sem.*</th><th>gráfico: revisão 4 sem.</th></tr>${linhas}</table>
+    <p class="nota">Boletim de ${esc(String(f.boletim || "").slice(0, 5))} · *mudança em 4 semanas, no ano de ${anoSeq}. Sequência: últimas 9 revisões semanais. Verde subiu, vermelho caiu — gráfico na mesma janela da revisão, último ponto é a mediana de ${anoSeq} da tabela. Expectativa, não promessa.</p></div>`;
 }
 
 /* ---------- telas ---------- */
@@ -1035,17 +1089,24 @@ function telaHoje(d) {
   const c = cenario(d);
   let frase = d.veredito?.manchete || "";
   let sub = d.veredito?.subtitulo || "";
-  if (!frase) {
-    // JSON antigo: deriva gatilho + semana, nunca o regime óbvio.
-    const alto = (d.agenda || []).find((e) => /alto/i.test(e.impacto) && (e.dias ?? 99) <= 3);
+  {
+    // Deriva sempre da agenda da edição (espelho do exportador): manchete
+    // gravada em JSON antigo não segura fato brasileiro fora da tela.
+    const agendaLimpa = (d.agenda || []).filter((e) => !/monthly report|economic benefits/i.test(e.evento || ""));
+    const alto = agendaLimpa.find((e) => /alto/i.test(e.impacto) && /brasil|^br$/i.test(e.regiao || "") && (e.dias ?? 99) <= 5)
+      || agendaLimpa.find((e) => /alto/i.test(e.impacto) && (e.dias ?? 99) <= 3);
     const dolarSem = c.dolarSemana;
     if (alto) {
-      const quando = alto.dias === 0 ? "Hoje" : alto.dias === 1 ? "Amanhã" : `Em ${alto.dias} dias`;
-      frase = `${quando} sai ${eventoSimples(alto).toLowerCase()}` +
+      const quando = alto.dias === 0 ? "Hoje" : alto.dias === 1 ? "Amanhã" : `Em ${alto.dias} dias (${String(alto.data || "").slice(0, 5)})`;
+      let nomeAlto = eventoSimples(alto);
+      nomeAlto = /^IPCA-15/.test(nomeAlto) ? "prévia da inflação (IPCA-15)"
+        : nomeAlto.charAt(0).toLowerCase() + nomeAlto.slice(1);
+      frase = `${quando} sai ${nomeAlto}` +
         (dolarSem != null && Math.abs(dolarSem) >= 0.7
           ? `; dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}% na semana` : "");
-      sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} — é o dado que pode mexer na prateleira.`;
-    } else {
+      const importa = porqueImporta(alto);
+      sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${importa ? ` — ${importa}.` : "."}`;
+    } else if (!frase) {
       frase = "Sem gatilho novo hoje";
       sub = "Nenhum dado de alto impacto nos próximos 3 dias.";
     }
@@ -1065,16 +1126,19 @@ function telaHoje(d) {
     selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
       `ao ano · ${selic.selo}`, selic.barra,
       c.ind["CDI 12 meses"] ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor}` : "",
-      selic.spark, selic.referencia, selic),
-    ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor, ipca.selo, ipca.barra,
-      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.spark, "meta 3,00% · teto 4,50%", ipca),
+      [], selic.referencia, selic),
+    ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
+      ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
+      ipca.barra,
+      ipca.prox ? `próximo IPCA: ${ipca.prox}` : "", ipca.sparkDelta,
+      "meta 3,00% · teto 4,50%", ipca, "vs mês anterior"),
     ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
-      ibov.spark, "", ibov),
+      ibov.sparkSemana, "", ibov, "semana"),
     dolar && bigCard("Dólar · PTAX venda", dolar.valorNum != null ? `R$ ${fmt(dolar.valorNum)}` : dolar.valor,
       diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
       dolar.referencia || "",
-      dolar.spark, "", dolar),
+      dolar.sparkSemana, "", dolar, "semana"),
   ].filter(Boolean).join("");
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>

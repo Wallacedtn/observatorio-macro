@@ -590,12 +590,55 @@ def test_spark_janela_por_frequencia():
         spark, janela = exportar_front._spark_com_janela(frame)
         assert rotulo in janela and spark[-1] == 199
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    # Wallace 21/12, regra definitiva: gráfico nenhum contradiz o
-    # número ao lado. Histórico (cards/grade/Focus) é linha branca com
-    # janela declarada; verde/vermelho no gráfico só no Lá fora, onde
-    # gráfico e pill são a mesma semana.
-    assert "corDirecao = false" in app
-    assert '"#e5e7eb"' in app
-    assert app.count("sparkHTML(spark, false, 2, true)") == 1
-    assert "sparkHTML(spark, true, 4, true)" not in app
-    assert "histórico: ${esc(t.sparkJanela)}" in app
+    # Combinado Wallace 21/12, sem desvio: verde subiu, vermelho caiu,
+    # em tudo, gráfico na MESMA janela do número ao lado (semana do
+    # card, delta da grade, revisão do Focus). Linha branca foi desvio
+    # e saiu; sem variação, sem gráfico (Selic parada).
+    assert '"#e5e7eb"' not in app
+    assert "linha branca" not in app.lower().replace(
+        "nada de linha branca/âmbar/cinza", "")
+    assert "sparkHTML(t.sparkDelta)" in app
+    assert "ibov.sparkSemana" in app and "dolar.sparkSemana" in app
+    assert "ipca.sparkDelta" in app
+    assert "spark_revisao" in app
+    assert "histórico: ${esc(t.sparkJanela)}" not in app
+
+
+def test_spark_delta_e_semana_janela_exata():
+    """Grade: anterior->atual. Card: ponto-base da semana->atual."""
+    import pandas as pd
+    from types import SimpleNamespace
+    frame = pd.DataFrame({
+        "data": pd.to_datetime(
+            ["2026-12-04", "2026-12-11", "2026-12-14", "2026-12-18"]),
+        "valor": [6.0, 5.74, 5.79, 5.68]})
+    assert exportar_front._spark_delta(frame) == [5.79, 5.68]
+    assert exportar_front._spark_delta(frame.assign(valor=[1, 1, 1, 1])) == []
+    abertura = SimpleNamespace(
+        week_change=lambda pairs: {"base_date": pd.Timestamp("2026-12-11"),
+                                   "last_date": pd.Timestamp("2026-12-18")})
+    assert exportar_front._spark_semana(frame, abertura) == [5.74, 5.79, 5.68]
+
+
+def test_manchete_brasil_primeiro_com_pais_e_porque():
+    """Regressão 21/12/2026: IPCA-15 e BEA no mesmo dia (23/12) e a
+    manchete saiu "renda e gastos pessoais", sem país nem porquê."""
+    exp = exportar_front.Exportador.__new__(exportar_front.Exportador)
+    exp.m = {"term": type("T", (), {
+        "fmt_br": staticmethod(lambda v, d=2, suf="": f"{v:.2f}".replace(".", ",") + suf)})()}
+    agenda = [
+        {"evento": "Renda e gastos pessoais (BEA)", "regiao": "EUA",
+         "impacto": "Alto", "dias": 2, "data": "23/12/2026", "hora": "10:30",
+         "anterior_curto": "", "expectativa_curta": "", "porque": ""},
+        {"evento": "Brasil: IPCA-15 (IBGE)", "regiao": "Brasil",
+         "impacto": "Alto", "dias": 2, "data": "23/12/2026", "hora": "09:00",
+         "anterior_curto": "0,22%", "expectativa_curta": "", "porque": ""},
+    ]
+    manchete, subtitulo = exp._manchete({}, agenda, [], None, None, False)
+    assert "prévia da inflação (IPCA-15)" in manchete
+    assert "renda e gastos" not in manchete
+    assert "prévia do IPCA" in subtitulo and "prateleira" not in subtitulo
+    # Sem fato brasileiro: nome completo com país e porquê em meia frase.
+    manchete, subtitulo = exp._manchete({}, agenda[:1], [], None, None, False)
+    assert "renda e gastos das famílias nos EUA" in manchete
+    assert "inflação de serviços nos EUA" in subtitulo
