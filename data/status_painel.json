@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-21T14:12:40-03:00",
+  "gerado_em": "2026-12-21T15:51:07-03:00",
   "resumo": {
     "ok": 23,
     "atencao": 1,
@@ -22,8 +22,8 @@
       "arquivo": "data/curto_prazo/cdi_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-17",
-      "idade_dias": 4,
+      "referencia": "2026-12-18",
+      "idade_dias": 3,
       "linhas": 499
     },
     {
@@ -31,8 +31,8 @@
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-18",
-      "idade_dias": 3,
+      "referencia": "2026-12-21",
+      "idade_dias": 0,
       "linhas": 500
     },
     {
