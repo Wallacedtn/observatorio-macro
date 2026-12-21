@@ -698,7 +698,7 @@ function noticiasHTML(d) {
       <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
   };
   const resto = itens.slice(6);
-  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado (número no hover, quando houver)</div>` +
+  return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span><span class="cai">▼</span> fato &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado · toque no selo pra ver o número e o porquê</div>` +
     itens.slice(0, 6).map(render).join("") +
     (resto.length ? `<details class="ver-mais"><summary>Ver mais ${resto.length} notícias</summary>${resto.map(render).join("")}</details>` : "") +
     `</div>`;
@@ -1138,9 +1138,9 @@ function telaAlocacao(d) {
         "E daí: taxa real alta é janela pra travar ganho acima da inflação por anos; antes do vencimento o preço oscila no extrato."]);
     }
     if (/Crédito/.test(m.classe)) return explicaTexto(
-      "CDI/IPCA + spread do emissor", "Crédito privado", [
-      "Não existe taxa única: cada debênture/CRI/CRA paga CDI ou IPCA mais um spread pelo risco do emissor.",
-      "Pra julgar: o spread tem que compensar o risco — compare com o Tesouro de prazo parecido, que não tem risco de emissor.",
+      "CDI/IPCA + prêmio do emissor", "Crédito privado", [
+      "Não existe taxa única: cada debênture/CRI/CRA paga CDI ou IPCA mais um prêmio pelo risco de quem emitiu.",
+      "Pra julgar: esse prêmio tem que compensar o risco — compare com o Tesouro de prazo parecido, que não tem risco de emissor.",
       "E daí: se o papel paga pouco a mais que o Tesouro e a inadimplência está subindo, o cliente corre risco de emissor sem ser pago por isso."]);
     if (/imobili/i.test(m.classe)) return explicaTexto(
       "Renda mensal isenta, varia por fundo", "Fundos imobiliários", [
@@ -1219,7 +1219,7 @@ function telaDados(d) {
   const ausencias = (d.ausencias || []).map((a) =>
     `<tr><td>${esc(a.secao)}</td><td class="sem">${esc(a.motivo)}</td></tr>`).join("");
   return `<h1>Dados &amp; Fontes</h1>
-    <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc((d.gerado_em || "").slice(8,10) + "/" + (d.gerado_em || "").slice(5,7) + "/" + (d.gerado_em || "").slice(0,4) + " às " + (d.gerado_em || "").slice(11,16))} · auditoria das bases de ${esc(aud.gerada_em || "")}. Snapshot datado, sem tempo real.</p>
+    <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc((d.gerado_em || "").slice(8,10) + "/" + (d.gerado_em || "").slice(5,7) + "/" + (d.gerado_em || "").slice(0,4) + " às " + (d.gerado_em || "").slice(11,16))} · auditoria das bases de ${esc(aud.gerada_em || "")}. Foto do fechamento, com data — não é tempo real.</p>
     <div class="card secao"><h2>Bases</h2><table>
       <tr><th>Base</th><th>Estado</th><th>Referência</th><th>Fonte</th></tr>${bases}</table></div>
     ${ausencias ? `<div class="card secao"><h2>Fora desta edição</h2><table>${ausencias}</table></div>` : ""}`;

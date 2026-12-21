@@ -2666,7 +2666,7 @@ class Exportador:
                 return f"IPCA + {t['taxa']} (Tesouro {ano})"
             return "IPCA + taxa real do título"
         if "credito" in texto:
-            return "CDI/IPCA + spread do emissor"
+            return "CDI/IPCA + prêmio do emissor"
         if "imobili" in texto:
             return "Renda mensal isenta, varia por fundo"
         if "pos" in texto:
@@ -3069,7 +3069,7 @@ class Exportador:
             } for i in term.ticker_items(self.raiz, self.approved)],
             "ausencias": self.ausencias,
             "notas": [
-                "Fechamento/snapshot com data e fonte; sem tempo real.",
+                "Foto do fechamento, com data e fonte — não é tempo real.",
                 "Expectativa (Focus) e interpretação por regras aparecem "
                 "rotuladas e separadas do dado observado.",
                 "Conteúdo informativo a partir de fontes públicas, sem "
