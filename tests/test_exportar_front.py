@@ -450,3 +450,14 @@ def test_tripe_numero_referencia_consequencia_no_front():
         assert f'"{termo}"' in app
     assert exportar_front._NOME_CURTO["Breakeven 5a (Fisher)"] == \
         "Inflação que o mercado espera (5 anos)"
+
+
+def test_matriz_sem_celula_em_branco(dados):
+    """Wallace 21/12: TAXA DE HOJE em branco p/ IPCA+/Crédito/FIIs.
+    IPCA+ usa taxa real do Tesouro da base; crédito/FII dizem como
+    pagam (sem taxa única honesta) — nunca "sem preço"/vazio."""
+    for item in dados["alocacao"]["matriz"]:
+        assert item["preco"] and "sem preço" not in item["preco"], item
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "Quanto paga hoje" in app and "precoClasse" in app
+    assert 'test(/sem preço/.test(m.preco' not in app  # não apaga mais

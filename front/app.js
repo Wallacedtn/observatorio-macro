@@ -889,14 +889,46 @@ function telaBrasil(d) {
 }
 function telaAlocacao(d) {
   const a = d.alocacao || {};
-  const matriz = (a.matriz || []).map((m) => {
-    const preco = /sem preço/.test(m.preco || "") ? "" : (m.preco || "")
+  const precoClasse = (m) => {
+    let preco = (m.preco || "")
       .replace("ANBIMA 10a", "Juro longo Brasil 10 anos")
       .replace("PTAX", "Dólar")
       .replace("IBOVESPA", "Ibovespa")
       .replace("CDI a.a.", "CDI ao ano");
+    if (!/sem preço|^—?$/.test(preco.trim()) &&
+        !/IPCA|Crédito|imobili/i.test(m.classe)) return esc(preco);
+    // JSON antigo: deriva da própria edição, nunca célula em branco.
+    if (/IPCA/.test(m.classe)) {
+      const reais = (a.tesouro || []).filter((t) => t.tipo === "real s/ IPCA" && t.taxa);
+      if (reais.length) {
+        const t = reais[Math.floor(reais.length / 2)];
+        preco = `IPCA + ${t.taxa} (Tesouro ${String(t.vencimento).slice(-4)})`;
+      } else preco = "IPCA + taxa real do título";
+      return explicaTexto(preco, "Tesouro IPCA+", [
+        "Inflação do período mais essa taxa real, travada na compra.",
+        "Pra julgar: compare com a inflação que o mercado espera — acima dela o IPCA+ ganha do pré, abaixo o pré ganha.",
+        "E daí: taxa real alta é janela pra travar ganho acima da inflação por anos; antes do vencimento o preço oscila no extrato."]);
+    }
+    if (/Crédito/.test(m.classe)) return explicaTexto(
+      "CDI/IPCA + spread do emissor", "Crédito privado", [
+      "Não existe taxa única: cada debênture/CRI/CRA paga CDI ou IPCA mais um spread pelo risco do emissor.",
+      "Pra julgar: o spread tem que compensar o risco — compare com o Tesouro de prazo parecido, que não tem risco de emissor.",
+      "E daí: spread apertado com inadimplência subindo é mau negócio; é o que a leitura ao lado está dizendo."]);
+    if (/imobili/i.test(m.classe)) return explicaTexto(
+      "Renda mensal isenta, varia por fundo", "Fundos imobiliários", [
+      "Não existe taxa única: cada fundo paga renda mensal dos imóveis, isenta de IR pra pessoa física, e a cota oscila na bolsa.",
+      "Pra julgar: compare a renda anual do fundo com o CDI — com a Selic alta, o pós-fixado compete forte sem risco de cota.",
+      "E daí: FII volta a brilhar quando a Selic cai; hoje a renda precisa ser alta pra compensar."]);
+    const sim = a.simulador || {};
+    if (/Prefix/.test(m.classe) && sim.prefixado_5a != null)
+      return esc(`Pré 5 anos ${fmt(sim.prefixado_5a)}% ao ano`);
+    if (/Pós/.test(m.classe) && sim.cdi_aa != null)
+      return esc(`CDI ao ano ${fmt(sim.cdi_aa)}%`);
+    return esc(preco);
+  };
+  const matriz = (a.matriz || []).map((m) => {
     return `<tr><td>${esc(m.classe)}</td><td><span class="selo-leitura">${esc(m.leitura)}</span></td>
-     <td>${esc(preco)}</td><td class="sem">${esc(m.evidencia || "")}
+     <td>${precoClasse(m)}</td><td class="sem">${esc(m.evidencia || "")}
      ${m.gatilho ? `<details class="imp-det"><summary>o que muda essa leitura</summary><div class="det">${esc(glossar(m.gatilho))}</div></details>` : ""}</td></tr>`;
   }).join("");
   const retornos = (a.retornos || []).map((r) =>
@@ -912,7 +944,7 @@ function telaAlocacao(d) {
     `<tr><td>${esc(e.produto)}</td><td><b>${esc(e.percentual_cdi)}</b></td></tr>`).join("");
   return `<h1>Alocação</h1><p class="sub">Leitura por classe, retorno de 12 meses e taxas de hoje. Cenário, não promessa.</p>
     ${matriz ? `<div class="card secao"><h2>Como cada classe está</h2><table>
-      <tr><th>Classe</th><th>Leitura</th><th>Taxa de hoje</th><th>Por quê</th></tr>${matriz}</table></div>` : ""}
+      <tr><th>Classe</th><th>Leitura</th><th>Quanto paga hoje</th><th>Por quê</th></tr>${matriz}</table></div>` : ""}
     <section class="grid2">
       ${retornos ? `<div class="card"><h2>Retorno em 12 meses</h2><table>${retornos}</table>
         <p class="nota">Passado, não garantia de futuro. Serve pra comparar: quem ficou no pós rendeu quanto, contra inflação, bolsa e dólar no mesmo período.</p></div>` : ""}

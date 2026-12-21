@@ -2376,34 +2376,49 @@ class Exportador:
         return {"secoes": secoes}
 
     # ---------------------------------------------------------- Alocação
-    def _preco_classe(self, classe, precos):
+    def _preco_classe(self, classe, precos, tesouro=()):
+        """Quanto a classe paga hoje, com referência. Sem taxa única
+        honesta (crédito/FII variam por emissor/fundo), diz como paga —
+        célula em branco ou "sem preço" não serve ao card."""
         texto = _sem_acento(classe)
+        if "ipca" in texto:
+            reais = [t for t in tesouro
+                     if t.get("tipo") == "real s/ IPCA" and t.get("taxa")]
+            if reais:
+                # título do meio do resumo (~5 anos): referência acionável
+                t = reais[len(reais) // 2]
+                ano = str(t.get("vencimento") or "")[-4:]
+                return f"IPCA + {t['taxa']} (Tesouro {ano})"
+            return "IPCA + taxa real do título"
+        if "credito" in texto:
+            return "CDI/IPCA + spread do emissor"
+        if "imobili" in texto:
+            return "Renda mensal isenta, varia por fundo"
         if "pos" in texto:
             chaves = ["cdi a.a.", "selic"]
         elif "prefix" in texto:
             chaves = ["anbima 10a", "pre", "prefix"]
-        elif "ipca" in texto:
-            return "— sem preço na base (taxas no Tesouro)"
         elif "bolsa" in texto:
             chaves = ["ibovespa"]
         elif "dolar" in texto or "exterior" in texto:
             chaves = ["ptax", "ust 10a", "vix"]
         else:
-            return "— sem preço na base"
+            return "—"
         for chave in chaves:
             for rotulo, item in precos.items():
                 if chave in rotulo:
                     return f"{item['label']} {item['value']}"
-        return "— sem preço na base aprovada"
+        return "—"
 
     def alocacao(self, data, allocation):
         term, paineis = self.m["term"], self.m["paineis"]
         precos = {str(i["label"]).lower(): i
                   for i in term.ticker_items(self.raiz, self.approved)}
+        tesouro, tesouro_todos, tesouro_ref = self._tesouro()
         matriz = [{
             "classe": item["asset_class"],
             "leitura": item["stance"],
-            "preco": self._preco_classe(item["asset_class"], precos),
+            "preco": self._preco_classe(item["asset_class"], precos, tesouro),
             "evidencia": _sem_jargao(item.get("evidence")
                                      or item.get("rationale") or AUSENTE),
             "gatilho": _sem_jargao(item.get("watch") or AUSENTE),
@@ -2450,7 +2465,6 @@ class Exportador:
                              "cálculo próprio"))
         retornos.sort(key=lambda item: item[1], reverse=True)
 
-        tesouro, tesouro_todos, tesouro_ref = self._tesouro()
         simulador, simulador_detalhe = self._simulador(data, acumulado,
                                                        ipca_valor)
         equivalencia = []
