@@ -15,7 +15,7 @@ on:
       timezone: "America/Sao_Paulo"
     - cron: "37 16 * * 1-5"
     timezone: "America/Sao_Paulo"
-    - cron: "37 17 * * 1-5"
+ - cron: "37 17 * * 1-5"
     timezone: "America/Sao_Paulo"
 
 permissions:
