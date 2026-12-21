@@ -3,6 +3,8 @@ name: Atualizar dados do painel
 on:
   workflow_dispatch:
   schedule:
+    - cron: "17 19 * * 1-5"
+      timezone: "America/Sao_Paulo"
     - cron: "17 20 * * 1-5"
       timezone: "America/Sao_Paulo"
 
