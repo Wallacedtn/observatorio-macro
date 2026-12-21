@@ -170,31 +170,38 @@ _MONTHS_EN = {
 
 
 def _coerce_ts(v) -> Optional[pd.Timestamp]:
-    """Converte para pd.Timestamp (tz-naive). Retorna None se falhar."""
+    """Converte para pd.Timestamp tz-naive em horário de Brasília.
+
+    Feed com offset (GMT, -0300...) é convertido de verdade: guardar o
+    relógio da fonte como se fosse Brasília adiantava a notícia em 3h
+    (pubDate GMT) e empurrava notícia da noite pro dia seguinte.
+    Meia-noite exata na fonte = só data, sem hora: mantém o dia e
+    00:00, pra ninguém inventar horário que a fonte não deu.
+    """
 
     if v is None:
         return None
-    try:
-        ts = pd.to_datetime(v, errors="coerce")
-    except Exception:
-        return None
+    ts = None
+    if isinstance(v, str):
+        # RFC822 de feed ("Mon, 21 Dec 2026 17:52:19 GMT"): o pandas
+        # ignora o GMT e devolve o relógio da fonte como se fosse local.
+        try:
+            ts = parsedate_to_datetime(v)
+        except Exception:
+            ts = None
+    if ts is None:
+        try:
+            ts = pd.to_datetime(v, errors="coerce")
+        except Exception:
+            return None
     if ts is None or pd.isna(ts):
         return None
-    try:
-        # Preferência: remover tz sem deslocar o horário (mantém o clock time)
-        if getattr(ts, "tz", None) is not None:
-            ts = ts.tz_localize(None)
-    except Exception:
-        pass
-    try:
-        if getattr(getattr(ts, "tzinfo", None), "zone", None) is not None:
-            ts = pd.Timestamp(ts).tz_localize(None)
-    except Exception:
-        pass
-    try:
-        return pd.Timestamp(ts)
-    except Exception:
-        return None
+    ts = pd.Timestamp(ts)
+    if ts.tz is not None:
+        if (ts.hour, ts.minute, ts.second) == (0, 0, 0):
+            return ts.tz_localize(None)
+        ts = ts.tz_convert("America/Sao_Paulo").tz_localize(None)
+    return ts
 
 
 def _infer_date_from_link(fonte: str, link: str) -> Optional[pd.Timestamp]:
@@ -743,11 +750,7 @@ def _parse_agencia_brasil_artigo(url: str) -> Optional[dict]:
         if m:
             published = (m.group(1) or "").strip()
 
-    data_ts = None
-    try:
-        data_ts = pd.to_datetime(published, errors="coerce")
-    except Exception:
-        data_ts = None
+    data_ts = _coerce_ts(published)
 
     # Fallbacks de título/resumo quando meta falhar
     if not title:
@@ -972,24 +975,9 @@ def _parse_pubdate(s: str) -> Optional[pd.Timestamp]:
     if not s:
         return None
 
-    # 1) RFC822/RFC2822 (RSS padrão)
-    try:
-        dt = parsedate_to_datetime(s)
-        # normaliza para timestamp tz-naive (pandas/Streamlit tendem a preferir)
-        if getattr(dt, "tzinfo", None) is not None:
-            dt = dt.astimezone(tz=None).replace(tzinfo=None)
-        return pd.Timestamp(dt)
-    except Exception:
-        pass
-
-    # 2) fallback genérico
-    try:
-        ts = pd.to_datetime(s, errors="coerce")
-        if pd.isna(ts):
-            return None
-        return ts
-    except Exception:
-        return None
+    # RFC822/RFC2822 e ISO: _coerce_ts converte pra Brasília
+    # (astimezone(tz=None) usava o fuso da máquina: UTC no CI).
+    return _coerce_ts(s)
 
 
 def _safe_url_hash(url: str) -> str:
@@ -1257,7 +1245,13 @@ def _parse_feed_items(xml_text: str, rss_url: str) -> list[dict]:
                 try:
                     stt = e.get("published_parsed") or e.get("updated_parsed")
                     if stt:
-                        return pd.Timestamp(datetime(*stt[:6]))
+                        # *_parsed do feedparser é UTC. Converter pra
+                        # Brasília; meia-noite UTC exata = só data.
+                        ts = pd.Timestamp(datetime(*stt[:6]), tz="UTC")
+                        if (ts.hour, ts.minute, ts.second) == (0, 0, 0):
+                            return ts.tz_localize(None)
+                        return ts.tz_convert(
+                            "America/Sao_Paulo").tz_localize(None)
                 except Exception:
                     pass
                 try:
@@ -1271,10 +1265,7 @@ def _parse_feed_items(xml_text: str, rss_url: str) -> list[dict]:
                         e.get("cb_occurrencedate"),
                         e.get("cb_occurrenceDate"),
                     )
-                    ts = pd.to_datetime(s, errors="coerce")
-                    if pd.isna(ts):
-                        return None
-                    return ts
+                    return _coerce_ts(s)
                 except Exception:
                     return None
 
@@ -1412,11 +1403,7 @@ def _parse_feed_items(xml_text: str, rss_url: str) -> list[dict]:
 
             published = _atom_find_text(e, "published")
             updated = _atom_find_text(e, "updated")
-            data_ts = None
-            try:
-                data_ts = pd.to_datetime(published or updated, errors="coerce")
-            except Exception:
-                data_ts = None
+            data_ts = _coerce_ts(published or updated)
 
             imagem_url = _extract_image_url_from_atom_entry(e)
 
@@ -1778,10 +1765,10 @@ def atualizar_noticias_multifonte_csv(
     # Caso contrário, pd.to_datetime pode escolher um dtype tz-aware e coagir timestamps tz-naive para NaT.
     df["data"] = df["data"].apply(_coerce_ts)
     df["data"] = pd.to_datetime(df["data"], errors="coerce")
-    # Se algum item veio com offset (tz-aware), normaliza para tz-naive (mantém clock time)
+    # Se algum item veio com offset (tz-aware), converte pra Brasília
     try:
         if getattr(df["data"].dtype, "tz", None) is not None:
-            df["data"] = df["data"].dt.tz_localize(None)
+            df["data"] = df["data"].apply(_coerce_ts)
     except Exception:
         pass
     try:
@@ -1797,7 +1784,7 @@ def atualizar_noticias_multifonte_csv(
                 df["data"] = pd.to_datetime(df["data"], errors="coerce")
                 try:
                     if getattr(df["data"].dtype, "tz", None) is not None:
-                        df["data"] = df["data"].dt.tz_localize(None)
+                        df["data"] = df["data"].apply(_coerce_ts)
                 except Exception:
                     pass
     except Exception:

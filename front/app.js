@@ -974,11 +974,36 @@ function noticiasHTML(d) {
       return `<details class="selo-det"><summary class="selo-classe ${esc(x.direcao)}" title="${esc(x.porque)}">${seta} ${esc(x.classe)}</summary><div class="selo-porque">${esc(x.porque)}</div></details>`;
     }).join("");
     const data = String(n.data || "").slice(0, 5);
+    // Horário só quando a fonte deu hora (publicado_em); fonte só com
+    // data mostra só a data. "Há X" calculado no navegador, não envelhece
+    // entre exportações; hora no futuro não vira frescor inventado.
+    let quando = data;
+    const pub = n.publicado_em ? new Date(n.publicado_em) : null;
+    if (pub && !isNaN(pub)) {
+      const agora = new Date();
+      const partes = (x) => Object.fromEntries(new Intl.DateTimeFormat("pt-BR",
+        {timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit",
+         day: "2-digit", hour: "2-digit", minute: "2-digit",
+         hourCycle: "h23"}).formatToParts(x).map((p) => [p.type, p.value]));
+      const pa = partes(agora), pp = partes(pub);
+      const dias = Math.round((Date.UTC(pa.year, pa.month - 1, pa.day) -
+        Date.UTC(pp.year, pp.month - 1, pp.day)) / 86400000);
+      const hora = `${pp.hour}h${pp.minute}`;
+      const rotulo = dias === 0 ? "hoje" : dias === 1 ? "ontem" : data;
+      const min = Math.floor((agora - pub) / 60000);
+      let ha = "";
+      if (min >= 1 && min < 60) ha = ` · há ${min} min`;
+      else if (min >= 60 && min < 48 * 60) {
+        const h = Math.floor(min / 60), m = min % 60;
+        ha = ` · há ${h}h${m ? String(m).padStart(2, "0") : ""}`;
+      }
+      quando = `${rotulo} às ${hora}${ha}`;
+    }
     return `<div class="noticia"><div class="tit">${n.url
       ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(titulo)}</a>` : esc(titulo)}</div>
       ${resumo ? `<div class="res">${esc(resumo)}</div>` : ""}
       ${selos ? `<div class="selos">${selos}</div>` : ""}
-      <div class="fonte">${esc(n.fonte)}${data ? ` · ${esc(data)}` : ""}</div></div>`;
+      <div class="fonte">${esc(n.fonte)}${quando ? ` · ${esc(quando)}` : ""}</div></div>`;
   };
   const resto = itens.slice(6);
   return `<div class="card"><h2>O que importa hoje</h2><div class="legenda-selos"><span class="sobe">▲</span> classe ganha · <span class="cai">▼</span> classe perde (fato) &nbsp;·&nbsp; ▲▼ projeção, pode virar pra qualquer lado &nbsp;·&nbsp; <span class="seta-espera">▲</span> azul = lado projetado/esperado · toque no selo pra ver o número e o porquê</div>` +

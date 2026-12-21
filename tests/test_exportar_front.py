@@ -876,3 +876,18 @@ def test_proximos_dias_igual_prototipo_opcao1():
     assert "quanto o dado costuma mexer em juro, dólar e bolsa" in app
     assert "Toque no nome do dado: o que é e por que importa" in app
     assert '<details class="conceito">' in app
+
+
+def test_noticia_horario_visivel_e_frescor_sem_hora_inventada():
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    app = (raiz / "front" / "app.js").read_text(encoding="utf-8")
+    exportador = (raiz / "exportar_front.py").read_text(encoding="utf-8")
+    lens = (raiz / "content_lens.py").read_text(encoding="utf-8")
+    # Instante atravessa coletor -> lens -> exportador -> front.
+    assert "published_at" in lens and "publicado_em" in exportador
+    assert "n.publicado_em" in app and "hoje" in app and "ontem" in app
+    assert "há ${min} min" in app and "America/Sao_Paulo" in app
+    # Meia-noite = só data; futuro = relógio errado, hora suprimida.
+    assert "(ts.hour, ts.minute, ts.second) == (0, 0, 0)" in lens
+    assert "Timedelta(minutes=10)" in exportador

@@ -3279,6 +3279,15 @@ class Exportador:
                 item["title"], item.get("summary") or "",
                 item.get("theme") or "", item.get("scope") or "")
             abertura = self.m["abertura"]
+            publicado = str(item.get("published_at") or "")
+            if publicado:
+                # Hora no futuro não é frescor, é relógio errado (cache
+                # antigo guardava UTC): sem horário, só a data.
+                instante = self.pd.to_datetime(publicado, errors="coerce")
+                agora = self.pd.Timestamp(self.agora)
+                if self.pd.isna(instante) or instante > agora + \
+                        self.pd.Timedelta(minutes=10):
+                    publicado = ""
             out.append({
                 "titulo_curto": abertura.glossar_texto(str(item["title"])),
                 "resumo_curto": abertura.resumo_curto(resumo),
@@ -3288,7 +3297,8 @@ class Exportador:
                     {**expectativas_agenda(agenda),
                      "bases": self._bases_selos(data or {})}),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
-                "data": str(item["date"]), "tema": str(item["theme"]),
+                "data": str(item["date"]), "publicado_em": publicado,
+                "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
                 "escopo": str(item["scope"]),
                 "por_que_importa": impacto["relevancia"],

@@ -57,6 +57,21 @@ def _date_label(value: Any) -> str:
     return "Data não informada" if pd.isna(parsed) else pd.Timestamp(parsed).strftime("%d/%m/%Y")
 
 
+def _published_at(value: Any) -> str:
+    """Instante de publicação ISO (Brasília) ou "" se a fonte só deu data.
+
+    Meia-noite exata é o marcador de "só data" do coletor: sem hora
+    inventada. A base guarda horário de Brasília tz-naive.
+    """
+    parsed = pd.to_datetime(value, errors="coerce")
+    if pd.isna(parsed):
+        return ""
+    ts = pd.Timestamp(parsed)
+    if (ts.hour, ts.minute, ts.second) == (0, 0, 0):
+        return ""
+    return ts.strftime("%Y-%m-%dT%H:%M:%S-03:00")
+
+
 def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
     """Transforma notícias já curadas em uma leitura editorial auditável."""
 
@@ -96,6 +111,7 @@ def build_content_briefing(news: pd.DataFrame | None) -> dict[str, Any]:
                 "source": _text(row.get("fonte")) or "Fonte não identificada",
                 "scope": _text(row.get("escopo")) or "Global",
                 "date": _date_label(row.get("data")),
+                "published_at": _published_at(row.get("data")),
                 "link": _text(row.get("link")),
                 "assets": list(lens["assets"]),
                 "channel": str(lens["channel"]),

@@ -92,3 +92,28 @@ def test_atualizador_registra_diversidade_de_fontes(monkeypatch, tmp_path):
     assert status["active_sources"] == 2
     assert status["items_last_7_days"] == 2
     assert status["cost"] == "zero"
+
+
+def test_horario_noticia_converte_gmt_para_brasilia_sem_inventar_hora():
+    from noticias import _coerce_ts, _parse_feed_items
+
+    # pubDate GMT vira horário de Brasília (não relógio da fonte).
+    assert _coerce_ts("Mon, 21 Dec 2026 17:52:19 GMT") == pd.Timestamp(
+        "2026-12-21 14:52:19")
+    assert _coerce_ts("2026-12-21T18:54:00-03:00") == pd.Timestamp(
+        "2026-12-21 18:54:00")
+    # Só data (meia-noite na fonte): dia mantido, hora não inventada.
+    assert _coerce_ts("2026-12-18T00:00:00+00:00") == pd.Timestamp(
+        "2026-12-18 00:00:00")
+    # feedparser *_parsed é UTC: mesmo tratamento.
+    xml = """<?xml version="1.0"?><rss version="2.0"><channel>
+      <title>x</title><item><title>Selic mantida</title>
+      <link>https://exemplo.br/a</link>
+      <pubDate>Mon, 21 Dec 2026 22:30:00 GMT</pubDate></item>
+      <item><title>Comunicado</title><link>https://exemplo.br/b</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate></item>
+      </channel></rss>"""
+    itens = _parse_feed_items(xml, "https://exemplo.br/feed")
+    datas = {i["titulo"]: i["data"] for i in itens}
+    assert datas["Selic mantida"] == pd.Timestamp("2026-12-21 19:30:00")
+    assert datas["Comunicado"] == pd.Timestamp("2026-12-18 00:00:00")
