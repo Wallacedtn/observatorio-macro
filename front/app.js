@@ -189,6 +189,7 @@ function simples(tile) {
           sparkDelta: sparkDeltaDe(tile, valor, delta),
           sparkSemana: Array.isArray(tile.spark_semana) && tile.spark_semana.length >= 2
             ? tile.spark_semana : sparkSemanaDe(tile, valor),
+          escada: tile.escada || null,
           referencia, selo: seloDe(tile, valor, barra), grupo: tile.grupo};
 }
 const barraHTML = (pos) => pos == null ? "" :
@@ -211,6 +212,42 @@ function sparkHTML(valores, grande, minPontos = 2) {
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>
     <circle cx="${lx}" cy="${ly}" r="3" fill="${cor}"/></svg>`;
+}
+function escadaHTML(escada, grande) {
+  /* Escada de decisões (Wallace 21/12): Selic parada na janela curta
+     não fica sem gráfico nem vira reta — degrau em cada mudança dos
+     últimos 24 meses, x proporcional ao tempo, ponto em cada degrau.
+     Verde subiu, vermelho caiu na janela, número dela embaixo. */
+  const dg = (escada && escada.degraus) || [];
+  if (dg.length < 3) return "";
+  const t0 = Date.parse(escada.inicio), t1 = Date.parse(escada.fim);
+  const vals = dg.map((d) => d[1]);
+  if (!(t1 > t0) || Math.max(...vals) === Math.min(...vals)) return "";
+  const w = grande ? 260 : 150, h = grande ? 44 : 30;
+  const bruto = Math.max(...vals) - Math.min(...vals), folga = bruto * 0.15;
+  const min = Math.min(...vals) - folga, faixa = bruto + 2 * folga;
+  const X = (iso) => (2 + (Date.parse(iso) - t0) / (t1 - t0) * (w - 4)).toFixed(1);
+  const Y = (v) => (h - 3 - (v - min) / faixa * (h - 6)).toFixed(1);
+  let pts = `${X(dg[0][0])},${Y(dg[0][1])}`;
+  for (let i = 1; i < dg.length; i++)
+    pts += ` ${X(dg[i][0])},${Y(dg[i - 1][1])} ${X(dg[i][0])},${Y(dg[i][1])}`;
+  const dif = vals[vals.length - 1] - vals[0];
+  const cor = dif > 0 ? "#4ade80" : dif < 0 ? "#f87171" : "#c3cede";
+  const pontos = dg.slice(1, -1).map((d) =>
+    `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="2.2" fill="${cor}"/>`).join("");
+  const [lx, ly] = pts.split(" ").pop().split(",");
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
+    <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>${pontos}
+    <circle cx="${lx}" cy="${ly}" r="3" fill="${cor}"/></svg>`;
+}
+function escadaRotulo(escada) {
+  const dg = (escada && escada.degraus) || [];
+  if (dg.length < 3) return "";
+  const dif = dg[dg.length - 1][1] - dg[0][1];
+  const meses = escada.meses || 24;
+  if (!dif) return `escada de decisões, últimos ${meses} meses · sem variação líquida`;
+  const cls = dif > 0 ? "sobe" : "cai", seta = dif > 0 ? "▲" : "▼";
+  return `escada de decisões, últimos ${meses} meses · <span class="${cls}">${seta} ${dif > 0 ? "+" : "-"}${fmt(Math.abs(dif))} p.p. em ${meses} meses</span>`;
 }
 
 
@@ -563,9 +600,11 @@ function janelaHTML(t) {
 }
 function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile, janelaGrafico) {
   /* Gráfico = caminho real (30 pregões / 12 meses), verde subiu/
-     vermelho caiu na janela, número da janela embaixo. Selic parada:
-     sem gráfico. janelaGrafico é HTML montado aqui dentro (números). */
-  const grafico = sparkHTML(spark, true);
+     vermelho caiu na janela, número da janela embaixo. Selic parada
+     na janela curta: escada de decisões de 24 meses. */
+  const grafico = (tile && tile.escada && escadaHTML(tile.escada, true))
+    || sparkHTML(spark, true);
+  if (tile && tile.escada && grafico) janelaGrafico = escadaRotulo(tile.escada);
   const titulo = tile && EXPLICA[tile.nomeOriginal]
     ? explicaTile({...tile, nome: rot}) : esc(rot);
   return `<div class="card big"><div class="rot">${titulo}</div>
@@ -966,7 +1005,7 @@ function gradeHTML(d) {
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
           <div class="t-delta">${deltaHTML(t)}</div>
-          ${sparkHTML(t.caminho)}${t.caminho.length >= 2 && t.janelaDelta ? `<div class="t-janela">gráfico: últimos ${t.janelaRotulo} · <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto} em ${t.janelaRotulo}</span></div>` : ""}
+          ${t.escada ? escadaHTML(t.escada) + `<div class="t-janela">gráfico: ${escadaRotulo(t.escada)}</div>` : sparkHTML(t.caminho) + (t.caminho.length >= 2 && t.janelaDelta ? `<div class="t-janela">gráfico: últimos ${t.janelaRotulo} · <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto} em ${t.janelaRotulo}</span></div>` : "")}
           <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
           ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
@@ -1182,7 +1221,7 @@ function telaHoje(d) {
     selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
       `ao ano · ${selic.selo}`, selic.barra,
       c.ind["CDI 12 meses"] ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor}` : "",
-      [], selic.referencia, selic),
+      selic.caminho, selic.referencia, selic),
     ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
       ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
       ipca.barra,

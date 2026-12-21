@@ -658,3 +658,69 @@ def test_manchete_brasil_primeiro_com_pais_e_porque():
     manchete, subtitulo = exp._manchete({}, agenda[:1], [], None, None, False)
     assert "renda e gastos das famílias nos EUA" in manchete
     assert "inflação de serviços nos EUA" in subtitulo
+
+
+def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
+    """Regressão 21/12/2026: "esperado 0,70%" do IPCA-15 era Focus do
+    IPCA cheio sem rótulo, e "ano passado 0,20% em 11/25" era o mês
+    errado (divulgação de 23/12 refere dez: 0,25% em 12/25)."""
+    import pandas as pd
+    exp = exportar_front.Exportador.__new__(exportar_front.Exportador)
+    exp.pd = pd
+    exp.m = {"term": type("T", (), {
+        "fmt_br": staticmethod(
+            lambda v, d=2, suf="": f"{v:.2f}".replace(".", ",") + suf)})()}
+    def serie(valores):
+        pad = pd.DataFrame({
+            "data": pd.date_range("2024-01-01", periods=12, freq="MS"),
+            "valor": [0.1] * 12})
+        real = pd.DataFrame({
+            "data": pd.to_datetime(
+                ["2025-11-01", "2025-12-01", "2026-11-01"]),
+            "valor": valores})
+        return pd.concat([pad, real]).reset_index(drop=True)
+    series = {
+        "data/precos/ipca15_mensal_ibge.csv": serie([0.20, 0.25, 0.22]),
+        "data/precos/ipca_mensal_ibge.csv": serie([0.18, 0.33, 0.36]),
+    }
+    exp._serie = lambda caminho: series[caminho]
+    ant, esp, ano = exp._agenda_curto(
+        "Brasil: IPCA-15 (IBGE)", "IPCA-15 (%): 0,22 (11/2026)",
+        "Focus IPCA 12/2026: 0,70% (boletim 15/12/2026)",
+        data_evento=pd.Timestamp("2026-12-23"))
+    assert ant == "0,22%"
+    assert esp == "0,70% · Focus IPCA cheio"
+    assert ano == "0,25% em 12/25"
+    # IPCA cheio: Focus mensal é comparável, sem qualificador; a
+    # divulgação de 12/01 refere dez, ano passado é dez/25.
+    ant, esp, ano = exp._agenda_curto(
+        "Brasil: IPCA (IBGE)", "IPCA (%): 0,36 (11/2026)",
+        "Focus IPCA 12/2026: 0,70% (boletim 15/12/2026)",
+        data_evento=pd.Timestamp("2027-01-12"))
+    assert (ant, esp, ano) == ("0,36%", "0,70%", "0,33% em 12/25")
+    # Copom: Focus de fim de ano não vira consenso da reunião.
+    _, esp, _ = exp._agenda_curto(
+        "Copom (BCB)", "",
+        "Focus Selic fim de 2026: 13,75% (não é consenso da reunião)",
+        data_evento=pd.Timestamp("2027-01-27"))
+    assert esp == "13,75% · Focus fim de ano"
+    # Front: sem seta de direção comparando proxy Focus ao anterior.
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "!/Focus/.test(esp)" in app
+
+def test_escada_selic_decisoes_24_meses():
+    """Wallace 21/12: Selic sem gráfico ficou ruim. Escada de decisões
+    24 meses, degrau em cada mudança; parada sem mudança, sem gráfico."""
+    import pandas as pd
+    frame = pd.DataFrame({
+        "data": pd.date_range("2024-01-01", "2026-12-20", freq="D"),
+        "valor": [12.25] * 400 + [15.0] * 400 + [13.75] * 285})
+    esc = exportar_front._escada(frame)
+    assert esc["meses"] == 24 and esc["degraus"][0][1] == 12.25
+    assert [d[1] for d in esc["degraus"]] == [12.25, 15.0, 13.75, 13.75]
+    assert esc["degraus"][-1][0] == "2026-12-20"
+    parada = frame.assign(valor=13.75)
+    assert exportar_front._escada(parada) is None
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    assert "escadaHTML(tile.escada, true)" in app
+    assert "escada de decisões" in app and "selic.caminho" in app

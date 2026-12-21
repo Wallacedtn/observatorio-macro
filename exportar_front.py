@@ -476,6 +476,33 @@ def _spark_semana(frame, abertura):
     return valores if len(valores) >= 2 and valores[0] != valores[-1] else []
 
 
+def _escada(frame, meses: int = 24):
+    """Escada de decisões (Wallace 21/12): série em degrau parada na
+    janela curta (Selic 30 pregões reta) ganha gráfico dos últimos
+    24 meses, degrau em cada mudança, x proporcional ao tempo.
+    Sem mudança na janela, sem gráfico (nada de reta disfarçada)."""
+    serie = _serie_limpa(frame)
+    if serie is None:
+        return None
+    fim = serie.iloc[-1]["data"]
+    inicio = fim - __import__("pandas").DateOffset(months=meses)
+    antes = serie[serie["data"] <= inicio]
+    if antes.empty:
+        return None
+    degraus = [[inicio.strftime("%Y-%m-%d"),
+                _round(float(antes.iloc[-1]["valor"]), 4)]]
+    janela = serie[(serie["data"] > inicio) & (serie["data"] <= fim)]
+    for _, linha in janela.iterrows():
+        valor = _round(float(linha["valor"]), 4)
+        if valor != degraus[-1][1]:
+            degraus.append([linha["data"].strftime("%Y-%m-%d"), valor])
+    if len(degraus) < 2:
+        return None
+    degraus.append([fim.strftime("%Y-%m-%d"), degraus[-1][1]])
+    return {"inicio": degraus[0][0], "fim": degraus[-1][0],
+            "meses": meses, "degraus": degraus}
+
+
 def _referencia_detalhe(nome, frame, valor, leitura=""):
     """Número de referência que dá sentido ao selo (meta, máxima, faixa)."""
     if nome == "IPCA 12 meses":
@@ -1873,7 +1900,12 @@ class Exportador:
         spark_semana = _spark_semana(spark_frame, self.m["abertura"])
         if spark_semana:
             spark_semana[-1] = _round(valor, 4)
+        # Série parada na janela curta (Selic): escada de decisões
+        # 24 meses em vez de card sem gráfico ou reta muda.
+        escada = (_escada(spark_frame)
+                  if spark and max(spark) == min(spark) else None)
         return {**base, "spark": spark, "spark_janela": spark_janela,
+                "escada": escada,
                 "spark_delta": spark_delta, "spark_semana": spark_semana,
                 "referencia_detalhe": _referencia_detalhe(
                     nome, spark_frame, valor, leitura or ""),
