@@ -58,4 +58,17 @@ jobs:
           git config user.name "Observatório Macro Bot"
           git config user.email "actions@users.noreply.github.com"
           git commit -m "notícias: atualização automática $(date -u +'%Y-%m-%dT%H:%MZ')"
-          git push
+          for tentativa in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              git merge -X ours --no-edit origin/main
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push falhou; tentando novamente..."
+            sleep 10
+          done
+          echo "Push falhou apos 3 tentativas."
+          exit 1
