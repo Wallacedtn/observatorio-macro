@@ -5,7 +5,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;back
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px 28px}
 header{display:flex;justify-content:space-between;align-items:center;padding:16px 0 10px;gap:16px}
-.logo{font-size:20px;font-weight:800;letter-spacing:.02em}.logo b{color:#f5b942}
+.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:.02em;white-space:nowrap}.logo b{color:#f5b942}.logo-simbolo{flex:none;display:block}@media(max-width:560px){.logo{font-size:16px;gap:8px}.logo-simbolo{width:32px;height:32px}}
 .meta{font-size:12px;color:#93a1b8;text-align:right}.ok{color:#4ade80}.meta a:hover{text-decoration:underline}
 .tabs{display:flex;gap:6px;padding:2px 0 10px;flex-wrap:wrap}
 .tabs a{padding:6px 14px;border:1px solid #1e2a42;border-radius:999px;font-size:13.5px;color:#aeb9cc}

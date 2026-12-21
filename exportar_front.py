@@ -2642,8 +2642,10 @@ class Exportador:
         } for linha in abertura.real_rate_ruler(self.raiz, self.approved, data)]
         if self.ok(term.SRC_FOCUS):
             for texto in abertura.focus_openings(self.raiz):
-                linhas.append(self._linha("Focus — aberturas/horizonte",
-                                          texto, "", "", "BCB/Focus"))
+                rotulo = ("Focus — horizonte longo (2 a 4 anos)"
+                          if "horizonte longo" in texto
+                          else "Focus — inflação por pedaço")
+                linhas.append(self._linha(rotulo, texto, "", "", "BCB/Focus"))
         secoes.append({"titulo": "Juros reais e expectativas",
                        "linhas": linhas})
         return {"secoes": secoes}

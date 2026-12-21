@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from dados_focus import atualizar_cache_focus
 from noticias import atualizar_noticias_multifonte_csv
 
 
@@ -17,6 +18,11 @@ def main() -> int:
     if os.getenv("TESOURO_ALLOW_NETWORK", "").strip() != "1":
         raise RuntimeError("Defina TESOURO_ALLOW_NETWORK=1 para atualizar conteúdo externo.")
 
+    try:
+        atualizar_cache_focus()  # Focus sai seg 8h30: não esperar o job da noite
+        print("Focus ok.")
+    except Exception as exc:  # notícia não pode cair por causa do Focus
+        print(f"Focus falhou (segue sem): {exc}")
     news = atualizar_noticias_multifonte_csv(
         max_items_por_fonte=50,
         max_total=500,

@@ -172,10 +172,10 @@ const EXPLICA = {
     "Bolsa subindo com juro alto costuma vir de lucro ou fluxo estrangeiro; caindo, o pós-fixado fica ainda mais atraente na comparação."],
   "ANBIMA 10a": ["Taxa que o mercado cobra pra emprestar ao governo por 10 anos em taxa fixa (curva ANBIMA).",
     "Acima de 12,5% ao ano é juro longo alto; a faixa histórica está na box e na barrinha do card.",
-    "Sobe quando a confiança fiscal piora ou a inflação esperada aumenta — e derruba o preço de quem já tem título longo no extrato."],
+    "Se o governo parece menos capaz de pagar, ou a inflação esperada sobe, o investidor exige taxa maior pra emprestar por 10 anos. Taxa maior hoje significa preço menor pra quem já comprou título longo antes: é a queda que aparece no extrato. Quem fica até o vencimento recebe a taxa combinada."],
   "Diferencial BR–EUA 10a": ["Diferença entre o juro de 10 anos do Brasil e o dos EUA (100 bp = 1 ponto percentual). Não é EMBI+ nem CDS.",
-    "É o prêmio que o mercado cobra pelo risco Brasil: perto do mínimo recente, o prêmio está menor; subindo, o risco percebido aumentou.",
-    "Prêmio subindo pressiona dólar e juro longo daqui; caindo, abre espaço pra taxa longa menor."],
+    "É quanto a mais o Brasil paga de juro que os EUA pra atrair o mesmo investidor. Perto do mínimo recente, o investidor aceita menos a mais; subindo, ele exige mais pra ficar.",
+    "Quando essa diferença aumenta, o investidor de fora vende real pra ir pro dólar e o juro longo daqui sobe: quem já tem título longo vê o preço cair no extrato. Caindo, o caminho inverso."],
   "UST 10a": ["Taxa do título de 10 anos do governo americano: o custo do dinheiro no mundo.",
     "Julga-se pela faixa histórica (na box): perto do topo da faixa, é juro americano alto.",
     "Juro americano alto puxa o dólar pra cima, segura o juro longo no Brasil e compete com a renda fixa daqui — o investidor global exige mais pra ficar."],
@@ -202,7 +202,7 @@ const EXPLICA = {
     "Desemprego baixo sustenta renda e consumo — e mantém pressão sobre a inflação de serviços."],
   "Dívida bruta": ["Tudo que o governo geral deve, em % do PIB (Banco Central).",
     "O nível importa menos que a trajetória: subindo vários pontos em 12 meses, o mercado cobra juro maior pra financiar o governo.",
-    "Dívida subindo mantém o juro de longo prazo alto — bom pra quem compra título longo hoje, ruim pra quem já tem no extrato."],
+    "Dívida maior faz o investidor exigir juro maior pra emprestar ao governo por muitos anos. Quem compra título longo hoje trava essa taxa alta; quem já tinha, vê o preço do título cair no extrato enquanto a taxa sobe."],
   "Primário 12m gov. central": ["Receitas menos despesas do governo central em 12 meses, antes de pagar juros.",
     "Negativo é déficit primário: nem antes dos juros a conta fecha, e a dívida sobe pela conta de juros por cima.",
     "É o esforço fiscal que decide se a dívida estabiliza ou continua subindo."],
@@ -299,6 +299,7 @@ function cenario(d) {
     return /na semana/.test(s) && !/indisponível/.test(s) ? parseNum(s) : null;
   };
   return {selic, ipca, ind,
+          cdi: d.alocacao?.simulador?.cdi_aa ?? null, // CDI de hoje, nunca o realizado de 12m
           dolar: ind["PTAX venda"]?.valorNum ?? null,
           dolarSemana: semanaNum("Dólar PTAX venda"),
           ibovSemana: semanaNum("Ibovespa")};
@@ -317,34 +318,59 @@ function produtoTexto(c) {
    1 Direto (pergunta + produto + horário), 2 Comparação (conta lado a
    lado; número só quando o produto digitado traz taxa e prazo),
    3 Contexto (um dado do dia que justifica ligar hoje). */
-function contaProduto() {
-  const t = montador.produto;
-  const taxa = t.match(/(\d+(?:,\d+)?)\s*%/);
-  const prazo = t.match(/(\d+(?:,\d+)?)\s*anos?/i);
-  if (!taxa || !prazo) return null;
-  const r = parseFloat(taxa[1].replace(",", ".")) / 100;
-  const anos = parseFloat(prazo[1].replace(",", "."));
-  if (!(r > 0 && anos > 0)) return null;
-  const aliq = anos > 2 ? 0.15 : anos > 1 ? 0.175 : anos > 0.5 ? 0.20 : 0.225;
-  const bruto = Math.pow(1 + r, anos) - 1;
+function contaProduto(d) {
+  const c = cenario(d);
+  const t = " " + montador.produto.trim().toLowerCase().replace(/\s+/g, " ") + " ";
+  const num = (x) => parseFloat(x.replace(".", "").replace(",", "."));
+  const prazoM = t.match(/(\d+(?:,\d+)?)\s*(anos?|meses|mês|dias?)(?![a-z])/);
+  if (!prazoM) return null;
+  const qtd = num(prazoM[1]);
+  const anos = /ano/.test(prazoM[2]) ? qtd : /dia/.test(prazoM[2]) ? qtd / 365 : qtd / 12;
+  if (!(anos >= 0.08 && anos <= 40)) return null;
+  const isento = /\b(lci|lca|cri|cra)\b|incentivad|isento/.test(t);
+  const tributado = /\bcdb\b|tesouro|deb[êe]nture(?! incentivada)|fundo|prev/.test(t);
+  if (!isento && !tributado) return null; // sem saber o imposto, sem número
+  let taxaAno = null, premissa = "";
+  const mCdi = t.match(/(\d+(?:,\d+)?)\s*%\s*(?:do\s+)?cdi/);
+  const mIpca = t.match(/ipca\s*\+\s*(\d+(?:,\d+)?)\s*%/);
+  const mPre = t.match(/(?:pr[ée](?:fixado)?\s*(?:de\s*)?)?(\d+(?:,\d+)?)\s*%\s*(?:a\.a\.|ao ano)/)
+    || t.match(/\bcdb\b[^%]{0,30}?(\d+(?:,\d+)?)\s*%(?!\s*(?:do\s+)?cdi)/);
+  const achados = [mCdi, mIpca, mPre].filter(Boolean);
+  if (achados.length !== 1) return null; // ambíguo: sem número
+  if (mCdi) {
+    const pct = num(mCdi[1]);
+    if (!(pct >= 30 && pct <= 250) || c.cdi == null) return null;
+    taxaAno = c.cdi * pct / 100;
+    premissa = `se o CDI ficar em ${fmt(c.cdi)}% ao ano`;
+  } else if (mIpca) {
+    const real = num(mIpca[1]);
+    if (!(real > 0 && real <= 25) || c.ipca == null) return null;
+    taxaAno = ((1 + c.ipca / 100) * (1 + real / 100) - 1) * 100;
+    premissa = `se a inflação ficar em ${fmt(c.ipca)}% ao ano`;
+  } else {
+    taxaAno = num(mPre[1]);
+    if (!(taxaAno > 0 && taxaAno <= 40)) return null;
+  }
+  const dias = Math.round(anos * 365);
+  const aliq = isento ? 0 : dias > 720 ? 0.15 : dias > 360 ? 0.175 : dias > 180 ? 0.20 : 0.225;
+  const bruto = Math.pow(1 + taxaAno / 100, anos) - 1;
   const liq = bruto * (1 - aliq);
   const liqAno = Math.pow(1 + liq, 1 / anos) - 1;
   const mil = (v) => "R$ " + Math.round(v * 100000).toLocaleString("pt-BR");
-  return {taxa: r * 100, anos, liqAno: liqAno * 100, por100: mil(liq),
-          selicPor100: null};
+  return {anos, liqAno: liqAno * 100, por100: mil(liq), premissa, isento, aliq};
 }
 function montarMensagem(d) {
   const c = cenario(d);
   const nome = montador.nome.trim() || "[nome]";
   const p = produtoTexto(c);
   const modelo = montador.modelo % 3;
-  const conta = contaProduto();
+  const conta = contaProduto(d);
   const curva5 = (d.curva?.vertices || []).find((v) => v.anos === 5);
   const focusSelic = (d.focus?.linhas || []).find((l) => /Selic/.test(l.indicador) && l.ano === Math.max(...(d.focus?.linhas || [{ano: 0}]).map((l) => l.ano)));
   const horario = "Se preferir, me sinaliza o melhor horário para contato.";
   const prod = p || "opções de CDB de terceiros e papel isento que estão pagando bem hoje";
   const comparacao = conta
-    ? `A cada R$ 100 mil, ${prod} rende ${conta.por100} líquidos de IR no vencimento — equivale a ${fmt(conta.liqAno)}% ao ano já líquido.`
+    ? `A cada R$ 100 mil, ${prod} rende ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"} no vencimento${conta.premissa ? `, ${conta.premissa}` : ""} — equivale a ${fmt(conta.liqAno)}% ao ano já líquido.`
     : `Posso te mandar taxa, prazo, risco e o rendimento líquido de IR de ${prod}, lado a lado com a alternativa.`;
   const contexto = {
     captacao: curva5 ? `O pré de 5 anos está pagando ${fmt(curva5.prefixada)}% hoje. É contra essa curva que qualquer proposta de fora tem que ser comparada — e ${prod} é o que tenho pra te mostrar nessa comparação.` : null,
@@ -546,8 +572,8 @@ function selosNoticia(n, d) {
     if (tem("divida publica","divida bruta") &&
         !tem("arrecadacao","reduzir a divida","reduzir divida","quer ","pretende") &&
         tem("divida sobe","divida subiu","federal sobe","federal subiu","bruta sobe","bruta subiu","atinge recorde","atingiu recorde","divida aumenta","divida aumentou","divida recorde","divida atinge","divida atingiu","endividamento sobe","endividamento subiu")) {
-      selo("pré","pressiona","Fato: dívida maior exige prêmio maior na taxa longa.");
-      selo("IPCA+","pressiona","Fato: dívida maior exige prêmio maior também na taxa real longa.");
+      selo("pré","pressiona","Fato: dívida maior faz o investidor exigir juro maior pra emprestar ao governo por muitos anos. Juro longo maior derruba o preço de quem já tem título prefixado longo — é a perda que aparece no extrato. Quem fica até o vencimento recebe a taxa combinada.");
+      selo("IPCA+","pressiona","Fato: dívida maior faz o investidor exigir juro real maior no IPCA+ longo. Taxa real maior derruba o preço de quem já tem IPCA+ longo no extrato; quem fica até o vencimento recebe inflação mais a taxa combinada.");
     }
     return selos.slice(0, 3);
   }
@@ -608,7 +634,7 @@ function selosNoticia(n, d) {
       notaBase = " Cenário base: " + baseDpf + "; projeção de " + tri[0] + (_h ? " em " + _h[1] : "") + (_cresc != null ? " (+" + _cresc + "% sobre o estoque de hoje)" : "") + ". Dívida nominal cresce com inflação e PIB: sem a trajetória que o mercado esperava, maior que hoje não diz se é pior que o esperado — por isso sem azul."; espera = null; }
     else if (espera && pctPib) notaBase = " Cenário base: " + baseDivida + "; projeção de " + pctPib[0] + " difere dela na direção do azul.";
     else if (espera) notaBase = " Cenário base: " + (baseDivida || "sem cenário base coletado") + "; azul é a direção explícita do título.";
-    const porque = "Projeção: se a dívida vier maior que o cenário base, o prêmio da taxa longa sobe e o pré perde (▼); menor, o contrário." + notaBase;
+    const porque = "Projeção: se a dívida vier maior que o cenário base, o investidor vai exigir juro maior pra emprestar ao governo por muitos anos. Juro longo maior derruba o preço de quem já tem título prefixado longo no extrato (▼); menor que o base, o preço sobe. Quem fica até o vencimento recebe a taxa combinada." + notaBase;
     proj("pré", espera, porque);
     proj("IPCA+", espera, porque.replace("o pré perde", "o IPCA+ perde"));
   }
@@ -1064,13 +1090,14 @@ const EXPLICA_BRASIL = [
   [/Tesouro IPCA\+ 2032/i, "Taxa real do Tesouro IPCA+ com vencimento em 2032, na compra pelo Tesouro Direto.", "A faixa de 12 meses diz se a taxa de hoje está alta ou baixa pro padrão do ano.", "Quem compra e fica até o vencimento trava inflação + essa taxa; antes, o preço oscila no extrato."],
   [/Tesouro Prefixado 2032/i, "Taxa fixa do Tesouro Prefixado 2032, na compra pelo Tesouro Direto.", "A faixa de 12 meses diz se está pagando bem pro padrão do ano.", "Trava a taxa de hoje: ganha do IPCA+ se a inflação média ficar abaixo da esperada pelo mercado."],
   [/aberturas/i, "Focus por pedaço da inflação: preços administrados (energia, transporte), livres e serviços.", "Serviços acima do teto de 4,50% é a parte que mais demora a cair.", "Mostra onde a inflação está presa — e por que o Banco Central não baixa a Selic."],
-  [/horizonte longo/i, "O que os economistas do Focus esperam pra inflação e Selic daqui a 2 a 4 anos.", "Inflação esperada acima da meta de 3,00% no longo prazo é descrença na meta.", "Expectativa longa desancorada mantém o juro longo alto."],
+  [/horizonte longo/i, "O que os economistas do Focus esperam pra inflação e Selic daqui a 2 a 4 anos.", "Inflação esperada acima da meta de 3,00% no longo prazo é descrença na meta.", "Se o economista espera inflação acima da meta daqui a 3 anos, ele exige juro longo maior hoje pra emprestar ao governo — e o preço do título longo que o cliente já tem cai no extrato."],
 ];
 function telaBrasil(d) {
   const secoes = d.brasil?.secoes || [];
   const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
   const nomeLinha = (l) => {
-    const rot = glossar(l.rotulo);
+    let rot = glossar(l.rotulo);
+    if (/^Focus — aberturas/.test(rot)) rot = /horizonte longo/.test(l.valor || "") ? "Focus — horizonte longo (2 a 4 anos)" : "Focus — inflação por pedaço";
     const tile = ind[l.rotulo] || ind[Object.keys(ind).find((k) => rot.startsWith(k.split(" ")[0]) && k.length > 4 && rot.toLowerCase().includes(k.split(" ")[0].toLowerCase()))];
     const regra = EXPLICA_BRASIL.find(([re]) => re.test(l.rotulo || ""));
     if (regra) return explicaTexto(rot, rot, regra.slice(1));
@@ -1084,7 +1111,7 @@ function telaBrasil(d) {
           .replace(/\s*·\s*percentil \d+ em 12 meses \([^)]*\)/g, "")
           .replace(/\s*·\s*\d+ pregões/g, "");
         return `<tr><td>${nomeLinha(l)}</td><td><b>${esc(glossar(String(l.valor || "")).replace(/^difusão /i, ""))}</b></td>
-          <td class="sem">${esc(delta)}</td>
+          <td class="sem">${esc(delta || "sem variação na base")}</td>
           <td class="sem">${esc(l.referencia || "")}${l.fonte ? ` · ${esc(l.fonte)}` : ""}</td></tr>`;
       }).join("") + `</table></div>`).join("");
 }
@@ -1114,7 +1141,7 @@ function telaAlocacao(d) {
       "CDI/IPCA + spread do emissor", "Crédito privado", [
       "Não existe taxa única: cada debênture/CRI/CRA paga CDI ou IPCA mais um spread pelo risco do emissor.",
       "Pra julgar: o spread tem que compensar o risco — compare com o Tesouro de prazo parecido, que não tem risco de emissor.",
-      "E daí: spread apertado com inadimplência subindo é mau negócio; é o que a leitura ao lado está dizendo."]);
+      "E daí: se o papel paga pouco a mais que o Tesouro e a inadimplência está subindo, o cliente corre risco de emissor sem ser pago por isso."]);
     if (/imobili/i.test(m.classe)) return explicaTexto(
       "Renda mensal isenta, varia por fundo", "Fundos imobiliários", [
       "Não existe taxa única: cada fundo paga renda mensal dos imóveis, isenta de IR pra pessoa física, e a cota oscila na bolsa.",
@@ -1192,7 +1219,7 @@ function telaDados(d) {
   const ausencias = (d.ausencias || []).map((a) =>
     `<tr><td>${esc(a.secao)}</td><td class="sem">${esc(a.motivo)}</td></tr>`).join("");
   return `<h1>Dados &amp; Fontes</h1>
-    <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc(aud.gerada_em || "")}. Snapshot datado, sem tempo real.</p>
+    <p class="sub">É daqui que saem os números do site: base em dia sustenta a leitura; base fora sai da tela em vez de mostrar número velho. ${esc(aud.ok ?? "—")}/${esc(aud.total ?? "—")} bases em dia · leitura de ${esc((d.gerado_em || "").slice(8,10) + "/" + (d.gerado_em || "").slice(5,7) + "/" + (d.gerado_em || "").slice(0,4) + " às " + (d.gerado_em || "").slice(11,16))} · auditoria das bases de ${esc(aud.gerada_em || "")}. Snapshot datado, sem tempo real.</p>
     <div class="card secao"><h2>Bases</h2><table>
       <tr><th>Base</th><th>Estado</th><th>Referência</th><th>Fonte</th></tr>${bases}</table></div>
     ${ausencias ? `<div class="card secao"><h2>Fora desta edição</h2><table>${ausencias}</table></div>` : ""}`;

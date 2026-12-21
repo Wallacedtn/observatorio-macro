@@ -280,3 +280,11 @@ def test_montador_front_na_voz_do_wallace():
                    / "abertura_assessor.py").read_text(encoding="utf-8")
     for banido in ("sem compromisso", "sem pressa", "rapidinho"):
         assert banido not in abertura_py.lower(), banido
+
+def test_conta_produto_casos_conferidos():
+    js = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    # 115% do CDI NÃO é 115% ao ano: parser exige padrão % CDI e usa CDI da base
+    assert "%\\s*(?:do\\s+)?cdi" in js
+    assert "achados.length !== 1" in js  # ambíguo -> sem número
+    assert "se o CDI ficar em" in js and "se a inflação ficar em" in js
+    assert "isentos de IR" in js
