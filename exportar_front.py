@@ -3288,7 +3288,9 @@ class Exportador:
     def montador_dia(self):
         """Frase do dia do montador: textos escritos toda manhã em
         data/montador/frases_dia.json (objetivo x tom, {produto} é o
-        genérico do objetivo ou o específico digitado). Arquivo
+        genérico do objetivo ou o específico digitado, e
+        {argumento_tipo} é o argumento do chip pré/pós/IPCA+ que o
+        front insere — sem ele, o chip não mudaria o texto). Arquivo
         ausente ou inválido = None e o front usa o texto embutido;
         frase velha nunca finge ser de hoje: a data vai junto."""
         caminho = self.raiz / "data/montador/frases_dia.json"
@@ -3309,6 +3311,9 @@ class Exportador:
                                     for t in paragrafos)):
                         return None
                     junto = " ".join(paragrafos).lower()
+                    if "{produto}" not in junto or \
+                            "{argumento_tipo}" not in junto:
+                        return None
                     if any(b in junto for b in
                            ("sem compromisso", "sem pressa", "rapidinho")):
                         return None

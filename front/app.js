@@ -443,13 +443,26 @@ function produtoTexto(c) {
   }[montador.objetivo];
 }
 function tipoEfetivo() {
-  /* O produto digitado manda no sinal econômico; o chip só vale sem
-     produto. Pós nunca é "travar taxa", pré nunca "acompanha o CDI". */
+  /* O chip marcado manda no argumento, mesmo com produto digitado:
+     marcar pré/pós/IPCA+ tem que mudar o texto (defeito 21/12 17:53,
+     produto digitado engolia o chip). Sem chip, o produto digitado
+     sugere o tipo. Pós nunca é "travar taxa", pré nunca "acompanha
+     o CDI", IPCA+ é proteção do poder de compra. */
+  if (montador.tipo) return montador.tipo;
   const t = montador.produto.trim().toLowerCase();
   if (/ipca\s*\+/.test(t)) return "inflacao";
   if (/%\s*(do\s+)?cdi|pós|pos-fixado|cdi/.test(t)) return "pos";
   if (/pré|prefixado|\d\s*%/.test(t)) return "pre";
-  return montador.tipo;
+  return "";
+}
+function argumentoTipo(c) {
+  /* Argumento econômico do tipo, inserido em {argumento_tipo} nas
+     frases do dia. É ele que muda quando o chip muda. */
+  const tipo = tipoEfetivo();
+  if (tipo === "pre") return "Sendo pré-fixado, a lógica é travar a taxa de hoje: se o dado vier fraco e as taxas caírem, você já entrou numa ótima operação e a taxa que travou não vai estar mais lá; se vier forte, a taxa combinada continua valendo até o vencimento.";
+  if (tipo === "pos") return `Sendo pós-fixado, a lógica é outra: ele acompanha a Selic/CDI enquanto o juro estiver alto${c.selic != null ? `, com a Selic em ${fmt(c.selic)}%` : ""}, sem travar taxa fixa — se o Banco Central cortar o juro depois, o rendimento acompanha a queda.`;
+  if (tipo === "inflacao") return `Sendo IPCA+, a lógica é proteger o poder de compra: ele paga a inflação mais uma taxa real combinada na compra${c.ipca != null ? `, com a inflação em ${fmt(c.ipca)}% em 12 meses` : ""} — o ganho acima dos preços fica definido desde o início.`;
+  return "";
 }
 /* Voz do Wallace: pergunta direta, produto digitado, objetivo ticado,
    nada presumido, sem frase fuleira. 3 modelos com estrutura diferente:
@@ -509,86 +522,111 @@ function contaProduto(d) {
    (arquivo do dia); sem ele, vale este texto escrito em 21/12/2026
    para 22/12: IPCA-15 quarta, esperado 0,70% (Focus IPCA cheio),
    dólar -1,61% na semana, Selic 13,75%, inflação 12m 4,82%.
-   {produto} = genérico do objetivo, ou o específico digitado. */
+   {produto} = genérico do objetivo, ou o específico digitado;
+   {argumento_tipo} = argumento do chip pré/pós/IPCA+ (argumentoTipo),
+   por isso a frase-base é neutra de tipo, sem "travar taxa". */
 const FRASES_DIA = {
   captacao: {
     direto: [
-      "Quarta sai a prévia da inflação (IPCA-15) e o mercado espera 0,70% no mês, pelo Focus do IPCA cheio. Se vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraco, a taxa boa some da prateleira.",
-      "Por isso não vale esperar quarta pra decidir: tenho {produto} pra te mostrar hoje e a gente trava a condição antes do dado. Se o número confirmar o esperado, você já entrou; se surpreender pra baixo, entrou melhor ainda.",
+      "Quarta sai a prévia da inflação (IPCA-15) e o mercado espera 0,70% no mês, pelo Focus do IPCA cheio. Se vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraco, a condição boa some da prateleira.",
+      "Por isso não vale esperar quarta pra decidir: tenho {produto} pra te mostrar hoje e a gente decide antes do dado, com a condição de hoje na mesa.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."],
     consultivo: [
-      "Queria te mostrar uma coisa antes de quarta, quando sai a prévia da inflação. O Focus espera 0,70% no mês, no IPCA cheio, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
-      "Se a gente esperar o número, decide junto com todo mundo — e taxa boa de {produto} não fica esperando. Decidindo hoje, você trava a condição atual e o dado de quarta vira só confirmação, não risco. O dólar caiu 1,61% na semana, o que ajuda a inflação na margem, mas não muda esse raciocínio.",
+      "Queria te mostrar uma operação antes de quarta, quando sai a prévia da inflação. O Focus espera 0,70% no mês, no IPCA cheio, e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
+      "Se a gente esperar o número, decide junto com todo mundo — e condição boa de {produto} não fica esperando. Decidindo hoje, você usa a condição atual, sem depender do número de quarta. O dólar caiu 1,61% na semana, mas isso não segura essa condição até lá.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente olhar isso com calma, com os números na mesa."],
   },
   saldo_parado: {
     direto: [
-      "Aplicamos parte ou a totalidade do seu saldo em conta? Quarta sai a prévia da inflação, com o mercado esperando 0,70% no mês, e saldo parado não captura nada disso — a inflação em 12 meses está em 4,82%.",
-      "Esperar o dado não melhora sua posição: se a inflação confirmar, a Selic segue em 13,75% e você perdeu dias de rendimento; se vier menor, a taxa de {produto} que tenho hoje pode cair junto. Melhor dar destino ao saldo agora.",
+      "Aplicamos parte ou a totalidade do seu saldo em conta? Quarta sai a prévia da inflação, com o mercado esperando 0,70% no mês, e saldo parado não rende nada enquanto a inflação em 12 meses está em 4,82%.",
+      "Esperar o dado não melhora sua posição: se a inflação confirmar, a Selic segue em 13,75% e você perdeu dias de rendimento; se vier menor, a condição de {produto} que tenho hoje pode mudar junto. Melhor dar destino ao saldo agora.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário que eu te mostro as opções."],
     consultivo: [
       "Podemos dar um destino melhor pro seu saldo em conta? Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
-      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio. Esperar pra decidir parece cautela, mas aqui custa dos dois lados: inflação forte mantém o juro alto e você ficou fora; inflação fraca derruba a taxa de {produto} que dá pra travar hoje. Aplicar agora resolve os dois cenários.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio. Esperar pra decidir parece cautela, mas aqui custa dos dois lados: inflação forte mantém o juro alto e você ficou fora; inflação fraca pode derrubar a condição de {produto} que existe hoje. Aplicando agora, você não perde nem o rendimento nem a condição de hoje.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente definir quanto aplicar e em qual prazo."],
   },
   realocacao: {
     direto: [
       "Podemos revisar uma parte da sua alocação antes de quarta? Sai a prévia da inflação, esperado 0,70% no mês, e é esse dado que mexe na expectativa de quando a Selic sai dos 13,75%.",
-      "Minha proposta é mover uma parte para {produto}. Esperar quarta parece prudente, mas é o contrário: se o dado vier fraco, o pré longo cai na hora e a taxa que você travaria hoje desaparece. Se vier forte, você já está posicionado.",
+      "Minha proposta é mover uma parte para {produto}. Esperar quarta parece prudente, mas é o contrário: se o dado vier fraco, as taxas podem cair na hora e a condição de hoje desaparecer. Se vier forte, você já fez a troca com a condição atual.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente olhar os números juntos."],
     consultivo: [
-      "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus espera 0,70% no mês no IPCA cheio e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa, e o pré longo se mexe antes da decisão do Banco Central.",
-      "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só trava a taxa se ela sobreviver ao número; decidindo hoje, trava a taxa atual e deixa o dado trabalhar a seu favor nos dois cenários. O dólar em queda na semana, -1,61%, ajuda na margem, mas não é o que decide aqui.",
+      "Queria revisitar sua alocação com um dado concreto: quarta sai a prévia da inflação, o Focus espera 0,70% no mês no IPCA cheio e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
+      "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo hoje, a troca é feita com ela na mesa. O dólar caiu 1,61% na semana, mas não é ele que decide essa troca.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente comparar com o que você tem hoje, posição a posição."],
   },
   dinheiro_novo: {
     direto: [
       "Quando esse recurso novo entrar, já deixamos o destino definido? Quarta sai a prévia da inflação, esperado 0,70% no mês, e é esse dado que pode mexer nas taxas antes mesmo de o dinheiro chegar.",
       "Minha sugestão é {produto}, pra ele já começar rendendo na chegada. Esperar o dado e depois decidir significa dinheiro parado na conta nos primeiros dias — justamente com a Selic em 13,75%, quando cada dia parado custa caro.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente alinhar valor e data."],
     consultivo: [
       "Pra esse recurso novo, vale a gente definir o destino antes de ele entrar. O cenário de hoje é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
-      "Se esperarmos o dado pra só então pensar, o dinheiro chega, fica parado e a gente decide correndo — possivelmente com taxa pior, se a inflação vier menor e o pré cair. Deixando {produto} escolhido agora, o recurso entra já trabalhando e a decisão fica tomada com calma, não na pressa.",
+      "Se esperarmos o dado pra só então pensar, o dinheiro chega, fica parado e a gente decide correndo — possivelmente com condição pior, se a inflação vier menor e as taxas caírem. Deixando {produto} escolhido agora, o recurso entra já rendendo, sem dia parado na conta.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente alinhar valor, data e prazo."],
   },
   liquidez_vencendo: {
     direto: [
       "Com esse vencimento chegando fora, você topa trazer o recurso pra cá? Tenho {produto} pra reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.",
-      "E tem o timing: quarta sai a prévia da inflação, esperado 0,70% no mês. Esperar o dado pra reaplicar deixa o dinheiro parado e ainda corre o risco de a taxa cair se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
+      "E tem o timing: quarta sai a prévia da inflação, esperado 0,70% no mês. Esperar o dado pra reaplicar deixa o dinheiro parado e ainda corre o risco de a condição mudar se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente combinar a transferência."],
     consultivo: [
       "Queria te propor o destino desse vencimento antes de ele cair na conta. Hoje a Selic está em 13,75%, a inflação em 12 meses em 4,82% e, quarta, sai a prévia da inflação com o Focus esperando 0,70% no mês no IPCA cheio.",
-      "Se a gente esperar o vencimento e o dado pra decidir, o recurso fica parado justamente no juro mais alto — e, se a inflação surpreender pra baixo, a taxa de {produto} que consigo hoje pode não estar mais lá. Trazendo pra cá com a reaplicação já combinada, você não perde um dia de rendimento nem a condição atual.",
+      "Se a gente esperar o vencimento e o dado pra decidir, o recurso fica parado justamente no juro mais alto — e, se a inflação surpreender pra baixo, a condição de {produto} que consigo hoje pode não estar mais lá. Trazendo pra cá com a reaplicação já combinada, você não perde um dia de rendimento nem a condição atual.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente combinar valor e data da transferência."],
   },
   retencao: {
     direto: [
       "Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? Tenho {produto} e te passo taxa, prazo, risco e rendimento líquido pra comparar item a item.",
-      "Quarta sai a prévia da inflação, esperado 0,70% no mês, mas esperar o dado não muda essa comparação — só pode mudar a taxa, e pra pior, se a inflação vier menor. Com a Selic em 13,75%, a conta de hoje é a que vale comparar.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês, mas esperar o dado não muda essa comparação — só pode mudar a condição, e pra pior, se a inflação vier menor. Com a Selic em 13,75%, vale comparar com a condição que existe hoje, não com a que sobrar depois do dado.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário que eu te mando os números."],
     consultivo: [
       "Se a decisão for pelos números, queria que você visse a conta completa antes de movimentar. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses, dólar caindo 1,61% na semana e, quarta, a prévia da inflação com o mercado esperando 0,70% no mês pelo Focus do IPCA cheio.",
-      "Esperar quarta não melhora a comparação: o dado mexe com a expectativa de juro pra todo mundo ao mesmo tempo, e a condição de {produto} que tenho hoje pode cair junto com o pré. Comparando agora, você decide com a taxa real na mesa, não com uma promessa pós-dado.",
+      "Esperar quarta não melhora a comparação: o dado mexe com a expectativa de juro pra todo mundo ao mesmo tempo, e a condição de {produto} que tenho hoje pode mudar junto com as taxas. Comparando agora, você decide com a condição real na mesa, não com uma promessa pós-dado.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente passar item a item."],
   },
   previdencia: {
     direto: [
       "Podemos falar do seu aporte em previdência ainda este ano? Quero te mostrar {produto} e como ele se combina com o benefício fiscal e a sucessão.",
       "Aqui esperar tem custo concreto: o aporte feito até o fim do ano é o que deduz no Imposto de Renda, até 12% da renda tributável no PGBL, pra quem declara no modelo completo. Quarta sai a prévia da inflação e o dado pode mexer nas taxas, mas não muda esse prazo — dezembro é o limite.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente desenhar isso."],
     consultivo: [
-      "Queria revisitar sua previdência com o calendário a favor: aporte até o fim do ano, no PGBL, deduz até 12% da renda tributável de quem declara no modelo completo, e ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o dinheiro de longo prazo também rende bem enquanto espera.",
-      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio, e faz sentido olhar o dado — mas ele não é motivo pra adiar o aporte: o benefício fiscal é do ano-calendário e não volta em janeiro. A gente escolhe {produto} agora, garante a dedução deste ano e ajusta a carteira depois, com calma.",
+      "Queria revisitar sua previdência com o calendário a favor: aporte até o fim do ano, no PGBL, deduz até 12% da renda tributável de quem declara no modelo completo, e ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o aporte também entra num juro alto, não num dinheiro parado.",
+      "Quarta sai a prévia da inflação, esperado 0,70% no mês pelo Focus do IPCA cheio, e faz sentido olhar o dado — mas ele não é motivo pra adiar o aporte: o benefício fiscal é do ano-calendário e não volta em janeiro. A gente escolhe {produto} agora, garante a dedução deste ano e a gente ajusta a carteira depois do dado.",
+      "{argumento_tipo}",
       "Me sinaliza o melhor horário pra gente montar os dois cenários com os seus números."],
   },
 };
 function montarMensagem(d) {
   const nomeBruto = montador.nome.trim();
   const nome = nomeBruto ? nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1) : "[nome]";
-  const prod = produtoTexto(cenario(d));
+  const c = cenario(d);
+  const prod = produtoTexto(c);
   const frases = d.montador_dia?.frases || FRASES_DIA;
   const texto = frases[montador.objetivo]?.[montador.tom] || FRASES_DIA[montador.objetivo][montador.tom];
-  const paragrafos = texto.map((t) => t.replaceAll("{produto}", prod));
+  const argumento = argumentoTipo(c);
+  const paragrafos = texto
+    .map((t) => t.replaceAll("{produto}", prod)
+                  .replaceAll("{argumento_tipo}", argumento))
+    .filter((t) => t.trim());
+  /* Frase do dia antiga, sem o marcador, não engole o chip: o
+     argumento do tipo entra antes do fechamento mesmo assim. */
+  if (argumento && !texto.some((t) => t.includes("{argumento_tipo}")))
+    paragrafos.splice(paragrafos.length - 1, 0, argumento);
   /* Conta só quando o produto digitado traz taxa e prazo com certeza;
      genérico nunca ganha número inventado. */
   const conta = montador.produto.trim() && montador.objetivo !== "previdencia" ? contaProduto(d) : null;
@@ -619,7 +657,7 @@ function montadorHTML(d) {
       <div class="chips">${chips(TONS, montador.tom, "tom")}</div></div>
     <div class="msg" id="m-msg">${esc(montarMensagem(d))}</div>
     <button type="button" class="btn" id="m-copiar">Copiar mensagem</button>
-    <p class="nota">A mensagem usa só o objetivo que você ticou e o produto que você digitou — confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala do tipo de título em geral, sem inventar taxa; o específico só entra se você digitar. A frase do dia é escrita toda manhã com o fato do dia.</p>
+    <p class="nota">A mensagem usa o objetivo e o tipo que você ticou e o produto que você digitou — o tipo muda o argumento: pré trava a taxa, pós acompanha a Selic/CDI, IPCA+ protege da inflação. Confira taxa, prazo e risco antes de enviar. Sem produto digitado, ela fala do tipo de título em geral, sem inventar taxa; o específico só entra se você digitar. A frase do dia é escrita toda manhã com o fato do dia.</p>
   </div>`;
 }
 function ligarMontador(d) {

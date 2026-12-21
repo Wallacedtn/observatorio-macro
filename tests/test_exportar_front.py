@@ -785,3 +785,14 @@ def test_montador_frase_do_dia_dois_tons():
             junto = " ".join(paragrafos)
             assert "{produto}" in junto
             assert "Me sinaliza o melhor horário" in junto
+            # Chip de tipo muda o argumento mesmo com produto digitado
+            # (defeito 21/12 17:53): marcador em todo texto e frase-base
+            # neutra, sem lógica de pré vazando pro pós/IPCA+.
+            assert "{argumento_tipo}" in junto
+            assert "trava a taxa" not in junto
+            assert "pré longo cai" not in junto
+    assert "function argumentoTipo(c)" in app
+    assert "if (montador.tipo) return montador.tipo;" in app
+    assert "travar a taxa de hoje" in app        # pré
+    assert "acompanha a Selic/CDI" in app        # pós, sem travar
+    assert "proteger o poder de compra" in app   # IPCA+
