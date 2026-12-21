@@ -821,8 +821,8 @@ function mundoHTML(d) {
       ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}${semTxt ? ` · semana ${esc(semTxt)}` : ""}</div>` : "";
     return `<div class="mundo-row">
       <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, semTxt ? (String(semTxt).trim().startsWith("-") ? "#f87171" : "#4ade80") : null)}</div>
-      <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${r.ativo !== "VIX" ? pill(semTxt, "semana") : ""}</div></div>`;
+      <div class="mundo-spark">${sparkHTML(spark, false, semTxt ? (String(semTxt).trim().startsWith("-") ? "#f87171" : "#4ade80") : null) || `<span class="mundo-sem">sem histórico na base</span>`}</div>
+      <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${r.ativo !== "VIX" ? (pill(semTxt, "semana") || `<span class="var-pill neutro"><small>semana</small> —</span>`) : ""}</div></div>`;
   }).join("");
   return `<div class="card"><h2>Lá fora · dia e semana${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
     ${linhas}

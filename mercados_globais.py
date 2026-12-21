@@ -256,48 +256,60 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
     _ensure_parent(MERCADOS_GLOBAIS_CSV)
     ausentes: list[str] = []
 
-    def pick(nome: str, symbols: list[str]) -> Optional[_Quote]:
-        for s in symbols:
-            q = _yahoo_quote(s)
-            if q is not None:
-                return q
-        ausentes.append(nome)
-        return None
+    # Todos os ativos buscam HISTÓRICO (2 anos), não só o snapshot do dia:
+    # semana e sparkline do Lá fora derivam da série; snapshot-only deixava
+    # Ásia/Europa/futuros/FX sem semana nem gráfico até acumular coletas.
+    # (chave, tickers em ordem, coluna de nível)
+    snapshot_specs = [
+        ("nikkei", ["^N225"], "nikkei_nivel"),
+        ("kospi", ["^KS11"], "kospi_nivel"),
+        ("hang_seng", ["^HSI"], "hang_seng_nivel"),
+        ("taiex", ["^TWII"], "taiex_nivel"),
+        ("xangai", ["000001.SS"], "xangai_nivel"),  # SSE Composite
+        # Shenzhen: colunas removidas por política "sem proxy" (ver drop_cols).
+        ("asx", ["^AORD"], "asx_nivel"),  # All Ordinaries
+        # Mesmo instrumento de antes (ETF que replica o STOXX Europe 600)
+        # para não quebrar a série de nível (~63, não ~640 do índice ^STOXX).
+        ("stoxx600", ["EXSA.DE", "SXRT.DE"], "stoxx600_nivel"),
+        ("dax", ["^GDAXI"], "dax_nivel"),
+        ("ftse100", ["^FTSE"], "ftse100_nivel"),
+        ("cac40", ["^FCHI"], "cac40_nivel"),
+        ("ftse_mib", ["FTSEMIB.MI"], "ftse_mib_nivel"),
+        ("dow_fut", ["YM=F"], "dow_fut_nivel"),
+        ("sp_fut", ["ES=F"], "sp_fut_nivel"),
+        ("nasdaq_fut", ["NQ=F"], "nasdaq_fut_nivel"),
+        ("eurusd", ["EURUSD=X"], "eurusd"),
+        ("gbpusd", ["GBPUSD=X"], "gbpusd"),
+        ("usdjpy", ["JPY=X"], "usdjpy"),
+        ("usdcny", ["CNY=X"], "usdcny"),
+    ]
+    snapshot_histories: dict[str, pd.DataFrame] = {}
+    quotes: dict[str, Optional[_Quote]] = {}
+    for chave, tickers, _col in snapshot_specs:
+        history = pd.DataFrame(columns=["data", "valor"])
+        for ticker in tickers:
+            history = _yahoo_history(ticker, range_="2y")
+            if not history.empty:
+                break
+        snapshot_histories[chave] = history
+        ref, last, prev = _last_two_from_history(history)
+        quotes[chave] = (
+            _Quote(ref_date=ref, close=last, prev_close=prev)
+            if ref is not None and last is not None else None
+        )
+        if quotes[chave] is None:
+            ausentes.append(chave)
 
-    # -----------------
-    # Índices / futuros / FX (Yahoo)
-    # -----------------
-    # Ásia
-    nikkei = pick("nikkei", ["^N225"])
-    kospi = pick("kospi", ["^KS11"])
-    hang_seng = pick("hang_seng", ["^HSI"])
-    taiex = pick("taiex", ["^TWII"])
-    xangai = pick("xangai", ["000001.SS"])  # SSE Composite (mesmo índice do antigo ^shc)
-    # Shenzhen: colunas removidas por política "sem proxy" (ver drop_cols).
-    # Existe ticker Yahoo (399001.SZ); reativar é decisão do dono do painel.
-    shenzhen = None
-    asx = pick("asx", ["^AORD"])  # All Ordinaries
-
-    # Europa
-    # Mantém o mesmo instrumento de antes (ETF que replica o STOXX Europe 600)
-    # para não quebrar a série de nível. O índice em si é ^STOXX no Yahoo;
-    # trocar ETF->índice muda o nível (~63 -> ~640) e é decisão do dono.
-    stoxx = pick("stoxx600", ["EXSA.DE", "SXRT.DE"])
-    dax = pick("dax", ["^GDAXI"])
-    ftse100 = pick("ftse100", ["^FTSE"])
-    cac40 = pick("cac40", ["^FCHI"])
-    ftse_mib = pick("ftse_mib", ["FTSEMIB.MI"])
-
-    # Futuros EUA (contrato próximo)
-    dow_fut = pick("dow_fut", ["YM=F"])
-    sp_fut = pick("sp_fut", ["ES=F"])
-    nasdaq_fut = pick("nasdaq_fut", ["NQ=F"])
-
-    # FX
-    eurusd = pick("eurusd", ["EURUSD=X"])
-    gbpusd = pick("gbpusd", ["GBPUSD=X"])
-    usdjpy = pick("usdjpy", ["JPY=X"])
-    usdcny = pick("usdcny", ["CNY=X"])
+    nikkei = quotes["nikkei"]; kospi = quotes["kospi"]
+    hang_seng = quotes["hang_seng"]; taiex = quotes["taiex"]
+    xangai = quotes["xangai"]; asx = quotes["asx"]
+    stoxx = quotes["stoxx600"]; dax = quotes["dax"]
+    ftse100 = quotes["ftse100"]; cac40 = quotes["cac40"]
+    ftse_mib = quotes["ftse_mib"]
+    dow_fut = quotes["dow_fut"]; sp_fut = quotes["sp_fut"]
+    nasdaq_fut = quotes["nasdaq_fut"]
+    eurusd = quotes["eurusd"]; gbpusd = quotes["gbpusd"]
+    usdjpy = quotes["usdjpy"]; usdcny = quotes["usdcny"]
 
     # -----------------
     # Séries com histórico sobreposto (janela de ~2 anos a cada execução)
@@ -429,12 +441,16 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "stoxx600_nivel": getattr(stoxx, "close", None),
         "stoxx600_var_pct": getattr(stoxx, "var_pct", None),
         "stoxx600_data_ref": getattr(stoxx, "ref_date", None),
+        "dax_nivel": getattr(dax, "close", None),
         "dax_var_pct": getattr(dax, "var_pct", None),
         "dax_data_ref": getattr(dax, "ref_date", None),
+        "ftse100_nivel": getattr(ftse100, "close", None),
         "ftse100_var_pct": getattr(ftse100, "var_pct", None),
         "ftse100_data_ref": getattr(ftse100, "ref_date", None),
+        "cac40_nivel": getattr(cac40, "close", None),
         "cac40_var_pct": getattr(cac40, "var_pct", None),
         "cac40_data_ref": getattr(cac40, "ref_date", None),
+        "ftse_mib_nivel": getattr(ftse_mib, "close", None),
         "ftse_mib_var_pct": getattr(ftse_mib, "var_pct", None),
         "ftse_mib_data_ref": getattr(ftse_mib, "ref_date", None),
         # Futuros EUA
@@ -462,9 +478,17 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         "minerio_ferro_data_ref": iron_dt,
         # FX
         "eurusd": getattr(eurusd, "close", None),
+        "eurusd_var_pct": getattr(eurusd, "var_pct", None),
+        "eurusd_data_ref": getattr(eurusd, "ref_date", None),
         "gbpusd": getattr(gbpusd, "close", None),
+        "gbpusd_var_pct": getattr(gbpusd, "var_pct", None),
+        "gbpusd_data_ref": getattr(gbpusd, "ref_date", None),
         "usdjpy": getattr(usdjpy, "close", None),
+        "usdjpy_var_pct": getattr(usdjpy, "var_pct", None),
+        "usdjpy_data_ref": getattr(usdjpy, "ref_date", None),
         "usdcny": getattr(usdcny, "close", None),
+        "usdcny_var_pct": getattr(usdcny, "var_pct", None),
+        "usdcny_data_ref": getattr(usdcny, "ref_date", None),
         "usd_index_nivel": usd_last,
         "usd_index_var_pct": pct(usd_last, usd_prev),
         "usd_index_data_ref": usd_dt,
@@ -523,6 +547,11 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         ("ust_10y", "ust_10y", "ust_10y_var_pp", "diff", "ust_10y_data_ref"),
         ("ust_30y", "ust_30y", "ust_30y_var_pp", "diff", "ust_30y_data_ref"),
     ]
+    historico_specs = historico_specs + [
+        (chave, nivel_col, f"{chave}_var_pct", "pct", f"{chave}_data_ref")
+        for chave, _tickers, nivel_col in snapshot_specs
+    ]
+    histories.update(snapshot_histories)
     partes_hist: list[pd.DataFrame] = []
     for chave, value_col, change_col, change_kind, ref_col in historico_specs:
         history = histories.get(chave, pd.DataFrame())

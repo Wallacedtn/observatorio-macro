@@ -21,7 +21,8 @@ def test_overnight_usa_colunas_subutilizadas_com_data_ref():
     nikkei = next(r for r in rows if r["label"] == "Nikkei 225")
     assert nikkei["ref"] == "18/12/2026" and nikkei["age_days"] == 2
     dax = next(r for r in rows if r["label"] == "DAX")
-    assert dax["value"] == "— só variação"  # nível não coletado: declarado
+    # base antiga: só variação declarada; base nova: nível do histórico Yahoo
+    assert dax["value"] == "— só variação" or dax["spark"]
 
 
 def test_overnight_reading_declara_snapshot_e_ref():
@@ -288,3 +289,18 @@ def test_conta_produto_casos_conferidos():
     assert "achados.length !== 1" in js  # ambíguo -> sem número
     assert "se o CDI ficar em" in js and "se a inflação ficar em" in js
     assert "isentos de IR" in js
+
+
+def test_overnight_semana_e_spark_com_historico_asia_europa(monkeypatch):
+    """Regressão 21/12: Nikkei/Stoxx sem semana/gráfico (snapshot-only)."""
+    datas = pd.bdate_range("2026-11-16", periods=24)
+    frame = pd.DataFrame({"data": datas})
+    for col, base in [("nikkei", 60000.0), ("stoxx600", 63.0), ("dax", 25000.0)]:
+        frame[f"{col}_nivel"] = [base * (1 + 0.001 * i) for i in range(24)]
+        frame[f"{col}_var_pct"] = 0.1
+        frame[f"{col}_data_ref"] = datas
+    monkeypatch.setattr(term, "_world_frame", lambda root: frame)
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    for label in ("Nikkei 225", "Stoxx 600 (ETF)", "DAX"):
+        assert "na semana" in rows[label]["week_text"], label
+        assert len(rows[label]["spark"]) == 24, label

@@ -264,10 +264,10 @@ _WORLD_SPECS = [
     ("Ásia (fechamento)", "Taiex", "taiex_nivel", 0, "", "", False, False),
     ("Ásia (fechamento)", "ASX All Ord.", "asx_nivel", 0, "", "", False, False),
     ("Europa", "Stoxx 600 (ETF)", "stoxx600_nivel", 1, "", "", False, False),
-    ("Europa", "DAX", "dax_var_pct", None, "", "", False, False),
-    ("Europa", "FTSE 100", "ftse100_var_pct", None, "", "", False, False),
-    ("Europa", "CAC 40", "cac40_var_pct", None, "", "", False, False),
-    ("Europa", "FTSE MIB", "ftse_mib_var_pct", None, "", "", False, False),
+    ("Europa", "DAX", "dax_nivel", 0, "", "", False, False),
+    ("Europa", "FTSE 100", "ftse100_nivel", 0, "", "", False, False),
+    ("Europa", "CAC 40", "cac40_nivel", 0, "", "", False, False),
+    ("Europa", "FTSE MIB", "ftse_mib_nivel", 0, "", "", False, False),
     ("Futuros EUA", "S&P 500 futuro", "sp_fut_nivel", 0, "", "", False, False),
     ("Futuros EUA", "Nasdaq futuro", "nasdaq_fut_nivel", 0, "", "", False, False),
     ("Futuros EUA", "Dow futuro", "dow_fut_nivel", 0, "", "", False, False),
@@ -326,6 +326,12 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
     rows = []
     for group, label, column, decimals, prefix, suffix, up_is_bad, var_pp in _WORLD_SPECS:
         value, variation, ref = _world_cell(frame, column)
+        if value is None and variation is None and column.endswith("_nivel"):
+            # Base anterior ao histórico europeu: só a variação do dia existe.
+            value, variation, ref = _world_cell(
+                frame, column[: -len("_nivel")] + "_var_pct")
+            if variation is not None:
+                column = column[: -len("_nivel")] + "_var_pct"
         if value is None and variation is None:
             continue
         ref_ts = pd.to_datetime(ref, errors="coerce")
