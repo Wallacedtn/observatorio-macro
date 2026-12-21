@@ -522,11 +522,17 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                            r"bilhões|bilhão|milhões|milhão)?|"
                            r"[\d.,]+\s*%|[\d.,]+\s*(?:pontos|p\.p\.)",
                            titulo or "", _re.I)
-            porque += (" Número projetado no título: " + m.group(0).strip()
-                       + " (fonte: título da notícia; sem consenso "
-                       "coletado na base)." if m else
-                       " Projeção publicada sem número de consenso — "
-                       "azul só marca o lado projetado no título.")
+            if m:
+                porque += (" Número projetado no título: "
+                           + m.group(0).strip()
+                           + " (fonte: título da notícia; sem consenso "
+                           "coletado na base).")
+            else:
+                # Azul exige número + cenário base + fonte: sem número
+                # no título, projeção fica ▲▼ neutra, sem lado esperado.
+                espera = None
+                porque += (" Projeção publicada sem número: sem lado "
+                           "esperado marcado.")
         selos.append({"classe": classe, "estado": "projecao",
                       "direcao": None, "espera": espera, "porque": porque})
 
@@ -848,6 +854,9 @@ _CONCEITOS = [
 
 def _CONCEITO_AGENDA(evento: str) -> str:
     texto = _sem_acento(evento)
+    if "eurostat" in texto:
+        return ("Dado da zona do euro (Eurostat). É dado de fora: o canal "
+                "para o Brasil é dólar, fluxo e juro global.")
     for chave, conceito in _CONCEITOS:
         if chave in texto:
             return conceito
@@ -1437,7 +1446,8 @@ class Exportador:
                         anterior_curto = term.fmt_br(
                             float(ultimo["valor"]), 2, "%")
                 break
-        if "pnad" in texto or "desemprego" in texto:
+        if ("pnad" in texto or "desemprego" in texto) and \
+                "eurostat" not in texto:
             pnad = term.read_csv(
                 self.raiz, "data/mercado_trabalho/pnad_desemprego.csv")
             if not pnad.empty and "valor" in pnad.columns:
@@ -2599,8 +2609,13 @@ class Exportador:
                     "Confiança FGV (6 índices)", AUSENTE,
                     "sem leitura na base aprovada", AUSENTE, "FGV IBRE"))
             for _, row in fgv.iterrows():
+                # nome no CSV pode vir com mojibake no início
+                # ("��� Confiança Empresarial"): limpa até a 1ª letra.
+                nome_fgv = _re.sub(r"^[^A-Za-zÀ-ÿ]+", "",
+                                   str(row.get("nome") or
+                                       row.get("sigla") or ""))
                 linhas.append(self._linha(
-                    f"Confiança FGV — {row.get('nome') or row.get('sigla')}",
+                    f"Confiança FGV — {nome_fgv}",
                     term.fmt_br(_num(row.get("pontos")), 1, " pts"),
                     term.fmt_br(_num(row.get("delta_pts")), 1, " pts",
                                 signed=True) + " vs mês anterior",

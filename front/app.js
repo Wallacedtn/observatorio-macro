@@ -380,13 +380,13 @@ function montarMensagem(d) {
   const prod = p || "opções de CDB de terceiros e papel isento que estão pagando bem hoje";
   const comparacao = conta
     ? `A cada R$ 100 mil, ${prod} rende ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"} no vencimento${conta.premissa ? `, ${conta.premissa}` : ""} — equivale a ${fmt(conta.liqAno)}% ao ano já líquido.`
-    : `Posso te mandar taxa, prazo, risco e o rendimento líquido de IR de ${prod}, lado a lado com a alternativa.`;
+    : `Te mando taxa, prazo, risco e o rendimento líquido de IR de ${prod}, lado a lado com a alternativa.`;
   const contexto = {
     captacao: curva5 ? `O pré de 5 anos está pagando ${fmt(curva5.prefixada)}% hoje. É contra essa curva que qualquer proposta de fora tem que ser comparada — e ${prod} é o que tenho pra te mostrar nessa comparação.` : null,
-    saldo_parado: c.ipca != null ? `A inflação em 12 meses está em ${fmt(c.ipca)}%${c.ipca > 4.5 ? ", acima do teto da meta, de 4,50%" : ""}. Saldo em conta não captura nada disso; ${prod} trava a taxa de hoje.` : null,
+    saldo_parado: c.ipca != null ? `A inflação em 12 meses está em ${fmt(c.ipca)}%${c.ipca > 4.5 ? ", acima do teto da meta, de 4,50%" : ""}. Saldo em conta não captura nada disso; ${prod} ${montador.tipo === "pos" || /cdi/i.test(prod) ? "acompanha o CDI em vez de ficar parado" : "trava a taxa de hoje"}.` : null,
     realocacao: focusSelic ? `O Focus projeta a Selic em ${focusSelic.mediana}% no fim de ${focusSelic.ano}${c.selic != null ? `, abaixo dos ${fmt(c.selic)}% de hoje` : ""}. Quem fica só no pós-fixado acompanha a queda; travar taxa agora não acompanha.` : null,
     dinheiro_novo: c.dolarSemana != null && Math.abs(c.dolarSemana) >= 0.5 ? `O dólar ${c.dolarSemana < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(c.dolarSemana))}% nesta semana. Definir o destino antes de o recurso chegar evita ele ficar parado na conta.` : null,
-    liquidez_vencendo: focusSelic ? `A Selic está em ${c.selic != null ? fmt(c.selic) + "%" : "dois dígitos"}, mas o Focus já projeta ${focusSelic.mediana}% para o fim de ${focusSelic.ano}. Reaplicar o vencimento travando a taxa de hoje tira você dessa trajetória.` : null,
+    liquidez_vencendo: focusSelic ? `A Selic está em ${c.selic != null ? fmt(c.selic) + "%" : "dois dígitos"}, mas o Focus já projeta ${focusSelic.mediana}% para o fim de ${focusSelic.ano}. ${montador.tipo === "pos" || /cdi/i.test(prod) ? "Reaplicar no pós acompanha essa trajetória; travar taxa em pré ou IPCA+ é o que tira você dela." : "Reaplicar o vencimento travando a taxa de hoje tira você dessa trajetória."}` : null,
     retencao: curva5 ? `Hoje o IPCA+ de 5 anos paga inflação + ${fmt(curva5.ipca_mais)}% e o pré de 5 anos, ${fmt(curva5.prefixada)}%. É com esses números que qualquer proposta de fora precisa ser comparada — ${prod} entra nessa conta.` : null,
     previdencia: focusSelic ? `O Focus projeta a Selic em ${focusSelic.mediana}% no fim de ${focusSelic.ano}${c.selic != null ? `, abaixo dos ${fmt(c.selic)}% atuais` : ""}. Para dinheiro de longo prazo, benefício fiscal e taxa travada pesam mais que o rendimento do mês.` : null,
   };
@@ -429,7 +429,9 @@ function montarMensagem(d) {
       [ctx, `Podemos revisar ${prod} com isso em mente? ` + horario],
     ],
   };
-  return [`Bom dia, ${nome}.`, ...T[montador.objetivo][modelo]].join("\n\n");
+  const h = new Date().getHours();
+  const saudacao = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+  return [`${saudacao}, ${nome}.`, ...T[montador.objetivo][modelo]].join("\n\n");
 }
 function montadorHTML(d) {
   const chips = (lista, atual, campo) => lista.map(([v, rot]) =>
@@ -529,9 +531,8 @@ function selosNoticia(n, d) {
     if (x) return; /* fato já selado manda */
     if (espera && !(numeroTitulo() && porque.includes(numeroTitulo()))) {
       const num = numeroTitulo();
-      porque += num
-        ? " Número projetado no título: " + num + " (fonte: " + (n.fonte || "notícia") + "; sem consenso coletado na base)."
-        : " Projeção publicada sem número de consenso — azul só marca o lado projetado no título.";
+      if (num) porque += " Número projetado no título: " + num + " (fonte: " + (n.fonte || "notícia") + "; sem consenso coletado na base).";
+      else { espera = null; porque += " Projeção publicada sem número: sem lado esperado marcado."; }
     }
     selos.push({classe, estado: "projecao", direcao: null, espera: espera || null, porque});
   };
@@ -829,12 +830,13 @@ function mundoHTML(d) {
     const spark = (r.spark && r.spark.length >= 4) ? r.spark : (tile ? tile.spark : []);
     const vixNota = r.ativo === "VIX"
       ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 25 ? "20–25: atenção" : "acima de 25: medo alto"}</div>` : "";
+    const refLinha = r.referencia ? String(r.referencia).slice(0, 5) : "";
     return `<div class="mundo-row">
-      <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}</span>` : ""}${vixNota}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false, ehValor ? "valor" : null) || `<span class="mundo-sem">sem histórico na base</span>`}</div>
+      <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}${refLinha ? ` · ${esc(refLinha)}` : ""}</span>` : refLinha ? `<span class="mundo-valor">${esc(refLinha)}</span>` : ""}${vixNota}</div>
+      <div class="mundo-spark">${sparkHTML(spark, false, ehValor ? "valor" : null)}</div>
       <div class="mundo-vars">${pill(r.variacao_pct, "dia", ehValor)}${pill(semTxt, "semana", ehValor) || `<span class="var-pill neutro"><small>semana</small> —</span>`}</div></div>`;
   }).join("");
-  return `<div class="card"><h2>Lá fora · dia e semana${ref ? ` · fechamento de ${esc(ref)}` : ""}</h2>
+  return `<div class="card"><h2>Lá fora · dia e semana</h2>
     ${linhas}
     <p class="nota">Foto do último fechamento, não é tempo real. Verde e vermelho só onde é ganho ou perda de valor (bolsa, ouro, petróleo): verde ganhou, vermelho perdeu, no dia e na semana. Juro e VIX em cinza com seta: juro subindo não é bom nem ruim pra todo mundo — quem já tem pré perde, quem compra agora trava taxa maior. Gráfico: últimos 24 pregões — a cor dele é a variação nesse período, que pode diferir da semana.</p></div>`;
 }
@@ -1124,7 +1126,7 @@ function telaBrasil(d) {
           .replace(/\s*·\s*percentil \d+ em 12 meses \([^)]*\)/g, "")
           .replace(/\s*·\s*\d+ pregões/g, "");
         return `<tr><td>${nomeLinha(l)}</td><td><b>${esc(glossar(String(l.valor || "")).replace(/^difusão /i, ""))}</b></td>
-          <td class="sem">${esc(delta || "sem variação na base")}</td>
+          <td class="sem">${esc(delta)}</td>
           <td class="sem">${esc(l.referencia || "")}${l.fonte ? ` · ${esc(l.fonte)}` : ""}</td></tr>`;
       }).join("") + `</table></div>`).join("");
 }

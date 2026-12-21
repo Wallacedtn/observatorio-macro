@@ -420,7 +420,7 @@ def overnight_reading(rows: list[dict]) -> str | None:
         parts.append(f"VIX {term.fmt_br(vix, 2, '%', signed=True)}")
     if ust is not None:
         parts.append(f"UST 10a {term.fmt_br(ust, 2, ' p.p.', signed=True)}")
-    return " · ".join(parts) + " (snapshot da coleta, não tempo real)."
+    return " · ".join(parts) + " (foto da coleta, não tempo real)."
 
 
 # ------------------------------------------------- fechamento anterior BR
