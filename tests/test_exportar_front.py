@@ -975,3 +975,162 @@ def test_rodada_2037_focus9_manchete_hoje_primario_url():
     assert _content_relevance(
         "Santos tem dívida e déficit recorde", "",
         "https://x.com/esportes/futebol/santos") == 0.0
+
+
+def test_exportador_nao_publica_agenda_parcial_sem_essencial_br(tmp_path):
+    """Auditoria gravada diz ok, mas o CSV é parcial (sem IPCA/Copom):
+    agenda vira ausência declarada, não publica só estrangeiro/BR menor."""
+    import pandas as pd
+
+    agenda_dir = tmp_path / "data" / "agenda"
+    agenda_dir.mkdir(parents=True)
+    pd.DataFrame({
+        "data": ["2026-12-23", "2026-12-24", "2026-12-28"],
+        "evento": ["Brasil: varejo PMC (IBGE)",
+                   "Brasil: Focus (expectativas)", "EUA: CPI"],
+        "fonte": ["IBGE", "BCB", "BLS"],
+        "regiao": ["BR", "BR", "US"],
+    }).to_csv(agenda_dir / "agenda_releases.csv", index=False)
+
+    class _Term:
+        SRC_AGENDA = "Agenda macro"
+
+        @staticmethod
+        def read_csv(raiz, relativa):
+            return pd.read_csv(raiz / relativa, dtype=str).fillna("")
+
+    exp = exportar_front.Exportador.__new__(exportar_front.Exportador)
+    exp.raiz = tmp_path
+    exp.agora = datetime(2026, 12, 21, 12, 0)
+    exp.m = {"term": _Term}
+    exp.pd = pd
+    exp.ausencias = []
+    exp.approved = {"Agenda macro"}
+
+    agenda, rotulo = exp.agenda({})
+    assert agenda == [] and rotulo is None
+    assert any(a["secao"] == "agenda" and "parcial" in a["motivo"]
+               and "IPCA" in a["motivo"] for a in exp.ausencias)
+    # Régua completa não bloqueia: IPCA + Copom futuros passam no helper.
+    completa = pd.DataFrame({
+        "data": ["2027-01-12", "2027-01-27"],
+        "evento": ["Brasil: IPCA (IBGE)", "Brasil: Copom (reunião)"],
+        "fonte": ["IBGE", "BCB"],
+    })
+    assert exportar_front._faltam_essenciais_br(
+        completa, datetime(2026, 12, 21), pd) == []
+
+
+# ---------------- frescor sem base auditada / tolerância de vértice
+def _exportador_em(agora):
+    exp = exportar_front.Exportador(ROOT, agora)
+    exp.approved = set()
+    return exp
+
+
+def _frame_mensal(ultimo_mes: str):
+    import pandas as pd
+    datas = pd.date_range(end=ultimo_mes, periods=14, freq="MS")
+    return pd.DataFrame({"data": datas, "valor": [1.0] * 14})
+
+
+def test_tile_sem_base_auditada_defasado_sai():
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    tile = exp._tile("g", "IPCA-15 do mês", None, "significado",
+                     frame=_frame_mensal("2026-06-01"))
+    assert tile["valor"] == "—"
+    assert tile["frescor"] == "defasado"
+    assert "defasada" in tile["leitura"] or "cadência" in tile["leitura"]
+
+
+def test_tile_sem_base_auditada_atraso_declarado():
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    # Referência de 09/2026 em 12/2026: atenção na cadência mensal.
+    tile = exp._tile("g", "Dívida bruta", None, "significado",
+                     frame=_frame_mensal("2026-09-01"),
+                     leitura="Leitura do nível.")
+    assert tile["valor"] != "—"
+    assert tile["frescor"] == "atencao"
+    assert "aguardando divulgação mais recente" in tile["leitura"]
+
+
+def test_tile_sem_base_auditada_fresco_exibe():
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    tile = exp._tile("g", "Balança comercial mês", None, "significado",
+                     frame=_frame_mensal("2026-11-01"))
+    assert tile["valor"] != "—"
+    assert tile["frescor"] == "atualizado"
+
+
+def test_serie_curva_respeita_tolerancia_de_prazo(monkeypatch):
+    import pandas as pd
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    term = exp.m["term"]
+    exp.approved = {term.SRC_CURVAS}
+    frame = pd.DataFrame({
+        # 18/12 tem 2.394 DU (9,5a, dentro da tolerância do ~10a);
+        # 17/12 só vai até 1.260 DU (5a): não vira "10a".
+        "data_curva": pd.to_datetime(
+            ["2026-12-17", "2026-12-18", "2026-12-18"]),
+        "PRAZO_DU": [1260, 1260, 2394],
+        "TAXA_PREF": [13.9, 14.0, 14.15],
+        "TAXA_IPCA": [7.4, 7.4, 7.35],
+    })
+    monkeypatch.setattr(term, "_curve_frame", lambda raiz: frame)
+    serie10 = exp._serie_curva(10, "TAXA_PREF")
+    assert list(serie10["valor"]) == [14.15]
+    assert list(serie10["data"].dt.strftime("%Y-%m-%d")) == ["2026-12-18"]
+
+
+def test_serie_mundo_sem_coluna_data_ref_fica_fora(monkeypatch):
+    import pandas as pd
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    term = exp.m["term"]
+    exp.approved = {term.SRC_MUNDO}
+    # Sem ust_10y_data_ref, datar pela coluna data (coleta) inventaria
+    # a data de referência: série fora.
+    frame = pd.DataFrame({
+        "data": pd.to_datetime(["2026-12-21"]),
+        "ust_10y": [4.60],
+    })
+    monkeypatch.setattr(term, "_world_frame", lambda raiz: frame)
+    assert exp._serie_mundo("ust_10y").empty
+
+
+def test_curva_vertice_fora_da_tolerancia_declarado(monkeypatch):
+    import pandas as pd
+    from zoneinfo import ZoneInfo
+    exp = _exportador_em(datetime(2026, 12, 21, 12,
+                                  tzinfo=ZoneInfo("America/Sao_Paulo")))
+    term = exp.m["term"]
+    exp.approved = {term.SRC_CURVAS}
+    curve = {
+        "date": pd.Timestamp("2026-12-18"),
+        "previous_date": None,
+        "previous_day_date": None,
+        "years": [5.0, 9.5],
+        "rates": [14.0, 14.15],
+        "real_rates": [7.4, 7.35],
+        "vertices": [
+            {"years": 5, "du": 1260, "rate": 14.0, "real": 7.4,
+             "breakeven": 6.1, "delta_bp": None, "delta_day_bp": None},
+            # Rótulo 10a com vértice de 5a: fora da tolerância.
+            {"years": 10, "du": 1260, "rate": 14.0, "real": 7.4,
+             "breakeven": 6.1, "delta_bp": None, "delta_day_bp": None},
+        ],
+    }
+    monkeypatch.setattr(term, "curve_data", lambda raiz: curve)
+    saida = exp.curva()
+    assert [v["anos"] for v in saida["vertices"]] == [5]
+    assert "10a" in saida["explicacao"]
+    assert "tolerância de prazo" in saida["explicacao"]

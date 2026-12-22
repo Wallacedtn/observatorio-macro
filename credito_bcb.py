@@ -17,6 +17,7 @@ import pandas as pd
 import requests
 
 from config import ALLOW_NETWORK, DATA_DIR
+from escrita_atomica import salvar_csv_atomico
 
 
 DATA_CREDITO_DIR = DATA_DIR / "credito"
@@ -231,9 +232,7 @@ def salvar_serie_credito(chave: str, df: pd.DataFrame) -> Path:
 
     serializado = out.copy()
     serializado["data"] = serializado["data"].dt.strftime("%Y-%m-%d")
-    temp_path = path.with_suffix(path.suffix + ".tmp")
-    serializado.to_csv(temp_path, index=False, encoding="utf-8")
-    temp_path.replace(path)
+    salvar_csv_atomico(serializado, path, index=False, encoding="utf-8")
     return path
 
 

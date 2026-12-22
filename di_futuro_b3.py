@@ -6,6 +6,7 @@ import requests
 import pandas as pd
 from datetime import datetime
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 
 # ============================================================
 # CONFIG BÁSICA
@@ -227,7 +228,7 @@ def atualizar_historico_di_futuro(caminho: str = HIST_PATH) -> pd.DataFrame:
     df = df.drop_duplicates(subset=["data", "ticker"], keep="last")
 
     # Salva
-    df.to_csv(caminho, index=False)
+    salvar_csv_atomico(df, caminho, index=False)
 
     return df
 

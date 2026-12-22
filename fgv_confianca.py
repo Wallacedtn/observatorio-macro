@@ -16,6 +16,7 @@ import pandas as pd
 import requests
 
 from config import ALLOW_NETWORK, NUCI_CSV
+from escrita_atomica import salvar_csv_atomico
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data" / "sondagens_fgv"
@@ -84,7 +85,7 @@ def rebuild_sondagens_fgv_consolidado() -> pd.DataFrame:
     if not frames:
         df_out = pd.DataFrame(columns=out_cols)
         DATA_DIR.mkdir(parents=True, exist_ok=True)
-        df_out.to_csv(CONSOLIDADO_PATH, index=False)
+        salvar_csv_atomico(df_out, CONSOLIDADO_PATH, index=False)
         return df_out
 
     df_all = pd.concat(frames, ignore_index=True)
@@ -107,7 +108,7 @@ def rebuild_sondagens_fgv_consolidado() -> pd.DataFrame:
     df_all = df_all.sort_values(["sigla", "mes_ref"]).reset_index(drop=True)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    df_all.to_csv(CONSOLIDADO_PATH, index=False)
+    salvar_csv_atomico(df_all, CONSOLIDADO_PATH, index=False)
     print(f"[FGV] Consolidado atualizado em {CONSOLIDADO_PATH} ({len(df_all)} linhas)")
     return df_all
 
@@ -516,7 +517,7 @@ def _atualizar_nuci_fgv(df_hist: pd.DataFrame) -> pd.DataFrame:
             merged["nuci"].map(lambda value: f"{float(value):.2f}".replace(".", ","))
         ),
     })
-    out.to_csv(NUCI_CSV, sep=";", index=False, encoding="latin1")
+    salvar_csv_atomico(out, NUCI_CSV, sep=";", index=False, encoding="latin1")
     print(f"[FGV/NUCI] CSV atualizado em {NUCI_CSV}. Último mês: {merged['mes_ref'].max()}")
     return merged
 
@@ -666,7 +667,7 @@ def importar_sondagens_fgv_csv_wide(
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if atualizar_consolidado:
-        df_long.to_csv(CONSOLIDADO_PATH, index=False)
+        salvar_csv_atomico(df_long, CONSOLIDADO_PATH, index=False)
         print(f"[FGV] Consolidado gerado a partir do CSV wide: {CONSOLIDADO_PATH} ({len(df_long)} linhas)")
 
     if salvar_individual:
@@ -689,7 +690,7 @@ def importar_sondagens_fgv_csv_wide(
                 .drop(columns=["_dt"])
                 .sort_values("mes_ref")
             )
-            d.to_csv(individual_path, index=False, encoding="utf-8")
+            salvar_csv_atomico(d, individual_path, index=False, encoding="utf-8")
 
     return df_long
 
@@ -861,7 +862,7 @@ def atualizar_fgv_indice(
     df.loc[df["delta_pts"].isna(), "delta_pts"] = delta_calc[df["delta_pts"].isna()]
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(csv_path, index=False)
+    salvar_csv_atomico(df, csv_path, index=False)
     print(f"[FGV/{sigla}] CSV atualizado em {csv_path} ({len(df)} linhas). Último mês: {df['mes_ref'].max()}")
 
     if update_consolidado:

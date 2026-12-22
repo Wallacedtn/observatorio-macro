@@ -6,6 +6,11 @@
 O site continua offline-first: somente este processo acessa a internet. Depois
 da coleta, ``verificar_dados.py`` valida integridade e atualidade antes da
 publicação dos arquivos em ``data/``.
+
+Cada coletor é independente: a falha de um não impede os demais de rodar.
+Mas o resultado final é honesto — se qualquer coletor falhar, ``main()``
+lista as falhas e retorna 1 (exit code != 0), para a automação não registrar
+sucesso falso.
 """
 
 from datetime import datetime
@@ -45,7 +50,9 @@ from divida_dpf_tesouro import atualizar_divida_dpf
 
 
 
-def main() -> None:
+def main() -> int:
+    falhas: list[tuple[str, str]] = []
+
     print("=" * 80)
     print(f"[{datetime.now()}] Iniciando atualização de dados pesados...")
     print("=" * 80)
@@ -56,6 +63,7 @@ def main() -> None:
         atualizar_cache_curto_prazo()
         print("    ✔ SGS curto prazo ok.")
     except Exception as e:
+        falhas.append(("SGS curto prazo", str(e)))
         print(f"    ❌ Erro ao atualizar SGS curto prazo: {e}")
 
     # 1) Focus – expectativas anuais, Top5 e Mensais
@@ -64,6 +72,7 @@ def main() -> None:
         atualizar_cache_focus()
         print("    ✔ Focus (anuais + Top5 + Mensais) ok.")
     except Exception as e:
+        falhas.append(("Focus", str(e)))
         print(f"    ❌ Erro ao atualizar Focus: {e}")
 
     # 2) Curvas ANBIMA
@@ -72,6 +81,7 @@ def main() -> None:
         atualizar_todas_as_curvas()
         print("    ✔ Curvas ANBIMA ok.")
     except Exception as e:
+        falhas.append(("Curvas ANBIMA", str(e)))
         print(f"    ❌ Erro ao atualizar curvas ANBIMA: {e}")
 
     # 4) Ibovespa IPEA
@@ -80,6 +90,7 @@ def main() -> None:
         df_ibov = atualizar_historico_ibovespa()
         print(f"    ✔ Ibovespa ok ({len(df_ibov)} linhas).")
     except Exception as e:
+        falhas.append(("Ibovespa", str(e)))
         print(f"    ❌ Erro ao atualizar Ibovespa: {e}")
 
     # 5) Tesouro Direto
@@ -88,6 +99,7 @@ def main() -> None:
         df_td = atualizar_cache_tesouro_bruto()
         print(f"    ✔ Tesouro Direto ok ({len(df_td)} linhas).")
     except Exception as e:
+        falhas.append(("Tesouro Direto", str(e)))
         print(f"    ❌ Erro ao atualizar Tesouro Direto: {e}")
     
     # 7) Balança Comercial – saldo mensal (BCB/SGS)
@@ -96,6 +108,7 @@ def main() -> None:
         atualizar_csv_balanca_comercial()  # gera data/setor_externo/balanca_comercial_mensal_usd.csv
         print("    ✔ Balança Comercial ok.")
     except Exception as e:
+        falhas.append(("Balança Comercial", str(e)))
         print(f"    ❌ Erro ao atualizar Balança Comercial: {e}")
     
     # 8) Dívida Bruta GG (% PIB)
@@ -104,6 +117,7 @@ def main() -> None:
         df_div = atualizar_divida_bruta_csv()
         print(f"    ✔ Dívida Bruta GG ok ({len(df_div)} linhas).")
     except Exception as e:
+        falhas.append(("Dívida Bruta GG", str(e)))
         print(f"    ❌ Erro ao atualizar Dívida Bruta GG: {e}")
     
     # 9) Resultado Primário GC (R$ bi nominais)
@@ -112,6 +126,7 @@ def main() -> None:
         df_prim = atualizar_resultado_primario_csv()
         print(f"    ✔ Resultado Primário ok ({len(df_prim)} linhas).")
     except Exception as e:
+        falhas.append(("Resultado Primário", str(e)))
         print(f"    ❌ Erro ao atualizar Resultado Primário: {e}")
 
     # 9c) PNAD – taxa de desocupação (IBGE/SIDRA)
@@ -120,6 +135,7 @@ def main() -> None:
         df_pnad = atualizar_pnad_desemprego_csv()
         print(f"    ✔ PNAD desemprego ok ({len(df_pnad)} linhas).")
     except Exception as e:
+        falhas.append(("PNAD desemprego", str(e)))
         print(f"    ❌ Erro ao atualizar PNAD desemprego: {e}")
     
     # 10) Novo Caged – saldo de empregos formais
@@ -128,6 +144,7 @@ def main() -> None:
         df_caged = atualizar_caged_saldo_brasil_csv()
         print(f"    ✔ Caged saldo ok ({len(df_caged)} linhas).")
     except Exception as e:
+        falhas.append(("Caged saldo", str(e)))
         print(f"    ❌ Erro ao atualizar Caged saldo: {e}")
     
     # 11) IPCA mensal (IBGE/SIDRA)
@@ -136,6 +153,7 @@ def main() -> None:
         df_ipca = atualizar_ipca_mensal_csv()  # gera data/precos/ipca_mensal_ibge.csv
         print(f"    ✔ IPCA mensal ok ({len(df_ipca)} linhas).")
     except Exception as e:
+        falhas.append(("IPCA mensal", str(e)))
         print(f"    ❌ Erro ao atualizar IPCA mensal: {e}")
 
     # 11b) IPCA-15 mensal (IBGE/SIDRA)
@@ -144,26 +162,34 @@ def main() -> None:
         df_ipca15 = atualizar_ipca15_mensal_csv()  # gera data/precos/ipca15_mensal_ibge.csv
         print(f"    ✔ IPCA-15 mensal ok ({len(df_ipca15)} linhas).")
     except Exception as e:
+        falhas.append(("IPCA-15 mensal", str(e)))
         print(f"    ❌ Erro ao atualizar IPCA-15 mensal: {e}")
     
     # 12) FGV – Índices de Confiança (Antecedentes)
-    try:
-        print("[12/12] Atualizando índices de confiança (ICC/ICI/ICS/ICOM/ICST/ICE)...")
+    # Importação manual, cada índice e o consolidado são independentes:
+    # a falha de um não impede os demais, mas entra na lista final.
+    print("[12/12] Atualizando índices de confiança (ICC/ICI/ICS/ICOM/ICST/ICE)...")
+    falhas_antes_fgv = len(falhas)
 
-        # O CSV manual serve apenas como histórico-base. As divulgações
-        # públicas mais recentes da FGV são sempre tentadas em seguida.
-        raw_wide = Path(__file__).resolve().parent / "data" / "sondagens_fgv" / "indicadoresatualizado.csv"
-        if raw_wide.exists() and raw_wide.stat().st_size > 0:
+    # O CSV manual serve apenas como histórico-base. As divulgações
+    # públicas mais recentes da FGV são sempre tentadas em seguida.
+    raw_wide = Path(__file__).resolve().parent / "data" / "sondagens_fgv" / "indicadoresatualizado.csv"
+    if raw_wide.exists() and raw_wide.stat().st_size > 0:
+        try:
             importar_sondagens_fgv_csv_wide(
                 raw_wide,
                 salvar_individual=True,
                 atualizar_consolidado=False,
             )
+        except Exception as e:
+            falhas.append(("FGV importação CSV manual", str(e)))
+            print(f"    ❌ Erro ao importar CSV manual FGV: {e}")
 
-        # O histórico completo já está nos CSVs. Na rotina diária, consultar
-        # apenas os releases recentes evita percorrer centenas de PDFs antigos
-        # e mantém a atualização dentro do limite do GitHub Actions.
-        for s in ["ICC", "ICI", "ICS", "ICOM", "ICST", "ICE"]:
+    # O histórico completo já está nos CSVs. Na rotina diária, consultar
+    # apenas os releases recentes evita percorrer centenas de PDFs antigos
+    # e mantém a atualização dentro do limite do GitHub Actions.
+    for s in ["ICC", "ICI", "ICS", "ICOM", "ICST", "ICE"]:
+        try:
             atualizar_fgv_indice(
                 s,
                 max_meses=3,
@@ -171,11 +197,18 @@ def main() -> None:
                 sleep_s=0.05,
                 update_consolidado=False,
             )
-        rebuild_sondagens_fgv_consolidado()
+        except Exception as e:
+            falhas.append((f"FGV {s}", str(e)))
+            print(f"    ❌ Erro FGV {s}: {e}")
 
-        print("    ✔ FGV ok.")
+    try:
+        rebuild_sondagens_fgv_consolidado()
     except Exception as e:
-        print(f"    ❌ Erro FGV confiança: {e}")
+        falhas.append(("FGV consolidado", str(e)))
+        print(f"    ❌ Erro ao reconstruir consolidado FGV: {e}")
+
+    if len(falhas) == falhas_antes_fgv:
+        print("    ✔ FGV ok.")
 
     # 13) IBC-Br (BCB/SGS) – atividade (coincidente)
     try:
@@ -184,17 +217,28 @@ def main() -> None:
         df_ibc = pd.read_csv(out_path)
         print(f"    ✔ IBC-Br ok ({len(df_ibc)} linhas).")
     except Exception as e:
+        falhas.append(("IBC-Br", str(e)))
         print(f"    ❌ Erro ao atualizar IBC-Br: {e}")
 
     # 14) IBGE Coincidentes – PIM/PMS/PMC (SIDRA -> CSV)
-    try:
-        print("[14/14] Atualizando IBGE Coincidentes (PIM/PMS/PMC)...")
-        df_pim = atualizar_pim_csv()
-        df_pms = atualizar_pms_csv()
-        df_pmc = atualizar_pmc_csv()
-        print(f"    ✔ PIM ok ({len(df_pim)} linhas) | PMS ok ({len(df_pms)} linhas) | PMC ok ({len(df_pmc)} linhas).")
-    except Exception as e:
-        print(f"    ❌ Erro ao atualizar IBGE Coincidentes: {e}")
+    # Cada série é independente: uma falha não pula as outras.
+    print("[14/14] Atualizando IBGE Coincidentes (PIM/PMS/PMC)...")
+    ibge_ok = []
+    for nome_ibge, atualizar_ibge in (
+        ("PIM", atualizar_pim_csv),
+        ("PMS", atualizar_pms_csv),
+        ("PMC", atualizar_pmc_csv),
+    ):
+        try:
+            df_ibge = atualizar_ibge()
+            ibge_ok.append(f"{nome_ibge} ok ({len(df_ibge)} linhas)")
+        except Exception as e:
+            falhas.append((f"IBGE {nome_ibge}", str(e)))
+            print(f"    ❌ Erro ao atualizar IBGE {nome_ibge}: {e}")
+    if len(ibge_ok) == 3:
+        print(f"    ✔ {' | '.join(ibge_ok)}.")
+    elif ibge_ok:
+        print(f"    ⚠ IBGE Coincidentes parcial: {' | '.join(ibge_ok)}.")
 
     # 14a) PIB trimestral e componentes da demanda (IBGE/SIDRA)
     try:
@@ -202,6 +246,7 @@ def main() -> None:
         df_pib = atualizar_pib_trimestral_csv()
         print(f"    ✔ PIB trimestral ok ({len(df_pib)} trimestres).")
     except Exception as e:
+        falhas.append(("PIB trimestral", str(e)))
         print(f"    ❌ Erro ao atualizar PIB trimestral: {e}")
 
     # 14b) Crédito e condições financeiras – BCB/SGS
@@ -211,6 +256,7 @@ def main() -> None:
         total_linhas = sum(len(df) for df in series_credito.values())
         print(f"    ✔ Crédito BCB ok ({len(series_credito)} séries; {total_linhas} linhas).")
     except Exception as e:
+        falhas.append(("Crédito BCB", str(e)))
         print(f"    ❌ Erro ao atualizar crédito BCB: {e}")
 
     # 14c) Núcleos/difusão do IPCA e setor externo realizado – BCB/SGS
@@ -220,6 +266,7 @@ def main() -> None:
         total_linhas = sum(len(df) for df in series_ne.values())
         print(f"    ✔ Núcleos/externo ok ({len(series_ne)} séries; {total_linhas} linhas).")
     except Exception as e:
+        falhas.append(("Núcleos/externo", str(e)))
         print(f"    ❌ Erro ao atualizar núcleos/externo: {e}")
 
     # 14d) Estoque DPF nominal (mercado) – Tesouro Transparente/CKAN
@@ -229,6 +276,7 @@ def main() -> None:
         print(f"    ✔ DPF ok ({len(df_dpf)} meses; último "
               f"R$ {df_dpf['valor'].iloc[-1]:.2f} tri).")
     except Exception as e:
+        falhas.append(("DPF", str(e)))
         print(f"    ❌ Erro ao atualizar DPF: {e}")
 
     # 15) Notícias – multi-fonte (Brasil + Global)
@@ -246,6 +294,7 @@ def main() -> None:
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
         print("    ✔ Curadoria por regras será calculada pelo site, sem API externa.")
     except Exception as e:
+        falhas.append(("Notícias", str(e)))
         print(f"    ❌ Erro ao atualizar Notícias: {e}")
 
     # 16) Mercados Globais – histórico usado no painel
@@ -254,6 +303,7 @@ def main() -> None:
         df_mundo = atualizar_mercados_globais_csv()  # gera data/mundo/mercados_globais.csv
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
+        falhas.append(("Mercados Globais", str(e)))
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
 
     # 16a) Diferencial nominal de juros 10Y (derivado de ANBIMA + Treasury 10y)
@@ -263,23 +313,36 @@ def main() -> None:
         df_spread = atualizar_spread_10y()
         print(f"    ✔ Diferencial 10Y ok ({len(df_spread)} observações).")
     except Exception as e:
+        falhas.append(("Diferencial 10Y", str(e)))
         print(f"    ❌ Erro ao recalcular diferencial 10Y: {e}")
 
     # 16b) Agenda macro – calendário de releases do painel
     try:
         print("[16b] Atualizando agenda macro (releases BR/EUA/Europa)...")
         csv_path, status_path = atualizar_agenda_releases_csv()
-        # strict=False aqui para não derrubar o job inteiro caso uma fonte externa mude.
-        # A UI mostra o status e o CSV continua sendo a fonte única no runtime.
-        validar_status_agenda_releases_ou_erro(status_path, strict=False)
+        # strict=True: a agenda é a última etapa, então validar aqui não
+        # derruba nenhum coletor anterior — só impede ✔/exit 0 quando o
+        # status gerado diz que a atualização foi insuficiente.
+        validar_status_agenda_releases_ou_erro(status_path, strict=True)
         print(f"    ✔ Agenda ok ({csv_path} | {status_path}).")
     except Exception as e:
+        falhas.append(("Agenda", str(e)))
         print(f"    ❌ Erro ao atualizar Agenda: {e}")
 
     print("=" * 80)
+    if falhas:
+        print(
+            f"[{datetime.now()}] Fim da atualização COM FALHAS "
+            f"({len(falhas)} coletor(es)):"
+        )
+        for nome_falha, erro_falha in falhas:
+            print(f"    ❌ {nome_falha}: {erro_falha}")
+        print("=" * 80)
+        return 1
     print(f"[{datetime.now()}] Fim da atualização.")
     print("=" * 80)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

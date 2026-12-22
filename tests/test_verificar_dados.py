@@ -2,7 +2,9 @@ import json
 
 import pandas as pd
 
-from verificar_dados import DatasetSpec, audit_datasets, check_dataset, write_status
+from verificar_dados import (
+    DatasetSpec, audit_datasets, check_agenda, check_dataset,
+    write_status)
 
 
 def _spec() -> DatasetSpec:
@@ -124,6 +126,9 @@ def test_auditoria_exige_cobertura_futura_da_agenda(tmp_path):
         {
             "data": pd.date_range("2026-07-15", periods=6, freq="D"),
             "regiao": ["BR", "US", "BR", "EU", "BR", "US"],
+            "evento": ["Brasil: IPCA (IBGE)", "EUA: CPI", "Brasil: Copom (reunião)",
+                       "Europa: HICP", "Brasil: Focus (expectativas)", "EUA: PIB"],
+            "fonte": ["IBGE", "BLS", "BCB", "Eurostat", "BCB", "BEA"],
         }
     ).to_csv(agenda_dir / "agenda_releases.csv", index=False)
     (agenda_dir / "status_agenda_releases.json").write_text(
@@ -143,3 +148,44 @@ def test_write_status_preserva_portugues(tmp_path):
     write_status({"mensagem": "atenção"}, path)
 
     assert json.loads(path.read_text(encoding="utf-8"))["mensagem"] == "atenção"
+
+
+def _agenda_tmp(tmp_path, eventos, status=None):
+    agenda_dir = tmp_path / "data" / "agenda"
+    agenda_dir.mkdir(parents=True)
+    pd.DataFrame(eventos).to_csv(
+        agenda_dir / "agenda_releases.csv", index=False)
+    (agenda_dir / "status_agenda_releases.json").write_text(
+        json.dumps(status or {"ok": True,
+                              "gerado_em": "2026-07-14T08:00:00"}),
+        encoding="utf-8")
+    return check_agenda(tmp_path, pd.Timestamp("2026-07-14"))
+
+
+def test_auditoria_reprova_agenda_parcial_so_estrangeira(tmp_path):
+    # 6 eventos em 30d, status ok e fresco — mas nenhum essencial BR.
+    resultado = _agenda_tmp(tmp_path, {
+        "data": pd.date_range("2026-07-15", periods=6, freq="D"),
+        "regiao": ["US"] * 6,
+        "evento": ["EUA: CPI"] * 6,
+        "fonte": ["BLS"] * 6,
+    })
+    assert resultado["estado"] == "erro"
+    assert "parcial" in resultado["mensagem"]
+    assert resultado["faltam_essenciais_br"] == [
+        "IBGE: IPCA/IPCA-15", "BCB: Copom"]
+
+
+def test_auditoria_reprova_br_sem_essencial_e_status_ausente(tmp_path):
+    # BR presente mas só PMC/Focus; e status legado ok com ausente.
+    resultado = _agenda_tmp(tmp_path, {
+        "data": pd.date_range("2026-07-15", periods=6, freq="D"),
+        "regiao": ["BR", "BR", "US", "US", "EU", "EU"],
+        "evento": ["Brasil: varejo PMC (IBGE)",
+                   "Brasil: Focus (expectativas)",
+                   "EUA: CPI", "EUA: PIB", "Europa: HICP", "Europa: PIB"],
+        "fonte": ["IBGE", "BCB", "BLS", "BEA", "Eurostat", "Eurostat"],
+    }, status={"ok": True, "gerado_em": "2026-07-14T08:00:00",
+               "fontes": {"IBGE_ausente": 1}})
+    assert resultado["estado"] == "erro"
+    assert "parcial" in resultado["mensagem"]

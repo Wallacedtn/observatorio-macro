@@ -11,10 +11,12 @@ Ele nao e uma medida de risco-pais como EMBI+ ou CDS.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
+from escrita_atomica import salvar_csv_atomico
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -27,6 +29,12 @@ CSV_SPREAD = BASE_DIR / "data" / "curto_prazo" / "risco_brasil_spread_10y.csv"
 DI_DIAS_ANO = 252
 TARGET_ANOS = 10.0
 TARGET_DU = int(DI_DIAS_ANO * TARGET_ANOS)
+# Tolerância do vértice: a grade ANBIMA anda de 126 em 126 DU e o último
+# vértice usual é 2.394 DU (9,5a). Aceitar até um passo (0,5a) é o "~10a"
+# declarado; além disso a data fica fora — vértice de 8a/9a vendido como
+# 10a seria número inventado, não aproximação.
+TOLERANCIA_VERTICE_DU = 126
+TZ = ZoneInfo("America/Sao_Paulo")
 
 
 def carregar_serie_10y_brasil_historica(
@@ -52,6 +60,11 @@ def carregar_serie_10y_brasil_historica(
         return pd.DataFrame(columns=["data", "br_10y"])
 
     frame["dist"] = (frame["PRAZO_DU"] - TARGET_DU).abs()
+    # Sem vértice dentro da tolerância, a data não entra (ausência, não
+    # o vértice distante renomeado para 10 anos).
+    frame = frame[frame["dist"] <= TOLERANCIA_VERTICE_DU]
+    if frame.empty:
+        return pd.DataFrame(columns=["data", "br_10y"])
     idx_min = frame.groupby("data_curva")["dist"].idxmin()
     result = frame.loc[idx_min, ["data_curva", "TAXA_PREF"]].copy()
     result.rename(columns={"data_curva": "data", "TAXA_PREF": "br_10y"}, inplace=True)
@@ -62,19 +75,28 @@ def carregar_serie_10y_brasil_historica(
 def carregar_serie_10y_eua_historica(
     caminho: Path | str = MERCADOS_GLOBAIS,
 ) -> pd.DataFrame:
-    """Le o Treasury 10 anos ja consolidado pelo pipeline de mercados globais."""
+    """Le o Treasury 10 anos ja consolidado pelo pipeline de mercados globais.
+
+    A data da observacao e ``ust_10y_data_ref``, nunca a coluna ``data``
+    do snapshot: ``data`` e o dia da coleta e a linha de snapshot repete
+    o ultimo fechamento conhecido (ex.: coleta de domingo carregando o
+    fechamento de sexta). Parear pela coleta casava a curva ANBIMA de um
+    dia com o Treasury de outro e datava o spread no dia errado. Linha
+    sem ``data_ref`` nao tem data comprovavel e fica fora.
+    """
 
     path = Path(caminho)
     if not path.exists():
         raise FileNotFoundError(f"[10Y EUA] Arquivo nao encontrado: {path}")
 
     frame = pd.read_csv(path)
-    required = {"data", "ust_10y"}
+    required = {"ust_10y", "ust_10y_data_ref"}
     if not required.issubset(frame.columns):
         missing = ", ".join(sorted(required.difference(frame.columns)))
         raise ValueError(f"[10Y EUA] Colunas ausentes: {missing}")
 
-    frame["data"] = pd.to_datetime(frame["data"], errors="coerce").dt.normalize()
+    frame["data"] = pd.to_datetime(
+        frame["ust_10y_data_ref"], errors="coerce").dt.normalize()
     frame["ust_10y"] = pd.to_numeric(frame["ust_10y"], errors="coerce")
     result = frame[["data", "ust_10y"]].dropna().copy()
     result.rename(columns={"ust_10y": "us10y"}, inplace=True)
@@ -105,7 +127,7 @@ def atualizar_spread_10y(
 
     destination = Path(output_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    frame.to_csv(destination, index=False, float_format="%.4f", encoding="utf-8")
+    salvar_csv_atomico(frame, destination, index=False, float_format="%.4f", encoding="utf-8")
 
     latest = frame.iloc[-1]
     print(
@@ -119,6 +141,7 @@ def atualizar_spread_10y(
 def carregar_risco_brasil_spread_10y(
     caminho: Path | str = CSV_SPREAD,
     max_age_days: int = 10,
+    hoje: date | None = None,
 ):
     """Retorna resumo do diferencial nominal para compatibilidade com a UI."""
 
@@ -138,7 +161,11 @@ def carregar_risco_brasil_spread_10y(
 
     latest = frame.iloc[-1]
     latest_date = latest["data"]
-    if (date.today() - latest_date).days > int(max_age_days):
+    # "Hoje" em Brasilia: no servidor em UTC a data vira 3h antes e um
+    # spread ainda dentro do prazo sumia (ou o vencido durava um dia a mais).
+    referencia_hoje = hoje or datetime.now(TZ).date()
+    idade = (referencia_hoje - latest_date).days
+    if idade < 0 or idade > int(max_age_days):
         return (None, None, None, None, None, None, None)
 
     level = float(latest["spread_pb"])

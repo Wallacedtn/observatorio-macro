@@ -7,6 +7,7 @@ from datetime import datetime
 
 import pandas as pd
 import requests
+from escrita_atomica import salvar_csv_atomico
 
 logger = logging.getLogger(__name__)
 
@@ -167,7 +168,7 @@ def atualizar_ipca_mensal_csv() -> pd.DataFrame:
     df = baixar_ipca_mensal_ultimos_anos()
 
     DATA_PRECOS_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(IPCA_MENSAL_CSV, index=False, encoding="utf-8")
+    salvar_csv_atomico(df, IPCA_MENSAL_CSV, index=False, encoding="utf-8")
 
     logger.info(
         "CSV do IPCA mensal atualizado: %d linhas em %s",
@@ -190,7 +191,7 @@ def atualizar_ipca15_mensal_csv() -> pd.DataFrame:
     df = baixar_ipca15_mensal_ultimos_anos()
 
     DATA_PRECOS_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(IPCA15_MENSAL_CSV, index=False, encoding="utf-8")
+    salvar_csv_atomico(df, IPCA15_MENSAL_CSV, index=False, encoding="utf-8")
 
     logger.info(
         "CSV do IPCA-15 mensal atualizado: %d linhas em %s",

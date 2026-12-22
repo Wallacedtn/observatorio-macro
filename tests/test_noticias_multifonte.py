@@ -80,6 +80,9 @@ def test_atualizador_registra_diversidade_de_fontes(monkeypatch, tmp_path):
     )
     status_file = tmp_path / "status_fontes.json"
     monkeypatch.setenv("TESOURO_ALLOW_NETWORK", "1")
+    # Focus mockado: sem isso o teste chamaria o coletor real (e uma falha
+    # dele agora faz main() retornar 1, como deve ser na automação).
+    monkeypatch.setattr(atualizar_conteudo, "atualizar_cache_focus", lambda: None)
     monkeypatch.setattr(
         atualizar_conteudo,
         "atualizar_noticias_multifonte_csv",

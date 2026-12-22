@@ -11,6 +11,7 @@ from typing import Iterable
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+from escrita_atomica import salvar_json_atomico
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -257,6 +258,38 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
     )
 
 
+# Mesma régua de agenda_releases._ESSENCIAIS_BR: agenda parcial (só
+# EUA/Europa, ou BR sem IPCA/IPCA-15/Copom futuro) não é aprovada,
+# por mais eventos que tenha nos próximos 30 dias.
+_ESSENCIAIS_BR = (
+    ("IBGE", "IBGE: IPCA/IPCA-15",
+     ("ipca", "preços ao consumidor amplo",
+      "precos ao consumidor amplo"), 60),
+    ("BCB", "BCB: Copom", ("copom",), 90),
+)
+
+
+def _faltam_essenciais_br(frame: pd.DataFrame, dates: pd.Series,
+                          today: pd.Timestamp) -> list[str]:
+    if not {"evento", "fonte"} <= set(frame.columns):
+        return [rotulo for _, rotulo, _, _ in _ESSENCIAIS_BR]
+    eventos = frame["evento"].fillna("").astype(str).str.lower()
+    fontes = frame["fonte"].fillna("").astype(str)
+    faltam = []
+    for fonte, rotulo, termos, horizonte in _ESSENCIAIS_BR:
+        casa = eventos.str.contains(
+            "|".join(termos), regex=True)
+        if fonte == "IBGE":  # IPCA-E não é o IPCA da grade
+            casa &= ~eventos.str.contains(r"ipca-e|especial", regex=True)
+        tem = bool(((fontes == fonte) & casa
+                    & dates.between(
+                        today, today + pd.Timedelta(days=horizonte),
+                        inclusive="both")).any())
+        if not tem:
+            faltam.append(rotulo)
+    return faltam
+
+
 def check_agenda(base_dir: Path, today: pd.Timestamp) -> dict:
     relative = "data/agenda/agenda_releases.csv"
     path = base_dir / relative
@@ -279,6 +312,18 @@ def check_agenda(base_dir: Path, today: pd.Timestamp) -> dict:
             eventos_30d=len(upcoming),
         )
 
+    faltam = _faltam_essenciais_br(frame, dates, today)
+    if faltam:
+        return _result(
+            "Agenda macro",
+            relative,
+            "erro",
+            "agenda parcial: sem evento brasileiro essencial futuro ("
+            + ", ".join(faltam) + ")",
+            eventos_30d=len(upcoming),
+            faltam_essenciais_br=faltam,
+        )
+
     status_path = base_dir / "data/agenda/status_agenda_releases.json"
     try:
         payload = json.loads(status_path.read_text(encoding="utf-8"))
@@ -286,6 +331,22 @@ def check_agenda(base_dir: Path, today: pd.Timestamp) -> dict:
         status_age = int((today - generated).days)
     except Exception as exc:
         return _result("Agenda macro", relative, "erro", f"status da agenda inválido: {exc}")
+
+    # Status que confessa parcial/ausente não aprova, mesmo com ok=true
+    # legado; status sem "ok" (fixture antiga) segue julgado pela idade.
+    fontes_status = payload.get("fontes") or {}
+    ausentes = [f for f in ("IBGE", "BCB")
+                if fontes_status.get(f"{f}_ausente")]
+    if payload.get("ok") is False or ausentes:
+        return _result(
+            "Agenda macro",
+            relative,
+            "erro",
+            "status da agenda não aprova a coleta "
+            f"(ok={payload.get('ok')}, ausentes={ausentes})",
+            eventos_30d=len(upcoming),
+            auditada_em=generated.date().isoformat(),
+        )
 
     if status_age > 10:
         state = "erro"
@@ -330,8 +391,7 @@ def audit_datasets(
 
 
 def write_status(payload: dict, path: Path = STATUS_PATH) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    salvar_json_atomico(path, payload, ensure_ascii=False, indent=2, sufixo="\n")
     return path
 
 

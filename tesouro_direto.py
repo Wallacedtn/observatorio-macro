@@ -13,6 +13,7 @@ import requests
 from pathlib import Path
 
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 
 # Pasta onde vamos guardar o CSV bruto do Tesouro Direto
 BASE_DIR = Path(__file__).resolve().parent
@@ -66,7 +67,7 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
     # 3) Salva o CSV bruto para uso futuro
     try:
         TD_DATA_DIR.mkdir(parents=True, exist_ok=True)
-        df.to_csv(TD_DATA_PATH, index=False)
+        salvar_csv_atomico(df, TD_DATA_PATH, index=False)
     except Exception:
         # Não queremos quebrar se der erro só na hora de salvar
         pass
@@ -96,7 +97,7 @@ def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
     )
 
     TD_DATA_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_csv(TD_DATA_PATH, index=False)
+    salvar_csv_atomico(df, TD_DATA_PATH, index=False)
 
     # Limpa o cache da função carregar_tesouro_bruto para usar o dado novo
     try:

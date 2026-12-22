@@ -57,6 +57,7 @@ from investment_lens import (build_investment_lens,
 from radar_lens import build_event_lens
 from risk_lens import build_risk_lens
 from mercados_globais import carregar_mercados_globais_csv, ultimo_registro_disponivel
+from escrita_atomica import salvar_csv_atomico
 
 
 # =============================================================================
@@ -1968,7 +1969,7 @@ def _carregar_focus_mensais_raw() -> pd.DataFrame:
     # 3) Salva CSV em cache pra próximas execuções
     try:
         FOCUS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        df.to_csv(FOCUS_MENSAIS_CACHE_FILE, index=False)
+        salvar_csv_atomico(df, FOCUS_MENSAIS_CACHE_FILE, index=False)
     except Exception:
         # Se não conseguir salvar, só segue com o DF em memória
         pass
@@ -2517,7 +2518,7 @@ def _carregar_focus_raw() -> pd.DataFrame:
     # 3) salvar no cache para os próximos runs ficarem rápidos/offline
     try:
         FOCUS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        df.to_csv(FOCUS_CACHE_FILE, index=False)
+        salvar_csv_atomico(df, FOCUS_CACHE_FILE, index=False)
     except Exception:
         # erro ao salvar cache não deve quebrar o app
         pass
@@ -2691,7 +2692,7 @@ def _carregar_focus_top5_raw() -> pd.DataFrame:
     # 3) salvar no cache local
     try:
         FOCUS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        df.to_csv(FOCUS_TOP5_CACHE_FILE, index=False)
+        salvar_csv_atomico(df, FOCUS_TOP5_CACHE_FILE, index=False)
     except Exception:
         pass
 
@@ -5976,39 +5977,42 @@ def render_cdi_equivalence() -> None:
 
 
 def build_client_summary(data: dict) -> str:
-    """Texto copiável p/ cliente, só com números exibidos e fonte/data."""
-    allocation = _fallback_allocation_view(data)
-    lens = build_investment_lens(data, allocation)
-    risks = build_risk_lens(data)
+    """Resumo copiável p/ cliente: prosa curta, número com data, sem jargão.
+
+    Mesma voz da conversa pronta (abertura_assessor.conversation_texts):
+    uma ideia, tradução sem recomendar ativo, fonte/disclaimer só na
+    última linha. Regime/stance são linguagem interna do painel e não
+    vão para o cliente.
+    """
     selic = (data.get("selic") or {}).get("valor")
     ipca = (data.get("ipca") or {}).get("acum_12m")
-    ibc = (data.get("ibc") or {}).get("mm_pct")
-    favored = ", ".join(i["asset_class"] for i in allocation if i["stance"] == "favorece") or "—"
-    caution = ", ".join(i["asset_class"] for i in allocation if i["stance"] == "pede cautela") or "—"
     agenda = _agenda_ranked(30)
     if not agenda.empty:
         agenda = agenda.sort_values(["_dias", "_score"], ascending=[True, False])
-    next_event = "—"
+    next_event = None
     if not agenda.empty:
         row = agenda.iloc[0]
-        dias = int(row["_dias"]) if pd.notna(row["_dias"]) else None
-        d_label = "hoje" if dias == 0 else f"em {dias} dia(s)" if dias is not None else ""
         next_event = (f"{clean_agenda_event(row['evento'])} "
-                      f"({format_agenda_date(row['data_inicio'], row['data_fim'], compact=True)}"
-                      + (f", {d_label}" if d_label else "") + ")")
+                      f"({format_agenda_date(row['data_inicio'], row['data_fim'], compact=True)})")
     today = pd.Timestamp.now().strftime("%d/%m/%Y")
-    lines = [
-        f"Resumo macro — {today} (Observatório Macro)",
-        f"Regime: {lens['regime']} — {lens['title']}.",
-        f"Selic {term.fmt_br(selic, 2, '% a.a.')} · IPCA 12m {term.fmt_br(ipca, 2, '%')} · "
-        f"IBC-Br {term.fmt_br(ibc, 2, '% m/m', signed=True)}.",
-        f"Leitura por classe (interpretação por regras): favorece {favored}; pede cautela {caution}.",
-        f"Risco prioritário: {risks['priority']} ({risks['elevated_count']} elevado(s)).",
-        f"Próximo catalisador: {next_event}.",
-        "Fontes: BCB, IBGE, ANBIMA, Tesouro Nacional (bases aprovadas na auditoria do painel).",
-        "Conteúdo informativo, sem recomendação de investimento; a decisão depende do seu perfil e objetivos.",
-    ]
-    return "\n".join(lines)
+    facts = []
+    if selic is not None:
+        facts.append(f"Selic em {term.fmt_br(selic, 2, '% a.a.')} ({today})")
+    if ipca is not None:
+        facts.append(f"IPCA de {term.fmt_br(ipca, 2, '%')} em 12 meses")
+    body = f"Resumo de {today}, em poucas linhas: "
+    body += ("; ".join(facts) + ". ") if facts else ""
+    if selic is not None and ipca is not None and float(selic) > float(ipca):
+        body += (f"Na prática, o juro segue quase {term.fmt_br(float(selic) - float(ipca), 0)} "
+                 "pontos acima da inflação de 12 meses — quem não precisa correr risco "
+                 "continua sendo bem pago para não correr, e quem tem parcela de risco "
+                 "deve mantê-la no tamanho combinado, sem decidir pela manchete do dia. ")
+    if next_event:
+        body += f"O próximo dado que pode mexer com essa leitura é {next_event}. "
+    body += ("Se quiser, a gente olha juntos o que isso significa para os prazos e "
+             "pesos da sua carteira.")
+    source = "Fontes: BCB e IBGE, nos fechamentos citados. Informativo, sem recomendação."
+    return body + "\n" + source
 
 
 def render_client_summary(data: dict) -> None:

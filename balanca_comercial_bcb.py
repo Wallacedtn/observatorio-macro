@@ -6,6 +6,7 @@ import logging
 
 import pandas as pd
 import requests
+from escrita_atomica import salvar_csv_atomico
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +77,7 @@ def atualizar_csv_balanca_comercial() -> None:
     """
     df = baixar_balanca_comercial_bcb()
     BALANCA_COMERCIAL_CSV.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(BALANCA_COMERCIAL_CSV, index=False, encoding="utf-8")
+    salvar_csv_atomico(df, BALANCA_COMERCIAL_CSV, index=False, encoding="utf-8")
     logger.info(
         "CSV da balança comercial atualizado: %s linhas em %s",
         len(df),

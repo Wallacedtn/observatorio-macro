@@ -7,6 +7,7 @@ import pandas as pd
 
 from config import ALLOW_NETWORK
 from data_helpers import _get_with_retry
+from escrita_atomica import LoteAtomico
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_ATIVIDADE_DIR = BASE_DIR / "data" / "atividade"
@@ -120,12 +121,10 @@ def atualizar_ibcbr_csv(
     _validar_contra_cache(df_sa, out_path, "SA")
     _validar_contra_cache(df_nsa, out_path_nsa, "NSA")
 
-    temp_sa = out_path.with_suffix(out_path.suffix + ".tmp")
-    temp_nsa = out_path_nsa.with_suffix(out_path_nsa.suffix + ".tmp")
-    df_sa.to_csv(temp_sa, index=False)
-    df_nsa.to_csv(temp_nsa, index=False)
-    temp_sa.replace(out_path)
-    temp_nsa.replace(out_path_nsa)
+    with LoteAtomico() as lote:
+        lote.adicionar_csv(df_sa, out_path, index=False)
+        lote.adicionar_csv(df_nsa, out_path_nsa, index=False)
+        lote.confirmar()
 
     print(
         f"[IBC-Br] CSV SA atualizado: {out_path} ({len(df_sa)} linhas). "

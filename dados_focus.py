@@ -25,6 +25,7 @@ from config import (
     FOCUS_MENSAIS_CACHE_FILE,
 )
 from utils import _get_with_retry
+from escrita_atomica import salvar_csv_atomico
 
 
 def _fmt_max_date(df: pd.DataFrame) -> str:
@@ -124,15 +125,15 @@ def atualizar_cache_focus() -> None:
     print("[FOCUS] Atualizando cache do Focus (anuais + Top5 + Mensais)...")
 
     df_anuais = _baixar_focus_anuais()
-    df_anuais.to_csv(FOCUS_CACHE_FILE, index=False)
+    salvar_csv_atomico(df_anuais, FOCUS_CACHE_FILE, index=False)
     print(f" - Anuais salvos em: {FOCUS_CACHE_FILE} ({len(df_anuais)} linhas | max(Data)={_fmt_max_date(df_anuais)})")
 
     df_top5 = _baixar_focus_top5()
-    df_top5.to_csv(FOCUS_TOP5_CACHE_FILE, index=False)
+    salvar_csv_atomico(df_top5, FOCUS_TOP5_CACHE_FILE, index=False)
     print(f" - Top5 salvos em:   {FOCUS_TOP5_CACHE_FILE} ({len(df_top5)} linhas | max(Data)={_fmt_max_date(df_top5)})")
 
     df_mens = _baixar_focus_mensais()
-    df_mens.to_csv(FOCUS_MENSAIS_CACHE_FILE, index=False)
+    salvar_csv_atomico(df_mens, FOCUS_MENSAIS_CACHE_FILE, index=False)
     print(f" - Mensais salvos em:{FOCUS_MENSAIS_CACHE_FILE} ({len(df_mens)} linhas | max(Data)={_fmt_max_date(df_mens)})")
 
     print("[FOCUS] Pronto: cache do Focus atualizado em data/expectativas.")

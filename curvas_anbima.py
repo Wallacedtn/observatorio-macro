@@ -7,10 +7,20 @@ import re
 from datetime import datetime, timedelta, date
 from typing import Optional, List
 from functools import lru_cache
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("America/Sao_Paulo")
+
+
+def _hoje_brt() -> date:
+    """Hoje em Brasília (o job roda em servidor UTC: a data vira 3h antes)."""
+    return datetime.now(TZ).date()
 
 import pandas as pd
 import requests
 import logging
+from escrita_atomica import salvar_csv_atomico
+from escrita_atomica import salvar_texto_atomico
 logging.basicConfig(level=logging.WARNING)
 
 from config import ALLOW_NETWORK
@@ -30,6 +40,11 @@ os.makedirs(BASE_DIR, exist_ok=True)
 # - TAXA_PREF : juro nominal (% a.a.)
 # - TAXA_IPCA : juro real (% a.a.)
 PATH_FULL = os.path.join(BASE_DIR, "curvas_anbima_full.csv")
+
+# Tolerância de prazo na interpolação de vértice: a grade da ETTJ anda de
+# 126 em 126 DU; interpolar num intervalo de até dois passos (252 DU) é
+# leitura da curva, além disso é inventar taxa onde a curva não tem ponto.
+TOLERANCIA_INTERVALO_DU = 252
 
 
 # =============================================================================
@@ -132,23 +147,33 @@ def _baixar_curva_zero_ultima() -> pd.DataFrame:
     try:
         os.makedirs(BASE_DIR, exist_ok=True)
         debug_path = os.path.join(BASE_DIR, "debug_curva_zero_raw.csv")
-        with open(debug_path, "w", encoding="latin-1") as f:
-            f.write(texto)
+        salvar_texto_atomico(debug_path, texto, encoding="latin-1")
         _log(f"Resposta crua salva em {debug_path}", level="debug")
     except Exception as e:  # noqa: BLE001
         _log(f"Erro ao gravar arquivo de debug: {e}")
 
-    # tenta extrair a data efetiva da curva a partir do texto
+    # Data efetiva da curva vem do arquivo, nunca do relógio: o endpoint
+    # devolve a ÚLTIMA curva disponível, que em fim de semana/feriado (ou
+    # com a ANBIMA atrasada) é de dias atrás. Datar como hoje vendia curva
+    # velha como curva do dia e ainda gravava a data errada no histórico.
+    # Sem data identificável (ou data futura), a curva fica fora desta
+    # coleta — ausência declarada, histórico anterior preservado.
     data_curva = _extrair_data_curva(texto)
     if data_curva is None:
-        # fallback: usa hoje como aproximação (não ideal, mas melhor que nada)
-        data_curva = datetime.now().date()
         _log(
-            "Não foi possível identificar a data da curva no arquivo; "
-            "usando a data de hoje como 'data_curva'."
+            "Data da curva não identificada no arquivo da ANBIMA; "
+            "curva descartada nesta coleta (não datar como hoje).",
+            level="warning",
         )
-    else:
-        _log(f"Data da curva identificada como {data_curva.strftime('%d/%m/%Y')}", level="debug")
+        return pd.DataFrame()
+    if data_curva > _hoje_brt():
+        _log(
+            f"Data da curva no futuro ({data_curva.strftime('%d/%m/%Y')}); "
+            "curva descartada nesta coleta.",
+            level="warning",
+        )
+        return pd.DataFrame()
+    _log(f"Data da curva identificada como {data_curva.strftime('%d/%m/%Y')}", level="debug")
 
     # Lê os vértices da ETTJ:
     # a estrutura usual é:
@@ -203,6 +228,21 @@ def _append_historico_full(df_new: pd.DataFrame) -> None:
     """
     if df_new is None or df_new.empty:
         return
+    # Curva sem data efetiva não entra no histórico por nenhum caminho:
+    # linha sem data_curva depois é lida como curva de algum dia qualquer.
+    if "data_curva" not in df_new.columns:
+        _log("Curva sem coluna data_curva descartada.", level="warning")
+        return
+    df_new = df_new.copy()
+    datas = pd.to_datetime(df_new["data_curva"], errors="coerce")
+    df_new = df_new[datas.notna()
+                    & (datas.dt.normalize()
+                       <= pd.Timestamp(_hoje_brt()))].copy()
+    df_new["data_curva"] = pd.to_datetime(
+        df_new["data_curva"], errors="coerce").dt.date
+    if df_new.empty:
+        _log("Curva sem data_curva válida descartada.", level="warning")
+        return
 
     # Carrega histórico antigo, se existir
     try:
@@ -226,7 +266,7 @@ def _append_historico_full(df_new: pd.DataFrame) -> None:
             inplace=True,
         )
 
-    df_full.to_csv(PATH_FULL, index=False, encoding="utf-8-sig")
+    salvar_csv_atomico(df_full, PATH_FULL, index=False, encoding="utf-8-sig")
     _log(
         f"Histórico atualizado em {PATH_FULL} "
         f"({len(df_full)} linhas no total).", level="debug"
@@ -248,7 +288,9 @@ def atualizar_todas_as_curvas(data: Optional[datetime] = None) -> None:
       não necessariamente a curva do dia em que o código está rodando.
     """
     if data is None:
-        data = datetime.now()
+        data = datetime.now(TZ)
+    elif data.tzinfo is not None:
+        data = data.astimezone(TZ)
 
     data_ref = data.date()
     _log(f"Iniciando atualização de curvas ANBIMA (data_ref={data_ref})")
@@ -280,22 +322,27 @@ def _extrair_vertice_dia(
     usando interpolação linear em dias úteis.
 
     - Se existir PRAZO_DU exato -> usa.
-    - Se existir intervalo envolvendo o prazo -> interpola.
-    - Se não houver intervalo -> usa o mais próximo (fallback).
+    - Se existir intervalo envolvendo o prazo -> interpola, desde que o
+      intervalo não passe da tolerância (grade de 126 DU; buraco maior
+      que dois passos é curva truncada, interpolar por cima inventa taxa).
+    - Fora do range ou sem intervalo válido -> None (ausência declarada;
+      nunca o vértice mais próximo renomeado para o prazo pedido).
     """
-    if df_dia.empty or "PRAZO_DU" not in df_dia.columns:
+    if df_dia.empty or "PRAZO_DU" not in df_dia.columns \
+            or coluna_taxa not in df_dia.columns:
         return None
 
     df = df_dia.copy()
+    df["PRAZO_DU"] = pd.to_numeric(df["PRAZO_DU"], errors="coerce")
     df[coluna_taxa] = pd.to_numeric(df[coluna_taxa], errors="coerce")
-
-    if df[coluna_taxa].notna().sum() == 0:
+    df = df.dropna(subset=["PRAZO_DU", coluna_taxa])
+    if df.empty:
         return None
 
     # alvo em dias úteis (aprox. 252 DU por ano)
     alvo_du = int(round(anos * 252))
 
-    df = df.sort_values("PRAZO_DU")
+    df = df.sort_values("PRAZO_DU").drop_duplicates("PRAZO_DU", keep="last")
 
     # se o alvo estiver fora do range da curva, não inventa taxa
     min_du = df["PRAZO_DU"].min()
@@ -313,20 +360,20 @@ def _extrair_vertice_dia(
     depois = df[df["PRAZO_DU"] > alvo_du].head(1)
 
     if not antes.empty and not depois.empty:
-        # Interpolação linear em PRAZO_DU
+        # Interpolação linear em PRAZO_DU, só dentro da tolerância de
+        # prazo: intervalo maior que 252 DU (dois passos da grade) é
+        # buraco na curva, não base para inventar o vértice.
         x0 = antes["PRAZO_DU"].iloc[0]
         x1 = depois["PRAZO_DU"].iloc[0]
+        if x1 - x0 > TOLERANCIA_INTERVALO_DU:
+            return None
         y0 = antes[coluna_taxa].iloc[0]
         y1 = depois[coluna_taxa].iloc[0]
 
         y = y0 + (y1 - y0) * ((alvo_du - x0) / (x1 - x0))
         return float(y)
 
-    # 3) Fallback: usa o mais próximo (somente nos extremos da curva)
-    df["diff"] = (df["PRAZO_DU"] - alvo_du).abs()
-    df = df.sort_values("diff")
-    valor = df.iloc[0][coluna_taxa]
-    return float(valor) if pd.notnull(valor) else None
+    return None
 
 @lru_cache(maxsize=1)
 def _carregar_historico_full() -> pd.DataFrame:
@@ -468,9 +515,10 @@ def montar_curva_anbima_variacoes(anos: int) -> pd.DataFrame:
             nominal = None
             real = None
             breakeven = None
+            data_curva = None
         else:
-            data_ref = df_cand["data_curva"].max()
-            df_dia = df_cand[df_cand["data_curva"] == data_ref]
+            data_curva = df_cand["data_curva"].max()
+            df_dia = df_cand[df_cand["data_curva"] == data_curva]
 
             nominal = _extrair_vertice_dia(df_dia, anos, "TAXA_PREF")
             real = _extrair_vertice_dia(df_dia, anos, "TAXA_IPCA")
@@ -481,6 +529,10 @@ def montar_curva_anbima_variacoes(anos: int) -> pd.DataFrame:
         linhas.append(
             {
                 "Data": rotulo,
+                # Data efetiva da curva usada: "Hoje" é a última curva
+                # disponível, que pode ser de dias atrás — o rótulo sozinho
+                # datava a curva velha como se fosse de hoje.
+                "data_curva": data_curva,
                 "Juro Nominal (%)": nominal,
                 "Juro Real (%)": real,
                 "Breakeven (%)": breakeven,

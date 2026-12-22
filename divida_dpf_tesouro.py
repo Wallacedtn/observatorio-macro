@@ -22,6 +22,7 @@ import pandas as pd
 import requests
 
 from config import ALLOW_NETWORK, DATA_DIR
+from escrita_atomica import salvar_csv_atomico
 
 CKAN_PACKAGE = "0998f610-bc25-4ce3-b32c-a873447500c2"
 CKAN_API = ("https://www.tesourotransparente.gov.br/ckan/api/3/action/"
@@ -95,9 +96,7 @@ def salvar(df: pd.DataFrame, base_dir: Path | None = None) -> Path:
                 f"antes do cache ({ref_cache:%m/%Y}); cache preservado.")
     saida = df.copy()
     saida["data"] = pd.to_datetime(saida["data"]).dt.strftime("%Y-%m-%d")
-    temp = path.with_suffix(path.suffix + ".tmp")
-    saida.to_csv(temp, index=False, encoding="utf-8")
-    temp.replace(path)
+    salvar_csv_atomico(saida, path, index=False, encoding="utf-8")
     return path
 
 

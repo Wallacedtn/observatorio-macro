@@ -23,6 +23,7 @@ from config import (
     AGENDA_RELEASES_CSV,
     AGENDA_RELEASES_STATUS_JSON,
 )
+from escrita_atomica import LoteAtomico
 
 
 BLS_ICS_URL = "https://www.bls.gov/schedule/news_release/bls.ics"
@@ -1290,6 +1291,46 @@ def _parse_ecb_mgcgc(html: str) -> pd.DataFrame:
     return df
 
 
+# Evento brasileiro essencial: sem ele a agenda está parcial, mesmo que
+# a fonte tenha voltado com outros eventos (ex.: IBGE só com PMC, BCB só
+# com Focus) ou que EUA/Europa tenham voltado cheios. IPCA/IPCA-15 sai
+# todo mês (janela de 60d sempre tem um numa coleta completa); Copom
+# reúne ~8x/ano (90d sempre tem reunião ou ata). Mesma régua em
+# verificar_dados.check_agenda e exportar_front.agenda.
+_ESSENCIAIS_BR = (
+    # (fonte, rótulo, termos no nome do evento, horizonte em dias)
+    ("IBGE", "IBGE: IPCA/IPCA-15",
+     ("ipca", "preços ao consumidor amplo",
+      "precos ao consumidor amplo"), 60),
+    ("BCB", "BCB: Copom", ("copom",), 90),
+)
+
+
+def _faltam_essenciais_br(df: pd.DataFrame,
+                          hoje: Optional[date] = None) -> list[str]:
+    """Rótulos dos essenciais BR ausentes na janela futura de ``df``."""
+    hoje = hoje or date.today()
+    if df is None or df.empty or not {"data", "evento", "fonte"} \
+            <= set(df.columns):
+        return [rotulo for _, rotulo, _, _ in _ESSENCIAIS_BR]
+    datas = pd.to_datetime(df["data"], errors="coerce").dt.date
+    eventos = df["evento"].astype(str).str.lower()
+    fontes = df["fonte"].astype(str)
+    faltam = []
+    for fonte, rotulo, termos, horizonte in _ESSENCIAIS_BR:
+        limite = hoje + timedelta(days=horizonte)
+        # IPCA-E ("...Amplo Especial") não é o IPCA da grade.
+        casa = eventos.str.contains("|".join(map(re.escape, termos)),
+                                    regex=True)
+        if fonte == "IBGE":
+            casa &= ~eventos.str.contains(r"ipca-e|especial", regex=True)
+        tem = bool(((fontes == fonte) & casa
+                    & (datas >= hoje) & (datas <= limite)).any())
+        if not tem:
+            faltam.append(rotulo)
+    return faltam
+
+
 def atualizar_agenda_releases_csv(
     out_csv: Path = AGENDA_RELEASES_CSV,
     out_status: Path = AGENDA_RELEASES_STATUS_JSON,
@@ -1373,14 +1414,25 @@ def atualizar_agenda_releases_csv(
         ]
 
         bcb_frames: list[pd.DataFrame] = []
+        bcb_falhas: list[str] = []
         for name in wanted:
-            ics_text = _fetch_text(_bcb_agendaics_url(name), timeout=60)
-            df_bcb = _parse_bcb_ics(ics_text, nome_calendario=name)
+            # Falha numa categoria não descarta as demais já coletadas:
+            # retorno parcial do BCB é tratado abaixo (preservação do
+            # essencial + trava), não virando BCB=0 em silêncio.
+            try:
+                ics_text = _fetch_text(_bcb_agendaics_url(name), timeout=60)
+                df_bcb = _parse_bcb_ics(ics_text, nome_calendario=name)
+            except Exception as e:
+                bcb_falhas.append(name)
+                print(f"⚠️ BCB categoria {name!r} falhou: {e!r}")
+                continue
             if df_bcb is not None and not df_bcb.empty:
                 bcb_frames.append(df_bcb)
         df_bcb_all = pd.concat(bcb_frames, ignore_index=True) if bcb_frames else pd.DataFrame()
         frames.append(df_bcb_all)
         fontes["BCB_ics"] = int(len(df_bcb_all))
+        if bcb_falhas:
+            fontes["BCB_categorias_falhas"] = bcb_falhas
     except Exception:
         fontes["BCB_ics"] = 0
 
@@ -1466,51 +1518,64 @@ def atualizar_agenda_releases_csv(
 
     fontes["CN"] = int(cn_total)
 
-    df = pd.concat([f for f in frames if f is not None and not f.empty], ignore_index=True) if frames else pd.DataFrame()
+    frames_cheios = [f for f in frames if f is not None and not f.empty]
+    df = (pd.concat(frames_cheios, ignore_index=True)
+          if frames_cheios else pd.DataFrame())
 
-    # Fonte essencial que caiu nesta rodada (IBGE/BCB voltando 0) não apaga
-    # os eventos futuros dela da agenda anterior: em 21/12/2026 a coleta
-    # perdeu o IBGE em silêncio, o IPCA-15 de 23/12 sumiu da agenda e a
-    # manchete virou um dado dos EUA. Preserva e registra em fontes.
+    # Coleta nova totalmente vazia nunca republica a agenda anterior
+    # com status fresco: levanta e os dois arquivos ficam como estavam
+    # (a auditoria julga a anterior pela idade, sem fingir dado novo).
+    coleta_nova_vazia = df.empty
+
+    # Fonte essencial que caiu OU voltou parcial nesta rodada (IBGE sem
+    # IPCA/IPCA-15 futuro, BCB sem Copom futuro — mesmo com outros
+    # eventos da fonte) não apaga os eventos futuros dela da agenda
+    # anterior: em 21/12/2026 a coleta perdeu o IBGE em silêncio, o
+    # IPCA-15 de 23/12 sumiu da agenda e a manchete virou um dado dos
+    # EUA. Preserva e registra em fontes (status honesto).
     try:
         anterior = pd.read_csv(out_csv, dtype=str).fillna("")
     except Exception:
         anterior = pd.DataFrame()
-    if not anterior.empty and "fonte" in anterior.columns:
+    if not coleta_nova_vazia:
         hoje_iso = date.today().isoformat()
-        for fonte_essencial in ("IBGE", "BCB"):
-            tem_novo = (not df.empty and "fonte" in df.columns
-                        and bool((df["fonte"] == fonte_essencial).any()))
-            if tem_novo:
+        faltam = _faltam_essenciais_br(df)
+        for fonte_essencial, rotulo, _termos, _horizonte in _ESSENCIAIS_BR:
+            if rotulo not in faltam:
                 continue
-            velhos = anterior[(anterior["fonte"] == fonte_essencial)
-                              & (anterior["data"] >= hoje_iso)]
+            tinha_algo = (not df.empty and "fonte" in df.columns
+                          and bool((df["fonte"] == fonte_essencial).any()))
+            if tinha_algo:
+                fontes[f"{fonte_essencial}_parcial"] = 1
+            velhos = pd.DataFrame()
+            if not anterior.empty and {"fonte", "data"} <= set(anterior.columns):
+                velhos = anterior[(anterior["fonte"] == fonte_essencial)
+                                  & (anterior["data"] >= hoje_iso)]
             if not velhos.empty:
                 df = pd.concat([df, velhos], ignore_index=True)
                 fontes[f"{fonte_essencial}_preservado"] = int(len(velhos))
-                print(f"⚠️⚠️ {fonte_essencial} zerou nesta rodada: "
-                      f"{len(velhos)} eventos futuros preservados da "
-                      "agenda anterior.")
-            else:
-                # Anterior também sem a fonte: preservação não resolve.
+                print(f"⚠️⚠️ {rotulo} ausente na coleta nova: "
+                      f"{len(velhos)} eventos futuros de {fonte_essencial} "
+                      "preservados da agenda anterior.")
+            if rotulo in _faltam_essenciais_br(df):
+                # Anterior também sem o essencial: preservação não resolve.
                 fontes[f"{fonte_essencial}_ausente"] = 1
-                print(f"⚠️⚠️ FONTE ESSENCIAL AUSENTE: {fonte_essencial} "
-                      "zerou e a agenda anterior também não tinha "
-                      "eventos futuros dela.")
+                print(f"⚠️⚠️ EVENTO ESSENCIAL AUSENTE: {rotulo} não veio "
+                      "na coleta nem estava na agenda anterior.")
 
-    # IBGE zerou, preservação não tinha o que preservar, mas o resto da
-    # coleta veio: calendário oficial conhecido em vez de agenda sem
-    # IPCA-15/PNAD/IPCA. Coleta inteira vazia não passa por aqui — a
-    # guarda abaixo preserva a agenda anterior.
-    tem_ibge = (not df.empty and "fonte" in df.columns
-                and bool((df["fonte"] == "IBGE").any()))
-    if not df.empty and not tem_ibge:
+    # IBGE sem IPCA/IPCA-15 futuro e preservação sem o que preservar,
+    # mas o resto da coleta veio: calendário oficial conhecido em vez
+    # de agenda sem inflação brasileira. Coleta inteira vazia não
+    # passa por aqui — a guarda abaixo preserva a agenda anterior.
+    if not coleta_nova_vazia and \
+            "IBGE: IPCA/IPCA-15" in _faltam_essenciais_br(df):
         conhecido = _ibge_calendario_conhecido()
         if not conhecido.empty:
             df = pd.concat([df, conhecido], ignore_index=True)
             fontes["IBGE_fallback_conhecido"] = int(len(conhecido))
-            fontes.pop("IBGE_ausente", None)
-            print("⚠️⚠️ IBGE API+HTML zerados: usando calendário "
+            if "IBGE: IPCA/IPCA-15" not in _faltam_essenciais_br(df):
+                fontes.pop("IBGE_ausente", None)
+            print("⚠️⚠️ IBGE sem IPCA/IPCA-15 futuro: usando calendário "
                   f"oficial conhecido ({len(conhecido)} eventos "
                   "futuros). Investigar a coleta, não é o caminho normal.")
 
@@ -1572,20 +1637,25 @@ def atualizar_agenda_releases_csv(
     except Exception:
         eventos_prox_60d = 0
 
-    ok = bool((not df.empty) and (eventos_prox_60d >= 5))
+    # Trava da agenda parcial: retorno cheio de EUA/Europa (ou BR só com
+    # evento não essencial) não aprova nem publica sem IPCA/IPCA-15 e
+    # Copom futuros, mesmo depois de preservação e fallback conhecido.
+    faltam_essenciais = _faltam_essenciais_br(df)
+    ok = bool((not coleta_nova_vazia) and (eventos_prox_60d >= 5)
+              and not faltam_essenciais)
     if not ok:
-        # Coleta vazia/insuficiente nunca sobrescreve a última agenda boa
-        # (nem o status dela): em 2026-12-20 uma coleta sem rede apagou o
-        # CSV válido e a auditoria passou a acusar arquivo inválido.
+        # Coleta vazia/insuficiente/parcial nunca sobrescreve a última
+        # agenda boa (nem o status dela): em 2026-12-20 uma coleta sem
+        # rede apagou o CSV válido e a auditoria passou a acusar arquivo
+        # inválido; em 21/12 uma parcial sem IBGE foi publicada como ok.
         # O chamador registra o erro; a auditoria julga a agenda preservada
         # pela cobertura e pela idade do status, sem fingir dado novo.
         raise RuntimeError(
-            "Agenda: coleta vazia ou insuficiente "
+            "Agenda: coleta vazia, insuficiente ou parcial sem evento "
+            f"brasileiro essencial {faltam_essenciais} "
             f"(eventos={int(len(df))}, próximos 60d={eventos_prox_60d}, fontes={fontes}); "
             "agenda anterior preservada."
         )
-
-    df.to_csv(out_csv, index=False, encoding="utf-8")
 
     status = AgendaStatus(
         ok=ok,
@@ -1594,21 +1664,33 @@ def atualizar_agenda_releases_csv(
         eventos_proximos_60d=eventos_prox_60d,
         fontes=fontes,
         observacao=(
-            ("⚠️ IBGE via calendário conhecido (API+HTML zerados). "
+            ("⚠️ IBGE via calendário conhecido (coleta sem IPCA/IPCA-15 "
+             "futuro). "
              if fontes.get("IBGE_fallback_conhecido") else "")
-            + ("⚠️ Fonte essencial ausente: "
-               + ", ".join(f for f in ("IBGE", "BCB")
-                           if fontes.get(f"{f}_ausente")) + ". "
-               if any(fontes.get(f"{f}_ausente")
+            + ("⚠️ Retorno parcial preservado da agenda anterior: "
+               + ", ".join(
+                   f"{f} ({fontes[f'{f}_preservado']} eventos)"
+                   for f in ("IBGE", "BCB")
+                   if fontes.get(f"{f}_preservado")) + ". "
+               if any(fontes.get(f"{f}_preservado")
                       for f in ("IBGE", "BCB")) else "")
+            + ("⚠️ Categorias do BCB que falharam: "
+               + ", ".join(fontes.get("BCB_categorias_falhas") or [])
+               + ". "
+               if fontes.get("BCB_categorias_falhas") else "")
             + ("Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
                if (fontes.get("CN") or 0) > 0
                else "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB). China falhou ao obter NBS/GACC.")
         ),
     )
 
-    out_status.parent.mkdir(parents=True, exist_ok=True)
-    out_status.write_text(json.dumps(status.__dict__, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # CSV + status serializados antes de qualquer replace: falha de
+    # serialização não toca nenhum dos dois arquivos anteriores.
+    with LoteAtomico() as lote:
+        lote.adicionar_csv(df, out_csv, index=False, encoding="utf-8")
+        lote.adicionar_json(out_status, status.__dict__,
+                            ensure_ascii=False, indent=2, sufixo="\n")
+        lote.confirmar()
 
     return out_csv, out_status
 
@@ -1627,6 +1709,11 @@ def validar_status_agenda_releases_ou_erro(
     except Exception as e:
         raise RuntimeError(f"Agenda: não foi possível ler status ({e})")
 
-    if not bool(payload.get("ok")):
-        fontes = payload.get("fontes") or {}
-        raise RuntimeError(f"Agenda: atualização insuficiente (fontes={fontes})")
+    fontes = payload.get("fontes") or {}
+    # Status legado pode dizer ok com fonte essencial ausente (agenda
+    # parcial publicada antes da trava): ok não basta.
+    ausentes = [f for f in ("IBGE", "BCB") if fontes.get(f"{f}_ausente")]
+    if not bool(payload.get("ok")) or ausentes:
+        raise RuntimeError(
+            "Agenda: atualização insuficiente ou parcial sem evento "
+            f"brasileiro essencial (ausentes={ausentes}, fontes={fontes})")

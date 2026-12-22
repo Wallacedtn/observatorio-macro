@@ -26,16 +26,29 @@ Fontes (troca preparada em 2026-12-20; ver MERCADOS_GLOBAIS_YAHOO.md):
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from io import StringIO
 from pathlib import Path
 from typing import Optional
 from urllib.parse import quote as _url_quote
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("America/Sao_Paulo")
+
+
+def _data_snapshot() -> date:
+    """Dia da coleta em Brasília.
+
+    O job roda em servidor UTC: ``datetime.now()`` local virava o dia às
+    21h de Brasília e a linha de snapshot nascia datada de amanhã.
+    """
+    return datetime.now(TZ).date()
 
 import pandas as pd
 
 from config import ALLOW_NETWORK, MERCADOS_GLOBAIS_CSV
 from data_helpers import _get_with_retry
+from escrita_atomica import salvar_csv_atomico
 
 
 @dataclass(frozen=True)
@@ -109,16 +122,27 @@ def _yahoo_history(ticker: str, range_: str = "2y") -> pd.DataFrame:
         closes = quote.get("close") or []
         if not timestamps or not closes:
             return vazio
-        tz = (result.get("meta") or {}).get("exchangeTimezoneName") or "UTC"
+        meta = result.get("meta") or {}
+        tz = meta.get("exchangeTimezoneName") or "UTC"
+        gmtoffset = meta.get("gmtoffset")
     except Exception:
         return vazio
 
     n = min(len(timestamps), len(closes))
     datas = pd.to_datetime(pd.Series(timestamps[:n]), unit="s", utc=True, errors="coerce")
     try:
+        # Data do pregão no fuso da bolsa: meia-noite em Tóquio é o dia
+        # anterior em UTC; normalizar em UTC datava a Ásia um dia antes.
         datas = datas.dt.tz_convert(tz).dt.tz_localize(None)
     except Exception:
-        datas = datas.dt.tz_localize(None)
+        # Fuso inválido/ausente: usa o offset declarado pela fonte; sem
+        # offset, UTC é a única referência comprovável (nunca o fuso do
+        # servidor, que muda conforme onde o job roda).
+        try:
+            offset = timedelta(seconds=float(gmtoffset))
+        except (TypeError, ValueError):
+            offset = timedelta(0)
+        datas = datas.dt.tz_localize(None) + offset
     df = pd.DataFrame(
         {"data": datas.dt.normalize(), "valor": pd.to_numeric(pd.Series(closes[:n]), errors="coerce")}
     )
@@ -179,7 +203,7 @@ def _fred_series_history(series_id: str, lookback_days: int = 550) -> pd.DataFra
     if not sid:
         return pd.DataFrame(columns=["data", "valor"])
 
-    start = (pd.Timestamp.now().normalize() - pd.Timedelta(days=max(30, int(lookback_days)))).strftime("%Y-%m-%d")
+    start = (pd.Timestamp(_data_snapshot()) - pd.Timedelta(days=max(30, int(lookback_days)))).strftime("%Y-%m-%d")
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
     try:
         # Uma tentativa curta: se o FRED estiver inacessível, a série fica
@@ -407,8 +431,11 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
             "historico anterior preservado."
         )
 
-    # Data de referência do snapshot: hoje (local)
-    snap_date = pd.Timestamp(datetime.now().date())
+    # Data da linha de snapshot: dia da coleta em Brasília. Ela NÃO é a
+    # data de referência de nenhum ativo (cada coluna carrega seu
+    # ``*_data_ref``); datar pelo relógio do servidor (UTC no job) punha
+    # a coleta da noite de Brasília no dia seguinte.
+    snap_date = pd.Timestamp(_data_snapshot())
 
     # Colunas removidas por política "sem proxy" (mantém o snapshot limpo e consistente).
     drop_cols = [
@@ -574,16 +601,21 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
         df_old = _overlay_market_history(df_old, overlay)
 
     df_new = df_new.drop(columns=[c for c in drop_cols if c in df_new.columns], errors="ignore")
+    # Coluna integralmente vazia no snapshot (ativo que falhou nesta
+    # coleta) não entra na sobreposição: ela apagaria a coluna inteira
+    # do histórico se fosse tratada como "valor novo".
+    df_new = df_new.dropna(axis=1, how="all")
 
-    # Evita colunas integralmente vazias em cada bloco antes da união. Além de
-    # manter o arquivo mais limpo, isso impede o aviso de inferência de tipos do
-    # pandas quando uma fonte está temporariamente indisponível.
-    partes = [
-        frame.dropna(axis=1, how="all")
-        for frame in (df_old, df_new)
-        if frame is not None and not frame.empty
-    ]
-    df_all = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=["data"])
+    # Sobreposição POR COLUNA, nunca concat+dedupe da linha inteira:
+    # quando a data do snapshot coincide com uma data do histórico, a
+    # linha nova (com NaN nos ativos que falharam e nas colunas só de
+    # histórico, ex.: minério mensal) substituía a linha antiga e
+    # apagava aqueles valores do dia. Valor novo vence onde existe;
+    # onde é NaN, o histórico permanece.
+    if df_old is None or df_old.empty:
+        df_all = df_new.copy()
+    else:
+        df_all = _overlay_market_history(df_old, df_new)
     df_all = df_all.dropna(subset=["data"])
     value_columns = [column for column in df_all.columns if column != "data"]
     if value_columns:
@@ -603,7 +635,7 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
             "historico anterior preservado."
         )
 
-    df_all.to_csv(MERCADOS_GLOBAIS_CSV, index=False)
+    salvar_csv_atomico(df_all, MERCADOS_GLOBAIS_CSV, index=False)
     return df_all
 
 

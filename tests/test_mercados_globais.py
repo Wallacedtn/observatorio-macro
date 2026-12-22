@@ -133,3 +133,87 @@ def test_yahoo_history_falha_retorna_vazio_sem_levantar(monkeypatch):
     assert df.empty
     assert list(df.columns) == ["data", "valor"]
     assert mg._yahoo_quote("^TNX") is None
+
+
+def test_yahoo_history_data_no_fuso_da_bolsa(monkeypatch):
+    """Meia-noite em Tóquio é o dia anterior em UTC: a data do pregão é
+    a do fuso da bolsa, não a do servidor/UTC."""
+    import mercados_globais as mg
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    # 18/12/2026 00:00 em Tóquio = 17/12 15:00 UTC.
+    ts = int(datetime(2026, 12, 18, tzinfo=ZoneInfo("Asia/Tokyo")).timestamp())
+    payload = {
+        "chart": {"result": [{
+            "meta": {"exchangeTimezoneName": "Asia/Tokyo"},
+            "timestamp": [ts],
+            "indicators": {"quote": [{"close": [50000.0]}]},
+        }]}
+    }
+    monkeypatch.setattr(mg, "ALLOW_NETWORK", True)
+    monkeypatch.setattr(mg, "_get_with_retry", lambda *a, **k: _RespYahoo(payload))
+
+    df = mg._yahoo_history("^N225", range_="5d")
+
+    assert list(df["data"]) == [pd.Timestamp("2026-12-18")]
+
+
+def test_data_snapshot_em_brasilia(monkeypatch):
+    import mercados_globais as mg
+    from datetime import datetime, timezone
+
+    class _Relogio:
+        @staticmethod
+        def now(tz=None):
+            # 22/12 01:30 UTC ainda é 21/12 22:30 em Brasília.
+            instante = datetime(2026, 12, 22, 1, 30, tzinfo=timezone.utc)
+            return instante.astimezone(tz) if tz is not None else instante
+
+    monkeypatch.setattr(mg, "datetime", _Relogio)
+    assert str(mg._data_snapshot()) == "2026-12-21"
+
+
+def test_snapshot_nao_apaga_coluna_do_historico_no_mesmo_dia(
+        monkeypatch, tmp_path):
+    """Ativo que falha na coleta não apaga o valor já gravado naquele
+    dia (concat+dedupe da linha inteira apagava a coluna)."""
+    import mercados_globais as mg
+    from datetime import date
+
+    destino = tmp_path / "mercados_globais.csv"
+    pd.DataFrame({
+        "data": ["2026-12-21"],
+        "dax_nivel": [25000.0],
+        "dax_var_pct": [0.5],
+        "dax_data_ref": ["2026-12-21"],
+        "minerio_ferro_usd": [110.0],
+        "minerio_ferro_data_ref": ["2026-11-01"],
+        "ust_10y": [4.50],
+        "ust_10y_data_ref": ["2026-12-18"],
+    }).to_csv(destino, index=False)
+
+    def _hist(ticker, range_="2y"):
+        if ticker == "^TNX":
+            return pd.DataFrame({
+                "data": pd.to_datetime(["2026-12-18", "2026-12-21"]),
+                "valor": [4.50, 4.60],
+            })
+        return pd.DataFrame(columns=["data", "valor"])
+
+    monkeypatch.setattr(mg, "ALLOW_NETWORK", True)
+    monkeypatch.setattr(mg, "MERCADOS_GLOBAIS_CSV", destino)
+    monkeypatch.setattr(mg, "_data_snapshot", lambda: date(2026, 12, 21))
+    monkeypatch.setattr(mg, "_yahoo_history", _hist)
+    monkeypatch.setattr(
+        mg, "_fred_series_history",
+        lambda sid, **k: pd.DataFrame(columns=["data", "valor"]))
+
+    df = mg.atualizar_mercados_globais_csv().set_index("data")
+    linha = df.loc[pd.Timestamp("2026-12-21")]
+
+    assert linha["ust_10y"] == 4.60
+    assert str(linha["ust_10y_data_ref"])[:10] == "2026-12-21"
+    # DAX e minério falharam nesta coleta: histórico do dia preservado.
+    assert linha["dax_nivel"] == 25000.0
+    assert linha["minerio_ferro_usd"] == 110.0

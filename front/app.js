@@ -175,6 +175,105 @@ function sparkSemanaDe(tile, valor) {
   const sinal = m[1].startsWith("-") ? -Math.abs(d) : Math.abs(d);
   return [valor / (1 + sinal / 100), valor];
 }
+
+/* Grade de tiles (Wallace 21/12 21:51): posição na faixa na face,
+   "vs anterior" com a data do anterior, consequência prática na
+   face, ref. curta na linha do delta (sem linha repetida) e, sem
+   caminho de gráfico honesto, barrinha de posição na faixa com
+   escala — nunca reta inventada nem tile sem visual. */
+const MESES_CURTO = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function dataCurta(t) {
+  const x = String(t || "").trim();
+  let m = x.match(/^(\d{2})\/(\d{2})\/\d{4}$/);
+  if (m) return `${m[1]}/${m[2]}`;
+  m = x.match(/^(\d{2})\/(\d{4})$/);
+  if (m) return `${MESES_CURTO[Number(m[1]) - 1]}/${m[2].slice(2)}`;
+  m = x.match(/^([a-zç]{3})-[a-zç]{3}-([a-zç]{3}) (\d{4})$/);
+  if (m) return `${m[1]}–${m[2]}/${m[3].slice(2)}`;
+  return x;
+}
+function rotuloAnterior(tile) {
+  let r = String(tile.delta_rotulo || "").trim().replace(/^vs\s+/i, "");
+  if (!r) return "";
+  r = r.replace(/^curva anterior \((\d{2}\/\d{2})\/\d{4}\)$/, "$1")
+       .replace(/^12 meses até (\d{2})\/(\d{4})$/,
+         (_, mm, aa) => `12m até ${MESES_CURTO[Number(mm) - 1]}/${aa.slice(2)}`)
+       .replace(/^(\d{2})\/(\d{2})\/\d{4}$/, "$1/$2")
+       .replace(/^(\d{2})\/(\d{4})$/,
+         (_, mm, aa) => `${MESES_CURTO[Number(mm) - 1]}/${aa.slice(2)}`)
+       .replace(/^observação anterior na base$/, "leitura anterior")
+       .replace(/^acumulado de 12 meses até .*$/, "");
+  return r;
+}
+function posicaoFaixa(barra) {
+  if (barra == null) return "";
+  if (barra <= 2) return "no piso da faixa";
+  if (barra <= 20) return "perto do fundo da faixa";
+  if (barra < 40) return "abaixo do meio da faixa";
+  if (barra <= 60) return "no meio da faixa";
+  if (barra < 80) return "acima do meio da faixa";
+  if (barra < 98) return "perto do topo da faixa";
+  return "no teto da faixa";
+}
+function faixaCurta(a, b) {
+  /* Unidade repetida fora: "13,28% a.a.–14,99% a.a." vira
+     "13,28–14,99% a.a."; "R$ -260,1 bi a R$ 111,2 bi" idem. */
+  let x = semBp(a).trim(), y = semBp(b).trim();
+  const un = y.match(/(% a\.a\.|% do PIB|%|p\.p\.|bi|pts)$/);
+  if (un && x.endsWith(un[1])) x = x.slice(0, -un[1].length).trim();
+  if (/^R\$/.test(x) && /^R\$/.test(y)) y = y.replace(/^R\$\s*/, "");
+  if (/^US\$/.test(x) && /^US\$/.test(y)) y = y.replace(/^US\$\s*/, "");
+  return `${x}–${y}`;
+}
+function consequenciaTile(tile, valor, barra) {
+  const n = tile.nome;
+  const d0 = parseNum(tile.delta_curto ?? tile.delta);
+  const d = d0 == null ? null
+    : String(tile.delta_curto ?? tile.delta).trim().startsWith("-") ? -Math.abs(d0) : Math.abs(d0);
+  if (n === "IPCA 12 meses") return valor > 4.5
+    ? "acima do teto: segura o corte da Selic" : "dentro da meta: abre espaço pro corte da Selic";
+  if (n === "IPCA do mês") return "entra nos 12 meses e na correção do IPCA+";
+  if (n === "IPCA-15 do mês") return "antecipa o IPCA cheio do mês";
+  if (n === "Meta Selic") return "pós-fixado rende perto dela";
+  if (n === "CDI 12 meses") {
+    const m = String(tile.leitura || "").match(/([\d,]+)% acima da inflação/);
+    return m ? `ganho real de ${m[1]}% sobre o IPCA` : "régua de quem ficou no pós";
+  }
+  if (n.startsWith("Breakeven")) return `pré ganha se a inflação média ficar abaixo de ${fmt(valor)}%`;
+  if (n === "PTAX venda") return d != null && d < 0
+    ? "dólar mais barato alivia importado e viagem" : "dólar mais caro encarece importado e viagem";
+  if (n === "Ibovespa") return "bolsa longe da máxima: pós segue competindo forte";
+  if (n === "ANBIMA 10a") return "pré longo novo trava essa taxa; se ela subir, o extrato de quem já tem cai";
+  if (n.startsWith("Diferencial")) return barra != null && barra <= 20
+    ? "menor prêmio recente sobre os EUA: ajuda dólar e juro longo"
+    : "prêmio maior pressiona dólar e juro longo";
+  if (n === "UST 10a") return "juro dos EUA alto puxa o dólar e segura o juro longo aqui";
+  if (n === "VIX") return valor < 20 ? "medo baixo: ambiente calmo pra risco"
+    : valor < 30 ? "atenção: risco pede cautela" : "medo alto: dólar e cautela sobem";
+  if (n === "Desemprego PNAD") return "trabalho apertado sustenta consumo e inflação de serviços";
+  if (n === "Dívida bruta") return "investidor exige juro maior no prazo longo";
+  if (n.startsWith("Primário")) return valor < 0
+    ? "conta não fecha antes dos juros: dívida sobe" : "conta fecha antes dos juros: ajuda a dívida";
+  if (n.startsWith("Balança")) return valor >= 0
+    ? "traz dólar e ajuda a segurar o câmbio" : "tira dólar e pressiona o câmbio";
+  if (n === "Inadimplência total") return d != null && d > 0
+    ? "crédito deteriorando: critério com emissor privado" : "atraso cedendo: crédito respirando";
+  if (n.startsWith("Juros às famílias")) return "crédito caro compete com o consumo das famílias";
+  if (n === "Crédito / PIB") return d != null && Math.abs(d) <= 0.05
+    ? "praticamente parado no mês" : d > 0 ? "crédito crescendo mais que a economia"
+    : "crédito encolhendo em relação à economia";
+  const rot = {"IBC-Br mensal":"atividade","PIB t/t":"economia","Indústria PIM m/m":"indústria",
+               "Serviços PMS m/m":"serviços","Varejo PMC m/m":"varejo"}[n];
+  if (rot) {
+    if (valor < 0) return rot === "economia"
+      ? "economia encolhendo pesa em lucro e emprego"
+      : `${rot} caindo pesa em lucro e emprego`;
+    if (valor > 0) return `${rot} crescendo sustenta lucro e emprego`;
+    return `${rot} quase parada: sem empurrão novo`;
+  }
+  return "";
+}
+
 function simples(tile) {
   const valor = parseNum(tile.valor);
   const barra = valor == null ? null : barraDe(tile);
@@ -216,9 +315,18 @@ function simples(tile) {
   const desdeM = String(tile.contexto || "").match(/desde ([a-zç]{3}\/\d{4})/);
   let refEsp = "";
   if (tile.nome === "IPCA 12 meses") refEsp = "meta 3,00% · teto 4,50%";
-  else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50% · pré ganha se inflação média < isso";
+  else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50%";
   else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–30 atenção · acima de 30 medo";
-  else if (faixaM) refEsp = `faixa ${semBp(faixaM[1])}–${semBp(faixaM[2])}${desdeM ? " desde " + desdeM[1] : ""}`;
+  else if (faixaM) {
+    const desde = desdeM ? ` desde ${desdeM[1].replace(/\/(\d{2})(\d{2})$/, "/$2")}` : "";
+    const pos = posicaoFaixa(barra);
+    /* Sem caminho de gráfico, a barrinha mostra a escala min–max;
+       a linha de referência diz só a posição. Com gráfico, a
+       faixa curta entra na mesma linha. */
+    refEsp = caminhoDe(tile).pontos.length >= 2 || tile.escada
+      ? `${pos ? pos + " · " : ""}faixa ${faixaCurta(faixaM[1], faixaM[2])}${desde}`
+      : `${pos || "faixa histórica"}${desde}`;
+  }
   const caminho = caminhoDe(tile);
   return {nomeOriginal: tile.nome, contexto: tile.contexto || "", refEsp,
           caminho: caminho.pontos, janelaRotulo: caminho.rotulo,
@@ -232,7 +340,11 @@ function simples(tile) {
           sparkSemana: Array.isArray(tile.spark_semana) && tile.spark_semana.length >= 2
             ? tile.spark_semana : sparkSemanaDe(tile, valor),
           escada: tile.escada || null,
-          referencia, refData: tile.referencia || "", selo: seloDe(tile, valor, barra), grupo: tile.grupo};
+          referencia, refData: tile.referencia || "", selo: seloDe(tile, valor, barra), grupo: tile.grupo,
+          deltaRotulo: rotuloAnterior(tile), posicao: posicaoFaixa(barra),
+          faixaMin: faixaM ? semBp(faixaM[1]).trim() : "",
+          faixaMax: faixaM ? semBp(faixaM[2]).trim() : "",
+          consequencia: consequenciaTile(tile, valor, barra)};
 }
 const barraHTML = (pos) => pos == null ? "" :
   `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>`;
@@ -1330,18 +1442,35 @@ function gradeHTML(d) {
     const neg = String(t.delta).trim().startsWith("-");
     const pos = String(t.delta).trim().startsWith("+");
     const seta = neg ? "▼ " : pos ? "▲ " : "";
-    const sufixo = pos || neg ? " vs anterior" : "";
+    /* "vs anterior" sem data não diz nada: a data do anterior vem
+       do delta_rotulo (08/09, out/26, 12m até out/26...). */
+    const sufixo = /desde| vs /.test(String(t.delta))
+      ? "" : t.deltaRotulo ? ` vs ${esc(t.deltaRotulo)}`
+      : pos || neg ? " vs anterior" : "";
     /* Seta não substitui sinal: ▲ +0,19 p.p. · ▼ -0,10 p.p. */
     return `<span class="neutro-txt">${seta}${esc(String(t.delta).trim())}</span>${sufixo}`;
+  };
+  const graficoHTML = (t) => {
+    if (t.escada) return escadaHTML(t.escada) +
+      `<div class="t-janela">gráfico: ${escadaRotulo(t.escada)}</div>`;
+    if (t.caminho.length >= 2) return sparkHTML(t.caminho) +
+      (t.janelaDelta ? `<div class="t-janela">gráfico ${t.janelaRotulo}: <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto}</span></div>` : "");
+    /* Sem caminho honesto (buraco na base da curva): barrinha de
+       posição na faixa com escala min–max, marcador neutro —
+       posição não é direção, sem verde/vermelho/âmbar. */
+    if (t.barra != null && t.faixaMin && t.faixaMax) return barraHTML(t.barra) +
+      `<div class="t-faixa-escala"><span>${esc(t.faixaMin)}</span><span>${esc(t.faixaMax)}</span></div>`;
+    return "";
   };
   return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome pra ver o que é e como julgar. Verde subiu, vermelho caiu na janela do gráfico, escrita embaixo dele.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>
           <div class="t-valor">${esc(t.valor)}</div>
-          <div class="t-delta">${deltaHTML(t)}</div>
-          ${t.escada ? escadaHTML(t.escada) + `<div class="t-janela">gráfico: ${escadaRotulo(t.escada)}</div>` : sparkHTML(t.caminho) + (t.caminho.length >= 2 && t.janelaDelta ? `<div class="t-janela">gráfico ${t.janelaRotulo}: <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto}</span></div>` : "")}
-          <div class="t-ref">${esc([t.refEsp || t.referencia || "", t.refData ? "ref. " + t.refData : ""].filter(Boolean).join(" · "))}</div>
+          <div class="t-delta">${deltaHTML(t)}${t.refData ? `<span class="t-refdata">${t.delta ? " · " : ""}ref. ${esc(dataCurta(t.refData))}</span>` : ""}</div>
+          ${graficoHTML(t)}
+          <div class="t-ref">${esc(t.refEsp || t.referencia || "")}</div>
+          ${t.consequencia ? `<div class="t-cons">${esc(t.consequencia)}</div>` : ""}
           ${t.prox ? `<div class="t-prox">próxima divulgação: ${esc(t.prox)}</div>` : ""}</div>`
       ).join("") + `</div>`).join("");
 }

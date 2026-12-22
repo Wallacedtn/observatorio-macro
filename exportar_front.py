@@ -33,9 +33,25 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from escrita_atomica import salvar_texto_atomico
+
 TZ = ZoneInfo("America/Sao_Paulo")
 AUSENTE = "—"
 FORA = "fora da leitura aprovada"
+# Tolerância de prazo do vértice ANBIMA: a grade anda de 126 em 126 DU e
+# o último vértice usual é 2.394 DU (9,5a) para o "~10a". Além de um
+# passo (0,5a) o vértice fica fora — renomear 8a/9a para 10a inventa dado.
+TOLERANCIA_VERTICE_DU = 126
+
+
+def _vertice_na_tolerancia(vertice) -> bool:
+    """Vértice da curva está perto o bastante do prazo que o rótulo diz?"""
+    if not vertice:
+        return False
+    du = _num(vertice.get("du"))
+    anos = _num(vertice.get("years"))
+    return (du is not None and anos is not None
+            and abs(du - anos * 252) <= TOLERANCIA_VERTICE_DU)
 
 
 def _modulos(raiz: Path):
@@ -135,6 +151,39 @@ def _sem_jargao(texto: str) -> str:
     for antes, depois in substituicoes:
         out = out.replace(antes, depois)
     return out
+
+
+# Mesma régua de agenda_releases._ESSENCIAIS_BR / verificar_dados:
+# agenda parcial sem IPCA/IPCA-15 e Copom futuros não publica, mesmo
+# que a auditoria gravada ainda diga ok (CSV trocado depois dela).
+_ESSENCIAIS_BR = (
+    ("IBGE", "IBGE: IPCA/IPCA-15",
+     ("ipca", "preços ao consumidor amplo",
+      "precos ao consumidor amplo"), 60),
+    ("BCB", "BCB: Copom", ("copom",), 90),
+)
+
+
+def _faltam_essenciais_br(raw, hoje, pd) -> list:
+    if raw is None or raw.empty or not {"data", "evento", "fonte"} \
+            <= set(raw.columns):
+        return [rotulo for _, rotulo, _, _ in _ESSENCIAIS_BR]
+    datas = pd.to_datetime(raw["data"], errors="coerce").dt.normalize()
+    eventos = raw["evento"].fillna("").astype(str).str.lower()
+    fontes = raw["fonte"].fillna("").astype(str)
+    inicio = pd.Timestamp(hoje).normalize()
+    faltam = []
+    for fonte, rotulo, termos, horizonte in _ESSENCIAIS_BR:
+        casa = eventos.str.contains("|".join(termos), regex=True)
+        if fonte == "IBGE":  # IPCA-E não é o IPCA da grade
+            casa &= ~eventos.str.contains(r"ipca-e|especial", regex=True)
+        tem = bool(((fontes == fonte) & casa
+                    & datas.between(
+                        inicio, inicio + pd.Timedelta(days=horizonte),
+                        inclusive="both")).any())
+        if not tem:
+            faltam.append(rotulo)
+    return faltam
 
 
 def agenda_porque(evento: str, regiao: str = "") -> str:
@@ -1068,8 +1117,10 @@ class Exportador:
             "observacoes": [
                 "Séries fiscais/externas exibidas no painel atual sem base "
                 "própria na auditoria (dívida, primário, balança, IPCA-15) "
-                "seguem exibidas com fonte e referência próprias; criar "
-                "bases próprias para elas é pendência registrada.",
+                "seguem exibidas com fonte e referência próprias, com o "
+                "frescor conferido pela cadência mensal no exportador "
+                "(defasada sai, atraso é declarado); criar bases próprias "
+                "para elas é pendência registrada.",
             ],
         }
 
@@ -1162,7 +1213,13 @@ class Exportador:
                 base = base[: -len(ending)]
                 break
         ref = f"{base}_data_ref"
-        datas = frame[ref] if ref in frame.columns else frame["data"]
+        if ref not in frame.columns:
+            # Sem a coluna de referência própria, a única data disponível
+            # seria a da coleta (coluna ``data`` do snapshot), que repete
+            # fechamento antigo como se fosse do dia. Série sem data
+            # comprovável fica fora, não datada pela coleta.
+            return self.pd.DataFrame(columns=["data", "valor"])
+        datas = frame[ref]
         serie = self.pd.DataFrame({
             "data": self.pd.to_datetime(datas, errors="coerce"),
             "valor": self.pd.to_numeric(frame[coluna], errors="coerce"),
@@ -1179,8 +1236,12 @@ class Exportador:
             return self.pd.DataFrame(columns=["data", "valor"])
         linhas = []
         for data_curva, parte in frame.groupby("data_curva"):
-            nearest = parte.iloc[
-                (parte["PRAZO_DU"] - anos * 252).abs().argsort().iloc[0]]
+            distancias = (parte["PRAZO_DU"] - anos * 252).abs()
+            if distancias.min() > TOLERANCIA_VERTICE_DU:
+                # Curva truncada nesta data: sem vértice dentro da
+                # tolerância, a data fica fora da série do prazo pedido.
+                continue
+            nearest = parte.iloc[distancias.argsort().iloc[0]]
             valor = _num(nearest[coluna])
             if valor is not None:
                 linhas.append({"data": data_curva, "valor": valor})
@@ -1721,6 +1782,14 @@ class Exportador:
             self.ausente("agenda", FORA)
             return [], None
         raw = term.read_csv(self.raiz, "data/agenda/agenda_releases.csv")
+        faltam = _faltam_essenciais_br(
+            raw, self.agora.replace(tzinfo=None), self.pd)
+        if faltam:
+            self.ausente(
+                "agenda",
+                "agenda parcial: sem evento brasileiro essencial "
+                "futuro (" + ", ".join(faltam) + ")")
+            return [], None
         eventos = self.m["expectativas_focus"].prepare_agenda_events(
             raw, today=self.pd.Timestamp(self.agora.replace(tzinfo=None)), days=30)
         if eventos.empty:
@@ -1920,7 +1989,8 @@ class Exportador:
               delta_modo="pp", ref_fmt="%m/%Y", valor=None, delta=None,
               referencia=None, delta_decimais=2, delta_texto=None,
               explicacao="", leitura="", contexto="", contexto_frame=None,
-              contexto_kwargs=None, delta_rotulo=None, proxima=None):
+              contexto_kwargs=None, delta_rotulo=None, proxima=None,
+              cadencia_sem_base="mensal"):
         term = self.m["term"]
         base = {"grupo": grupo, "nome": nome, "fonte": fonte,
                 "significado": significado, "explicacao": explicacao,
@@ -1936,6 +2006,8 @@ class Exportador:
                     "leitura": "Sem leitura nesta edição: base fora da "
                                "leitura aprovada, número não exibido."}
         anterior_ref = None
+        ref_data = None
+        aviso_frescor = ""
         spark_frame = frame if frame is not None else contexto_frame
         if frame is not None:
             valor, delta_pp, ref = self._ultimo(frame)
@@ -1953,6 +2025,7 @@ class Exportador:
             else:
                 delta = delta_pp
             referencia = ref.strftime(ref_fmt)
+            ref_data = ref
             if len(frame) >= 2:
                 anterior_ref = frame.iloc[-2]["data"].strftime(ref_fmt)
         if valor is None:
@@ -1964,6 +2037,38 @@ class Exportador:
                                 "base fora da leitura aprovada",
                     "leitura": "Sem leitura nesta edição: número não "
                                "disponível na base aprovada."}
+        if fonte is None:
+            # Tile sem base própria na auditoria (IPCA-15, dívida,
+            # primário, balança): ninguém vigia o frescor dele, então a
+            # cadência é conferida aqui. Defasado/sem referência sai
+            # (ausência declarada); em atenção, o atraso é dito na
+            # leitura — número velho nunca aparece como se fosse novo.
+            freshness = self.m["data_freshness"]
+            ref_frescor = ref_data if ref_data is not None else referencia
+            estado, _motivo = freshness.freshness_state(
+                ref_frescor, cadencia_sem_base, now=self.agora)
+            base["frescor"] = estado
+            if estado in ("defasado", "indisponivel"):
+                detalhe = (f"última referência {referencia}"
+                           if referencia and referencia != AUSENTE
+                           else "sem referência datada")
+                return {**base, "spark": [], "referencia_detalhe": "",
+                        "valor": AUSENTE,
+                        "delta": "referência defasada",
+                        "referencia": referencia or AUSENTE,
+                        "delta_rotulo": "sem delta: referência fora da "
+                                        "cadência esperada",
+                        "contexto": "sem contexto histórico nesta edição: "
+                                    "referência defasada",
+                        "leitura": "Sem leitura nesta edição: série sem "
+                                   "base própria na auditoria e "
+                                   f"{detalhe}, fora da cadência "
+                                   f"{cadencia_sem_base} esperada — número "
+                                   "não exibido."}
+            if estado == "atencao":
+                aviso_frescor = (
+                    f"Referência de {referencia}, aguardando divulgação "
+                    "mais recente (série sem base própria na auditoria). ")
         if delta_texto is not None:
             pass
         elif delta is None:
@@ -1992,6 +2097,8 @@ class Exportador:
                             "contextualizar o nível")
         if callable(leitura):
             leitura = leitura(valor, delta)
+        if aviso_frescor:
+            leitura = aviso_frescor + (leitura or significado)
         spark, spark_janela = _spark_com_janela(spark_frame)
         # Gráfico de direção = janela do número ao lado (combinado
         # Wallace): grade usa o delta, card grande usa a semana.
@@ -2166,7 +2273,7 @@ class Exportador:
                             sufixo=" (decisão da Selic, que guia o CDI)")))
         curve = term.curve_data(self.raiz) if self.ok(term.SRC_CURVAS) else None
         v5 = next((v for v in (curve or {}).get("vertices", [])
-                   if v["years"] == 5), None)
+                   if v["years"] == 5 and _vertice_na_tolerancia(v)), None)
         pref5 = self._serie_curva(5, "TAXA_PREF")
         real5 = self._serie_curva(5, "TAXA_IPCA")
         breakeven_frame = self.pd.DataFrame(columns=["data", "valor"])
@@ -2252,6 +2359,15 @@ class Exportador:
             term.anbima_10y(self.raiz) if self.ok(term.SRC_CURVAS)
             else (None, None, None))
         anbima10_frame = self._serie_curva(10, "TAXA_PREF")
+        if anbima is not None and (
+                anbima10_frame.empty
+                or anbima_ref is None
+                or self.pd.Timestamp(anbima10_frame.iloc[-1]["data"])
+                != self.pd.Timestamp(anbima_ref)):
+            # Curva mais recente sem vértice de ~10a dentro da tolerância
+            # (série tolerada não alcança a data da curva): o tile sai em
+            # vez de exibir o vértice distante com rótulo de 10 anos.
+            anbima, anbima_delta = None, None
         anbima_semana, _ = abertura.week_text(
             list(zip(anbima10_frame["data"], anbima10_frame["valor"])),
             mode="bp", decimals=0, suffix=" bp") \
@@ -2600,8 +2716,19 @@ class Exportador:
             return {"data": None, "vertices": [],
                     "explicacao": explicacao_base + " Nesta edição não há "
                     "curva na base aprovada."}
-        v5 = next((v for v in curve["vertices"] if v["years"] == 5), None)
+        vertices = [v for v in curve["vertices"]
+                    if _vertice_na_tolerancia(v)]
+        fora_tolerancia = [v["years"] for v in curve["vertices"]
+                           if not _vertice_na_tolerancia(v)]
+        v5 = next((v for v in vertices if v["years"] == 5), None)
         explicacao = explicacao_base
+        if fora_tolerancia:
+            prazos = ", ".join(f"{ano}a" for ano in fora_tolerancia)
+            explicacao += (
+                f" Vértice(s) de {prazos} fora desta edição: a curva de "
+                f"{curve['date']:%d/%m/%Y} não tem ponto dentro da "
+                "tolerância de prazo (±126 dias úteis) para esse(s) "
+                "prazo(s), e ponto distante não é renomeado.")
         if v5:
             explicacao += (
                 f" Em 5 anos ({curve['date']:%d/%m/%Y}): prefixada "
@@ -2639,7 +2766,7 @@ class Exportador:
                 "delta_1mes_bp": (
                     term.fmt_br(v["delta_bp"], 0, " bp", signed=True)
                     if v["delta_bp"] is not None else AUSENTE),
-            } for v in curve["vertices"]],
+            } for v in vertices],
             "serie": {  # curva completa p/ gráfico do front
                 "anos": [_round(a, 3) for a in curve["years"]],
                 "prefixada": [_round(r) for r in curve["rates"]],
@@ -3261,7 +3388,7 @@ class Exportador:
                 cdi_aa = ((1 + diario / 100) ** 252 - 1) * 100
         curve = term.curve_data(self.raiz) if self.ok(term.SRC_CURVAS) else None
         v5 = next((v for v in (curve or {}).get("vertices", [])
-                   if v["years"] == 5), None)
+                   if v["years"] == 5 and _vertice_na_tolerancia(v)), None)
         ipca_focus = self._focus_value("IPCA", self.agora.year + 1)
         simulador = {
             "selic": _round(selic),
@@ -3535,11 +3662,8 @@ def main(argv=None) -> int:
              else datetime.now(TZ))
     dados = exportar(args.raiz, agora)
     saida = args.saida or (args.raiz / "front" / "dados.json")
-    saida.parent.mkdir(parents=True, exist_ok=True)
     texto = json.dumps(dados, ensure_ascii=False, indent=1) + "\n"
-    temporario = saida.with_suffix(".json.tmp")
-    temporario.write_text(texto, encoding="utf-8")
-    temporario.replace(saida)  # escrita atômica: nunca JSON pela metade
+    salvar_texto_atomico(saida, texto, encoding="utf-8")
     aud = dados["auditoria"]
     print(f"{saida}: {len(texto.encode('utf-8'))} bytes · "
           f"auditoria {aud['ok']}/{aud['total']} ok, "

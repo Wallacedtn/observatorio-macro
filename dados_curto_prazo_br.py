@@ -13,6 +13,7 @@ from dateutil.relativedelta import relativedelta
 from icalendar import Calendar
 
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 def _to_float_scalar(val: Any) -> float:
     """
     Converte de forma segura um valor vindo de pandas para float nativo.
@@ -992,11 +993,7 @@ def atualizar_cache_curto_prazo() -> None:
         data_final=hoje,
     )
     if not df_selic.empty:
-        df_selic.to_csv(
-            CAMINHO_SGS_SELIC,
-            index=False,
-            date_format="%Y-%m-%d",
-        )
+        salvar_csv_atomico(df_selic, CAMINHO_SGS_SELIC, index=False, date_format="%Y-%m-%d")
 
     # ---------- CDI diário – 2 anos ----------
     df_cdi = buscar_cdi_diario(
@@ -1004,22 +1001,14 @@ def atualizar_cache_curto_prazo() -> None:
         data_final=hoje,
     )
     if not df_cdi.empty:
-        df_cdi.to_csv(
-            CAMINHO_SGS_CDI,
-            index=False,
-            date_format="%Y-%m-%d",
-        )
+        salvar_csv_atomico(df_cdi, CAMINHO_SGS_CDI, index=False, date_format="%Y-%m-%d")
 
     # ---------- PTAX venda – 2 anos ----------
     # aqui NÃO passamos data_inicial/data_final,
     # porque a própria função buscar_ptax_venda já cuida disso
     df_ptax = buscar_ptax_venda()
     if not df_ptax.empty:
-        df_ptax.to_csv(
-            CAMINHO_SGS_PTAX,
-            index=False,
-            date_format="%Y-%m-%d",
-        )
+        salvar_csv_atomico(df_ptax, CAMINHO_SGS_PTAX, index=False, date_format="%Y-%m-%d")
 
 # =============================================================================
 # FUNÇÃO PRINCIPAL – CARREGA TUDO

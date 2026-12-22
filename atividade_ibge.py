@@ -8,6 +8,7 @@ from typing import Optional
 
 from config import ALLOW_NETWORK
 from data_helpers import _get_with_retry
+from escrita_atomica import salvar_csv_atomico
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -156,9 +157,7 @@ def _validar_e_salvar_pib(df: pd.DataFrame, out_path: Path = PIB_TRIMESTRAL_CSV)
             raise RuntimeError("PIB: resposta oficial regrediu a referência; cache preservado.")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = out_path.with_suffix(out_path.suffix + ".tmp")
-    valid.to_csv(temp_path, index=False, date_format="%Y-%m-%d")
-    temp_path.replace(out_path)
+    salvar_csv_atomico(valid, out_path, index=False, date_format="%Y-%m-%d")
     return valid
 
 
@@ -220,9 +219,7 @@ def _validar_e_salvar(df: pd.DataFrame, out_path: Path, nome: str) -> pd.DataFra
             )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    temp_path = out_path.with_suffix(out_path.suffix + ".tmp")
-    valid.to_csv(temp_path, index=False, date_format="%Y-%m-%d")
-    temp_path.replace(out_path)
+    salvar_csv_atomico(valid, out_path, index=False, date_format="%Y-%m-%d")
     return valid
 
 

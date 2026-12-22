@@ -18,6 +18,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image
+from escrita_atomica import salvar_csv_atomico
 try:
     import feedparser  # type: ignore
 except Exception:  # pragma: no cover
@@ -1956,7 +1957,7 @@ def atualizar_noticias_multifonte_csv(
             pass
 
     NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(NOTICIAS_CSV, index=False)
+    salvar_csv_atomico(df, NOTICIAS_CSV, index=False)
     print(f"[NOTICIAS] CSV multi-fonte atualizado com {len(df)} itens em {NOTICIAS_CSV}")
     return df
 
@@ -2082,7 +2083,7 @@ def atualizar_noticias_agencia_brasil_csv(
             pass
 
     NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(NOTICIAS_CSV, index=False)
+    salvar_csv_atomico(df, NOTICIAS_CSV, index=False)
 
     print(f"[NOTICIAS] CSV atualizado com {len(df)} itens em {NOTICIAS_CSV}")
     return df
@@ -2196,7 +2197,7 @@ def enriquecer_conteudo_noticias_para_links(
     if updated > 0:
         try:
             NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
-            df.to_csv(NOTICIAS_CSV, index=False)
+            salvar_csv_atomico(df, NOTICIAS_CSV, index=False)
         except Exception:
             pass
 

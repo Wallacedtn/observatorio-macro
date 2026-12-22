@@ -11,6 +11,7 @@ import requests
 from pathlib import Path
 
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 
 logger = logging.getLogger(__name__)
 
@@ -159,7 +160,7 @@ def atualizar_divida_bruta_csv(n_ultimos: int = 240) -> pd.DataFrame:
     # garante diretório
     CSV_DIVIDA_BRUTA.parent.mkdir(parents=True, exist_ok=True)
 
-    df.to_csv(CSV_DIVIDA_BRUTA, index=False)
+    salvar_csv_atomico(df, CSV_DIVIDA_BRUTA, index=False)
 
     logger.info(
         "CSV de Dívida Bruta GG atualizado (%d linhas) em %s",
@@ -182,7 +183,7 @@ def atualizar_resultado_primario_csv() -> pd.DataFrame:
         raise RuntimeError("Não foi possível atualizar o CSV de Resultado Primário.")
 
     CSV_RESULTADO_PRIMARIO.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(CSV_RESULTADO_PRIMARIO, index=False)
+    salvar_csv_atomico(df, CSV_RESULTADO_PRIMARIO, index=False)
 
     logger.info(
         "CSV de Resultado Primário GC atualizado (%d linhas) em %s",
@@ -404,7 +405,7 @@ def _carregar_divida_bruta() -> tuple[
         # tenta salvar de volta no CSV, mas sem travar se der erro
         try:
             CSV_DIVIDA_BRUTA.parent.mkdir(parents=True, exist_ok=True)
-            df.to_csv(CSV_DIVIDA_BRUTA, index=False)
+            salvar_csv_atomico(df, CSV_DIVIDA_BRUTA, index=False)
         except Exception as exc:
             logger.warning(
                 "Não consegui atualizar CSV de Dívida Bruta em %s: %s",
@@ -619,7 +620,7 @@ def _carregar_pnad_desemprego_offline_first() -> pd.DataFrame:
 
     try:
         CSV_PNAD_DESEMPREGO.parent.mkdir(parents=True, exist_ok=True)
-        df_online.to_csv(CSV_PNAD_DESEMPREGO, index=False)
+        salvar_csv_atomico(df_online, CSV_PNAD_DESEMPREGO, index=False)
     except Exception as exc:  # noqa: BLE001
         logger.warning("PNAD: não consegui atualizar CSV em %s: %s", CSV_PNAD_DESEMPREGO, exc)
 
@@ -633,7 +634,7 @@ def atualizar_pnad_desemprego_csv() -> pd.DataFrame:
         raise RuntimeError("Não foi possível atualizar o CSV de desemprego (PNAD).")
 
     CSV_PNAD_DESEMPREGO.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(CSV_PNAD_DESEMPREGO, index=False)
+    salvar_csv_atomico(df, CSV_PNAD_DESEMPREGO, index=False)
     logger.info("CSV de desemprego (PNAD) atualizado (%d linhas) em %s", len(df), CSV_PNAD_DESEMPREGO)
     return df
 
@@ -785,7 +786,7 @@ def _carregar_resultado_primario_real_ipea_style() -> Tuple[
     if ALLOW_NETWORK:
         try:
             CSV_RESULTADO_PRIMARIO.parent.mkdir(parents=True, exist_ok=True)
-            df.to_csv(CSV_RESULTADO_PRIMARIO, index=False)
+            salvar_csv_atomico(df, CSV_RESULTADO_PRIMARIO, index=False)
         except Exception as exc:  # noqa: BLE001
             logger.warning(
                 "Não consegui atualizar CSV de Resultado Primário em %s: %s",

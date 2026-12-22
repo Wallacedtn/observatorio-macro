@@ -13,6 +13,7 @@ import requests
 import urllib3
 
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 
 # O IPEA está com problema de certificado SSL.
 # Esta linha desativa o aviso de "InsecureRequestWarning"
@@ -156,7 +157,7 @@ def atualizar_historico_ibovespa(caminho: str = HIST_PATH) -> pd.DataFrame:
     df = df.sort_values("data").reset_index(drop=True)
 
     # Salva em disco
-    df.to_csv(caminho, index=False, encoding="utf-8")
+    salvar_csv_atomico(df, caminho, index=False, encoding="utf-8")
 
     return df
 

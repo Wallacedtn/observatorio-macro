@@ -11,6 +11,7 @@ import pandas as pd
 import requests
 
 from config import ALLOW_NETWORK
+from escrita_atomica import salvar_csv_atomico
 
 BASE_DIR = Path(__file__).resolve().parent
 CSV_CAGED_SALDO = BASE_DIR / "data" / "mercado_trabalho" / "caged_saldo_brasil.csv"
@@ -89,7 +90,7 @@ def atualizar_caged_saldo_brasil_csv(max_anos: int = 10) -> pd.DataFrame:
     df = baixar_caged_saldo_ipeadata(max_anos=max_anos)
 
     CSV_CAGED_SALDO.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(CSV_CAGED_SALDO, index=False)
+    salvar_csv_atomico(df, CSV_CAGED_SALDO, index=False)
 
     print(
         f"[CAGED] CSV atualizado com {len(df)} linhas em {CSV_CAGED_SALDO}"

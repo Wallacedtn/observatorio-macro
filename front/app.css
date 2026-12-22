@@ -269,3 +269,12 @@ table td{overflow-wrap:break-word}
   .brasil-tab .c-leitura{width:48%}.brasil-tab .c-ref{display:none}
   .brasil-tab td:nth-child(4),.brasil-tab th:nth-child(4){display:none}
 }
+
+/* Grade de tiles 21/12 21:51: consequência na face, ref. curta na
+   linha do delta, barrinha de posição neutra sem caminho honesto */
+.tile{display:flex;flex-direction:column}
+.barra span{background:#e6edf7}
+.t-refdata{color:#71809a;font-size:11px;white-space:nowrap}
+.t-faixa-escala{display:flex;justify-content:space-between;font-size:10px;color:#71809a;margin-top:1px;font-variant-numeric:tabular-nums}
+.t-cons{font-size:11.5px;color:#c3cede;line-height:1.4;margin-top:auto;padding-top:7px}
+.tile .t-prox{margin-top:3px}
