@@ -2054,7 +2054,8 @@ function telaHoje(d) {
         sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — a prévia mede do meio do mês passado ao meio deste mês; o Focus é o mês cheio inteiro: referência, não o mesmo número esperado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário e quem travou taxa ganha.`;
       } else {
         const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}` : "",
-          espCurta ? (ehRef ? `sem consenso da decisão na base · ${espCurta}` : `esperado ${espCurta}`) : "",
+          espCurta ? (ehRef ? `sem consenso da decisão na base · ${espCurta}` : `esperado ${espCurta}`)
+            : (/ipca-15/i.test(alto.evento || "") ? "sem consenso da prévia coletado" : ""),
           alto.ano_passado ? `ano passado ${String(alto.ano_passado).replace(/\s+em \d{2}\/\d{2}$/, "")}` : ""].filter(Boolean).join(" · ");
         sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}`;
       }

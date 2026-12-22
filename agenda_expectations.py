@@ -6,6 +6,22 @@ import pandas as pd
 
 def event_expectation(event, event_end, *, now=None, path=None):
     text=str(event).casefold()
+    # Consenso curado geral da agenda: só entra com fonte, data do
+    # evento e validade; vencido ou de outro evento, some. Sem fonte
+    # gratuita estruturada de consenso (Broadcast/Valor/Bloomberg são
+    # pagos), a curadoria é manual e datada — nunca Focus de outra
+    # série disfarçado de esperado.
+    try:
+        curado=json.loads((Path(__file__).parent/'data/agenda/consenso_curado.json').read_text(encoding='utf-8-sig'))
+        clock=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
+        clock=clock.tz_localize('UTC') if clock.tzinfo is None else clock.tz_convert('UTC')
+        for item in curado.get('consensos',[]):
+            if str(item.get('evento_contem','')).casefold() in text and \
+               pd.Timestamp(event_end).date()==pd.Timestamp(item['data_evento']).date() and \
+               clock<pd.Timestamp(item['valid_until']):
+                return {'curado':True, **item}
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
     if not any(term in text for term in ('bce:', 'ecb:')) or 'monetária' not in text:
         return None
     try:

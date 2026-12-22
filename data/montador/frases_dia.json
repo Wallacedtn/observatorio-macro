@@ -3,13 +3,13 @@
   "frases": {
     "captacao": {
       "direto": [
-        "Hoje é o último dia antes do resultado da inflação. Quarta sai a prévia (IPCA-15) — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia, mas mostra o tamanho da inflação que o mercado espera para o mês. Se a prévia vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraca, a condição boa some da mesa.",
+        "Hoje é o último dia antes do resultado da inflação. Quarta sai a prévia (IPCA-15) — o consenso do mercado espera alta de 0,67% no mês, contra 0,22% em novembro. Se a prévia vier forte, a Selic fica nos 13,75% por mais tempo; se vier fraca, a condição boa some da mesa.",
         "Por isso não vale esperar quarta para decidir: tenho {produto} para te mostrar hoje e nós decidimos antes do dado, com a condição de hoje na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."
       ],
       "consultivo": [
-        "Posso te mostrar uma operação antes de quarta, quando sai a prévia da inflação? Para referência, o Focus do IPCA cheio de dezembro está em 0,70% — não é a expectativa da prévia — e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
+        "Posso te mostrar uma operação antes de quarta, quando sai a prévia da inflação? o consenso do mercado espera alta de 0,67% no mês, contra 0,22% em novembro — e a inflação em 12 meses está em 4,82%, acima do teto da meta. É o tipo de dado que define por quanto tempo a Selic fica em 13,75%.",
         "Se esperarmos o número, decidimos junto com todo mundo — e condição boa de {produto} não fica esperando. Decidindo hoje, você usa a condição atual, sem depender do número de quarta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós olharmos isso com calma, com os números na mesa."
@@ -17,27 +17,27 @@
     },
     "saldo_parado": {
       "direto": [
-        "Aplicamos parte ou a totalidade do seu saldo em conta? Quarta sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia — e saldo parado não rende nada enquanto a inflação em 12 meses está em 4,82%.",
+        "Aplicamos parte ou a totalidade do seu saldo em conta? Quarta sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e saldo parado não rende nada enquanto a inflação em 12 meses está em 4,82%.",
         "Esperar o dado não melhora sua posição: se a inflação confirmar, a Selic segue em 13,75% e você perdeu dias de rendimento; se vier menor, a condição de {produto} que tenho hoje pode mudar junto. Melhor dar destino ao saldo agora.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mostro as opções."
       ],
       "consultivo": [
         "Podemos dar um destino melhor para o seu saldo em conta? Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
-        "Quarta sai a prévia da inflação; para referência, o Focus do IPCA cheio de dezembro está em 0,70% — não é a expectativa da prévia. Esperar para decidir parece cautela, mas aqui custa dos dois lados: inflação forte mantém o juro alto e você ficou fora; inflação fraca pode derrubar a condição de {produto} que existe hoje. Aplicando agora, você não perde nem o rendimento nem a condição de hoje.",
+        "Quarta sai a prévia da inflação, com consenso do mercado em alta de 0,67% no mês, contra 0,22% em novembro. Esperar para decidir parece cautela, mas aqui custa dos dois lados: inflação forte mantém o juro alto e você ficou fora; inflação fraca pode derrubar a condição de {produto} que existe hoje. Aplicando agora, você não perde nem o rendimento nem a condição de hoje.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós definirmos quanto aplicar e em qual prazo."
       ]
     },
     "realocacao": {
       "direto": [
-        "Podemos revisar uma parte da sua alocação antes de quarta? Sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia — e é esse dado que mexe na expectativa de quando a Selic sai dos 13,75%.",
+        "Podemos revisar uma parte da sua alocação antes de quarta? Sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e é esse dado que mexe na expectativa de quando a Selic sai dos 13,75%.",
         "Minha proposta é mover uma parte para {produto}. Esperar quarta parece prudente, mas é o contrário: se o dado vier fraco, as taxas podem cair na hora e a condição de hoje desaparecer. Se vier forte, você já fez a troca com a condição atual.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós olharmos os números juntos."
       ],
       "consultivo": [
-        "Podemos revisitar sua alocação com um dado concreto? Quarta sai a prévia da inflação, o Focus do IPCA cheio de dezembro está em 0,70% para referência (não é a expectativa da prévia) e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
+        "Podemos revisitar sua alocação com um dado concreto? Quarta sai a prévia da inflação, o consenso do mercado espera alta de 0,67% no mês e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes da decisão do Banco Central.",
         "É por isso que faz sentido mover uma parte para {produto} agora, e não depois do dado. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo hoje, a troca é feita com ela na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós compararmos com o que você tem hoje, posição a posição."
@@ -45,13 +45,13 @@
     },
     "dinheiro_novo": {
       "direto": [
-        "Quando esse recurso novo entrar, já deixamos o destino definido? Quarta sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia — e é esse dado que pode mexer nas taxas antes mesmo de o dinheiro chegar.",
+        "Quando esse recurso novo entrar, já deixamos o destino definido? Quarta sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e é esse dado que pode mexer nas taxas antes mesmo de o dinheiro chegar.",
         "Minha sugestão é {produto}, para ele já começar rendendo na chegada. Esperar o dado e depois decidir significa dinheiro parado na conta nos primeiros dias — justamente com a Selic em 13,75%, quando cada dia parado custa caro.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor e data."
       ],
       "consultivo": [
-        "Podemos definir o destino desse recurso novo antes de ele entrar? O cenário de hoje é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia.",
+        "Podemos definir o destino desse recurso novo antes de ele entrar? O cenário de hoje é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
         "Se esperarmos o dado para só então pensar, o dinheiro chega, fica parado e nós decidimos correndo — possivelmente com condição pior, se a inflação vier menor e as taxas caírem. Deixando {produto} escolhido agora, o recurso entra já rendendo, sem dia parado na conta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor, data e prazo."
@@ -60,12 +60,12 @@
     "liquidez_vencendo": {
       "direto": [
         "Com esse vencimento chegando fora, podemos trazer o recurso para cá? Tenho {produto} para reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.",
-        "E tem o timing: quarta sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia. Esperar o dado para reaplicar deixa o dinheiro parado e ainda corre o risco de a condição mudar se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
+        "E tem o timing: quarta sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês. Esperar o dado para reaplicar deixa o dinheiro parado e ainda corre o risco de a condição mudar se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos a transferência."
       ],
       "consultivo": [
-        "Posso te propor o destino desse vencimento antes de ele cair na conta? Hoje a Selic está em 13,75%, a inflação em 12 meses em 4,82% e, quarta, sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia.",
+        "Posso te propor o destino desse vencimento antes de ele cair na conta? Hoje a Selic está em 13,75%, a inflação em 12 meses em 4,82% e, quarta, sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
         "Se esperarmos o vencimento e o dado para decidir, o recurso fica parado justamente no juro mais alto — e, se a inflação surpreender para baixo, a condição de {produto} que consigo hoje pode não estar mais lá. Trazendo para cá com a reaplicação já combinada, você não perde um dia de rendimento nem a condição atual.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos valor e data da transferência."
@@ -74,12 +74,12 @@
     "retencao": {
       "direto": [
         "Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? Tenho {produto} e te passo taxa, prazo, risco e rendimento líquido para comparar item a item.",
-        "Quarta sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia — mas esperar o dado não muda essa comparação, só pode mudar a condição, e para pior, se a inflação vier menor. Com a Selic em 13,75%, vale comparar com a condição que existe hoje, não com a que sobrar depois do dado.",
+        "Quarta sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — mas esperar o dado não muda essa comparação, só pode mudar a condição, e para pior, se a inflação vier menor. Com a Selic em 13,75%, vale comparar com a condição que existe hoje, não com a que sobrar depois do dado.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mando os números."
       ],
       "consultivo": [
-        "Posso te mostrar a conta completa antes de você movimentar? Se a decisão for pelos números, é essa conta que vale. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia.",
+        "Posso te mostrar a conta completa antes de você movimentar? Se a decisão for pelos números, é essa conta que vale. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses e, quarta, a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
         "Esperar quarta não melhora a comparação: o dado mexe com a expectativa de juro para todo mundo ao mesmo tempo, e a condição de {produto} que tenho hoje pode mudar junto com as taxas. Comparando agora, você decide com a condição real na mesa, não com uma promessa pós-dado.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos item a item."
@@ -94,7 +94,7 @@
       ],
       "consultivo": [
         "Podemos revisitar sua previdência com o calendário a favor? se for PGBL e você declarar no modelo completo, aporte até o fim do ano deduz até 12% da renda tributável, e a previdência ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o aporte também entra num juro alto, não num dinheiro parado.",
-        "Quarta sai a prévia da inflação — para referência, o Focus do IPCA cheio de dezembro está em 0,70%, que não é a expectativa da prévia — e faz sentido olhar o dado, mas esperar esse dado não é motivo para adiar o aporte: no PGBL de quem declara no modelo completo, o benefício fiscal é do ano-calendário e não volta em janeiro. Nós escolhe {produto} agora e ajusta a carteira depois do dado.",
+        "Quarta sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e faz sentido olhar o dado, mas esperar esse dado não é motivo para adiar o aporte: no PGBL de quem declara no modelo completo, o benefício fiscal é do ano-calendário e não volta em janeiro. Nós escolhemos {produto} agora e ajustamos a carteira depois do dado.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós montarmos os dois cenários com os seus números."
       ]

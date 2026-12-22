@@ -22,18 +22,15 @@ def test_manchete_ipca15_sem_chamar_focus_de_esperado():
         "dias": 1, "data": "23/12/2026", "hora": "09:00",
         "anterior_curto": "0,22%",
         "anterior": "IPCA-15 (%): 0,22 (11/2026)",
-        "expectativa_curta": "referência Focus IPCA cheio de dez/26: 0,70%",
-        "expectativa": "Focus IPCA 12/2026: 0,70% (coleta até 18/12/2026)",
+        "expectativa_curta": "0,67% · consenso Bloomberg via Exame",
+        "expectativa": "consenso da prévia: 0,67% no mês · 5,07% em 12 meses (mediana Bloomberg citada pela Exame (21/12/2026))",
         "ano_passado": "0,25% em 12/25", "porque": "",
     }]
     manchete, sub = exp._manchete({}, agenda, [], None, None, False)
     assert "prévia da inflação (IPCA-15)" in manchete
-    assert "esperado 0,70" not in sub and "esperado" not in sub.split("—")[0]
-    for trecho in ("anterior 0,22% em nov/26", "ano passado 0,25% em 12/25",
-                   "sem consenso da prévia na base",
-                   "referência Focus IPCA cheio de dez/26: 0,70%",
-                   "coleta até 18/12", "mês cheio inteiro",
-                   "pré longo perde na marcação"):
+    assert "0,70" not in sub and "Focus" not in sub
+    for trecho in ("anterior 0,22%", "esperado 0,67% · consenso Bloomberg via Exame",
+                   "ano passado 0,25% em 12/25"):
         assert trecho in sub, trecho
 
 
@@ -68,7 +65,7 @@ def test_curadoria_fato_de_hoje_no_topo_agencia_ontem_nao_enterra():
 
 def test_front_espelho_manchete_agenda_noticias():
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert "sem consenso da prévia na base" in app
+    assert "sem consenso da prévia coletado" in app
     assert "mês cheio inteiro: referência, não o mesmo número esperado" in app
     assert '"Referência" : "Esperado"' in app
     assert "Esperado / referência" in app

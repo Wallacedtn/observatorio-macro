@@ -1619,7 +1619,7 @@ class Exportador:
                 if ano:
                     bits.append(f"ano passado {ano}")
                 if "ipca-15" in texto_ev or "ipca 15" in texto_ev:
-                    bits.append("sem consenso da prévia na base")
+                    bits.append("sem consenso da prévia coletado")
                     mcoleta = _re.search(
                         r"coleta até (\d{2}/\d{2})/\d{4}",
                         str(e.get("expectativa") or ""))
@@ -1645,6 +1645,11 @@ class Exportador:
                     bits.append(f"anterior {ant}")
                 if esp:
                     bits.append(f"esperado {esp}")
+                elif "ipca-15" in texto_ev or "ipca 15" in texto_ev:
+                    bits.append("sem consenso da prévia coletado")
+                ano = str(e.get("ano_passado") or "")
+                if ano and "ipca" in texto_ev:
+                    bits.append(f"ano passado {ano}")
             importa = porque_importa(e)
             subtitulo = " · ".join(bits) + (f" — {importa}." if importa else ".")
             return manchete, subtitulo
@@ -1898,6 +1903,8 @@ class Exportador:
             return f"{m.group(1)}%" if m else ""
         anterior_curto = numero(anterior)
         expectativa_curta = numero(expectativa)
+        if expectativa_curta and "consenso da previa" in _sem_acento(expectativa):
+            expectativa_curta = f"{expectativa_curta} · consenso Bloomberg via Exame"
         if expectativa_curta and "focus" in _sem_acento(expectativa):
             # Referência de OUTRA série nunca entra como "esperado":
             # o rótulo vem antes do número (Wallace 22/12: "esperado
@@ -2087,8 +2094,12 @@ class Exportador:
                 expectativa = (f"Focus Selic fim de {ano}: "
                                f"{term.fmt_br(valor, 2, '%')} "
                                "(não é consenso da reunião)")
-        elif is_br and "ipca" in texto and "regional" not in texto:
-            expectativa = self._focus_ipca_mensal(data_fim, previa="15" in texto) or expectativa
+        elif is_br and "ipca" in texto and "regional" not in texto \
+                and "ipca-15" not in texto and "ipca 15" not in texto:
+            # IPCA cheio: Focus mensal é a mesma série, esperado válido.
+            # IPCA-15: Focus do mês cheio é outra janela — não entra
+            # nem como referência; sem consenso curado, sem consenso.
+            expectativa = self._focus_ipca_mensal(data_fim) or expectativa
         elif is_br and "pib" in texto:
             valor = self._focus_value("PIB Total", ano)
             if valor is not None:
@@ -2097,7 +2108,14 @@ class Exportador:
                                "(não é o t/t do trimestre)")
         pontual = self.m["agenda_expectations"].event_expectation(
             evento, data_fim, now=self.agora)
-        if pontual:
+        if pontual and pontual.get("curado"):
+            expectativa = (
+                f"consenso da prévia: "
+                f"{term.fmt_br(pontual['esperado'], 2, '%')} no mês"
+                + (f" · {term.fmt_br(pontual['esperado_12m'], 2, '%')} "
+                   f"em 12 meses" if pontual.get("esperado_12m") else "")
+                + f" ({pontual['fonte']})")
+        elif pontual:
             expectativa = (
                 f"{pontual['measure']}: {term.fmt_br(pontual['current'], 2, '%')} → "
                 f"{term.fmt_br(pontual['expected'], 2, '%')} esperado "
