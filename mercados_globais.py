@@ -147,7 +147,26 @@ def _yahoo_history(ticker: str, range_: str = "2y") -> pd.DataFrame:
         {"data": datas.dt.normalize(), "valor": pd.to_numeric(pd.Series(closes[:n]), errors="coerce")}
     )
     df = df.dropna(subset=["data", "valor"]).sort_values("data")
-    return df.drop_duplicates(subset=["data"], keep="last").reset_index(drop=True)
+    df = df.drop_duplicates(subset=["data"], keep="last").reset_index(drop=True)
+    # Barra do dia corrente vem com close=None no Yahoo mesmo depois do
+    # fechamento da Ásia (22/12: Nikkei fechado 03h BRT, site mostrava
+    # 21/12 às 14h); o preço do dia está em meta.regularMarketPrice.
+    # Só entra se a data do meta (fuso da bolsa) é a da última barra e
+    # ainda não há fechamento dela — intraday entra como parcial pela
+    # regra de hora de coleta, nunca como fechamento afirmado.
+    try:
+        preco_meta = float(meta.get("regularMarketPrice"))
+        ts_meta = float(meta.get("regularMarketTime"))
+        data_meta = pd.Timestamp(ts_meta, unit="s", tz="UTC").tz_convert(tz).normalize().tz_localize(None)
+        ultima_barra = datas.dt.normalize().max()
+        if preco_meta > 0 and data_meta == ultima_barra and \
+                (df.empty or data_meta > df["data"].max()):
+            df = pd.concat([df, pd.DataFrame(
+                [{"data": data_meta, "valor": preco_meta}])],
+                ignore_index=True).sort_values("data").reset_index(drop=True)
+    except Exception:
+        pass
+    return df
 
 
 def _last_two_from_history(

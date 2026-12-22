@@ -84,7 +84,82 @@
       "url": "https://tradingeconomics.com/united-states/balance-of-trade",
       "coletado_em": "2026-12-22",
       "valid_until": "2027-01-07T17:00:00Z",
-      "nota": "Sem consenso publicado ainda para nov/26 em 22/12 — não inventar; anterior é o comparável."
+      "nota": "Sem consenso publicado ainda para nov/26 em 22/12 — não inventar; anterior é o comparável.",
+      "esperado_curto": "sem consenso público ainda",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26; o comparável é o anterior"
+    },
+    {
+      "evento_contem": "Vendas no varejo (Eurostat)",
+      "data_evento": "2027-01-08",
+      "esperado_texto": "+0,2% no mês em nov/26 (consenso de calendário econômico, 21/12)",
+      "esperado_curto": "+0,2% m/m · consenso calendário",
+      "anterior_texto": "Varejo área do euro out/26: +0,4% no mês · +0,1% em 12m",
+      "anterior_curto": "+0,4% m/m",
+      "fonte": "calendário econômico MacroFinance (consenso)",
+      "url": "https://macrofinance.ai/economic-calendar/euro-area/retail-sales/",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-08T14:00:00Z",
+      "nota": "Modelo TradingEconomics (+0,6%) não é consenso — fora."
+    },
+    {
+      "evento_contem": "Preços ao produtor (PPI)",
+      "data_evento": "2027-01-07",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26 — calendário traz só modelo, que não é consenso; o comparável é o anterior",
+      "esperado_curto": "sem consenso público ainda",
+      "anterior_texto": "PPI área do euro out/26: 13,1% em 12m · +1,7% no mês (energia puxando)",
+      "anterior_curto": "13,1% a/a · +1,7% m/m",
+      "fonte": "Eurostat via calendários",
+      "url": "https://tradingeconomics.com/euro-area/producer-prices-change",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-07T14:00:00Z",
+      "nota": "Consenso em branco no calendário em 22/12; TEForecast 13,3% a/a é modelo, não consenso."
+    },
+    {
+      "evento_contem": "Indústria PIM",
+      "data_evento": "2027-01-07",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26 (pesquisa Reuters sai perto da divulgação); sinal do mês: PMI industrial S&P Global caiu a 43,4 em nov, menor desde 2020",
+      "esperado_curto": "sem consenso público ainda",
+      "anterior_texto": "PIM out/26: -0,2% no mês · -2,8% em 12m",
+      "anterior_curto": "-0,20%",
+      "fonte": "IBGE; S&P Global PMI nov/26",
+      "url": "https://precisian.io/blog/pt-BR/posts/industria-brasileira-em-numeros/",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-07T15:00:00Z",
+      "nota": "PMI é sinal, não consenso da PIM."
+    },
+    {
+      "evento_contem": "Serviços PMS",
+      "data_evento": "2027-01-13",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26 (pesquisa de mercado sai perto da divulgação); o comparável é o anterior",
+      "esperado_curto": "sem consenso público ainda",
+      "anterior_texto": "PMS out/26: -0,3% no mês · -1,3% em 12m",
+      "anterior_curto": "-0,30%",
+      "fonte": "IBGE via Fiesp 07-11/12/2026",
+      "url": "https://www.fiesp.com.br/arquivo-download/?id=311666",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-13T15:00:00Z"
+    },
+    {
+      "evento_contem": "Varejo PMC",
+      "data_evento": "2027-01-15",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26 (Black Friday no mês); projeção setorial IBEVAR-FIA de 08/11, anterior ao dado de out, era +0,15% no varejo restrito — projeção de casa, não consenso",
+      "esperado_curto": "sem consenso público ainda",
+      "anterior_texto": "PMC out/26: +0,1% no mês no restrito · -0,8% no ampliado",
+      "anterior_curto": "+0,10%",
+      "fonte": "IBGE; IBEVAR-FIA 08/11/2026",
+      "url": "https://www.mql5.com/pt/economic-calendar/brazil/retail-sales-mm",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-15T15:00:00Z"
+    },
+    {
+      "evento_contem": "IBC-Br",
+      "data_evento": "2027-01-18",
+      "esperado_texto": "sem consenso público coletado em 22/12 para nov/26; o comparável é o anterior e os dados de atividade do mês (PIM/PMS/PMC saem antes)",
+      "esperado_curto": "sem consenso público ainda",
+      "fonte": "BCB",
+      "url": "https://www.bcb.gov.br/estatisticas",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-18T15:00:00Z"
     }
   ],
   "eventos_curados": [
@@ -111,7 +186,8 @@
       "url": "https://www.bcb.gov.br/estatisticas",
       "valid_until": "2026-12-28T15:00:00Z",
       "coletado_em": "2026-12-22",
-      "nota": "Nota de crédito de nov/26; sem consenso coletado."
+      "nota": "Nota de crédito de nov/26; sem consenso coletado.",
+      "esperado_curto": "sem consenso público ainda"
     },
     {
       "evento": "Resultado primário do Governo Central (Tesouro)",
@@ -149,7 +225,8 @@
       "url": "https://www.bcb.gov.br/estatisticas",
       "valid_until": "2026-12-30T15:00:00Z",
       "coletado_em": "2026-12-22",
-      "nota": "Dívida/primário de nov/26; sem consenso coletado."
+      "nota": "Dívida/primário de nov/26; sem consenso coletado.",
+      "esperado_curto": "sem consenso público ainda"
     },
     {
       "evento": "Ata do FOMC (Fed)",
@@ -161,7 +238,8 @@
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
       "valid_until": "2026-12-30T22:00:00Z",
       "coletado_em": "2026-12-22",
-      "nota": "Ata da reunião de dezembro; o que importa é o tom sobre o próximo passo do juro americano."
+      "nota": "Ata da reunião de dezembro; o que importa é o tom sobre o próximo passo do juro americano.",
+      "esperado_curto": "sem número: tom do Fed"
     }
   ]
 }

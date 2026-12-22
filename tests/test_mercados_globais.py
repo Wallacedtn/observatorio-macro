@@ -217,3 +217,28 @@ def test_snapshot_nao_apaga_coluna_do_historico_no_mesmo_dia(
     # DAX e minério falharam nesta coleta: histórico do dia preservado.
     assert linha["dax_nivel"] == 25000.0
     assert linha["minerio_ferro_usd"] == 110.0
+
+
+def test_yahoo_barra_hoje_sem_close_usa_meta(monkeypatch):
+    """22/12: Ásia fechada de manhã, close da barra do dia None e site
+    mostrava ontem à tarde; preço do dia vem de meta.regularMarketPrice."""
+    import mercados_globais as mg
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+
+    tokyo = ZoneInfo("Asia/Tokyo")
+    ts_ontem = int(datetime(2026, 12, 21, tzinfo=tokyo).timestamp())
+    ts_hoje = int(datetime(2026, 12, 22, tzinfo=tokyo).timestamp())
+    payload = {"chart": {"result": [{
+        "meta": {"exchangeTimezoneName": "Asia/Tokyo",
+                 "regularMarketPrice": 61013.6,
+                 "regularMarketTime": ts_hoje + 6 * 3600},
+        "timestamp": [ts_ontem, ts_hoje],
+        "indicators": {"quote": [{"close": [61438.76, None]}]},
+    }]}}
+    monkeypatch.setattr(mg, "ALLOW_NETWORK", True)
+    monkeypatch.setattr(mg, "_get_with_retry", lambda *a, **k: _RespYahoo(payload))
+    df = mg._yahoo_history("^N225", range_="5d")
+    assert list(df["data"]) == [pd.Timestamp("2026-12-21"),
+                                pd.Timestamp("2026-12-22")]
+    assert list(df["valor"]) == [61438.76, 61013.6]
