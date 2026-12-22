@@ -49,7 +49,7 @@ def agenda_reference(event, overview):
     elif 'ipca' in text or text == 'indice nacional de precos ao consumidor amplo':
         series,field,label,source=overview.get('ipca',{}),'mensal','IPCA mensal (%)','https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html'
     else:
-        for terms,key,title in [(('pesquisa mensal de servicos',),'pms','Serviços: variação mensal (%)'),(('pesquisa mensal de comercio',),'pmc','Varejo: variação mensal (%)'),(('pesquisa industrial mensal','producao industrial'),'pim','Indústria: variação mensal (%)')]:
+        for terms,key,title in [(('pesquisa mensal de servicos','servicos pms','pms'),'pms','Serviços: variação mensal (%)'),(('pesquisa mensal de comercio','varejo pmc','pmc'),'pmc','Varejo: variação mensal (%)'),(('pesquisa industrial mensal','producao industrial','industria pim','pim'),'pim','Indústria: variação mensal (%)')]:
             if any(term in text for term in terms):
                 series,field,label,source=overview.get('atividade',{}).get(key,{}),'mm_pct',title,'https://www.ibge.gov.br/estatisticas/economicas.html'
                 break

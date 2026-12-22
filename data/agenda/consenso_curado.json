@@ -11,6 +11,157 @@
       "coletado_em": "2026-12-22",
       "valid_until": "2026-12-23T12:00:00Z",
       "nota": "Consenso próprio da prévia; divergência registrada: StoneX 0,57% (19/12). Focus IPCA cheio 0,70% não é consenso da prévia e não substitui."
+    },
+    {
+      "evento_contem": "Renda e gastos pessoais",
+      "data_evento": "2026-12-23",
+      "esperado_texto": "PCE núcleo +0,2% no mês · 3,3% em 12m; renda +0,3% · gastos +0,3% (consenso de mercado via Reuters/calendários, 20–22/12)",
+      "esperado_curto": "PCE núcleo +0,2% m/m · 3,3% a/a",
+      "anterior_texto": "PCE núcleo out/26: +0,3% no mês · 3,3% em 12m; renda +0,7% · gastos +0,3%",
+      "anterior_curto": "PCE núcleo +0,3% m/m",
+      "fonte": "consenso Reuters/calendários econômicos",
+      "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-pce-inflation-test-follows-stock-market-rebound-1653770",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2026-12-23T16:00:00Z",
+      "nota": "PCE é a inflação preferida do Fed; divergência: núcleo 12m 3,2% FactSet x 3,3% Reuters."
+    },
+    {
+      "evento_contem": "Desemprego PNAD",
+      "data_evento": "2026-12-29",
+      "esperado_texto": "5,0% (projeção Bradesco e Genial, 18/12 — projeção de casa, não mediana de consenso; calendário MQL5 indica 4,9%)",
+      "esperado_curto": "5,0% · projeção Bradesco/Genial",
+      "fonte": "Bradesco Week Ahead 18/12/2026; Genial",
+      "url": "https://www.economiaemdia.com.br/api/content?path=%2Fcontent%2Fdam%2Fbradesco-economiaemdia%2Fstaticfiles%2Fweek-ahead%2F20261218_weekahead_pt.pdf&download=true",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2026-12-29T15:00:00Z",
+      "nota": "Trimestre set-nov; 5,0% seria mínima da série, com ajuste sazonal estável em 5,3%."
+    },
+    {
+      "evento_contem": "PMI (atividade)",
+      "data_evento": "2026-12-30",
+      "esperado_texto": "PMI manufatura 49,5 (consenso de calendários econômicos, 21/12; abaixo de 50 = contração)",
+      "esperado_curto": "49,5 · consenso calendários",
+      "anterior_texto": "PMI manufatura nov/26: 49,4",
+      "anterior_curto": "49,4",
+      "fonte": "calendários econômicos (consenso)",
+      "url": "https://macrofinance.ai/economic-calendar/china/",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2026-12-31T06:00:00Z",
+      "nota": "Sai 31/12 09:30 Pequim = 30/12 22:30 Brasília. 50,9 de alguns calendários é modelo TradingEconomics, não consenso — fora."
+    },
+    {
+      "evento_contem": "Inflação (HICP)",
+      "data_evento": "2027-01-06",
+      "esperado_texto": "3,7% em 12m (consenso de calendário, 20/12)",
+      "esperado_curto": "3,7% a/a · consenso calendário",
+      "anterior_texto": "HICP nov/26: 3,7% em 12m",
+      "anterior_curto": "3,7% a/a",
+      "fonte": "calendário econômico (consenso)",
+      "url": "https://sonsero.com/regions/economic-calendar/euro-area-inflation-hicp/",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-06T14:00:00Z",
+      "nota": "Prévia (flash) de dez/26; meta do BCE 2%."
+    },
+    {
+      "evento_contem": "Desemprego (Eurostat)",
+      "data_evento": "2027-01-07",
+      "esperado_texto": "6,6% (consenso de calendários econômicos, 21/12)",
+      "esperado_curto": "6,6% · consenso calendários",
+      "anterior_texto": "Desemprego área do euro out/26: 6,6%",
+      "anterior_curto": "6,6%",
+      "fonte": "calendários econômicos (consenso)",
+      "url": "https://macrofinance.ai/economic-calendar/euro-area/",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-07T14:00:00Z",
+      "nota": "Nov/26."
+    },
+    {
+      "evento_contem": "Comércio internacional (BEA)",
+      "data_evento": "2027-01-07",
+      "anterior_texto": "Déficit comercial EUA out/26: US$ 120,3 bi",
+      "anterior_curto": "-US$ 120,3 bi",
+      "fonte": "BEA/Census via calendários",
+      "url": "https://tradingeconomics.com/united-states/balance-of-trade",
+      "coletado_em": "2026-12-22",
+      "valid_until": "2027-01-07T17:00:00Z",
+      "nota": "Sem consenso publicado ainda para nov/26 em 22/12 — não inventar; anterior é o comparável."
+    }
+  ],
+  "eventos_curados": [
+    {
+      "evento": "IGP-M (FGV)",
+      "data_evento": "2026-12-29",
+      "hora": "08:00",
+      "regiao": "Brasil",
+      "impacto": "Alto",
+      "fonte": "FGV",
+      "url": "https://portalibre.fgv.br/",
+      "esperado_texto": "0,29% no mês (projeção Bradesco, 18/12 — projeção de casa, não mediana de consenso)",
+      "esperado_curto": "0,29% · projeção Bradesco",
+      "valid_until": "2026-12-29T14:00:00Z",
+      "coletado_em": "2026-12-22"
+    },
+    {
+      "evento": "Crédito e política monetária (BCB)",
+      "data_evento": "2026-12-28",
+      "hora": "08:30",
+      "regiao": "Brasil",
+      "impacto": "Médio",
+      "fonte": "BCB",
+      "url": "https://www.bcb.gov.br/estatisticas",
+      "valid_until": "2026-12-28T15:00:00Z",
+      "coletado_em": "2026-12-22",
+      "nota": "Nota de crédito de nov/26; sem consenso coletado."
+    },
+    {
+      "evento": "Resultado primário do Governo Central (Tesouro)",
+      "data_evento": "2026-12-29",
+      "hora": "",
+      "regiao": "Brasil",
+      "impacto": "Alto",
+      "fonte": "Tesouro Nacional",
+      "url": "https://www.tesourotransparente.gov.br/",
+      "esperado_texto": "-R$ 9,2 bi em nov/26 (projeção Bradesco, 18/12)",
+      "esperado_curto": "-R$ 9,2 bi · projeção Bradesco",
+      "valid_until": "2026-12-30T03:00:00Z",
+      "coletado_em": "2026-12-22"
+    },
+    {
+      "evento": "Emprego formal Caged (MTE)",
+      "data_evento": "2026-12-30",
+      "hora": "",
+      "regiao": "Brasil",
+      "impacto": "Alto",
+      "fonte": "MTE",
+      "url": "https://www.gov.br/trabalho-e-emprego/pt-br",
+      "esperado_texto": "+26 mil vagas líquidas em nov/26, +28 mil com ajuste sazonal (projeção Bradesco, 18/12)",
+      "esperado_curto": "+26 mil · projeção Bradesco",
+      "valid_until": "2026-12-31T03:00:00Z",
+      "coletado_em": "2026-12-22"
+    },
+    {
+      "evento": "Estatísticas fiscais (BCB)",
+      "data_evento": "2026-12-30",
+      "hora": "08:30",
+      "regiao": "Brasil",
+      "impacto": "Alto",
+      "fonte": "BCB",
+      "url": "https://www.bcb.gov.br/estatisticas",
+      "valid_until": "2026-12-30T15:00:00Z",
+      "coletado_em": "2026-12-22",
+      "nota": "Dívida/primário de nov/26; sem consenso coletado."
+    },
+    {
+      "evento": "Ata do FOMC (Fed)",
+      "data_evento": "2026-12-30",
+      "hora": "16:00",
+      "regiao": "EUA",
+      "impacto": "Alto",
+      "fonte": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "valid_until": "2026-12-30T22:00:00Z",
+      "coletado_em": "2026-12-22",
+      "nota": "Ata da reunião de dezembro; o que importa é o tom sobre o próximo passo do juro americano."
     }
   ]
 }

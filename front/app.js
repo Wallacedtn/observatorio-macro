@@ -2082,7 +2082,7 @@ function telaHoje(d) {
   const big4 = [
     selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
       `ao ano · ${selic.selo}`, selic.barra,
-      c.ind["CDI 12 meses"] && ipca ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor} · inflação 12m ${ipca.valor}` : "",
+      c.ind["CDI 12 meses"] && /\d/.test(c.ind["CDI 12 meses"].valor || "") && ipca ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor} · inflação 12m ${ipca.valor}` : (ipca ? `inflação 12m ${ipca.valor}` : ""),
       selic.caminho, refDe(selic), selic),
     ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
       ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,

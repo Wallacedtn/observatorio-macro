@@ -273,7 +273,7 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         base = ("É a decisão da taxa básica: muda o rendimento do "
                 "pós-fixado daqui para frente e a expectativa embutida "
                 "nos prefixados, na bolsa e no câmbio.")
-    elif any(t in texto for t in ("ipca", "inflacao", "hicp", "cpi",
+    elif any(t in texto for t in ("ipca", "inflacao", "hicp", "cpi", "igp-m", "igp",
                                   "precos ao produtor", "ppi", "inpc")):
         base = ("Inflação é o dado que mais mexe com a expectativa de "
                 "juros: acima do esperado, o banco central demora a "
@@ -293,7 +293,7 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         base = ("Mede o ritmo da economia: atividade forte sustenta lucro "
                 "das empresas e pode manter o juro alto; fraqueza "
                 "prolongada faz o contrário.")
-    elif any(t in texto for t in ("desemprego", "emprego", "trabalho")):
+    elif any(t in texto for t in ("desemprego", "emprego", "trabalho", "caged", "pnad")):
         base = ("Emprego sustenta renda e consumo — e pressiona preço de "
                 "serviços; é peça central para inflação e para o lucro "
                 "de varejo e bancos.")
@@ -1900,6 +1900,10 @@ class Exportador:
                     "propria divulgacao" in _sem_acento(txt):
                 return ""
             m = _re.search(r"(-?\d+(?:,\d+)?)\s*%", str(txt))
+            if m:
+                return f"{m.group(1)}%"
+            # "Indústria: variação mensal (%): -0,20 (10/2026)"
+            m = _re.search(r"\(%\):\s*(-?\d+(?:,\d+)?)", str(txt))
             return f"{m.group(1)}%" if m else ""
         anterior_curto = numero(anterior)
         expectativa_curta = numero(expectativa)
@@ -1924,6 +1928,9 @@ class Exportador:
             elif "pib" in texto:
                 expectativa_curta = (f"referência Focus PIB no ano: "
                                      f"{expectativa_curta}")
+            elif "ipca" in texto:
+                expectativa_curta = (f"{expectativa_curta} · Focus"
+                                     f"{ref_mes}")
         if "focus" in texto and anterior and ":" in str(anterior):
             anterior_curto = str(anterior).split(":", 1)[1].strip()[:44]
         ano_passado = ""
@@ -2012,6 +2019,11 @@ class Exportador:
             anterior_curto, expectativa_curta, ano_passado = \
                 self._agenda_curto(evento, anterior, expectativa,
                                    data_evento=inicio)
+            curto = getattr(self, "_curto_curado", None) or {}
+            self._curto_curado = None
+            anterior_curto = curto.get("anterior_curto") or anterior_curto
+            expectativa_curta = (curto.get("expectativa_curta")
+                                 or expectativa_curta)
             out.append({
                 "anterior_curto": anterior_curto,
                 "expectativa_curta": expectativa_curta,
@@ -2030,6 +2042,53 @@ class Exportador:
                 "dias": int((inicio.normalize()
                              - self.pd.Timestamp(self.agora.replace(tzinfo=None)).normalize()).days),
             })
+        # Eventos brasileiros que o coletor não traz (IGP-M, Caged,
+        # crédito/fiscal BCB, primário, ata FOMC): curadoria datada
+        # com validade, sem duplicar o que a agenda já tem.
+        try:
+            import json as _json
+            curado = _json.loads((self.raiz / "data/agenda/"
+                                  "consenso_curado.json").read_text(
+                                      encoding="utf-8-sig"))
+            hoje = self.pd.Timestamp(
+                self.agora.replace(tzinfo=None)).normalize()
+            for ev in curado.get("eventos_curados", []):
+                dia = self.pd.Timestamp(ev["data_evento"])
+                if dia < hoje or dia > hoje + self.pd.Timedelta(days=30):
+                    continue
+                if self.agora >= self.pd.Timestamp(
+                        ev["valid_until"]).to_pydatetime():
+                    continue
+                chave = _sem_acento(ev["evento"]).split("(")[0].strip()
+                if any(chave in _sem_acento(o["evento"])
+                       and o["data"] == dia.strftime("%d/%m/%Y")
+                       for o in out):
+                    continue
+                out.append({
+                    "anterior_curto": ev.get("anterior_curto") or "",
+                    "expectativa_curta": ev.get("esperado_curto") or "",
+                    "ano_passado": "",
+                    "conceito": _CONCEITO_AGENDA(ev["evento"],
+                                                 ev.get("regiao", "")),
+                    "data": dia.strftime("%d/%m/%Y"),
+                    "hora": ev.get("hora") or "",
+                    "evento": ev["evento"],
+                    "regiao": ev.get("regiao") or "",
+                    "impacto": ev.get("impacto") or "",
+                    "porque": agenda_porque(ev["evento"],
+                                            ev.get("regiao", "")),
+                    "anterior": ev.get("anterior_texto") or
+                    "sem dado anterior comparável na base coletada",
+                    "expectativa": ev.get("esperado_texto") or
+                    ev.get("nota") or "sem consenso coletado nesta base",
+                    "fonte": ev.get("fonte") or "",
+                    "url": ev.get("url") or "",
+                    "dias": int((dia.normalize() - hoje).days),
+                })
+            out.sort(key=lambda o: (self.pd.to_datetime(
+                o["data"], format="%d/%m/%Y"), o["hora"] or "99:99"))
+        except Exception as exc:
+            self.ausente("agenda_curada", f"eventos curados fora: {exc}")
         primeiro = out[0]
         quando = ("hoje" if primeiro["dias"] == 0 else
                   "amanhã" if primeiro["dias"] == 1 else
@@ -2109,12 +2168,20 @@ class Exportador:
         pontual = self.m["agenda_expectations"].event_expectation(
             evento, data_fim, now=self.agora)
         if pontual and pontual.get("curado"):
-            expectativa = (
-                f"consenso da prévia: "
-                f"{term.fmt_br(pontual['esperado'], 2, '%')} no mês"
-                + (f" · {term.fmt_br(pontual['esperado_12m'], 2, '%')} "
-                   f"em 12 meses" if pontual.get("esperado_12m") else "")
-                + f" ({pontual['fonte']})")
+            if pontual.get("esperado_texto"):
+                expectativa = pontual["esperado_texto"]
+            elif pontual.get("esperado") is not None:
+                expectativa = (
+                    f"consenso da prévia: "
+                    f"{term.fmt_br(pontual['esperado'], 2, '%')} no mês"
+                    + (f" · {term.fmt_br(pontual['esperado_12m'], 2, '%')} "
+                       f"em 12 meses" if pontual.get("esperado_12m") else "")
+                    + f" ({pontual['fonte']})")
+            if pontual.get("anterior_texto"):
+                anterior = pontual["anterior_texto"]
+            self._curto_curado = {
+                "anterior_curto": pontual.get("anterior_curto") or "",
+                "expectativa_curta": pontual.get("esperado_curto") or ""}
         elif pontual:
             expectativa = (
                 f"{pontual['measure']}: {term.fmt_br(pontual['current'], 2, '%')} → "

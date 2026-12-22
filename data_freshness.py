@@ -92,9 +92,14 @@ def freshness_state(reference, cadence: str, *, now=None) -> tuple[str, str]:
             return "atencao", "Atualização esperada"
         return "defasado", "Fonte defasada"
 
-    if days <= 3:
+    # Cadência diária é de pregão: fim de semana não é atraso.
+    # Referência de sexta lida na terça são 2 dias úteis, não 4
+    # corridos — contar corrido derrubava Ibovespa/CDI toda terça.
+    uteis = sum(1 for i in range(1, days + 1)
+                if (ref + pd.Timedelta(days=i)).weekday() < 5)
+    if uteis <= 2:
         return "atualizado", "Dado recente"
-    if days <= 7:
+    if uteis <= 5:
         return "atencao", "Atenção ao fechamento"
     return "defasado", "Fonte defasada"
 
