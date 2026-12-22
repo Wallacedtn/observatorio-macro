@@ -283,3 +283,52 @@ table td{overflow-wrap:break-word}
    conteúdo (align-items:start na grade) e a consequência cola no
    bloco acima, não no fundo do tile mais alto da linha. */
 .tile .t-ref:empty{display:none}
+
+/* Respostas pro cliente + O que vender hoje (21/12): pergunta como
+   porta de entrada, ordem como leitura de cenário. Cor só direção
+   com sinal (.sobe/.cai); nível neutro; sem âmbar de direção. */
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.resp-q{font-size:19px;font-weight:800;line-height:1.25}
+.resp-resp{font-size:15px;line-height:1.5;color:#dbe4f2;margin:8px 0 12px}
+.resp-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-block:1px solid #1e2a42;padding:11px 0;margin-bottom:11px}
+.resp-num{min-width:0}
+.resp-v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.resp-r{font-size:12px;color:#93a1b8;margin-top:2px;max-width:230px;line-height:1.45}
+.resp-cons{font-size:13.5px;line-height:1.55;color:#c3cede;margin-top:6px}
+.resp-cons b{color:#f5b942}
+.frase-pronta{background:#0f2419;border:1px solid #1d4030;border-radius:10px;padding:12px 14px;margin-top:12px}
+.frase-rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#8fd6a8;margin-bottom:6px}
+.frase-txt{font-size:14px;line-height:1.55;font-style:italic;color:#e6f2ea}
+.resp-gatilho{font-size:12.5px;color:#93a1b8;margin-top:10px;line-height:1.5}
+.resp-det{margin-top:10px}
+.resp-det>summary{cursor:pointer;color:#93a1b8;font-size:13px}
+.resp-det .card{margin-top:10px}
+.secao-tit{margin:24px 0 12px}
+.ordem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.ordem-rank{font-size:12px;color:#f5b942;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ordem-nome{font-size:28px;font-weight:800;margin:6px 0 2px}
+.prat{padding:6px 16px 14px}
+.prat-row{display:grid;grid-template-columns:170px 1.1fr 1.6fr auto;gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid #1e2a42}
+.prat-row:last-of-type{border-bottom:0}
+.prat-tipo{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.prat-taxa{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35;overflow-wrap:break-word}
+.prat-arg{font-size:13.5px;line-height:1.5;color:#c3cede}
+.prat-btn .btn{margin-top:0;white-space:nowrap}
+.cenario-nums{border:0;padding:0;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nao-card{border-color:#4a2b2b}
+.nao-card ul{margin-left:18px}
+.nao-card li{margin-bottom:8px;font-size:14px;line-height:1.55;color:#c3cede}
+.ret-grid{display:flex;gap:20px;flex-wrap:wrap}
+.ret-item .resp-v{font-size:20px}
+.detalhe-geral{margin-top:22px}
+@media(max-width:900px){.ordem-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .resp-grid{grid-template-columns:1fr}
+  .resp-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cenario-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ret-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .prat-row{grid-template-columns:1fr;gap:6px}
+  .prat-tipo{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .ordem-nome{font-size:24px}
+  .resp-v{font-size:21px}
+}
