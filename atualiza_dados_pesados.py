@@ -16,6 +16,9 @@ Retorna 1 só quando NENHUM coletor teve sucesso: aí não há resto para public
 e sucesso seria falso.
 """
 
+import os
+import signal
+import threading
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -102,9 +105,51 @@ from divida_dpf_tesouro import atualizar_divida_dpf
 
 
 
+# Teto da coleta INTEIRA: passou dele, corta onde estiver, confessa no
+# status e publica o resto (parcial). Sem isso, coletor travado segurava
+# a automação por >15 min (crédito/balança BCB, 22/12/2026). SIGALRM é
+# Unix (CI); no Windows valem os tetos por requisição/coletor.
+COLETA_TETO_PADRAO_S = 720.0
+_ESTADO_COLETA: dict = {"falhas": [], "sucessos": []}
+
+
+class _TetoColeta(BaseException):
+    """BaseException de propósito: except Exception dos coletores não
+    pode engolir o corte do teto e seguir coletando."""
+
+
 def main() -> int:
+    teto = float(os.getenv("COLETA_TETO_S", "") or COLETA_TETO_PADRAO_S)
+    usa_alarme = (hasattr(signal, "SIGALRM")
+                  and threading.current_thread() is threading.main_thread())
+    if not usa_alarme:
+        return _main_coleta()
+    anterior = signal.signal(
+        signal.SIGALRM,
+        lambda *_: (_ for _ in ()).throw(
+            _TetoColeta(f"teto da coleta ({teto:.0f}s) estourado")))
+    signal.setitimer(signal.ITIMER_REAL, teto)
+    try:
+        return _main_coleta()
+    except _TetoColeta as erro:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        falhas = _ESTADO_COLETA["falhas"]
+        sucessos = _ESTADO_COLETA["sucessos"]
+        falhas.append(("Teto da coleta", str(erro)))
+        _gravar_status_coleta(falhas, len(sucessos))
+        print(f"    ⏱ {erro}: cortando e publicando o resto "
+              f"({len(sucessos)} coletor(es) ok).")
+        return 0 if sucessos else 1
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, anterior)
+
+
+def _main_coleta() -> int:
     falhas: list[tuple[str, str]] = []
     sucessos: list[str] = []
+    _ESTADO_COLETA["falhas"] = falhas
+    _ESTADO_COLETA["sucessos"] = sucessos
 
     print("=" * 80)
     print(f"[{_agora()}] Iniciando atualização de dados pesados...")

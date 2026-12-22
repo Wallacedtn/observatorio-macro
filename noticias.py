@@ -338,7 +338,9 @@ def _fetch_feed_text(url: str, timeout: int = 30, max_attempts: int = 2) -> str:
     last_exc: Optional[Exception] = None
     for attempt in range(1, int(max_attempts) + 1):
         try:
-            r = requests.get(url, headers=_DEFAULT_FEED_HEADERS, timeout=timeout)
+            from http_teto import get_com_teto
+            r = get_com_teto(url, headers=_DEFAULT_FEED_HEADERS,
+                             teto_total_s=min(float(timeout), 15.0), tentativas=1)
             r.raise_for_status()
             return r.text
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
@@ -371,11 +373,12 @@ def _fetch_json_payload(
     last_exc: Optional[Exception] = None
     for attempt in range(1, int(max_attempts) + 1):
         try:
-            response = requests.get(
+            from http_teto import get_com_teto
+            response = get_com_teto(
                 str(url),
                 params=params or {},
                 headers=_DEFAULT_FEED_HEADERS,
-                timeout=timeout,
+                teto_total_s=min(float(timeout), 15.0), tentativas=1,
             )
             response.raise_for_status()
             return response.json()
@@ -476,7 +479,9 @@ def _fetch_html_text(url: str, timeout: int = 30, max_attempts: int = 2) -> str:
     last_exc: Optional[Exception] = None
     for attempt in range(1, int(max_attempts) + 1):
         try:
-            r = requests.get(url, headers=_DEFAULT_FEED_HEADERS, timeout=timeout)
+            from http_teto import get_com_teto
+            r = get_com_teto(url, headers=_DEFAULT_FEED_HEADERS,
+                             teto_total_s=min(float(timeout), 15.0), tentativas=1)
             r.raise_for_status()
             return r.text
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
@@ -1015,10 +1020,14 @@ def _download_thumbnail_webp(url: str, out_dir: Path) -> Optional[str]:
     max_bytes = 1_800_000  # ~1.8MB antes de comprimir
 
     try:
-        with requests.get(url, headers=_DEFAULT_FEED_HEADERS, timeout=20, stream=True, allow_redirects=True) as r:
+        import time as _time
+        _prazo_img = _time.monotonic() + 15.0
+        with requests.get(url, headers=_DEFAULT_FEED_HEADERS, timeout=(3, 8), stream=True, allow_redirects=True) as r:
             r.raise_for_status()
             content = bytearray()
             for chunk in r.iter_content(chunk_size=64 * 1024):
+                if _time.monotonic() > _prazo_img:
+                    return None
                 if not chunk:
                     continue
                 content.extend(chunk)

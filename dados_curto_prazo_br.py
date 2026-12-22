@@ -194,7 +194,8 @@ def _carregar_datas_copom_ics() -> List[date]:
     if not ALLOW_NETWORK:
         raise RuntimeError("Rede desabilitada (runtime CSV-only).")
 
-    resp = requests.get(COPOM_ICS_URL, timeout=10)
+    from http_teto import get_com_teto
+    resp = get_com_teto(COPOM_ICS_URL, teto_total_s=10.0, tentativas=2)
     resp.raise_for_status()
 
     cal = Calendar.from_ical(resp.text)

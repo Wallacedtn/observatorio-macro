@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import signal
+import threading
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,7 +21,33 @@ ROOT_DIR = Path(__file__).resolve().parent
 NEWS_STATUS_FILE = ROOT_DIR / "data" / "noticias" / "status_fontes.json"
 
 
+class _TetoConteudo(BaseException):
+    pass
+
+
 def main() -> int:
+    # Teto total (focus+notícias): cortou, confessa e publica o resto.
+    teto = float(os.getenv("CONTEUDO_TETO_S", "") or 600.0)
+    if not (hasattr(signal, "SIGALRM")
+            and threading.current_thread() is threading.main_thread()):
+        return _main_conteudo()
+    anterior = signal.signal(
+        signal.SIGALRM,
+        lambda *_: (_ for _ in ()).throw(
+            _TetoConteudo(f"teto do conteúdo ({teto:.0f}s) estourado")))
+    signal.setitimer(signal.ITIMER_REAL, teto)
+    try:
+        return _main_conteudo()
+    except _TetoConteudo as erro:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        print(f"⏱ {erro}: cortando e publicando o resto (parcial).")
+        return 0
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, anterior)
+
+
+def _main_conteudo() -> int:
     if os.getenv("TESOURO_ALLOW_NETWORK", "").strip() != "1":
         raise RuntimeError("Defina TESOURO_ALLOW_NETWORK=1 para atualizar conteúdo externo.")
 

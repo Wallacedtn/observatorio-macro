@@ -53,7 +53,8 @@ def _get_json(url: str, timeout: int = 30) -> dict:
                 "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
             )
 
-        resp = requests.get(url, headers=HEADERS, timeout=timeout)
+        from http_teto import get_com_teto
+        resp = get_com_teto(url, headers=HEADERS, teto_total_s=min(float(timeout), 15.0), tentativas=2)
         resp.raise_for_status()
         return resp.json()
     except RequestException:

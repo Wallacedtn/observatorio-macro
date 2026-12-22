@@ -7,6 +7,7 @@ import logging
 import pandas as pd
 import requests
 from escrita_atomica import salvar_csv_atomico
+from http_teto import get_com_teto
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ def baixar_balanca_comercial_bcb(
     )
 
     logger.info("Baixando série %s do BCB: %s", codigo_serie, url)
-    resp = requests.get(url, timeout=30)
+    resp = get_com_teto(url, teto_total_s=15.0, tentativas=2)
     resp.raise_for_status()
 
     dados = resp.json()

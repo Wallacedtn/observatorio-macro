@@ -48,7 +48,8 @@ def carregar_serie_us10y(
         "observation_end": fim.strftime("%Y-%m-%d"),
     }
 
-    resp = requests.get(url, params=params, timeout=20)
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, params=params, teto_total_s=15.0, tentativas=2)
     resp.raise_for_status()
     dados = resp.json().get("observations", [])
 

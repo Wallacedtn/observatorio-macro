@@ -56,7 +56,8 @@ def baixar_ipca_mensal_ultimos_anos() -> pd.DataFrame:
         f"t/{IBGE_TABELA_IPCA}/{IBGE_NIVEL_BRASIL}/v/{IBGE_VARIAVEL_IPCA}/p/last60"
     )
 
-    resp = requests.get(url, timeout=30)
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, teto_total_s=15.0, tentativas=2)
     resp.raise_for_status()
     dados = resp.json()
 
@@ -111,7 +112,8 @@ def baixar_ipca15_mensal_ultimos_anos() -> pd.DataFrame:
         f"t/{IBGE_TABELA_IPCA15}/{IBGE_NIVEL_BRASIL}/v/{IBGE_VARIAVEL_IPCA15}/p/last60"
     )
 
-    resp = requests.get(url, timeout=30)
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, teto_total_s=15.0, tentativas=2)
     resp.raise_for_status()
     dados = resp.json()
 

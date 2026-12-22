@@ -66,15 +66,16 @@ def baixar(timeout: int = 60, session=None) -> pd.DataFrame:
     if not ALLOW_NETWORK:
         raise RuntimeError("Rede desabilitada. Execute o job com "
                            "TESOURO_ALLOW_NETWORK=1.")
-    get = session.get if session is not None else requests.get
-    meta = get(CKAN_API, timeout=timeout)
+    from http_teto import get_com_teto
+    get = session.get if session is not None else None
+    meta = get_com_teto(CKAN_API, teto_total_s=min(float(timeout), 20.0), tentativas=2, get=get)
     meta.raise_for_status()
     recursos = meta.json()["result"]["resources"]
     csv_url = next((r["url"] for r in recursos
                     if str(r.get("format", "")).upper() == "CSV"), None)
     if not csv_url:
         raise ValueError("CKAN do Tesouro sem recurso CSV da DPF.")
-    resposta = get(csv_url, timeout=timeout)
+    resposta = get_com_teto(csv_url, teto_total_s=min(float(timeout), 30.0), tentativas=2, get=get)
     resposta.raise_for_status()
     return agregar(resposta.content)
 

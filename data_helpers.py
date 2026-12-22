@@ -29,8 +29,6 @@ def _get_with_retry(
             "com TESOURO_ALLOW_NETWORK=1 para atualizar os CSVs."
         )
 
-    last_exc: Optional[Exception] = None
-
     # Alguns provedores bloqueiam o User-Agent padrão do requests.
     default_headers = {
         "User-Agent": "Mozilla/5.0 (compatible; TesouroMacroDashboard/1.0; +https://github.com/)",
@@ -38,19 +36,10 @@ def _get_with_retry(
     }
     req_headers = {**default_headers, **(headers or {})}
 
-    for attempt in range(1, max_attempts + 1):
-        try:
-            resp = requests.get(url, timeout=timeout, headers=req_headers)
-            resp.raise_for_status()
-            return resp
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
-            last_exc = e
-            if attempt == max_attempts:
-                raise
-        except requests.exceptions.RequestException:
-            # 4xx/5xx ou outros erros: não adianta tentar de novo
-            raise
-
-    if last_exc:
-        raise last_exc
-    raise RuntimeError("Falha inesperada em _get_with_retry")
+    # Teto TOTAL de parede (ver http_teto.py).
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, headers=req_headers,
+                        teto_total_s=min(float(timeout), 20.0),
+                        tentativas=max_attempts)
+    resp.raise_for_status()
+    return resp

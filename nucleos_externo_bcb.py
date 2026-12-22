@@ -28,6 +28,7 @@ import requests
 
 from config import ALLOW_NETWORK, DATA_DIR
 from escrita_atomica import salvar_csv_atomico
+from http_teto import get_com_teto
 
 SERIES: Mapping[str, dict] = {
     "nucleo_ex0": {"codigo": 11427, "nome": "Núcleo EX0", "arquivo": "precos/nucleo_ex0.csv", "unidade": "% a.m."},
@@ -79,19 +80,12 @@ def baixar_serie(chave: str, *, data_inicial: Optional[date] = None,
     url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
     params = {"formato": "json", "dataInicial": inicio.strftime("%d/%m/%Y"),
               "dataFinal": fim.strftime("%d/%m/%Y")}
-    get = session.get if session is not None else requests.get
-    ultimo_erro: Exception | None = None
-    payload = None
-    for _tentativa in range(3):
-        try:
-            resposta = get(url, params=params, timeout=timeout)
-            resposta.raise_for_status()
-            payload = resposta.json()
-            break
-        except Exception as erro:  # noqa: BLE001 - retry deliberado e limitado
-            ultimo_erro = erro
-    if payload is None:
-        raise RuntimeError(f"SGS série {codigo} falhou após 3 tentativas: {ultimo_erro}")
+    # Teto TOTAL de parede (http_teto); session injetada (teste) idem.
+    resposta = get_com_teto(
+        url, params=params, teto_total_s=min(float(timeout), 12.0),
+        tentativas=2, get=session.get if session is not None else None)
+    resposta.raise_for_status()
+    payload = resposta.json()
     if not isinstance(payload, list) or not payload:
         raise ValueError(f"SGS não retornou dados para a série {codigo}; cache preservado.")
     df = normalizar(pd.DataFrame(payload))
@@ -124,11 +118,18 @@ def salvar_serie(chave: str, df: pd.DataFrame, base_dir: Path | None = None) -> 
     return path
 
 
-def atualizar_nucleos_externo() -> dict[str, pd.DataFrame]:
-    """Atualiza todas as séries; falha de uma não derruba as demais."""
+def atualizar_nucleos_externo(prazo_s: float = 70.0) -> dict[str, pd.DataFrame]:
+    """Atualiza as séries dentro de um prazo total; falha de uma não
+    derruba as demais, prazo estourado pula e confessa o resto."""
+    import time as _time
+    limite = _time.monotonic() + prazo_s
     atualizadas: dict[str, pd.DataFrame] = {}
     erros = []
     for chave in SERIES:
+        if _time.monotonic() > limite:
+            erros.append(f"{chave}: prazo do coletor ({prazo_s:.0f}s) "
+                         "estourado; série pulada, cache preservado")
+            continue
         try:
             df = baixar_serie(chave)
             salvar_serie(chave, df)

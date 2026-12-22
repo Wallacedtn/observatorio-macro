@@ -35,7 +35,7 @@ HIST_PATH = os.path.join(HIST_DIR, "ibovespa_ipea.csv")
 
 def baixar_serie_ibovespa(
     timeout: Tuple[int, int] = (5, 60),
-    tentativas: int = 3,
+    tentativas: int = 2,
 ) -> pd.DataFrame:
     """
     Baixa a série completa do Ibovespa no Ipeadata, com retry.
@@ -62,7 +62,8 @@ def baixar_serie_ibovespa(
                 f"[Ibovespa IPEA] Tentativa {tentativa}/{tentativas} "
                 f"(timeout={timeout})..."
             )
-            resp = requests.get(url, timeout=timeout, verify=False)
+            from http_teto import get_com_teto
+            resp = get_com_teto(url, teto_total_s=20.0, tentativas=1, verify=False)
             resp.raise_for_status()
             payload = resp.json()
             valores = payload.get("value", [])
@@ -140,7 +141,10 @@ def baixar_serie_ibovespa_yahoo(agora: datetime | None = None) -> pd.DataFrame:
 
 def atualizar_historico_ibovespa(caminho: str = HIST_PATH) -> pd.DataFrame:
     """
-    Atualiza o arquivo ibovespa_ipea.csv com a série do Ipeadata.
+    Atualiza ibovespa_ipea.csv: Yahoo ^BVSP primeiro, IpeaData reserva.
+
+    Falha das duas fontes levanta antes de escrever: o histórico
+    válido anterior fica byte a byte como estava.
 
     - Se o arquivo não existir, cria com a série inteira.
     - Se existir, concatena e remove duplicatas por data.
@@ -153,7 +157,11 @@ def atualizar_historico_ibovespa(caminho: str = HIST_PATH) -> pd.DataFrame:
     except Exception as exc:
         print(f"[Ibovespa Yahoo] Falha ({exc}); tentando IpeaData...")
         df_novo = pd.DataFrame(columns=["data", "valor"])
-    if df_novo.empty:
+    if len(df_novo) < 20:
+        # Resposta curta demais não é a série: trata como falha e cai
+        # para a reserva, em vez de aceitar um recorte qualquer.
+        if not df_novo.empty:
+            print(f"[Ibovespa Yahoo] Só {len(df_novo)} linhas; tentando IpeaData...")
         df_novo = baixar_serie_ibovespa()
     else:
         print(f"[Ibovespa Yahoo] {len(df_novo)} fechamentos até {df_novo['data'].max()}.")

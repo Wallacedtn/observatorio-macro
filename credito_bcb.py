@@ -18,6 +18,7 @@ import requests
 
 from config import ALLOW_NETWORK, DATA_DIR
 from escrita_atomica import salvar_csv_atomico
+from http_teto import get_com_teto
 
 
 DATA_CREDITO_DIR = DATA_DIR / "credito"
@@ -179,22 +180,13 @@ def baixar_serie_credito(
         "dataFinal": fim.strftime("%d/%m/%Y"),
     }
 
-    # O SGS ocasionalmente devolve corpo vazio/HTML; uma nova tentativa
-    # resolve sem mascarar falha persistente (ex.: spread_total em 20/12/2026).
-    ultimo_erro: Exception | None = None
-    payload = None
-    for _tentativa in range(3):
-        try:
-            resposta = requests.get(url, params=params, timeout=timeout)
-            resposta.raise_for_status()
-            payload = resposta.json()
-            break
-        except Exception as erro:  # noqa: BLE001 - retry deliberado e limitado
-            ultimo_erro = erro
-    if payload is None:
-        raise RuntimeError(
-            f"SGS serie {codigo} falhou apos 3 tentativas: {ultimo_erro}"
-        )
+    # Teto TOTAL de parede por tentativa (http_teto): BCB pingando
+    # devagar segurava 14 séries x 3 tentativas por >15 min (22/12/2026).
+    resposta = get_com_teto(url, params=params,
+                            teto_total_s=min(float(timeout), 12.0),
+                            tentativas=2)
+    resposta.raise_for_status()
+    payload = resposta.json()
     if not isinstance(payload, list):
         raise ValueError(f"Resposta inesperada do SGS para a série {codigo}.")
 
@@ -236,12 +228,21 @@ def salvar_serie_credito(chave: str, df: pd.DataFrame) -> Path:
     return path
 
 
-def atualizar_credito_bcb() -> Dict[str, pd.DataFrame]:
-    """Atualiza todas as séries de crédito e devolve os dados gravados."""
+def atualizar_credito_bcb(prazo_s: float = 100.0) -> Dict[str, pd.DataFrame]:
+    """Atualiza as séries de crédito dentro de um prazo total.
 
+    Estourou o prazo: as séries restantes são puladas e confessadas
+    (cache preservado), em vez de segurar a coleta inteira.
+    """
+    import time as _time
+    limite = _time.monotonic() + prazo_s
     atualizadas: Dict[str, pd.DataFrame] = {}
     erros = []
     for chave in SERIES_CREDITO:
+        if _time.monotonic() > limite:
+            erros.append(f"{chave}: prazo do coletor ({prazo_s:.0f}s) "
+                         "estourado; série pulada, cache preservado")
+            continue
         try:
             df = baixar_serie_credito(chave)
             salvar_serie_credito(chave, df)

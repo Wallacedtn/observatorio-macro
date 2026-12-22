@@ -130,7 +130,8 @@ def _baixar_curva_zero_ultima() -> pd.DataFrame:
         return pd.DataFrame()
 
     try:
-        resp = requests.get(url, headers=headers, timeout=30)
+        from http_teto import get_com_teto
+        resp = get_com_teto(url, headers=headers, teto_total_s=15.0, tentativas=2)
         resp.raise_for_status()
     except Exception as e:  # noqa: BLE001
         _log(f"Erro HTTP ao baixar Curva Zero: {e}")

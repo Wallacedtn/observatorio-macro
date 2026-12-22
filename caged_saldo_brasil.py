@@ -39,7 +39,8 @@ def baixar_caged_saldo_ipeadata(max_anos: int = 10) -> pd.DataFrame:
             "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
         )
 
-    resp = requests.get(IPEADATA_URL, timeout=20)
+    from http_teto import get_com_teto
+    resp = get_com_teto(IPEADATA_URL, teto_total_s=15.0, tentativas=2)
     resp.raise_for_status()
     dados = resp.json()
 

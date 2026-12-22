@@ -101,7 +101,8 @@ def _baixar_serie_sgs_json(codigo: int, n_ultimos: int = 24) -> pd.DataFrame:
             "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
         )
 
-    resp = requests.get(url, timeout=10)
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, teto_total_s=10.0, tentativas=2)
     resp.raise_for_status()
     data = resp.json()
 
@@ -528,7 +529,8 @@ def _baixar_pnad_desemprego_df() -> Optional[pd.DataFrame]:
         return None
 
     try:
-        resp = requests.get(PNAD_TAXA_DESOCUPACAO_URL, timeout=30)
+        from http_teto import get_com_teto
+        resp = get_com_teto(PNAD_TAXA_DESOCUPACAO_URL, teto_total_s=15.0, tentativas=2)
         resp.raise_for_status()
         dados = resp.json()
     except Exception as exc:  # noqa: BLE001
@@ -644,7 +646,8 @@ def _baixar_serie_tesouro_mensal_bi(url: str) -> Optional[pd.DataFrame]:
     if not ALLOW_NETWORK:
         return None
     try:
-        resp = requests.get(url, timeout=30)
+        from http_teto import get_com_teto
+        resp = get_com_teto(url, teto_total_s=15.0, tentativas=2)
         resp.raise_for_status()
     except Exception as exc:  # noqa: BLE001
         logger.error("Erro ao baixar série do Tesouro (%s): %s", url, exc)

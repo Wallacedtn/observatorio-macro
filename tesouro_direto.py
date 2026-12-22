@@ -53,7 +53,8 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
     if not ALLOW_NETWORK:
         return pd.DataFrame()
 
-    resp = requests.get(TESOURO_CSV_URL, timeout=60)
+    from http_teto import get_com_teto
+    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=30.0, tentativas=2)
     resp.raise_for_status()
 
 
@@ -85,7 +86,8 @@ def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
             "Rede desabilitada (runtime CSV-only). Rode o job com TESOURO_ALLOW_NETWORK=1 para atualizar o Tesouro Direto."
         )
 
-    resp = requests.get(TESOURO_CSV_URL, timeout=60)
+    from http_teto import get_com_teto
+    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=30.0, tentativas=2)
     resp.raise_for_status()
 
 

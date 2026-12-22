@@ -102,22 +102,12 @@ def _fetch_text(url: str, timeout: int = 20) -> str:
     if "bcb.gov.br" in str(url):
         headers["Connection"] = "close"
         headers["Accept-Encoding"] = "identity"
-        timeout = max(timeout, 35)
 
-    # Alguns hosts (ex.: BCB) podem falhar handshake em tentativas pontuais.
-    last_exc: Optional[Exception] = None
-    for _ in range(3):
-        try:
-            resp = requests.get(url, timeout=timeout, headers=headers)
-            resp.raise_for_status()
-            last_exc = None
-            break
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError, requests.exceptions.SSLError) as e:
-            last_exc = e
-            continue
-
-    if last_exc is not None:
-        raise last_exc
+    # Teto TOTAL de parede (http_teto): nada de 35s+ de ociosidade x3.
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, headers=headers,
+                        teto_total_s=min(float(timeout), 15.0), tentativas=2)
+    resp.raise_for_status()
 
     # Alguns sites retornam HTML em UTF-8 mas com headers inconsistentes.
     # Força UTF-8 para o NBS para evitar mojibake (ex.: "CommuniquÃ©").
@@ -146,7 +136,9 @@ def _fetch_json(url: str, params: dict, timeout: int = 30) -> object:
     if "ec.europa.eu" in str(url):
         headers["Referer"] = EUROSTAT_RELEASE_CALENDAR_URL
 
-    resp = requests.get(url, params=params, timeout=timeout, headers=headers)
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, params=params, headers=headers,
+                        teto_total_s=min(float(timeout), 15.0), tentativas=2)
     resp.raise_for_status()
 
     # Alguns endpoints retornam JSON sem content-type; faz parse manual.

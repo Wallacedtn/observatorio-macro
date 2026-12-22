@@ -154,13 +154,14 @@ def _curl_bytes(url: str) -> bytes:
 
     r = subprocess.run(
         [
-            curl, "-L", "--compressed",
+            curl, "-L", "--compressed", "--connect-timeout", "5", "--max-time", "15",
             "-H", f"User-Agent: {UA}",
             "-H", "Accept-Language: pt-BR,pt;q=0.9,en;q=0.8",
             url,
         ],
         capture_output=True,
         check=False,
+        timeout=20,
     )
 
     if r.returncode != 0:
@@ -177,10 +178,11 @@ def _fetch_text(url: str) -> str:
         )
     # tenta requests; se SSL falhar, usa curl.exe (TLS do Windows)
     try:
-        resp = requests.get(
+        from http_teto import get_com_teto
+        resp = get_com_teto(
             url,
             headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"},
-            timeout=25,
+            teto_total_s=15.0, tentativas=2,
         )
         resp.raise_for_status()
         return resp.text
@@ -194,10 +196,11 @@ def _fetch_bytes(url: str) -> bytes:
             "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1."
         )
     try:
-        resp = requests.get(
+        from http_teto import get_com_teto
+        resp = get_com_teto(
             url,
             headers={"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8"},
-            timeout=25,
+            teto_total_s=15.0, tentativas=2,
         )
         resp.raise_for_status()
         return resp.content
