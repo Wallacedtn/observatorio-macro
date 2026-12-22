@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-22T01:02:42-03:00",
+  "gerado_em": "2026-12-22T11:54:48-03:00",
   "resumo": {
-    "ok": 23,
-    "atencao": 1,
+    "ok": 22,
+    "atencao": 2,
     "erro": 0
   },
   "fontes": [
@@ -20,10 +20,10 @@
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "ok",
-      "mensagem": "dentro da janela esperada",
+      "estado": "atencao",
+      "mensagem": "verificar defasagem: 2 dias",
       "referencia": "2026-12-18",
-      "idade_dias": 4,
+      "idade_dias": 2,
       "linhas": 499
     },
     {
@@ -40,9 +40,9 @@
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-18",
-      "idade_dias": 4,
-      "linhas": 8365
+      "referencia": "2026-12-21",
+      "idade_dias": 1,
+      "linhas": 8366
     },
     {
       "nome": "Curvas ANBIMA",
@@ -67,17 +67,17 @@
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-18",
-      "idade_dias": 4,
-      "linhas": 179986
+      "referencia": "2026-12-21",
+      "idade_dias": 1,
+      "linhas": 180044
     },
     {
       "nome": "Mercados globais",
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
-      "idade_dias": 1,
+      "referencia": "2026-12-22",
+      "idade_dias": 0,
       "linhas": 588
     },
     {
@@ -175,17 +175,17 @@
       "arquivo": "data/sondagens_fgv/sondagens_fgv_consolidado.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-11-01",
-      "idade_dias": 51,
-      "linhas": 1497
+      "referencia": "2026-12-01",
+      "idade_dias": 21,
+      "linhas": 1498
     },
     {
       "nome": "Notícias",
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
-      "idade_dias": 1,
+      "referencia": "2026-12-22",
+      "idade_dias": 0,
       "linhas": 320
     },
     {
