@@ -39,3 +39,7 @@ data/itau_bba/
 data/morning_call/
 data/weekly_call/
 
+.nuitka-cache/
+.codex-remote-attachments/
+backup-dados-20260909/
+PLANO_MIGRACAO_GPT6_ASTRA.md
