@@ -1215,10 +1215,10 @@ function selosNoticia(n, d) {
          o IPCA-15 anterior inventava direção (+0,48 p.p. falso).
          Sem azul; o número entra rotulado pelo que é. */
       const e = exp["ipca-15"];
-      nota = "o Focus espera " + String(e.valor).replace(".", ",") +
-        "% pro IPCA cheio do mês (" + e.rotulo + ") — não é consenso da prévia, por isso sem lado esperado marcado. Acima do que o mercado precifica, a curva abre e quem tem pré longo perde na marcação; abaixo, fecha e ganha.";
+      nota = "a referência do Focus é " + String(e.valor).replace(".", ",") +
+        "% pro IPCA cheio do mês inteiro (" + e.rotulo + ") — não é consenso da prévia, por isso sem lado esperado marcado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário.";
     }
-    proj("pré", espera, nota.includes("Focus espera") ? "Projeção: inflação — " + nota : comBase("Projeção: inflação " + nota, baseIpca));
+    proj("pré", espera, nota.includes("referência do Focus") ? "Projeção: inflação — " + nota : comBase("Projeção: inflação " + nota, baseIpca));
   }
   if (tem("dolar deve cair","dolar pode cair"))
     proj("câmbio","pressiona",comBase("Projeção: dólar menor reduziria o ganho de quem tem dólar; azul é o lado projetado.", basePtax));
@@ -1290,10 +1290,17 @@ function noticiasHTML(d) {
       Math.floor(x / 100) % 100 - 1, x % 100);
     return Math.round((toMs(gerNum) - toMs(a)) / 86400000);
   };
-  const pontos = (n) => (diaNum(n) === hojeNum ? 10 : idadeDiasRef(n) === 1 ? 4 : 0)
+  /* Frescor é tier (Wallace 22/12: últimas e mais importantes):
+     fato de hoje sempre acima de ontem; Agência (+6) só desempata
+     dentro do dia. Liveblog e notícia de serviço não lideram. */
+  const servico = (n) => /malha fina|lote (da|de) restitui|consulta a lote|vale mais a pena|viagens de férias|cartão de crédito ou débito/i
+    .test(n.titulo || "");
+  const pontos = (n) => (diaNum(n) === hojeNum ? 30 : idadeDiasRef(n) === 1 ? 10 : 0)
     + (/agência brasil/i.test(n.fonte || "") ? 6 : 0)
-    + (selosNoticia(n, d).length ? 3 : 0)
-    + relNum(n)
+    + (selosNoticia(n, d).length ? 2 : 0)
+    + Math.min(6, relNum(n) / 2)
+    - (/\bao vivo\b|liveblog/i.test(n.titulo || "") ? 8 : 0)
+    - (servico(n) ? 14 : 0)
     - (intradayVelho(n) ? 30 : 0)
     - (idadeDiasRef(n) >= 2 ? 20 : 0);
   /* Teto de idade do "hoje": notícia de 3+ dias atrás não disputa
@@ -1336,6 +1343,16 @@ function noticiasHTML(d) {
           String(a.publicado_em || a.data)))[0];
       itens = itens.filter((n) => !stf.includes(n) || n === manter);
     }
+    /* Mesmo fato intraday em duas fontes entra uma vez (dólar
+       sobe CNN + InfoMoney no mesmo pregão). */
+    for (const reTema of [/dólar|dolar/i, /ibovespa (futuro|hoje)/i]) {
+      const mesmo = itens.filter((n) => reTema.test(n.titulo || "")
+        && /sobe|cai|recua|avança|fecha|oscila/i.test(n.titulo || ""));
+      if (mesmo.length > 1) {
+        const manter = mesmo[0]; // já ordenado por pontos
+        itens = itens.filter((n) => !mesmo.includes(n) || n === manter);
+      }
+    }
     const velhos = itens.filter(intradayVelho);
     if (velhos.length > 1) {
       const manter = velhos.slice().sort((a, b) =>
@@ -1347,10 +1364,13 @@ function noticiasHTML(d) {
   }
   /* Agência Brasil é a fonte principal: presente na seleção, abre a
      lista; o restante mantém a ordem de relevância. */
-  const _agIdx = itens.findIndex((n) => /agência brasil/i.test(n.fonte || ""));
-  /* Principal entre comparáveis: Agência velha não enterra fato
-     fresco de outra fonte. */
-  if (_agIdx > 0 && idadeDias(itens[_agIdx]) <= idadeDias(itens[0]))
+  const _agIdx = itens.findIndex((n) => /agência brasil/i.test(n.fonte || "")
+    && !servico(n));
+  /* Principal entre comparáveis: Agência só abre se for do mesmo
+     dia do topo e estiver perto dele em pontos — Agência de ontem
+     ou de serviço não enterra fato fresco de hoje. */
+  if (_agIdx > 0 && idadeDias(itens[_agIdx]) === idadeDias(itens[0])
+      && pontos(itens[0]) - pontos(itens[_agIdx]) <= 3)
     itens.unshift(itens.splice(_agIdx, 1)[0]);
   if (!itens.length) return "";
   const render = (n) => {
@@ -1485,7 +1505,19 @@ function agendaHTML(d) {
     /* "ano passado: 5,4% um ano atrás" e "0,25% em 12/25": ruído fora. */
     const anoPassado = String(e.ano_passado || "")
       .replace(/\s*um ano atrás\s*$/i, "").replace(/\s+em \d{2}\/\d{2}$/, "");
-    const [espValor, ...espRef] = String(esp || "").split(" · ");
+    /* Referência de outra série (Focus IPCA cheio na prévia, Focus
+       fim de ano no Copom) não é "esperado": coluna vira
+       "Referência" e o número vem rotulado (Wallace 22/12). */
+    const ehReferencia = /^referência/i.test(String(esp || ""))
+      || /focus ipca cheio|focus fim de ano|focus pib no ano/i
+        .test(String(e.expectativa_curta || ""));
+    let [espValor, ...espRef] = String(esp || "").split(" · ");
+    if (ehReferencia) {
+      const mRef = String(esp).match(/^(?:referência\s+)?(.+?):\s*([\d.,]+%)/i)
+        || String(esp).match(/^([\d.,]+%)\s*·\s*(.+)$/);
+      if (mRef && /%/.test(mRef[2] || "")) { espValor = mRef[2]; espRef = [mRef[1]]; }
+      else if (mRef) { espValor = mRef[1]; espRef = [mRef[2]]; }
+    }
     const temNum = Boolean(ant || espValor);
     /* Variação esperado vs. anterior, como no protótipo aprovado:
        sinal sempre, cor só na direção (verde subiu, vermelho caiu). */
@@ -1502,16 +1534,19 @@ function agendaHTML(d) {
     /* Anterior e esperado lado a lado, cada um na sua coluna, numa
        linha só — igual ao protótipo aprovado (Opção 1). Sem número,
        travessão discreto na coluna; no mobile o bloco some. */
-    const espRefTxt = espRef.join(" · ")
-      .replace(/\s*\(não é consenso[^)]*\)/gi, "")
-      .replace(/Focus IPCA cheio/i, "Focus IPCA cheio — não é consenso da prévia")
-      .replace(/Focus fim de ano/i, "Focus fim de ano — não é consenso da decisão");
+    const espRefTxt = (ehReferencia
+      ? espRef.join(" · ").replace(/\s*\(não é consenso[^)]*\)/gi, "")
+        + (/ipca-15/i.test(e.evento || "")
+          ? " — mês cheio, não é consenso da prévia"
+          : /copom|selic/i.test(e.evento || "")
+            ? " — não é consenso da decisão" : "")
+      : espRef.join(" · "));
     /* Linha sem número: sem travessão feio nas colunas — a
        consequência ocupa a largura. Grade terminal aprovada fica
        nas linhas com número. */
     const numeros = temNum ? `<div class="ag-nums-m">
       <div class="ag-num"><span class="ag-lab">Anterior</span><div class="ag-v dim">${ant ? esc(ant) : ""}</div>${anoPassado && !espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
-      <div class="ag-num"><span class="ag-lab">Esperado</span><div class="ag-v">${espValor ? esc(espValor) : ""}</div>${delta ? `<div>${delta}</div>` : ""}${espRefTxt ? `<div class="ag-ref">${esc(espRefTxt)}</div>` : ""}${anoPassado && espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
+      <div class="ag-num"><span class="ag-lab">${ehReferencia ? "Referência" : "Esperado"}</span><div class="ag-v">${espValor ? esc(espValor) : ""}</div>${delta ? `<div>${delta}</div>` : ""}${espRefTxt ? `<div class="ag-ref">${esc(espRefTxt)}</div>` : ""}${anoPassado && espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
     </div>` : "";
     const conceito = e.conceito ||
       (CONCEITOS.find(([re]) => re.test(e.evento || "")) || [])[1] || "";
@@ -1534,7 +1569,7 @@ function agendaHTML(d) {
         (/focus/i.test(e.evento || "") ? " — subirem segura o corte; caírem, a curva fecha" : "")
       : "";
     let consequencia = baseFocus ||
-      (/ipca-15/i.test(e.evento || "") ? "Prévia forte segura o corte da Selic e a curva abre, com o pré longo perdendo na marcação; prévia fraca faz o contrário — sem consenso da prévia coletado, a comparação é com o anterior"
+      (/ipca-15/i.test(e.evento || "") ? "Sem consenso da prévia na base: compare com o anterior e com o mesmo mês do ano passado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); fraca faz o contrário"
       : /renda e gastos/i.test(e.evento || "") ? "Consumo forte segura o juro dos EUA alto; canal aqui: <b>dólar e juro longo</b>"
       : /pmi/i.test(e.evento || "") && /china/i.test(e.regiao || e.evento || "") ? "China forte sustenta <b>minério e exportação</b>; fraca pesa em Vale e dólar"
       : /pmi/i.test(e.evento || "") ? "Acima de 50, atividade expandindo; abaixo, contraindo — mexe em dólar e apetite por risco"
@@ -1556,7 +1591,7 @@ function agendaHTML(d) {
   agendaHTML._ultimaData = null;
   return `<div class="card agenda-card">
     <div class="ag-head"><h2>Próximos dias</h2><span class="ag-head-sub">o que pode mexer no preço</span><span class="ag-head-dir">horário de Brasília</span></div>
-    <div class="ag-cols"><span>Data</span><span>Hora</span><span>Dado</span><span class="r">Anterior</span><span class="r">Esperado</span><span class="r">Impacto</span></div>
+    <div class="ag-cols"><span>Data</span><span>Hora</span><span>Dado</span><span class="r">Anterior</span><span class="r">Esperado / referência</span><span class="r">Impacto</span></div>
     ${linhas}
     <div class="ag-foot"><span><b>Impacto</b> = quanto o dado costuma mexer em juro, dólar e bolsa</span><span>Toque no nome do dado: o que é e por que importa</span></div></div>`;
 }
@@ -1999,10 +2034,30 @@ function telaHoje(d) {
         (dolarSem != null && Math.abs(dolarSem) >= 0.7
           ? `; dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}% na semana` : "");
       const importa = porqueImporta(alto);
-      const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}` : "",
-        alto.expectativa_curta ? `esperado ${String(alto.expectativa_curta).replace(/Focus IPCA cheio(?! \(não)/i, "Focus IPCA cheio (não é consenso da prévia)")}` : "",
-        alto.ano_passado ? `ano passado ${String(alto.ano_passado).replace(/\s+em \d{2}\/\d{2}$/, "")}` : ""].filter(Boolean).join(" · ");
-      sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}`;
+      const espCurta = String(alto.expectativa_curta || "");
+      const ehRef = /^referência/i.test(espCurta)
+        || /focus ipca cheio|focus fim de ano/i.test(espCurta);
+      if (ehRef && /ipca-15/i.test(alto.evento || "")) {
+        /* Máximo informativo sem chamar Focus de esperado: anterior
+           datado, ano passado, sem consenso, referência com coleta
+           e a diferença de janela (prévia ≠ mês cheio). */
+        const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+        const mAnt = String(alto.anterior || "").match(/\((\d{1,2})\/(\d{4})\)/);
+        const antRef = mAnt ? ` em ${meses[Number(mAnt[1]) - 1]}/${mAnt[2].slice(2)}` : "";
+        const mColeta = String(alto.expectativa || "").match(/coleta até (\d{2}\/\d{2})\/\d{4}/);
+        const ref = /^referência/i.test(espCurta) ? espCurta
+          : `referência Focus IPCA cheio: ${espCurta.split(" · ")[0]}`;
+        const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}${antRef}` : "",
+          alto.ano_passado ? `ano passado ${alto.ano_passado}` : "",
+          "sem consenso da prévia na base",
+          ref + (mColeta ? ` (coleta até ${mColeta[1]})` : "")].filter(Boolean).join(" · ");
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — a prévia mede do meio do mês passado ao meio deste mês; o Focus é o mês cheio inteiro: referência, não o mesmo número esperado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário e quem travou taxa ganha.`;
+      } else {
+        const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}` : "",
+          espCurta ? (ehRef ? `sem consenso da decisão na base · ${espCurta}` : `esperado ${espCurta}`) : "",
+          alto.ano_passado ? `ano passado ${String(alto.ano_passado).replace(/\s+em \d{2}\/\d{2}$/, "")}` : ""].filter(Boolean).join(" · ");
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}`;
+      }
     } else if (!agendaLimpa.length) {
       frase = "Agenda indisponível nesta edição";
       sub = "Sem agenda aprovada nesta edição: não dá pra afirmar o próximo gatilho — confira a data antes de usar fato datado na mensagem ao cliente.";
@@ -2541,7 +2596,7 @@ function respostasCliente(d) {
             ? ` No prazo de 5 anos, o mercado embute inflação média de ${pct(breakeven)} ao ano nos preços — a média que empata pré e IPCA+ nesse prazo (o Focus de ${pct(focVal)} é só para ${focProx.ano}, não é a mesma conta): se a inflação média de 5 anos ficar abaixo dessa média, o pré tende a ganhar; acima, o IPCA+ tende a ganhar, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação.`
             : " IPCA+ acompanha a inflação, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação."),
         frase: `A inflação de 12 meses está em ${pct(ipca)}, ${acimaTeto ? "acima" : "abaixo"} do teto de 4,50%${ritmoMin != null ? `, com o miolo rodando entre ${fmt(ritmoMin, 1)}% e ${fmt(ritmoMax, 1)}% ao ano nos últimos 3 meses` : ""}${focVal != null ? `. O mercado projeta ${pct(focVal)} pra ${focProx.ano}${expectativaPiora ? " e vem piorando essa projeção" : focRev < 0 ? " e vem melhorando essa projeção" : ""}` : ""}. ${breakeven != null ? `Em 5 anos o mercado embute inflação média de ${pct(breakeven)}: abaixo disso o pré tende a ganhar, acima o IPCA+ tende a ganhar — é essa conta que decide o prazo, não a espera pelo próximo dado.` : "É essa conta — inflação esperada contra taxa travada — que decide o prazo, não a espera pelo próximo dado."}`,
-        gatilho: [agenda15 ? `${esc(agenda15.evento)} em ${esc(agenda15.data)}${agenda15.hora ? ` às ${esc(agenda15.hora)}` : ""}${agenda15.anterior_curto ? ` (anterior ${esc(agenda15.anterior_curto)})` : ""}${agenda15.expectativa_curta ? ` · esperado ${esc(agenda15.expectativa_curta)}` : ""}` : "",
+        gatilho: [agenda15 ? `${esc(agenda15.evento)} em ${esc(agenda15.data)}${agenda15.hora ? ` às ${esc(agenda15.hora)}` : ""}${agenda15.anterior_curto ? ` (anterior ${esc(agenda15.anterior_curto)})` : ""}${agenda15.expectativa_curta ? ` · ${esc(/^referência/i.test(agenda15.expectativa_curta) ? agenda15.expectativa_curta + " (mês cheio, não é consenso da prévia)" : "esperado " + agenda15.expectativa_curta)}` : ""}` : "",
           focRev != null && focRev !== 0 ? `próximo Focus${(d.agenda || []).find((e) => /^Focus/.test(e.evento || "")) ? ` em ${esc((d.agenda || []).find((e) => /^Focus/.test(e.evento || "")).data)}` : ""} ${expectativaPiora ? "parando de subir" : "voltando a subir"} (hoje ${sinalNum(focRev, 2, " p.p.")} em ${focSem || 9} ${(focSem || 9) === 1 ? "semana" : "semanas"})` : ""]
           .filter(Boolean).join(" · "),
         fonte: `IBGE · Banco Central${d.focus?.boletim ? ` · Focus coleta até ${esc(d.focus.boletim)}` : ""}`,

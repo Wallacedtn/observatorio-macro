@@ -686,7 +686,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
         "Focus IPCA 12/2026: 0,70% (coleta até 15/12/2026)",
         data_evento=pd.Timestamp("2026-12-23"))
     assert ant == "0,22%"
-    assert esp == "0,70% · Focus IPCA cheio (não é consenso da prévia)"
+    assert esp == "referência Focus IPCA cheio de dez/26: 0,70%"
     assert ano == "0,25% em 12/25"
     # IPCA cheio: Focus mensal é comparável, sem qualificador; a
     # divulgação de 12/01 refere dez, ano passado é dez/25.
@@ -700,7 +700,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
         "Copom (BCB)", "",
         "Focus Selic fim de 2026: 13,75% (não é consenso da reunião)",
         data_evento=pd.Timestamp("2027-01-27"))
-    assert esp == "13,75% · Focus fim de ano (não é consenso da decisão)"
+    assert esp == "referência Focus fim de ano: 13,75%"
     # Front: sem seta de direção comparando proxy Focus ao anterior.
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert "espOutraSerie" in app

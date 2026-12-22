@@ -1052,14 +1052,15 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             # com o IPCA-15 anterior inventava direção. Sem azul.
             e = exp["ipca-15"]
             if e.get("valor") is not None:
-                nota = ("o Focus espera %s%% pro IPCA cheio do mês "
-                        "(%s) — não é consenso da prévia, por isso sem "
-                        "lado esperado marcado. Acima do que o mercado "
-                        "precifica, a curva abre e quem tem pré longo "
-                        "perde na marcação; abaixo, fecha e ganha." % (
+                nota = ("a referência do Focus é %s%% pro IPCA cheio "
+                        "do mês inteiro (%s) — não é consenso da "
+                        "prévia, por isso sem lado esperado marcado. "
+                        "Prévia forte segura o corte da Selic e a "
+                        "curva abre (pré longo perde na marcação); "
+                        "prévia fraca faz o contrário." % (
                             str(e["valor"]).replace(".", ","),
                             e.get("rotulo", "Focus")))
-        proj("pré", espera, "Projeção: inflação — " + nota if "Focus espera" in nota else com_base("Projeção: inflação " + nota, "ipca_mensal"))
+        proj("pré", espera, "Projeção: inflação — " + nota if "referência do Focus" in nota else com_base("Projeção: inflação " + nota, "ipca_mensal"))
     if tem("dolar deve cair", "dolar pode cair"):
         proj("câmbio", "pressiona",
              com_base("Projeção: dólar menor reduziria o ganho de quem tem "
@@ -1596,10 +1597,54 @@ class Exportador:
             ant = str(e.get("anterior_curto") or "")
             esp = str(e.get("expectativa_curta") or "")
             bits = [f"{e.get('data')} {e.get('hora') or ''}".strip()]
-            if ant:
-                bits.append(f"anterior {ant}")
-            if esp:
-                bits.append(f"esperado {esp}")
+            texto_ev = _sem_acento(e.get("evento"))
+            outra_serie = esp.startswith("referência") or \
+                "focus ipca cheio" in _sem_acento(esp) or \
+                "focus fim de ano" in _sem_acento(esp)
+            if outra_serie:
+                # Máximo informativo sem chamar Focus de esperado
+                # (Wallace 22/12): anterior datado, mesmo mês do ano
+                # passado, ausência de consenso declarada, referência
+                # com coleta e a diferença de janela que impede
+                # comparar os dois números como se fossem um só.
+                meses = ("jan", "fev", "mar", "abr", "mai", "jun",
+                         "jul", "ago", "set", "out", "nov", "dez")
+                mant = _re.search(r"\((\d{1,2})/(\d{4})\)",
+                                  str(e.get("anterior") or ""))
+                ant_ref = (f" em {meses[int(mant.group(1)) - 1]}/"
+                           f"{mant.group(2)[2:]}" if mant else "")
+                if ant:
+                    bits.append(f"anterior {ant}{ant_ref}")
+                ano = str(e.get("ano_passado") or "")
+                if ano:
+                    bits.append(f"ano passado {ano}")
+                if "ipca-15" in texto_ev or "ipca 15" in texto_ev:
+                    bits.append("sem consenso da prévia na base")
+                    mcoleta = _re.search(
+                        r"coleta até (\d{2}/\d{2})/\d{4}",
+                        str(e.get("expectativa") or ""))
+                    coleta = (f" (coleta até {mcoleta.group(1)})"
+                              if mcoleta else "")
+                    ref = esp if esp.startswith("referência") else \
+                        f"referência Focus IPCA cheio: {esp.split(' · ')[0]}"
+                    bits.append(ref + coleta)
+                    subtitulo = " · ".join(bits) + (
+                        " — a prévia mede do meio do mês passado ao "
+                        "meio deste mês; o Focus é o mês cheio "
+                        "inteiro: referência, não o mesmo número "
+                        "esperado. Prévia forte segura o corte da "
+                        "Selic e a curva abre (pré longo perde na "
+                        "marcação); prévia fraca faz o contrário e "
+                        "quem travou taxa ganha.")
+                    return manchete, subtitulo
+                bits.append("sem consenso da decisão na base")
+                bits.append(esp if esp.startswith("referência")
+                            else f"referência: {esp}")
+            else:
+                if ant:
+                    bits.append(f"anterior {ant}")
+                if esp:
+                    bits.append(f"esperado {esp}")
             importa = porque_importa(e)
             subtitulo = " · ".join(bits) + (f" — {importa}." if importa else ".")
             return manchete, subtitulo
@@ -1854,12 +1899,24 @@ class Exportador:
         anterior_curto = numero(anterior)
         expectativa_curta = numero(expectativa)
         if expectativa_curta and "focus" in _sem_acento(expectativa):
+            # Referência de OUTRA série nunca entra como "esperado":
+            # o rótulo vem antes do número (Wallace 22/12: "esperado
+            # 0,70% · Focus (não é consenso)" se contradiz na leitura
+            # rápida). Front rotula a coluna "Referência".
+            meses = ("jan", "fev", "mar", "abr", "mai", "jun", "jul",
+                     "ago", "set", "out", "nov", "dez")
+            mref = _re.search(r"(\d{1,2})/(\d{4})", str(expectativa))
+            ref_mes = (f" de {meses[int(mref.group(1)) - 1]}/"
+                       f"{mref.group(2)[2:]}" if mref else "")
             if "ipca-15" in texto or "ipca 15" in texto:
-                expectativa_curta += " · Focus IPCA cheio (não é consenso da prévia)"
+                expectativa_curta = (f"referência Focus IPCA cheio"
+                                     f"{ref_mes}: {expectativa_curta}")
             elif "copom" in texto or "selic" in texto:
-                expectativa_curta += " · Focus fim de ano (não é consenso da decisão)"
+                expectativa_curta = (f"referência Focus fim de ano: "
+                                     f"{expectativa_curta}")
             elif "pib" in texto:
-                expectativa_curta += " · Focus PIB no ano"
+                expectativa_curta = (f"referência Focus PIB no ano: "
+                                     f"{expectativa_curta}")
         if "focus" in texto and anterior and ":" in str(anterior):
             anterior_curto = str(anterior).split(":", 1)[1].strip()[:44]
         ano_passado = ""
@@ -3712,11 +3769,23 @@ class Exportador:
             self.ausente("noticias",
                          "nenhuma manchete real nos últimos 3 dias na base")
             return []
-        # Agência Brasil é a fonte principal: quando presente na
-        # seleção, abre a lista (ordem do restante preservada).
+        # Agência Brasil é a fonte principal ENTRE COMPARÁVEIS:
+        # abre a lista só se for do mesmo dia do fato mais fresco
+        # (22/12: Focus da Agência de ontem liderava fato de hoje)
+        # e não for notícia de serviço (malha fina/lote).
+        def _servico(i):
+            return bool(_re.search(
+                r"malha fina|lote (da|de) restitui|consulta a lote",
+                _sem_acento(i.get("title"))))
+        def _chave_dia(i):
+            d = str(i.get("date") or "")
+            return d[6:10] + d[3:5] + d[:2] if len(d) == 10 else ""
+        _dia_fresco = max((_chave_dia(i) for i in items), default="")
         _ag = [i for i in items
-               if "agencia brasil" in _sem_acento(i.get("source"))]
-        if _ag:
+               if "agencia brasil" in _sem_acento(i.get("source"))
+               and not _servico(i)
+               and _chave_dia(i) == _dia_fresco]
+        if _ag and items[0] is not _ag[0]:
             items = [_ag[0]] + [i for i in items if i is not _ag[0]]
         out = []
         for item in items[:12]:

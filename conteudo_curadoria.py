@@ -214,6 +214,24 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
     """
     texto_titulo = _normalizar(title)
     texto = _normalizar(f"{title} {summary}")
+    # Notícia de serviço/finança pessoal não é macro do assessor,
+    # mesmo vindo da Agência Brasil de hoje (22/12: "Receita abre
+    # consulta a lote da malha fina" e "Cartão de crédito ou débito
+    # nas viagens de férias" na lista). Só escapa com fato macro
+    # forte no título — "imposto de renda" sozinho não escapa.
+    if re.search(
+        r"malha fina|consulta a lote|restituicao do imposto|"
+        r"lote da malha|cartao de credito ou debito|"
+        r"viagens de ferias|vale mais a pena.*(viagem|ferias)|"
+        r"dicas (de|para) (viagem|ferias|economizar)|"
+        r"como (declarar|consultar).*imposto de renda",
+        texto_titulo,
+    ) and not re.search(
+        r"selic|copom|ipca|inflacao|focus|fiscal|arcabouco|"
+        r"arrecadacao|reforma tributaria|pib|divida publica",
+        texto_titulo,
+    ):
+        return 0.0
     # Escape só com fato macro/política econômica forte no título;
     # "prêmio em dólar" em esporte não escapa.
     escape = (
@@ -282,8 +300,29 @@ def _relevance_score(
     # Ordenação entre relevantes: conteúdo + frescor + fonte preferida.
     score = _content_relevance(title, summary, url)
     age = max(0, int((today.normalize() - date.normalize()).days))
-    # Frescor manda: últimas 48h valem muito; depois decai rápido.
-    score += {0: 6.0, 1: 4.5, 2: 3.0}.get(age, max(0.0, 3.0 - (age - 2) * 0.8))
+    # Frescor é TIER, não tempero (Wallace 22/12: fato de hoje no
+    # topo, sempre): relevância de ontem não enterra fato fresco.
+    # Bônus de fonte (+6) só desempata dentro do mesmo dia.
+    score += {0: 16.0, 1: 2.0, 2: 0.0}.get(age, 0.0)
+    # Dentro do dia, hora conta: fato das 9h não perde pra fato das
+    # 3h só por relevância parecida.
+    horas = max(0.0, (today - date).total_seconds() / 3600.0)
+    score -= min(4.0, horas / 6.0)
+    titulo_norm = _normalizar(title)
+    # Liveblog ("ao vivo") é página que se atualiza, não fato: entra
+    # embaixo de fato fechado do dia.
+    if re.search(r"\bao vivo\b|liveblog", titulo_norm):
+        score -= 8.0
+    # Notícia de serviço (malha fina, lote de restituição) é utilidade
+    # pro contribuinte, não canal macro do assessor: não lidera.
+    if re.search(r"malha fina|lote (da|de) restitui|consulta a lote",
+                 titulo_norm):
+        score -= 14.0
+    # Serviço ao consumidor ("qual vale mais a pena", cartão nas
+    # férias) não é macro do assessor, mesmo com "crédito" no título.
+    if re.search(r"vale mais a pena|viagens de ferias|cartao de credito ou debito",
+                 titulo_norm):
+        score -= 14.0
     source_key = _normalizar(source)
     if source_key == "agencia brasil":
         # Fonte principal (preferência do Wallace): complementar só entra
@@ -334,6 +373,13 @@ def _tema_repetido(titulo: str) -> str:
     if "reforma tributaria" in texto and re.search(
             r"\bstf\b|toffoli|dino|fux|plenario|supremo", texto):
         return "stf_reforma_tributaria"
+    # Mesmo fato intraday em duas fontes ("dólar sobe" CNN +
+    # InfoMoney no mesmo pregão) entra uma vez.
+    if re.search(r"\bdolar\b", texto) and re.search(
+            r"sobe|cai|recua|avanca|fecha|oscila", texto):
+        return "dolar_intraday"
+    if re.search(r"ibovespa (futuro|hoje)", texto):
+        return "ibovespa_intraday"
     return ""
 
 
@@ -421,12 +467,14 @@ def prepare_editorial_news(
     links_validos = out["link"].str.lower().str.startswith(("http://", "https://"))
     out = out[links_validos].copy()
     out = out.drop_duplicates(subset=["link"], keep="first")
-    # Dedup temática (STF/reforma): fica o mais recente; empate, o
-    # de maior score (Agência tem bônus e tende a vencer).
+    # Dedup temática POR TEMA (STF/reforma, dólar intraday, Ibovespa
+    # intraday): fica um por tema, o mais recente; empate, o de
+    # maior score (Agência tem bônus e tende a vencer).
     repetidos = out[out["_tema_repetido"].ne("")]
     if len(repetidos) > 1:
         manter = repetidos.sort_values(
-            ["data", "score"], ascending=[False, False]).index[:1]
+            ["data", "score"], ascending=[False, False]) \
+            .drop_duplicates(subset=["_tema_repetido"], keep="first").index
         out = out[(out["_tema_repetido"].eq(""))
                   | out.index.isin(manter)].copy()
     # Intraday velho: no máximo um, o mais recente (o que mais se
