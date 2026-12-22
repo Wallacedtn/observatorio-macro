@@ -808,9 +808,31 @@ def test_montador_frase_do_dia_dois_tons():
     assert "function argumentoTipo(c)" in app
     assert "if (montador.tipo) return montador.tipo;" in app
     # Argumento curto de vendedor, sem aula pro cliente (21/12 17:57).
-    assert "trava a taxa de hoje" in app         # pré
-    assert "acompanha a Selic enquanto ela estiver alta" in app  # pós
-    assert "protege da inflação e paga ganho real se ficar até o vencimento" in app  # IPCA+
+    # Pré/IPCA+ não se vende como levar até o vencimento (21/12 23:35,
+    # título de 20 anos pra cliente de 60): título de qualidade,
+    # saída antecipada na marcação se o ciclo favorecer, sem prometer
+    # ganho e com o risco declarado.
+    assert "título de qualidade com a taxa de hoje" in app          # pré
+    assert "acompanha o CDI enquanto a Selic estiver alta" in app  # pós
+    assert "título de qualidade que protege da inflação" in app    # IPCA+
+    assert app.count("se o ciclo de juros virar a favor, a gente pode "
+                     "sair antes na marcação; se virar contra, o "
+                     "extrato oscila") == 2
+    for furada in ("trava a taxa de hoje até o vencimento",
+                   "se ficar até o vencimento",
+                   "você já entrou numa ótima operação",
+                   "no vencimento${conta.premissa"):
+        assert furada not in app, furada
+    assert "Sair antes entra a marcação, que pode ajudar ou atrapalhar" in app
+    # Frase do dia futura não reintroduz a furada: exportador recusa.
+    exportador = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    for banida in ('"até o vencimento"', '"levar até"', '"ótima operação"'):
+        assert banida in exportador, banida
+    for tons in frases["frases"].values():
+        for paragrafos in tons.values():
+            junto = " ".join(paragrafos).lower()
+            assert "até o vencimento" not in junto
+            assert "ótima operação" not in junto
     for aula in ("Sendo pré-fixado", "Sendo pós-fixado", "Sendo IPCA+",
                  "a lógica é", "poder de compra: ele paga"):
         assert aula not in app

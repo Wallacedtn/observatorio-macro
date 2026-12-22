@@ -672,9 +672,13 @@ function argumentoTipo(c) {
      sem aula pro cliente (Wallace 21/12 17:57). É ele que muda
      quando o chip muda. */
   const tipo = tipoEfetivo();
-  if (tipo === "pre") return "E trava a taxa de hoje até o vencimento: se o dado vier fraco, você já entrou numa ótima operação.";
+  /* Pré/IPCA+ não se vende como levar até o vencimento (título de
+     20 anos pra cliente de 60 é furada, Wallace 21/12 23:35):
+     título de qualidade, saída antecipada na marcação se o ciclo
+     de juros favorecer — sem prometer ganho, risco declarado. */
+  if (tipo === "pre") return "E a ideia é um título de qualidade com a taxa de hoje: se o ciclo de juros virar a favor, a gente pode sair antes na marcação; se virar contra, o extrato oscila.";
   if (tipo === "pos") return "E acompanha o CDI enquanto a Selic estiver alta.";
-  if (tipo === "inflacao") return "E protege da inflação e paga ganho real se ficar até o vencimento.";
+  if (tipo === "inflacao") return "E a ideia é um título de qualidade que protege da inflação: se o ciclo de juros virar a favor, a gente pode sair antes na marcação; se virar contra, o extrato oscila.";
   return "";
 }
 /* Voz do Wallace: pergunta direta, produto digitado, objetivo ticado,
@@ -808,8 +812,10 @@ function montarMensagem(d) {
   const conta = montador.produto.trim() && montador.objetivo !== "previdencia" ? contaProduto(d) : null;
   if (conta) {
     const ehCredito = /\b(cri|cra)\b|deb[êe]nture/i.test(montador.produto);
+    const marcacao = ["pre", "inflacao"].includes(tipoEfetivo())
+      ? " Sair antes entra a marcação, que pode ajudar ou atrapalhar." : "";
     paragrafos.splice(paragrafos.length - 1, 0,
-      `Na conta: a cada R$ 100 mil, o rendimento é de ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"} no vencimento${conta.premissa ? `, ${conta.premissa}` : ""} — ${fmt(conta.liqAno)}% ao ano já líquido.${ehCredito ? " Sem FGC: o risco é do emissor e do lastro, e a gente confere isso antes de qualquer decisão." : ""}`);
+      `Na conta do prazo digitado: a cada R$ 100 mil, o rendimento é de ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"}${conta.premissa ? `, ${conta.premissa}` : ""} — ${fmt(conta.liqAno)}% ao ano já líquido.${marcacao}${ehCredito ? " Sem FGC: o risco é do emissor e do lastro, e a gente confere isso antes de qualquer decisão." : ""}`);
   }
   /* VGBL não deduz no IR (isso é do PGBL): produto VGBL digitado
      não pode herdar a frase de dedução. Tira a cláusula e diz o
@@ -2101,8 +2107,8 @@ function detalheAlocacaoHTML(d) {
   };
   const consequenciaClasse = (m) =>
     /Pós/.test(m.classe) ? "acompanha a Selic enquanto ela estiver alta; se o corte vier, o carrego cai junto"
-    : /Prefix/.test(m.classe) ? "trava a taxa de hoje; se a curva abrir, perde na marcação antes do vencimento"
-    : /IPCA/.test(m.classe) ? "trava ganho acima da inflação até o vencimento; antes, o preço oscila no extrato"
+    : /Prefix/.test(m.classe) ? "taxa de hoje em título de qualidade; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila"
+    : /IPCA/.test(m.classe) ? "protege da inflação em título de qualidade; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila"
     : /Crédito/.test(m.classe) ? "prêmio tem que pagar o risco do emissor: sem FGC em CRI/CRA/debênture"
     : /Bolsa/.test(m.classe) ? "ganha com lucro e fluxo; com Selic alta, o pós compete forte sem risco de cota"
     : /imobili/i.test(m.classe) ? "renda mensal isenta, mas a cota oscila; Selic alta compete com a renda"
@@ -2139,8 +2145,8 @@ function detalheAlocacaoHTML(d) {
     : /IGPM/.test(t.titulo)
     ? "IGP-M + taxa real, com juros semestrais: acompanha o IGP-M, não o IPCA."
     : /IPCA/.test(t.titulo)
-    ? "Inflação do período mais essa taxa real. Trava ganho acima da inflação se ficar até o vencimento."
-    : "Taxa fixa travada na compra. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera.";
+    ? "Inflação do período mais essa taxa real, em título de qualidade: ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila."
+    : "Taxa de hoje em título de qualidade. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila.";
   const linhaTesouro = (t) => {
     const [dv, mv, av] = String(t.vencimento).split("/").map(Number);
     const base = d.gerado_em ? new Date(d.gerado_em) : new Date();
@@ -2603,7 +2609,7 @@ function prateleira(d) {
     cenario: sim.ipca_mais_5a != null && focusIpca != null
       ? ((1 + sim.ipca_mais_5a / 100) * (1 + focusIpca / 100) - 1) * 100 : null,
     taxa: `IPCA + ${pct(taxaReal)} ao ano${tIpca ? ` · vencimento ${esc(String(tIpca.vencimento).slice(-4))}${/Juros Semestrais/.test(tIpca.titulo || "") ? " com juros semestrais" : " sem cupom"} (Tesouro${dataTesouro})${(() => { const sem = reais.filter((t) => !/Juros Semestrais/.test(t.titulo || "")).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return sem && sem !== tIpca ? ` · sem cupom ${esc(String(sem.vencimento).slice(-4))}: IPCA + ${pct(parseNum(sem.taxa))}` : ""; })()}` : " · curva 5 anos"}`,
-    argumento: `Protege da inflação e ainda paga ganho real de ${pct(taxaReal)} — pra quem fica até o vencimento e aguenta oscilação no extrato.`,
+    argumento: `Protege da inflação e paga ganho real de ${pct(taxaReal)} em título de qualidade: ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila.`,
     serve: "Realocação · previdência · meta longa", evidencia: mIpca?.evidencia || "",
     objetivos: [["realocacao","realocação"],["previdencia","previdência"]],
     gatilho: (() => { const div12 = parseNum(String(indDe(d, "Dívida bruta")
@@ -2626,7 +2632,7 @@ function prateleira(d) {
     taxa: pres.length
       ? `${pres.map((t) => `${pct(parseNum(t.taxa))} (${esc(String(t.vencimento).slice(-4))})`).join(" · ")} ao ano, sem cupom (Tesouro${dataTesouro})${(() => { const cup = tesouros.filter((t) => /Prefixado com Juros Semestrais/.test(t.titulo || "") && parseNum(t.taxa) != null).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return cup ? ` · com juros semestrais ${esc(String(cup.vencimento).slice(-4))}: ${pct(parseNum(cup.taxa))}` : ""; })()}`
       : `${pct(sim.prefixado_5a)} ao ano · curva 5 anos`,
-    argumento: `Trava a taxa de hoje${breakeven != null ? `: ganha do IPCA+ se a inflação média ficar abaixo de ${pct(breakeven)}` : ""}. Prazo longo oscila no extrato se a curva abrir.`,
+    argumento: `Taxa de hoje em título de qualidade${breakeven != null ? `: ganha do IPCA+ se a inflação média ficar abaixo de ${pct(breakeven)}` : ""}. Ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila.`,
     serve: "Captação · liquidez vencendo", evidencia: mPre?.evidencia || "",
     objetivos: [["captacao","captação"],["liquidez_vencendo","liquidez vencendo"]],
     gatilho: ipca12 != null

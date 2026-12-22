@@ -3659,8 +3659,15 @@ class Exportador:
                     if "{produto}" not in junto or \
                             "{argumento_tipo}" not in junto:
                         return None
+                    # "Levar até o vencimento" é furada como argumento
+                    # de venda (Wallace 21/12 23:35): frase do dia que
+                    # promete isso não entra; o argumento do tipo fala
+                    # título de qualidade + saída na marcação, com risco.
                     if any(b in junto for b in
-                           ("sem compromisso", "sem pressa", "rapidinho")):
+                           ("sem compromisso", "sem pressa", "rapidinho",
+                            "até o vencimento", "ate o vencimento",
+                            "levar até", "ficar até", "carregar até",
+                            "ótima operação")):
                         return None
             from datetime import timedelta
             validas = {self.agora.date().isoformat(),
