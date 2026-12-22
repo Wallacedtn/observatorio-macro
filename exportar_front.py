@@ -1524,7 +1524,8 @@ class Exportador:
         return self.m["data_freshness"].filter_overview(data, now=self.agora)
 
     # ------------------------------------------------------------ seções
-    def _manchete(self, data, agenda, mudou, selic, ipca12, sem_insumo):
+    def _manchete(self, data, agenda, mudou, selic, ipca12, sem_insumo,
+                  noticias=None):
         """Manchete que agrega pro assessor: gatilho + movimento, não óbvio.
 
         Prioridade: dado alto impacto nos próximos 3 dias > movimento
@@ -1549,6 +1550,60 @@ class Exportador:
         if ibov and ibov[0] is not None and abs(ibov[0]) >= 1.0:
             mov.append(f"bolsa {'caiu' if ibov[0] < 0 else 'subiu'} "
                        f"{term.fmt_br(abs(ibov[0]), 2, '%')} na semana")
+        # Pregão de hoje manda sobre a semana (22/12: manchete dizia
+        # "dólar caiu 2,13% na semana" com Ibovespa caindo >1% e dólar
+        # subindo hoje nas notícias — contradizia o dia). Fato fresco
+        # intraday (hoje, até 6h, com hora da fonte) vira a cláusula
+        # de movimento; a semana só entra no subtítulo, e só quando
+        # vai na direção contrária, pra não parecer contradição.
+        hoje_mov, hoje_dir = [], {}
+        agora = getattr(self, "agora", None)
+        frescas = []
+        for n in noticias or []:
+            pub = str(n.get("publicado_em") or "")
+            if not pub or agora is None:
+                continue
+            try:
+                instante = datetime.fromisoformat(pub)
+            except ValueError:
+                continue
+            if instante.tzinfo is None:
+                instante = instante.replace(tzinfo=TZ)
+            idade_h = (agora - instante).total_seconds() / 3600.0
+            if instante.date() == agora.date() and 0 <= idade_h <= 6:
+                frescas.append((instante, _sem_acento(n.get("titulo"))))
+        for instante, titulo in sorted(frescas, reverse=True):
+            for ativo, rotulo in (("ibovespa", "bolsa"), ("dolar", "dólar")):
+                if rotulo in hoje_dir:
+                    continue
+                m = _re.search(
+                    rf"\b{ativo}\b.{{0,40}}?\b(cai|sobe|recua|avanca|"
+                    rf"queda|alta)\b\s*(mais de\s*)?"
+                    rf"(\d{{1,2}}(?:[.,]\d{{1,2}})?\s*%)?", titulo)
+                if not m:
+                    continue
+                direcao = -1 if m.group(1) in ("cai", "recua", "queda") else 1
+                verbo = "cai" if direcao < 0 else "sobe"
+                numero = (f" {m.group(2) or ''}{m.group(3)}"
+                          if m.group(3) else "")
+                hoje_dir[rotulo] = direcao
+                hoje_mov.append(f"{rotulo} {verbo}{numero} hoje")
+        # Bolsa primeiro (é o pregão), dólar depois.
+        hoje_mov.sort(key=lambda t: 0 if t.startswith("bolsa") else 1)
+        semana_contra = []
+        for rotulo, chave in (("dólar", "Dólar PTAX venda"),
+                              ("bolsa", "Ibovespa")):
+            sem = semana.get(chave)
+            if (rotulo in hoje_dir and sem and sem[0] is not None
+                    and sem[0] * hoje_dir[rotulo] < 0
+                    and abs(sem[0]) >= (0.7 if rotulo == "dólar" else 1.0)):
+                semana_contra.append(
+                    f"{rotulo} {'caiu' if sem[0] < 0 else 'subiu'} "
+                    f"{term.fmt_br(abs(sem[0]), 2, '%')}")
+        mov_manchete = hoje_mov or mov
+        nota_semana = (" Pregão de hoje vai na direção contrária da "
+                       "semana: na semana, " + " e ".join(semana_contra)
+                       + "." if semana_contra else "")
         # Fato brasileiro primeiro: dado do Brasil de alto impacto em até
         # 5 dias manda na manchete, mesmo se um dado de fora sair antes
         # (23/12/2026: IPCA-15 no mesmo dia do BEA virou "renda e gastos").
@@ -1611,8 +1666,8 @@ class Exportador:
         if alto:
             e = alto[0]
             manchete = f"{quando(e).capitalize()} sai {nome_evento(e)}"
-            if mov:
-                manchete += f"; {mov[0]}"
+            if mov_manchete:
+                manchete += "; " + " e ".join(mov_manchete[:2])
             ant = str(e.get("anterior_curto") or "")
             esp = str(e.get("expectativa_curta") or "")
             bits = [f"{e.get('data')} {e.get('hora') or ''}".strip()]
@@ -1654,7 +1709,7 @@ class Exportador:
                         "esperado. Prévia forte segura o corte da "
                         "Selic e a curva abre (pré longo perde na "
                         "marcação); prévia fraca faz o contrário e "
-                        "quem travou taxa ganha.")
+                        "quem travou taxa ganha.") + nota_semana
                     return manchete, subtitulo
                 bits.append("sem consenso da decisão na base")
                 bits.append(esp if esp.startswith("referência")
@@ -1671,13 +1726,13 @@ class Exportador:
                     bits.append(f"ano passado {ano}")
             importa = porque_importa(e)
             subtitulo = " · ".join(bits) + (f" — {importa}." if importa else ".")
-            return manchete, subtitulo
-        if mov:
-            manchete = "; ".join(mov).capitalize()
+            return manchete, subtitulo + nota_semana
+        if mov_manchete:
+            manchete = "; ".join(mov_manchete).capitalize()
             subtitulo = (f"Próximo gatilho: {nome_evento(proximo)} "
                          f"{quando(proximo)}." if proximo else
                          "Sem dado de alto impacto nos próximos dias.")
-            return manchete, subtitulo
+            return manchete, subtitulo + nota_semana
         if proximo:
             return (f"Sem gatilho novo hoje; próximo dado é "
                     f"{nome_evento(proximo)}, {quando(proximo)}",
@@ -1693,7 +1748,8 @@ class Exportador:
         return ("Sem gatilho novo hoje",
                 "Nenhum dado de alto impacto na agenda de 30 dias.")
 
-    def veredito(self, data, allocation, agenda=None, mudou=None, overnight=None):
+    def veredito(self, data, allocation, agenda=None, mudou=None,
+                 overnight=None, noticias=None):
         term, abertura = self.m["term"], self.m["abertura"]
         # VIX exibido no Lá fora não pode sumir do painel de riscos:
         # se a coluna do retrato falhar, usa o mesmo valor publicado.
@@ -1733,7 +1789,8 @@ class Exportador:
         sem_insumo = selic is None and ipca12 is None
 
         manchete, subtitulo = self._manchete(
-            data, agenda or [], mudou or [], selic, ipca12, sem_insumo)
+            data, agenda or [], mudou or [], selic, ipca12, sem_insumo,
+            noticias=noticias)
         # Título = leitura específica do dia (a manchete: próximo
         # dado, Focus, movimento), nunca frase de regime óbvia tipo
         # "juro alto pagando bem quem fica na renda fixa" (reprovada
@@ -3896,14 +3953,25 @@ class Exportador:
             d = str(i.get("date") or "")
             return d[6:10] + d[3:5] + d[:2] if len(d) == 10 else ""
         _dia_fresco = max((_chave_dia(i) for i in items), default="")
+        # Comparável = canal macro no título. Geopolítica sem impacto
+        # direto (22/12: "China adverte EUA...") não abre a lista só
+        # por ser Agência Brasil de hoje; fato fresco de mercado manda.
+        def _canal_macro(i):
+            return bool(_re.search(
+                r"selic|copom|ipca|infla|juros|dolar|ibovespa|bolsa|"
+                r"divida|pib|focus|fiscal|reforma tributaria|cambio|"
+                r"petroleo|arrecadacao|emprego|desemprego|credito|"
+                r"atividade|industria|varejo|tarifa|exporta|importa|"
+                r"balanca|comercio exterior",
+                _sem_acento(i.get("title"))))
         _ag = [i for i in items
                if "agencia brasil" in _sem_acento(i.get("source"))
-               and not _servico(i)
+               and not _servico(i) and _canal_macro(i)
                and _chave_dia(i) == _dia_fresco]
         if _ag and items[0] is not _ag[0]:
             items = [_ag[0]] + [i for i in items if i is not _ag[0]]
         out = []
-        for item in items[:12]:
+        for item in items:
             resumo = str(item.get("summary") or "").strip()
             if len(resumo) > 280:
                 resumo = resumo[:277].rstrip() + "…"
@@ -3945,7 +4013,12 @@ class Exportador:
                 "categoria": impacto["categoria"],
                 "impacto_posicoes": impacto["impacto_posicoes"],
             })
-        return out
+        # Sem canal mapeado é ruído declarado pelo próprio impacto
+        # ("trato como ruído"): fora da lista quando há fato com
+        # canal; só fica se for tudo que existe.
+        com_canal = [o for o in out
+                     if o["categoria"] != "sem_canal_mapeado"]
+        return (com_canal or out)[:12]
 
     # ------------------------------------------------------------- montar
     def montador_dia(self):
@@ -4060,7 +4133,8 @@ class Exportador:
                     == self.agora.strftime("%d/%m/%Y"),
             },
             "auditoria": auditoria,
-            "veredito": self.veredito(data, allocation, agenda, mudou, overnight),
+            "veredito": self.veredito(data, allocation, agenda, mudou, overnight,
+                                      noticias=noticias),
             "mudou": mudou,
             "agenda": agenda,
             "overnight": overnight,

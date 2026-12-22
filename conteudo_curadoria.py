@@ -190,7 +190,11 @@ _MEDIUM_SIGNAL = (
     r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
     r"tarifaco|tarifa de importacao|tariff|commodit|ormuz|trade|"
     r"atividade|producao|exporta|importa|balanca comercial|deficit|superavit|orcamento|"
-    r"sancoes|sanctions|\bira\b|china|europa|europe|inadimpl|delinquen|igp|inpc|hicp|"
+    # "China"/"Europa" sozinhos não são canal macro (22/12: "China
+    # adverte EUA..." geopolítica sem impacto direto liderou a lista
+    # só pelo nome do país + bônus Agência/frescor). País entra pelo
+    # canal: tarifa, exportação, sanção, comércio, PMI, inflação.
+    r"sancoes|sanctions|\bira\b|inadimpl|delinquen|igp|inpc|hicp|"
     r"banco central|central bank"
 )
 # Cultura/esporte/entretenimento: termo econômico acidental no título

@@ -1305,6 +1305,9 @@ function noticiasHTML(d) {
     + Math.min(6, relNum(n) / 2)
     - (/\bao vivo\b|liveblog/i.test(n.titulo || "") ? 8 : 0)
     - (servico(n) ? 14 : 0)
+    /* Sem canal macro mapeado é ruído (22/12: geopolítica China/EUA
+       liderou a lista): nunca no topo entre comparáveis. */
+    - (n.categoria === "sem_canal_mapeado" ? 14 : 0)
     - (intradayVelho(n) ? 30 : 0)
     - (idadeDiasRef(n) >= 2 ? 20 : 0);
   /* Teto de idade do "hoje": notícia de 3+ dias atrás não disputa
@@ -1339,6 +1342,10 @@ function noticiasHTML(d) {
      front: STF/reforma em capítulos entra uma vez (o mais
      recente); intraday velho, no máximo um, no fim da lista. */
   {
+    /* Ruído sem canal sai quando há fato com canal (defesa pra JSON
+       já publicado, antes da curadoria nova). */
+    if (itens.some((n) => n.categoria !== "sem_canal_mapeado"))
+      itens = itens.filter((n) => n.categoria !== "sem_canal_mapeado");
     const stf = itens.filter((n) => /reforma tributária/i.test(n.titulo || "")
       && /\bstf\b|toffoli|dino|fux|plenário|supremo/i.test(n.titulo || ""));
     if (stf.length > 1) {
@@ -1369,7 +1376,8 @@ function noticiasHTML(d) {
   /* Agência Brasil é a fonte principal: presente na seleção, abre a
      lista; o restante mantém a ordem de relevância. */
   const _agIdx = itens.findIndex((n) => /agência brasil/i.test(n.fonte || "")
-    && !servico(n));
+    && !servico(n) && n.categoria !== "sem_canal_mapeado"
+    && canalMacro.test(n.titulo || ""));
   /* Principal entre comparáveis: Agência só abre se for do mesmo
      dia do topo e estiver perto dele em pontos — Agência de ontem
      ou de serviço não enterra fato fresco de hoje. */
@@ -2029,14 +2037,52 @@ function telaHoje(d) {
     const alto = agendaLimpa.find((e) => /alto/i.test(e.impacto) && /brasil|^br$/i.test(e.regiao || "") && (e.dias ?? 99) <= 5)
       || agendaLimpa.find((e) => /alto/i.test(e.impacto) && (e.dias ?? 99) <= 3);
     const dolarSem = c.dolarSemana;
+    /* Pregão de hoje manda sobre a semana (22/12: manchete dizia
+       "dólar caiu na semana" com bolsa caindo >1% e dólar subindo
+       hoje). Fato intraday fresco (hoje, até 6h da edição, com hora
+       da fonte) vira a cláusula; semana só como contraste no sub. */
+    const gerMs = Date.parse(d.gerado_em || "");
+    const hojeDir = {}, hojeMov = [];
+    const frescas = (d.noticias || [])
+      .map((n) => [Date.parse(n.publicado_em || ""), String(n.titulo || "")])
+      .filter(([t]) => Number.isFinite(t) && Number.isFinite(gerMs)
+        && gerMs - t >= 0 && gerMs - t <= 6 * 3600000
+        && new Date(t).toDateString() === new Date(gerMs).toDateString())
+      .sort((a, b) => b[0] - a[0]);
+    for (const [, titulo] of frescas) {
+      for (const [ativo, rotulo] of [[/ibovespa/i, "bolsa"], [/dólar|dolar/i, "dólar"]]) {
+        if (hojeDir[rotulo]) continue;
+        const m = titulo.match(new RegExp(
+          ativo.source + ".{0,40}?\\b(cai|sobe|recua|avança|queda|alta)\\b\\s*(mais de\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?\\s*%)?", "i"));
+        if (!m) continue;
+        const dir = /cai|recua|queda/i.test(m[1]) ? -1 : 1;
+        hojeDir[rotulo] = dir;
+        hojeMov.push(`${rotulo} ${dir < 0 ? "cai" : "sobe"}${m[3] ? ` ${m[2] || ""}${m[3]}` : ""} hoje`);
+      }
+    }
+    hojeMov.sort((a, b) => (a.startsWith("bolsa") ? 0 : 1) - (b.startsWith("bolsa") ? 0 : 1));
+    const ibovSemM = String((d.mudou || []).find((m) => m.rotulo === "Ibovespa")?.semana || "")
+      .match(/([+-][\d.,]+)% na semana/);
+    const ibovSem = ibovSemM ? parseNum(ibovSemM[1]) : null;
+    const semanaContra = [];
+    if (hojeDir["dólar"] && dolarSem != null && dolarSem * hojeDir["dólar"] < 0
+        && Math.abs(dolarSem) >= 0.7)
+      semanaContra.push(`dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}%`);
+    if (hojeDir["bolsa"] && ibovSem != null && ibovSem * hojeDir["bolsa"] < 0
+        && Math.abs(ibovSem) >= 1)
+      semanaContra.push(`bolsa ${ibovSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(ibovSem))}%`);
+    const notaSemana = semanaContra.length
+      ? ` Pregão de hoje vai na direção contrária da semana: na semana, ${semanaContra.join(" e ")}.`
+      : "";
     if (alto) {
       const quando = alto.dias === 0 ? "Hoje" : alto.dias === 1 ? "Amanhã" : `Em ${alto.dias} dias (${String(alto.data || "").slice(0, 5)})`;
       let nomeAlto = eventoSimples(alto);
       nomeAlto = /^IPCA-15/.test(nomeAlto) ? "prévia da inflação (IPCA-15)"
         : nomeAlto.charAt(0).toLowerCase() + nomeAlto.slice(1);
       frase = `${quando} sai ${nomeAlto}` +
-        (dolarSem != null && Math.abs(dolarSem) >= 0.7
-          ? `; dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}% na semana` : "");
+        (hojeMov.length ? `; ${hojeMov.slice(0, 2).join(" e ")}`
+          : dolarSem != null && Math.abs(dolarSem) >= 0.7
+            ? `; dólar ${dolarSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(dolarSem))}% na semana` : "");
       const importa = porqueImporta(alto);
       const espCurta = String(alto.expectativa_curta || "");
       const ehRef = /^referência/i.test(espCurta)
@@ -2055,13 +2101,13 @@ function telaHoje(d) {
           alto.ano_passado ? `ano passado ${alto.ano_passado}` : "",
           "sem consenso da prévia na base",
           ref + (mColeta ? ` (coleta até ${mColeta[1]})` : "")].filter(Boolean).join(" · ");
-        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — a prévia mede do meio do mês passado ao meio deste mês; o Focus é o mês cheio inteiro: referência, não o mesmo número esperado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário e quem travou taxa ganha.`;
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — a prévia mede do meio do mês passado ao meio deste mês; o Focus é o mês cheio inteiro: referência, não o mesmo número esperado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário e quem travou taxa ganha.` + notaSemana;
       } else {
         const nums = [alto.anterior_curto ? `anterior ${alto.anterior_curto}` : "",
           espCurta ? (ehRef ? `sem consenso da decisão na base · ${espCurta}` : `esperado ${espCurta}`)
             : (/ipca-15/i.test(alto.evento || "") ? "sem consenso da prévia coletado" : ""),
           alto.ano_passado ? `ano passado ${String(alto.ano_passado).replace(/\s+em \d{2}\/\d{2}$/, "")}` : ""].filter(Boolean).join(" · ");
-        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}`;
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}` + notaSemana;
       }
     } else if (!agendaLimpa.length) {
       frase = "Agenda indisponível nesta edição";
