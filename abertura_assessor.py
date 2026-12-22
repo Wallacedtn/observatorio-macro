@@ -600,6 +600,9 @@ def tesouro_rate_ruler(path, *, kind_label="Tesouro IPCA+", target_years=5) -> d
     rates = history["Taxa Compra Manha"].tolist()
     current = float(chosen["Taxa Compra Manha"])
     month_ago = history[history["Data Base"] <= last_date - pd.Timedelta(days=25)]
+    if not month_ago.empty and month_ago.iloc[-1]["Data Base"] < \
+            last_date - pd.Timedelta(days=45):
+        month_ago = month_ago.iloc[0:0]  # buraco: não é "~1 mês"
     return {
         "label": f"{kind_label} {chosen['Data Vencimento']:%Y}",
         "vencimento": chosen["Data Vencimento"],

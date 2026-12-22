@@ -1134,3 +1134,31 @@ def test_curva_vertice_fora_da_tolerancia_declarado(monkeypatch):
     assert [v["anos"] for v in saida["vertices"]] == [5]
     assert "10a" in saida["explicacao"]
     assert "tolerância de prazo" in saida["explicacao"]
+
+
+def test_tile_buraco_base_sem_delta_pregao_e_faixa_janela():
+    """Wallace 21/12 22:01: anterior 08/09 não é pregão anterior de
+    18/12; faixa declara duração (base curta), sem espaço morto."""
+    import pandas as pd
+    datas = pd.bdate_range("2026-01-05", "2026-09-08").tolist() + \
+        [pd.Timestamp("2026-12-18")]
+    frame = pd.DataFrame({"data": datas,
+                          "valor": [14.0 + i / 1000 for i in range(len(datas))]})
+    gap = exportar_front._gap_anterior(frame)
+    assert gap and gap[0] > 90
+    assert exportar_front._spark_delta(frame) == []
+    # Série mensal: gap é cadência, não buraco.
+    mensal = pd.DataFrame({"data": pd.date_range("2026-01-01", periods=6,
+                                                 freq="MS"),
+                           "valor": range(6)})
+    assert exportar_front._gap_anterior(mensal) is None
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "front" / "app.css").read_text(encoding="utf-8")
+    assert "sem pregão anterior na base" in app
+    assert "faixaJanelaTxt" in app and "(base curta)" in app
+    assert "align-items:start" in css
+    assert ".t-cons{font-size:11.5px;color:#c3cede;line-height:1.4;" \
+           "margin-top:auto" not in css
+    exp = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    assert "janela_txt" in exp and "_gap_anterior" in exp
+    assert '"vs observação anterior na base"' not in exp

@@ -97,29 +97,23 @@ function seloDe(tile, valor, barra) {
    janela; exportador novo já manda o caminho exato com ponto-base. */
 let GAP_CURVA_DATA = null; // pregão anterior da curva (JSON da edição)
 function gapDeclarado(tile) {
-  /* JSON antigo: ANBIMA sem data no delta_rotulo, mas a curva da
-     edição declara o pregão anterior (08/09). Vale pros tiles da
-     curva: ANBIMA, breakeven e diferencial. */
-  if (GAP_CURVA_DATA && /ANBIMA|Breakeven|Diferencial/.test(tile.nome || "")
-      && /pregões/.test(tile.spark_janela || "")) {
-    const m = GAP_CURVA_DATA.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    const r = String(tile.referencia || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    if (m && r) {
-      const dias = (Date.UTC(+r[3], +r[2] - 1, +r[1]) -
-                    Date.UTC(+m[3], +m[2] - 1, +m[1])) / 86400000;
-      if (dias > 10) return GAP_CURVA_DATA;
-    }
+  /* Anterior de meses atrás não é pregão anterior (curva 08/09 ->
+     18/12, Wallace 21/12 22:01): tile diário (referência dd/mm/aaaa)
+     cujo delta_rotulo declara anterior a mais de 10 dias da
+     referência tem buraco na base — delta de pregão suprimido e
+     gráfico sem caminho inventado, em qualquer tile, não só curva. */
+  const r = String(tile.referencia || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!r) return null;
+  const ref = Date.UTC(+r[3], +r[2] - 1, +r[1]);
+  const datas = [String(tile.delta_rotulo || "").match(/(\d{2})\/(\d{2})\/(\d{4})/)];
+  if (GAP_CURVA_DATA && /ANBIMA|Breakeven|Diferencial/.test(tile.nome || ""))
+    datas.push(GAP_CURVA_DATA.match(/(\d{2})\/(\d{2})\/(\d{4})/));
+  for (const m of datas) {
+    if (!m) continue;
+    const dias = (ref - Date.UTC(+m[3], +m[2] - 1, +m[1])) / 86400000;
+    if (dias > 10) return `${m[1]}/${m[2]}/${m[3]}`;
   }
-  /* Curva/diferencial com buraco de meses na base (18/12 vs 08/09):
-     desenhar os 31 pontos como "30 pregões" mente o caminho. O
-     delta_rotulo declara a data anterior; gap > 10 dias em série
-     diária suprime o gráfico (exportador novo já trunca/suprime). */
-  const m = String(tile.delta_rotulo || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  const r = String(tile.referencia || "").match(/(\d{2})\/(\d{2})\/(\d{4})/);
-  if (!m || !r || !/pregões/.test(tile.spark_janela || "")) return null;
-  const dias = (Date.UTC(+r[3], +r[2] - 1, +r[1]) -
-                Date.UTC(+m[3], +m[2] - 1, +m[1])) / 86400000;
-  return dias > 10 ? `${m[1]}/${m[2]}/${m[3]}` : null;
+  return null;
 }
 function caminhoDe(tile) {
   if (gapDeclarado(tile)) return {pontos: [], rotulo: ""};
@@ -274,6 +268,30 @@ function consequenciaTile(tile, valor, barra) {
   return "";
 }
 
+function faixaJanelaTxt(tile) {
+  /* Janela da faixa em duração, mesma régua em todo tile (alvo 5
+     anos): "faixa de 5 anos" ou "faixa de 12 meses (base curta)".
+     "desde jan/26" obrigava o leitor a fazer a conta e escondia que
+     as janelas diferem porque a base é curta. Exportador novo já
+     declara "janela de ..."; JSON antigo deriva de desde+referência. */
+  const ctx = String(tile.contexto || "");
+  const j = ctx.match(/janela de (\d+ (?:anos|meses)(?: \(base curta\))?)/);
+  if (j) return `janela de ${j[1]}`;
+  const desdeM = ctx.match(/desde ([a-zç]{3})\/(\d{4})/);
+  if (!desdeM) return "";
+  const ini = MESES_CURTO.indexOf(desdeM[1]) + Number(desdeM[2]) * 12;
+  let fim = null;
+  const r = String(tile.referencia || "");
+  let m = r.match(/^\d{2}\/(\d{2})\/(\d{4})$/);
+  if (m) fim = Number(m[1]) - 1 + Number(m[2]) * 12;
+  else if ((m = r.match(/^(\d{2})\/(\d{4})$/))) fim = Number(m[1]) - 1 + Number(m[2]) * 12;
+  else if ((m = r.match(/([a-zç]{3}) (\d{4})$/))) fim = MESES_CURTO.indexOf(m[1]) + Number(m[2]) * 12;
+  if (fim == null || fim < ini) return "";
+  const meses = Math.max(1, fim - ini + 1);
+  if (meses >= 54) return "janela de 5 anos";
+  if (meses >= 24) return `janela de ${Math.floor(meses / 12)} anos (base curta)`;
+  return `janela de ${meses} meses (base curta)`;
+}
 function simples(tile) {
   const valor = parseNum(tile.valor);
   const barra = valor == null ? null : barraDe(tile);
@@ -299,7 +317,7 @@ function simples(tile) {
   if ((tile.nome === "VIX" || tile.nome === "Ibovespa") && valor != null && !/pts/.test(valorCurto)) valorCurto += " pts";
   const gapData = gapDeclarado(tile);
   if (gapData && delta && /^[+-]/.test(String(delta).trim()))
-    delta = `${String(delta).trim()} desde ${gapData.slice(0, 5)}`;
+    delta = "sem pregão anterior na base";
   let referencia = tile.referencia_detalhe || "";
   if (!referencia && tile.nome === "IPCA 12 meses") referencia = "meta 3,00% · teto 4,50%";
   if (!referencia && tile.nome === "Meta Selic") {
@@ -318,14 +336,14 @@ function simples(tile) {
   else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50%";
   else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–30 atenção · acima de 30 medo";
   else if (faixaM) {
-    const desde = desdeM ? ` desde ${desdeM[1].replace(/\/(\d{2})(\d{2})$/, "/$2")}` : "";
+    const desde = faixaJanelaTxt(tile);
     const pos = posicaoFaixa(barra);
     /* Sem caminho de gráfico, a barrinha mostra a escala min–max;
        a linha de referência diz só a posição. Com gráfico, a
        faixa curta entra na mesma linha. */
     refEsp = caminhoDe(tile).pontos.length >= 2 || tile.escada
-      ? `${pos ? pos + " · " : ""}faixa ${faixaCurta(faixaM[1], faixaM[2])}${desde}`
-      : `${pos || "faixa histórica"}${desde}`;
+      ? `${pos ? pos + " · " : ""}faixa ${faixaCurta(faixaM[1], faixaM[2])}${desde ? " · " + desde : ""}`
+      : `${pos || "faixa histórica"}${desde ? " · " + desde : ""}`;
   }
   const caminho = caminhoDe(tile);
   return {nomeOriginal: tile.nome, contexto: tile.contexto || "", refEsp,
@@ -492,7 +510,8 @@ function faixaJulgamento(t) {
     : t.barra <= 1 ? " — é a menor leitura dessa faixa"
     : t.barra >= 80 ? " — perto do topo dessa faixa"
     : t.barra <= 20 ? " — perto do fundo dessa faixa" : " — no meio dessa faixa";
-  return `Pra julgar: faixa de ${semBp(m[1])} a ${semBp(m[2])}${desde ? ` desde ${desde[1]}` : ""}${onde}.`;
+  const janela = faixaJanelaTxt({contexto: ctx, referencia: t.refData});
+  return `Pra julgar: faixa de ${semBp(m[1])} a ${semBp(m[2])}${janela ? ` (${janela})` : desde ? ` desde ${desde[1]}` : ""}${onde}.`;
 }
 function explicaTile(t) {
   const e = EXPLICA[t.nomeOriginal];
@@ -1443,8 +1462,9 @@ function gradeHTML(d) {
     const pos = String(t.delta).trim().startsWith("+");
     const seta = neg ? "▼ " : pos ? "▲ " : "";
     /* "vs anterior" sem data não diz nada: a data do anterior vem
-       do delta_rotulo (08/09, out/26, 12m até out/26...). */
-    const sufixo = /desde| vs /.test(String(t.delta))
+       do delta_rotulo (out/26, 12m até out/26...). Anterior com
+       buraco vira "sem pregão anterior na base", sem número. */
+    const sufixo = /desde| vs |sem pregão anterior/.test(String(t.delta))
       ? "" : t.deltaRotulo ? ` vs ${esc(t.deltaRotulo)}`
       : pos || neg ? " vs anterior" : "";
     /* Seta não substitui sinal: ▲ +0,19 p.p. · ▼ -0,10 p.p. */
@@ -1462,7 +1482,7 @@ function gradeHTML(d) {
       `<div class="t-faixa-escala"><span>${esc(t.faixaMin)}</span><span>${esc(t.faixaMax)}</span></div>`;
     return "";
   };
-  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome pra ver o que é e como julgar. Verde subiu, vermelho caiu na janela do gráfico, escrita embaixo dele.</p>` +
+  return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome pra ver o que é e como julgar. Verde subiu, vermelho caiu na janela do gráfico, escrita embaixo dele. Faixa de referência: últimos 5 anos — base curta declara a janela real no tile.</p>` +
     Object.entries(grupos).map(([grupo, tiles]) =>
       `<h3 class="grupo">${esc(grupo)}</h3><div class="tiles">` + tiles.map((t) =>
         `<div class="tile"><div class="t-nome">${explicaTile(t) || esc(t.nome)}</div>

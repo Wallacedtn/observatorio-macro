@@ -514,6 +514,32 @@ def _serie_limpa(frame):
     return serie if len(serie) >= 2 else None
 
 
+def _semana_paren(semana: str) -> str:
+    """Semana entre parênteses só quando existe; ausência não vira ruído."""
+    return f" ({semana})" if semana and "indisponível" not in semana else ""
+
+
+def _gap_anterior(frame):
+    """Buraco antes da última leitura de série diária.
+
+    Curva ANBIMA 08/09 -> 18/12: a observação anterior não é o pregão
+    anterior, é 3 meses atrás. Delta contra ela vendido como variação
+    do pregão mente (Wallace 21/12 22:01). Retorna (dias, data_anterior)
+    quando a série é diária (gap mediano <= 10d) e o último salto passa
+    de 10 dias; série mensal/trimestral não entra (gap é a cadência).
+    """
+    serie = _serie_limpa(frame)
+    if serie is None or len(serie) < 3:
+        return None
+    gaps = serie["data"].diff().dt.days.dropna()
+    if not len(gaps) or float(gaps.median()) > 10:
+        return None
+    ultimo = int(gaps.iloc[-1])
+    if ultimo <= 10:
+        return None
+    return ultimo, serie.iloc[-2]["data"]
+
+
 def _spark_delta(frame):
     """Janela exata do delta exibido: observação anterior -> atual.
 
@@ -522,6 +548,8 @@ def _spark_delta(frame):
     (dólar subindo em 90 pregões ao lado de semana -1,05%); linha
     branca também não é o combinado. Sem variação, sem gráfico.
     """
+    if _gap_anterior(frame):
+        return []  # anterior de meses atrás não é janela de pregão
     serie = _serie_limpa(frame)
     if serie is None:
         return []
@@ -1184,10 +1212,23 @@ class Exportador:
         atual = valores[-1]
         pct = self.m["abertura"].percentile_rank(valores, atual)
         inicio = _mes_ano(serie.iloc[0]["data"])
+        # Janela da faixa declarada em duração, mesma régua em todo tile:
+        # alvo últimos 5 anos; base curta declara o tamanho real em vez
+        # de "desde jan/2026" obrigar o leitor a fazer a conta.
+        meses_janela = max(1, round(
+            (serie.iloc[-1]["data"] - serie.iloc[0]["data"]).days / 30.44))
+        if meses_janela >= 54:
+            janela_txt = "janela de 5 anos"
+        elif meses_janela >= 24:
+            janela_txt = (f"janela de {meses_janela // 12} anos "
+                          "(base curta)")
+        else:
+            janela_txt = f"janela de {meses_janela} meses (base curta)"
         faixa = (f"faixa de {prefixo}{term.fmt_br(min(valores), decimais, sufixo)} "
                  f"a {prefixo}{term.fmt_br(max(valores), decimais, sufixo)}")
         if pct is None:
-            return f"{faixa} desde {inicio} ({len(valores)} observações)."
+            return (f"{faixa} desde {inicio} ({janela_txt}, "
+                    f"{len(valores)} observações).")
         if pct < 1:
             posicao = "é a menor leitura da janela"
         elif pct > 99:
@@ -1197,7 +1238,8 @@ class Exportador:
                        "foram menores")
         ponto = "" if faixa.endswith(".") else "."
         return (f"Percentil {term.fmt_br(pct, 0)} desde {inicio} "
-                f"({len(valores)} observações): {posicao}; {faixa}{ponto}")
+                f"({janela_txt}, {len(valores)} observações): "
+                f"{posicao}; {faixa}{ponto}")
 
     def _serie_mundo(self, coluna: str):
         """Série (data_ref, valor) de uma coluna de mercados globais."""
@@ -2069,6 +2111,15 @@ class Exportador:
                 aviso_frescor = (
                     f"Referência de {referencia}, aguardando divulgação "
                     "mais recente (série sem base própria na auditoria). ")
+        gap = _gap_anterior(frame if frame is not None else contexto_frame)
+        if gap and delta_texto != "acumulado 12m":
+            # Anterior é buraco da base, não pregão anterior: sem delta
+            # de pregão inventado; a data do buraco fica declarada.
+            delta = None
+            delta_texto = "sem pregão anterior na base"
+            delta_rotulo = (f"última leitura anterior em "
+                            f"{gap[1]:%d/%m/%Y} — buraco de {gap[0]} dias "
+                            "na base, sem variação de pregão")
         if delta_texto is not None:
             pass
         elif delta is None:
@@ -2322,7 +2373,7 @@ class Exportador:
                        "a cada pregão; referência para contratos e para o "
                        "valor em reais de ativos no exterior.",
             leitura=lambda v, d: (
-                f"Dólar oficial em R$ {term.fmt_br(v, 4)} ({ptax_semana}): "
+                f"Dólar oficial em R$ {term.fmt_br(v, 4)}{_semana_paren(ptax_semana)}: "
                 "câmbio menor barateia importados e reduz o retorno em "
                 "reais de ativos lá fora, e vice-versa."),
             proxima=mercado))
@@ -2332,7 +2383,7 @@ class Exportador:
             if not ibov_frame.empty else ("semana indisponível na base", None)
 
         def leitura_ibov(v, d):
-            texto = f"Ibovespa em {term.fmt_br(v, 0)} pontos ({ibov_semana})"
+            texto = f"Ibovespa em {term.fmt_br(v, 0)} pontos{_semana_paren(ibov_semana)}"
             if not ibov_frame.empty:
                 janela = ibov_frame[
                     ibov_frame["data"] > ibov_frame.iloc[-1]["data"]
@@ -2386,8 +2437,8 @@ class Exportador:
                        "por 10 anos em taxa fixa. Sobe quando a confiança "
                        "fiscal piora ou a inflação esperada aumenta.",
             leitura=lambda v, d: (
-                f"Juro longo em {term.fmt_br(v, 2, '%')} ao ano "
-                f"({anbima_semana}): é o preço do prazo e do risco fiscal "
+                f"Juro longo em {term.fmt_br(v, 2, '%')} ao ano"
+                f"{_semana_paren(anbima_semana)}: é o preço do prazo e do risco fiscal "
                 "embutido nos títulos longos."),
             proxima=mercado))
         spread = (term.spread_series(self.raiz)
@@ -2419,7 +2470,7 @@ class Exportador:
                 leitura=lambda v, d: (
                     f"Diferença de {term.fmt_br(v, 0, ' bp')} "
                     f"({term.fmt_br(v / 100, 2, ' p.p.')}) entre o juro "
-                    f"longo daqui e o dos EUA ({spread_semana})."),
+                    f"longo daqui e o dos EUA{_semana_paren(spread_semana)}."),
                 proxima=mercado))
         else:
             tiles.append(self._tile(
@@ -2466,16 +2517,28 @@ class Exportador:
                 suffix=" p.p." if nome == "UST 10a" else "%") \
                 if not serie.empty else ("semana indisponível na base", None)
             if row and valor_mundo is not None:
+                gap_mundo = _gap_anterior(serie)
+                anterior_mundo = (serie.iloc[-2]["data"]
+                                  if len(serie) >= 2 else None)
                 tiles.append({
                     "grupo": g, "nome": nome, "fonte": term.SRC_MUNDO,
                     "significado": significado, "explicacao": explicacao,
                     "valor": row["value"],
-                    "delta": f"{row['variation_text']} vs ant.",
+                    "delta": ("sem pregão anterior na base" if gap_mundo
+                              else f"{row['variation_text']} vs ant."),
                     "referencia": row["ref"],
-                    "delta_rotulo": "vs observação anterior na base",
+                    "delta_rotulo": (
+                        f"última leitura anterior em "
+                        f"{anterior_mundo:%d/%m/%Y} — buraco de "
+                        f"{gap_mundo[0]} dias na base, sem variação de pregão"
+                        if gap_mundo and anterior_mundo is not None
+                        else f"vs {anterior_mundo:%d/%m/%Y}"
+                        if anterior_mundo is not None
+                        else "sem delta comparável na base"),
                     "contexto": self._contexto(
                         serie, decimais=2 if nome == "UST 10a" else 1,
-                        sufixo="%" if nome == "UST 10a" else ""),
+                        sufixo="%" if nome == "UST 10a" else "",
+                        janela_anos=5),
                     "leitura": leitura_fn(valor_mundo, semana_mundo),
                     "spark": _spark(serie), "spark_janela": _spark_com_janela(serie)[1],
                     "spark_delta": _spark_delta(serie),
@@ -2742,9 +2805,19 @@ class Exportador:
             if v5.get("delta_bp") is not None:
                 movimento = ("fechou" if v5["delta_bp"] < 0 else
                              "abriu" if v5["delta_bp"] > 0 else "ficou estável")
+                anterior_curva = curve.get("previous_date")
+                dias_curva = ((curve["date"] - anterior_curva).days
+                              if anterior_curva is not None else None)
+                janela_curva = (
+                    "em ~1 mês" if dias_curva is not None and dias_curva <= 45
+                    else f"desde {anterior_curva:%d/%m/%Y} (leitura anterior "
+                         "na base, com buraco entre as datas)"
+                    if anterior_curva is not None
+                    else "contra a leitura anterior na base")
                 explicacao += (
                     f" No vértice de 5 anos a curva {movimento} "
-                    f"{term.fmt_br(abs(v5['delta_bp']), 0, ' bp')} em ~1 mês "
+                    f"{term.fmt_br(abs(v5['delta_bp']), 0, ' bp')} "
+                    f"{janela_curva} "
                     f"({term.fmt_br(v5['delta_bp'] / 100, 2, ' p.p.', signed=True)}): "
                     + ("preço de quem já tinha o título subiu no extrato."
                        if v5["delta_bp"] < 0 else

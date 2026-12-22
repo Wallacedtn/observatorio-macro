@@ -63,7 +63,7 @@ details .det{font-size:13px;color:#c3cede;margin-top:6px;line-height:1.5}
 .mundo td:first-child{color:#c3cede;text-align:left}
 .sem{color:#93a1b8;font-size:12.5px}
 .grupo{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#71809a;margin:16px 0 8px}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:start}
 .tile{background:#111a2e;border:1px solid #1e2a42;border-radius:12px;padding:12px}
 .t-nome{font-size:11.5px;color:#93a1b8;min-height:28px;line-height:1.25}
 .t-valor{font-size:21px;font-weight:800;margin:2px 0}
@@ -276,5 +276,10 @@ table td{overflow-wrap:break-word}
 .barra span{background:#e6edf7}
 .t-refdata{color:#71809a;font-size:11px;white-space:nowrap}
 .t-faixa-escala{display:flex;justify-content:space-between;font-size:10px;color:#71809a;margin-top:1px;font-variant-numeric:tabular-nums}
-.t-cons{font-size:11.5px;color:#c3cede;line-height:1.4;margin-top:auto;padding-top:7px}
+.t-cons{font-size:11.5px;color:#c3cede;line-height:1.4;margin-top:7px}
 .tile .t-prox{margin-top:3px}
+
+/* Tiles 21/12 22:01: sem espaço morto — tile só tem a altura do
+   conteúdo (align-items:start na grade) e a consequência cola no
+   bloco acima, não no fundo do tile mais alto da linha. */
+.tile .t-ref:empty{display:none}
