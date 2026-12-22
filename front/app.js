@@ -673,12 +673,13 @@ function argumentoTipo(c) {
      quando o chip muda. */
   const tipo = tipoEfetivo();
   /* Pré/IPCA+ não se vende como levar até o vencimento (título de
-     20 anos pra cliente de 60 é furada, Wallace 21/12 23:35):
-     título de qualidade, saída antecipada na marcação se o ciclo
-     de juros favorecer — sem prometer ganho, risco declarado. */
-  if (tipo === "pre") return "E a ideia é um título de qualidade com a taxa de hoje: se o ciclo de juros virar a favor, a gente pode sair antes na marcação; se virar contra, o extrato oscila.";
+     20 anos pra cliente de 60 é furada, Wallace 21/12 23:35), nem
+     com frase de compliance sobre o extrato (23:40): linha aprovada 23:42 — título de qualidade, taxa que
+     só existe porque o juro está alto, entra agora e realiza
+     quando o ciclo virar. Sem promessa de prazo nem de ganho. */
+  if (tipo === "pre") return "E a ideia é um título de qualidade, com taxa que só existe porque o juro está alto. A gente entra agora e realiza quando o ciclo virar.";
   if (tipo === "pos") return "E acompanha o CDI enquanto a Selic estiver alta.";
-  if (tipo === "inflacao") return "E a ideia é um título de qualidade que protege da inflação: se o ciclo de juros virar a favor, a gente pode sair antes na marcação; se virar contra, o extrato oscila.";
+  if (tipo === "inflacao") return "E a ideia é um título de qualidade que protege da inflação, com taxa que só existe porque o juro está alto. A gente entra agora e realiza quando o ciclo virar.";
   return "";
 }
 /* Voz do Wallace: pergunta direta, produto digitado, objetivo ticado,
@@ -813,7 +814,7 @@ function montarMensagem(d) {
   if (conta) {
     const ehCredito = /\b(cri|cra)\b|deb[êe]nture/i.test(montador.produto);
     const marcacao = ["pre", "inflacao"].includes(tipoEfetivo())
-      ? " Sair antes entra a marcação, que pode ajudar ou atrapalhar." : "";
+      ? " E a saída é na marcação, quando o ciclo virar." : "";
     paragrafos.splice(paragrafos.length - 1, 0,
       `Na conta do prazo digitado: a cada R$ 100 mil, o rendimento é de ${conta.por100} ${conta.isento ? "isentos de IR" : "líquidos de IR"}${conta.premissa ? `, ${conta.premissa}` : ""} — ${fmt(conta.liqAno)}% ao ano já líquido.${marcacao}${ehCredito ? " Sem FGC: o risco é do emissor e do lastro, e a gente confere isso antes de qualquer decisão." : ""}`);
   }
@@ -2107,8 +2108,8 @@ function detalheAlocacaoHTML(d) {
   };
   const consequenciaClasse = (m) =>
     /Pós/.test(m.classe) ? "acompanha a Selic enquanto ela estiver alta; se o corte vier, o carrego cai junto"
-    : /Prefix/.test(m.classe) ? "taxa de hoje em título de qualidade; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila"
-    : /IPCA/.test(m.classe) ? "protege da inflação em título de qualidade; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila"
+    : /Prefix/.test(m.classe) ? "título de qualidade com taxa que só existe porque o juro está alto; entra agora, realiza quando o ciclo virar"
+    : /IPCA/.test(m.classe) ? "protege da inflação em título de qualidade, com taxa que só existe porque o juro está alto; entra agora, realiza quando o ciclo virar"
     : /Crédito/.test(m.classe) ? "prêmio tem que pagar o risco do emissor: sem FGC em CRI/CRA/debênture"
     : /Bolsa/.test(m.classe) ? "ganha com lucro e fluxo; com Selic alta, o pós compete forte sem risco de cota"
     : /imobili/i.test(m.classe) ? "renda mensal isenta, mas a cota oscila; Selic alta compete com a renda"
@@ -2145,8 +2146,8 @@ function detalheAlocacaoHTML(d) {
     : /IGPM/.test(t.titulo)
     ? "IGP-M + taxa real, com juros semestrais: acompanha o IGP-M, não o IPCA."
     : /IPCA/.test(t.titulo)
-    ? "Inflação do período mais essa taxa real, em título de qualidade: ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila."
-    : "Taxa de hoje em título de qualidade. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera; ciclo de juros a favor permite sair antes na marcação, contra o extrato oscila.";
+    ? "Inflação do período mais essa taxa real, em título de qualidade, com taxa que só existe porque o juro está alto: entra agora, realiza quando o ciclo virar."
+    : "Taxa de hoje em título de qualidade, que só existe porque o juro está alto. Ganha do IPCA+ se a inflação média ficar abaixo da que o mercado espera; entra agora, realiza quando o ciclo virar.";
   const linhaTesouro = (t) => {
     const [dv, mv, av] = String(t.vencimento).split("/").map(Number);
     const base = d.gerado_em ? new Date(d.gerado_em) : new Date();
@@ -2401,7 +2402,7 @@ function respostasCliente(d) {
         consequencia: subindo
           ? "Dívida subindo faz o investidor exigir juro maior pra emprestar longo pro governo: a taxa longa sobe e o título pré/IPCA+ antigo perde no extrato. Quem compra hoje trava a taxa alta — e carrega a oscilação do caminho."
           : "Dívida estável ou caindo tira pressão do juro longo: a taxa longa pode fechar e quem tem título longo ganha na marcação; a taxa nova de entrada tende a ficar menor.",
-        frase: `A dívida está em ${fmt(div, 1)}% do PIB${div12 != null ? ` e ${div12 > 0 ? "subiu" : div12 < 0 ? "caiu" : "ficou estável"} ${div12 !== 0 ? fmt(Math.abs(div12), 1) + " p.p. " : ""}em 12 meses` : ""}${longo != null ? `, com o juro longo em ${pct(longo)}` : ""}. ${subindo ? "Dívida subindo faz o investidor cobrar mais pra emprestar longo: quem trava essa taxa hoje fica com ela no contrato, mas o extrato oscila se a dívida seguir subindo." : "Dívida sem subir tira pressão do juro longo: se a taxa longa fechar, quem já travou prazo ganha na marcação e a taxa nova de entrada fica menor."}`,
+        frase: `A dívida está em ${fmt(div, 1)}% do PIB${div12 != null ? ` e ${div12 > 0 ? "subiu" : div12 < 0 ? "caiu" : "ficou estável"} ${div12 !== 0 ? fmt(Math.abs(div12), 1) + " p.p. " : ""}em 12 meses` : ""}${longo != null ? `, com o juro longo em ${pct(longo)}` : ""}. ${subindo ? "Dívida subindo faz o investidor cobrar mais pra emprestar longo: quem entra hoje pega a taxa alta que só existe porque o juro está alto, e realiza quando o ciclo virar." : "Dívida sem subir tira pressão do juro longo: se a taxa longa fechar, quem já travou prazo ganha na marcação e a taxa nova de entrada fica menor."}`,
         gatilho: div12 != null ? `próxima dívida 12m ${subindo ? "abaixo" : "acima"} de ${sinalNum(div12, 1, " p.p.")} (hoje)` : "próxima leitura da dívida em 12 meses",
         fonte: "Banco Central · Tesouro Nacional · ANBIMA",
         detalhe: ["Fiscal e crédito"],
@@ -2609,7 +2610,7 @@ function prateleira(d) {
     cenario: sim.ipca_mais_5a != null && focusIpca != null
       ? ((1 + sim.ipca_mais_5a / 100) * (1 + focusIpca / 100) - 1) * 100 : null,
     taxa: `IPCA + ${pct(taxaReal)} ao ano${tIpca ? ` · vencimento ${esc(String(tIpca.vencimento).slice(-4))}${/Juros Semestrais/.test(tIpca.titulo || "") ? " com juros semestrais" : " sem cupom"} (Tesouro${dataTesouro})${(() => { const sem = reais.filter((t) => !/Juros Semestrais/.test(t.titulo || "")).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return sem && sem !== tIpca ? ` · sem cupom ${esc(String(sem.vencimento).slice(-4))}: IPCA + ${pct(parseNum(sem.taxa))}` : ""; })()}` : " · curva 5 anos"}`,
-    argumento: `Protege da inflação e paga ganho real de ${pct(taxaReal)} em título de qualidade: ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila.`,
+    argumento: `Protege da inflação e paga ganho real de ${pct(taxaReal)} em título de qualidade, com taxa que só existe porque o juro está alto: entra agora, realiza quando o ciclo virar.`,
     serve: "Realocação · previdência · meta longa", evidencia: mIpca?.evidencia || "",
     objetivos: [["realocacao","realocação"],["previdencia","previdência"]],
     gatilho: (() => { const div12 = parseNum(String(indDe(d, "Dívida bruta")
@@ -2632,7 +2633,7 @@ function prateleira(d) {
     taxa: pres.length
       ? `${pres.map((t) => `${pct(parseNum(t.taxa))} (${esc(String(t.vencimento).slice(-4))})`).join(" · ")} ao ano, sem cupom (Tesouro${dataTesouro})${(() => { const cup = tesouros.filter((t) => /Prefixado com Juros Semestrais/.test(t.titulo || "") && parseNum(t.taxa) != null).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return cup ? ` · com juros semestrais ${esc(String(cup.vencimento).slice(-4))}: ${pct(parseNum(cup.taxa))}` : ""; })()}`
       : `${pct(sim.prefixado_5a)} ao ano · curva 5 anos`,
-    argumento: `Taxa de hoje em título de qualidade${breakeven != null ? `: ganha do IPCA+ se a inflação média ficar abaixo de ${pct(breakeven)}` : ""}. Ciclo de juros a favor permite sair antes na marcação; contra, o extrato oscila.`,
+    argumento: `Taxa de hoje em título de qualidade, que só existe porque o juro está alto${breakeven != null ? `: ganha do IPCA+ se a inflação média ficar abaixo de ${pct(breakeven)}` : ""}. Entra agora, realiza quando o ciclo virar.`,
     serve: "Captação · liquidez vencendo", evidencia: mPre?.evidencia || "",
     objetivos: [["captacao","captação"],["liquidez_vencendo","liquidez vencendo"]],
     gatilho: ipca12 != null

@@ -809,24 +809,33 @@ def test_montador_frase_do_dia_dois_tons():
     assert "if (montador.tipo) return montador.tipo;" in app
     # Argumento curto de vendedor, sem aula pro cliente (21/12 17:57).
     # Pré/IPCA+ não se vende como levar até o vencimento (21/12 23:35,
-    # título de 20 anos pra cliente de 60): título de qualidade,
-    # saída antecipada na marcação se o ciclo favorecer, sem prometer
-    # ganho e com o risco declarado.
-    assert "título de qualidade com a taxa de hoje" in app          # pré
+    # título de 20 anos pra cliente de 60) nem com compliance
+    # ("extrato oscila", 23:40): linha aprovada 23:42 — título de
+    # qualidade, taxa que só existe porque o juro está alto, entra
+    # agora e realiza quando o ciclo virar, sem promessa de prazo.
+    assert "título de qualidade, com taxa que só existe porque o " \
+           "juro está alto. A gente entra agora e realiza quando o " \
+           "ciclo virar" in app                                     # pré
     assert "acompanha o CDI enquanto a Selic estiver alta" in app  # pós
-    assert "título de qualidade que protege da inflação" in app    # IPCA+
-    assert app.count("se o ciclo de juros virar a favor, a gente pode "
-                     "sair antes na marcação; se virar contra, o "
-                     "extrato oscila") == 2
+    assert "título de qualidade que protege da inflação, com taxa " \
+           "que só existe porque o juro está alto" in app          # IPCA+
+    # Varredura: nenhum argumento de venda do site com compliance.
+    for compliance in ("se virar contra, o extrato oscila",
+                       "contra, o extrato oscila",
+                       "contra o extrato oscila",
+                       "pode ajudar ou atrapalhar"):
+        assert compliance not in app, compliance
+    assert app.count("realiza quando o ciclo virar") >= 8
     for furada in ("trava a taxa de hoje até o vencimento",
                    "se ficar até o vencimento",
                    "você já entrou numa ótima operação",
                    "no vencimento${conta.premissa"):
         assert furada not in app, furada
-    assert "Sair antes entra a marcação, que pode ajudar ou atrapalhar" in app
+    assert "E a saída é na marcação, quando o ciclo virar" in app
     # Frase do dia futura não reintroduz a furada: exportador recusa.
     exportador = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
-    for banida in ('"até o vencimento"', '"levar até"', '"ótima operação"'):
+    for banida in ('"até o vencimento"', '"levar até"', '"ótima operação"',
+                   '"extrato oscila"', '"se virar contra"'):
         assert banida in exportador, banida
     for tons in frases["frases"].values():
         for paragrafos in tons.values():
