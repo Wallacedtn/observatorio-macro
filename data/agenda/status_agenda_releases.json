@@ -1,23 +1,19 @@
 {
   "ok": true,
-  "gerado_em": "2026-12-21T19:57:27",
+  "gerado_em": "2026-12-22T04:02:42",
   "eventos_total": 1141,
-  "eventos_proximos_60d": 48,
+  "eventos_proximos_60d": 47,
   "fontes": {
     "BLS_ics": 0,
     "BEA_ics": 106,
     "Fed_fomc_html": 16,
-    "IBGE_api": 0,
-    "IBGE_api_erro": "RuntimeError(\"IBGE API indisponível: HTTPError('403 Client Error: Forbidden for url: https://servicodados.ibge.gov.br/api/v3/calendario/?de=2026-11-21&ate=2027-06-19&qtd=1000&page=1')\")",
-    "IBGE_html": 0,
-    "IBGE_html_erro": "HTTPError('403 Client Error: Forbidden for url: https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html')",
+    "IBGE_api": 12,
     "BCB_ics": 779,
     "ECB_html": 16,
-    "Eurostat_html": 81,
+    "Eurostat_html": 79,
     "NBS_html": 142,
     "GACC_html": 0,
-    "CN": 142,
-    "IBGE_fallback_conhecido": 12
+    "CN": 142
   },
-  "observacao": "⚠️ IBGE via calendário conhecido (API+HTML zerados). Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
+  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
