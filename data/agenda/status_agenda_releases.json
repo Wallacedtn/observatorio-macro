@@ -1,19 +1,33 @@
 {
   "ok": true,
-  "gerado_em": "2026-12-22T14:54:47",
-  "eventos_total": 1141,
+  "gerado_em": "2026-12-22T15:59:47",
+  "eventos_total": 393,
   "eventos_proximos_60d": 47,
   "fontes": {
     "BLS_ics": 0,
     "BEA_ics": 106,
     "Fed_fomc_html": 16,
-    "IBGE_api": 12,
-    "BCB_ics": 779,
+    "IBGE_api": 0,
+    "IBGE_api_erro": "RuntimeError(\"IBGE API indisponível: HTTPError('403 para https://servicodados.ibge.gov.br/api/v3/calendario/?de=2026-11-22&ate=2027-06-20&qtd=1000&page=1')\")",
+    "IBGE_html": 0,
+    "IBGE_html_erro": "HTTPError('403 para https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html')",
+    "BCB_ics": 0,
+    "BCB_categorias_falhas": [
+      "Reuniões do Copom",
+      "Atas e Comunicados do Copom",
+      "Relatório de Política Monetária",
+      "Relatório de Estabilidade Financeira",
+      "Focus",
+      "Índice de atividade econômica (IBC-Br)",
+      "Boletim Regional"
+    ],
     "ECB_html": 16,
     "Eurostat_html": 79,
     "NBS_html": 142,
     "GACC_html": 0,
-    "CN": 142
+    "CN": 142,
+    "IBGE_preservado": 12,
+    "BCB_preservado": 31
   },
-  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
+  "observacao": "⚠️ Retorno parcial preservado da agenda anterior: IBGE (12 eventos), BCB (31 eventos). ⚠️ Categorias do BCB que falharam: Reuniões do Copom, Atas e Comunicados do Copom, Relatório de Política Monetária, Relatório de Estabilidade Financeira, Focus, Índice de atividade econômica (IBC-Br), Boletim Regional. Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
