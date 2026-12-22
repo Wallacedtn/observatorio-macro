@@ -111,6 +111,29 @@ def _pct_delta(frame: pd.DataFrame):
     return (float(frame.iloc[-1]["valor"]) / float(frame.iloc[-2]["valor"]) - 1) * 100
 
 
+def delta_diario(delta, referencia, anterior):
+    """Delta de indicador diário só contra pregão anterior de verdade.
+
+    Base com buraco (curva 08/09 -> 18/12/2026): a observação anterior
+    é de meses atrás, não do pregão anterior — variação contra ela no
+    ticker mente e contradiz o tile, que já declara "sem pregão
+    anterior na base" (Wallace 21/12). Buraco > 10 dias entre anterior
+    e referência suprime o delta; nível e referência continuam.
+    Série mensal não passa por aqui (gap é a cadência dela).
+    """
+    if delta is None or referencia is None or anterior is None:
+        return delta
+    try:
+        dias = (pd.Timestamp(referencia) - pd.Timestamp(anterior)).days
+    except Exception:
+        return delta
+    return None if dias > 10 else delta
+
+
+def _anterior_frame(frame: pd.DataFrame):
+    return frame.iloc[-2]["data"] if len(frame) >= 2 else None
+
+
 def _tone(delta, *, up_is_bad=False):
     if delta is None or not math.isfinite(delta) or abs(delta) < 1e-9:
         return ""
@@ -183,21 +206,37 @@ def _world_frame(root: Path) -> pd.DataFrame:
 
 def _world_last(frame: pd.DataFrame, column: str):
     """Último valor não nulo e sua data de referência própria, se houver."""
+    value, variation, ref, _anterior = _world_last_full(frame, column)
+    return value, variation, ref
+
+
+def _world_last_full(frame: pd.DataFrame, column: str):
+    """_world_last + data da observação anterior (defesa do ticker)."""
     if frame.empty or column not in frame.columns:
-        return None, None, None
+        return None, None, None, None
     values = pd.to_numeric(frame[column], errors="coerce")
     valid = frame[values.notna()]
     if valid.empty:
-        return None, None, None
+        return None, None, None, None
+    def _ref_of(r):
+        ref = r.get(f"{column.rsplit('_', 1)[0]}_data_ref") if column.endswith(("_nivel", "_usd")) else None
+        if ref is None or (isinstance(ref, float) and math.isnan(ref)):
+            ref = r.get("ust_10y_data_ref") if column == "ust_10y" else r["data"]
+        return ref
+
     row = valid.iloc[-1]
-    ref = row.get(f"{column.rsplit('_', 1)[0]}_data_ref") if column.endswith(("_nivel", "_usd")) else None
-    if ref is None or (isinstance(ref, float) and math.isnan(ref)):
-        ref = row.get("ust_10y_data_ref") if column == "ust_10y" else row["data"]
+    ref = _ref_of(row)
     var_column = column.replace("_nivel", "_var_pct").replace("_usd", "_var_pct")
     if column == "ust_10y":
         var_column = "ust_10y_var_pp"
     variation = pd.to_numeric(pd.Series([row.get(var_column)]), errors="coerce").iloc[0]
-    return float(row[column]), (None if pd.isna(variation) else float(variation)), ref
+    variation = None if pd.isna(variation) else float(variation)
+    # Variação pré-calculada contra observação de meses atrás (buraco
+    # na base) não é variação do pregão: suprime, igual ao ticker.
+    anterior = _ref_of(valid.iloc[-2]) if len(valid) >= 2 else None
+    if variation is not None:
+        variation = delta_diario(variation, ref, anterior)
+    return float(row[column]), variation, ref, anterior
 
 
 def _curve_frame(root: Path) -> pd.DataFrame:
@@ -231,6 +270,9 @@ def anbima_10y(root: Path):
         if not previous.empty:
             prev_row = previous.iloc[(previous["PRAZO_DU"] - 2520).abs().argsort().iloc[0]]
             delta = (float(row["TAXA_PREF"]) - float(prev_row["TAXA_PREF"])) * 100
+            # Curva anterior de meses atrás (08/09 -> 18/12) não é
+            # pregão anterior: sem delta, igual à regra do tile.
+            delta = delta_diario(delta, latest_date, previous_dates[-2])
     return float(row["TAXA_PREF"]), delta, latest_date
 
 
@@ -254,25 +296,34 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
     items: list[dict] = []
 
     def add(label, value_text, delta, *, up_is_bad=False, delta_suffix="",
-            referencia=None):
+            referencia=None, anterior=None, diario=False):
+        # Diário com buraco > 10 dias na base: só nível + referência,
+        # sem variação contra observação de meses atrás (regra do tile).
+        if diario:
+            delta = delta_diario(delta, referencia, anterior)
         tone = _tone(delta, up_is_bad=up_is_bad)
         delta_text = ""
         if delta is not None and math.isfinite(delta) and abs(delta) >= 1e-9:
             delta_text = f"{_arrow(delta)} {fmt_br(abs(delta), 2, delta_suffix)}"
         # Data de referência junto: número velho não se vende como de hoje.
-        ref_txt = ""
-        if referencia is not None:
+        def _data_txt(data):
+            if data is None:
+                return ""
             try:
-                ref_txt = pd.Timestamp(referencia).strftime("%d/%m/%Y")
+                return pd.Timestamp(data).strftime("%d/%m/%Y")
             except Exception:
-                ref_txt = str(referencia)
+                return str(data)
+        # "anterior" só em item diário: é a defesa do front contra JSON
+        # com delta de buraco; em mensal o gap é a cadência, não buraco.
         items.append({"label": label, "value": value_text, "delta": delta_text,
-                      "tone": tone, "referencia": ref_txt})
+                      "tone": tone, "referencia": _data_txt(referencia),
+                      "anterior": _data_txt(anterior) if diario else ""})
 
     if SRC_SELIC in approved:
-        value, delta, ref = _last_and_delta(_series(root, "data/curto_prazo/selic_meta_aa.csv"))
+        frame = _series(root, "data/curto_prazo/selic_meta_aa.csv")
+        value, delta, ref = _last_and_delta(frame)
         if value is not None:
-            add("SELIC", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.", referencia=ref)
+            add("SELIC", fmt_br(value, 2, "%"), delta, up_is_bad=True, delta_suffix=" p.p.", referencia=ref, anterior=_anterior_frame(frame), diario=True)
     if SRC_CDI in approved:
         frame = _series(root, "data/curto_prazo/cdi_diario.csv")
         value, _, ref = _last_and_delta(frame)
@@ -296,22 +347,25 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
         frame = _series(root, "data/curto_prazo/ptax_venda.csv")
         value, _, ref = _last_and_delta(frame)
         if value is not None:
-            add("PTAX", "R$ " + fmt_br(value, 4), _pct_delta(frame), up_is_bad=True, delta_suffix="%", referencia=ref)
+            add("PTAX", "R$ " + fmt_br(value, 4), _pct_delta(frame), up_is_bad=True, delta_suffix="%", referencia=ref, anterior=_anterior_frame(frame), diario=True)
     if SRC_IBOV in approved:
         frame = _series(root, "data/curto_prazo/ibovespa_ipea.csv")
         value, _, ref = _last_and_delta(frame)
         if value is not None:
-            add("IBOVESPA", fmt_br(value, 0), _pct_delta(frame), delta_suffix="%", referencia=ref)
+            add("IBOVESPA", fmt_br(value, 0), _pct_delta(frame), delta_suffix="%", referencia=ref, anterior=_anterior_frame(frame), diario=True)
     if SRC_CURVAS in approved:
         value, delta_bp, ref = anbima_10y(root)
         if value is not None:
-            add("ANBIMA 10a", fmt_br(value, 2, "%"), delta_bp, up_is_bad=True, delta_suffix=" bp", referencia=ref)
+            datas_curva = sorted(_curve_frame(root)["data_curva"].unique())
+            add("ANBIMA 10a", fmt_br(value, 2, "%"), delta_bp, up_is_bad=True, delta_suffix=" bp", referencia=ref,
+                anterior=datas_curva[-2] if len(datas_curva) >= 2 else None, diario=True)
     if SRC_DIFERENCIAL in approved:
         frame = spread_series(root)
         if not frame.empty:
             value = float(frame.iloc[-1]["spread_pb"])
             delta = value - float(frame.iloc[-2]["spread_pb"]) if len(frame) >= 2 else None
-            add("DIF. BR–EUA", fmt_br(value, 0, " bp"), delta, up_is_bad=True, delta_suffix=" bp", referencia=frame.iloc[-1]["data"])
+            add("DIF. BR–EUA", fmt_br(value, 0, " bp"), delta, up_is_bad=True, delta_suffix=" bp", referencia=frame.iloc[-1]["data"],
+                anterior=frame.iloc[-2]["data"] if len(frame) >= 2 else None, diario=True)
     if SRC_MUNDO in approved:
         world = _world_frame(root)
         for label, column, decimals, suffix, up_is_bad in (
@@ -320,12 +374,12 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
             ("VIX", "vix_nivel", 1, "", True),
             ("WTI", "wti_usd", 2, "", False),
         ):
-            value, variation, ref = _world_last(world, column)
+            value, variation, ref, anterior = _world_last_full(world, column)
             if value is not None:
                 prefix = "US$ " if label == "WTI" else ""
                 add(label, prefix + fmt_br(value, decimals, suffix), variation,
                     up_is_bad=up_is_bad, delta_suffix=" p.p." if label == "UST 10a" else "%",
-                    referencia=ref)
+                    referencia=ref, anterior=anterior, diario=True)
     return items
 
 
@@ -385,6 +439,10 @@ def curve_data(root: Path) -> dict | None:
             delta_day_bp = (float(row["TAXA_PREF"]) - float(prev_day_row["TAXA_PREF"])) * 100
             if pd.notna(row["TAXA_IPCA"]) and pd.notna(prev_day_row["TAXA_IPCA"]):
                 real_delta_day_bp = (float(row["TAXA_IPCA"]) - float(prev_day_row["TAXA_IPCA"])) * 100
+            # Curva anterior de meses atrás não é pregão anterior:
+            # delta do dia suprimido (a data segue declarada p/ defesa).
+            delta_day_bp = delta_diario(delta_day_bp, latest_date, previous_day_date)
+            real_delta_day_bp = delta_diario(real_delta_day_bp, latest_date, previous_day_date)
         from paineis_rodada2 import fisher_breakeven
         real = float(row["TAXA_IPCA"]) if pd.notna(row["TAXA_IPCA"]) else None
         vertices.append({

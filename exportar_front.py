@@ -3701,6 +3701,10 @@ class Exportador:
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
                 "referencia": i.get("referencia", ""),
+                # Data da observação anterior (só item diário): o front
+                # suprime variação com buraco > 10 dias mesmo se um
+                # JSON antigo trouxer o delta quebrado.
+                "anterior": i.get("anterior", ""),
             } for i in term.ticker_items(self.raiz, self.approved)],
             "ausencias": self.ausencias,
             "notas": [

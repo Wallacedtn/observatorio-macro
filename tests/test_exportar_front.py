@@ -1162,3 +1162,53 @@ def test_tile_buraco_base_sem_delta_pregao_e_faixa_janela():
     exp = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
     assert "janela_txt" in exp and "_gap_anterior" in exp
     assert '"vs observação anterior na base"' not in exp
+
+
+def test_front_ticker_buraco_e_formatacao_pp():
+    """Wallace 21/12 22:13: ticker "▼ -2,0,08 p.p." e variação contra
+    08/09 onde o tile dizia "sem pregão anterior na base".
+
+    Causa da formatação: semBp casava só a parte depois da vírgula
+    decimal. Regressão executa o semBp/faixaPonta reais no node.
+    """
+    import re
+    import shutil
+    import subprocess
+
+    app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
+    # Defesa contra JSON já publicado com delta de buraco.
+    assert "gapTicker" in app and "TICKER_DIARIO" in app
+    assert "t.anterior" in app and "sem pregão anterior" in app
+    # Exportador manda a data do anterior (só item diário).
+    exp = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    assert '"anterior": i.get("anterior", "")' in exp
+    # Breakeven no padrão dos outros tiles + pontas rotuladas.
+    assert "posicaoFaixa(barra), janela = faixaJanelaTxt(tile)" in app
+    assert "mín. ${esc(t.faixaMin)}" in app
+    assert "máx. ${esc(t.faixaMax)}" in app
+
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node indisponível p/ executar o semBp do front")
+    trecho = app[app.index("const semBp"):app.index("const parseNum")]
+    casos = {
+        "▼ 2,08 bp": "▼ 0,02 p.p.",
+        "▼ 19,38 bp": "▼ 0,19 p.p.",
+        "918 bp": "9,18 p.p.",
+        "1.033 bp": "10,33 p.p.",
+        "-19,38 bp": "-0,19 p.p.",
+        "+26 bp": "+0,26 p.p.",
+        "faixa de 918 bp a 1.033 bp": "faixa de 9,18 p.p. a 10,33 p.p.",
+    }
+    script = trecho + "\n" + "\n".join(
+        f"console.log(JSON.stringify(semBp({json.dumps(c)})));"
+        for c in casos)
+    script += '\nconsole.log(JSON.stringify(faixaPonta("14,99% a.a")));'
+    saida = subprocess.run([node, "-e", script], capture_output=True,
+                           text=True, timeout=30)
+    assert saida.returncode == 0, saida.stderr
+    obtidos = [json.loads(l) for l in saida.stdout.splitlines()]
+    assert obtidos[:-1] == list(casos.values())
+    # Nenhum número com duas vírgulas pode sair.
+    assert not any(re.search(r"\d,\d+,\d", o) for o in obtidos)
+    assert obtidos[-1] == "14,99% a.a."

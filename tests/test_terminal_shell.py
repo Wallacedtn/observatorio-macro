@@ -74,19 +74,25 @@ def test_curve_without_previous_month_declares_no_comparison(tmp_path):
     assert curve["vertices"][-1]["rate"] == pytest.approx(14.15)
 
 
-def test_focus_uses_last_row_of_day_and_labels_revision(tmp_path):
+def test_focus_usa_base_do_boletim_e_rotula_revisao(tmp_path):
+    # Mesmo dia, duas medianas: baseCalculo=0 (30 dias, boletim de
+    # 14/12/2026: IPCA 2026 5,20 / 2027 5,32) e baseCalculo=1
+    # (5 dias úteis: 5,2342 / 5,4039). Vale a base 0, não a última
+    # linha do arquivo (auditoria 21/12/2026).
     write_csv(tmp_path, "data/expectativas/focus_expectativas_anuais.csv", {
-        "Indicador": ["IPCA"] * 4,
-        "IndicadorDetalhe": [None] * 4,
-        "Data": ["2026-11-13", "2026-12-11", "2026-12-11", "2026-12-11"],
-        "DataReferencia": ["2026", "2026", "2026", "2027"],
-        "Mediana": [5.10, 5.20, 5.2342, 5.4039],
+        "Indicador": ["IPCA"] * 6,
+        "IndicadorDetalhe": [None] * 6,
+        "Data": ["2026-11-13", "2026-11-13", "2026-12-11", "2026-12-11",
+                 "2026-12-11", "2026-12-11"],
+        "DataReferencia": ["2026", "2026", "2026", "2026", "2027", "2027"],
+        "Mediana": [5.10, 5.15, 5.20, 5.2342, 5.3188, 5.4039],
+        "baseCalculo": [0, 1, 0, 1, 0, 1],
     })
     focus = term.focus_rows(tmp_path)
     row = focus["rows"][0]
-    assert row["current"] == pytest.approx(5.2342)
-    assert row["next"] == pytest.approx(5.4039)
-    assert row["revision"] == pytest.approx(0.1342)
+    assert row["current"] == pytest.approx(5.20)
+    assert row["next"] == pytest.approx(5.3188)
+    assert row["revision"] == pytest.approx(0.10)
 
 
 def test_spread_absent_file_is_empty(tmp_path):
@@ -98,3 +104,81 @@ def test_ipca_12m_requires_twelve_consecutive_months(tmp_path):
     write_csv(tmp_path, "data/precos/ipca_mensal_ibge.csv",
               {"data": dates.strftime("%Y-%m-%d"), "valor": [0.3] * 11})
     assert term.ipca_12m_series(tmp_path).empty
+
+
+def _curva_csv(root, datas_taxas):
+    rows = {"data_curva": [], "PRAZO_DU": [], "TAXA_PREF": [], "TAXA_IPCA": []}
+    for data, taxa10 in datas_taxas:
+        for du, taxa in ((252, taxa10 - 0.7), (1260, taxa10 - 0.2),
+                         (2394, taxa10)):
+            rows["data_curva"].append(data)
+            rows["PRAZO_DU"].append(du)
+            rows["TAXA_PREF"].append(taxa)
+            rows["TAXA_IPCA"].append(taxa - 7.0)
+    write_csv(root, "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
+              rows)
+
+
+def test_ticker_buraco_curva_e_diferencial_sem_variacao(tmp_path):
+    """Wallace 21/12: curva 08/09 -> 18/12 não é pregão anterior.
+
+    O ticker mostrava "▼ 2,08 bp"/"▼ 19,38 bp" contra setembro,
+    contradizendo o tile ("sem pregão anterior na base"). Diário com
+    buraco > 10 dias: só nível + referência, sem variação.
+    """
+    _curva_csv(tmp_path, [("2026-09-08", 14.1808), ("2026-12-18", 14.16)])
+    write_csv(tmp_path, "data/curto_prazo/risco_brasil_spread_10y.csv", {
+        "data": ["2026-09-08", "2026-12-18"],
+        "br_10y": [14.18, 14.16], "us10y": [4.81, 4.98],
+        "spread_pb": [937.38, 918.0]})
+    items = {i["label"]: i for i in term.ticker_items(
+        tmp_path, {"Curvas ANBIMA", "Diferencial de juros BR–EUA"})}
+    assert items["ANBIMA 10a"]["value"] == "14,16%"
+    assert items["ANBIMA 10a"]["delta"] == ""
+    assert items["ANBIMA 10a"]["referencia"] == "18/12/2026"
+    assert items["ANBIMA 10a"]["anterior"] == "08/09/2026"
+    assert items["DIF. BR–EUA"]["value"] == "918 bp"
+    assert items["DIF. BR–EUA"]["delta"] == ""
+    assert items["DIF. BR–EUA"]["anterior"] == "08/09/2026"
+    # Origem: anbima_10y e delta do dia da curva também suprimem,
+    # mas a data anterior segue declarada (defesa do front).
+    assert term.anbima_10y(tmp_path)[1] is None
+    curve = term.curve_data(tmp_path)
+    assert str(curve["previous_day_date"].date()) == "2026-09-08"
+    assert all(v["delta_day_bp"] is None for v in curve["vertices"])
+
+
+def test_ticker_pregao_anterior_normal_mantem_variacao(tmp_path):
+    _curva_csv(tmp_path, [("2026-12-17", 14.1808), ("2026-12-18", 14.16)])
+    write_csv(tmp_path, "data/curto_prazo/risco_brasil_spread_10y.csv", {
+        "data": ["2026-12-17", "2026-12-18"],
+        "br_10y": [14.18, 14.16], "us10y": [4.81, 4.98],
+        "spread_pb": [937.38, 918.0]})
+    items = {i["label"]: i for i in term.ticker_items(
+        tmp_path, {"Curvas ANBIMA", "Diferencial de juros BR–EUA"})}
+    assert items["ANBIMA 10a"]["delta"] == "▼ 2,08 bp"
+    assert items["DIF. BR–EUA"]["delta"] == "▼ 19,38 bp"
+
+
+def test_ticker_diario_buraco_ptax_e_mundo(tmp_path):
+    write_csv(tmp_path, "data/curto_prazo/ptax_venda.csv",
+              {"data": ["2026-09-08", "2026-12-18"],
+               "valor": [5.80, 5.6753]})
+    items = term.ticker_items(tmp_path, {"PTAX"})
+    assert items[0]["delta"] == "" and items[0]["anterior"] == "08/09/2026"
+    # Variação pré-calculada do mundo contra observação velha: fora.
+    frame = pd.DataFrame({
+        "data": pd.to_datetime(["2026-09-08", "2026-12-18"]),
+        "ust_10y": [4.80, 5.01], "ust_10y_var_pp": [0.01, 0.21],
+        "ust_10y_data_ref": ["2026-09-08", "2026-12-18"]})
+    assert term._world_last(frame, "ust_10y")[1] is None
+    frame.loc[0, "data"] = pd.Timestamp("2026-12-17")
+    frame.loc[0, "ust_10y_data_ref"] = "2026-12-17"
+    assert term._world_last(frame, "ust_10y")[1] == pytest.approx(0.21)
+
+
+def test_delta_diario_limite_dez_dias():
+    ref = pd.Timestamp("2026-12-18")
+    assert term.delta_diario(1.0, ref, pd.Timestamp("2026-12-08")) == 1.0
+    assert term.delta_diario(1.0, ref, pd.Timestamp("2026-12-07")) is None
+    assert term.delta_diario(None, ref, pd.Timestamp("2026-09-08")) is None

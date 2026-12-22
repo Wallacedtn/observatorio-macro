@@ -7,8 +7,19 @@
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g,
   (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const semBp = (t) => String(t || "").replace(/(\d+(?:\.\d{3})*)\s*bp/g,
-  (_, n) => (parseFloat(n.replace(".", "")) / 100).toFixed(2).replace(".", ",") + " p.p.");
+/* bp -> p.p. com número pt-BR inteiro: a regex antiga casava só a
+   parte depois da vírgula decimal ("19,38 bp" virava "19,0,38 p.p."
+   no ticker, 21/12). Sinal fica fora do casamento e é preservado. */
+const semBp = (t) => String(t || "").replace(
+  /(\d{1,3}(?:\.\d{3})*(?:,\d+)?)\s*bp/g,
+  (_, n) => (Number(n.replace(/\./g, "").replace(",", ".")) / 100)
+    .toFixed(2).replace(".", ",") + " p.p.");
+/* Ponta de faixa vinda do contexto: o ponto final da frase é o
+   terminador da regex e comia o ponto de "14,99% a.a."/"0,19 p.p.". */
+const faixaPonta = (s) => {
+  const x = semBp(s).trim();
+  return /(?:^|\s)(a\.a|p\.p)$/.test(x) ? x + "." : x;
+};
 const parseNum = (t) => {
   if (t == null) return null;
   if (typeof t === "number") return Number.isFinite(t) ? t : null;
@@ -212,7 +223,7 @@ function posicaoFaixa(barra) {
 function faixaCurta(a, b) {
   /* Unidade repetida fora: "13,28% a.a.–14,99% a.a." vira
      "13,28–14,99% a.a."; "R$ -260,1 bi a R$ 111,2 bi" idem. */
-  let x = semBp(a).trim(), y = semBp(b).trim();
+  let x = faixaPonta(a), y = faixaPonta(b);
   const un = y.match(/(% a\.a\.|% do PIB|%|p\.p\.|bi|pts)$/);
   if (un && x.endsWith(un[1])) x = x.slice(0, -un[1].length).trim();
   if (/^R\$/.test(x) && /^R\$/.test(y)) y = y.replace(/^R\$\s*/, "");
@@ -333,7 +344,14 @@ function simples(tile) {
   const desdeM = String(tile.contexto || "").match(/desde ([a-zç]{3}\/\d{4})/);
   let refEsp = "";
   if (tile.nome === "IPCA 12 meses") refEsp = "meta 3,00% · teto 4,50%";
-  else if (tile.nome.startsWith("Breakeven")) refEsp = "meta 3,00% · teto 4,50%";
+  else if (tile.nome.startsWith("Breakeven")) {
+    /* Mesmo padrão dos outros tiles: posição na faixa + janela real
+       da base, além da meta — só "meta · teto" deixava a barrinha
+       sem frase de faixa/janela (21/12). */
+    const pos = posicaoFaixa(barra), janela = faixaJanelaTxt(tile);
+    refEsp = `meta 3,00% · teto 4,50%${pos ? ` · ${pos}` : ""}` +
+      `${janela ? ` · ${janela}` : ""}`;
+  }
   else if (tile.nome === "VIX") refEsp = "abaixo de 20 calmo · 20–30 atenção · acima de 30 medo";
   else if (faixaM) {
     const desde = faixaJanelaTxt(tile);
@@ -360,8 +378,8 @@ function simples(tile) {
           escada: tile.escada || null,
           referencia, refData: tile.referencia || "", selo: seloDe(tile, valor, barra), grupo: tile.grupo,
           deltaRotulo: rotuloAnterior(tile), posicao: posicaoFaixa(barra),
-          faixaMin: faixaM ? semBp(faixaM[1]).trim() : "",
-          faixaMax: faixaM ? semBp(faixaM[2]).trim() : "",
+          faixaMin: faixaM ? faixaPonta(faixaM[1]) : "",
+          faixaMax: faixaM ? faixaPonta(faixaM[2]) : "",
           consequencia: consequenciaTile(tile, valor, barra)};
 }
 const barraHTML = (pos) => pos == null ? "" :
@@ -511,7 +529,7 @@ function faixaJulgamento(t) {
     : t.barra >= 80 ? " — perto do topo dessa faixa"
     : t.barra <= 20 ? " — perto do fundo dessa faixa" : " — no meio dessa faixa";
   const janela = faixaJanelaTxt({contexto: ctx, referencia: t.refData});
-  return `Pra julgar: faixa de ${semBp(m[1])} a ${semBp(m[2])}${janela ? ` (${janela})` : desde ? ` desde ${desde[1]}` : ""}${onde}.`;
+  return `Pra julgar: faixa de ${faixaPonta(m[1])} a ${faixaPonta(m[2])}${janela ? ` (${janela})` : desde ? ` desde ${desde[1]}` : ""}${onde}.`;
 }
 function explicaTile(t) {
   const e = EXPLICA[t.nomeOriginal];
@@ -1479,7 +1497,7 @@ function gradeHTML(d) {
        posição na faixa com escala min–max, marcador neutro —
        posição não é direção, sem verde/vermelho/âmbar. */
     if (t.barra != null && t.faixaMin && t.faixaMax) return barraHTML(t.barra) +
-      `<div class="t-faixa-escala"><span>${esc(t.faixaMin)}</span><span>${esc(t.faixaMax)}</span></div>`;
+      `<div class="t-faixa-escala"><span>mín. ${esc(t.faixaMin)}</span><span>máx. ${esc(t.faixaMax)}</span></div>`;
     return "";
   };
   return `<h2 class="secao">Indicadores · nível, movimento e referência</h2><p class="sub">Clique no nome pra ver o que é e como julgar. Verde subiu, vermelho caiu na janela do gráfico, escrita embaixo dele. Faixa de referência: últimos 5 anos — base curta declara a janela real no tile.</p>` +
@@ -1914,7 +1932,7 @@ function telaBrasil(d) {
         let delta = glossar(String(l.delta || ""))
           .replace(/\s*·\s*percentil \d+ em 12 meses \([^)]*\)/g, "")
           .replace(/\s*·\s*\d+ pregões/g, "")
-          .replace(/(-?\d+) bp \((-?[\d,]+) p\.p\.\)/g, "$2 p.p.")
+          .replace(/(-?[\d.,]+) bp \((-?[\d,]+) p\.p\.\)/g, "$2 p.p.")
           .replace(/^mês (\d)/, "mês +$1");
         /* Número sem utilidade prática não fica solto: ou ganha
            consequência, ou a repetição sai (meta/teto e 100=neutro
@@ -2290,23 +2308,48 @@ async function iniciar() {
      carrega a data — Ibovespa de 17/12 não se vende como de hoje.
      Data vem do JSON novo (referencia) ou dos indicadores/overnight
      da mesma edição; sem data conhecida, sem data inventada. */
+  const TICKER_INDICADOR = {"SELIC": "Meta Selic", "IPCA 12m": "IPCA 12 meses",
+    "IBC-Br m/m": "IBC-Br mensal", "PTAX": "PTAX venda",
+    "IBOVESPA": "Ibovespa", "ANBIMA 10a": "ANBIMA 10a",
+    "DIF. BR–EUA": "Diferencial BR–EUA 10a", "UST 10a": "UST 10a",
+    "VIX": "VIX", "CDI 12m": "CDI 12 meses"};
   const refTicker = (rot) => {
-    const mapa = {"SELIC": "Meta Selic", "IPCA 12m": "IPCA 12 meses",
-      "IBC-Br m/m": "IBC-Br mensal", "PTAX": "PTAX venda",
-      "IBOVESPA": "Ibovespa", "ANBIMA 10a": "ANBIMA 10a",
-      "DIF. BR–EUA": "Diferencial BR–EUA 10a", "UST 10a": "UST 10a",
-      "VIX": "VIX", "CDI 12m": "CDI 12 meses"};
     const curta = (r) => /^\d{2}\/\d{4}$/.test(String(r)) ? String(r)
       : String(r).slice(0, 5);
-    const ind = (DADOS.indicadores || []).find((x) => x.nome === mapa[rot]);
+    const ind = (DADOS.indicadores || []).find((x) => x.nome === TICKER_INDICADOR[rot]);
     if (ind?.referencia) return curta(ind.referencia);
     const ov = (DADOS.overnight || []).find((x) =>
       x.ativo === rot || (rot === "WTI" && x.ativo === "Petróleo WTI"));
     return ov?.referencia ? curta(ov.referencia) : "";
   };
   const hojeRef = gerado ? `${String(gerado.getDate()).padStart(2, "0")}/${String(gerado.getMonth() + 1).padStart(2, "0")}` : "";
+  /* Defesa do ticker (21/12): diário com buraco > 10 dias entre
+     anterior e referência não mostra variação — só nível + ref.,
+     igual ao tile. JSON novo traz "anterior"; JSON já publicado sem
+     ele cai no indicador correspondente da mesma edição (delta
+     "sem pregão anterior na base" / anterior declarado no rótulo)
+     e na data da curva anterior. Mensal fora: gap é a cadência. */
+  const TICKER_DIARIO = new Set(["SELIC", "PTAX", "IBOVESPA", "ANBIMA 10a",
+    "DIF. BR–EUA", "UST 10a", "S&P 500", "VIX", "WTI"]);
+  const dataUTC = (s) => {
+    const m = String(s || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : null;
+  };
+  const gapTicker = (t) => {
+    const ref = dataUTC(t.referencia), ant = dataUTC(t.anterior);
+    if (ref != null && ant != null) return (ref - ant) / 86400000 > 10;
+    if (!TICKER_DIARIO.has(t.rotulo)) return false;
+    const ind = (DADOS.indicadores || [])
+      .find((x) => x.nome === TICKER_INDICADOR[t.rotulo]);
+    if (ind && (/sem pregão anterior/.test(ind.delta || "") || gapDeclarado(ind)))
+      return true;
+    if ((t.rotulo === "ANBIMA 10a" || t.rotulo === "DIF. BR–EUA") &&
+        ref != null && dataUTC(GAP_CURVA_DATA) != null)
+      return (ref - dataUTC(GAP_CURVA_DATA)) / 86400000 > 10;
+    return false;
+  };
   const itens = (DADOS.ticker || []).slice(0, 10).map((t) => {
-    const dl = semBp(String(t.delta || "").trim());
+    const dl = gapTicker(t) ? "" : semBp(String(t.delta || "").trim());
     const dm = dl.match(/^([▲▼])\s*(.+)$/);
     const deltaTxt = dm ? ` <span class="neutro-txt">${dm[1]} ${dm[1] === "▼" ? "-" : "+"}${esc(dm[2])}</span>` : "";
     const ref = t.referencia

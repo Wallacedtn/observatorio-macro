@@ -211,6 +211,8 @@ def _spread_panel(root, approved):
     frame = term.spread_series(root)
     last = frame.iloc[-1]
     delta = float(last['spread_pb'] - frame.iloc[-2]['spread_pb']) if len(frame) >= 2 else None
+    delta = term.delta_diario(delta, last['data'],
+                              frame.iloc[-2]['data'] if len(frame) >= 2 else None)
     tone = term._tone(delta, up_is_bad=True)
     window = frame['spread_pb'].tail(252)
     faixa = (f' · faixa das últimas {len(window)} obs.: '
@@ -419,25 +421,34 @@ def _conversation_panel(root, approved, data, agenda_label=None):
         pass
     if term.SRC_MUNDO in approved:
         facts['overnight'] = abertura.overnight_reading(abertura.overnight_rows(root))
+    facts['selic'] = (data.get('selic') or {}).get('valor')
+    facts['ipca12'] = (data.get('ipca') or {}).get('acum_12m')
     for row in abertura.brazil_close_rows(root, approved):
         if row['label'] == 'Ibovespa' and row['value'] != '—':
             facts['ibov'] = f"Ibovespa {row['value']} ({row['change']}, {row['ref']})"
+            facts['ibov_nivel'] = row.get('raw_value')
+            facts['ibov_var_pct'] = row.get('raw_delta_pct')
+            facts['ibov_ref'] = row['ref'][:5]
         if row['label'].startswith('Dólar') and row['value'] != '—':
             facts['ptax'] = f"dólar PTAX {row['value']} ({row['change']})"
+            facts['ptax_nivel'] = row.get('raw_value')
+            facts['ptax_var_pct'] = row.get('raw_delta_pct')
+            facts['ptax_ref'] = row['ref'][:5]
         if row['label'].startswith('Prefixada 5a') and row['value'] != '—':
             facts['pre5'] = f"prefixada 5a {row['value']} ({row['change']})"
     if term.SRC_FOCUS in approved:
         focus = term.focus_rows(root)
         if focus:
-            bits = [f"{r['label']} {focus['current_year']} {term.fmt_br(r['current'], r['decimals'])}"
-                    for r in focus['rows']]
+            bits = [f"{r['label'].split(' (')[0].lower()} {focus['current_year']} "
+                    f"{term.fmt_br(r['current'], r['decimals'], '%')}"
+                    for r in focus['rows'] if 'Câmbio' not in r['label']]
             facts['focus'] = ' · '.join(bits) + f" (boletim {focus['date']:%d/%m/%Y})"
     ruler = abertura.real_rate_ruler(root, approved, data)
     if ruler:
         facts['real_rate'] = f"{ruler[0]['label'].split(' (')[0].lower()} {ruler[0]['value']}"
     texts = abertura.conversation_texts(facts)
     with st.container(border=True):
-        st.markdown(_head('Conversa pronta para o cliente', 'copiável · fonte/data/disclaimer no texto · confira antes de enviar'),
+        st.markdown(_head('Conversa pronta para o cliente', 'copiável · troque [nome] e confira antes de enviar · fonte na última linha'),
                     unsafe_allow_html=True)
         options = list(texts)
         chosen = st.segmented_control('Versão', options, default=options[0],
@@ -530,7 +541,7 @@ def _tile(label, value_text, sub_text, tone=""):
 
 def _series_tile(label, frame, *, decimals=2, suffix="%", delta_suffix=" p.p.",
                  up_is_bad=False, delta_mode="pp", ref_fmt="%m/%Y", prefix="",
-                 delta_decimals=2):
+                 delta_decimals=2, diario=False):
     """Tile de série data/valor: último valor + delta vs observação anterior."""
     if frame is None or frame.empty:
         return _tile(label, "—", "sem dado na base")
@@ -540,6 +551,8 @@ def _series_tile(label, frame, *, decimals=2, suffix="%", delta_suffix=" p.p.",
     if len(frame) >= 2:
         previous = float(frame.iloc[-2]["valor"])
         delta = (value / previous - 1) * 100 if delta_mode == "pct" and previous else value - previous
+        if diario:  # buraco na base não é pregão anterior
+            delta = term.delta_diario(delta, last["data"], frame.iloc[-2]["data"])
     tone = term._tone(delta, up_is_bad=up_is_bad)
     ref = pd.Timestamp(last["data"]).strftime(ref_fmt)
     # Delta sempre com 2 casas (Ibovespa +0,87% e PTAX -0,78% em todo o site),
@@ -569,7 +582,7 @@ def _indicator_tiles(root, approved, data):
     ipca15 = term._series(root, "data/precos/ipca15_mensal_ibge.csv")
     tiles.append(_series_tile("IPCA-15 do mês", ipca15, up_is_bad=True))
     selic = term._series(root, "data/curto_prazo/selic_meta_aa.csv")
-    tiles.append(gated(term.SRC_SELIC, _series_tile("Meta Selic", selic, suffix="% a.a.", ref_fmt="%d/%m/%Y", up_is_bad=True), "Meta Selic"))
+    tiles.append(gated(term.SRC_SELIC, _series_tile("Meta Selic", selic, suffix="% a.a.", ref_fmt="%d/%m/%Y", up_is_bad=True, diario=True), "Meta Selic"))
     from paineis_rodada2 import cdi_accumulated_12m
     accumulated = cdi_accumulated_12m(term._series(root, "data/curto_prazo/cdi_diario.csv")) \
         if term.SRC_CDI in approved else None
@@ -586,10 +599,10 @@ def _indicator_tiles(root, approved, data):
     tiles = []
     tiles.append(gated(term.SRC_PTAX, _series_tile("PTAX venda", term._series(root, "data/curto_prazo/ptax_venda.csv"),
                                                     decimals=4, suffix="", delta_suffix="%", delta_mode="pct",
-                                                    ref_fmt="%d/%m/%Y", prefix="R$ ", up_is_bad=True), "PTAX venda"))
+                                                    ref_fmt="%d/%m/%Y", prefix="R$ ", up_is_bad=True, diario=True), "PTAX venda"))
     tiles.append(gated(term.SRC_IBOV, _series_tile("Ibovespa", term._series(root, "data/curto_prazo/ibovespa_ipea.csv"),
                                                     decimals=0, suffix="", delta_suffix="%", delta_mode="pct",
-                                                    ref_fmt="%d/%m/%Y"), "Ibovespa"))
+                                                    ref_fmt="%d/%m/%Y", diario=True), "Ibovespa"))
     anbima10, anbima_delta, anbima_ref = term.anbima_10y(root) if term.SRC_CURVAS in approved else (None, None, None)
     tiles.append(_tile("ANBIMA 10a", term.fmt_br(anbima10, 2, "%"),
                        (f"{anbima_ref:%d/%m/%Y} · {term.fmt_br(anbima_delta, 0, ' bp', signed=True)} vs ant."
@@ -600,6 +613,10 @@ def _indicator_tiles(root, approved, data):
     if not spread.empty:
         last = spread.iloc[-1]
         delta = float(last["spread_pb"] - spread.iloc[-2]["spread_pb"]) if len(spread) >= 2 else None
+        # Anterior de meses atrás (buraco na base) não é pregão anterior.
+        delta = term.delta_diario(
+            delta, last["data"],
+            spread.iloc[-2]["data"] if len(spread) >= 2 else None)
         tiles.append(_tile("Diferencial BR–EUA 10a", term.fmt_br(last["spread_pb"], 0, " bp"),
                            (f"{pd.Timestamp(last['data']):%d/%m/%Y} · {term.fmt_br(delta, 0, ' bp', signed=True)} vs ant."
                             if delta is not None else f"{pd.Timestamp(last['data']):%d/%m/%Y} · sem Δ na base"),
