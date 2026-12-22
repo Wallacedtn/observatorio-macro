@@ -35,7 +35,7 @@ try {
     $env:PYTHONUTF8 = '1'
     $env:PYTHONUNBUFFERED = '1'
     Invoke-ProjectPython -Arguments @('atualiza_dados_pesados.py')
-    Invoke-ProjectPython -Arguments @('verificar_dados.py', '--strict')
+    Invoke-ProjectPython -Arguments @('verificar_dados.py')
 } finally {
     if ($null -eq $previousNetwork) {
         Remove-Item Env:TESOURO_ALLOW_NETWORK -ErrorAction SilentlyContinue

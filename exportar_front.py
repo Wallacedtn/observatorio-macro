@@ -1230,6 +1230,9 @@ class Exportador:
             "vigente": bool(report["audit_current"]),
             "titulo": report["title"],
             "resumo": report["summary"],
+            # Coleta parcial confessa no dado publicado (status_coleta.json
+            # gravado por atualiza_dados_pesados.py); ausente = None honesto.
+            "coleta": self._status_coleta(),
             "observacoes": [
                 "Alguns números fiscais e do setor externo (dívida, "
                 "resultado do governo, balança comercial e prévia da "
@@ -1242,6 +1245,22 @@ class Exportador:
                 "fica visível aqui para conferência, com a data do "
                 "último dado, até voltar a ficar em dia.",
             ],
+        }
+
+    def _status_coleta(self):
+        try:
+            payload = json.loads(
+                (self.raiz / "data/status_coleta.json").read_text(
+                    encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if not isinstance(payload, dict) or "status" not in payload:
+            return None
+        return {
+            "status": payload.get("status"),
+            "gerado_em": payload.get("gerado_em"),
+            "coletores_ok": payload.get("coletores_ok"),
+            "falhas": payload.get("falhas") or [],
         }
 
     def ok(self, fonte: str) -> bool:

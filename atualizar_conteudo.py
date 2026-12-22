@@ -24,8 +24,8 @@ def main() -> int:
         raise RuntimeError("Defina TESOURO_ALLOW_NETWORK=1 para atualizar conteúdo externo.")
 
     # Focus e notícias são independentes: a falha de um não impede o outro
-    # de coletar. Mas o resultado final é honesto — qualquer falha entra no
-    # status/JSON e faz main() retornar 1, sem sucesso falso.
+    # de coletar nem de publicar. Falha parcial confessa no status
+    # ("parcial") e retorna 0; retorna 1 só se os dois falharem.
     failures: list[dict[str, str]] = []
 
     focus_error: str | None = None
@@ -35,7 +35,7 @@ def main() -> int:
     except Exception as exc:  # notícia não pode cair por causa do Focus
         focus_error = str(exc)
         failures.append({"stage": "focus", "error": focus_error})
-        print(f"Focus falhou (segue para notícias; resultado final será erro): {exc}")
+        print(f"Focus falhou (segue para notícias; status parcial): {exc}")
 
     news_error: str | None = None
     news = None
@@ -84,7 +84,8 @@ def main() -> int:
     recent_cutoff = agora_sp.normalize() - pd.Timedelta(days=7)
     status = {
         "generated_at": datetime.now(LOCAL_TZ).isoformat(timespec="seconds"),
-        "status": "error" if failures else "ok",
+        "status": ("ok" if not failures else
+                   "parcial" if len(failures) < 2 else "error"),
         "focus_status": "error" if focus_error is not None else "ok",
         "focus_error": focus_error,
         "failures": failures,
@@ -112,7 +113,7 @@ def main() -> int:
         news_result["error"] = news_error
     results = [focus_result, news_result]
     print(json.dumps(results, ensure_ascii=False, indent=2))
-    return 1 if failures else 0
+    return 1 if len(failures) >= 2 else 0
 
 
 if __name__ == "__main__":

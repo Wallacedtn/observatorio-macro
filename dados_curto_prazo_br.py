@@ -1,7 +1,9 @@
 # dados_curto_prazo_br.py
 # -*- coding: utf-8 -*-
 
+import json
 import os
+import time
 import pandas as pd
 import requests
 from dataclasses import dataclass
@@ -283,6 +285,54 @@ def obter_ultima_e_proxima_reuniao_copom(
 
 
 
+
+# Teto TOTAL por tentativa: o timeout do requests é só ociosidade entre
+# bytes — um BCB pingando devagar segurava a coleta por minutos (9 min em
+# 22/12/2026). Streaming com relógio na parede corta isso: no máximo
+# 2 tentativas x 20 s por série, e a falha de uma série não derruba as outras.
+SGS_TIMEOUT_CONEXAO_S = 3
+SGS_TIMEOUT_LEITURA_S = 8
+SGS_TETO_TOTAL_S = 20
+SGS_TENTATIVAS = 2
+
+
+def _get_sgs_json(url: str, codigo: int):
+    ultimo_erro = None
+    for tentativa in range(1, SGS_TENTATIVAS + 1):
+        prazo = time.monotonic() + SGS_TETO_TOTAL_S
+        try:
+            with requests.get(
+                url,
+                timeout=(SGS_TIMEOUT_CONEXAO_S, SGS_TIMEOUT_LEITURA_S),
+                stream=True,
+            ) as resp:
+                resp.raise_for_status()
+                partes = []
+                for pedaco in resp.iter_content(chunk_size=65536):
+                    if time.monotonic() > prazo:
+                        raise TimeoutError(
+                            f"SGS {codigo}: teto total de "
+                            f"{SGS_TETO_TOTAL_S}s estourado"
+                        )
+                    if pedaco:
+                        partes.append(pedaco)
+            return json.loads(b"".join(partes).decode("utf-8"))
+        except (requests.Timeout, requests.ConnectionError,
+                TimeoutError) as e:
+            ultimo_erro = e
+            if tentativa < SGS_TENTATIVAS:
+                time.sleep(1)
+        except requests.HTTPError as e:
+            ultimo_erro = e
+            status = e.response.status_code if e.response is not None else 0
+            if status < 500 or tentativa >= SGS_TENTATIVAS:
+                raise
+            time.sleep(1)
+    raise RuntimeError(
+        f"SGS {codigo} falhou após {SGS_TENTATIVAS} tentativas "
+        f"(teto {SGS_TETO_TOTAL_S}s cada): {ultimo_erro}"
+    )
+
 @lru_cache(maxsize=32)
 def _buscar_serie_sgs_cached(
     codigo: int,
@@ -302,9 +352,7 @@ def _buscar_serie_sgs_cached(
         f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
         f"?formato=json&dataInicial={data_inicial}&dataFinal={data_final}"
     )
-    resp = requests.get(url, timeout=10)
-    resp.raise_for_status()
-    dados = resp.json()
+    dados = _get_sgs_json(url, codigo)
 
     if not dados:
         return pd.DataFrame(columns=["data", "valor"])
@@ -974,12 +1022,17 @@ def _carregar_di_futuro_2e5_anos() -> Tuple[
     )
 
 
-def atualizar_cache_curto_prazo() -> None:
+def atualizar_cache_curto_prazo() -> dict:
     """
     Atualiza e salva em CSV as séries SGS usadas no bloco de curto prazo:
     - Selic Meta (% a.a.)  -> 4 anos de histórico (pra ter 12/24/36/48m)
     - CDI diário (% a.d.)  -> 2 anos de histórico
     - PTAX venda (R$/US$)  -> 2 anos de histórico
+
+    Cada série é independente: a falha (ou vazio) de uma não impede as
+    outras de atualizar, e o CSV anterior da série que falhou é preservado
+    (nunca sobrescrito por vazio). Retorna {"ok": [...], "falhas": {...}};
+    só levanta se TODAS falharem.
     """
     SGS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -987,28 +1040,31 @@ def atualizar_cache_curto_prazo() -> None:
     dois_anos = _dois_anos_atras_str()
     quatro_anos = _quatro_anos_atras_str()
 
-    # ---------- Selic Meta – 4 anos ----------
-    df_selic = buscar_selic_meta_aa(
-        data_inicial=quatro_anos,
-        data_final=hoje,
-    )
-    if not df_selic.empty:
-        salvar_csv_atomico(df_selic, CAMINHO_SGS_SELIC, index=False, date_format="%Y-%m-%d")
-
-    # ---------- CDI diário – 2 anos ----------
-    df_cdi = buscar_cdi_diario(
-        data_inicial=dois_anos,
-        data_final=hoje,
-    )
-    if not df_cdi.empty:
-        salvar_csv_atomico(df_cdi, CAMINHO_SGS_CDI, index=False, date_format="%Y-%m-%d")
-
-    # ---------- PTAX venda – 2 anos ----------
-    # aqui NÃO passamos data_inicial/data_final,
-    # porque a própria função buscar_ptax_venda já cuida disso
-    df_ptax = buscar_ptax_venda()
-    if not df_ptax.empty:
-        salvar_csv_atomico(df_ptax, CAMINHO_SGS_PTAX, index=False, date_format="%Y-%m-%d")
+    tarefas = [
+        ("selic_meta_aa", CAMINHO_SGS_SELIC,
+         lambda: buscar_selic_meta_aa(data_inicial=quatro_anos, data_final=hoje)),
+        ("cdi_diario", CAMINHO_SGS_CDI,
+         lambda: buscar_cdi_diario(data_inicial=dois_anos, data_final=hoje)),
+        ("ptax_venda", CAMINHO_SGS_PTAX, buscar_ptax_venda),
+    ]
+    ok: list = []
+    falhas: dict = {}
+    for nome, caminho, buscar in tarefas:
+        try:
+            df = buscar()
+            if df is None or df.empty:
+                raise RuntimeError(f"SGS {nome}: resposta vazia; cache preservado")
+            salvar_csv_atomico(df, caminho, index=False, date_format="%Y-%m-%d")
+            ok.append(nome)
+        except Exception as e:
+            falhas[nome] = str(e)
+            print(f"    ⚠ SGS {nome} falhou (cache anterior preservado): {e}")
+    if not ok:
+        raise RuntimeError(
+            "SGS curto prazo: todas as séries falharam: "
+            + "; ".join(f"{k}: {v}" for k, v in falhas.items())
+        )
+    return {"ok": ok, "falhas": falhas}
 
 # =============================================================================
 # FUNÇÃO PRINCIPAL – CARREGA TUDO

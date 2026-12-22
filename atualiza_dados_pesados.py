@@ -8,9 +8,12 @@ da coleta, ``verificar_dados.py`` valida integridade e atualidade antes da
 publicação dos arquivos em ``data/``.
 
 Cada coletor é independente: a falha de um não impede os demais de rodar.
-Mas o resultado final é honesto — se qualquer coletor falhar, ``main()``
-lista as falhas e retorna 1 (exit code != 0), para a automação não registrar
-sucesso falso.
+Falha PARCIAL não impede publicar o resto: ``main()`` grava
+``data/status_coleta.json`` confessando as falhas (status "parcial"), lista
+no log e retorna 0, para a automação commitar/publicar o que coletou — o
+site declara a idade de cada base, então base velha aparece como velha.
+Retorna 1 só quando NENHUM coletor teve sucesso: aí não há resto para publicar
+e sucesso seria falso.
 """
 
 from datetime import datetime
@@ -18,6 +21,9 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
+
+# Status honesto da coleta (publicado junto com data/): parcial confessa.
+STATUS_COLETA_PATH = Path(__file__).resolve().parent / "data" / "status_coleta.json"
 
 
 def _agora() -> datetime:
@@ -41,6 +47,26 @@ def _exigir_nao_vazio(nome: str, obj):
             raise RuntimeError(
                 f"{nome}: séries vazias no retorno: {', '.join(map(str, vazias))}")
     return obj
+
+
+def _gravar_status_coleta(falhas, sucessos: int) -> dict:
+    """Grava data/status_coleta.json (atômico) e devolve o payload."""
+    from escrita_atomica import salvar_json_atomico
+
+    status = "ok" if not falhas else ("parcial" if sucessos else "erro")
+    payload = {
+        "gerado_em": _agora().isoformat(timespec="seconds"),
+        "status": status,
+        "coletores_ok": sucessos,
+        "falhas": [{"coletor": nome, "erro": erro} for nome, erro in falhas],
+    }
+    try:
+        salvar_json_atomico(STATUS_COLETA_PATH, payload, ensure_ascii=False)
+    except Exception as e:  # status não pode derrubar a publicação do resto
+        print(f"    ⚠ Não consegui gravar status_coleta.json: {e}")
+    return payload
+
+
 import pandas as pd
 
 from curvas_anbima import atualizar_todas_as_curvas
@@ -78,6 +104,7 @@ from divida_dpf_tesouro import atualizar_divida_dpf
 
 def main() -> int:
     falhas: list[tuple[str, str]] = []
+    sucessos: list[str] = []
 
     print("=" * 80)
     print(f"[{_agora()}] Iniciando atualização de dados pesados...")
@@ -86,8 +113,16 @@ def main() -> int:
     # 0) Séries SGS (Selic/CDI/PTAX)
     try:
         print("[0/11] Atualizando cache SGS (Selic/CDI/PTAX)...")
-        atualizar_cache_curto_prazo()
-        print("    ✔ SGS curto prazo ok.")
+        sgs = atualizar_cache_curto_prazo() or {}
+        if sgs.get("ok"):
+            sucessos.append("SGS curto prazo")
+        for nome_serie, erro_serie in (sgs.get("falhas") or {}).items():
+            falhas.append((f"SGS curto prazo/{nome_serie}", erro_serie))
+        if sgs.get("falhas"):
+            print(f"    ⚠ SGS curto prazo parcial: ok={sgs.get('ok')} "
+                  f"falhas={list(sgs['falhas'])} (cache anterior preservado).")
+        else:
+            print("    ✔ SGS curto prazo ok.")
     except Exception as e:
         falhas.append(("SGS curto prazo", str(e)))
         print(f"    ❌ Erro ao atualizar SGS curto prazo: {e}")
@@ -96,6 +131,7 @@ def main() -> int:
     try:
         print("[1/11] Atualizando cache do Focus (anuais + Top5 + Mensais)...")
         atualizar_cache_focus()
+        sucessos.append("ok")
         print("    ✔ Focus (anuais + Top5 + Mensais) ok.")
     except Exception as e:
         falhas.append(("Focus", str(e)))
@@ -105,15 +141,17 @@ def main() -> int:
     try:
         print("[2/11] Atualizando curvas ANBIMA...")
         atualizar_todas_as_curvas()
+        sucessos.append("ok")
         print("    ✔ Curvas ANBIMA ok.")
     except Exception as e:
         falhas.append(("Curvas ANBIMA", str(e)))
         print(f"    ❌ Erro ao atualizar curvas ANBIMA: {e}")
 
-    # 4) Ibovespa IPEA
+    # 4) Ibovespa Yahoo (^BVSP), reserva IpeaData
     try:
-        print("[4/11] Atualizando histórico Ibovespa (IPEA)...")
+        print("[4/11] Atualizando histórico Ibovespa (Yahoo ^BVSP; reserva IpeaData)...")
         df_ibov = _exigir_nao_vazio("Ibovespa", atualizar_historico_ibovespa())
+        sucessos.append("ok")
         print(f"    ✔ Ibovespa ok ({len(df_ibov)} linhas).")
     except Exception as e:
         falhas.append(("Ibovespa", str(e)))
@@ -123,6 +161,7 @@ def main() -> int:
     try:
         print("[5/11] Atualizando histórico Tesouro Direto...")
         df_td = _exigir_nao_vazio("Tesouro Direto", atualizar_cache_tesouro_bruto())
+        sucessos.append("ok")
         print(f"    ✔ Tesouro Direto ok ({len(df_td)} linhas).")
     except Exception as e:
         falhas.append(("Tesouro Direto", str(e)))
@@ -132,6 +171,7 @@ def main() -> int:
     try:
         print("[7/11] Atualizando balança comercial mensal (BCB/SGS)...")
         atualizar_csv_balanca_comercial()  # gera data/setor_externo/balanca_comercial_mensal_usd.csv
+        sucessos.append("ok")
         print("    ✔ Balança Comercial ok.")
     except Exception as e:
         falhas.append(("Balança Comercial", str(e)))
@@ -141,6 +181,7 @@ def main() -> int:
     try:
         print("[8/11] Atualizando Dívida Bruta GG (% PIB)...")
         df_div = _exigir_nao_vazio("Dívida Bruta GG", atualizar_divida_bruta_csv())
+        sucessos.append("ok")
         print(f"    ✔ Dívida Bruta GG ok ({len(df_div)} linhas).")
     except Exception as e:
         falhas.append(("Dívida Bruta GG", str(e)))
@@ -150,6 +191,7 @@ def main() -> int:
     try:
         print("[9/11] Atualizando Resultado Primário GC (R$ bi)...")
         df_prim = _exigir_nao_vazio("Resultado Primário", atualizar_resultado_primario_csv())
+        sucessos.append("ok")
         print(f"    ✔ Resultado Primário ok ({len(df_prim)} linhas).")
     except Exception as e:
         falhas.append(("Resultado Primário", str(e)))
@@ -159,6 +201,7 @@ def main() -> int:
     try:
         print("[9c] Atualizando PNAD – taxa de desocupação (SIDRA)...")
         df_pnad = _exigir_nao_vazio("PNAD", atualizar_pnad_desemprego_csv())
+        sucessos.append("ok")
         print(f"    ✔ PNAD desemprego ok ({len(df_pnad)} linhas).")
     except Exception as e:
         falhas.append(("PNAD desemprego", str(e)))
@@ -168,6 +211,7 @@ def main() -> int:
     try:
         print("[10/11] Atualizando Novo Caged – saldo de empregos formais...")
         df_caged = _exigir_nao_vazio("Caged", atualizar_caged_saldo_brasil_csv())
+        sucessos.append("ok")
         print(f"    ✔ Caged saldo ok ({len(df_caged)} linhas).")
     except Exception as e:
         falhas.append(("Caged saldo", str(e)))
@@ -177,6 +221,7 @@ def main() -> int:
     try:
         print("[11/11] Atualizando IPCA mensal (IBGE/SIDRA)...")
         df_ipca = _exigir_nao_vazio("IPCA mensal", atualizar_ipca_mensal_csv())  # gera data/precos/ipca_mensal_ibge.csv
+        sucessos.append("ok")
         print(f"    ✔ IPCA mensal ok ({len(df_ipca)} linhas).")
     except Exception as e:
         falhas.append(("IPCA mensal", str(e)))
@@ -186,6 +231,7 @@ def main() -> int:
     try:
         print("[11b] Atualizando IPCA-15 mensal (IBGE/SIDRA)...")
         df_ipca15 = _exigir_nao_vazio("IPCA-15", atualizar_ipca15_mensal_csv())  # gera data/precos/ipca15_mensal_ibge.csv
+        sucessos.append("ok")
         print(f"    ✔ IPCA-15 mensal ok ({len(df_ipca15)} linhas).")
     except Exception as e:
         falhas.append(("IPCA-15 mensal", str(e)))
@@ -234,6 +280,7 @@ def main() -> int:
         print(f"    ❌ Erro ao reconstruir consolidado FGV: {e}")
 
     if len(falhas) == falhas_antes_fgv:
+        sucessos.append("ok")
         print("    ✔ FGV ok.")
 
     # 13) IBC-Br (BCB/SGS) – atividade (coincidente)
@@ -241,6 +288,7 @@ def main() -> int:
         print("[13/13] Atualizando IBC-Br (BCB/SGS)...")
         out_path = atualizar_ibcbr_csv()  # gera data/atividade/ibcbr.csv
         df_ibc = pd.read_csv(out_path)
+        sucessos.append("ok")
         print(f"    ✔ IBC-Br ok ({len(df_ibc)} linhas).")
     except Exception as e:
         falhas.append(("IBC-Br", str(e)))
@@ -258,6 +306,7 @@ def main() -> int:
         try:
             df_ibge = _exigir_nao_vazio("IBGE", atualizar_ibge())
             ibge_ok.append(f"{nome_ibge} ok ({len(df_ibge)} linhas)")
+            sucessos.append(f"IBGE {nome_ibge}")
         except Exception as e:
             falhas.append((f"IBGE {nome_ibge}", str(e)))
             print(f"    ❌ Erro ao atualizar IBGE {nome_ibge}: {e}")
@@ -270,6 +319,7 @@ def main() -> int:
     try:
         print("[14a] Atualizando PIB trimestral e componentes da demanda...")
         df_pib = _exigir_nao_vazio("PIB", atualizar_pib_trimestral_csv())
+        sucessos.append("ok")
         print(f"    ✔ PIB trimestral ok ({len(df_pib)} trimestres).")
     except Exception as e:
         falhas.append(("PIB trimestral", str(e)))
@@ -280,6 +330,7 @@ def main() -> int:
         print("[14b] Atualizando crédito e condições financeiras (BCB/SGS)...")
         series_credito = _exigir_nao_vazio("Crédito BCB", atualizar_credito_bcb())
         total_linhas = sum(len(df) for df in series_credito.values())
+        sucessos.append("ok")
         print(f"    ✔ Crédito BCB ok ({len(series_credito)} séries; {total_linhas} linhas).")
     except Exception as e:
         falhas.append(("Crédito BCB", str(e)))
@@ -290,6 +341,7 @@ def main() -> int:
         print("[14c] Atualizando núcleos/difusão IPCA e setor externo (BCB/SGS)...")
         series_ne = _exigir_nao_vazio("Núcleos/externo", atualizar_nucleos_externo())
         total_linhas = sum(len(df) for df in series_ne.values())
+        sucessos.append("ok")
         print(f"    ✔ Núcleos/externo ok ({len(series_ne)} séries; {total_linhas} linhas).")
     except Exception as e:
         falhas.append(("Núcleos/externo", str(e)))
@@ -299,6 +351,7 @@ def main() -> int:
     try:
         print("[14d] Atualizando estoque da Dívida Pública Federal (Tesouro)...")
         df_dpf = _exigir_nao_vazio("DPF", atualizar_divida_dpf())
+        sucessos.append("ok")
         print(f"    ✔ DPF ok ({len(df_dpf)} meses; último "
               f"R$ {df_dpf['valor'].iloc[-1]:.2f} tri).")
     except Exception as e:
@@ -317,6 +370,7 @@ def main() -> int:
             max_conteudo_items=60,
             conteudo_lookback_days=14,
         ))
+        sucessos.append("ok")
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
         print("    ✔ Curadoria por regras será calculada pelo site, sem API externa.")
     except Exception as e:
@@ -327,6 +381,7 @@ def main() -> int:
     try:
         print("[16/16] Atualizando Mercados Globais...")
         df_mundo = _exigir_nao_vazio("Mercados Globais", atualizar_mercados_globais_csv())  # gera data/mundo/mercados_globais.csv
+        sucessos.append("ok")
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
         falhas.append(("Mercados Globais", str(e)))
@@ -337,6 +392,7 @@ def main() -> int:
     try:
         print("[16a] Recalculando diferencial de juros 10Y Brasil-EUA...")
         df_spread = _exigir_nao_vazio("Diferencial 10Y", atualizar_spread_10y())
+        sucessos.append("ok")
         print(f"    ✔ Diferencial 10Y ok ({len(df_spread)} observações).")
     except Exception as e:
         falhas.append(("Diferencial 10Y", str(e)))
@@ -350,16 +406,28 @@ def main() -> int:
         # derruba nenhum coletor anterior — só impede ✔/exit 0 quando o
         # status gerado diz que a atualização foi insuficiente.
         validar_status_agenda_releases_ou_erro(status_path, strict=True)
+        sucessos.append("ok")
         print(f"    ✔ Agenda ok ({csv_path} | {status_path}).")
     except Exception as e:
         falhas.append(("Agenda", str(e)))
         print(f"    ❌ Erro ao atualizar Agenda: {e}")
 
+    payload = _gravar_status_coleta(falhas, len(sucessos))
     print("=" * 80)
+    if falhas and sucessos:
+        print(
+            f"[{_agora()}] Fim da atualização PARCIAL "
+            f"({len(sucessos)} coletor(es) ok, {len(falhas)} falha(s)) — "
+            "publica o resto; status_coleta.json confessa:"
+        )
+        for nome_falha, erro_falha in falhas:
+            print(f"    ❌ {nome_falha}: {erro_falha}")
+        print("=" * 80)
+        return 0
     if falhas:
         print(
             f"[{_agora()}] Fim da atualização COM FALHAS "
-            f"({len(falhas)} coletor(es)):"
+            f"({len(falhas)} coletor(es), nenhum ok — nada para publicar):"
         )
         for nome_falha, erro_falha in falhas:
             print(f"    ❌ {nome_falha}: {erro_falha}")
