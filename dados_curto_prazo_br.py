@@ -298,41 +298,19 @@ SGS_TENTATIVAS = 2
 
 
 def _get_sgs_json(url: str, codigo: int):
-    ultimo_erro = None
-    for tentativa in range(1, SGS_TENTATIVAS + 1):
-        prazo = time.monotonic() + SGS_TETO_TOTAL_S
-        try:
-            with requests.get(
-                url,
-                timeout=(SGS_TIMEOUT_CONEXAO_S, SGS_TIMEOUT_LEITURA_S),
-                stream=True,
-            ) as resp:
-                resp.raise_for_status()
-                partes = []
-                for pedaco in resp.iter_content(chunk_size=65536):
-                    if time.monotonic() > prazo:
-                        raise TimeoutError(
-                            f"SGS {codigo}: teto total de "
-                            f"{SGS_TETO_TOTAL_S}s estourado"
-                        )
-                    if pedaco:
-                        partes.append(pedaco)
-            return json.loads(b"".join(partes).decode("utf-8"))
-        except (requests.Timeout, requests.ConnectionError,
-                TimeoutError) as e:
-            ultimo_erro = e
-            if tentativa < SGS_TENTATIVAS:
-                time.sleep(1)
-        except requests.HTTPError as e:
-            ultimo_erro = e
-            status = e.response.status_code if e.response is not None else 0
-            if status < 500 or tentativa >= SGS_TENTATIVAS:
-                raise
-            time.sleep(1)
-    raise RuntimeError(
-        f"SGS {codigo} falhou após {SGS_TENTATIVAS} tentativas "
-        f"(teto {SGS_TETO_TOTAL_S}s cada): {ultimo_erro}"
-    )
+    # Via http_teto: UA identificado, pacing e retry em 403/429/5xx
+    # (WAF do BCB contra IP de CI derrubou 17 coletores em 22/12/2026).
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, teto_total_s=float(SGS_TETO_TOTAL_S),
+                        tentativas=SGS_TENTATIVAS)
+    resp.raise_for_status()
+    try:
+        return resp.json()
+    except ValueError as erro:
+        raise RuntimeError(
+            f"SGS {codigo}: resposta não-JSON "
+            f"({resp.status_code}): {resp.text[:160]!r}") from erro
+
 
 @lru_cache(maxsize=32)
 def _buscar_serie_sgs_cached(

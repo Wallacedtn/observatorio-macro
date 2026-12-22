@@ -54,7 +54,7 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
         return pd.DataFrame()
 
     from http_teto import get_com_teto
-    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=30.0, tentativas=2)
+    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=60.0, tentativas=2)
     resp.raise_for_status()
 
 
@@ -87,7 +87,7 @@ def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
         )
 
     from http_teto import get_com_teto
-    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=30.0, tentativas=2)
+    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=60.0, tentativas=2)
     resp.raise_for_status()
 
 

@@ -41,7 +41,7 @@ def _get_with_retry(
     # Teto TOTAL de parede: timeout do requests é só ociosidade entre
     # bytes; servidor pingando devagar não segura mais a coleta.
     from http_teto import get_com_teto
-    resp = get_com_teto(url, teto_total_s=min(float(timeout), 20.0),
+    resp = get_com_teto(url, teto_total_s=min(float(timeout), 60.0),
                         tentativas=min(int(max_attempts), 2))
     resp.raise_for_status()
     return resp

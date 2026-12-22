@@ -54,7 +54,7 @@ def _baixar_focus_anuais() -> pd.DataFrame:
         "&$filter=baseCalculo%20eq%200"
         "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana,baseCalculo"
     )
-    resp = _get_with_retry(url)
+    resp = _get_with_retry(url, timeout=60)
     dados = resp.json().get("value", [])
     df = pd.DataFrame(dados)
     if "Data" in df.columns:
@@ -72,7 +72,7 @@ def _baixar_focus_top5() -> pd.DataFrame:
         # sem a coluna vinham 3 medianas por dia sem identificação.
         "&$select=Indicador,Data,DataReferencia,Mediana,tipoCalculo"
     )
-    resp = _get_with_retry(url)
+    resp = _get_with_retry(url, timeout=60)
     dados = resp.json().get("value", [])
     df = pd.DataFrame(dados)
     if "Data" in df.columns:
@@ -82,7 +82,7 @@ def _baixar_focus_top5() -> pd.DataFrame:
 
 def _baixar_focus_mensais() -> pd.DataFrame:
     url = f"{FOCUS_MENSAIS_URL}?$format=json&$top=50000"
-    resp = _get_with_retry(url)
+    resp = _get_with_retry(url, timeout=60)
     dados = resp.json().get("value", [])
     df = pd.DataFrame(dados)
     if "Data" in df.columns:
