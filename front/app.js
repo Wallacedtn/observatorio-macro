@@ -440,7 +440,7 @@ function escadaHTML(escada, grande) {
   for (let i = 1; i < dg.length; i++)
     pts += ` ${X(dg[i][0])},${Y(dg[i - 1][1])} ${X(dg[i][0])},${Y(dg[i][1])}`;
   const dif = vals[vals.length - 1] - vals[0];
-  const cor = dif > 0 ? "#4ade80" : dif < 0 ? "#f87171" : "#c3cede";
+  const cor = "#c3cede"; /* escada é trajetória de decisão, não direção de mercado: verde/vermelho confundia (subiu no ciclo, vem caindo do pico) */
   const pontos = dg.slice(1, -1).map((d) =>
     `<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="2.2" fill="${cor}"/>`).join("");
   const [lx, ly] = pts.split(" ").pop().split(",");
@@ -454,8 +454,12 @@ function escadaRotulo(escada) {
   const dif = dg[dg.length - 1][1] - dg[0][1];
   const meses = escada.meses || 24;
   if (!dif) return `escada de decisões, últimos ${meses} ${meses === 1 ? "mês" : "meses"} · sem variação líquida`;
-  const cls = dif > 0 ? "sobe" : "cai", seta = dif > 0 ? "▲" : "▼";
-  return `escada de decisões, últimos ${meses} meses · <span class="${cls}">${seta} ${dif > 0 ? "+" : "-"}${fmt(Math.abs(dif))} p.p. em ${meses} ${meses === 1 ? "mês" : "meses"}</span>`;
+  const seta = dif > 0 ? "▲" : "▼";
+  const pico = dg.reduce((a, d) => d[1] > a[1] ? d : a, dg[0]);
+  const atual = dg[dg.length - 1][1];
+  const doPico = atual < pico[1]
+    ? ` · pico ${fmt(pico[1])}% em ${pico[0].slice(5, 7)}/${pico[0].slice(2, 4)}, ▼ -${fmt(pico[1] - atual)} p.p. desde então` : "";
+  return `escada de decisões, últimos ${meses} meses · ${seta} ${dif > 0 ? "+" : "-"}${fmt(Math.abs(dif))} p.p. em ${meses} ${meses === 1 ? "mês" : "meses"}${doPico}`;
 }
 
 
@@ -2079,11 +2083,22 @@ function telaHoje(d) {
     return dia + sem;
   };
   const refDe = (t) => t && t.refData ? `ref. ${t.refData}` : "";
+  const fechamentoDe = (t) => {
+    if (!t || !t.refData) return "";
+    const m = String(t.refData).match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    const g = String(d.gerado_em || "").slice(0, 10).match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!m || !g) return `último fechamento ${t.refData}`;
+    let uteis = 0; const cur = new Date(+m[3], +m[2] - 1, +m[1]);
+    const fim = new Date(+g[1], +g[2] - 1, +g[3]);
+    while (cur < fim) { cur.setDate(cur.getDate() + 1); if (cur.getDay() % 6) uteis++; }
+    return `último fechamento ${t.refData}` + (uteis > 1 ? " · aguardando atualização" : "");
+  };
   const big4 = [
     selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
       `ao ano · ${selic.selo}`, selic.barra,
-      c.ind["CDI 12 meses"] && /\d/.test(c.ind["CDI 12 meses"].valor || "") && ipca ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor} · inflação 12m ${ipca.valor}` : (ipca ? `inflação 12m ${ipca.valor}` : ""),
-      selic.caminho, refDe(selic), selic),
+      c.ind["CDI 12 meses"] && /\d/.test(c.ind["CDI 12 meses"].valor || "") ? `CDI 12m rendeu ${c.ind["CDI 12 meses"].valor} · pós-fixado acompanha a Selic` : "pós-fixado acompanha a Selic",
+      selic.caminho, (() => { const cdi = (d.ticker || []).find((t) => /CDI a\.a\./.test(t.rotulo || ""));
+        return cdi ? `CDI ao ano ${cdi.valor}${cdi.referencia ? " · ref. " + cdi.referencia : ""}` : (selic.referencia || refDe(selic)); })(), selic),
     ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
       ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
       ipca.barra,
@@ -2093,11 +2108,11 @@ function telaHoje(d) {
       `meta 3,00% · teto 4,50%${ipca.refData ? " · ref. " + ipca.refData : ""}`, ipca, janelaHTML(ipca)),
     ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
       diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
-      ibov.caminho, refDe(ibov), ibov, janelaHTML(ibov)),
+      ibov.caminho, fechamentoDe(ibov), ibov, janelaHTML(ibov)),
     dolar && bigCard("Dólar · PTAX venda", dolar.valorNum != null ? `R$ ${dolar.valorNum.toFixed(4).replace(".", ",")}` : dolar.valor,
       diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
       dolar.referencia || "",
-      dolar.caminho, refDe(dolar), dolar, janelaHTML(dolar)),
+      dolar.caminho, fechamentoDe(dolar), dolar, janelaHTML(dolar)),
   ].filter(Boolean).join("");
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
