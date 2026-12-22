@@ -1693,8 +1693,18 @@ class Exportador:
         return ("Sem gatilho novo hoje",
                 "Nenhum dado de alto impacto na agenda de 30 dias.")
 
-    def veredito(self, data, allocation, agenda=None, mudou=None):
+    def veredito(self, data, allocation, agenda=None, mudou=None, overnight=None):
         term, abertura = self.m["term"], self.m["abertura"]
+        # VIX exibido no Lá fora não pode sumir do painel de riscos:
+        # se a coluna do retrato falhar, usa o mesmo valor publicado.
+        if _num((data.get("world") or {}).get("vix_nivel")) is None:
+            for linha in overnight or []:
+                if linha.get("ativo") == "VIX":
+                    vix_txt = str(linha.get("valor") or "").replace(".", "").replace(",", ".")
+                    try:
+                        data.setdefault("world", {})["vix_nivel"] = float(vix_txt)
+                    except ValueError:
+                        pass
         lens = self.m["investment_lens"].build_investment_lens(data, allocation)
         risks = self.m["risk_lens"].build_risk_lens(data)
         selic = _num((data.get("selic") or {}).get("valor"))
@@ -1874,25 +1884,26 @@ class Exportador:
     def _leitura_mudou(row, semana: str) -> str:
         """Uma frase do que o movimento significa, sem juízo de posição."""
         rotulo = row["label"]
+        # Ausência de semana não é leitura: não repete em cada linha.
+        if "indispon" in semana:
+            semana = ""
+        trecho_semana = f"; {semana}" if semana else ""
+        semana = trecho_semana
         if row["value"] == AUSENTE:
             return ("Sem leitura nesta edição: base fora da leitura "
                     "aprovada, número não exibido.")
         if rotulo == "Ibovespa":
-            return (f"Bolsa em {row['value']} pontos ({row['change']}; "
-                    f"{semana}): é o nível agregado das ações, sem dividendos.")
+            return (f"Bolsa em {row['value']} pontos ({row['change']}{semana}): é o nível agregado das ações, sem dividendos.")
         if rotulo.startswith("Dólar"):
-            return (f"Dólar oficial em {row['value']} ({row['change']}; "
-                    f"{semana}): câmbio menor barateia importados e reduz o "
+            return (f"Dólar oficial em {row['value']} ({row['change']}{semana}): câmbio menor barateia importados e reduz o "
                     "valor em reais de ativos no exterior, e vice-versa.")
         if rotulo.startswith("Prefixada"):
-            return (f"Taxa prefixada em {row['value']} ({row['change']}; "
-                    f"{semana}): taxa de mercado menor significa preço maior "
+            return (f"Taxa prefixada em {row['value']} ({row['change']}{semana}): taxa de mercado menor significa preço maior "
                     "para quem já tem o título, e o contrário quando ela sobe.")
         if rotulo.startswith("IPCA+"):
-            return (f"Taxa real do IPCA+ em {row['value']} ({row['change']}; "
-                    f"{semana}): é o ganho acima da inflação embutido no "
+            return (f"Taxa real do IPCA+ em {row['value']} ({row['change']}{semana}): é o ganho acima da inflação embutido no "
                     "preço de mercado desse prazo.")
-        return f"{rotulo} em {row['value']} ({row['change']}; {semana})."
+        return f"{rotulo} em {row['value']} ({row['change']}{semana})."
 
     def _focus_value(self, indicador: str, ano: int):
         term = self.m["term"]
@@ -3992,7 +4003,21 @@ class Exportador:
                                 r"(esperado|esperando|espera|consenso)"
                                 r"[^.]{0,40}\d+,\d+\s*%", baixo)
                             if atribui and not ressalva:
-                                return None
+                                # Consenso próprio da prévia curado com
+                                # fonte (Bloomberg via Exame 22/12) valida
+                                # o número; sem curadoria, continua fora.
+                                try:
+                                    curados = json.loads((self.raiz / "data/agenda/consenso_curado.json").read_text(encoding="utf-8")).get("consensos", [])
+                                except Exception:
+                                    curados = []
+                                nums = [float(n.replace(",", ".")) for n in _re.findall(r"(\d+,\d+)\s*%", baixo)]
+                                ok_curado = any(
+                                    "IPCA-15" in str(c.get("evento_contem", ""))
+                                    and c.get("esperado") is not None
+                                    and any(abs(n - float(c["esperado"])) < 0.005 for n in nums)
+                                    for c in curados)
+                                if not ok_curado:
+                                    return None
                             if "focus" in baixo and not ressalva and \
                                     "ipca cheio" not in baixo:
                                 return None
@@ -4035,7 +4060,7 @@ class Exportador:
                     == self.agora.strftime("%d/%m/%Y"),
             },
             "auditoria": auditoria,
-            "veredito": self.veredito(data, allocation, agenda, mudou),
+            "veredito": self.veredito(data, allocation, agenda, mudou, overnight),
             "mudou": mudou,
             "agenda": agenda,
             "overnight": overnight,
