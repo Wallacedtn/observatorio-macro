@@ -1085,14 +1085,18 @@ function selosNoticia(n, d) {
     "pode ","podem ","deve ","devem ","espera ","esperam ","aposta",
     "antecipa","amanha","semana que vem","projeta","projetam","projecao",
     "estima ","estimam","estimativa","preve ","preveem","tende a",
-    "sinaliza","deve fechar","fechar o ano","ameaca","risco de","quer ","pretende","planeja","promete");
+    "sinaliza","deve fechar","fechar o ano","ameaca","risco de","quer ","pretende","planeja","promete","desafios");
   /* Fatos de pregão */
   const sobeTxt = (a) => tem(a+" sobe", a+" subiu", a+" em alta", a+" alta",
     a+" avanca", a+" avancou", a+" engata alta", a+" fecha em alta",
-    a+" fecha no azul", a+" opera em alta");
+    a+" fecha no azul", a+" opera em alta", a+" fecha com alta",
+    a+" fica positivo", a+" fecha positivo", a+" termina em alta",
+    a+" encerra em alta");
   const caiTxt = (a) => tem(a+" cai", a+" caiu", a+" recua", a+" recuou",
     a+" em queda", a+" queda", a+" engata queda", a+" fecha em queda",
-    a+" fecha no vermelho", a+" opera em queda", a+" desaba");
+    a+" fecha no vermelho", a+" opera em queda", a+" desaba",
+    a+" fecha com baixa", a+" em baixa", a+" fica negativo",
+    a+" fecha negativo", a+" termina em baixa", a+" encerra em baixa");
   if (!tem("bolsa deve","ibovespa deve","bolsa pode","ibovespa pode") &&
       (sobeTxt("ibovespa") || sobeTxt("bolsa") ||
        (tem("inicio positivo") && tem("ibovespa","bolsa"))))
@@ -1104,6 +1108,19 @@ function selosNoticia(n, d) {
     selo("câmbio","pressiona","Fato: dólar caindo, quem tem dólar perde na conversão pra real.");
   if (sobeTxt("dolar") && !tem("dolar deve","dolar pode"))
     selo("câmbio","favorece","Fato: dólar subindo, quem tem dólar ganha na conversão pra real.");
+  /* Fatos de curva/commodity/crédito (espelho do exportador). */
+  if (tem("taxas dos dis","taxa dos dis","juros futuros","taxas de juros futuros") &&
+      tem("recuam","recua","caem","cai","cedem","fecham em queda"))
+    selo("pré","favorece","Fato: taxa de juro futuro recuando valoriza o pré travado na marcação.");
+  if (tem("taxas dos dis","taxa dos dis","juros futuros","taxas de juros futuros") &&
+      tem("sobem","sobe","avancam","avanca","fecham em alta"))
+    selo("pré","pressiona","Fato: taxa de juro futuro subindo derruba o preço do pré travado na marcação.");
+  if (tem("petroleo") && tem("fecha em alta","fechou em alta","sobe","subiu","em alta de"))
+    selo("pré","pressiona","Fato: petróleo em alta pressiona combustível e inflação esperada; a curva tende a abrir e quem tem pré longo perde na marcação.");
+  if (tem("petroleo") && tem("fecha em queda","fechou em queda","cai","caiu","em queda de"))
+    selo("pré","favorece","Fato: petróleo em queda alivia combustível e inflação esperada; a curva tende a fechar e o pré travado valoriza na marcação.");
+  if (tem("folego para emprestar","credito compensavel") && tem("bancos","credito"))
+    selo("bolsa","favorece","Fato: regra que dá fôlego pros bancos emprestarem sustenta receita de crédito; quem está em ações de bancos ganha.");
   if (!expectativa) {
     if (tem("expectativa de inflacao","previsao de inflacao","inflacao em 2027") &&
         tem("aumenta","aumentou","sobe","subiu","eleva","elevou"))
@@ -1325,6 +1342,13 @@ function noticiasHTML(d) {
     .filter((n) => !branded.test(`${n.titulo || ""} ${n.resumo || ""} ${n.fonte || ""} ${n.url || ""}`))
     .filter((n) => !/\/(esportes|futebol)\//i.test(n.url || ""))
     .filter((n) => !corporativo.test(n.titulo || "") || canalMacro.test(n.titulo || ""))
+    /* Saúde pública e corporativo de uma empresa sem canal macro
+       fora, mesmo em JSON já publicado (Mpox no topo, 22/12 noite);
+       "dívida"/"inflação"/"crédito" soltos não escapam. */
+    .filter((n) => !(/mpox|vacinação|vacinacao|doença infecciosa|hospitalizad|dengue|alonga dívida|recuperação judicial|eleva notas|avaliação de crédito d[aeo]|seguro de vida|como participar da promoção|carta de crédito em caso de|share no varejo/i
+        .test(n.titulo || "")
+      && !/selic|copom|ipca|focus|fiscal|arcabouço|arrecadação|reforma tributária|pib|dívida pública|dívida bruta/i
+        .test(n.titulo || "")))
     .filter((n) => !cultura.test(n.titulo || "") ||
             /imposto|taxa|orçamento|orcamento/i.test(n.titulo || ""))
     .filter((n) => selosNoticia(n, d).length || pontos(n) >= 13 ||

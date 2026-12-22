@@ -174,7 +174,7 @@ _NEWS_RULES = [
       ("câmbio", "crescimento consistente atrai fluxo e segura o dólar; "
        "recessão costuma pressionar.")]),
     ("comercio_tarifas",
-     r"tarifa|tariff|exporta|importa|balanca comercial|comercio exterior|trade war",
+     r"tarifa|tariff|exportacao|exporta\b|importacao|importa\b|balanca comercial|comercio exterior|trade war",
      "Comércio exterior mexe com dólar, preço de importados e lucro de "
      "quem exporta ou depende de insumo de fora.",
      [("câmbio", "canal mais direto: tarifa e fluxo comercial mudam "
@@ -220,7 +220,9 @@ def news_impact(title, summary="", theme="", scope="") -> dict:
     Sem tema identificado, declara a ausência de canal mapeado e devolve
     impacto vazio — relevância genérica não entra.
     """
-    texto = _sem_acento(f"{title} {summary} {theme}")
+    # Tema é rótulo da curadoria ("Fiscal e política econômica"):
+    # incluí-lo fazia Mpox virar categoria fiscal (22/12 noite).
+    texto = _sem_acento(f"{title} {summary}")
     titulo_txt = _sem_acento(title)
     # Título manda no tema: dívida com "Selic" no resumo continua fiscal;
     # PIB com "BC" no título continua atividade.

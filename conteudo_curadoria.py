@@ -28,7 +28,7 @@ _THEMES = (
     (
         "Fiscal e política econômica",
         r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|"
-        r"tarifa|tariff|orcamento|budget|arcabouco|exporta|exports?|importa|imports?|balanca|trade|comerc",
+        r"tarifa|tariff|orcamento|budget|arcabouco|exportacao|exporta\b|\bexports?\b|importacao|importa\b|\bimports?\b|balanca|trade|comercio|comercial",
     ),
     (
         "Mercados e cenário global",
@@ -284,6 +284,26 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
     ) and not re.search(
         r"reforma tributaria|arrecadacao federal|receita federal|"
         r"arcabouco|fiscal|selic|ipca|focus",
+        texto_titulo,
+    ):
+        return 0.0
+    # Saúde pública e fato corporativo de uma empresa só não têm
+    # canal macro pro assessor (22/12 noite: Mpox/vacinação da
+    # Agência no topo, Magalu alongando dívida, recuperação
+    # judicial, rating de uma companhia, seguro de vida, promoção
+    # com carta de crédito). Só escapa com fato macro forte no
+    # título — "dívida"/"inflação"/"crédito" soltos não escapam.
+    if re.search(
+        r"mpox|vacinacao|vacina\b|doenca infecciosa|hospitalizad|"
+        r"dengue|surto de|casos de (mpox|dengue|covid)|"
+        r"alonga divida|recuperacao judicial|eleva notas|"
+        r"avaliacao de credito d[aeo]|seguro de vida|"
+        r"como participar da promocao|carta de credito em caso de|"
+        r"share no varejo",
+        texto_titulo,
+    ) and not re.search(
+        r"selic|copom|ipca|focus|fiscal|arcabouco|arrecadacao|"
+        r"reforma tributaria|pib|divida publica|divida bruta",
         texto_titulo,
     ):
         return 0.0

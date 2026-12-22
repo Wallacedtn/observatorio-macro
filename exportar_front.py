@@ -813,17 +813,22 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                       "estima ", "estimam", "estimativa", "preve ",
                       "preveem", "tende a", "sinaliza", "deve fechar",
                       "fechar o ano", "ameaca", "risco de", "quer ",
-                      "pretende", "planeja", "promete")
+                      "pretende", "planeja", "promete", "desafios")
     def sobe_txt(a):
         return tem(a + " sobe", a + " subiu", a + " em alta", a + " alta",
                    a + " avanca", a + " avancou", a + " engata alta",
                    a + " fecha em alta", a + " fecha no azul",
-                   a + " opera em alta")
+                   a + " opera em alta", a + " fecha com alta",
+                   a + " fica positivo", a + " fecha positivo",
+                   a + " termina em alta", a + " encerra em alta")
     def cai_txt(a):
         return tem(a + " cai", a + " caiu", a + " recua", a + " recuou",
                    a + " em queda", a + " queda", a + " engata queda",
                    a + " fecha em queda", a + " fecha no vermelho",
-                   a + " opera em queda", a + " desaba")
+                   a + " opera em queda", a + " desaba",
+                   a + " fecha com baixa", a + " em baixa",
+                   a + " fica negativo", a + " fecha negativo",
+                   a + " termina em baixa", a + " encerra em baixa")
     if not tem("bolsa deve", "ibovespa deve", "bolsa pode",
                "ibovespa pode") and (
             sobe_txt("ibovespa") or sobe_txt("bolsa") or
@@ -840,6 +845,39 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
     if sobe_txt("dolar") and not tem("dolar deve", "dolar pode"):
         selo("câmbio", "favorece",
              "Fato: dólar subindo, quem tem dólar ganha na conversão.")
+    # Fatos de curva/commodity/crédito publicados (22/12 noite:
+    # DI recuando, petróleo fechando em alta e crédito com fôlego
+    # saíam sem selo nenhum).
+    if tem("taxas dos dis", "taxa dos dis", "juros futuros",
+           "taxas de juros futuros") and tem(
+            "recuam", "recua", "caem", "cai", "cedem", "fecham em queda"):
+        selo("pré", "favorece",
+             "Fato: taxa de juro futuro recuando valoriza o pré "
+             "travado na marcação.")
+    if tem("taxas dos dis", "taxa dos dis", "juros futuros",
+           "taxas de juros futuros") and tem(
+            "sobem", "sobe", "avancam", "avanca", "fecham em alta"):
+        selo("pré", "pressiona",
+             "Fato: taxa de juro futuro subindo derruba o preço do "
+             "pré travado na marcação.")
+    if tem("petroleo") and tem("fecha em alta", "fechou em alta",
+                               "sobe", "subiu", "em alta de"):
+        selo("pré", "pressiona",
+             "Fato: petróleo em alta pressiona combustível e "
+             "inflação esperada; a curva tende a abrir e quem tem "
+             "pré longo perde na marcação.")
+    if tem("petroleo") and tem("fecha em queda", "fechou em queda",
+                               "cai", "caiu", "em queda de"):
+        selo("pré", "favorece",
+             "Fato: petróleo em queda alivia combustível e inflação "
+             "esperada; a curva tende a fechar e o pré travado "
+             "valoriza na marcação.")
+    if tem("folego para emprestar", "credito compensavel") and tem(
+            "bancos", "credito"):
+        selo("bolsa", "favorece",
+             "Fato: regra que dá fôlego pros bancos emprestarem "
+             "sustenta receita de crédito; quem está em ações de "
+             "bancos ganha.")
     if not expectativa:
         if tem("expectativa de inflacao", "previsao de inflacao",
                "inflacao em 2027") and tem(
