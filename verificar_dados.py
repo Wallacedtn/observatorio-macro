@@ -29,37 +29,41 @@ class DatasetSpec:
     minimo_linhas: int = 2
     formato_data: str | None = None
     bloqueante: bool = True
+    dias_uteis: bool = False
 
 
 DATASETS: tuple[DatasetSpec, ...] = (
     DatasetSpec("Selic", "data/curto_prazo/selic_meta_aa.csv", ("data",), 4, 10, 100),
-    DatasetSpec("CDI", "data/curto_prazo/cdi_diario.csv", ("data",), 4, 10, 100),
-    DatasetSpec("PTAX", "data/curto_prazo/ptax_venda.csv", ("data",), 4, 10, 100),
-    DatasetSpec("Ibovespa", "data/curto_prazo/ibovespa_ipea.csv", ("data",), 4, 10, 100),
+    DatasetSpec("CDI", "data/curto_prazo/cdi_diario.csv", ("data",), 1, 5, 100, dias_uteis=True),
+    DatasetSpec("PTAX", "data/curto_prazo/ptax_venda.csv", ("data",), 1, 5, 100, dias_uteis=True),
+    DatasetSpec("Ibovespa", "data/curto_prazo/ibovespa_ipea.csv", ("data",), 1, 5, 100, dias_uteis=True),
     DatasetSpec(
         "Curvas ANBIMA",
         "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
         ("data_curva",),
-        4,
-        10,
+        1,
+        5,
         20,
+        dias_uteis=True,
     ),
     DatasetSpec(
         "Diferencial de juros BR–EUA",
         "data/curto_prazo/risco_brasil_spread_10y.csv",
         ("data",),
-        4,
-        10,
+        1,
+        5,
         30,
         bloqueante=False,
+        dias_uteis=True,
     ),
     DatasetSpec(
         "Tesouro Direto",
         "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
         ("Data Base",),
-        4,
-        10,
+        1,
+        5,
         100,
+        dias_uteis=True,
     ),
     DatasetSpec(
         "Mercados globais",
@@ -71,10 +75,11 @@ DATASETS: tuple[DatasetSpec, ...] = (
             "wti_data_ref",
             "ouro_data_ref",
         ),
-        4,
-        10,
+        1,
+        5,
         30,
         bloqueante=False,
+        dias_uteis=True,
     ),
     DatasetSpec(
         "Focus",
@@ -223,7 +228,14 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
         return _result(spec.nome, spec.arquivo, "erro", "nenhuma data válida encontrada")
 
     latest = pd.Timestamp(dates.max()).normalize()
-    age_days = int((today - latest).days)
+    if spec.dias_uteis and latest <= today:
+        # Base diária: sexta lida na segunda é ontem (1 dia útil, ok);
+        # sexta lida na terça já é atraso (2) e vira atenção, não "ok".
+        import numpy as _np
+
+        age_days = int(_np.busday_count(latest.date(), today.date()))
+    else:
+        age_days = int((today - latest).days)
     if age_days < -2:
         return _result(
             spec.nome,

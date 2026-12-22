@@ -4,7 +4,8 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime
+from datetime import datetime, time
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Optional, Tuple
 
@@ -115,6 +116,28 @@ def baixar_serie_ibovespa(
     raise RuntimeError("Falha inesperada ao baixar série do Ibovespa.")
 
 
+def baixar_serie_ibovespa_yahoo(agora: datetime | None = None) -> pd.DataFrame:
+    """Fechamentos ^BVSP via Yahoo (mesma via do Lá fora).
+
+    A barra do dia corrente é intraday até o fechamento: só entra depois
+    das 18h30 de Brasília. De manhã, o último ponto é o fechamento de
+    ontem — nunca preço parcial vendido como fechamento.
+    """
+    from mercados_globais import _yahoo_history
+
+    df = _yahoo_history("^BVSP", range_="5y")
+    if df is None or df.empty:
+        return pd.DataFrame(columns=["data", "valor"])
+    agora = agora or datetime.now(ZoneInfo("America/Sao_Paulo"))
+    hoje = agora.date()
+    df = df.copy()
+    df["data"] = pd.to_datetime(df["data"]).dt.date
+    limite = hoje if agora.time() >= time(18, 30) else None
+    df = df[(df["data"] < hoje) | ((df["data"] == hoje) & (limite is not None))]
+    df = df[df["valor"] > 0].sort_values("data").drop_duplicates("data", keep="last")
+    return df.reset_index(drop=True)
+
+
 def atualizar_historico_ibovespa(caminho: str = HIST_PATH) -> pd.DataFrame:
     """
     Atualiza o arquivo ibovespa_ipea.csv com a série do Ipeadata.
@@ -123,7 +146,17 @@ def atualizar_historico_ibovespa(caminho: str = HIST_PATH) -> pd.DataFrame:
     - Se existir, concatena e remove duplicatas por data.
     - Retorna o DataFrame final ordenado por data.
     """
-    df_novo = baixar_serie_ibovespa()
+    # Yahoo primeiro: IpeaData publica com dias de atraso (sexta numa
+    # terça). Ipea fica como reserva se o Yahoo não responder.
+    try:
+        df_novo = baixar_serie_ibovespa_yahoo()
+    except Exception as exc:
+        print(f"[Ibovespa Yahoo] Falha ({exc}); tentando IpeaData...")
+        df_novo = pd.DataFrame(columns=["data", "valor"])
+    if df_novo.empty:
+        df_novo = baixar_serie_ibovespa()
+    else:
+        print(f"[Ibovespa Yahoo] {len(df_novo)} fechamentos até {df_novo['data'].max()}.")
 
     # Garante que a pasta existe
     os.makedirs(os.path.dirname(caminho), exist_ok=True)

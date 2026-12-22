@@ -10,7 +10,7 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Selic": {"institution": "Banco Central do Brasil", "cadence": "A cada decisão do Copom", "purpose": "Taxa básica e ponto de partida para o custo do dinheiro.", "used_in": "Hoje · Brasil · Alocação"},
     "CDI": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Referência da renda fixa pós-fixada e do custo interbancário.", "used_in": "Hoje · Brasil · Alocação"},
     "PTAX": {"institution": "Banco Central do Brasil", "cadence": "Diária, em dias úteis", "purpose": "Referência oficial do câmbio e das condições externas.", "used_in": "Hoje · Alocação"},
-    "Ibovespa": {"institution": "B3 / IpeaData", "cadence": "Diária, em dias úteis", "purpose": "Termômetro agregado do mercado acionário brasileiro.", "used_in": "Hoje · Alocação"},
+    "Ibovespa": {"institution": "B3 via Yahoo Finance (^BVSP); reserva IpeaData", "cadence": "Diária, em dias úteis", "purpose": "Termômetro agregado do mercado acionário brasileiro.", "used_in": "Hoje · Alocação"},
     "Curvas ANBIMA": {"institution": "ANBIMA", "cadence": "Diária, em dias úteis", "purpose": "Estrutura a termo usada na leitura de juros reais e nominais.", "used_in": "Hoje · Brasil · Alocação"},
     "Diferencial de juros BR–EUA": {"institution": "ANBIMA / Yahoo Finance (^TNX)", "cadence": "Diária, em dias úteis", "purpose": "Compara as curvas nominais soberanas de 10 anos na mesma data; não equivale a EMBI+ ou CDS.", "used_in": "Hoje"},
     "Tesouro Direto": {"institution": "Tesouro Nacional", "cadence": "Diária, em dias úteis", "purpose": "Taxas e preços dos títulos públicos disponíveis ao investidor.", "used_in": "Alocação"},

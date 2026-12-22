@@ -3546,7 +3546,7 @@ class Exportador:
                              "BCB/B3 · CDI diário acumulado"))
         for fonte, caminho, nome, fonte_texto in (
                 (term.SRC_IBOV, "data/curto_prazo/ibovespa_ipea.csv",
-                 "Ibovespa (preço, sem dividendos)", "B3/IpeaData"),
+                 "Ibovespa (preço, sem dividendos)", "B3 via Yahoo (^BVSP)"),
                 (term.SRC_PTAX, "data/curto_prazo/ptax_venda.csv",
                  "Dólar PTAX (variação da moeda)", "BCB")):
             valor, ref = (retorno_12m(self._serie(caminho))
