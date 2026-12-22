@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-22T12:59:47-03:00",
+  "gerado_em": "2026-12-22T13:30:56-03:00",
   "resumo": {
-    "ok": 22,
-    "atencao": 2,
+    "ok": 23,
+    "atencao": 1,
     "erro": 0
   },
   "fontes": [
@@ -20,20 +20,20 @@
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 2 dias",
-      "referencia": "2026-12-18",
-      "idade_dias": 2,
-      "linhas": 499
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-21",
+      "idade_dias": 1,
+      "linhas": 500
     },
     {
       "nome": "PTAX",
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
-      "idade_dias": 1,
-      "linhas": 500
+      "referencia": "2026-12-22",
+      "idade_dias": 0,
+      "linhas": 501
     },
     {
       "nome": "Ibovespa",
