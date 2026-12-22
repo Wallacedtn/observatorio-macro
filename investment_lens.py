@@ -311,9 +311,9 @@ def build_allocation_view(data: dict) -> list[dict]:
         {
             "asset_class": "Tesouro IPCA+",
             "stance": "neutro",
-            "rationale": "A proteção inflacionária continua relevante, mas prazos longos carregam volatilidade quando o prêmio fiscal aumenta.",
+            "rationale": "Protege da inflação, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação.",
             "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
-            f"watch": f"Comparar a taxa real do título com o breakeven da curva; pressão fiscal cai se a dívida 12m ({debt_text}) inverter de sinal.",
+            f"watch": f"Comparar a taxa real do título com a inflação que o mercado espera embutida nos preços; pressão fiscal cai se a dívida 12m ({debt_text}) inverter de sinal.",
         },
         {
             "asset_class": "Crédito privado",

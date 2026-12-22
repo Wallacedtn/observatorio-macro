@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
 
 import pandas as pd
 
@@ -48,6 +52,10 @@ def main() -> int:
         )
         if news is None:
             raise RuntimeError("coletor de notícias retornou None")
+        if len(news) == 0:
+            raise RuntimeError(
+                "coletor de notícias retornou vazio; sucesso silencioso "
+                "não entra")
     except Exception as exc:
         news_error = str(exc)
         failures.append(
@@ -72,9 +80,10 @@ def main() -> int:
         }
         dates = pd.to_datetime(news.get("data", pd.Series(dtype="datetime64[ns]")), errors="coerce")
         items = int(len(news))
-    recent_cutoff = pd.Timestamp.now().normalize() - pd.Timedelta(days=7)
+    agora_sp = pd.Timestamp(datetime.now(LOCAL_TZ)).tz_localize(None)
+    recent_cutoff = agora_sp.normalize() - pd.Timedelta(days=7)
     status = {
-        "generated_at": pd.Timestamp.now().isoformat(),
+        "generated_at": datetime.now(LOCAL_TZ).isoformat(timespec="seconds"),
         "status": "error" if failures else "ok",
         "focus_status": "error" if focus_error is not None else "ok",
         "focus_error": focus_error,

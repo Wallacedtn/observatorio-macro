@@ -30,13 +30,16 @@ const ctx = {console, URLSearchParams, Intl, Date, JSON, Math, Number,
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(code + `;globalThis.__ = {telaBrasil, telaAlocacao,
-  respostasCliente, prateleira, montador, aplicarPrefillMontador};`, ctx);
+  respostasCliente, prateleira, montador, aplicarPrefillMontador,
+  faixaCurta, moedaSinal};`, ctx);
 const out = {
   brasil: ctx.__.telaBrasil(dados),
   alocacao: ctx.__.telaAlocacao(dados),
   frases: ctx.__.respostasCliente(dados).map((c) => c.frase),
   perguntas: ctx.__.respostasCliente(dados).map((c) => c.pergunta),
   ordem: ctx.__.prateleira(dados).itens.map((i) => i.id),
+  faixaMoeda: ctx.__.faixaCurta("R$ -260,1 bi", "R$ 111,2 bi"),
+  moedaAntiga: ctx.__.moedaSinal("R$ -35,9 bi"),
 };
 ctx.sessionStorage.setItem("montador-prefill",
   JSON.stringify({objetivo: "realocacao", tipo: "inflacao"}));
@@ -242,16 +245,17 @@ def test_ordem_e_leitura_de_cenario_nao_recomendacao(tmp_path):
     assert "leitura de cenário" in texto
     assert "recomendamos" not in texto
     assert "compre" not in texto
-    # ranking único: 5 tipos, cada um uma vez só (sem card + prateleira)
-    assert out["alocacao"].count("prat-row") == 6  # header + 5 tipos
+    # ordem única: 4 tipos na ordem + isento fora, comparação líquida
+    assert out["alocacao"].count("prat-row") == 6  # header + 4 + isento fora
     assert "Prateleira por tipo" not in out["alocacao"]
-    ranking = out["alocacao"].split("Taxas travadas hoje")[0]
+    assert "fora da ordem · comparação líquida" in out["alocacao"]
+    ranking = out["alocacao"].split("cenário de 12 meses a partir da edição")[0]
     for nome in ("Pós-fixado", "IPCA+", "Prefixado", "Crédito privado",
                  "Isento (LCI/LCA)"):
         assert ranking.count(f"<b>{nome}</b>") == 1, nome
     assert ranking.count("O que mudaria") == 5  # gatilho em cada linha
     assert ranking.count("btn-montador") >= 5  # principal + chips de objetivo
-    assert "O que não empurrar hoje" in out["alocacao"]
+    assert "Onde a leitura pede cautela" in out["alocacao"]
     assert "hipótese declarada" in texto
     # equivalência só na tabela, sem repetir o número na linha do isento
     assert out["alocacao"].count("116,1% do CDI") == 1
@@ -339,3 +343,54 @@ def test_v3_faixa_com_escala_e_sem_regua_inventada(tmp_path):
     assert "líquido de IR em 12 meses" in out["alocacao"]
     # Brasil tambem leva ao montador pre-preenchido
     assert out["brasil"].count("btn-montador") == 6
+
+
+def test_sem_compliance_na_face_brasil_alocacao(tmp_path):
+    """21/12 23:57: linha aprovada do montador não bastou — sobrou
+    compliance na face (Alocação/Brasil), "(breakeven)" como jargão,
+    "R$ -35,9 bi"/faixa com sinal depois do R$, "1 meses", "1 vão
+    contra". Face = fora de <details> (caixa didática de mecanismo
+    pro assessor pode explicar; argumento/frase pronta, não)."""
+    import re
+    dados = edicao()
+    dados["indicadores"].append(
+        {"nome": "Breakeven 5a (Fisher)", "valor": "6,11%",
+         "referencia": "18/12/2026", "barra": 80,
+         "contexto": "Percentil 80 desde dez/2021 (janela de 5 anos): "
+                     "faixa de 4,10% a 6,40%."})
+    for t in dados["indicadores"]:
+        if t["nome"].startswith("Primário"):
+            t["contexto"] = ("Percentil 59 desde nov/2021 (janela de "
+                             "5 anos): faixa de R$ -260,1 bi a "
+                             "R$ 111,2 bi.")
+    dados["alocacao"]["tesouro_todos"] = [
+        {"titulo": "Tesouro Prefixado", "tipo": "prefixada",
+         "vencimento": "01/01/2027", "taxa": "13,00%"}]
+    out = render(tmp_path, dados)
+    for tela in ("brasil", "alocacao"):
+        face = re.sub(r"<details.*?</details>", "", out[tela],
+                      flags=re.S)
+        for banida in ("extrato oscila", "oscila no extrato",
+                       "extrato cai", "até o vencimento",
+                       "antes do vencimento", "se virar contra",
+                       "(breakeven)", "do breakeven", "R$ -", "US$ -",
+                       "1 meses", "1 vão contra"):
+            assert banida not in face, (tela, banida)
+    # Card inflação: número com referência humana, sem promessa.
+    assert "inflação média de 6,11% ao ano nos preços" in out["brasil"]
+    assert "média que empata pré e IPCA+" in out["brasil"]
+    assert "Focus de 5,38% pra 2027" in out["brasil"]
+    # Título de qualidade é linha do montador, não das abas.
+    assert "título de qualidade" not in out["brasil"]
+    assert "título de qualidade" not in out["alocacao"]
+    assert "se o ciclo virar, quem travou ganha na marcação" in out["alocacao"]
+    assert "realiza quando o ciclo virar, e o extrato" not in out["alocacao"]
+    # Sinal antes da moeda, inclusive vindo de JSON antigo.
+    assert "-R$ 35,9 bi" in out["brasil"]
+    assert out["faixaMoeda"] == "-R$ 260,1–111,2 bi"
+    assert out["moedaAntiga"] == "-R$ 35,9 bi"
+    assert "-US$ 61,8 bi" in out["brasil"]
+    # Concordância do prazo do Tesouro.
+    assert "(1 mês)" in out["alocacao"]
+    app = APP_JS.read_text(encoding="utf-8")
+    assert 'contraDir === 1 ? "vai" : "vão"' in app

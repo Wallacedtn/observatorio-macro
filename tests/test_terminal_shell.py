@@ -137,7 +137,7 @@ def test_ticker_buraco_curva_e_diferencial_sem_variacao(tmp_path):
     assert items["ANBIMA 10a"]["delta"] == ""
     assert items["ANBIMA 10a"]["referencia"] == "18/12/2026"
     assert items["ANBIMA 10a"]["anterior"] == "08/09/2026"
-    assert items["DIF. BR–EUA"]["value"] == "918 bp"
+    assert items["DIF. BR–EUA"]["value"] == "9,18 p.p."  # p.p. na origem, não bp
     assert items["DIF. BR–EUA"]["delta"] == ""
     assert items["DIF. BR–EUA"]["anterior"] == "08/09/2026"
     # Origem: anbima_10y e delta do dia da curva também suprimem,
@@ -156,8 +156,8 @@ def test_ticker_pregao_anterior_normal_mantem_variacao(tmp_path):
         "spread_pb": [937.38, 918.0]})
     items = {i["label"]: i for i in term.ticker_items(
         tmp_path, {"Curvas ANBIMA", "Diferencial de juros BR–EUA"})}
-    assert items["ANBIMA 10a"]["delta"] == "▼ 2,08 bp"
-    assert items["DIF. BR–EUA"]["delta"] == "▼ 19,38 bp"
+    assert items["ANBIMA 10a"]["delta"] == "▼ 0,02 p.p."
+    assert items["DIF. BR–EUA"]["delta"] == "▼ 0,19 p.p."
 
 
 def test_ticker_diario_buraco_ptax_e_mundo(tmp_path):

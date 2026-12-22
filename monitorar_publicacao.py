@@ -87,6 +87,23 @@ def check_data_status(
             gerado_em=generated.isoformat(timespec="seconds"),
             idade_horas=round(age_hours, 1),
         )
+    # Frescor por horário BRT (22/12/2026): em dia útil, das 7h às
+    # 19h, leitura com mais de 3h é automação atrasada — o monitor
+    # das 03:35 deu success e o site abriu a manhã com leitura da
+    # 01:03 e notícias de ontem, sem alerta. Fora dessa janela
+    # (madrugada/fim de semana) vale o teto de max_age_hours, porque
+    # não há rodada programada para cobrar.
+    if reference.weekday() < 5 and 7 <= reference.hour < 19 \
+            and age_hours > 3.0:
+        return _result(
+            "Relatório dos dados",
+            "erro",
+            f"automação atrasada em dia útil: leitura das "
+            f"{generated:%H:%M} de {generated:%d/%m}, há "
+            f"{age_hours:.1f}h sem renovação",
+            gerado_em=generated.isoformat(timespec="seconds"),
+            idade_horas=round(age_hours, 1),
+        )
 
     sources = list(payload.get("fontes") or [])
     summary = payload.get("resumo") or {}
@@ -105,6 +122,31 @@ def check_data_status(
             f"a auditoria registrou {critical_errors} erro(s) bloqueante(s)",
             resumo=summary,
         )
+
+    # Notícia sem item de hoje em manhã de dia útil (rodadas das
+    # 06:47/07:17/08:17 não rodaram em 22/12): alerta, não success
+    # silencioso. Só cobra a partir das 9h, depois das três rodadas
+    # da manhã; a referência vem da própria auditoria.
+    if reference.weekday() < 5 and reference.hour >= 9:
+        for fonte in sources:
+            if str(fonte.get("nome") or "") != "Notícias":
+                continue
+            ref_bruta = str(fonte.get("referencia") or "")[:10]
+            try:
+                ref_dia = datetime.fromisoformat(ref_bruta).date()
+            except ValueError:
+                break
+            if ref_dia < reference.date():
+                return _result(
+                    "Relatório dos dados",
+                    "erro",
+                    f"notícias sem item de hoje: mais recente de "
+                    f"{ref_dia:%d/%m} em manhã de dia útil — "
+                    f"rodadas de notícias atrasadas",
+                    gerado_em=generated.isoformat(timespec="seconds"),
+                    noticias_referencia=ref_bruta,
+                )
+            break
 
     attention = int(summary.get("atencao") or 0)
     state = "atencao" if attention else "ok"
@@ -254,7 +296,7 @@ def main() -> int:
     parser.add_argument("--health-url")
     parser.add_argument("--upstream-conclusion", default="")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
-    parser.add_argument("--strict", action="store_true", help="retorna erro quando a publicação não estiver saudável")
+    parser.add_argument("--strict", action="store_true", help="retorna erro quando a publicação não estiver totalmente ok (atenção inclusive)")
     args = parser.parse_args()
 
     payload = audit_publication(
@@ -274,7 +316,9 @@ def main() -> int:
             print(f"  Último erro: {errors[-1]}")
     print(f"Resultado: {payload['status']}")
     print(f"Relatório: {output}")
-    return 1 if args.strict and not payload["ok"] else 0
+    if args.strict:
+        return 0 if payload["status"] == "ok" else 1
+    return 0 if payload["ok"] else 1
 
 
 if __name__ == "__main__":

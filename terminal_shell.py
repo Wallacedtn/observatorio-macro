@@ -119,15 +119,18 @@ def delta_diario(delta, referencia, anterior):
     ticker mente e contradiz o tile, que já declara "sem pregão
     anterior na base" (Wallace 21/12). Buraco > 10 dias entre anterior
     e referência suprime o delta; nível e referência continuam.
-    Série mensal não passa por aqui (gap é a cadência dela).
+    Anterior no MESMO dia da referência também suprime (22/12: UST/
+    S&P/VIX com anterior = referência — snapshot repetido não é
+    pregão anterior). Série mensal não passa por aqui.
     """
     if delta is None or referencia is None or anterior is None:
         return delta
     try:
-        dias = (pd.Timestamp(referencia) - pd.Timestamp(anterior)).days
+        dias = (pd.Timestamp(referencia).normalize()
+                - pd.Timestamp(anterior).normalize()).days
     except Exception:
         return delta
-    return None if dias > 10 else delta
+    return None if dias > 10 or dias <= 0 else delta
 
 
 def _anterior_frame(frame: pd.DataFrame):
@@ -233,7 +236,18 @@ def _world_last_full(frame: pd.DataFrame, column: str):
     variation = None if pd.isna(variation) else float(variation)
     # Variação pré-calculada contra observação de meses atrás (buraco
     # na base) não é variação do pregão: suprime, igual ao ticker.
-    anterior = _ref_of(valid.iloc[-2]) if len(valid) >= 2 else None
+    # Anterior é a primeira referência DISTINTA e anterior à atual:
+    # snapshot repetido da coleta repete o mesmo fechamento e fazia
+    # anterior = referência (UST/S&P/VIX em 22/12).
+    anterior = None
+    ref_ts = pd.to_datetime(ref, errors="coerce")
+    for pos in range(len(valid) - 2, -1, -1):
+        candidato = _ref_of(valid.iloc[pos])
+        cand_ts = pd.to_datetime(candidato, errors="coerce")
+        if pd.notna(cand_ts) and pd.notna(ref_ts) \
+                and cand_ts.normalize() < ref_ts.normalize():
+            anterior = candidato
+            break
     if variation is not None:
         variation = delta_diario(variation, ref, anterior)
     return float(row[column]), variation, ref, anterior
@@ -357,14 +371,20 @@ def ticker_items(root: Path, approved: set[str]) -> list[dict]:
         value, delta_bp, ref = anbima_10y(root)
         if value is not None:
             datas_curva = sorted(_curve_frame(root)["data_curva"].unique())
-            add("ANBIMA 10a", fmt_br(value, 2, "%"), delta_bp, up_is_bad=True, delta_suffix=" bp", referencia=ref,
+            # p.p. na origem (bp é jargão na face; o front converte
+            # JSON antigo, mas o ticker novo já sai no padrão).
+            add("ANBIMA 10a", fmt_br(value, 2, "%"),
+                delta_bp / 100.0 if delta_bp is not None else None,
+                up_is_bad=True, delta_suffix=" p.p.", referencia=ref,
                 anterior=datas_curva[-2] if len(datas_curva) >= 2 else None, diario=True)
     if SRC_DIFERENCIAL in approved:
         frame = spread_series(root)
         if not frame.empty:
             value = float(frame.iloc[-1]["spread_pb"])
             delta = value - float(frame.iloc[-2]["spread_pb"]) if len(frame) >= 2 else None
-            add("DIF. BR–EUA", fmt_br(value, 0, " bp"), delta, up_is_bad=True, delta_suffix=" bp", referencia=frame.iloc[-1]["data"],
+            add("DIF. BR–EUA", fmt_br(value / 100.0, 2, " p.p."),
+                delta / 100.0 if delta is not None else None,
+                up_is_bad=True, delta_suffix=" p.p.", referencia=frame.iloc[-1]["data"],
                 anterior=frame.iloc[-2]["data"] if len(frame) >= 2 else None, diario=True)
     if SRC_MUNDO in approved:
         world = _world_frame(root)

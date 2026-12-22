@@ -249,6 +249,22 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         texto_titulo,
     ):
         return 0.0
+    # Acordo tributário municipal/corporativo sem canal macro não é
+    # notícia do assessor (22/12: "Terra Santa fecha acordo
+    # tributário com desconto de 65% sobre dívida" na lista). Só
+    # escapa com fato nacional no título (reforma, arrecadação
+    # federal, arcabouço, fiscal).
+    if re.search(
+        r"acordo tributario|desconto de \d+% sobre (a )?divida|"
+        r"prefeitura|camara municipal|divida municipal|"
+        r"parcelamento de (divida|imposto) municipal",
+        texto_titulo,
+    ) and not re.search(
+        r"reforma tributaria|arrecadacao federal|receita federal|"
+        r"arcabouco|fiscal|selic|ipca|focus",
+        texto_titulo,
+    ):
+        return 0.0
     score = 4.0 * len(re.findall(_HIGH_SIGNAL, texto_titulo))
     score += 2.0 * len(re.findall(_MEDIUM_SIGNAL, texto_titulo))
     score += 1.0 * len(re.findall(_HIGH_SIGNAL, texto))
@@ -288,6 +304,37 @@ def _relevance_score(
     }:
         score += 1.5
     return score
+
+
+# Intraday de mercado ("dólar cai/sobe/recua", "Ibovespa sobe",
+# "juros futuros oscilam") envelhece em horas: velho, ele contradiz
+# o fechamento e não pode liderar nem se repetir na lista (22/12:
+# três manchetes de dólar intraday de ontem, em direções opostas).
+_INTRADAY_MERCADO = (
+    r"(dolar|ibovespa|bolsa|juros futuros|dolar futuro).{0,60}"
+    r"(sobe|cai|recua|avanca|fecha|oscila|vira|alta|queda|recuo)|"
+    r"(sobe|cai|recua|avanca|fecha|oscila).{0,40}(dolar|ibovespa|bolsa)"
+)
+
+
+def _intraday_velho(titulo: str, data: pd.Timestamp,
+                    agora: pd.Timestamp) -> bool:
+    if not re.search(_INTRADAY_MERCADO, _normalizar(titulo)):
+        return False
+    if data.normalize() < agora.normalize():
+        return True
+    return (agora - data).total_seconds() > 6 * 3600
+
+
+def _tema_repetido(titulo: str) -> str:
+    """Chave de dedup temática: o mesmo fato jurídico em capítulos
+    (STF/reforma tributária: destaque, 2 votos, homologação) entra
+    uma vez, pelo item mais recente/relevante."""
+    texto = _normalizar(titulo)
+    if "reforma tributaria" in texto and re.search(
+            r"\bstf\b|toffoli|dino|fux|plenario|supremo", texto):
+        return "stf_reforma_tributaria"
+    return ""
 
 
 def prepare_editorial_news(
@@ -350,12 +397,47 @@ def prepare_editorial_news(
     out = out[[valor >= 2.0 for valor in relevancia]].copy()
     if out.empty:
         return pd.DataFrame(columns=columns)
+    # Idade máxima pro topo: item de 2+ dias não lidera fato de
+    # ontem/hoje (Irã de 20/12 na edição de 22/12 fica no fim, se
+    # ficar). Intraday de mercado velho (>6h ou dia anterior) é
+    # rebaixado e limitado a UM item, o mais recente — três
+    # manchetes intraday contraditórias de ontem não são leitura.
+    agora = hoje if (hoje.hour or hoje.minute) else \
+        hoje.normalize() + pd.Timedelta(hours=23, minutes=59)
+    idades = [(agora.normalize() - d.normalize()).days
+              for d in out["data"]]
+    velho_intraday = [_intraday_velho(t, d, agora)
+                      for t, d in zip(out["titulo"], out["data"])]
+    out["score"] = [
+        score - (30.0 if velho else 0.0)
+        - (20.0 + 5.0 * (idade - 2) if idade >= 2 else 0.0)
+        for score, velho, idade in zip(out["score"], velho_intraday, idades)
+    ]
+    out["_velho_intraday"] = velho_intraday
+    out["_tema_repetido"] = [_tema_repetido(t) for t in out["titulo"]]
     out["_title_key"] = out["titulo"].map(_normalizar)
     out = out.sort_values(["score", "data"], ascending=[False, False])
     out = out.drop_duplicates(subset=["_title_key"], keep="first")
     links_validos = out["link"].str.lower().str.startswith(("http://", "https://"))
     out = out[links_validos].copy()
     out = out.drop_duplicates(subset=["link"], keep="first")
+    # Dedup temática (STF/reforma): fica o mais recente; empate, o
+    # de maior score (Agência tem bônus e tende a vencer).
+    repetidos = out[out["_tema_repetido"].ne("")]
+    if len(repetidos) > 1:
+        manter = repetidos.sort_values(
+            ["data", "score"], ascending=[False, False]).index[:1]
+        out = out[(out["_tema_repetido"].eq(""))
+                  | out.index.isin(manter)].copy()
+    # Intraday velho: no máximo um, o mais recente (o que mais se
+    # aproxima do fechamento); os demais contradizem e saem.
+    velhos = out[out["_velho_intraday"]]
+    if len(velhos) > 1:
+        manter = velhos.sort_values(
+            ["data", "score"], ascending=[False, False]).index[:1]
+        out = out[(~out["_velho_intraday"])
+                  | out.index.isin(manter)].copy()
+    out = out.sort_values(["score", "data"], ascending=[False, False])
     return out[columns].reset_index(drop=True)
 
 

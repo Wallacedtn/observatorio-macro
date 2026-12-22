@@ -87,7 +87,10 @@ def build_data_trust_report(payload: dict[str, Any] | None, *, now=None) -> dict
             message = "Estado de auditoria desconhecido"
         if state != "erro" and not audit_current:
             state, message = "atencao", audit_message
-        elif state == "ok" and freshness in {"defasado", "indisponivel"}:
+        elif state == "ok" and freshness in {"atencao", "defasado", "indisponivel"}:
+            # Atenção de frescor rebaixa: base ok no papel mas fora da
+            # janela esperada não sustenta leitura como se estivesse
+            # em dia.
             state, message = "atencao", freshness_message
         action = (
             "Atualizar as bases e renovar a auditoria." if not audit_current else

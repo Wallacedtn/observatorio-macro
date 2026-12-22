@@ -115,9 +115,9 @@ _NEWS_RULES = [
      [("pós-fixado", "inflação forte tende a manter a Selic alta e o "
        "rendimento perto dela; inflação fraca abre caminho para a Selic cair."),
       ("pré-fixado", "inflação acima do esperado eleva a taxa (preço cai "
-       "no extrato); abaixo do esperado, a taxa tende a cair (preço sobe)."),
+       "na marcação); abaixo do esperado, a taxa tende a cair (preço sobe)."),
       ("IPCA+", "a correção pela inflação aumenta, mas a taxa real pode "
-       "subir junto e baixar o preço antes do vencimento."),
+       "subir junto e baixar o preço na marcação."),
       ("bolsa", "inflação forte aperta margem e mantém o juro alto; "
        "inflação em queda alivia os dois canais."),
       ("câmbio", "inflação persistente corrói o real e costuma "
@@ -130,9 +130,9 @@ _NEWS_RULES = [
      [("pós-fixado", "segue a Selic/CDI: juro alto por mais tempo mantém "
        "o rendimento alto; juro caindo reduz o rendimento daqui para frente."),
       ("pré-fixado", "expectativa de juro alto por mais tempo eleva a taxa "
-       "(preço cai no extrato); alívio esperado faz o inverso."),
+       "(preço cai na marcação); alívio esperado faz o inverso."),
       ("IPCA+", "a taxa real oscila com a expectativa de juro: expectativa "
-       "maior eleva a taxa e baixa o preço no extrato."),
+       "maior eleva a taxa e baixa o preço na marcação."),
       ("bolsa", "juro alto por mais tempo pesa no valor das empresas e no "
        "crédito; sinal de alívio costuma ajudar."),
       ("câmbio", "juro aqui bem acima do lá fora tende a segurar o dólar; "
@@ -145,7 +145,7 @@ _NEWS_RULES = [
      [("pós-fixado", "menos exposto no curto prazo: rende perto da Selic "
        "enquanto ela estiver alta."),
       ("pré-fixado", "piora fiscal eleva a taxa longa (preço cai no "
-       "extrato); melhora fiscal faz o contrário."),
+       "marcação); melhora fiscal faz o contrário."),
       ("IPCA+", "a taxa real longa também sobe com prêmio fiscal maior, "
        "baixando o preço de quem tem prazo longo."),
       ("bolsa", "juro longo maior e incerteza fiscal pesam nas empresas "
@@ -194,7 +194,7 @@ _NEWS_RULES = [
       ("IPCA+", "combustível mais caro pressiona a inflação e a correção "
        "do título, mas a taxa real pode subir junto."),
       ("pré-fixado", "choque de commodity que vira inflação eleva a taxa "
-       "(preço cai no extrato).")]),
+       "(preço cai na marcação).")]),
     ("cambio_bolsa",
      r"dolar|dollar|cambio|exchange rate|ibovespa|bolsa de valores|fluxo estrangeiro",
      "Dólar e bolsa resumem o apetite por risco Brasil: fluxo entrando "
@@ -312,17 +312,45 @@ def _world_cell(frame: pd.DataFrame, column: str):
     return float(row[column]), variation, ref
 
 
+# Hora de fechamento aproximada em Brasília (sem horário de verão
+# no Brasil; EUA/Europa variam ±1h conforme o DST deles — a margem
+# serve só para não rotular parcial como fechamento).
+_FECHAMENTO_BRT = {
+    "Nikkei 225": 3.5, "Kospi": 3.5, "Hang Seng": 5.0,
+    "Xangai Comp.": 4.0, "Taiex": 1.5, "ASX All Ord.": 2.0,
+    "Stoxx 600 (ETF)": 13.5, "DAX": 13.5, "FTSE 100": 13.5,
+    "CAC 40": 13.5, "FTSE MIB": 13.5,
+    "S&P 500": 18.0, "Nasdaq": 18.0, "VIX": 18.0,
+}
+
+
+def _dias_uteis_entre(inicio, fim) -> int:
+    """Dias úteis (seg–sex) de ``inicio`` (exclusive) a ``fim``."""
+    dias, cursor = 0, pd.Timestamp(inicio).normalize()
+    alvo = pd.Timestamp(fim).normalize()
+    while cursor < alvo:
+        cursor += pd.Timedelta(days=1)
+        if cursor.weekday() < 5:
+            dias += 1
+    return dias
+
+
 def overnight_rows(root: Path, *, today=None) -> list[dict]:
     """Overnight global completo a partir de mercados_globais (70 colunas).
 
     Cada linha carrega a data de referência própria e a idade em dias:
     snapshot de coleta não é tempo real e a tela precisa dizer isso.
     Linha sem observação não entra (ausência declarada no painel).
+    Referência de hoje coletada antes do fechamento da bolsa é
+    PARCIAL, não fechamento (22/12: Ásia coletada 01:03 BRT rotulada
+    "fechamento"); referência com 3+ dias úteis de idade sai da
+    lista (Stoxx de 17/12 exibido em 22/12 com semana enganosa).
     """
     frame = term._world_frame(root)
     if frame.empty:
         return []
-    today_ts = pd.Timestamp(today).normalize() if today is not None else pd.Timestamp.now().normalize()
+    agora = pd.Timestamp(today) if today is not None else pd.Timestamp.now()
+    today_ts = agora.normalize()
     rows = []
     for group, label, column, decimals, prefix, suffix, up_is_bad, var_pp in _WORLD_SPECS:
         value, variation, ref = _world_cell(frame, column)
@@ -336,6 +364,21 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             continue
         ref_ts = pd.to_datetime(ref, errors="coerce")
         age = int((today_ts - ref_ts.normalize()).days) if pd.notna(ref_ts) else None
+        if pd.notna(ref_ts) and _dias_uteis_entre(ref_ts, today_ts) >= 3:
+            continue  # stale: fora, em vez de semana sobre dado velho
+        # Parcial: referência é hoje e a coleta foi antes do
+        # fechamento daquela bolsa. Sem hora de coleta conhecida
+        # (today só com data), não afirma fechamento de hoje.
+        parcial = False
+        if pd.notna(ref_ts) and ref_ts.normalize() == today_ts \
+                and label in _FECHAMENTO_BRT:
+            hora_coleta = agora.hour + agora.minute / 60.0
+            parcial = hora_coleta < _FECHAMENTO_BRT[label] \
+                if (agora.hour or agora.minute) else True
+        grupo = group
+        if parcial and "fechamento" in grupo:
+            grupo = grupo.replace("(fechamento)", "(parcial)") \
+                         .replace("(fechamento anterior)", "(parcial)")
         # Semana e gráfico: histórico da própria coluna, datado pela
         # referência de cada observação (snapshot repetido não vira
         # observação nova). Referência inválida/ausente NÃO entra: linhas
@@ -383,7 +426,8 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
         rows.append({
             "spark": spark,
             "spark_semana": spark_semana,
-            "group": group,
+            "group": grupo,
+            "parcial": parcial,
             "label": label,
             "value": (prefix + term.fmt_br(value, decimals, suffix)) if value is not None else "— só variação",
             "variation": variation,
@@ -1118,7 +1162,9 @@ def externo_rows(root: Path) -> list[dict]:
             total_bi = float(frame["valor"].tail(12).sum()) / 1000
             out.append({
                 "label": label,
-                "value": f"US$ {term.fmt_br(total_bi, 1, ' bi')}",
+                "value": (f"-US$ {term.fmt_br(abs(total_bi), 1, ' bi')}"
+                          if total_bi < 0 else
+                          f"US$ {term.fmt_br(total_bi, 1, ' bi')}"),
                 "ref": pd.Timestamp(frame.iloc[-1]["data"]).strftime("%m/%Y"),
             })
     reservas = term._series(root, "data/setor_externo/reservas_internacionais_usd.csv")

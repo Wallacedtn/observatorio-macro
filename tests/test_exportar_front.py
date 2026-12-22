@@ -193,7 +193,9 @@ def test_cli_escreve_json_valido(tmp_path):
     codigo = exportar_front.main([
         "--raiz", str(ROOT), "--saida", str(saida),
         "--agora", _agora_da_auditoria().isoformat()])
-    assert codigo == 0
+    # Auditoria com erro bloqueante: JSON sai declarado, exit é 1
+    # (sucesso falso não entra na automação).
+    assert codigo == 1
     dados = json.loads(saida.read_text(encoding="utf-8"))
     assert set(SCHEMA) <= set(dados)
     assert not saida.with_suffix(".json.tmp").exists()
@@ -516,14 +518,13 @@ def test_selos_noticia_seta_e_classe():
     # Projeção com direção publicada: azul no lado esperado.
     eua = exportar_front.selos_noticia(
         "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda")
-    # Sem número projetado, sem azul: direção publicada sem tamanho
-    # não marca lado esperado (regra Wallace 21/12).
+    # Direção explícita publicada autoriza o azul mesmo sem número;
+    # a caixa diz a fonte e que não há número coletado, sem contradição.
     assert [(x["classe"], x["estado"], x["espera"]) for x in eua] == [
-        ("pré", "projecao", None)]
-    # Azul sempre diz o número/fonte ou avisa que não há consenso:
-    # dívida traz R$ 11,5 trilhões do título; EUA sem número avisa.
+        ("pré", "projecao", "pressiona")]
     assert "cenário base" in div[0]["porque"]
-    assert "sem número" in eua[0]["porque"] and "sem lado esperado" in eua[0]["porque"]
+    assert "Direção explícita publicada" in eua[0]["porque"]
+    assert "sem número projetado coletado" in eua[0]["porque"]
     selic = exportar_front.selos_noticia(
         "juros", "Selic cai para 13,25% em 2027, projeta Focus", bases)
     assert "Selic hoje 13,75%" in selic[0]["porque"]
@@ -814,7 +815,7 @@ def test_montador_frase_do_dia_dois_tons():
     # qualidade, taxa que só existe porque o juro está alto, entra
     # agora e realiza quando o ciclo virar, sem promessa de prazo.
     assert "título de qualidade, com taxa que só existe porque o " \
-           "juro está alto. A gente entra agora e realiza quando o " \
+           "juro está alto. Entramos agora e realizamos quando o " \
            "ciclo virar" in app                                     # pré
     assert "acompanha o CDI enquanto a Selic estiver alta" in app  # pós
     assert "título de qualidade que protege da inflação, com taxa " \
@@ -825,13 +826,13 @@ def test_montador_frase_do_dia_dois_tons():
                        "contra o extrato oscila",
                        "pode ajudar ou atrapalhar"):
         assert compliance not in app, compliance
-    assert app.count("realiza quando o ciclo virar") >= 8
+    assert app.count("realizamos quando o ciclo virar") >= 4  # só montador (genérico/desconhecido, pré/IPCA+)
     for furada in ("trava a taxa de hoje até o vencimento",
                    "se ficar até o vencimento",
                    "você já entrou numa ótima operação",
                    "no vencimento${conta.premissa"):
         assert furada not in app, furada
-    assert "E a saída é na marcação, quando o ciclo virar" in app
+    assert "esse número aqui não é o da saída antecipada" in app
     # Frase do dia futura não reintroduz a furada: exportador recusa.
     exportador = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
     for banida in ('"até o vencimento"', '"levar até"', '"ótima operação"',
@@ -1243,3 +1244,38 @@ def test_front_ticker_buraco_e_formatacao_pp():
     # Nenhum número com duas vírgulas pode sair.
     assert not any(re.search(r"\d,\d+,\d", o) for o in obtidos)
     assert obtidos[-1] == "14,99% a.a."
+
+
+def test_trava_familia_reprovada_na_origem_exportador():
+    """21/12 23:57: a varredura antiga casava só "extrato oscila"
+    literal no app.js/montador; a frase vazava do exportador/dados
+    em variantes. Trava agora na origem (matriz, significado,
+    montador) e moeda com sinal antes do símbolo."""
+    for variante in ("realiza quando o ciclo virar, e o extrato oscila "
+                     "antes disso",
+                     "oscila no extrato se a taxa subir",
+                     "o extrato cai antes do vencimento",
+                     "protege o ganho real até o vencimento",
+                     "se virar contra, perde"):
+        assert exportar_front._frase_reprovada(variante), variante
+        assert exportar_front._limpa_argumento(variante, "ok") == "ok"
+    assert not exportar_front._frase_reprovada(
+        "título de qualidade, com taxa que só existe porque o juro "
+        "está alto: entra agora e realiza quando o ciclo virar")
+    # Moeda pt-BR: sinal antes do R$/US$, faixa idem.
+    assert exportar_front._moeda("R$ ", -35.9, 1, " bi") == "-R$ 35,9 bi"
+    assert exportar_front._moeda("R$ ", -260.1, 1, " bi") == "-R$ 260,1 bi"
+    assert exportar_front._moeda("US$ ", -61.8, 1, " bi") == "-US$ 61,8 bi"
+    assert exportar_front._moeda("R$ ", 111.2, 1, " bi") == "R$ 111,2 bi"
+    assert exportar_front._moeda("", -1.2, 1, " p.p.") == "-1,2 p.p."
+    # Breakeven de outro módulo vira humano com artigo certo.
+    assert exportar_front._sem_jargao(
+        "Comparar com o breakeven da curva") == (
+        "Comparar com a inflação que o mercado espera embutida nos preços")
+    assert "breakeven" not in exportar_front._sem_jargao(
+        "abaixo do breakeven, o pré ganha")
+    assert exportar_front._sem_jargao("R$ -35,9 bi") == "-R$ 35,9 bi"
+    # Textos de classe do exportador na linha aprovada.
+    fonte = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
+    assert "oscila no \"\n                \"extrato" not in fonte
+    assert "preço oscila antes do vencimento" not in fonte

@@ -302,7 +302,7 @@ def test_overnight_semana_e_spark_com_historico_asia_europa(monkeypatch):
         frame[f"{col}_var_pct"] = 0.1
         frame[f"{col}_data_ref"] = datas
     monkeypatch.setattr(term, "_world_frame", lambda root: frame)
-    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT, today=datas[-1] + pd.Timedelta(hours=20))}
     for label in ("Nikkei 225", "Stoxx 600 (ETF)", "DAX"):
         assert "na semana" in rows[label]["week_text"], label
         assert len(rows[label]["spark"]) == 24, label
@@ -318,7 +318,7 @@ def test_spark_sem_data_ref_nao_vira_ultimo_ponto(monkeypatch):
     frame["ouro_var_pct"] = -1.52
     frame["ouro_data_ref"] = list(datas) + [None]
     monkeypatch.setattr(term, "_world_frame", lambda root: frame)
-    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT, today=datas[-1] + pd.Timedelta(hours=20))}
     spark = rows["Ouro"]["spark"]
     assert len(spark) == 24
     assert spark[-1] == 3623.0  # último fechamento, não o ponto sem data
@@ -336,7 +336,7 @@ def test_grafico_la_fora_e_a_semana_do_pill(monkeypatch):
     frame = pd.DataFrame({"data": datas, "sp500_nivel": valores,
                           "sp500_var_pct": 0.27, "sp500_data_ref": datas})
     monkeypatch.setattr(term, "_world_frame", lambda root: frame)
-    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT)}
+    rows = {r["label"]: r for r in abertura.overnight_rows(ROOT, today=datas[-1] + pd.Timedelta(hours=20))}
     sp = rows["S&P 500"]
     assert sp["week_delta"] > 0
     assert sp["spark"][-1] < sp["spark"][0]  # 24 pregões: caiu

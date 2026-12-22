@@ -17,6 +17,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 .ticker b{color:#fff;font-weight:700;margin-left:6px}
 h1{font-size:30px;line-height:1.15;margin:22px 0 4px;max-width:860px}
+.banner-atraso{margin-top:16px;background:#2a1d08;border:1px solid #8a5a12;color:#f5cf8a;border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.45}
+.banner-atraso b{color:#f5b942}
 .sub{color:#93a1b8;font-size:14px;margin-bottom:16px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#93a1b8;margin-bottom:12px}
 .card{background:#111a2e;border:1px solid #1e2a42;border-radius:14px;padding:16px}

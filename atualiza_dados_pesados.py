@@ -15,6 +15,32 @@ sucesso falso.
 
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
+
+
+def _agora() -> datetime:
+    return datetime.now(LOCAL_TZ)
+
+
+def _exigir_nao_vazio(nome: str, obj):
+    """Coletor principal vazio não é sucesso silencioso."""
+    if obj is None:
+        raise RuntimeError(f"{nome}: coletor retornou None")
+    try:
+        n = len(obj)
+    except TypeError:
+        return obj
+    if n == 0:
+        raise RuntimeError(f"{nome}: coletor retornou vazio")
+    if isinstance(obj, dict):
+        vazias = [k for k, v in obj.items()
+                  if v is None or (hasattr(v, "__len__") and len(v) == 0)]
+        if vazias:
+            raise RuntimeError(
+                f"{nome}: séries vazias no retorno: {', '.join(map(str, vazias))}")
+    return obj
 import pandas as pd
 
 from curvas_anbima import atualizar_todas_as_curvas
@@ -54,7 +80,7 @@ def main() -> int:
     falhas: list[tuple[str, str]] = []
 
     print("=" * 80)
-    print(f"[{datetime.now()}] Iniciando atualização de dados pesados...")
+    print(f"[{_agora()}] Iniciando atualização de dados pesados...")
     print("=" * 80)
 
     # 0) Séries SGS (Selic/CDI/PTAX)
@@ -87,7 +113,7 @@ def main() -> int:
     # 4) Ibovespa IPEA
     try:
         print("[4/11] Atualizando histórico Ibovespa (IPEA)...")
-        df_ibov = atualizar_historico_ibovespa()
+        df_ibov = _exigir_nao_vazio("Ibovespa", atualizar_historico_ibovespa())
         print(f"    ✔ Ibovespa ok ({len(df_ibov)} linhas).")
     except Exception as e:
         falhas.append(("Ibovespa", str(e)))
@@ -96,7 +122,7 @@ def main() -> int:
     # 5) Tesouro Direto
     try:
         print("[5/11] Atualizando histórico Tesouro Direto...")
-        df_td = atualizar_cache_tesouro_bruto()
+        df_td = _exigir_nao_vazio("Tesouro Direto", atualizar_cache_tesouro_bruto())
         print(f"    ✔ Tesouro Direto ok ({len(df_td)} linhas).")
     except Exception as e:
         falhas.append(("Tesouro Direto", str(e)))
@@ -114,7 +140,7 @@ def main() -> int:
     # 8) Dívida Bruta GG (% PIB)
     try:
         print("[8/11] Atualizando Dívida Bruta GG (% PIB)...")
-        df_div = atualizar_divida_bruta_csv()
+        df_div = _exigir_nao_vazio("Dívida Bruta GG", atualizar_divida_bruta_csv())
         print(f"    ✔ Dívida Bruta GG ok ({len(df_div)} linhas).")
     except Exception as e:
         falhas.append(("Dívida Bruta GG", str(e)))
@@ -123,7 +149,7 @@ def main() -> int:
     # 9) Resultado Primário GC (R$ bi nominais)
     try:
         print("[9/11] Atualizando Resultado Primário GC (R$ bi)...")
-        df_prim = atualizar_resultado_primario_csv()
+        df_prim = _exigir_nao_vazio("Resultado Primário", atualizar_resultado_primario_csv())
         print(f"    ✔ Resultado Primário ok ({len(df_prim)} linhas).")
     except Exception as e:
         falhas.append(("Resultado Primário", str(e)))
@@ -132,7 +158,7 @@ def main() -> int:
     # 9c) PNAD – taxa de desocupação (IBGE/SIDRA)
     try:
         print("[9c] Atualizando PNAD – taxa de desocupação (SIDRA)...")
-        df_pnad = atualizar_pnad_desemprego_csv()
+        df_pnad = _exigir_nao_vazio("PNAD", atualizar_pnad_desemprego_csv())
         print(f"    ✔ PNAD desemprego ok ({len(df_pnad)} linhas).")
     except Exception as e:
         falhas.append(("PNAD desemprego", str(e)))
@@ -141,7 +167,7 @@ def main() -> int:
     # 10) Novo Caged – saldo de empregos formais
     try:
         print("[10/11] Atualizando Novo Caged – saldo de empregos formais...")
-        df_caged = atualizar_caged_saldo_brasil_csv()
+        df_caged = _exigir_nao_vazio("Caged", atualizar_caged_saldo_brasil_csv())
         print(f"    ✔ Caged saldo ok ({len(df_caged)} linhas).")
     except Exception as e:
         falhas.append(("Caged saldo", str(e)))
@@ -150,7 +176,7 @@ def main() -> int:
     # 11) IPCA mensal (IBGE/SIDRA)
     try:
         print("[11/11] Atualizando IPCA mensal (IBGE/SIDRA)...")
-        df_ipca = atualizar_ipca_mensal_csv()  # gera data/precos/ipca_mensal_ibge.csv
+        df_ipca = _exigir_nao_vazio("IPCA mensal", atualizar_ipca_mensal_csv())  # gera data/precos/ipca_mensal_ibge.csv
         print(f"    ✔ IPCA mensal ok ({len(df_ipca)} linhas).")
     except Exception as e:
         falhas.append(("IPCA mensal", str(e)))
@@ -159,7 +185,7 @@ def main() -> int:
     # 11b) IPCA-15 mensal (IBGE/SIDRA)
     try:
         print("[11b] Atualizando IPCA-15 mensal (IBGE/SIDRA)...")
-        df_ipca15 = atualizar_ipca15_mensal_csv()  # gera data/precos/ipca15_mensal_ibge.csv
+        df_ipca15 = _exigir_nao_vazio("IPCA-15", atualizar_ipca15_mensal_csv())  # gera data/precos/ipca15_mensal_ibge.csv
         print(f"    ✔ IPCA-15 mensal ok ({len(df_ipca15)} linhas).")
     except Exception as e:
         falhas.append(("IPCA-15 mensal", str(e)))
@@ -230,7 +256,7 @@ def main() -> int:
         ("PMC", atualizar_pmc_csv),
     ):
         try:
-            df_ibge = atualizar_ibge()
+            df_ibge = _exigir_nao_vazio("IBGE", atualizar_ibge())
             ibge_ok.append(f"{nome_ibge} ok ({len(df_ibge)} linhas)")
         except Exception as e:
             falhas.append((f"IBGE {nome_ibge}", str(e)))
@@ -243,7 +269,7 @@ def main() -> int:
     # 14a) PIB trimestral e componentes da demanda (IBGE/SIDRA)
     try:
         print("[14a] Atualizando PIB trimestral e componentes da demanda...")
-        df_pib = atualizar_pib_trimestral_csv()
+        df_pib = _exigir_nao_vazio("PIB", atualizar_pib_trimestral_csv())
         print(f"    ✔ PIB trimestral ok ({len(df_pib)} trimestres).")
     except Exception as e:
         falhas.append(("PIB trimestral", str(e)))
@@ -252,7 +278,7 @@ def main() -> int:
     # 14b) Crédito e condições financeiras – BCB/SGS
     try:
         print("[14b] Atualizando crédito e condições financeiras (BCB/SGS)...")
-        series_credito = atualizar_credito_bcb()
+        series_credito = _exigir_nao_vazio("Crédito BCB", atualizar_credito_bcb())
         total_linhas = sum(len(df) for df in series_credito.values())
         print(f"    ✔ Crédito BCB ok ({len(series_credito)} séries; {total_linhas} linhas).")
     except Exception as e:
@@ -262,7 +288,7 @@ def main() -> int:
     # 14c) Núcleos/difusão do IPCA e setor externo realizado – BCB/SGS
     try:
         print("[14c] Atualizando núcleos/difusão IPCA e setor externo (BCB/SGS)...")
-        series_ne = atualizar_nucleos_externo()
+        series_ne = _exigir_nao_vazio("Núcleos/externo", atualizar_nucleos_externo())
         total_linhas = sum(len(df) for df in series_ne.values())
         print(f"    ✔ Núcleos/externo ok ({len(series_ne)} séries; {total_linhas} linhas).")
     except Exception as e:
@@ -272,7 +298,7 @@ def main() -> int:
     # 14d) Estoque DPF nominal (mercado) – Tesouro Transparente/CKAN
     try:
         print("[14d] Atualizando estoque da Dívida Pública Federal (Tesouro)...")
-        df_dpf = atualizar_divida_dpf()
+        df_dpf = _exigir_nao_vazio("DPF", atualizar_divida_dpf())
         print(f"    ✔ DPF ok ({len(df_dpf)} meses; último "
               f"R$ {df_dpf['valor'].iloc[-1]:.2f} tri).")
     except Exception as e:
@@ -282,7 +308,7 @@ def main() -> int:
     # 15) Notícias – multi-fonte (Brasil + Global)
     try:
         print("[15/15] Atualizando notícias (multi-fonte: Brasil + Global)...")
-        df_news = atualizar_noticias_multifonte_csv(
+        df_news = _exigir_nao_vazio("Notícias", atualizar_noticias_multifonte_csv(
             max_total=320,
             max_items_por_fonte=80,
             baixar_imagens=False,
@@ -290,7 +316,7 @@ def main() -> int:
             baixar_conteudo=True,
             max_conteudo_items=60,
             conteudo_lookback_days=14,
-        )
+        ))
         print(f"    ✔ Notícias ok ({len(df_news)} itens).")
         print("    ✔ Curadoria por regras será calculada pelo site, sem API externa.")
     except Exception as e:
@@ -300,7 +326,7 @@ def main() -> int:
     # 16) Mercados Globais – histórico usado no painel
     try:
         print("[16/16] Atualizando Mercados Globais...")
-        df_mundo = atualizar_mercados_globais_csv()  # gera data/mundo/mercados_globais.csv
+        df_mundo = _exigir_nao_vazio("Mercados Globais", atualizar_mercados_globais_csv())  # gera data/mundo/mercados_globais.csv
         print(f"    ✔ Mercados Globais ok ({len(df_mundo)} dias no CSV).")
     except Exception as e:
         falhas.append(("Mercados Globais", str(e)))
@@ -310,7 +336,7 @@ def main() -> int:
     # Deve rodar depois de Mercados Globais, que consolida o ^TNX/Yahoo.
     try:
         print("[16a] Recalculando diferencial de juros 10Y Brasil-EUA...")
-        df_spread = atualizar_spread_10y()
+        df_spread = _exigir_nao_vazio("Diferencial 10Y", atualizar_spread_10y())
         print(f"    ✔ Diferencial 10Y ok ({len(df_spread)} observações).")
     except Exception as e:
         falhas.append(("Diferencial 10Y", str(e)))
@@ -332,14 +358,14 @@ def main() -> int:
     print("=" * 80)
     if falhas:
         print(
-            f"[{datetime.now()}] Fim da atualização COM FALHAS "
+            f"[{_agora()}] Fim da atualização COM FALHAS "
             f"({len(falhas)} coletor(es)):"
         )
         for nome_falha, erro_falha in falhas:
             print(f"    ❌ {nome_falha}: {erro_falha}")
         print("=" * 80)
         return 1
-    print(f"[{datetime.now()}] Fim da atualização.")
+    print(f"[{_agora()}] Fim da atualização.")
     print("=" * 80)
     return 0
 

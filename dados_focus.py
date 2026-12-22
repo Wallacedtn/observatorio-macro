@@ -104,6 +104,28 @@ def _ler_csv_se_existir(path) -> Optional[pd.DataFrame]:
     return None
 
 
+def _salvar_sem_regressao(df: pd.DataFrame, path, rotulo: str) -> None:
+    """Resposta vazia/sem data ou que termina antes do cache nunca
+    sobrescreve a última base boa do Focus."""
+    if df is None or df.empty or "Data" not in df.columns:
+        raise RuntimeError(
+            f"Focus {rotulo}: resposta vazia/sem coluna Data; "
+            "cache preservado.")
+    novo_max = pd.to_datetime(df["Data"], errors="coerce").max()
+    if pd.isna(novo_max):
+        raise RuntimeError(
+            f"Focus {rotulo}: resposta sem data válida; cache preservado.")
+    cache = _ler_csv_se_existir(path)
+    if cache is not None and not cache.empty and "Data" in cache.columns:
+        cache_max = pd.to_datetime(cache["Data"], errors="coerce").max()
+        if pd.notna(cache_max) and novo_max < cache_max:
+            raise RuntimeError(
+                f"Focus {rotulo}: resposta termina em "
+                f"{novo_max:%d/%m/%Y}, antes do cache "
+                f"({cache_max:%d/%m/%Y}); cache preservado.")
+    salvar_csv_atomico(df, path, index=False)
+
+
 def atualizar_cache_focus() -> None:
     """Atualiza (ou reporta) os caches do Focus.
 
@@ -125,15 +147,15 @@ def atualizar_cache_focus() -> None:
     print("[FOCUS] Atualizando cache do Focus (anuais + Top5 + Mensais)...")
 
     df_anuais = _baixar_focus_anuais()
-    salvar_csv_atomico(df_anuais, FOCUS_CACHE_FILE, index=False)
+    _salvar_sem_regressao(df_anuais, FOCUS_CACHE_FILE, "anuais")
     print(f" - Anuais salvos em: {FOCUS_CACHE_FILE} ({len(df_anuais)} linhas | max(Data)={_fmt_max_date(df_anuais)})")
 
     df_top5 = _baixar_focus_top5()
-    salvar_csv_atomico(df_top5, FOCUS_TOP5_CACHE_FILE, index=False)
+    _salvar_sem_regressao(df_top5, FOCUS_TOP5_CACHE_FILE, "Top5")
     print(f" - Top5 salvos em:   {FOCUS_TOP5_CACHE_FILE} ({len(df_top5)} linhas | max(Data)={_fmt_max_date(df_top5)})")
 
     df_mens = _baixar_focus_mensais()
-    salvar_csv_atomico(df_mens, FOCUS_MENSAIS_CACHE_FILE, index=False)
+    _salvar_sem_regressao(df_mens, FOCUS_MENSAIS_CACHE_FILE, "mensais")
     print(f" - Mensais salvos em:{FOCUS_MENSAIS_CACHE_FILE} ({len(df_mens)} linhas | max(Data)={_fmt_max_date(df_mens)})")
 
     print("[FOCUS] Pronto: cache do Focus atualizado em data/expectativas.")

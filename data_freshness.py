@@ -104,6 +104,10 @@ SOURCE_CADENCES = {
     **dict.fromkeys(("Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais", "Notícias", "Agenda macro"), "diaria"),
     **dict.fromkeys(("IPCA", "IBC-Br", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB"), "mensal"),
     "Focus": "semanal", "Desemprego": "mensal_lenta", "PIB trimestral": "trimestral",
+    # DPF: estoque do mês M sai no fim de M+1 (RMD/PAF) — cadência
+    # mensal lenta, não diária; sem cadastro ela caía em
+    # "indisponivel" e rebaixava sempre.
+    "Dívida Pública Federal (estoque)": "mensal_lenta",
 }
 
 

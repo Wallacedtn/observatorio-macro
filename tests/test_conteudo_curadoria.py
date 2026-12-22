@@ -245,7 +245,10 @@ def test_agencia_brasil_preferida_e_fresco_complementa():
     cur = prepare_editorial_news(df, today=pd.Timestamp("2026-12-20 18:00"), days=7)
     sel = select_editorial_highlights(cur, limit=6)
     titulos = list(sel["titulo"])
-    assert titulos[0].startswith("Dólar cai")  # Agência principal mesmo 2 dias atrás
+    # 22/12: intraday de mercado velho (2 dias) não lidera nem sendo
+    # da Agência — fato fresco relevante abre; Agência segue na lista.
+    assert "reforma tributária" in titulos[0]
+    assert any(t.startswith("Dólar cai") for t in titulos)
     assert any("reforma tributária" in t for t in titulos)  # fresco complementa
     assert not any("enfeites" in t for t in titulos)  # lixo fresco não entra
 

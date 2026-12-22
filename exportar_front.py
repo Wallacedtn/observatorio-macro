@@ -109,6 +109,70 @@ def _mes_ano(stamp) -> str:
     return f"{_MESES[stamp.month - 1]}/{stamp.year}"
 
 
+def _moeda(prefixo: str, valor, decimais: int, sufixo: str = "") -> str:
+    """Moeda pt-BR com sinal antes do símbolo: "-R$ 35,9 bi".
+
+    Prefixo + número assinado gerava "R$ -35,9 bi" e faixa
+    "R$ -260,1 bi a R$ 111,2 bi" na face (21/12 23:57)."""
+    try:
+        numero = float(valor)
+    except (TypeError, ValueError):
+        return "—"
+    if not math.isfinite(numero):
+        return "—"
+    if round(numero, decimais) == 0:
+        numero = 0.0
+    texto = (f"{numero:,.{decimais}f}".replace(",", "X")
+             .replace(".", ",").replace("X", ".") + sufixo)
+    if texto.startswith("-"):
+        return f"-{prefixo}{texto[1:]}"
+    return f"{prefixo}{texto}"
+
+
+# Família reprovada por Wallace (21/12 23:35/23:40) como argumento/
+# frase pronta: levar até o vencimento e compliance do extrato.
+# A varredura antiga só casava a ordem literal "extrato oscila" no
+# app.js e no montador; a frase vazava do exportador/dados.json em
+# variantes ("oscila no extrato", "extrato cai", "oscila antes do
+# vencimento"). Caixa didática de mecanismo (selo "porque", curva,
+# explicação de tile) não passa por esta trava — é explicação pro
+# assessor, não argumento de venda.
+_FRASE_REPROVADA = (
+    "até o vencimento", "ate o vencimento", "antes do vencimento",
+    "levar até", "ficar até", "carregar até", "extrato oscila",
+    "oscila no extrato", "extrato cai", "oscilação do extrato",
+    "oscila se a curva abrir", "se virar contra", "ótima operação",
+    "sem compromisso", "sem pressa", "rapidinho",
+    # Tom íntimo/informal reprovado por Wallace (22/12): cliente de
+    # alta renda, abertura sóbria tipo "último dia antes do resultado
+    # da inflação", nunca "topa decidir?".
+    "topa", "bora", "fechou?", "beleza?", "valeu", "brigado",
+    "tranquilo?", "suave", "manda ver", "a gente",
+    # Focus do IPCA cheio atribuído à prévia sem ressalva também
+    # vaza por esta forma ("mercado esperando 0,70%").
+    "mercado esperando",
+)
+
+_FRASE_REPROVADA_RE = (
+    # "pra" solto no montador ("pra te mostrar", "pra gente"): o
+    # registro é "para". Regex com fronteira para não pegar
+    # "prata"/"compra".
+    r"\bpra\b",
+)
+
+
+def _frase_reprovada(texto: str) -> bool:
+    junto = str(texto or "").lower()
+    return any(b in junto for b in _FRASE_REPROVADA) or any(
+        _re.search(padrao, junto) for padrao in _FRASE_REPROVADA_RE)
+
+
+def _limpa_argumento(texto: str, fallback: str = "") -> str:
+    """Argumento/evidência/gatilho de face com frase reprovada não
+    entra: cai pro fallback aprovado, nunca pra compliance."""
+    return fallback if _frase_reprovada(texto) else str(texto or "")
+
+
 def _sem_jargao(texto: str) -> str:
     """Traduz o jargão interno que vaza dos módulos de leitura.
 
@@ -128,14 +192,22 @@ def _sem_jargao(texto: str) -> str:
         ("limiares da regra", "patamares de atenção do painel"),
         ("limiares 20 (atenção) e 30 (medo alto)",
          "régua do VIX: 20 (atenção) e 30 (medo alto)"),
+        ("com o breakeven da curva",
+         "com a inflação que o mercado espera embutida nos preços"),
+        ("com o breakeven", "com a inflação que o mercado espera"),
+        ("do breakeven", "da inflação que o mercado espera"),
+        ("o breakeven", "a inflação que o mercado espera"),
         ("breakeven da curva", "inflação que o mercado espera"),
         ("breakeven Fisher", "inflação que o mercado espera"),
+        ("breakeven", "inflação que o mercado espera"),
+        ("com o inflação", "com a inflação"),
+        ("do inflação", "da inflação"),
         ("Spreads precisam compensar", "O prêmio pago precisa compensar"),
         ("spreads e a percepção", "o prêmio de risco e a percepção"),
         ("taxa de desconto", "taxa usada para trazer o futuro a valor de hoje"),
         ("duration seletiva", "prazo longo com cautela"),
-        ("carrego forte", "juro alto pagando bem"),
-        ("Carrego forte", "Juro alto pagando bem"),
+        ("carrego forte", "juro alto por mais tempo"),
+        ("Carrego forte", "Juro alto por mais tempo"),
         ("carrego de renda fixa", "rendimento da renda fixa"),
         ("carrego continua trabalhando", "rendimento continua entrando"),
         ("carrego trabalhando", "rendimento entrando"),
@@ -150,6 +222,9 @@ def _sem_jargao(texto: str) -> str:
     out = str(texto or "")
     for antes, depois in substituicoes:
         out = out.replace(antes, depois)
+    # Sinal antes da moeda também em texto vindo de outro módulo.
+    out = _re.sub(r"\b(R\$|US\$)\s*-\s*", r"-\1 ", out) \
+        if "_re" in globals() else out
     return out
 
 
@@ -687,6 +762,16 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
     def proj(classe, espera, porque):
         if any(x["classe"] == classe for x in selos):
             return
+        # Intenção declarada (governo quer/pretende/planeja/promete)
+        # não é projeção de mercado: sem base comparável, ▲▼ neutro.
+        if espera and tem("quer ", "pretende", "planeja", "promete",
+                          "estuda ") and not tem(
+                "projeta", "projetam", "projecao", "espera ", "esperam ",
+                "focus", "consenso", "estima", "preve"):
+            espera = None
+            porque += (" É intenção declarada, não projeção de "
+                       "mercado com base comparável — por isso sem "
+                       "azul.")
         if espera:
             import re as _re
             m = _re.search(r"R\$\s*[\d.,]+\s*(?:trilhões|trilhão|"
@@ -708,11 +793,13 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                            + " (fonte: título da notícia; sem consenso "
                            "coletado na base).")
             else:
-                # Azul exige número + cenário base + fonte: sem número
-                # no título, projeção fica ▲▼ neutra, sem lado esperado.
-                espera = None
-                porque += (" Projeção publicada sem número: sem lado "
-                           "esperado marcado.")
+                # Direção explícita publicada no título autoriza o
+                # azul mesmo sem número (número/fonte quando houver;
+                # direção comparável explícita também vale). A caixa
+                # diz isso sem contradizer o selo.
+                porque += (" Direção explícita publicada no título "
+                           "(fonte: título da notícia); sem número "
+                           "projetado coletado na base.")
         selos.append({"classe": classe, "estado": "projecao",
                       "direcao": None, "espera": espera, "porque": porque})
 
@@ -1143,12 +1230,16 @@ class Exportador:
             "titulo": report["title"],
             "resumo": report["summary"],
             "observacoes": [
-                "Séries fiscais/externas exibidas no painel atual sem base "
-                "própria na auditoria (dívida, primário, balança, IPCA-15) "
-                "seguem exibidas com fonte e referência próprias, com o "
-                "frescor conferido pela cadência mensal no exportador "
-                "(defasada sai, atraso é declarado); criar bases próprias "
-                "para elas é pendência registrada.",
+                "Alguns números fiscais e do setor externo (dívida, "
+                "resultado do governo, balança comercial e prévia da "
+                "inflação) ainda não têm uma linha própria nesta "
+                "auditoria. Eles aparecem sempre com fonte e data, e "
+                "saem da leitura quando ficam velhos demais para a "
+                "divulgação mensal deles. Criar a linha própria de "
+                "cada um é pendência registrada.",
+                "Base em atenção ou fora não sustenta leitura nova: "
+                "fica visível aqui para conferência, com a data do "
+                "último dado, até voltar a ficar em dia.",
             ],
         }
 
@@ -1223,12 +1314,15 @@ class Exportador:
             janela_txt = (f"janela de {meses_janela // 12} anos "
                           "(base curta)")
         else:
-            janela_txt = f"janela de {meses_janela} meses (base curta)"
-        faixa = (f"faixa de {prefixo}{term.fmt_br(min(valores), decimais, sufixo)} "
-                 f"a {prefixo}{term.fmt_br(max(valores), decimais, sufixo)}")
+            janela_txt = (f"janela de {meses_janela} "
+                          f"{'mês' if meses_janela == 1 else 'meses'} "
+                          "(base curta)")
+        faixa = (f"faixa de {_moeda(prefixo, min(valores), decimais, sufixo)} "
+                 f"a {_moeda(prefixo, max(valores), decimais, sufixo)}")
         if pct is None:
             return (f"{faixa} desde {inicio} ({janela_txt}, "
-                    f"{len(valores)} observações).")
+                    f"{len(valores)} "
+                    f"{'observação' if len(valores) == 1 else 'observações'}).")
         if pct < 1:
             posicao = "é a menor leitura da janela"
         elif pct > 99:
@@ -1238,7 +1332,8 @@ class Exportador:
                        "foram menores")
         ponto = "" if faixa.endswith(".") else "."
         return (f"Percentil {term.fmt_br(pct, 0)} desde {inicio} "
-                f"({janela_txt}, {len(valores)} observações): "
+                f"({janela_txt}, {len(valores)} "
+                f"{'observação' if len(valores) == 1 else 'observações'}): "
                 f"{posicao}; {faixa}{ponto}")
 
     def _serie_mundo(self, coluna: str):
@@ -1519,6 +1614,13 @@ class Exportador:
                     f"{nome_evento(proximo)}, {quando(proximo)}",
                     "Semana sem movimento relevante em dólar e bolsa — "
                     "nada muda na leitura até esse dado sair.")
+        if not agenda:
+            # Agenda ausente/fora da leitura não é "sem dado": declarar,
+            # pra manchete não contradizer agenda nem frase do montador.
+            return ("Agenda indisponível nesta edição",
+                    "Sem agenda aprovada nesta edição: não dá pra "
+                    "afirmar o próximo gatilho — confira a data antes "
+                    "de usar fato datado na mensagem ao cliente.")
         return ("Sem gatilho novo hoje",
                 "Nenhum dado de alto impacto na agenda de 30 dias.")
 
@@ -1551,23 +1653,15 @@ class Exportador:
                        "fora da leitura aprovada")
         sem_insumo = selic is None and ipca12 is None
 
-        # Título simples: o regime interno traduzido para o cliente.
-        titulos = {
-            "DEFENSIVO COM CARREGO":
-                "Juro alto pagando bem quem fica na renda fixa; "
-                "cautela com prazo longo",
-            "CARREGO DOMINANTE":
-                "O juro alto continua mandando no retorno",
-            "CONSTRUTIVO SELETIVO":
-                "A atividade ajuda, mas seleção continua importando",
-            "CENÁRIO EQUILIBRADO":
-                "Proteção e risco em equilíbrio; os próximos dados decidem",
-        }
-        titulo_simples = ("Sem dados aprovados para resumir o cenário"
-                          if sem_insumo else
-                          titulos.get(lens["regime"], _sem_jargao(lens["title"])))
         manchete, subtitulo = self._manchete(
             data, agenda or [], mudou or [], selic, ipca12, sem_insumo)
+        # Título = leitura específica do dia (a manchete: próximo
+        # dado, Focus, movimento), nunca frase de regime óbvia tipo
+        # "juro alto pagando bem quem fica na renda fixa" (reprovada
+        # por Wallace; repetia a Selic sem agregar). O regime
+        # interno continua existindo em investment_lens, fora da face.
+        titulo_simples = ("Sem dados aprovados para resumir o cenário"
+                          if sem_insumo else manchete)
 
         # Resumo comercial (2–3 frases), só com número aprovado.
         if sem_insumo:
@@ -1623,11 +1717,12 @@ class Exportador:
                 "Rende perto da Selic/CDI: com juro em dois dígitos, é onde "
                 "o retorno aparece sem depender de queda de taxa.",
             "Prefixados":
-                "Taxa travada na compra: ganha se o juro cair, oscila no "
-                "extrato se a taxa de mercado subir — prazo longo oscila mais.",
+                "Taxa que só existe porque o juro está alto; se o "
+                "ciclo virar, quem travou ganha na marcação.",
             "Tesouro IPCA+":
-                "Paga inflação mais uma taxa real: protege poder de compra, "
-                "mas o preço oscila antes do vencimento quando a taxa real sobe.",
+                "Protege da inflação, com taxa que só existe porque "
+                "o juro está alto; se o ciclo virar, quem travou "
+                "ganha na marcação.",
             "Crédito privado":
                 "O prêmio pago precisa compensar o risco do emissor; com "
                 "inadimplência alta, seleção importa mais que taxa.",
@@ -1650,7 +1745,9 @@ class Exportador:
             evidencia = _sem_jargao(item.get("evidence") or "").rstrip(".")
             significado_classes.append({
                 "classe": classe,
-                "leitura": base + (f" ({evidencia}.)" if evidencia else ""),
+                "leitura": _limpa_argumento(
+                    base + (f" ({evidencia}.)" if evidencia else ""),
+                    base),
             })
 
         return {
@@ -2017,6 +2114,9 @@ class Exportador:
             "grupo": r["group"], "ativo": r["label"], "valor": r["value"],
             "variacao_pct": r["variation_text"], "referencia": r["ref"],
             "idade_dias": r["age_days"],
+            # Coleta antes do fechamento da bolsa: parcial, não
+            # fechamento (Ásia das 01:03 BRT em 22/12).
+            "parcial": bool(r.get("parcial")),
             "semana": r.get("week_text") or
                       "semana indisponível na base aprovada",
             "spark": r.get("spark") or [],
@@ -2174,7 +2274,7 @@ class Exportador:
                 "spark_delta": spark_delta, "spark_semana": spark_semana,
                 "referencia_detalhe": _referencia_detalhe(
                     nome, spark_frame, valor, leitura or ""),
-                "valor": prefixo + term.fmt_br(valor, decimais, sufixo),
+                "valor": _moeda(prefixo, valor, decimais, sufixo),
                 "delta": delta_texto, "referencia": referencia or AUSENTE,
                 "delta_rotulo": delta_rotulo, "contexto": contexto,
                 "leitura": leitura or significado}
@@ -3138,7 +3238,7 @@ class Exportador:
                                if len(prim) >= 2 else None)
                     linhas.append(self._linha(
                         "Primário 12m gov. central",
-                        "R$ " + term.fmt_br(valor_p, 1, " bi"),
+                        _moeda("R$ ", valor_p, 1, " bi"),
                         (term.fmt_br(delta_p, 1, " bi", signed=True)
                          + " vs mês anterior" if delta_p is not None else ""),
                         self.pd.Timestamp(prim.iloc[-1]["data"]).strftime("%m/%Y"),
@@ -3188,7 +3288,7 @@ class Exportador:
                                if len(bal) >= 2 else None)
                     linhas.append(self._linha(
                         "Balança comercial mês",
-                        "US$ " + term.fmt_br(valor_b, 1, " bi"),
+                        _moeda("US$ ", valor_b, 1, " bi"),
                         (term.fmt_br(delta_b, 1, " bi", signed=True)
                          + " vs mês anterior" if delta_b is not None else ""),
                         self.pd.Timestamp(bal.iloc[-1]["data"]).strftime("%m/%Y"),
@@ -3277,9 +3377,11 @@ class Exportador:
             "classe": item["asset_class"],
             "leitura": item["stance"],
             "preco": self._preco_classe(item["asset_class"], precos, tesouro),
-            "evidencia": _sem_jargao(item.get("evidence")
-                                     or item.get("rationale") or AUSENTE),
-            "gatilho": _sem_jargao(item.get("watch") or AUSENTE),
+            "evidencia": _limpa_argumento(_sem_jargao(
+                item.get("evidence") or item.get("rationale") or AUSENTE),
+                AUSENTE),
+            "gatilho": _limpa_argumento(
+                _sem_jargao(item.get("watch") or AUSENTE), ""),
         } for item in allocation]
 
         def retorno_12m(frame):
@@ -3476,8 +3578,8 @@ class Exportador:
             "selic": "Meta Selic vigente mantida por 12m (hipótese); "
                      "pós-fixado a 100% do CDI ≈ Selic.",
             "cdi_aa": "CDI diário atual anualizado (252 dias úteis).",
-            "prefixado_5a": "Curva ANBIMA 5a; taxa travada se carregar, "
-                            "preço no extrato oscila antes do vencimento (marcação a mercado)."
+            "prefixado_5a": "Curva ANBIMA 5a; taxa travada na compra, "
+                            "cenário de 12 meses sem marcação a mercado."
                             if v5 else FORA,
             "ipca_mais_5a": "Taxa real ANBIMA 5a; compor com o IPCA Focus "
                             "do próximo ano (expectativa)."
@@ -3491,20 +3593,34 @@ class Exportador:
     def _bases_selos(self, data):
         """Cenário base p/ selos de projeção: nível atual comparável."""
         bases = {}
+        term = self.m["term"]
         selic = data.get("selic") or {}
-        if selic.get("valor") is not None:
+        if self.ok(term.SRC_SELIC) and selic.get("valor") is not None:
             bases["selic"] = (f"Selic hoje {selic['valor']:.2f}% a.a. "
                               f"({selic.get('referencia', '')})"
                               ).replace(".", ",")
         divida = data.get("divida") or {}
-        if divida.get("nivel") is not None:
+        # Dívida bruta não tem base própria na auditoria: só entra como
+        # cenário base dentro da cadência mensal (até 3 meses).
+        _div_ok = False
+        try:
+            _ref_div = self.pd.to_datetime(divida.get("referencia"),
+                                           format="%m/%Y", errors="coerce")
+            _div_ok = bool(self.pd.notna(_ref_div) and
+                           (self.agora.year - _ref_div.year) * 12
+                           + self.agora.month - _ref_div.month <= 3)
+        except Exception:
+            _div_ok = False
+        if _div_ok and divida.get("nivel") is not None:
             bases["divida"] = (
                 f"dívida bruta do governo geral hoje "
                 f"{divida['nivel']:.1f}% do PIB "
                 f"({divida.get('referencia', '')})").replace(".", ",")
         try:
-            valor, _, ref = self._ultimo(self._serie(
+            valor, _, ref = (self._ultimo(self._serie(
                 "data/fiscal/divida_publica_federal_tri.csv"))
+                if self.ok("Dívida Pública Federal (estoque)")
+                else (None, None, None))
         except Exception:
             valor, ref = None, None
         if valor is not None:
@@ -3513,27 +3629,34 @@ class Exportador:
                 f"R$ {valor:.2f} tri ({ref.strftime('%m/%Y')}, "
                 "Tesouro Nacional)").replace(".", ",", 1)
         ipca = data.get("ipca") or {}
-        if ipca.get("mensal") is not None:
+        if self.ok(term.SRC_IPCA) and ipca.get("mensal") is not None:
             bases["ipca_mensal"] = (
                 f"IPCA do mês anterior {ipca['mensal']:.2f}% "
                 f"({ipca.get('referencia', '')})").replace(".", ",")
         try:
             _prim = self._primario12()
-            if _prim is not None and not _prim.empty:
+            _prim_ref = (self.pd.Timestamp(_prim.iloc[-1]["data"])
+                         if _prim is not None and not _prim.empty else None)
+            _prim_ok = bool(_prim_ref is not None and
+                            (self.agora.year - _prim_ref.year) * 12
+                            + self.agora.month - _prim_ref.month <= 3)
+            if _prim_ok and _prim is not None and not _prim.empty:
                 bases["primario"] = (
                     "resultado primário do governo central em 12 meses "
-                    f"R$ {float(_prim.iloc[-1]['acum12']):.1f} bi"
-                ).replace(".", ",")
+                    + _moeda("R$ ", float(_prim.iloc[-1]["acum12"]), 1, " bi"))
         except Exception:
             pass
         world = data.get("world") or {}
-        if world.get("ust_10y") is not None:
+        if self.ok(term.SRC_MUNDO) and world.get("ust_10y") is not None:
             bases["ust10"] = f"juro EUA 10 anos hoje {world['ust_10y']:.2f}%".replace(".", ",")
-        for chave, caminho, rotulo, dec in (
-                ("ptax", "data/curto_prazo/ptax_venda.csv", "dólar hoje R$", 4),
-                ("ibovespa", "data/curto_prazo/ibovespa_ipea.csv", "Ibovespa hoje", 0)):
+        for chave, caminho, rotulo, dec, fonte in (
+                ("ptax", "data/curto_prazo/ptax_venda.csv", "dólar hoje R$", 4,
+                 term.SRC_PTAX),
+                ("ibovespa", "data/curto_prazo/ibovespa_ipea.csv", "Ibovespa hoje", 0,
+                 term.SRC_IBOV)):
             try:
-                valor, _, ref = self._ultimo(self._serie(caminho))
+                valor, _, ref = (self._ultimo(self._serie(caminho))
+                                 if self.ok(fonte) else (None, None, None))
             except Exception:
                 valor, ref = None, None
             if valor is not None:
@@ -3543,6 +3666,11 @@ class Exportador:
         return bases
 
     def _divida_dpf(self):
+        # DPF em atenção/fora não vaza: sem aprovação, sem estoque no
+        # JSON (o selo de dívida fica sem cenário base nominal).
+        if not self.ok("Dívida Pública Federal (estoque)"):
+            self.ausente("divida_dpf", FORA)
+            return None
         try:
             valor, _, ref = self._ultimo(self._serie(
                 "data/fiscal/divida_publica_federal_tri.csv"))
@@ -3584,6 +3712,12 @@ class Exportador:
             self.ausente("noticias",
                          "nenhuma manchete real nos últimos 3 dias na base")
             return []
+        # Agência Brasil é a fonte principal: quando presente na
+        # seleção, abre a lista (ordem do restante preservada).
+        _ag = [i for i in items
+               if "agencia brasil" in _sem_acento(i.get("source"))]
+        if _ag:
+            items = [_ag[0]] + [i for i in items if i is not _ag[0]]
         out = []
         for item in items[:12]:
             resumo = str(item.get("summary") or "").strip()
@@ -3666,13 +3800,29 @@ class Exportador:
                     # tipo é título de qualidade, taxa que só existe
                     # porque o juro está alto, realiza quando o ciclo
                     # virar — sem promessa de prazo nem de ganho.
-                    if any(b in junto for b in
-                           ("sem compromisso", "sem pressa", "rapidinho",
-                            "até o vencimento", "ate o vencimento",
-                            "levar até", "ficar até", "carregar até",
-                            "ótima operação", "extrato oscila",
-                            "se virar contra")):
+                    if _frase_reprovada(junto) or "breakeven" in junto:
                         return None
+                    # Focus do IPCA cheio não é esperado da prévia:
+                    # frase que atribui o número à prévia sem a
+                    # ressalva explícita não entra (10/14 em 22/12).
+                    if "focus tem o focus" in junto:
+                        return None
+                    for paragrafo in paragrafos:
+                        baixo = paragrafo.lower()
+                        if ("prévia" in baixo or "ipca-15" in baixo) and \
+                                _re.search(r"\d+,\d+\s*%", baixo):
+                            ressalva = (
+                                "não é a expectativa da prévia" in baixo
+                                or "não é consenso da prévia" in baixo
+                                or "não é a expectativa do ipca-15" in baixo)
+                            atribui = _re.search(
+                                r"(esperado|esperando|espera|consenso)"
+                                r"[^.]{0,40}\d+,\d+\s*%", baixo)
+                            if atribui and not ressalva:
+                                return None
+                            if "focus" in baixo and not ressalva and \
+                                    "ipca cheio" not in baixo:
+                                return None
             from datetime import timedelta
             validas = {self.agora.date().isoformat(),
                        (self.agora.date() + timedelta(days=1)).isoformat()}
@@ -3691,8 +3841,24 @@ class Exportador:
         overnight, overnight_leitura = self.overnight(noticias)
         mudou = self.mudou()
         term = self.m["term"]
+        # Frescor declarado na edição: o front compara com o relógio
+        # do leitor e mostra banner honesto se a automação atrasar
+        # (leitura da madrugada aberta de manhã, notícias de ontem).
+        def _chave_data(txt):
+            partes = str(txt or "").split("/")
+            return (partes[2], partes[1], partes[0]) \
+                if len(partes) == 3 else ("", "", "")
+        datas_noticias = [str(n.get("data") or "") for n in noticias]
+        mais_recente = max(datas_noticias, key=_chave_data) \
+            if datas_noticias else ""
         return {
             "gerado_em": self.agora.isoformat(timespec="seconds"),
+            "frescor": {
+                "leitura_hora": self.agora.strftime("%H:%M"),
+                "noticias_mais_recente": mais_recente,
+                "tem_noticia_hoje": mais_recente
+                    == self.agora.strftime("%d/%m/%Y"),
+            },
             "auditoria": auditoria,
             "veredito": self.veredito(data, allocation, agenda, mudou),
             "mudou": mudou,
@@ -3757,6 +3923,12 @@ def main(argv=None) -> int:
           f"auditoria {aud['ok']}/{aud['total']} ok, "
           f"{aud['atencao']} atenção, {aud['erros']} erros · "
           f"{len(dados['ausencias'])} ausência(s) declarada(s)")
+    # Sucesso falso não: auditoria vencida, erro bloqueante ou zero
+    # base aprovada = exit 1 (JSON sai declarado, automação falha).
+    if not aud.get("vigente") or aud.get("erros") or not aud.get("ok"):
+        print("Exportação NÃO aprovada: auditoria vencida, erro "
+              "bloqueante ou nenhuma base em dia.")
+        return 1
     return 0
 
 

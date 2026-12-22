@@ -397,7 +397,7 @@ def write_status(payload: dict, path: Path = STATUS_PATH) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Valida as bases publicadas pelo Observatório Macro.")
-    parser.add_argument("--strict", action="store_true", help="retorna erro quando houver fonte crítica inválida")
+    parser.add_argument("--strict", action="store_true", help="retorna erro quando houver qualquer fonte fora de ok (atenção inclusive)")
     parser.add_argument("--today", help="data de referência YYYY-MM-DD (uso em testes e auditorias)")
     args = parser.parse_args()
 
@@ -413,7 +413,11 @@ def main() -> int:
     print(f"Resumo: {summary['ok']} ok, {summary['atencao']} atenção, {summary['erro']} erro(s)")
     print(f"Relatório: {output}")
 
-    return 1 if args.strict and not payload["ok"] else 0
+    # Strict é strict: atenção também falha (sem --strict, só erro
+    # bloqueante derruba, via payload["ok"]).
+    if args.strict:
+        return 0 if payload["status"] == "ok" else 1
+    return 0 if payload["ok"] else 1
 
 
 if __name__ == "__main__":
