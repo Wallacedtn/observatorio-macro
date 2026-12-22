@@ -414,7 +414,8 @@ function sparkHTML(valores, grande, minPontos = 2) {
   // Combinado Wallace 21/12: verde subiu, vermelho caiu, em tudo.
   // Cor = variação da janela do gráfico (primeiro -> último ponto do
   // caminho); o número dessa janela vai rotulado embaixo dele.
-  const cor = v[v.length - 1] > v[0] ? "#4ade80" : "#f87171";
+  const difSpark = v[v.length - 1] - v[0];
+  const cor = difSpark > 0 ? "#4ade80" : difSpark < 0 ? "#f87171" : "#c3cede";
   const [lx, ly] = pts.split(" ").pop().split(",");
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none" aria-hidden="true">
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>
@@ -615,7 +616,7 @@ const OBJETIVOS = [
   ["retencao", "Retenção"],
   ["previdencia", "Previdência"],
 ];
-const TIPOS = [["", "Sem tipo"], ["pos", "Pós-fixado"], ["pre", "Pré-fixado"], ["inflacao", "Inflação (IPCA+)"]];
+const TIPOS = [["", "Sem tipo"], ["pos", "Pós-fixado"], ["pre", "Pré-fixado"], ["inflacao", "Inflação (IPCA+)"], ["credito", "Crédito privado"], ["isento", "Isento (LCI/LCA)"]];
 const montador = {objetivo: "captacao", tipo: "", produto: "", nome: "", tom: "direto"};
 const TONS = [["direto", "Direto"], ["consultivo", "Consultivo"]];
 
@@ -648,6 +649,8 @@ function produtoTexto(c) {
   if (montador.tipo === "pos") return "um título pós-fixado";
   if (montador.tipo === "pre") return "um título pré-fixado";
   if (montador.tipo === "inflacao") return "um título IPCA+";
+  if (montador.tipo === "credito") return "um título de crédito privado";
+  if (montador.tipo === "isento") return "um título isento de imposto de renda";
   /* Genérico inteligente por objetivo: abrange as opções sem
      prometer produto que o assessor não tem. Específico, só digitado. */
   return {
@@ -670,6 +673,8 @@ function tipoEfetivo() {
   const t = montador.produto.trim().toLowerCase();
   /* Produto digitado é a verdade: chip contraditório não vende
      pós-fixado como "trava a taxa" (auditoria 21/12). */
+  if (/\b(cri|cra)\b|deb[êe]nture/.test(t)) return "credito";
+  if (/\b(lci|lca)\b/.test(t)) return "isento";
   if (/ipca\s*\+/.test(t)) return "inflacao";
   if (/tesouro selic|selic\s*\+|%\s*(do\s+)?cdi|pós|pos-fixado|cdi/.test(t)) return "pos";
   if (/pré|prefixado/.test(t)) return "pre";
@@ -680,6 +685,8 @@ function tipoEfetivo() {
 function detectarTipoProduto() {
   const t = montador.produto.trim().toLowerCase();
   if (!t || montador.objetivo === "previdencia") return "";
+  if (/\b(cri|cra)\b|deb[êe]nture/.test(t)) return "credito";
+  if (/\b(lci|lca)\b/.test(t)) return "isento";
   if (/ipca\s*\+/.test(t)) return "inflacao";
   if (/tesouro selic|selic\s*\+|%\s*(do\s+)?cdi|pós|pos-fixado|cdi/.test(t)) return "pos";
   if (/pré|prefixado/.test(t)) return "pre";
@@ -705,6 +712,8 @@ function argumentoTipo(c) {
     ? "E a ideia é um título de qualidade, com taxa que só existe porque o juro está alto. Entramos agora e realizamos quando o ciclo virar."
     : "E a taxa fica travada na entrada, num nível que só existe porque o juro está alto. Entramos agora e realizamos quando o ciclo virar.";
   if (tipo === "pos") return "E acompanha o CDI enquanto a Selic estiver alta.";
+  if (tipo === "credito") return "E o prêmio precisa compensar o emissor: olhamos quem paga, a garantia e o prazo antes da taxa. Sem FGC em CRI, CRA e debênture.";
+  if (tipo === "isento") return "E é isento de imposto de renda para pessoa física: no líquido, pode render mais que um CDB de taxa maior na vitrine, sobretudo no prazo curto.";
   if (tipo === "inflacao") return qualidade
     ? "E a ideia é um título de qualidade que protege da inflação, com taxa que só existe porque o juro está alto. Entramos agora e realizamos quando o ciclo virar."
     : "E protege da inflação, com taxa que só existe porque o juro está alto. Entramos agora e realizamos quando o ciclo virar.";
@@ -905,7 +914,7 @@ function estadoFraseDia(d) {
 function avisoConflito() {
   const det = detectarTipoProduto();
   if (!det || !montador.tipo || det === montador.tipo) return "";
-  const rot = {pos: "pós-fixado", pre: "pré-fixado", inflacao: "IPCA+"};
+  const rot = {pos: "pós-fixado", pre: "pré-fixado", inflacao: "IPCA+", credito: "crédito privado", isento: "isento (LCI/LCA)"};
   return `Produto digitado é ${rot[det]} e o chip está em ${rot[montador.tipo]}: o argumento segue o produto digitado.`;
 }
 function montadorHTML(d) {
@@ -1053,6 +1062,12 @@ function selosNoticia(n, d) {
                 "focus", "consenso", "estima", "preve")) {
       espera = null;
       porque += " É intenção declarada, não projeção de mercado com base comparável — por isso sem azul.";
+    }
+    if (espera && !numeroTitulo() && !/focus|consenso|cenário base|cenario base/i.test(porque)) {
+      /* Azul só com número+fonte+base comparável (Wallace): direção
+         explícita sem número fica ▲▼ neutro. */
+      espera = null;
+      porque += " Sem número projetado nem base comparável coletados, fica ▲▼ sem lado azul.";
     }
     if (espera && !(numeroTitulo() && porque.includes(numeroTitulo()))) {
       const num = numeroTitulo();
@@ -1244,7 +1259,9 @@ function noticiasHTML(d) {
   const canalMacro = /selic|ipca|infla|juros|dólar|dolar|ibovespa|bolsa|dívida|divida|pib|focus|fiscal|reforma tributária|câmbio|cambio|petróleo|petroleo/i;
   const diaNum = (n) => { const [dd, mm, aa] = String(n.data || "").split("/").map(Number);
     return aa ? aa * 10000 + mm * 100 + dd : 0; };
-  const hojeNum = Math.max(0, ...(d.noticias || []).map(diaNum));
+  const _gNum = String(d.gerado_em || "").match(/(\d{4})-(\d{2})-(\d{2})/);
+  const hojeNum = _gNum ? Number(_gNum[1]) * 10000 + Number(_gNum[2]) * 100 + Number(_gNum[3])
+    : Math.max(0, ...(d.noticias || []).map(diaNum));
   /* Relevância numérica da curadoria manda na ordem quando existe
      (relevancia_num do exportador novo; relevancia numérica em JSON
      futuro). Texto de impacto não é número e não pontua. */
@@ -1273,7 +1290,7 @@ function noticiasHTML(d) {
       Math.floor(x / 100) % 100 - 1, x % 100);
     return Math.round((toMs(gerNum) - toMs(a)) / 86400000);
   };
-  const pontos = (n) => (diaNum(n) === hojeNum ? 10 : diaNum(n) >= hojeNum - 1 ? 4 : 0)
+  const pontos = (n) => (diaNum(n) === hojeNum ? 10 : idadeDiasRef(n) === 1 ? 4 : 0)
     + (/agência brasil/i.test(n.fonte || "") ? 6 : 0)
     + (selosNoticia(n, d).length ? 3 : 0)
     + relNum(n)
@@ -1331,7 +1348,10 @@ function noticiasHTML(d) {
   /* Agência Brasil é a fonte principal: presente na seleção, abre a
      lista; o restante mantém a ordem de relevância. */
   const _agIdx = itens.findIndex((n) => /agência brasil/i.test(n.fonte || ""));
-  if (_agIdx > 0) itens.unshift(itens.splice(_agIdx, 1)[0]);
+  /* Principal entre comparáveis: Agência velha não enterra fato
+     fresco de outra fonte. */
+  if (_agIdx > 0 && idadeDias(itens[_agIdx]) <= idadeDias(itens[0]))
+    itens.unshift(itens.splice(_agIdx, 1)[0]);
   if (!itens.length) return "";
   const render = (n) => {
     const titulo = glossar(n.titulo_curto || n.titulo);
@@ -1514,7 +1534,7 @@ function agendaHTML(d) {
         (/focus/i.test(e.evento || "") ? " — subirem segura o corte; caírem, a curva fecha" : "")
       : "";
     let consequencia = baseFocus ||
-      (/ipca-15/i.test(e.evento || "") ? "Acima do esperado, segura o corte da Selic; a curva abre e o pré longo perde na marcação"
+      (/ipca-15/i.test(e.evento || "") ? "Prévia forte segura o corte da Selic e a curva abre, com o pré longo perdendo na marcação; prévia fraca faz o contrário — sem consenso da prévia coletado, a comparação é com o anterior"
       : /renda e gastos/i.test(e.evento || "") ? "Consumo forte segura o juro dos EUA alto; canal aqui: <b>dólar e juro longo</b>"
       : /pmi/i.test(e.evento || "") && /china/i.test(e.regiao || e.evento || "") ? "China forte sustenta <b>minério e exportação</b>; fraca pesa em Vale e dólar"
       : /pmi/i.test(e.evento || "") ? "Acima de 50, atividade expandindo; abaixo, contraindo — mexe em dólar e apetite por risco"
@@ -1928,7 +1948,7 @@ function focusHTML(d) {
    vez de fingir edição da manhã. */
 function bannerFrescorHTML(d, agoraMs) {
   const gerado = d.gerado_em ? Date.parse(d.gerado_em) : NaN;
-  if (!Number.isFinite(gerado)) return "";
+  if (!Number.isFinite(gerado)) return `<p class="banner-atraso"><b>Leitura sem hora declarada:</b> confira a data de cada número antes de usar — nada aqui é tempo real.</p>`;
   const agora = agoraMs != null ? agoraMs : Date.now();
   const partes = (ms) => Object.fromEntries(new Intl.DateTimeFormat("pt-BR",
     {timeZone: "America/Sao_Paulo", weekday: "short", day: "2-digit",
@@ -1946,7 +1966,8 @@ function bannerFrescorHTML(d, agoraMs) {
     const k = (s) => s.split("/").reverse().join("");
     return k(a) < k(b) ? -1 : 1;
   }).pop() || "";
-  const semNoticiaHoje = !temHoje && hora >= 9 && datas.length > 0;
+  const semNoticiaHoje = !temHoje && hora >= 9;
+  if (idadeH < -0.25) return `<p class="banner-atraso"><b>Hora da leitura no futuro:</b> confira a data de cada número antes de usar — nada aqui é tempo real.</p>`;
   if (idadeH <= 3 && !semNoticiaHoje) return "";
   const leitura = pg.day === pa.day && pg.month === pa.month
     ? `leitura das ${pg.hour}:${pg.minute}`
@@ -2022,7 +2043,7 @@ function telaHoje(d) {
       dolar.referencia || "",
       dolar.caminho, refDe(dolar), dolar, janelaHTML(dolar)),
   ].filter(Boolean).join("");
-  return `${bannerFrescorHTML(d)}<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
+  return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
     <section class="grid2">${noticiasHTML(d)}${montadorHTML(d)}</section>
     <section class="grid2">${agendaHTML(d)}${mundoHTML(d)}</section>
@@ -2097,7 +2118,7 @@ function tabelasBrasilHTML(d, filtro) {
     const txt = String(delta || "").trim();
     if (!txt || txt === "variação mensal") return "";
     const m = txt.match(/^([+-])\s*([\d.,]+\s*(?:%|p\.p\.|bi|pts|vagas)?)(.*)$/);
-    if (m) return `<span class="${m[1] === "+" ? "sobe" : "cai"}">${m[1] === "+" ? "▲ +" : "▼ -"}${esc(m[2])}</span>${esc(m[3])}`;
+    if (m) return `<span class="neutro">${m[1] === "+" ? "▲ +" : "▼ -"}${esc(m[2])}</span>${esc(m[3])}`;
     /* Sinal sempre: número positivo sem sinal ganha + (ritmo
        recente, a/a, 4 trimestres); seta não substitui sinal. */
     return esc(txt
@@ -2499,7 +2520,7 @@ function respostasCliente(d) {
         : !acimaTeto && focRev != null && focRev < 0 ? "Dentro da meta e expectativa melhorando."
         : acimaTeto ? "Acima do teto da meta."
         : "Dentro da meta, sem alívio garantido.";
-      const nums = [{v: pct(ipca), r: `IPCA 12 meses${ipcaT.referencia ? ` (${esc(ipcaT.referencia)})` : ""} · meta 3,00% · teto 4,50%`}];
+      const nums = [{v: pct(ipca), r: `IPCA 12 meses${ipcaT.referencia ? ` (${esc(ipcaT.referencia)})` : ""} · meta 3,00% · teto 4,50%${posFaixaDe(ipcaT) ? ` · ${esc(posFaixaDe(ipcaT))}` : ""}`}];
       if (ritmoMin != null) nums.push({v: `${fmt(ritmoMin, 1)}–${fmt(ritmoMax, 1)}%`,
         r: `núcleos em 3 meses anualizados · mediana ${fmt(ritmoMed, 1)}%${difusao != null ? ` · difusão ${fmt(difusao, 1)}% dos subitens em alta` : ""}`});
       if (focVal != null) nums.push({v: pct(focVal),
@@ -2517,7 +2538,7 @@ function respostasCliente(d) {
           ? "Inflação esperada caindo abre espaço pra Selic cair e pra curva fechar: quem tem pré longo ganha na marcação, e a taxa nova de entrada tende a ficar menor."
           : "Expectativa estável no Focus: sem revisão pra cima nem pra baixo, o corte da Selic depende do próximo dado de inflação.")
           + (breakeven != null && focVal != null
-            ? ` No prazo de 5 anos, o mercado embute inflação média de ${pct(breakeven)} ao ano nos preços — a média que empata pré e IPCA+ — contra Focus de ${pct(focVal)} pra ${focProx.ano}: ${breakeven > focVal ? "abaixo dessa média o pré tende a ganhar; acima, o IPCA+ tende a ganhar, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação" : "o IPCA+ só tende a ganhar do pré se a inflação média passar dessa média embutida nos preços"}.`
+            ? ` No prazo de 5 anos, o mercado embute inflação média de ${pct(breakeven)} ao ano nos preços — a média que empata pré e IPCA+ nesse prazo (o Focus de ${pct(focVal)} é só para ${focProx.ano}, não é a mesma conta): se a inflação média de 5 anos ficar abaixo dessa média, o pré tende a ganhar; acima, o IPCA+ tende a ganhar, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação.`
             : " IPCA+ acompanha a inflação, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação."),
         frase: `A inflação de 12 meses está em ${pct(ipca)}, ${acimaTeto ? "acima" : "abaixo"} do teto de 4,50%${ritmoMin != null ? `, com o miolo rodando entre ${fmt(ritmoMin, 1)}% e ${fmt(ritmoMax, 1)}% ao ano nos últimos 3 meses` : ""}${focVal != null ? `. O mercado projeta ${pct(focVal)} pra ${focProx.ano}${expectativaPiora ? " e vem piorando essa projeção" : focRev < 0 ? " e vem melhorando essa projeção" : ""}` : ""}. ${breakeven != null ? `Em 5 anos o mercado embute inflação média de ${pct(breakeven)}: abaixo disso o pré tende a ganhar, acima o IPCA+ tende a ganhar — é essa conta que decide o prazo, não a espera pelo próximo dado.` : "É essa conta — inflação esperada contra taxa travada — que decide o prazo, não a espera pelo próximo dado."}`,
         gatilho: [agenda15 ? `${esc(agenda15.evento)} em ${esc(agenda15.data)}${agenda15.hora ? ` às ${esc(agenda15.hora)}` : ""}${agenda15.anterior_curto ? ` (anterior ${esc(agenda15.anterior_curto)})` : ""}${agenda15.expectativa_curta ? ` · esperado ${esc(agenda15.expectativa_curta)}` : ""}` : "",
@@ -2548,16 +2569,16 @@ function respostasCliente(d) {
       const corte = vAtual != null && vAtual < selic;
       const distProx = vProx != null && selic != null ? selic - vProx : null;
       const titulo = distProx != null && distProx > 0
-        ? `Corte de só ${fmt(distProx)} p.p. até o fim de ${focProx.ano}, no Focus.`
+        ? `Corte de ${fmt(distProx)} p.p. até o fim de ${focProx.ano}, no Focus.`
         : semCorte ? `Sem corte projetado pra ${ano}.`
         : corte ? `O mercado espera corte ainda em ${ano}.`
         : vAtual != null && vAtual > selic ? `O mercado espera alta ainda em ${ano}.`
         : "Depende da inflação esperada.";
-      const nums = [{v: pct(selic), r: `Selic hoje${selicT.referencia ? ` (${esc(selicT.referencia)})` : ""}${selicT.referencia_detalhe ? ` · ${esc(selicT.referencia_detalhe)}` : ""}`}];
+      const nums = [{v: pct(selic), r: `Selic hoje${selicT.referencia ? ` (${esc(selicT.referencia)})` : ""}${selicT.referencia_detalhe ? ` · ${esc(selicT.referencia_detalhe)}` : ""}${posFaixaDe(selicT) ? ` · ${esc(posFaixaDe(selicT))}` : ""}`}];
       if (vProx != null) nums.push({v: pct(vProx),
         r: `Focus Selic fim de ${focProx.ano} (expectativa, não decisão do Banco Central)${revProx ? ` · ${dirNeutroHTML(revProx, sinalNum(revProx, 2, " p.p."))} em ${focProx.sequencia?.semanas || 9} semanas` : ""}`});
       if (realEsp != null) nums.push({v: pct(realEsp),
-        r: `juro real esperado${foc12m != null ? ` · Selic ${pct(selic)} menos Focus 12m de ${pct(foc12m)}` : " · Selic menos a inflação que o Focus espera pros próximos 12 meses"}`});
+        r: `juro real esperado (conta de Fisher: Selic dividida pela inflação esperada, não subtração)${foc12m != null ? ` · Selic ${pct(selic)} e Focus 12m de ${pct(foc12m)}` : " · Selic contra a inflação que o Focus espera para os próximos 12 meses"}`});
       cards.push({
         pergunta: "A Selic cai quando?", montador: {objetivo: "saldo_parado", tipo: "pos", rot: "saldo parado · pós"},
         resposta: `<b>${esc(titulo)}</b> Expectativa do mercado, não decisão do Banco Central.`,
@@ -2568,7 +2589,7 @@ function respostasCliente(d) {
           ? `Juro real esperado de ${pct(realEsp)} ao ano: o pós-fixado paga acima da inflação que o Focus espera${foc12m != null ? ` (${pct(foc12m)} em 12 meses)` : ""} sem depender de queda de taxa. Pré só ganha de verdade se a queda vier maior que a já precificada.`
           : `Com juro real esperado de ${pct(realEsp)}, o pós-fixado rende pouco acima da inflação esperada: travar taxa em pré/IPCA+ passa a pesar mais na conversa.`,
         frase: semCorte
-          ? `O mercado não projeta corte neste ano: a Selic está em ${pct(selic)}${cdi != null ? ` e o CDI rende perto de ${pct(cdi)} ao ano` : ""}. A conversa é travar prazo onde a taxa compensa, não esperar o corte.`
+          ? `O mercado não projeta corte neste ano: a Selic está em ${pct(selic)}${vProx != null ? ` e a projeção é ${pct(vProx)} no fim de ${focProx.ano}` : ""}${cdi != null ? `, com o CDI perto de ${pct(cdi)} ao ano` : ""}. A conversa é travar prazo onde a taxa compensa, não esperar o corte.`
           : `A Selic está em ${pct(selic)}${vAtual != null ? ` e o mercado projeta ${pct(vAtual)} no fim de ${focAtual.ano}` : ""}${cdi != null ? `, com o CDI perto de ${pct(cdi)} ao ano` : ""}. Se o corte vier como projetado, o CDI cai junto — a taxa travada hoje em pré ou IPCA+ não cai.`,
         gatilho: `próximo Focus${(d.agenda || []).find((e) => /^Focus/.test(e.evento || "")) ? ` em ${esc((d.agenda || []).find((e) => /^Focus/.test(e.evento || "")).data)}` : ""} mudando a projeção de Selic${vProx != null ? ` (hoje ${pct(vProx)} pro fim de ${focProx.ano})` : ""}`,
         fonte: `Banco Central${d.focus?.boletim ? ` · Focus coleta até ${esc(d.focus.boletim)}` : ""}`,
@@ -2592,11 +2613,15 @@ function respostasCliente(d) {
         r: `dívida bruta${divT.referencia ? ` (${esc(divT.referencia)})` : ""}${div12 != null ? ` · ${dirNeutroHTML(div12, sinalNum(div12, 1, " p.p."))} em 12 meses` : ""}${posFaixaDe(divT) ? ` · ${esc(posFaixaDe(divT))}` : ""}`}];
       const primDelta = parseNum(String(primT?.delta || "").match(/([+-][\d.,]+)\s*bi/)?.[1]);
       if (prim != null) nums.push({v: esc(moedaSinal(primT.valor)),
-        r: `primário do governo central em 12 meses · ${prim < 0 ? "déficit antes dos juros" : "superávit antes dos juros"}${primDelta != null && primDelta !== 0 ? ` · ${primDelta > 0 ? "melhorou" : "piorou"} ${fmt(Math.abs(primDelta), 1)} bi vs mês anterior` : ""}`});
+        r: `primário do governo central em 12 meses${primT.referencia ? ` (${esc(primT.referencia)})` : ""} · ${prim < 0 ? "déficit antes dos juros" : "superávit antes dos juros"}${primDelta != null && primDelta !== 0 ? ` · ${primDelta > 0 ? "melhorou" : "piorou"} ${fmt(Math.abs(primDelta), 1)} bi vs mês anterior` : ""}${posFaixaDe(primT) ? ` · ${esc(posFaixaDe(primT))}` : ""}`});
       const v10 = (d.curva?.vertices || []).find((v) => v.anos === 10);
       const d10 = parseNum(String(v10?.delta_1mes_bp || "").match(/([+-]?[\d.,]+)\s*bp/)?.[1]);
+      const mesAntData = d.curva?.serie?.mes_anterior_data || "";
+      const gapCurva = (() => { const a = Date.parse(mesAntData.split("/").reverse().join("-"));
+        const b = Date.parse(String(d.gerado_em || "").slice(0, 10));
+        return Number.isFinite(a) && Number.isFinite(b) ? (b - a) / 86400000 : null; })();
       if (longo != null) nums.push({v: pct(longo),
-        r: `juro longo Brasil 10 anos${longoT.referencia ? ` (${esc(longoT.referencia)})` : ""}${d10 != null && d10 !== 0 ? ` · ${dirHTML(d10, sinalNum(d10 / 100, 2, " p.p."))} em 1 mês na curva` : ""}`});
+        r: `juro longo Brasil 10 anos${longoT.referencia ? ` (${esc(longoT.referencia)})` : ""}${posFaixaDe(longoT) ? ` · ${esc(posFaixaDe(longoT))}` : ""}${d10 != null && d10 !== 0 ? ` · ${dirHTML(d10, sinalNum(d10 / 100, 2, " p.p."))} ${gapCurva != null && gapCurva > 45 ? `desde ${esc(mesAntData)} na curva (base com buraco, não é 1 mês)` : "em 1 mês na curva"}` : ""}`});
       cards.push({
         pergunta: "O governo está gastando demais?", montador: {objetivo: "captacao", tipo: "pre", rot: "captação · pré"},
         resposta: `<b>${div12 == null ? "Sem a variação de 12 meses nesta edição, não dá pra dizer se a dívida parou de subir." : subindo ? "A dívida é o ponto de atenção." : "A dívida parou de subir em 12 meses."}</b>`,
@@ -2607,7 +2632,7 @@ function respostasCliente(d) {
           ? "Dívida subindo faz o investidor exigir juro maior pra emprestar longo pro governo: a taxa longa sobe e o título antigo perde na marcação. A taxa de entrada fica alta enquanto o juro estiver alto; se o ciclo virar, quem travou ganha na marcação."
           : "Dívida estável ou caindo tira pressão do juro longo: a taxa longa pode fechar e quem tem título longo ganha na marcação; a taxa nova de entrada tende a ficar menor.",
         frase: `A dívida está em ${fmt(div, 1)}% do PIB${div12 != null ? ` e ${div12 > 0 ? "subiu" : div12 < 0 ? "caiu" : "ficou estável"} ${div12 !== 0 ? fmt(Math.abs(div12), 1) + " p.p. " : ""}em 12 meses` : ""}${longo != null ? `, com o juro longo em ${pct(longo)}` : ""}. ${div12 == null ? "O nível importa menos que a trajetória: é ela que diz se o investidor vai cobrar mais ou menos pra emprestar longo." : subindo ? "Dívida subindo faz o investidor cobrar mais pra emprestar longo: quem entra hoje pega a taxa alta que só existe porque o juro está alto, e realiza quando o ciclo virar." : "Dívida sem subir tira pressão do juro longo: se a taxa longa fechar, quem já travou prazo ganha na marcação e a taxa nova de entrada fica menor."}`,
-        gatilho: div12 != null ? `próxima dívida 12m ${subindo ? "abaixo" : "acima"} de ${sinalNum(div12, 1, " p.p.")} (hoje)` : "próxima leitura da dívida em 12 meses",
+        gatilho: div12 != null ? `dívida 12m ${subindo ? "parando de subir (variação perto de zero ou negativa)" : "voltando a subir com força (acima de +1,0 p.p. em 12 meses)"} — hoje ${sinalNum(div12, 1, " p.p.")}` : "próxima leitura da dívida em 12 meses",
         fonte: "Banco Central · Tesouro Nacional · ANBIMA",
         detalhe: ["Fiscal e crédito"],
       });
@@ -2640,18 +2665,22 @@ function respostasCliente(d) {
         : "Ritmo fraco, emprego é o termômetro.";
       const nums = [];
       if (pib != null) nums.push({vHTML: dirHTML(pib, sinalNum(pib, 1)),
-        r: `PIB no trimestre${pibT.referencia ? ` (${esc(pibT.referencia)})` : ""}${pibLinha?.delta ? ` · ${esc(pibLinha.delta.replace(/a\/a ([+-]?[\d.,]+%)/, "vs mesmo trimestre do ano anterior +$1").replace(/4 trimestres ([+-]?[\d.,]+%)/, "acumulado 4 trimestres +$1"))}` : ""}`});
+        r: `PIB no trimestre${pibT.referencia ? ` (${esc(pibT.referencia)})` : ""}${posFaixaDe(pibT) ? ` · ${esc(posFaixaDe(pibT))}` : ""}${pibLinha?.delta ? ` · ${esc(pibLinha.delta.replace(/a\/a ([+-]?[\d.,]+%)/, "vs mesmo trimestre do ano anterior +$1").replace(/4 trimestres ([+-]?[\d.,]+%)/, "acumulado 4 trimestres +$1"))}` : ""}`});
       if (ibc != null) nums.push({vHTML: dirHTML(ibc, sinalNum(ibc)),
-        r: `atividade mensal (IBC-Br)${ibcT.referencia ? ` (${esc(ibcT.referencia)})` : ""} · sinal antecedente, não é o PIB`});
+        r: `atividade mensal (IBC-Br)${ibcT.referencia ? ` (${esc(ibcT.referencia)})` : ""}${posFaixaDe(ibcT) ? ` · ${esc(posFaixaDe(ibcT))}` : ""} · sinal antecedente, não é o PIB`});
       const desDelta = parseNum(String(desT?.delta || "").match(/([+-][\d.,]+)/)?.[1]);
       if (des != null) nums.push({v: pct(des, 1),
-        r: `desemprego${desT.referencia ? ` (${esc(desT.referencia)})` : ""}${/mínimo da série/.test(desT.referencia_detalhe || "") ? " · mínimo da série" : posFaixaDe(desT) ? ` · ${esc(posFaixaDe(desT))}` : ""}${desDelta != null && desDelta !== 0 ? ` · ${dirNeutroHTML(desDelta, sinalNum(desDelta, 2, " p.p."))} vs anterior` : ""}`});
+        r: `desemprego${desT.referencia ? ` (${esc(desT.referencia)})` : ""}${/mínimo da série/.test(desT.referencia_detalhe || "") ? ` · mínimo da série${posFaixaDe(desT) ? ` (${esc(posFaixaDe(desT))})` : ""}` : posFaixaDe(desT) ? ` · ${esc(posFaixaDe(desT))}` : ""}${desDelta != null && desDelta !== 0 ? ` · ${dirNeutroHTML(desDelta, sinalNum(desDelta, 2, " p.p."))} vs anterior` : ""}`});
       const agendaPnad = (d.agenda || []).find((e) => /PNAD/.test(e.evento || ""));
       cards.push({
         pergunta: "A economia está parando?", montador: {objetivo: "saldo_parado", tipo: "pos", rot: "saldo parado · pós"},
         resposta: `<b>${esc(titulo)}</b>${fgv.length ? ` Confiança FGV entre ${fmt(Math.min(...fgv), 1)} e ${fmt(Math.max(...fgv), 1)} pts (100 é neutro)${fgvCaem ? `, com ${fgvCaem} de ${fgvLinhas.length} caindo no mês` : ""}.` : ""}${caged ? ` Caged de ${esc(caged.valor)} no mês${cagedDelta != null ? ` (${sinalNum(cagedDelta, 0, " vagas")} vs mês anterior)` : ""} é o contraponto do emprego forte.` : ""}`,
         nums,
-        consequencia: "Economia mais fraca derruba o lucro das empresas e aumenta o risco de quem emprestou pra elas — bolsa e crédito privado sofrem. Em compensação, ajuda a Selic a cair, e quem tem pré longo ganha na marcação.",
+        consequencia: pib != null && pib < 0
+          ? "Economia encolhendo derruba o lucro das empresas e aumenta o risco de quem emprestou para elas — bolsa e crédito privado sofrem. Em compensação, ajuda a Selic a cair, e quem tem pré longo ganha na marcação."
+          : desBaixo
+          ? "Emprego forte sustenta renda e consumo, mas segura a inflação de serviços e atrasa o corte da Selic: o pós continua pagando perto do CDI, e a taxa longa de entrada continua alta."
+          : "Atividade sem força clara deixa o corte da Selic dependente da inflação: sem emprego desabando, o Banco Central não tem pressa; o pós paga o carrego enquanto isso.",
         frase: `${pib != null ? `O PIB variou ${sinalNum(pib, 1)} no trimestre` : ibc != null ? `A atividade mensal (IBC-Br) variou ${sinalNum(ibc)} no mês` : "Sem PIB nem atividade mensal nesta edição"}${des != null ? `, ${desBaixo ? "mas" : "e"} o desemprego está em ${pct(des, 1)}` : ""}. ${des == null
           ? "Sem desemprego nesta edição, não dá pra fechar se o mercado de trabalho segura ou alivia a inflação de serviços."
           : desBaixo
@@ -2681,16 +2710,18 @@ function respostasCliente(d) {
       const nums = [{v: pct(inad, 1),
         r: `inadimplência total${inadT.referencia ? ` (${esc(inadT.referencia)})` : ""}${posFaixaDe(inadT) ? ` · ${esc(posFaixaDe(inadT))}` : ""}${inadDelta != null && inadDelta !== 0 ? ` · ${dirNeutroHTML(inadDelta, sinalNum(inadDelta, 2, " p.p."))} no mês` : ""}`}];
       if (fam != null) nums.push({v: pct(fam, 1),
-        r: `juros às famílias ao ano${famDelta != null && famDelta !== 0 ? ` · ${dirNeutroHTML(famDelta, sinalNum(famDelta, 2, " p.p."))} no mês` : ""} · custo de quem toma, não prêmio de quem investe`});
+        r: `juros às famílias ao ano${famT.referencia ? ` (${esc(famT.referencia)})` : ""}${famDelta != null && famDelta !== 0 ? ` · ${dirNeutroHTML(famDelta, sinalNum(famDelta, 2, " p.p."))} no mês` : ""}${posFaixaDe(famT) ? ` · ${esc(posFaixaDe(famT))}` : ""} · custo de quem toma, não prêmio de quem investe`});
       if (cred != null) nums.push({v: `${fmt(cred, 1)}% do PIB`,
-        r: `crédito na economia${credDelta != null && credDelta !== 0 ? ` · ${dirNeutroHTML(credDelta, sinalNum(credDelta, 2, " p.p."))} no mês` : " · sem variação no mês"}`});
+        r: `crédito na economia${credT.referencia ? ` (${esc(credT.referencia)})` : ""}${credDelta != null && credDelta !== 0 ? ` · ${dirNeutroHTML(credDelta, sinalNum(credDelta, 2, " p.p."))} no mês` : " · sem variação no mês"}${posFaixaDe(credT) ? ` · ${esc(posFaixaDe(credT))}` : ""}`});
       cards.push({
         pergunta: "Crédito está perigoso?", montador: {objetivo: "captacao", tipo: "", rot: "captação · crédito"},
         resposta: `<b>${topo ? "Seleção importa mais que taxa." : "Risco sob controle, seleção continua valendo."}</b>`,
         nums,
-        consequencia: "O prêmio do crédito privado precisa compensar o risco do emissor. CRI/CRA/debênture sem FGC pede emissor, garantia e prazo lidos antes da taxa — prêmio alto sem essa leitura é risco mal precificado.",
-        frase: `A inadimplência está em ${pct(inad, 1)}${fam != null ? ` e a família paga ${pct(fam, 1)} ao ano no crédito` : ""}. Em crédito, hoje eu olho primeiro quem está pagando e qual a garantia — a taxa vem depois.`,
-        gatilho: `próxima inadimplência ${topo ? "abaixo" : "acima"} de ${pct(inad, 1)} (hoje${inadDelta != null && inadDelta !== 0 ? `, ${sinalNum(inadDelta, 2, " p.p.")} no mês` : ""})`,
+        consequencia: topo
+          ? `Inadimplência no topo da faixa${inadDelta != null && inadDelta > 0 ? " e subindo no mês" : ""} significa mais gente sem pagar: o prêmio do crédito privado precisa compensar esse risco. CRI/CRA/debênture sem FGC pede emissor, garantia e prazo lidos antes da taxa.`
+          : "Inadimplência fora do topo da faixa não elimina o risco do emissor: CRI/CRA/debênture sem FGC continua pedindo emissor, garantia e prazo lidos antes da taxa.",
+        frase: `A inadimplência está em ${pct(inad, 1)}${posFaixaDe(inadT) ? ` (${posFaixaDe(inadT)})` : ""}${fam != null ? ` e a família paga ${pct(fam, 1)} ao ano no crédito` : ""}. Em crédito, hoje eu olho primeiro quem está pagando e qual a garantia — a taxa vem depois.`,
+        gatilho: `inadimplência ${topo ? "saindo do topo da faixa por duas leituras seguidas" : "voltando ao topo da faixa"} — hoje ${pct(inad, 1)}${inadDelta != null && inadDelta !== 0 ? `, ${sinalNum(inadDelta, 2, " p.p.")} no mês` : ""}`,
         fonte: `Banco Central${inadT.referencia ? ` · ${esc(inadT.referencia)}` : ""}`,
         detalhe: ["Fiscal e crédito"],
       });
@@ -2728,7 +2759,7 @@ function respostasCliente(d) {
         frase: `${reservas ? `O Brasil tem ${esc(moedaSinal(reservas.valor))} de reservas` : `O dólar oficial está em ${esc(valorTile(ptaxT))}`}${cobre && idpV != null && tcV ? ` e o investimento direto de ${esc(moedaSinal(idp.valor))} em 12 meses cobre ${fmt(idpV / Math.abs(tcV), 1)} vez${idpV / Math.abs(tcV) >= 2 ? "es" : ""} o déficit da conta externa de ${esc(moedaSinal(tc.valor).replace(/^-/, ""))}` : ""} — ${!temExterno ? "sem a conta externa desta edição, não fecho se há pressão de falta de dólar" : cobre ? `o dólar em ${esc(valorTile(ptaxT))} não está sob pressão de falta de dólar` : `mas a conta externa descoberta deixa o dólar em ${esc(valorTile(ptaxT))} mais sensível a saída de dinheiro`}. ${ust != null
           ? `Do outro lado, o juro americano de 10 anos em ${pct(ust)} compete com o título longo daqui: pra ficar no Brasil, o investidor exige taxa longa alta, e é isso que segura o pré e o IPCA+ longo nesse nível.`
           : temExterno && cobre ? "Sem pressão de saída de dólar, o câmbio não é o que está segurando a taxa longa daqui." : "Sem o juro americano nesta edição, não fecho o canal externo da taxa longa."}`,
-        gatilho: ust != null ? `juro EUA 10 anos ${ustTopo ? "recuando de" : "subindo de"} ${pct(ust)} (hoje) ou balança comercial do mês virando déficit` : "balança comercial do mês virando déficit",
+        gatilho: ust != null ? `juro EUA 10 anos ${ustTopo ? "saindo do topo da faixa" : "voltando ao topo da faixa"} (hoje ${pct(ust)}${posFaixaDe(ustT) ? `, ${esc(posFaixaDe(ustT))}` : ""}) ou investimento direto deixando de cobrir o déficit externo` : "investimento direto deixando de cobrir o déficit externo",
         fonte: "Banco Central · MDIC · ANBIMA × Treasury",
         detalhe: ["Setor externo"],
       });
@@ -2753,7 +2784,8 @@ function telaBrasil(d) {
       ${tabelasBrasilHTML(d, c.detalhe)}</details>
     <p class="fonte">${esc(c.fonte)}</p></article>`).join("");
   return `<h1>Respostas pro cliente</h1>
-    <p class="sub">As perguntas que o cliente faz, respondidas com os números desta edição: resposta curta, referência, o que acontece no bolso dele e a frase pronta pra falar. O detalhe técnico continua atrás do clique.</p>
+    <p class="sub">As perguntas que o cliente faz, respondidas com os números desta edição: resposta curta, referência, o que acontece no bolso dele e a frase pronta para falar. O detalhe técnico continua atrás do clique.</p>
+    ${cards.length < 6 ? `<p class="banner-atraso"><b>${cards.length} de 6 respostas nesta edição:</b> pergunta sem número aprovado não entra — ausência declarada, não preenchida com chute.</p>` : ""}
     <section class="resp-grid">${corpo}</section>
     <p class="nota">Cada resposta é gerada dos números da edição — mudou o dado, muda a frase.</p>`;
 }
@@ -2785,7 +2817,7 @@ function prateleira(d) {
   const ipca12 = sim.ipca_12m ?? parseNum(indDe(d, "IPCA 12 meses")?.valor);
   const focusIpca = sim.ipca_focus_proximo_ano ?? null;
   const anoFocus = anoEdicao(d) + 1;
-  const tesouros = a.tesouro || [];
+  const tesouros = (a.tesouro_todos && a.tesouro_todos.length) ? a.tesouro_todos : (a.tesouro || []);
   const dataTesouro = a.tesouro_referencia ? ` · taxas de ${a.tesouro_referencia}` : "";
   const itens = [];
 
@@ -2795,7 +2827,7 @@ function prateleira(d) {
   if (cdi != null) itens.push({
     id: "pos", nome: "Pós-fixado", tipo: "pos", objetivo: "saldo_parado",
     objetivoRot: "saldo parado", leitura: leituraDe(mPos), pontos: pontos(mPos),
-    cenario: cdi, taxa: `CDI ${pct(cdi)} ao ano`,
+    cenario: cdi, taxa: `CDI ${pct(cdi)} ao ano${(d.auditoria?.bases || []).find((b) => b.nome === "CDI")?.referencia ? ` · ref. ${esc((d.auditoria.bases.find((b) => b.nome === "CDI")).referencia)}` : ""}`,
     argumento: `Acompanha a Selic${selic != null ? ` de ${pct(selic)}` : ""} sem depender de queda de taxa${retReal ? ` · ganho real passado de 12 meses ${esc(retReal.retorno_12m)} acima da inflação` : ""}.`,
     serve: "Saldo parado · captação · dinheiro novo", evidencia: mPos?.evidencia || "",
     objetivos: [["saldo_parado","saldo parado"],["captacao","captação"],["dinheiro_novo","dinheiro novo"]],
@@ -2812,14 +2844,17 @@ function prateleira(d) {
   const alvoAno = anoEdicao(d) + 6;
   const tIpca = reais.slice().sort((x, y) =>
     Math.abs(Number(String(x.vencimento).slice(-4)) - alvoAno)
-    - Math.abs(Number(String(y.vencimento).slice(-4)) - alvoAno))[0] || null;
+    - Math.abs(Number(String(y.vencimento).slice(-4)) - alvoAno)
+    || (/Juros Semestrais/.test(x.titulo || "") ? 1 : 0)
+       - (/Juros Semestrais/.test(y.titulo || "") ? 1 : 0)
+    || parseNum(y.taxa) - parseNum(x.taxa))[0] || null;
   const taxaReal = tIpca ? parseNum(tIpca.taxa) : sim.ipca_mais_5a ?? null;
   if (taxaReal != null) itens.push({
     id: "ipca", nome: "IPCA+", tipo: "inflacao", objetivo: "realocacao",
     objetivoRot: "realocação", leitura: leituraDe(mIpca), pontos: pontos(mIpca),
     cenario: sim.ipca_mais_5a != null && focusIpca != null
       ? ((1 + sim.ipca_mais_5a / 100) * (1 + focusIpca / 100) - 1) * 100 : null,
-    taxa: `IPCA + ${pct(taxaReal)} ao ano${tIpca ? ` · vencimento ${esc(String(tIpca.vencimento).slice(-4))}${/Juros Semestrais/.test(tIpca.titulo || "") ? " com juros semestrais" : " sem cupom"} (Tesouro${dataTesouro})${(() => { const sem = reais.filter((t) => !/Juros Semestrais/.test(t.titulo || "")).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return sem && sem !== tIpca ? ` · sem cupom ${esc(String(sem.vencimento).slice(-4))}: IPCA + ${pct(parseNum(sem.taxa))}` : ""; })()}` : " · curva 5 anos"}`,
+    taxa: `IPCA + ${pct(taxaReal)} ao ano${tIpca ? ` · vencimento ${esc(String(tIpca.vencimento).slice(-4))}${/Juros Semestrais/.test(tIpca.titulo || "") ? " com juros semestrais" : " sem cupom"} (Tesouro${dataTesouro})${(() => { const sem = reais.filter((t) => !/Juros Semestrais/.test(t.titulo || "")).sort((x, y) => parseNum(y.taxa) - parseNum(x.taxa))[0]; return sem && sem !== tIpca ? ` · outro sem cupom ${esc(String(sem.vencimento).slice(-4))}: IPCA + ${pct(parseNum(sem.taxa))}` : ""; })()}` : " · curva 5 anos"}`,
     argumento: `Protege da inflação e paga ganho real de ${pct(taxaReal)}: taxa que só existe porque o juro está alto; se o ciclo virar e a taxa real fechar, quem travou ganha na marcação.`,
     serve: "Realocação · previdência · meta longa", evidencia: mIpca?.evidencia || "",
     objetivos: [["realocacao","realocação"],["previdencia","previdência"]],
@@ -2831,9 +2866,14 @@ function prateleira(d) {
   });
 
   const mPre = matrizDe(/^Prefix/);
-  const pres = tesouros.filter((t) => /Prefixado/.test(t.titulo || "")
-    && !/Juros Semestrais/.test(t.titulo || "") && parseNum(t.taxa) != null)
-    .sort((x, y) => parseNum(x.taxa) - parseNum(y.taxa));
+  const presTodos = tesouros.filter((t) => /Prefixado/.test(t.titulo || "")
+    && !/Juros Semestrais/.test(t.titulo || "") && parseNum(t.taxa) != null
+    && Number(String(t.vencimento).slice(-4)) >= anoEdicao(d) + 2);
+  const pres = [anoEdicao(d) + 3, anoEdicao(d) + 6].map((alvo) =>
+    presTodos.slice().sort((x, y) =>
+      Math.abs(Number(String(x.vencimento).slice(-4)) - alvo)
+      - Math.abs(Number(String(y.vencimento).slice(-4)) - alvo))[0])
+    .filter((t, i, arr) => t && arr.indexOf(t) === i);
   const breakeven = sim.prefixado_5a != null && sim.ipca_mais_5a != null
     ? ((1 + sim.prefixado_5a / 100) / (1 + sim.ipca_mais_5a / 100) - 1) * 100 : null;
   if (pres.length || sim.prefixado_5a != null) itens.push({
@@ -2855,9 +2895,9 @@ function prateleira(d) {
   const inadT = indDe(d, "Inadimplência total");
   const inad = parseNum(inadT?.valor);
   itens.push({
-    id: "credito", nome: "Crédito privado", tipo: "", objetivo: "captacao",
+    id: "credito", nome: "Crédito privado", tipo: "credito", objetivo: "captacao",
     objetivoRot: "captação", leitura: leituraDe(mCred), pontos: pontos(mCred),
-    cenario: null, taxa: "CDI/IPCA + prêmio do emissor · sem taxa de prateleira na base: digite a oferta no montador pra comparar líquido",
+    cenario: null, taxa: "CDI/IPCA + prêmio do emissor · sem taxa de prateleira na base: digite a oferta no montador para ver o líquido dela",
     argumento: `Prêmio precisa compensar o emissor${inad != null ? ` — inadimplência em ${pct(inad, 1)}${posFaixaDe(inadT) ? `, ${esc(posFaixaDe(inadT))}` : ""}` : ""}. Sem FGC em CRI/CRA/debênture.`,
     serve: "Captação qualificada, com emissor e garantia lidos", evidencia: mCred?.evidencia || "",
     objetivos: [["captacao","captação"]],
@@ -2869,7 +2909,7 @@ function prateleira(d) {
   const eq90 = (a.cdi_equivalencia || []).find((e) =>
     /^CDB p\/ empatar LCI\/LCA 90%.*até 180 dias/.test(e.produto || ""));
   if (eq90) itens.push({
-    id: "isento", nome: "Isento (LCI/LCA)", tipo: "pos", objetivo: "saldo_parado",
+    id: "isento", nome: "Isento (LCI/LCA)", tipo: "isento", objetivo: "saldo_parado",
     objetivoRot: "saldo parado", leitura: "comparar líquido", pontos: 1,
     cenario: null, taxa: "Exemplo de comparação: LCI/LCA a 90% do CDI (não é oferta da prateleira)",
     argumento: "Isenta de imposto de renda pra pessoa física: taxa menor na vitrine pode render mais no líquido que CDB maior — a vantagem é maior no prazo curto, quando o imposto do CDB é mais alto.",
@@ -2967,7 +3007,7 @@ function telaAlocacao(d) {
     <p class="sub">Ordem de conversa dos tipos de <b>renda fixa</b> como <b>leitura de cenário</b> desta edição — não é ranking de recomendação. <b>Não é recomendação</b> — quem recomenda é você, assessor, que conhece o cliente, o prazo e o risco dele.${(() => { const fora = (a.matriz || []).filter((m) => /Bolsa|Dólar|imobili/i.test(m.classe || "")); return fora.length ? ` Fora da ordem: ${fora.map((m) => `${esc(m.classe.toLowerCase())} ${esc(m.leitura)}`).join(" · ")}.` : ""; })()}</p>
     <h2 class="secao-tit">Ordem de conversa · leitura de cenário${d.gerado_em ? ` · edição de ${esc(String(d.gerado_em).slice(8, 10))}/${esc(String(d.gerado_em).slice(5, 7))}` : ""}</h2>
     <div class="card prat">${rankingHTML}
-      <p class="nota">A ordem sai da leitura por classe desta edição (favorece, neutro, pede cautela) e da comparação líquida abaixo; mudou o cenário, muda a ordem. Produto específico continua sendo o que você digita no montador — a ordem não inventa taxa de CRI/CRA/CDB de terceiro.</p>
+      <p class="nota">A ordem sai da leitura por classe desta edição (favorece, neutro, pede cautela); no empate, desempata o cenário bruto de 12 meses abaixo — a leitura manda sobre o líquido, e crédito sem taxa de prateleira fica por último entre os que pedem cautela. Mudou o cenário, muda a ordem. Produto específico continua sendo o que você digita no montador — a ordem não inventa taxa de CRI/CRA/CDB de terceiro.</p>
       ${isentoItem ? `<div class="prat-row prat-isento">
         <div class="prat-tipo"><span class="ordem-rank">fora da ordem · comparação líquida</span>
           <b>${esc(isentoItem.nome)}</b>
@@ -2980,7 +3020,7 @@ function telaAlocacao(d) {
       <p class="nota">Isento não entra na ordem de cenário: é comparação de imposto (líquido contra líquido), ordem de conversa — não ranking.</p>` : ""}</div>
     ${cenarioHTML ? `<h2 class="secao-tit">${taxaRotulo.charAt(0).toUpperCase() + taxaRotulo.slice(1)} · cenário de 12 meses a partir da edição, hipótese declarada</h2>
     <div class="card"><div class="resp-nums cenario-nums">${cenarioHTML}</div>
-      <p class="nota">Horizonte da conta: 12 meses a partir da edição${edicaoTxt ? ` de ${edicaoTxt}` : ""}, com a taxa da edição mantida no período, só com IR regressivo, sem marcação a mercado, custódia e taxas. Pré/IPCA+ de 5 anos vendidos antes do prazo saem a preço de mercado — esse líquido de 12 meses é hipótese de carrego, não preço de saída. Breakeven é média de 5 anos, fora do horizonte de 12 meses.</p></div>` : ""}
+      <p class="nota">Horizonte da conta: 12 meses a partir da edição${edicaoTxt ? ` de ${edicaoTxt}` : ""}, com a taxa da edição mantida no período, só com IR regressivo, sem marcação a mercado, custódia e taxas. Pré/IPCA+ de 5 anos vendidos antes do prazo saem a preço de mercado — esse líquido de 12 meses é hipótese de carrego, não preço de saída. A inflação média que empata pré e IPCA+ é média de 5 anos, fora do horizonte de 12 meses.</p></div>` : ""}
     <section class="grid2">
       ${nao ? `<article class="card nao-card"><h2>Onde a leitura pede cautela</h2><ul>${nao}</ul></article>` : ""}
       ${retornosHTML ? `<article class="card"><h2>Retorno de 12 meses · pra responder “rendeu quanto?”</h2>
@@ -3095,9 +3135,9 @@ function render() {
     a.classList.toggle("ativa", a.dataset.rota === r));
   document.title = `Observatório Macro — ${{hoje: "Hoje", brasil: "Respostas pro cliente", alocacao: "Leitura de cenário", dados: "Dados & Fontes"}[r]}`;
   if (r === "hoje") aplicarPrefillMontador();
-  $("#app").innerHTML = r === "brasil" ? telaBrasil(DADOS)
+  $("#app").innerHTML = bannerFrescorHTML(DADOS) + (r === "brasil" ? telaBrasil(DADOS)
     : r === "alocacao" ? telaAlocacao(DADOS)
-    : r === "dados" ? telaDados(DADOS) : telaHoje(DADOS);
+    : r === "dados" ? telaDados(DADOS) : telaHoje(DADOS));
   if (r === "hoje") ligarMontador(DADOS);
   if (r === "brasil") { ligarCopiarFrases(); ligarBotoesMontador(); }
   if (r === "alocacao") { ligarSimulador(DADOS); ligarBotoesMontador(); }
@@ -3111,7 +3151,7 @@ async function iniciar() {
   const params = new URLSearchParams(location.search);
   const arquivo = params.get("dados") || "dados.json";
   try {
-    const resp = await fetch(arquivo, {headers: {"Accept": "application/json"}});
+    const resp = await fetch(arquivo, {cache: "no-store", headers: {"Accept": "application/json"}});
     if (!resp.ok) throw new Error(resp.status);
     DADOS = await resp.json();
   } catch {

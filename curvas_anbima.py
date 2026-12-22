@@ -297,8 +297,9 @@ def atualizar_todas_as_curvas(data: Optional[datetime] = None) -> None:
 
     df_curva = _baixar_curva_zero_ultima()
     if df_curva.empty:
-        _log("Nenhuma nova curva ANBIMA foi adicionada (DataFrame vazio).")
-        return
+        raise RuntimeError(
+            "Curvas ANBIMA: download vazio; histórico anterior preservado, "
+            "coleta NÃO é sucesso.")
 
     # Adiciona coluna de data_ref (dia do download)
     df_curva = df_curva.copy()

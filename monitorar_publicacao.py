@@ -23,6 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_STATUS_PATH = BASE_DIR / "data" / "status_painel.json"
 DEFAULT_OUTPUT_PATH = BASE_DIR / "artifacts" / "status_publicacao.json"
 DEFAULT_APP_URL = "https://observatorio-macro.streamlit.app/"
+DEFAULT_FRONT_URL = "https://wallacedtn.github.io/observatorio-macro/"
 LOCAL_TZ = ZoneInfo("America/Sao_Paulo")
 
 
@@ -228,11 +229,65 @@ def check_http_endpoint(
     )
 
 
+def check_front_publicado(
+    front_url: str = DEFAULT_FRONT_URL,
+    *,
+    now: datetime | None = None,
+    opener: Callable[..., object] | None = None,
+) -> CheckResult:
+    """Vigia o artefato público real: dados.json do Pages.
+
+    O monitor antigo só olhava status local + Streamlit e deu sucesso
+    com o front servindo leitura da madrugada (22/12). Aqui: busca
+    dados.json com cache-bust, confere gerado_em e notícia de hoje
+    em manhã de dia útil.
+    """
+    open_url = opener or _default_http_opener()
+    reference = (now or datetime.now(LOCAL_TZ)).astimezone(LOCAL_TZ)
+    url = front_url.rstrip("/") + "/dados.json?monitor=" + reference.strftime("%Y%m%d%H%M%S")
+    try:
+        request = Request(url, headers={"User-Agent": "Observatorio-Macro-Monitor/1.0",
+                                        "Accept": "application/json",
+                                        "Cache-Control": "no-cache"})
+        with open_url(request, timeout=20) as response:
+            status = int(getattr(response, "status", response.getcode()))
+            body = response.read(2_000_000).decode("utf-8", errors="replace")
+        if status != 200:
+            raise RuntimeError(f"HTTP {status}")
+        payload = json.loads(body)
+        generated = _parse_datetime(payload["gerado_em"])
+    except Exception as exc:
+        return _result("Front público (dados.json)", "erro",
+                       f"dados.json público indisponível ou inválido: {exc}", url=url)
+    age_hours = (reference - generated).total_seconds() / 3600.0
+    if age_hours < -0.25:
+        return _result("Front público (dados.json)", "erro",
+                       "leitura pública com hora no futuro",
+                       gerado_em=generated.isoformat(timespec="seconds"))
+    if reference.weekday() < 5 and 7 <= reference.hour < 19 and age_hours > 3.0:
+        return _result("Front público (dados.json)", "erro",
+                       f"front público atrasado: leitura das {generated:%H:%M} "
+                       f"de {generated:%d/%m}, há {age_hours:.1f}h",
+                       gerado_em=generated.isoformat(timespec="seconds"),
+                       idade_horas=round(age_hours, 1))
+    if reference.weekday() < 5 and reference.hour >= 9:
+        datas = [str(n.get("data") or "") for n in payload.get("noticias") or []]
+        if reference.strftime("%d/%m/%Y") not in datas:
+            return _result("Front público (dados.json)", "erro",
+                           "front público sem notícia de hoje em manhã de dia útil",
+                           gerado_em=generated.isoformat(timespec="seconds"))
+    return _result("Front público (dados.json)", "ok",
+                   "leitura pública dentro da janela",
+                   gerado_em=generated.isoformat(timespec="seconds"),
+                   idade_horas=round(max(age_hours, 0.0), 1))
+
+
 def audit_publication(
     *,
     status_path: Path = DATA_STATUS_PATH,
     app_url: str = DEFAULT_APP_URL,
     health_url: str | None = None,
+    front_url: str | None = None,
     upstream_conclusion: str | None = None,
     now: datetime | None = None,
     opener: Callable[..., object] | None = None,
@@ -251,6 +306,8 @@ def audit_publication(
         )
 
     checks.append(check_data_status(status_path, now=now))
+    if front_url:
+        checks.append(check_front_publicado(front_url, now=now, opener=opener))
     health = health_url or app_url.rstrip("/") + "/_stcore/health"
     checks.append(
         check_http_endpoint(
@@ -294,6 +351,8 @@ def main() -> int:
     parser.add_argument("--status-path", type=Path, default=DATA_STATUS_PATH)
     parser.add_argument("--app-url", default=DEFAULT_APP_URL)
     parser.add_argument("--health-url")
+    parser.add_argument("--front-url", default=DEFAULT_FRONT_URL)
+    parser.add_argument("--sem-front", action="store_true")
     parser.add_argument("--upstream-conclusion", default="")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
     parser.add_argument("--strict", action="store_true", help="retorna erro quando a publicação não estiver totalmente ok (atenção inclusive)")
@@ -303,6 +362,7 @@ def main() -> int:
         status_path=args.status_path,
         app_url=args.app_url,
         health_url=args.health_url,
+        front_url=None if args.sem_front else args.front_url,
         upstream_conclusion=args.upstream_conclusion,
     )
     output = write_report(payload, args.output)

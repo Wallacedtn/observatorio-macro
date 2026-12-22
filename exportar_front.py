@@ -3853,7 +3853,9 @@ class Exportador:
             if datas_noticias else ""
         return {
             "gerado_em": self.agora.isoformat(timespec="seconds"),
+            "exportado_em": self.agora.isoformat(timespec="seconds"),
             "frescor": {
+                "auditoria_em": auditoria.get("gerada_em", ""),
                 "leitura_hora": self.agora.strftime("%H:%M"),
                 "noticias_mais_recente": mais_recente,
                 "tem_noticia_hoje": mais_recente
@@ -3868,8 +3870,8 @@ class Exportador:
             "indicadores": self.indicadores(agenda),
             "curva": self.curva(),
             "focus": self.focus(),
-            "conversa": self.conversa(data, agenda_rotulo, overnight_leitura,
-                                      noticias, mudou),
+            # conversa morta fora do JSON público (22/12): front não
+            # renderiza e o texto antigo violava o padrão sóbrio.
             "brasil": self.brasil(data),
             "alocacao": self.alocacao(data, allocation),
             "noticias": noticias,
@@ -3917,15 +3919,22 @@ def main(argv=None) -> int:
     dados = exportar(args.raiz, agora)
     saida = args.saida or (args.raiz / "front" / "dados.json")
     texto = json.dumps(dados, ensure_ascii=False, indent=1) + "\n"
-    salvar_texto_atomico(saida, texto, encoding="utf-8")
     aud = dados["auditoria"]
+    aprovado = bool(aud.get("vigente")) and not aud.get("erros") and bool(aud.get("ok"))
+    if aprovado:
+        salvar_texto_atomico(saida, texto, encoding="utf-8")
+    else:
+        # Edição reprovada não grava no destino publicado: diagnóstico
+        # ao lado, destino anterior preservado.
+        salvar_texto_atomico(saida.with_name(saida.name + ".reprovado.json"),
+                             texto, encoding="utf-8")
     print(f"{saida}: {len(texto.encode('utf-8'))} bytes · "
           f"auditoria {aud['ok']}/{aud['total']} ok, "
           f"{aud['atencao']} atenção, {aud['erros']} erros · "
           f"{len(dados['ausencias'])} ausência(s) declarada(s)")
     # Sucesso falso não: auditoria vencida, erro bloqueante ou zero
     # base aprovada = exit 1 (JSON sai declarado, automação falha).
-    if not aud.get("vigente") or aud.get("erros") or not aud.get("ok"):
+    if not aprovado:
         print("Exportação NÃO aprovada: auditoria vencida, erro "
               "bloqueante ou nenhuma base em dia.")
         return 1

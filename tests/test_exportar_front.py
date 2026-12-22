@@ -26,7 +26,6 @@ SCHEMA = {
     "indicadores": list,
     "curva": dict,
     "focus": dict,
-    "conversa": dict,
     "brasil": dict,
     "alocacao": dict,
     "noticias": list,
@@ -92,10 +91,7 @@ def test_schema_obrigatorio(dados):
     assert dados["focus"]["leitura"]
     for linha in dados["focus"]["linhas"]:
         assert {"indicador", "ano", "mediana", "revisao_9sem"} <= set(linha)
-    assert {"conservador", "moderado", "arrojado", "reuniao",
-            "pergunta"} <= set(dados["conversa"])
-    assert all(dados["conversa"][chave] for chave in
-               ("conservador", "moderado", "arrojado", "reuniao", "pergunta"))
+    assert "conversa" not in dados  # morta fora do JSON público
     for secao in dados["brasil"]["secoes"]:
         assert {"titulo", "linhas"} <= set(secao)
         for linha in secao["linhas"]:
@@ -193,10 +189,12 @@ def test_cli_escreve_json_valido(tmp_path):
     codigo = exportar_front.main([
         "--raiz", str(ROOT), "--saida", str(saida),
         "--agora", _agora_da_auditoria().isoformat()])
-    # Auditoria com erro bloqueante: JSON sai declarado, exit é 1
-    # (sucesso falso não entra na automação).
+    # Auditoria com erro bloqueante: exit 1 e destino publicado NÃO
+    # é gravado; diagnóstico vai para .reprovado.json.
     assert codigo == 1
-    dados = json.loads(saida.read_text(encoding="utf-8"))
+    assert not saida.exists()
+    dados = json.loads((saida.with_name("dados.json.reprovado.json"))
+                       .read_text(encoding="utf-8"))
     assert set(SCHEMA) <= set(dados)
     assert not saida.with_suffix(".json.tmp").exists()
 
@@ -214,7 +212,6 @@ def test_textos_publicos_sem_jargao(dados):
               dados["focus"]["leitura"], dados["curva"]["explicacao"]]
     textos += [c["leitura"]
                for c in dados["veredito"]["significado_classes"]]
-    textos += list(dados["conversa"].values())
     textos += [i["leitura"] + i["explicacao"] + i["contexto"]
                for i in dados["indicadores"]]
     for texto in textos:
@@ -222,23 +219,8 @@ def test_textos_publicos_sem_jargao(dados):
             assert jargao.lower() not in texto.lower(), (jargao, texto[:120])
 
 
-def test_conversa_estrategica_sem_presumir_carteira(dados):
-    """Correção do Wallace: nada de "ponto pra sua carteira"; ângulo é
-    boletar (CDB terceiros/debênture/CRI-CRA), sem papel específico."""
-    conversa = dados["conversa"]
-    for perfil in ("conservador", "moderado", "arrojado"):
-        texto = conversa[perfil]
-        assert "carteira" not in texto.lower()
-        assert "Por posição" not in texto and "Por que importa:" not in texto
-        assert "PAF" not in texto
-        assert texto.splitlines()[-1].startswith("Fontes:")
-        assert "sem recomendação" in texto.splitlines()[-1]
-        assert len(texto.split()) < 130  # curta, como assessor manda
-    assert "CDB" in conversa["conservador"]
-    assert "debênture incentivada" in conversa["moderado"]
-    assert "CRI" in conversa["arrojado"] and "sem cobertura do FGC" in conversa["arrojado"]
-    assert len({conversa[p] for p in
-                ("conservador", "moderado", "arrojado")}) == 3
+def test_conversa_morta_fora_do_json_publico(dados):
+    assert "conversa" not in dados
 
 
 def test_conversa_sem_noticia_usa_semana_e_declara():
@@ -903,7 +885,7 @@ def test_proximos_dias_igual_prototipo_opcao1():
     # Consequência curta igual ao protótipo, cadeia completa.
     assert "boletim anterior:" not in app and "base de comparação:" not in app
     assert "subirem segura o corte; caírem, a curva fecha" in app
-    assert "Acima do esperado, segura o corte da Selic; a curva abre" in app
+    assert "Prévia forte segura o corte da Selic e a curva abre" in app
     assert "Consumo forte segura o juro dos EUA alto; canal aqui:" in app
     assert "China forte sustenta <b>minério e exportação</b>" in app
     # Rodapé do protótipo; clique no conceito preservado.

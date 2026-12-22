@@ -379,7 +379,7 @@ def test_sem_compliance_na_face_brasil_alocacao(tmp_path):
     # Card inflação: número com referência humana, sem promessa.
     assert "inflação média de 6,11% ao ano nos preços" in out["brasil"]
     assert "média que empata pré e IPCA+" in out["brasil"]
-    assert "Focus de 5,38% pra 2027" in out["brasil"]
+    assert "Focus de 5,38% é só para 2027" in out["brasil"]
     # Título de qualidade é linha do montador, não das abas.
     assert "título de qualidade" not in out["brasil"]
     assert "título de qualidade" not in out["alocacao"]

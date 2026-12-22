@@ -1791,6 +1791,17 @@ def atualizar_noticias_multifonte_csv(
     except Exception:
         pass
 
+    # Sucesso falso não: nenhuma fonte respondeu nesta rodada, o
+    # cache preserva a base mas a coleta falha (22/12).
+    if df.empty:
+        raise RuntimeError(
+            "Notícias: nenhuma fonte retornou itens nesta rodada; "
+            "cache anterior preservado, coleta NÃO é sucesso.")
+    if not (df.get("fonte", pd.Series(dtype=str)).astype(str)
+            .str.contains("Agência Brasil")).any():
+        print("[NOTICIAS] AVISO: Agência Brasil sem itens nesta rodada "
+              "(fonte principal ausente).")
+
     # Uma fonte indisponível não deve desaparecer do acervo no mesmo dia.
     # Mantemos itens recentes do último CSV e substituímos pelo link quando a
     # fonte volta a responder. O limite temporal evita acumular conteúdo velho.
