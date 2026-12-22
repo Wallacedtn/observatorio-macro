@@ -300,17 +300,16 @@ table td{overflow-wrap:break-word}
 .frase-rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#8fd6a8;margin-bottom:6px}
 .frase-txt{font-size:14px;line-height:1.55;font-style:italic;color:#e6f2ea}
 .resp-gatilho{font-size:12.5px;color:#93a1b8;margin-top:10px;line-height:1.5}
+.prat-arg .resp-gatilho{margin-top:6px}
 .resp-det{margin-top:10px}
 .resp-det>summary{cursor:pointer;color:#93a1b8;font-size:13px}
 .resp-det .card{margin-top:10px}
 .secao-tit{margin:24px 0 12px}
-.ordem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
 .ordem-rank{font-size:12px;color:#f5b942;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.ordem-nome{font-size:28px;font-weight:800;margin:6px 0 2px}
 .prat{padding:6px 16px 14px}
-.prat-row{display:grid;grid-template-columns:170px 1.1fr 1.6fr auto;gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid #1e2a42}
+.prat-row{display:grid;grid-template-columns:185px 1.05fr 1.65fr auto;gap:14px;align-items:start;padding:11px 0;border-bottom:1px solid #1e2a42}
 .prat-row:last-of-type{border-bottom:0}
-.prat-tipo{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.prat-tipo{display:flex;flex-direction:column;gap:6px;align-items:flex-start;font-size:19px}
 .prat-taxa{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35;overflow-wrap:break-word}
 .prat-arg{font-size:13.5px;line-height:1.5;color:#c3cede}
 .prat-btn .btn{margin-top:0;white-space:nowrap}
@@ -321,7 +320,6 @@ table td{overflow-wrap:break-word}
 .ret-grid{display:flex;gap:20px;flex-wrap:wrap}
 .ret-item .resp-v{font-size:20px}
 .detalhe-geral{margin-top:22px}
-@media(max-width:900px){.ordem-grid{grid-template-columns:1fr}}
 @media(max-width:760px){
   .resp-grid{grid-template-columns:1fr}
   .resp-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -329,6 +327,22 @@ table td{overflow-wrap:break-word}
   .ret-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .prat-row{grid-template-columns:1fr;gap:6px}
   .prat-tipo{flex-direction:row;align-items:center;flex-wrap:wrap}
-  .ordem-nome{font-size:24px}
   .resp-v{font-size:21px}
 }
+
+/* v3 respostas/vender: verde e so direcao (subiu). Acao e ambar da
+   marca; frase pronta e superficie neutra, nao verde de "bom". */
+.btn-montador,.btn-copiar-frase{background:#f5b942;color:#241a02}
+.btn-sec{background:transparent;color:#f5b942;border:1px solid #6b5518}
+.frase-pronta{background:#101a2c;border:1px solid #24334f;border-left:3px solid #f5b942}
+.frase-rot{color:#f5b942}
+.frase-txt{color:#e8edf5}
+.resp-acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.resp-acoes .btn{margin-top:10px}
+.prat-arg{color:#d3dcee}
+.resp-r{color:#a7b4c9}
+.var-pill.favorece{background:#12283f;color:#9cc8f5;border-color:#2b4d73}
+.prat-head{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#71809a;padding:8px 0 6px}
+.prat-btn{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.btn-chip{margin-top:0;padding:6px 12px;font-size:12.5px}
+@media(max-width:760px){.prat-head{display:none}.prat-btn{flex-direction:row;flex-wrap:wrap}}

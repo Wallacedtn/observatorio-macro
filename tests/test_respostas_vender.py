@@ -242,11 +242,23 @@ def test_ordem_e_leitura_de_cenario_nao_recomendacao(tmp_path):
     assert "leitura de cenário" in texto
     assert "recomendamos" not in texto
     assert "compre" not in texto
-    assert out["alocacao"].count("ordem-card") == 3
-    assert out["alocacao"].count("O que mudaria") >= 3  # gatilho em cada um
+    # ranking único: 5 tipos, cada um uma vez só (sem card + prateleira)
+    assert out["alocacao"].count("prat-row") == 6  # header + 5 tipos
+    assert "Prateleira por tipo" not in out["alocacao"]
+    ranking = out["alocacao"].split("Taxas travadas hoje")[0]
+    for nome in ("Pós-fixado", "IPCA+", "Prefixado", "Crédito privado",
+                 "Isento (LCI/LCA)"):
+        assert ranking.count(f"<b>{nome}</b>") == 1, nome
+    assert ranking.count("O que mudaria") == 5  # gatilho em cada linha
+    assert ranking.count("btn-montador") >= 5  # principal + chips de objetivo
     assert "O que não empurrar hoje" in out["alocacao"]
     assert "hipótese declarada" in texto
-    assert "116,1% do CDI" in out["alocacao"]  # equivalência líquida real
+    # equivalência só na tabela, sem repetir o número na linha do isento
+    assert out["alocacao"].count("116,1% do CDI") == 1
+    # prazo rotulado: 7,42% vencimento 2032 no ranking x 7,41% 5 anos
+    assert "vencimento 2032" in ranking
+    assert "IPCA+ de 5 anos na curva" in out["alocacao"]
+    assert "prazo diferente do Tesouro vencimento 2032" in out["alocacao"]
     # detalhe atrás de clique: matriz/tesouro fora da face
     assert "<details" in out["alocacao"]
     assert "Matriz completa por classe" in out["alocacao"]
@@ -260,8 +272,21 @@ def test_ordem_muda_com_a_matriz(tmp_path):
         if m["classe"] == "Prefixados":
             m["leitura"] = "favorece"
     out = render(tmp_path, dados)
-    ordem_html = out["alocacao"].split("Prateleira por tipo")[0]
+    ordem_html = out["alocacao"].split("Taxas travadas hoje")[0]
     assert ordem_html.index("Prefixado") < ordem_html.index("Pós-fixado")
+
+
+def test_frase_sem_final_generico(tmp_path):
+    """Final de frase é mecanismo fato→bolso com número, não frase dourada."""
+    out = render(tmp_path, edicao())
+    todas = " ".join(out["frases"])
+    for generico in ("É esse conjunto que paga", "segue pagando o que paga",
+                     "precifica a taxa que você vê", "pagar o que paga"):
+        assert generico not in todas
+    assert "segura a inflação de serviços" in out["frases"][3]
+    assert "13,65%" in out["frases"][3]  # CDI na frase da economia
+    assert "exige taxa longa alta" in out["frases"][5]
+    assert "US$ 359,8 bi" in out["frases"][5] and "5,01%" in out["frases"][5]
 
 
 def test_botao_montador_preenche_objetivo_e_tipo(tmp_path):
@@ -286,3 +311,31 @@ def test_rotulos_novos_rotas_antigas():
     html = INDEX.read_text(encoding="utf-8")
     assert 'href="#brasil" data-rota="brasil">Respostas pro cliente<' in html
     assert 'href="#alocacao" data-rota="alocacao">O que vender hoje<' in html
+
+
+def test_v3_faixa_com_escala_e_sem_regua_inventada(tmp_path):
+    dados = edicao()
+    for t in dados["indicadores"]:
+        if t["nome"] == "Dívida bruta":
+            t["contexto"] = ("Percentil 99 desde nov/2021 (janela de 5 anos): "
+                             "faixa de 71,4% do PIB a 83,3% do PIB.")
+        if t["nome"] == "Diferencial BR–EUA 10a":
+            t["contexto"] = ("Percentil 1 desde nov/2025 (janela de 13 meses "
+                             "(base curta)): faixa de 918 bp a 1.033 bp.")
+    out = render(tmp_path, dados)
+    # faixa com escala e janela, bp virando p.p. na face
+    assert "faixa 71,4–83,3% do PIB" in out["brasil"]
+    assert "janela de 5 anos" in out["brasil"]
+    assert "9,18–10,33 p.p." in out["brasil"]
+    assert "em 18/12/2026" in out["brasil"]  # diferencial datado
+    # causalidade do dolar: cobre 1,5 vez, nao "falta pouco"
+    assert "cobre 1,5 vez o déficit" in out["frases"][5]
+    assert "falta pouco" not in out["frases"][5]
+    # gatilho da matriz com limiar inventado nao vai pra face
+    for regua in ("dois dígitos", "<4,0%", "patamares de atenção"):
+        assert regua not in out["alocacao"]
+    # titulo com cupom rotulado e cenario liquido comparavel
+    assert "com juros semestrais" in out["alocacao"]
+    assert "líquido de IR em 12 meses" in out["alocacao"]
+    # Brasil tambem leva ao montador pre-preenchido
+    assert out["brasil"].count("btn-montador") == 6
