@@ -578,15 +578,18 @@ function escadaHTML(escada, grande) {
     <polyline fill="none" stroke="${cor}" stroke-width="2" points="${pts}"/>${pontos}
     <circle cx="${lx}" cy="${ly}" r="3" fill="${cor}"/></svg>`;
 }
-function escadaRotulo(escada) {
+function escadaRotulo(escada, curto) {
   const dg = (escada && escada.degraus) || [];
   if (dg.length < 3) return "";
   const dif = dg[dg.length - 1][1] - dg[0][1];
   const meses = escada.meses || 24;
   /* Selic: janela é o ciclo inteiro desde a mínima, rotulada
-     pelo exportador — "últimos 24 meses" cortava a mínima. */
+     pelo exportador — "últimos 24 meses" cortava a mínima. No
+     big4 a faixa histórica já mostra a mínima (10,50%): repetir
+     valor e data no rótulo era o fato duas vezes, fica "ciclo". */
   const janela = escada.rotulo
-    ? `escada de decisões · ${escada.rotulo}`
+    ? (curto ? "escada de decisões do ciclo de alta"
+             : `escada de decisões · ${escada.rotulo}`)
     : `escada de decisões, últimos ${meses} ${meses === 1 ? "mês" : "meses"}`;
   if (!dif) return `${janela} · sem variação líquida`;
   const seta = dif > 0 ? "▲" : "▼";
@@ -1155,22 +1158,34 @@ function janelaHTML(t) {
     : "";
 }
 /* Big4 alinhado aos cards didáticos (23/12): mesma gramática
-   cb-* (rótulo, número+unidade, ref., chips, leitura âmbar curta,
+   cb-* (rótulo, número+unidade, ref., chips, leitura curta neutra,
    faixa, gráfico com janela declarada). Divisão de função: big4 =
-   número do dia; "O que mexe com o Brasil" = ensino. Por isso
-   dólar/Ibovespa não repetem aqui faixa nem tendência (já estão no
-   card didático logo abaixo) e Selic/IPCA, sem card didático
-   próprio, carregam a faixa. Leitura âmbar só com comparação que a
-   faixa/marcador não diz (mesmo corte da frente 3 nos didáticos):
-   Selic sem leitura ("parte alta da faixa" repetia o marcador),
-   IPCA mantém o teto da meta, Ibovespa a distância da máxima —
-   sem rótulo de nível. Chip de dia/semana
-   vai neutro com seta+sinal: a cor de direção do bloco é a do
+   número do dia; "O que mexe com o Brasil" = ensino.
+   Janela do gráfico, uma lógica só, declarada sob a grade e no
+   rótulo de cada card: caminho recente no ritmo da série — 30
+   pregões no mercado diário (Ibovespa/dólar), 12 meses na
+   inflação mensal (IPCA), escada de decisões no ciclo da Selic
+   (ela não muda em pregão: 30 pregões seria reta muda). Janela
+   longa (faixa/chips até o ciclo) é do card didático; gráfico do
+   ciclo aqui repetiria o chip "ciclo" de lá.
+   Faixa: Selic/IPCA, sem card didático próprio, carregam a faixa
+   histórica (janela própria declarada, distinta da do gráfico —
+   "histórica · 4 anos" não é o ciclo da escada). Dólar/Ibovespa
+   não repetem a faixa longa do didático: no mesmo lugar entra o
+   mín–máx do próprio gráfico, pra estrutura alinhar sem buraco
+   nem tendência repetida. Leitura só com comparação que faixa/
+   marcador não diz: Selic sem leitura ("parte alta da faixa"
+   repetia o marcador), IPCA mantém o teto da meta, Ibovespa a
+   distância da máxima. Cor (23/12): âmbar é ação/alerta clicável;
+   leitura vai neutra, direção só verde/vermelho. Chip de dia/
+   semana neutro com seta+sinal: a cor de direção do bloco é a do
    gráfico da janela declarada, com o número dela embaixo dele. */
 const chipBig = (rot, v, unidade) => v == null ? "" :
   `<span class="cb-chip">${esc(rot)} <b class="neutro-txt">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${unidade}</b></span>`;
-const chipBigTexto = (rot, texto) => !texto ? "" :
-  `<span class="cb-chip">${esc(rot)} <b>${esc(texto)}</b></span>`;
+/* Chip que não é horizonte (referência do pós-fixado): tracejado,
+   mesma convenção do cb-chip-extra dos cards didáticos. */
+const chipBigTexto = (rot, texto, extra) => !texto ? "" :
+  `<span class="cb-chip${extra ? " cb-chip-extra" : ""}">${esc(rot)} <b>${esc(texto)}</b></span>`;
 /* Faixa histórica do contexto (mín–máx + janela declarada), mesma
    barra/marcador dos cards didáticos. Posição é dentro da faixa
    exibida (posFaixa), não percentil. Sem faixa no dado, nada. */
@@ -1181,26 +1196,34 @@ const faixaBig = (tile) => {
   const min = tile.faixaMax.endsWith(" a.a.") && tile.faixaMin.endsWith(" a.a.")
     ? tile.faixaMin.slice(0, -5) : tile.faixaMin; // unidade uma vez, na ponta direita
   return `<div class="barra" aria-hidden="true"><span style="left:${Math.max(0, Math.min(100, tile.posFaixa))}%"></span></div>
-    <div class="cb-faixa"><span>${esc(min)}</span><span>faixa${janela ? `: ${esc(janela)}` : ""}</span><span>${esc(tile.faixaMax)}</span></div>`;
+    <div class="cb-faixa"><span>${esc(min)}</span><span>faixa histórica${janela ? ` · ${esc(janela)}` : ""}</span><span>${esc(tile.faixaMax)}</span></div>`;
+};
+/* Mín–máx do caminho do gráfico (dólar/Ibovespa): posição do nível
+   de hoje dentro da janela desenhada, derivada dos pontos reais
+   exportados — não é a faixa longa do card didático. */
+const faixaGraficoBig = (tile, fmtPonta) => {
+  const v = (tile?.caminho || []).filter((x) => typeof x === "number");
+  if (v.length < 2) return "";
+  const min = Math.min(...v), max = Math.max(...v);
+  if (!(max > min)) return "";
+  const pos = Math.round((v[v.length - 1] - min) / (max - min) * 100);
+  return `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>
+    <div class="cb-faixa"><span>${esc(fmtPonta(min, false))}</span><span>mín–máx do gráfico</span><span>${esc(fmtPonta(max, true))}</span></div>`;
 };
 function bigCard(c) {
-  /* Gráfico = caminho real (30 pregões / 12 meses), verde subiu/
-     vermelho caiu na janela, número da janela embaixo. Selic parada
-     na janela curta: escada de decisões do ciclo. */
   const tile = c.tile;
   const grafico = (tile && tile.escada && escadaHTML(tile.escada, true))
     || sparkHTML(c.spark, true);
   const janelaGrafico = tile && tile.escada && grafico
-    ? escadaRotulo(tile.escada) : c.janelaGrafico;
+    ? escadaRotulo(tile.escada, true) : c.janelaGrafico;
   const titulo = tile && EXPLICA[tile.nomeOriginal]
     ? explicaTile({...tile, nome: c.rot}) : esc(c.rot);
   return `<div class="card big"><div class="cb-rot">${titulo}</div>
     <div class="cb-num">${esc(c.num)}${c.unidade ? ` <small>${esc(c.unidade)}</small>` : ""}</div>
     ${c.ref ? `<div class="cb-ref">${esc(c.ref)}</div>` : ""}
     ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
-    ${c.leitura ? `<p class="cb-ctx">${esc(c.leitura)}</p>` : ""}
-    ${c.faixa || ""}
-    <div class="big-grafico">${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${janelaGrafico}</div>` : ""}</div>
+    <div class="big-contexto">${c.leitura ? `<p class="cb-ctx">${esc(c.leitura)}</p>` : ""}${c.faixa || ""}</div>
+    <div class="big-grafico">${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico · ${janelaGrafico}</div>` : ""}</div>
   </div>`;
 }
 function expectativasAgenda(d) {
@@ -2268,7 +2291,7 @@ function agendaHTML(d) {
    Wallace; substitui o mapa de 27 células que ele rejeitou: índice
    sem influência aqui é balela, célula que só diz caiu/subiu não
    ensina). Oito cards didáticos, cada frase ganhando o lugar:
-   leitura âmbar diz o fato do dia, o corpo não repete. Número vem
+   leitura curta diz o fato do dia, o corpo não repete. Número vem
    do JSON na hora de desenhar; frase que depende de nível é
    calculada (acima/abaixo da Selic, inflação embutida vs teto,
    VIX vs 20/30) ou genérica verdadeira. Dado que some degrada o
@@ -2440,7 +2463,7 @@ function cardsBrasilHTML(d) {
      faixa de 12 meses sai do card: o chip de 12m já diz o
      movimento do ano e duas faixas seriam redundância. JSON
      antigo sem faixa_longa cai na de 12m, rotulada. */
-  const faixaDe = (r, spark) => {
+  const faixaDe = (r, spark, semFallbackSpark) => {
     if (r?.faixa_longa && r.faixa_longa.max > r.faixa_longa.min)
       return {pos: r.faixa_longa.posicao, rot: r.faixa_longa.rotulo,
               min: r.faixa_longa.min, max: r.faixa_longa.max,
@@ -2448,6 +2471,9 @@ function cardsBrasilHTML(d) {
     if (r?.faixa_12m && r.faixa_12m.max > r.faixa_12m.min)
       return {pos: r.faixa_12m.posicao, rot: "12 meses",
               min: r.faixa_12m.min, max: r.faixa_12m.max};
+    /* Dólar/Ibovespa sem faixa longa no JSON: o fallback ~1 mês
+       repetia as pontas do mín–máx do gráfico no big4 (23/12). */
+    if (semFallbackSpark) return null;
     const s = (spark || []).filter((x) => typeof x === "number");
     if (s.length >= 12) {
       const min = Math.min(...s), max = Math.max(...s);
@@ -2535,7 +2561,7 @@ function cardsBrasilHTML(d) {
         (horaEdicao == null || horaEdicao < 18))
       ? `coleta de hoje · parcial, sem fechamento · ${ref}`
       : `fechamento · ${ref}`;
-  /* Leitura âmbar (revisão de relevância 23/12): só o que faixa e
+  /* Leitura neutra (revisão de relevância 23/12; cor 23/12 noite): só o que faixa e
      chips não dizem — comparação com Selic/meta/diferencial, caro
      ou barato, ruído, parcial. Posição na faixa em palavra e
      direção do mês/semana repetiam barra e chip: saíram. */
@@ -2665,7 +2691,7 @@ function cardsBrasilHTML(d) {
   const dolarInd = ind["PTAX venda"];
   const dolar = parseNum(dolarM?.valor) ?? parseNum(dolarInd?.valor);
   const hzDolar = hzMudou("Dólar PTAX venda", false, dolarInd?.spark);
-  const faixaDolar = faixaDe(dolarM, dolarInd?.spark);
+  const faixaDolar = faixaDe(dolarM, dolarInd?.spark, true);
   const cardDolar = dolar == null ? semDado("Dólar · PTAX venda",
     "Preço oficial do dólar. Caiu = real valorizou; subiu = real desvalorizou.",
     "Dólar alto encarece importado e combustível, pressiona a inflação e segura o corte da Selic.",
@@ -2699,7 +2725,7 @@ function cardsBrasilHTML(d) {
   const ibovInd = ind["Ibovespa"];
   const ibov = parseNum(ibovM?.valor) ?? parseNum(ibovInd?.valor);
   const hzIbov = hzMudou("Ibovespa", false, ibovInd?.spark);
-  const faixaIbov = faixaDe(ibovM, ibovInd?.spark);
+  const faixaIbov = faixaDe(ibovM, ibovInd?.spark, true);
   const max5 = String(ibovInd?.leitura || "").match(
     /([\d,]+)% (abaixo|acima) da máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2}\/\d{4})\)/);
   const ruido = hzIbov.dia != null && hzIbov.semana != null &&
@@ -3498,10 +3524,14 @@ function telaHoje(d) {
       rot: "Selic · taxa básica", tile: selic, spark: selic.caminho,
       num: selic.valor.replace(" a.a.", ""), unidade: "ao ano",
       ref: selic.referencia || refDe(selic),
+      /* CDI não é horizonte do card: é a referência de rendimento
+         do pós-fixado — chip tracejado (cb-chip-extra) e verbo
+         "rendeu", pra não disfarçar de chip dia/semana. */
       chips: (selic.delta ? chipBigTexto("dia", selic.delta) : "") +
         (cdi12 && /\d/.test(cdi12.valor || "")
-          ? chipBigTexto("CDI 12 meses", cdi12.valor)
-          : cdiTicker ? chipBigTexto("CDI ao ano", cdiTicker.valor) : ""),
+          ? chipBigTexto("pós-fixado · CDI 12m rendeu", cdi12.valor, true)
+          : cdiTicker ? chipBigTexto("pós-fixado · CDI ao ano",
+                                     cdiTicker.valor, true) : ""),
       faixa: faixaBig(selic),
     }),
     ipca && bigCard({
@@ -3522,6 +3552,7 @@ function telaHoje(d) {
         chipBig("semana", movIbov.semana, "%"),
       leitura: /máxima/.test(ibov.selo || "")
         ? `${ibov.selo.replace(/^-/, "▼ −")}.` : "",
+      faixa: faixaGraficoBig(ibov, (v) => fmt(v, 0)),
       janelaGrafico: janelaHTML(ibov),
     }),
     dolar && bigCard({
@@ -3531,6 +3562,8 @@ function telaHoje(d) {
       ref: fechamentoDe(dolar),
       chips: chipBig("dia", movDolar.dia, "%") +
         chipBig("semana", movDolar.semana, "%"),
+      faixa: faixaGraficoBig(dolar,
+        (v, ehMax) => ehMax ? fmt(v) : `R$ ${fmt(v)}`),
       janelaGrafico: janelaHTML(dolar),
     }),
   ].filter(Boolean).join("");
@@ -3539,6 +3572,7 @@ function telaHoje(d) {
      Grade de indicadores é biblioteca: vem depois. */
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
+    <p class="nota big4-regra">Gráfico no ritmo da série: 30 pregões no mercado diário, 12 meses na inflação mensal, escada de decisões no ciclo da Selic. A faixa longa de dólar e Ibovespa fica no card abaixo; aqui entra o mín–máx do gráfico.</p>
     ${segundaHTML(d)}
     <section class="cb-wrap">${cardsBrasilHTML(d)}</section>
     <section class="agenda-wrap">${agendaHTML(d)}</section>

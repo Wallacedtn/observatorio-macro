@@ -27,14 +27,14 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#93a1b8;ma
 .big .num{font-size:34px;font-weight:800;margin:4px 0 2px}
 .big .ctx{font-size:13px;color:#c3cede}
 .barra{position:relative;height:5px;background:linear-gradient(90deg,#24344f,#3b527a);border-radius:3px;margin:10px 0 6px}
-.barra span{position:absolute;top:-3px;width:11px;height:11px;border-radius:50%;background:#f5b942;border:2px solid #0b1220;transform:translateX(-50%)}
+.barra span{position:absolute;top:-3px;width:11px;height:11px;border-radius:50%;background:#e8edf5;border:2px solid #0b1220;transform:translateX(-50%)}
 .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px}
 .noticia{padding:10px 0;border-bottom:1px solid #1e2a42}
 .noticia:last-child{border:0;padding-bottom:0}.noticia:first-of-type{padding-top:0}
 .noticia .tit{font-size:16px;font-weight:700;line-height:1.3}
 .noticia .tit a:hover{color:#f5b942}
 .noticia .res{font-size:13.5px;color:#c3cede;margin-top:3px;line-height:1.45}
-.noticia .imp{font-size:13px;color:#f5b942;margin-top:4px}
+.noticia .imp{font-size:13px;color:#c3cede;margin-top:4px}
 .fonte{font-size:11px;color:#71809a;margin-top:3px}
 /* montador de mensagem */
 .montador{background:#0f2419;border-color:#1d4030}
@@ -71,9 +71,9 @@ details .det{font-size:13px;color:#c3cede;margin-top:6px;line-height:1.5}
 .t-valor{font-size:21px;font-weight:800;margin:2px 0}
 .t-delta{font-size:12px;color:#c3cede;min-height:15px}
 .tile .barra{margin:9px 0 6px}
-.t-selo{font-size:12px;color:#f5b942;line-height:1.3;min-height:15px}
+.t-selo{font-size:12px;color:#c3cede;line-height:1.3;min-height:15px}
 .t-prox{font-size:11px;color:#71809a;margin-top:2px}
-.curva-num{font-size:15px;margin-top:8px}.curva-num b{color:#f5b942}
+.curva-num{font-size:15px;margin-top:8px}.curva-num b{color:#e8edf5}
 .legenda{font-size:12px;color:#93a1b8;display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
 .secao{margin-top:22px}
 .selo-leitura{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid #2b3d5c;color:#c3cede;white-space:nowrap}
@@ -311,7 +311,7 @@ table td{overflow-wrap:break-word}
 .resp-v{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 .resp-r{font-size:12px;color:#93a1b8;margin-top:2px;max-width:230px;line-height:1.45}
 .resp-cons{font-size:13.5px;line-height:1.55;color:#c3cede;margin-top:6px}
-.resp-cons b{color:#f5b942}
+.resp-cons b{color:#e8edf5}
 .frase-pronta{background:#0f2419;border:1px solid #1d4030;border-radius:10px;padding:12px 14px;margin-top:12px}
 .frase-rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#8fd6a8;margin-bottom:6px}
 .frase-txt{font-size:14px;line-height:1.55;font-style:italic;color:#e6f2ea}
@@ -321,7 +321,7 @@ table td{overflow-wrap:break-word}
 .resp-det>summary{cursor:pointer;color:#93a1b8;font-size:13px}
 .resp-det .card{margin-top:10px}
 .secao-tit{margin:24px 0 12px}
-.ordem-rank{font-size:12px;color:#f5b942;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ordem-rank{font-size:12px;color:#93a1b8;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .prat{padding:6px 16px 14px}
 .prat-row{display:grid;grid-template-columns:185px 1.05fr 1.65fr auto;gap:14px;align-items:start;padding:11px 0;border-bottom:1px solid #1e2a42}
 .prat-row:last-of-type{border-bottom:0}
@@ -568,7 +568,8 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 
 /* "O que mexe com o Brasil" (23/12, protótipo aprovado): 8 cards
    didáticos na mesma escala do resto (seção 12,5 · texto 13,5 ·
-   metadado 11,5 · número tabular), âmbar só leitura/ação,
+   metadado 11,5 · número tabular), âmbar só ação/alerta
+   clicável e leitura neutra (23/12 noite),
    verde/vermelho só direção nos chips de horizonte. */
 .cb-wrap,.agenda-wrap{margin-top:12px}
 .cb-head h2{margin:0}
@@ -590,13 +591,13 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-nota-chips{margin-top:12px}
 .cb-card .barra{margin:12px 0 5px}
 .cb-faixa{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut2);font-variant-numeric:tabular-nums}
-.cb-ctx{font-size:12.5px;color:var(--ambar);margin-top:8px;line-height:1.45}
+.cb-ctx{font-size:12.5px;color:var(--txt2);margin-top:8px;line-height:1.45}
 .cb-bloco{margin-top:12px;padding-top:11px;border-top:1px solid var(--linha);font-size:13.5px;line-height:1.5;color:var(--txt2)}
 .cb-bloco b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:3px}
 .cb-bloco strong{color:var(--txt)}
 .cb-cliente{margin-top:auto;padding-top:12px}
 .cb-caixa{background:#0b1220;border:1px solid #24344f;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5;color:var(--txt2)}
-.cb-caixa b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ambar);margin-bottom:3px}
+.cb-caixa b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin-bottom:3px}
 .cb-gatilho{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.45}
 .cb-gatilho b{color:var(--txt2)}
 @media(max-width:1020px){.cb-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -637,7 +638,7 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .resp-evitar{font-size:13px;line-height:1.55;color:var(--txt2);margin-top:8px;padding-left:10px;border-left:2px solid #6b5518}
 .resp-evitar b{color:var(--ambar);font-weight:700}
 .prat-arg .resp-evitar{margin-top:7px}
-.carrego{font-size:13.5px;line-height:1.6;color:var(--txt2);background:#101a2c;border:1px solid #24334f;border-left:3px solid var(--ambar);border-radius:10px;padding:12px 14px;margin:0 0 18px;max-width:96ch}
+.carrego{font-size:13.5px;line-height:1.6;color:var(--txt2);background:#101a2c;border:1px solid #24334f;border-left:3px solid #3b527a;border-radius:10px;padding:12px 14px;margin:0 0 18px;max-width:96ch}
 .carrego b{color:var(--txt)}
 @media(max-width:760px){
   .resp-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -647,10 +648,10 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 }
 
 /* Agenda cenário + segunda-feira 23/12: mesma escala do resto
-   (texto 13/1,55, metadado 11,5), âmbar só no rótulo do cenário,
+   (texto 13/1,55, metadado 11,5), rótulo do cenário neutro,
    sem cor nova; mobile empilha sem overflow. */
 .ag-cenario{display:flex;flex-direction:column;gap:3px;margin-top:5px;font-size:13px;font-weight:400;line-height:1.5;color:#9fb0c6;max-width:62ch}
-.ag-cenario b{color:var(--ambar);font-weight:700}
+.ag-cenario b{color:var(--txt2);font-weight:700}
 .ag-cenario-base{font-size:11.5px;color:#7d8ea6}
 .ag-mais{border-top:1px solid #1b2942}
 .ag-mais summary{cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:700;color:#c3cede;list-style:none}
@@ -748,6 +749,11 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .big .cb-rot details.conceito summary{font-size:inherit;color:inherit}
 .big .cb-rot .palavra{border-bottom:0}
 .big .barra{margin:12px 0 5px}
+/* Contexto (leitura + faixa) com altura comum e faixa alinhada
+   embaixo nos quatro: sem leitura, o espaço fica acima da faixa,
+   não um buraco entre chips e gráfico. */
+.big-contexto{display:flex;flex-direction:column;justify-content:flex-end;min-height:58px}
+.big4-regra{margin-top:8px}
 .big-grafico{margin-top:auto;padding-top:10px}
 .big-grafico .spark{margin:0}
 .big .t-janela{margin-top:4px}
@@ -758,12 +764,12 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
   .big .cb-num small{font-size:12px;white-space:nowrap}
   .big .cb-chip{font-size:10.5px;padding:3px 6px}
   .big .cb-faixa{font-size:10px;gap:4px}
-  .big .cb-faixa span:nth-child(2){white-space:nowrap}
+  .big .cb-faixa span:nth-child(2){text-align:center;line-height:1.25}
 }
 
 /* Revisão de relevância 23/12 (frente 3): DI/IFIX são cards
    didáticos largos na mesma grade (2 metades, sem órfão e sem
-   tira de texto corrido); leitura âmbar só interpretação. */
+   tira de texto corrido); leitura neutra só interpretação. */
 .cb-largo{grid-column:span 2}
 @media(max-width:600px){.cb-largo{grid-column:span 1}}
 /* Respostas: 4 números em card de meia largura viram 2x2, não 3+1 órfão */
