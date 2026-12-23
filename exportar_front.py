@@ -279,6 +279,10 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
                 "juros: acima do esperado, o banco central demora a "
                 "aliviar; abaixo, abre espaço para juro menor — e isso "
                 "precifica pré-fixado, IPCA+, bolsa e câmbio.")
+    elif "credito" in texto:
+        base = ("Crédito caro ou inadimplência subindo pesa no consumo "
+                "e no risco de quem emprestou: prêmio de crédito privado "
+                "precisa compensar mais.")
     elif any(t in texto for t in ("politica monetaria", "bce", "ecb",
                                   "fomc", "fed", "banco central")):
         base = ("Decisão de juros lá fora muda o custo global do dinheiro "
@@ -401,11 +405,11 @@ def _valor_num(texto):
     """Número de um valor formatado BR ("R$ 5,6801", "918 bp", "17,4")."""
     if texto in (None, AUSENTE, ""):
         return None
-    m = _re.search(r"-?\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\d+(?:,\d+)?",
+    m = _re.search(r"-?\s*(?:R\$|US\$)?\s*\d{1,3}(?:\.\d{3})*(?:,\d+)?|-?\s*(?:R\$|US\$)?\s*\d+(?:,\d+)?",
                    str(texto))
     if not m:
         return None
-    return _num(m.group(0).replace(".", "").replace(",", "."))
+    return _num(_re.sub(r"R\$|US\$|\s", "", m.group(0)).replace(".", "").replace(",", "."))
 
 
 def _barra_de_contexto(contexto: str):
@@ -1616,11 +1620,11 @@ class Exportador:
                     continue
                 m = _re.search(
                     rf"\b{ativo}\b.{{0,40}}?\b(cai|sobe|recua|avanca|"
-                    rf"queda|alta)\b\s*(mais de\s*)?"
+                    rf"queda|alta|baixa|negativo|positivo)\b\s*(mais de\s*)?"
                     rf"(\d{{1,2}}(?:[.,]\d{{1,2}})?\s*%)?", titulo)
                 if not m:
                     continue
-                direcao = -1 if m.group(1) in ("cai", "recua", "queda") else 1
+                direcao = -1 if m.group(1) in ("cai", "recua", "queda", "baixa", "negativo") else 1
                 verbo = "cai" if direcao < 0 else "sobe"
                 numero = (f" {m.group(2) or ''}{m.group(3)}"
                           if m.group(3) else "")
@@ -1958,7 +1962,7 @@ class Exportador:
         for row in rows:
             delta_raw = row.get("raw_delta_pct")
             semana = row.get("week_text") or (
-                "semana indisponível na base aprovada")
+                "")
             out.append({
                 "rotulo": row["label"],
                 "valor": row["value"],
@@ -2385,7 +2389,7 @@ class Exportador:
             # fechamento (Ásia das 01:03 BRT em 22/12).
             "parcial": bool(r.get("parcial")),
             "semana": r.get("week_text") or
-                      "semana indisponível na base aprovada",
+                      "",
             "spark": r.get("spark") or [],
             "spark_semana": r.get("spark_semana") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
@@ -2730,7 +2734,7 @@ class Exportador:
         ptax_frame = self._serie("data/curto_prazo/ptax_venda.csv")
         ptax_semana, _ = abertura.week_text(
             list(zip(ptax_frame["data"], ptax_frame["valor"]))) \
-            if not ptax_frame.empty else ("semana indisponível na base", None)
+            if not ptax_frame.empty else ("", None)
         tiles.append(self._tile(
             g, "PTAX venda", term.SRC_PTAX,
             "Câmbio oficial de referência do BCB.",
@@ -2747,7 +2751,7 @@ class Exportador:
         ibov_frame = self._serie("data/curto_prazo/ibovespa_ipea.csv")
         ibov_semana, _ = abertura.week_text(
             list(zip(ibov_frame["data"], ibov_frame["valor"]))) \
-            if not ibov_frame.empty else ("semana indisponível na base", None)
+            if not ibov_frame.empty else ("", None)
 
         def leitura_ibov(v, d):
             texto = f"Ibovespa em {term.fmt_br(v, 0)} pontos{_semana_paren(ibov_semana)}"
@@ -2789,7 +2793,7 @@ class Exportador:
         anbima_semana, _ = abertura.week_text(
             list(zip(anbima10_frame["data"], anbima10_frame["valor"])),
             mode="bp", decimals=0, suffix=" bp") \
-            if not anbima10_frame.empty else ("semana indisponível na base", None)
+            if not anbima10_frame.empty else ("", None)
         tiles.append(self._tile(
             g, "ANBIMA 10a", term.SRC_CURVAS,
             "Juro nominal de mercado para 10 anos; embute prêmio fiscal e de prazo.",
@@ -2882,7 +2886,7 @@ class Exportador:
                 list(zip(serie["data"], serie["valor"])),
                 mode="pp" if nome == "UST 10a" else "pct",
                 suffix=" p.p." if nome == "UST 10a" else "%") \
-                if not serie.empty else ("semana indisponível na base", None)
+                if not serie.empty else ("", None)
             if row and valor_mundo is not None:
                 gap_mundo = _gap_anterior(serie)
                 anterior_mundo = (serie.iloc[-2]["data"]
