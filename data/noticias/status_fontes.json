@@ -1,27 +1,45 @@
 {
-  "generated_at": "2026-12-23T08:55:38-03:00",
-  "status": "ok",
+  "generated_at": "2026-12-23T10:52:24-03:00",
+  "status": "parcial",
+  "agencia_brasil_itens_rodada": 21,
+  "falhas_fontes": [
+    {
+      "fonte": "FMI",
+      "url": "https://www.imf.org/en/News/rss",
+      "erro": "404 para https://www.imf.org/en/News/rss: {             \"error\":\"Blob not found\"         }"
+    },
+    {
+      "fonte": "OCDE",
+      "url": "https://www.oecd.org/newsroom/rss.xml",
+      "erro": "403 para https://www.oecd.org/newsroom/rss.xml: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
+    },
+    {
+      "fonte": "Banco Mundial",
+      "url": "https://www.worldbank.org/en/news/all?format=rss",
+      "erro": "feed respondeu sem itens"
+    }
+  ],
   "focus_status": "ok",
   "focus_error": null,
   "failures": [],
-  "items": 500,
-  "items_last_7_days": 428,
+  "items": 475,
+  "items_last_7_days": 368,
   "active_sources": 14,
   "source_counts": {
-    "CNN Brasil": 164,
-    "Agência Brasil": 139,
-    "Poder360": 66,
-    "InfoMoney": 56,
-    "Banco do Japão": 17,
+    "CNN Brasil": 148,
+    "Poder360": 61,
+    "InfoMoney": 57,
+    "Agência Brasil": 49,
+    "Banco da Inglaterra": 36,
+    "Banco do Japão": 27,
+    "Federal Reserve": 21,
+    "Banco Central do Brasil": 17,
+    "Banco Central Europeu": 15,
     "NeoFeed": 12,
-    "Banco da Inglaterra": 11,
+    "Banco do Canadá": 10,
     "IBGE": 9,
-    "Banco Central Europeu": 8,
-    "Federal Reserve": 5,
-    "Brazil Journal": 4,
-    "Banco do Canadá": 4,
-    "BIS": 3,
-    "Banco Central do Brasil": 2
+    "BIS": 7,
+    "Brazil Journal": 6
   },
   "cost": "zero"
 }
