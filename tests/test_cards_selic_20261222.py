@@ -3,7 +3,10 @@ APP = (Path(__file__).resolve().parents[1] / "front" / "app.js").read_text(encod
 
 def test_card_selic_sem_inflacao_repetida():
     assert "inflação 12m ${ipca.valor}" not in APP
-    assert "pós-fixado acompanha a Selic" in APP
+    # 23/12 (big4 no padrão didático): mecanismo genérico sai do
+    # card-número; fica no tripé clicável. Fato do dia em chip.
+    assert "pós-fixado acompanha a Selic" not in APP
+    assert 'chipBigTexto("dia", selic.delta)' in APP
 
 def test_escada_selic_neutra_com_pico():
     assert 'const cor = "#c3cede"' in APP

@@ -584,6 +584,10 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 4px}
 .cb-chip{font-size:12px;border:1px solid #2b3d5c;border-radius:999px;padding:3px 9px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cb-chip b{font-weight:800}
+/* Chip que não é horizonte (inflação embutida, jan curto do DI):
+   tracejado pra não quebrar a leitura da ordem dia→ciclo. */
+.cb-chip-extra{border-style:dashed}
+.cb-nota-chips{margin-top:12px}
 .cb-card .barra{margin:12px 0 5px}
 .cb-faixa{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut2);font-variant-numeric:tabular-nums}
 .cb-ctx{font-size:12.5px;color:var(--ambar);margin-top:8px;line-height:1.45}
@@ -595,7 +599,6 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-caixa b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ambar);margin-bottom:3px}
 .cb-gatilho{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.45}
 .cb-gatilho b{color:var(--txt2)}
-.cb-selo{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ambar);border:1px solid #8a5a12;background:#2a1d08;border-radius:999px;padding:3px 10px;margin:10px 0 2px}
 @media(max-width:1020px){.cb-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cb-grade{grid-template-columns:1fr}.cb-num{font-size:27px}}
 
@@ -611,8 +614,6 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 
 /* Consolidação varredura 23/12: faixa DI/IFIX, ticker inteiro,
    agenda sem número órfão. */
-/* DI janeiro + IFIX: faixa de pregão abaixo dos cards, sem buraco */
-.cb-faixa-br{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:12px;padding:11px 14px;background:#0e1626;border:1px solid var(--linha);border-radius:12px;font-size:12.5px;color:var(--txt2);font-variant-numeric:tabular-nums}
 .cb-faixa-tit{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--mut)}
 .cb-faixa-item{white-space:nowrap}
 .cb-faixa-rot{color:var(--mut)}
@@ -737,3 +738,33 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-porquehoje{margin:8px 0 0;font-size:13px;line-height:1.45}
 .cb-porquehoje a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cb-pq-meta{color:var(--muted,#888);font-size:12px}
+
+/* Big4 no padrão dos cards didáticos (23/12): mesma gramática
+   cb-* (rótulo/número/ref/chips/leitura/faixa), gráfico alinhado
+   embaixo nos quatro, breakpoints da grade didática. O tripé
+   clicável do rótulo fica, sem o sublinhado pontilhado. */
+.big4{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.big{display:flex;flex-direction:column;min-width:0;padding:16px}
+.big .cb-rot details.conceito summary{font-size:inherit;color:inherit}
+.big .cb-rot .palavra{border-bottom:0}
+.big .barra{margin:12px 0 5px}
+.big-grafico{margin-top:auto;padding-top:10px}
+.big-grafico .spark{margin:0}
+.big .t-janela{margin-top:4px}
+@media(max-width:1020px){.big4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .big .cb-rot{font-size:11px}
+  .big .cb-num{font-size:23px}
+  .big .cb-num small{font-size:12px;white-space:nowrap}
+  .big .cb-chip{font-size:10.5px;padding:3px 6px}
+  .big .cb-faixa{font-size:10px;gap:4px}
+  .big .cb-faixa span:nth-child(2){white-space:nowrap}
+}
+
+/* Revisão de relevância 23/12 (frente 3): DI/IFIX são cards
+   didáticos largos na mesma grade (2 metades, sem órfão e sem
+   tira de texto corrido); leitura âmbar só interpretação. */
+.cb-largo{grid-column:span 2}
+@media(max-width:600px){.cb-largo{grid-column:span 1}}
+/* Respostas: 4 números em card de meia largura viram 2x2, não 3+1 órfão */
+.resp-nums:has(>.resp-num:nth-child(4):last-child):not(.cenario-nums){grid-template-columns:repeat(2,minmax(0,1fr))}

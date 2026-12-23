@@ -93,8 +93,8 @@ def week_change(pairs, *, mode: str = "pct") -> dict | None:
 # Wallace 23/12: variação só do dia é tela de call (pregão); o site
 # precisa dizer se o movimento é ruído ou tendência. Janelas são
 # calculadas sobre a série datada real; sem observação-base dentro
-# da tolerância, a janela devolve None e a tela mostra "sem série"
-# neutro — nunca número estimado.
+# da tolerância, a janela devolve None e não vira chip — a ausência
+# é declarada uma vez na nota sob a grade, nunca número estimado.
 _JANELAS = (("semana", 7, 4), ("mes", 30, 7),
             ("meses3", 91, 14), ("meses12", 365, 30))
 
@@ -125,7 +125,11 @@ def horizontes_de(pairs, *, mode: str = "pct") -> dict:
     ``mode``: "pct" (variação %) ou "pp" (diferença em p.p., juros).
     Base de cada janela: última observação até a data-alvo, dentro
     da tolerância — fora dela, None. ``dia`` é vs observação
-    anterior, só se ela estiver a até 5 dias (feriado não vira dia).
+    anterior, só se ela estiver a até 10 dias: feriadão (Natal:
+    23→29/12) continua sendo o pregão anterior, e é o mesmo corte
+    do tile/ticker/big4 — com 5 dias o chip sumia e o big card
+    mostrava o dia, dois padrões pro mesmo fato. Buraco maior que
+    10 dias não é pregão anterior em nenhum bloco.
     """
     by_date = _pares_limpos(pairs)
     out = {"dia": None, "semana": None, "mes": None,
@@ -142,7 +146,7 @@ def horizontes_de(pairs, *, mode: str = "pct") -> dict:
         return last - base
 
     prev_date = dates[-2]
-    if (last_date - prev_date).days <= 5:
+    if (last_date - prev_date).days <= 10:
         out["dia"] = delta(by_date[prev_date])
     for nome, dias, tol in _JANELAS:
         target = last_date - pd.Timedelta(days=dias)
@@ -883,7 +887,8 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
                                 <= resultado["last_date"]]
             spark = [round(por_ref[d], 4) for d in sorted(por_ref)][-24:]
             # Horizontes do mapa: mesma série datada, janelas maiores.
-            # Sem base na tolerância a janela é None (tela: sem série).
+            # Sem base na tolerância a janela é None (sem chip; a
+            # ausência é declarada na nota única sob a grade).
             horizontes = horizontes_de(
                 pairs, mode="pp" if var_pp else "pct")
             if variation is not None:
@@ -1004,11 +1009,20 @@ def brazil_close_rows(root: Path, approved: set[str],
         last, previous = frame.iloc[-1], frame.iloc[-2] if len(frame) >= 2 else None
         value = float(last["valor"])
         delta = None
+        # Buraco >10 dias: a observação anterior não é o pregão
+        # anterior (mesmo corte do chip de dia, do tile e do
+        # ticker). Sem isso o big4 mostrava "dia" contra leitura
+        # de semanas atrás enquanto o chip declarava ausência.
+        if (previous is not None
+                and (pd.Timestamp(last["data"])
+                     - pd.Timestamp(previous["data"])).days > 10):
+            previous = None
         if previous is not None and float(previous["valor"]) != 0:
             delta = ((value / float(previous["valor"]) - 1) * 100 if delta_mode == "pct"
                      else value - float(previous["valor"]))
         change = (term.fmt_br(delta, 2, "%" if delta_mode == "pct" else " p.p.", signed=True)
-                  + " vs pregão anterior") if delta is not None else "—"
+                  + " vs pregão anterior") if delta is not None else (
+                      "sem pregão anterior na base")
         pairs = list(zip(frame["data"], frame["valor"]))
         week, week_delta = week_text(
             pairs,

@@ -620,12 +620,18 @@ def test_spark_janela_por_frequencia():
     assert "histórico: ${esc(t.sparkJanela)}" not in app
     # Wallace 21/12 15:20: dia/semana e delta vs anterior neutros com
     # seta; uma cor de direção por bloco (gráfico da janela longa).
-    assert "variacoesNeutras(ctx1)" in app
+    # Frente 2 (23/12): o big4 trocou o texto corrido ctx1 (que
+    # variacoesNeutras coloria) por chip neutro com seta+sinal
+    # (chipBig) — a chamada antiga saiu de propósito e não volta.
+    assert "variacoesNeutras(ctx1)" not in app
+    assert "ctx1" not in app
+    assert ('<b class="neutro-txt">${v > 0 ? "▲ +" : v < 0 ? "▼ −"'
+            in app)  # chipBig: dia/semana neutros com seta+sinal
     assert "colorirVariacoes" not in app
     assert '<span class="neutro-txt">${seta}' in app
     # Wallace 21/12 15:37 (opção A): seta não substitui sinal —
     # dia/semana neutros com +/− e seta, cards, grade e Focus.
-    assert '"▲ +" : "▼ -"' in app  # cards (variacoesNeutras) e Focus
+    assert '"▲ +" : "▼ -"' in app  # grade/Focus (seta+sinal)
     assert 'replace(/^[+-]/, "")' not in app  # grade não apaga o sinal
     assert 'q.acumulado < 0 ? "-"' in app  # sequência Focus com sinal
 

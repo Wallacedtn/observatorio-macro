@@ -524,6 +524,7 @@ function simples(tile) {
           deltaRotulo: rotuloAnterior(tile),
           posicao: posicaoFaixa(posicaoNaFaixa(tile, valor) ?? barra),
           posFaixa: posicaoNaFaixa(tile, valor),
+          faixaJanela: faixaJanelaTxt(tile),
           faixaMin: faixaM ? faixaPonta(faixaM[1]) : "",
           faixaMax: faixaM ? faixaPonta(faixaM[2]) : "",
           consequencia: consequenciaTile(tile, valor, barra)};
@@ -1153,20 +1154,54 @@ function janelaHTML(t) {
     ? `${t.janelaRotulo}: <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto}</span>`
     : "";
 }
-function bigCard(rot, num, ctx1, barra, ctx2, spark, referencia, tile, janelaGrafico) {
+/* Big4 alinhado aos cards didáticos (23/12): mesma gramática
+   cb-* (rótulo, número+unidade, ref., chips, leitura âmbar curta,
+   faixa, gráfico com janela declarada). Divisão de função: big4 =
+   número do dia; "O que mexe com o Brasil" = ensino. Por isso
+   dólar/Ibovespa não repetem aqui faixa nem tendência (já estão no
+   card didático logo abaixo) e Selic/IPCA, sem card didático
+   próprio, carregam a faixa. Leitura âmbar só com comparação que a
+   faixa/marcador não diz (mesmo corte da frente 3 nos didáticos):
+   Selic sem leitura ("parte alta da faixa" repetia o marcador),
+   IPCA mantém o teto da meta, Ibovespa a distância da máxima —
+   sem rótulo de nível. Chip de dia/semana
+   vai neutro com seta+sinal: a cor de direção do bloco é a do
+   gráfico da janela declarada, com o número dela embaixo dele. */
+const chipBig = (rot, v, unidade) => v == null ? "" :
+  `<span class="cb-chip">${esc(rot)} <b class="neutro-txt">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${unidade}</b></span>`;
+const chipBigTexto = (rot, texto) => !texto ? "" :
+  `<span class="cb-chip">${esc(rot)} <b>${esc(texto)}</b></span>`;
+/* Faixa histórica do contexto (mín–máx + janela declarada), mesma
+   barra/marcador dos cards didáticos. Posição é dentro da faixa
+   exibida (posFaixa), não percentil. Sem faixa no dado, nada. */
+const faixaBig = (tile) => {
+  if (!tile || tile.posFaixa == null || !tile.faixaMin || !tile.faixaMax)
+    return "";
+  const janela = String(tile.faixaJanela || "").replace(/^janela de /, "");
+  const min = tile.faixaMax.endsWith(" a.a.") && tile.faixaMin.endsWith(" a.a.")
+    ? tile.faixaMin.slice(0, -5) : tile.faixaMin; // unidade uma vez, na ponta direita
+  return `<div class="barra" aria-hidden="true"><span style="left:${Math.max(0, Math.min(100, tile.posFaixa))}%"></span></div>
+    <div class="cb-faixa"><span>${esc(min)}</span><span>faixa${janela ? `: ${esc(janela)}` : ""}</span><span>${esc(tile.faixaMax)}</span></div>`;
+};
+function bigCard(c) {
   /* Gráfico = caminho real (30 pregões / 12 meses), verde subiu/
      vermelho caiu na janela, número da janela embaixo. Selic parada
-     na janela curta: escada de decisões de 24 meses. */
+     na janela curta: escada de decisões do ciclo. */
+  const tile = c.tile;
   const grafico = (tile && tile.escada && escadaHTML(tile.escada, true))
-    || sparkHTML(spark, true);
-  if (tile && tile.escada && grafico) janelaGrafico = escadaRotulo(tile.escada);
+    || sparkHTML(c.spark, true);
+  const janelaGrafico = tile && tile.escada && grafico
+    ? escadaRotulo(tile.escada) : c.janelaGrafico;
   const titulo = tile && EXPLICA[tile.nomeOriginal]
-    ? explicaTile({...tile, nome: rot}) : esc(rot);
-  return `<div class="card big"><div class="rot">${titulo}</div>
-    <div class="num">${esc(num)}</div><div class="ctx">${variacoesNeutras(ctx1)}</div>
-    ${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${janelaGrafico}</div>` : ""}
-    <div class="ctx">${variacoesNeutras(ctx2)}</div>
-    ${referencia ? `<div class="ref-det">${esc(referencia)}</div>` : ""}</div>`;
+    ? explicaTile({...tile, nome: c.rot}) : esc(c.rot);
+  return `<div class="card big"><div class="cb-rot">${titulo}</div>
+    <div class="cb-num">${esc(c.num)}${c.unidade ? ` <small>${esc(c.unidade)}</small>` : ""}</div>
+    ${c.ref ? `<div class="cb-ref">${esc(c.ref)}</div>` : ""}
+    ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
+    ${c.leitura ? `<p class="cb-ctx">${esc(c.leitura)}</p>` : ""}
+    ${c.faixa || ""}
+    <div class="big-grafico">${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico: ${janelaGrafico}</div>` : ""}</div>
+  </div>`;
 }
 function expectativasAgenda(d) {
   /* Divulgado entra também: notícia de prévia publicada antes da
@@ -1691,6 +1726,7 @@ function noticiasHTML(d) {
     /* Saúde pública e corporativo de uma empresa sem canal macro
        fora, mesmo em JSON já publicado (Mpox no topo, 22/12 noite);
        "dívida"/"inflação"/"crédito" soltos não escapam. */
+    .filter((n) => !/fiscalizad|inmetro/i.test(`${n.titulo || ""} ${n.resumo || ""}`))
     .filter((n) => !(/mpox|vacinação|vacinacao|doença infecciosa|hospitalizad|dengue|alonga dívida|recuperação judicial|eleva notas|avaliação de crédito d[aeo]|seguro de vida|como participar da promoção|carta de crédito em caso de|share no varejo/i
         .test(n.titulo || "")
       && !/selic|copom|ipca|focus|fiscal|arcabouço|arrecadação|reforma tributária|pib|dívida pública|dívida bruta/i
@@ -2468,6 +2504,9 @@ function cardsBrasilHTML(d) {
      chip("12m", hz.meses12, pp), chip("ano", hz.ano, pp),
      chip("ciclo", hz.ciclo, pp), extra || ""]
       .filter(Boolean).join("");
+  /* Dólar/Ibovespa: nível e dia/semana estão no big4 logo acima
+     (número do dia); no card didático ficam mês em diante, faixa
+     com o "agora" de âncora e o ensino — fato uma vez. */
   const chipsLongos = (hz, pp) =>
     [chip("mês", hz.mes, pp), chip("3m", hz.meses3, pp),
      chip("12m", hz.meses12, pp), chip("ano", hz.ano, pp),
@@ -2496,11 +2535,11 @@ function cardsBrasilHTML(d) {
         (horaEdicao == null || horaEdicao < 18))
       ? `coleta de hoje · parcial, sem fechamento · ${ref}`
       : `fechamento · ${ref}`;
-  /* Nível e tendência em frases separadas, sempre nessa ordem:
-     posição na faixa não se mistura com direção do mês/semana. */
-  const nivelTendencia = (nivel, tendencia) =>
-    [nivel ? `Nível: ${nivel}` : "", tendencia ? `Tendência: ${tendencia}` : ""]
-      .filter(Boolean).join(" ");
+  /* Leitura âmbar (revisão de relevância 23/12): só o que faixa e
+     chips não dizem — comparação com Selic/meta/diferencial, caro
+     ou barato, ruído, parcial. Posição na faixa em palavra e
+     direção do mês/semana repetiam barra e chip: saíram. */
+  const leitura = (...partes) => partes.filter(Boolean).join(" ");
   const bloco = (rot, txt) => txt ?
     `<div class="cb-bloco"><b>${rot}</b>${txt}</div>` : "";
   /* "Por que hoje" (23/12): uma notícia que correlaciona o número
@@ -2523,9 +2562,8 @@ function cardsBrasilHTML(d) {
   /* Card sem dado some da grade; a ausência vira um aviso único
      embaixo dela, sem cartões de travessão. */
   const faltantes = [];
-  const card = (c) => `<article class="cb-card${c.falta ? " cb-falta" : ""}">
+  const card = (c) => `<article class="cb-card${c.largo ? " cb-largo" : ""}">
     <div class="cb-rot">${esc(c.rot)}</div>
-    ${c.selo ? `<div><span class="cb-selo">${esc(c.selo)}</span></div>` : ""}
     ${c.num ? `<div class="cb-num${c.falta ? " cb-num-falta" : ""}">${c.num}</div>` : ""}
     ${c.ref ? `<div class="cb-ref">${esc(c.ref)}</div>` : ""}
     ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
@@ -2568,19 +2606,13 @@ function cardsBrasilHTML(d) {
     ref: `curva ANBIMA${pre10m?.referencia ? " · " + pre10m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
     chips: chips(hzPre, true),
     faixa: faixaHTML(faixaDe(pre10m), (v) => `${fmt(v)}%`),
-    ctx: nivelTendencia(
-      [faixaDe(pre10m) ? `${posTxt(faixaDe(pre10m))} da faixa` : "",
-       selic == null ? "" : pre10 > selic
-        ? `acima da Selic (${fmt(selic)}%) — o mercado cobra prêmio pra emprestar por 10 anos.`
+    ctx: leitura(
+      [selic == null ? "" : pre10 > selic
+        ? `Acima da Selic (${fmt(selic)}%) — o mercado cobra prêmio pra emprestar por 10 anos.`
         : pre10 < selic
-          ? `abaixo da Selic (${fmt(selic)}%) — o mercado espera juro menor no caminho.`
+          ? `Abaixo da Selic (${fmt(selic)}%) — o mercado espera juro menor no caminho.`
           : `igual à Selic (${fmt(selic)}%) — sem prêmio pelo prazo de 10 anos.`]
-        .filter(Boolean).join("; "),
-      hzPre.mes != null && hzPre.mes !== 0
-        ? `taxa ${hzPre.mes < 0 ? "caindo" : "subindo"} no mês.`
-        : hzPre.dia != null && hzPre.dia !== 0
-          ? `taxa ${hzPre.dia < 0 ? "caindo" : "subindo"} no dia.`
-          : ""),
+        .filter(Boolean).join("; ")),
     que: "Taxa fixa que o governo paga pra captar por 10 anos — o <strong>preço do dinheiro longo</strong> e a régua de todo título pré-fixado.",
     porque: "Quando sobe, o preço de quem já tem título longo <strong>cai no extrato</strong> (marcação a mercado) e o crédito longo encarece. Quando cai, o contrário.",
     cliente: suavizarTaxaAlta("A taxa contratada não muda, o caminho sim. Taxa nesse nível só existe porque o juro está alto: entrar agora e realizar quando o ciclo virar.", selic),
@@ -2607,23 +2639,17 @@ function cardsBrasilHTML(d) {
     num: `${fmt(real5)}% <small>acima da inflação</small>`,
     ref: `curva ANBIMA${real5m?.referencia ? " · " + real5m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
     chips: chips(hzReal, true, embutida == null ? "" :
-      `<span class="cb-chip">inflação embutida <b>${fmt(embutida)}% a.a.</b></span>`),
+      `<span class="cb-chip cb-chip-extra">inflação embutida <b>${fmt(embutida)}% a.a.</b></span>`),
     faixa: faixaHTML(faixaDe(real5m), (v) => `${fmt(v)}%`),
-    ctx: nivelTendencia(
-      [faixaDe(real5m) ? `${posTxt(faixaDe(real5m))} da faixa` : "",
-       embutida == null ? "" : embutida > 4.5
-        ? "inflação embutida acima do teto da meta (4,50%) — o mercado não acredita em inflação na meta em 5 anos."
+    ctx: leitura(
+      [embutida == null ? "" : embutida > 4.5
+        ? "Inflação embutida acima do teto da meta (4,50%) — o mercado não acredita em inflação na meta em 5 anos."
         : embutida >= 3
-          ? "inflação embutida dentro da faixa da meta (1,50–4,50%), acima do centro (3,00%)."
+          ? "Inflação embutida dentro da faixa da meta (1,50–4,50%), acima do centro (3,00%)."
           : embutida >= 1.5
-            ? "inflação embutida dentro da faixa da meta (1,50–4,50%), abaixo do centro (3,00%) — o mercado acredita no Banco Central."
-            : "inflação embutida abaixo do piso da meta (1,50%) — o mercado espera inflação fraca demais."]
-        .filter(Boolean).join("; "),
-      hzReal.mes != null && hzReal.mes !== 0
-        ? `juro real ${hzReal.mes < 0 ? "caindo" : "subindo"} no mês.`
-        : hzReal.dia != null && hzReal.dia !== 0
-          ? `juro real ${hzReal.dia < 0 ? "caindo" : "subindo"} no dia.`
-          : ""),
+            ? "Inflação embutida dentro da faixa da meta (1,50–4,50%), abaixo do centro (3,00%) — o mercado acredita no Banco Central."
+            : "Inflação embutida abaixo do piso da meta (1,50%) — o mercado espera inflação fraca demais."]
+        .filter(Boolean).join("; ")),
     que: `Quanto o título paga <strong>acima do IPCA</strong>.${embutida != null && pre5 != null ? ` Com a inflação embutida, empata com o pré de 5 anos (${fmt(pre5)}%).` : ""}`,
     porque: embutida == null
       ? "É a proteção contra inflação precificada: inflação média acima da embutida, IPCA+ ganha do pré; abaixo, perde."
@@ -2645,28 +2671,27 @@ function cardsBrasilHTML(d) {
     "Dólar alto encarece importado e combustível, pressiona a inflação e segura o corte da Selic.",
     "Quem tem ativo lá fora sente no extrato em reais — sem a cotação, não dá pra medir.")
   : card({
-    /* Nível e dia/semana já estão no big card: aqui ficam faixa,
-       mês, mecanismo, consequência e gatilho. */
     rot: "Dólar · PTAX venda",
     porqueHoje: pqHoje(dolarM),
-    num: "", ref: "",
+    /* Nível fica no big4/faixa; a referência datada fica aqui pra
+       chip e faixa terem base declarada (PTAX é fechamento oficial
+       do dia da referência, nunca parcial intraday). */
+    num: "", ref: dolarM?.referencia
+      ? `PTAX venda · fechamento · ${dolarM.referencia}` : "",
     chips: chipsLongos(hzDolar, false),
     faixa: faixaHTML(faixaDolar, (v) => `R$ ${fmt(v)}`, `R$ ${fmt(dolar, 4)}`),
-    ctx: nivelTendencia(
+    ctx: leitura(
       faixaDolar
         ? faixaDolar.pos >= 60
-          ? `${posTxt(faixaDolar)} da faixa — dólar ainda caro nesse retrato.`
+          ? "Dólar ainda caro nesse retrato."
           : faixaDolar.pos <= 40
-            ? `${posTxt(faixaDolar)} da faixa — dólar barato nesse retrato.`
-            : `${posTxt(faixaDolar)} da faixa — sem extremo pra chamar de caro ou barato.`
-        : "",
-      hzDolar.mes != null && hzDolar.mes !== 0
-        ? `real ${hzDolar.mes < 0 ? "mais forte" : "mais fraco"} no mês — não é só o dia.`
+            ? "Dólar barato nesse retrato."
+            : "Sem extremo pra chamar de caro ou barato."
         : ""),
     que: "Preço oficial do dólar. Caiu = real valorizou; subiu = real desvalorizou.",
     porque: "Dólar alto encarece importado e combustível → <strong>inflação</strong> → Banco Central segura o corte da Selic. Baixo faz o caminho inverso e ajuda a bolsa.",
     cliente: "Quem tem fundo cambial ou ativo lá fora perde em reais quando o dólar cai — é o preço da proteção, não erro da carteira.",
-    gatilho: "o juro dos EUA subir e puxar o dólar global.",
+    gatilho: "o juro dos EUA subir de forma consistente e puxar o dólar global — aí a proteção volta a custar caro.",
   });
 
   /* --- Ibovespa (idem: leitura, não repetição do big4) --- */
@@ -2684,19 +2709,14 @@ function cardsBrasilHTML(d) {
     "Com a Selic alta, a renda fixa paga bem sem risco de bolsa: ação precisa prometer mais pra atrair dinheiro.",
     "Sem o índice, não dá pra separar ruído de tendência na conversa.")
   : card({
-    /* Nível, dia/semana e distância da máxima já estão no big card:
-       aqui ficam faixa, mês, mecanismo, consequência e gatilho. */
     rot: "Ibovespa",
     porqueHoje: pqHoje(ibovM),
-    num: "", ref: "",
+    num: "", ref: ibovM?.referencia
+      ? `B3 · ${refFoto(ibovM.referencia, ibovM.parcial)}` : "",
     chips: chipsLongos(hzIbov, false),
     faixa: faixaHTML(faixaIbov, (v) => fmt(v, 0), fmt(ibov, 0)),
-    ctx: nivelTendencia(
-      faixaIbov ? `${posTxt(faixaIbov)} da faixa.` : "",
-      ruido ? "dia e semana em direções opostas — ruído, não tendência."
-        : hzIbov.mes != null && hzIbov.mes !== 0
-          ? `bolsa ${hzIbov.mes > 0 ? "subindo" : "caindo"} no mês.`
-          : ""),
+    ctx: leitura(
+      ruido ? "Dia e semana em direções opostas — ruído, não tendência." : ""),
     que: "Índice das ações mais negociadas da B3 — bancos, Petrobras e Vale pesam muito. Não é “a bolsa inteira”.",
     porque: selic == null
       ? "Juro caindo no futuro é o vento a favor clássico da bolsa; juro alto faz a renda fixa competir sem risco."
@@ -2728,16 +2748,13 @@ function cardsBrasilHTML(d) {
     ref: `Treasury 10a${(ust?.referencia || ind["UST 10a"]?.referencia) ? " · " + refFoto(ust?.referencia || ind["UST 10a"].referencia, ust?.parcial) : ""}`,
     chips: chips(hzUst, true),
     faixa: faixaHTML(faixaUst, (v) => `${fmt(v)}%`),
-    ctx: nivelTendencia(
-      [faixaUst ? `${posTxt(faixaUst)} da faixa` : "",
-       diferenca != null ? `diferença pro juro longo brasileiro de ${fmt(diferenca)} p.p.` : ""]
-        .filter(Boolean).join(", ") + (faixaUst || diferenca != null ? "." : ""),
-      hzUst.semana != null && hzUst.semana !== 0
-        ? `juro americano ${hzUst.semana > 0 ? "subindo" : "caindo"} na semana.`
+    ctx: leitura(
+      diferenca != null
+        ? `Diferença pro juro longo brasileiro de ${fmt(diferenca)} p.p. — é o prêmio pra ficar no Brasil.`
         : ""),
     que: "Quanto o governo dos EUA paga pra captar por 10 anos — a <strong>régua do dinheiro no mundo</strong>: todo o resto compete com ela.",
     porque: "Sobe → dólar global forte → dinheiro sai de emergente → <strong>real pressionado e curva longa abrindo</strong>. O canal externo mais direto que existe.",
-    cliente: "Quando esse juro sobe, pré longo e bolsa aqui sofrem mesmo sem notícia brasileira. Explicar isso evita o cliente culpar a carteira.",
+    cliente: "Na conversa, separa o que veio de fora do que é a carteira: extrato caindo com esse juro subindo não é erro de escolha aqui.",
     gatilho: faixaUst && faixaUst.pos <= 20
       ? "subir de forma consistente — pressiona dólar e juro longo aqui."
       : "recuar de forma consistente — alivia dólar e juro longo aqui.",
@@ -2760,15 +2777,12 @@ function cardsBrasilHTML(d) {
     ref: refFoto(brent?.referencia, brent?.parcial),
     chips: chips(hzBrent, false),
     faixa: faixaHTML(faixaBrent, (v) => `US$ ${fmt(v)}`),
-    ctx: nivelTendencia(
-      faixaBrent ? `${posTxt(faixaBrent)} da faixa.` : "",
+    ctx: leitura(
       hzBrent.dia != null && Math.abs(hzBrent.dia) >= 2
-        ? `${hzBrent.dia < 0 ? "queda" : "alta"} forte ${brent?.parcial || (brent?.referencia === hojeEdicao && (horaEdicao == null || horaEdicao < 18)) ? "hoje, ainda no parcial — dia parcial não fecha tendência" : "no fechamento"}${hzBrent.semana != null && hzBrent.semana * hzBrent.dia < 0 ? `, ainda ${hzBrent.semana > 0 ? "acima" : "abaixo"} do nível de uma semana atrás` : ""}.`
+        ? `${hzBrent.dia < 0 ? "Queda" : "Alta"} forte ${brent?.parcial || (brent?.referencia === hojeEdicao && (horaEdicao == null || horaEdicao < 18)) ? "hoje, ainda no parcial — dia parcial não fecha tendência" : "no fechamento"}${hzBrent.semana != null && hzBrent.semana * hzBrent.dia < 0 ? `, ainda ${hzBrent.semana > 0 ? "acima" : "abaixo"} do nível de uma semana atrás` : ""}.`
         : hzBrent.semana != null && hzBrent.mes != null && hzBrent.semana * hzBrent.mes < 0
-          ? "semana e mês em direções opostas — movimento dentro da faixa, não tendência longa confirmada."
-          : hzBrent.semana != null && hzBrent.semana !== 0
-            ? `petróleo ${hzBrent.semana > 0 ? "subindo" : "caindo"} na semana.`
-            : ""),
+          ? "Semana e mês em direções opostas — movimento dentro da faixa, não tendência longa confirmada."
+          : ""),
     que: "Preço de referência do petróleo no mundo. O Brasil exporta petróleo, mas importa derivados.",
     porque: "Sobe → <strong>Petrobras e royalties ganham</strong>, mas o combustível pressiona a <strong>inflação</strong> e segura o corte da Selic. Ajuda a bolsa e atrapalha o juro.",
     cliente: "Quem tem Petrobras comemora; quem espera corte de juro pro pré longo ganhar, espera mais. Mesmo fato, dois bolsos opostos.",
@@ -2794,14 +2808,11 @@ function cardsBrasilHTML(d) {
     ref: refFoto(vix?.referencia || ind["VIX"]?.referencia, vix?.parcial),
     chips: chips(hzVix, false),
     faixa: faixaHTML(faixaVix, (v) => fmt(v, 1)),
-    ctx: nivelTendencia(
-      vixVal < 20 ? "abaixo de 20 — medo baixo."
-        : vixVal < 30 ? "entre 20 e 30 — atenção, proteção ficou cara."
-        : "acima de 30 — medo alto, fuga de risco.",
-      hzVix.semana != null && hzVix.semana !== 0
-        ? `medo ${hzVix.semana < 0 ? "caindo" : "subindo"} na semana.`
-        : ""),
-    que: "Preço do “seguro” contra queda da bolsa americana. Sobe quando o investidor paga caro por proteção — ou seja, quando está com medo.",
+    ctx: leitura(
+      vixVal < 20 ? "Abaixo de 20 — medo baixo."
+        : vixVal < 30 ? "Entre 20 e 30 — atenção, proteção ficou cara."
+        : "Acima de 30 — medo alto, fuga de risco."),
+    que: "Preço do “seguro” contra queda da bolsa americana: sobe quando o investidor paga caro por proteção.",
     porque: "Medo alto lá fora → dinheiro foge de emergente primeiro → <strong>dólar sobe e Ibovespa cai aqui</strong>, mesmo sem notícia brasileira.",
     cliente: vixVal < 20
       ? "Medo baixo não é sinal de comprar tudo: é o ambiente em que o cliente aceita risco — e em que se combina o plano pra quando o medo voltar."
@@ -2826,60 +2837,92 @@ function cardsBrasilHTML(d) {
     ref: `futuro CME 62% Fe CFR China · ${refFoto(minerio.referencia, minerio.parcial)}`,
     chips: chips(hzMinerio, false),
     faixa: faixaHTML(faixaMinerio, (v) => `US$ ${fmt(v, 0)}`),
-    ctx: nivelTendencia(
-      faixaMinerio ? `${posTxt(faixaMinerio)} da faixa.` : "",
-      hzMinerio.semana != null && hzMinerio.semana !== 0
-        ? `minério ${hzMinerio.semana > 0 ? "subindo" : "caindo"} na semana.`
-        : ""),
-    que: "Preço do minério que a China compra do Brasil, no futuro da CME (62% de ferro, entregue na China) — não é o preço à vista. China construindo e produzindo aço puxa esse preço.",
+    ctx: "",
+    que: "Preço do minério que a China compra do Brasil (futuro CME 62% Fe, entregue na China — não é o preço à vista).",
     porque: "Minério sobe → <strong>Vale e balança comercial ganham</strong> → dólar entra, real ajuda. O canal China→Brasil mais direto — mais que qualquer índice asiático.",
-    cliente: "Quem tem Vale ou fundo de ações sente esse preço no extrato sem saber o nome dele. Alta consistente ajuda bolsa e real; queda forte faz o contrário.",
+    cliente: "Quem tem Vale ou fundo de ações sente esse preço no extrato sem saber o nome dele — é ele que explica parte do dia da bolsa.",
     gatilho: faixaMinerio
       ? `romper o topo da faixa (US$ ${fmt(faixaMinerio.max, 0)}/t) e ficar — vira vento a favor de Vale e do real, não ruído.`
       : "alta consistente virar vento a favor de Vale e do real, não só oscilação da semana.",
   });
 
-  /* DI de janeiro (B3) e IFIX: faixa enxuta abaixo da grade —
-     são preço de pregão, não card didático; sem dado fresco, some. */
-  const faixaBR = (() => {
-    const linhas = Object.values(mudou).filter((m) =>
-      /^DI futuro jan\//.test(m.rotulo || "") ||
-      /^IFIX/.test(m.rotulo || ""));
-    const frescas = linhas.filter((m) =>
-      diasUteisAteEdicao(m.referencia) < 3 && parseNum(m.valor) != null);
-    if (!frescas.length) return "";
-    const item = (m) => {
-      const hz = m.horizontes || {};
-      const dia = hz.dia ?? parseNum(semBp(String(m.delta || "")));
-      const pp = /^DI/.test(m.rotulo);
-      const rot = m.rotulo.replace(" (B3)", "").replace(
-        "IFIX (fundos imobiliários)", "IFIX · fundos imobiliários");
-      /* Horizontes completos onde a série sustenta (IFIX desde
-         nov/2025: mês/3m/12m/ano; DI com 1 observação: só o dia
-         contra o ajuste). Faixa só com série suficiente. */
-      const hzTxt = [["semana", hz.semana], ["mês", hz.mes],
-        ["3m", hz.meses3], ["12m", hz.meses12], ["ano", hz.ano],
-        ["ciclo", hz.ciclo]].filter(([, v]) => v != null)
-        .map(([r, v]) => ` <span class="neutro-txt">· ${r} ${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${pp ? " p.p." : "%"}</span>`).join("");
-      const fl = m.faixa_longa;
-      const faixaTxt = fl && fl.max > fl.min
-        ? ` <span class="neutro-txt">· ${esc(posicaoFaixa(fl.posicao))} ${esc(fl.rotulo)} (${pp ? fmt(fl.min) + "%" : fmt(fl.min, 0)}–${pp ? fmt(fl.max) + "%" : fmt(fl.max, 0)})</span>`
-        : "";
-      return `<span class="cb-faixa-item"><span class="cb-faixa-rot">${esc(rot)}</span> <b>${esc(m.valor)}</b>${dia != null ? ` <span class="neutro-txt">${dia > 0 ? "▲ +" : dia < 0 ? "▼ −" : "● "}${fmt(Math.abs(dia))}${pp ? " p.p." : "%"} no dia</span>` : ""}${hzTxt}${faixaTxt} <span class="ticker-ref">${m.parcial ? "coleta de hoje · parcial · " : "fechamento · "}${esc(m.referencia || "")}</span></span>`;
-    };
-    const temDI = frescas.some((m) => /^DI/.test(m.rotulo));
-    const temIFIX = frescas.some((m) => /^IFIX/.test(m.rotulo));
-    const tit = temDI && temIFIX ? "Pregão BR · DI futuro e fundos imobiliários"
-      : temDI ? "Pregão BR · DI futuro" : "Pregão BR · fundos imobiliários";
-    const fonte = temDI && temIFIX ? "fonte: B3 (DI) e Yahoo IFIX.SA (IFIX)"
-      : temDI ? "fonte: B3 (DI)" : "fonte: Yahoo IFIX.SA (IFIX)";
-    return `<div class="cb-faixa-br"><span class="cb-faixa-tit">${tit}</span>${frescas.map(item).join("")}<span class="ticker-ref">${fonte}</span></div>`;
-  })();
+  /* DI de janeiro e IFIX (revisão 23/12): a faixa "Pregão BR" em
+     texto corrido era estranha ao modelo — mesmo padrão didático
+     dos outros cards, ocupando a linha inteira em duas metades
+     (grade de 4: 8 cards + 2 largos, sem órfão). DI é a trajetória
+     de Selic precificada (conversa de pré/pós); IFIX é a cota dos
+     fundos imobiliários que o cliente tem. Sem dado fresco, o card
+     some e a ausência é declarada uma vez, como os demais. */
+  const fresco = (m) => m && diasUteisAteEdicao(m.referencia) < 3
+    && parseNum(m.valor) != null;
+  const dis = Object.values(mudou)
+    .filter((m) => /^DI futuro jan\//.test(m.rotulo || "") && fresco(m))
+    .sort((a, b) => a.rotulo.localeCompare(b.rotulo));
+  const di = dis[dis.length - 1] || null;  // janeiro mais longo
+  const diCurto = dis.length > 1 ? dis[0] : null;
+  const hzDI = di ? (di.horizontes || {}) : {};
+  const diVal = di ? parseNum(di.valor) : null;
+  const cardDI = !di ? semDado("DI futuro · trajetória da Selic") : card({
+    largo: true,
+    rot: `${di.rotulo.replace(" (B3)", "")} · trajetória da Selic`,
+    porqueHoje: pqHoje(di),
+    num: `${fmt(diVal)}% <small>ao ano</small>`,
+    ref: `B3 · ${refFoto(di.referencia, di.parcial)}`,
+    chips: chips({dia: hzDI.dia ?? parseNum(semBp(String(di.delta || ""))),
+      semana: hzDI.semana, mes: hzDI.mes, meses3: hzDI.meses3,
+      meses12: hzDI.meses12, ano: hzDI.ano, ciclo: hzDI.ciclo}, true,
+      diCurto ? `<span class="cb-chip cb-chip-extra">${esc(diCurto.rotulo.replace("DI futuro ", "").replace(" (B3)", ""))} <b>${fmt(parseNum(diCurto.valor))}%</b></span>` : ""),
+    faixa: faixaHTML(faixaDe(di), (v) => `${fmt(v)}%`),
+    ctx: leitura(selic == null ? "" : diVal < selic
+      ? `Abaixo da Selic de hoje (${fmt(selic)}%): o mercado precifica juro menor no caminho até esse janeiro.`
+      : diVal > selic
+        ? `Acima da Selic de hoje (${fmt(selic)}%): o mercado precifica juro maior no caminho até esse janeiro.`
+        : `Igual à Selic de hoje (${fmt(selic)}%): sem corte nem alta precificados até esse janeiro.`),
+    que: "Taxa que o mercado trava hoje pro CDI acumulado até esse janeiro — é a <strong>trajetória da Selic precificada</strong>, não uma previsão do Banco Central.",
+    porque: "É dessa curva que saem os preços do pré e do pós na prateleira: DI caindo, quem já travou pré ganha na marcação; DI subindo, o contrário.",
+    cliente: "Quando o cliente pergunta “a Selic cai quando?”, é esse número que responde o que o mercado já colocou no preço — o resto é opinião.",
+    gatilho: "o Focus ou o Banco Central mudarem a trajetória esperada — o DI repricifica antes da reunião.",
+  });
+  const ifixM = Object.values(mudou)
+    .find((m) => /^IFIX/.test(m.rotulo || "") && fresco(m)) || null;
+  const hzIfix = ifixM ? (ifixM.horizontes || {}) : {};
+  const faixaIfix = ifixM ? faixaDe(ifixM) : null;
+  const cardIfix = !ifixM ? semDado("IFIX · fundos imobiliários") : card({
+    largo: true,
+    rot: "IFIX · fundos imobiliários",
+    porqueHoje: pqHoje(ifixM),
+    num: `${fmt(parseNum(ifixM.valor), 0)} <small>pontos</small>`,
+    ref: `B3 · ${refFoto(ifixM.referencia, ifixM.parcial)}`,
+    chips: chips({dia: hzIfix.dia ?? parseNum(semBp(String(ifixM.delta || ""))),
+      semana: hzIfix.semana, mes: hzIfix.mes, meses3: hzIfix.meses3,
+      meses12: hzIfix.meses12, ano: hzIfix.ano, ciclo: hzIfix.ciclo}, false),
+    faixa: faixaHTML(faixaIfix, (v) => fmt(v, 0)),
+    ctx: leitura(faixaIfix
+      ? faixaIfix.pos >= 60
+        ? "Cota na parte alta do retrato — o carrego da renda fixa compete menos com ela aqui."
+        : faixaIfix.pos <= 40
+          ? "Cota na parte baixa do retrato — é o juro alto cobrando da cota, não necessariamente do imóvel."
+          : "Cota no meio do retrato, sem extremo pra chamar de barata ou cara."
+      : ""),
+    que: "Índice das cotas dos fundos imobiliários listados na B3 — mede <strong>preço de cota</strong>, não o rendimento mensal que cai na conta.",
+    porque: "Selic e juro longo altos fazem a renda fixa competir com o dividendo do fundo: a cota cai mesmo com o imóvel alugado. Juro caindo faz o caminho inverso.",
+    cliente: "Cota oscilando não é o fundo quebrando: separar preço de cota e renda mensal evita vender no susto o que foi comprado pra renda.",
+    gatilho: faixaIfix
+      ? `romper o topo da faixa (${fmt(faixaIfix.max, 0)} pontos) e ficar — sinal de que o juro longo aliviou de forma consistente.`
+      : "o juro longo fechar de forma consistente — é o vento a favor da cota.",
+  });
+  /* Padrão dos chips declarado uma vez (Wallace 23/12: conjunto
+     variava por ativo sem padrão visível). Ordem sempre dia ·
+     semana · mês · 3m · 12m · ano · ciclo; dólar/Ibovespa têm
+     dia/semana no big4 logo acima e aqui do mês em diante (fato
+     uma vez). Janela que a série não alcança não vira chip nem
+     "sem série" repetido em cada card — a ausência é esta nota. */
+  const notaChips = `<p class="nota cb-nota-chips">Chips de movimento sempre nesta ordem: dia · semana · mês · 3m · 12m · ano · ciclo. No dólar e no Ibovespa, dia e semana estão no card de cima; aqui, do mês em diante. Janela que a série não alcança fica fora — ausência não é zero. Ano = desde o fechamento de dezembro; ciclo = desde 18/09/2024, véspera da primeira alta da Selic.</p>`;
   return `<div class="cb-head"><h2>O que mexe com o Brasil</h2></div>
     <div class="cb-grade">${[cardPre, cardReal, cardDolar, cardIbov,
-      cardUst, cardBrent, cardVix, cardMinerio].join("")}</div>
-    ${faltantes.length ? `<p class="nota">Sem dado nesta edição, fora da leitura: ${esc(faltantes.join(" · "))}.</p>` : ""}
-    ${faixaBR}`;
+      cardUst, cardBrent, cardVix, cardMinerio, cardDI, cardIfix].join("")}</div>
+    ${notaChips}
+    ${faltantes.length ? `<p class="nota">Sem dado nesta edição, fora da leitura: ${esc(faltantes.join(" · "))}.</p>` : ""}`;
 }
 function gradeHTML(d) {
   const grupos = {};
@@ -3411,13 +3454,16 @@ function telaHoje(d) {
   const selic = c.ind["Meta Selic"], ipca = c.ind["IPCA 12 meses"];
   const ibov = c.ind["Ibovespa"], dolar = c.ind["PTAX venda"];
   const mudou = Object.fromEntries((d.mudou || []).map((m) => [m.rotulo, m]));
-  const diaSemana = (rot, fallback) => {
-    const m = mudou[rot];
-    if (!m) return fallback || "";
-    const dia = String(m.delta || "").replace(" vs pregão anterior", "");
-    const sem = /na semana/.test(m.semana || "") && !/indisponível/.test(m.semana)
-      ? ` · ${m.semana.replace(" na semana", " na semana").replace(/\s*\(vs.*\)/, "")}` : "";
-    return dia + sem;
+  /* Movimento dia/semana em número (chip), do horizonte calculado
+     ou do texto do "mudou"; semana indisponível não vira chip. */
+  const movDe = (rot, tile) => {
+    const m = mudou[rot], hz = m?.horizontes || {};
+    const semanaTxt = /na semana/.test(m?.semana || "") &&
+      !/indisponível/.test(m.semana) ? parseNum(m.semana) : null;
+    return {
+      dia: hz.dia ?? parseNum(m?.delta) ?? parseNum(tile?.delta),
+      semana: hz.semana ?? semanaTxt,
+    };
   };
   const refDe = (t) => t && t.refData ? `ref. ${t.refData}` : "";
   const fechamentoDe = (t) => {
@@ -3430,26 +3476,63 @@ function telaHoje(d) {
     while (cur < fim) { cur.setDate(cur.getDate() + 1); if (cur.getDay() % 6) uteis++; }
     return `último fechamento ${t.refData}` + (uteis > 1 ? " · aguardando atualização" : "");
   };
+  /* Cortes de redundância (23/12): "parada desde set/2026" +
+     "nesse nível desde 17/09/2026" era o mesmo fato duas vezes —
+     fica a data cheia na ref. "Pós-fixado acompanha a Selic" é
+     mecanismo genérico (ensino, não número do dia) — sai; CDI só
+     entra como número, quando existe. Dólar/Ibovespa: faixa,
+     nível/tendência e mecanismo ficam no card didático; aqui só
+     nível, dia/semana e gráfico (Ibovespa mantém a distância da
+     máxima de 5 anos, que o didático não repete). */
+  const movIbov = movDe("Ibovespa", ibov);
+  const movDolar = movDe("Dólar PTAX venda", dolar);
+  const cdiTicker = (d.ticker || []).find((t) => /CDI a\.a\./.test(t.rotulo || ""));
+  const cdi12 = c.ind["CDI 12 meses"];
+  const proxIpca = (() => {
+    const prox15 = agendaEfetiva(d).find((e) => /IPCA-15/i.test(e.evento || "") && !e.divulgado);
+    return prox15 ? `próxima prévia (IPCA-15): ${String(prox15.data || "").slice(0, 5)}`
+      : ipca?.prox ? `próximo IPCA cheio: ${ipca.prox}` : "";
+  })();
   const big4 = [
-    selic && bigCard("Selic · taxa básica", selic.valor.replace(" a.a.", ""),
-      `ao ano · ${selic.selo}`, selic.barra,
-      c.ind["CDI 12 meses"] && /\d/.test(c.ind["CDI 12 meses"].valor || "") ? `CDI rendeu ${c.ind["CDI 12 meses"].valor} nos últimos 12 meses · pós-fixado acompanha a Selic` : "pós-fixado acompanha a Selic",
-      selic.caminho, (() => { const cdi = (d.ticker || []).find((t) => /CDI a\.a\./.test(t.rotulo || ""));
-        return cdi ? `CDI ao ano ${cdi.valor}${cdi.referencia ? " · ref. " + cdi.referencia : ""}` : (selic.referencia || refDe(selic)); })(), selic),
-    ipca && bigCard("Inflação · IPCA 12 meses", ipca.valor,
-      ipca.delta ? `${ipca.selo} · ${ipca.delta} vs mês anterior` : ipca.selo,
-      ipca.barra,
-      (() => { const prox15 = agendaEfetiva(d).find((e) => /IPCA-15/i.test(e.evento || "") && !e.divulgado);
-        return prox15 ? `próxima prévia (IPCA-15): ${String(prox15.data || "").slice(0, 5)}`
-          : ipca.prox ? `próximo IPCA cheio: ${ipca.prox}` : ""; })(), ipca.caminho,
-      ipca.refData ? `ref. ${ipca.refData}` : "", ipca, janelaHTML(ipca)),
-    ibov && bigCard("Ibovespa · pontos", ibov.valor.replace(" pts", ""),
-      diaSemana("Ibovespa", ibov.delta), ibov.barra, ibov.selo,
-      ibov.caminho, fechamentoDe(ibov), ibov, janelaHTML(ibov)),
-    dolar && bigCard("Dólar · PTAX venda", dolar.valorNum != null ? `R$ ${dolar.valorNum.toFixed(4).replace(".", ",")}` : dolar.valor,
-      diaSemana("Dólar PTAX venda", dolar.delta), dolar.barra,
-      "",
-      dolar.caminho, fechamentoDe(dolar), dolar, janelaHTML(dolar)),
+    selic && bigCard({
+      rot: "Selic · taxa básica", tile: selic, spark: selic.caminho,
+      num: selic.valor.replace(" a.a.", ""), unidade: "ao ano",
+      ref: selic.referencia || refDe(selic),
+      chips: (selic.delta ? chipBigTexto("dia", selic.delta) : "") +
+        (cdi12 && /\d/.test(cdi12.valor || "")
+          ? chipBigTexto("CDI 12 meses", cdi12.valor)
+          : cdiTicker ? chipBigTexto("CDI ao ano", cdiTicker.valor) : ""),
+      faixa: faixaBig(selic),
+    }),
+    ipca && bigCard({
+      rot: "Inflação · IPCA 12 meses", tile: ipca, spark: ipca.caminho,
+      num: ipca.valor,
+      ref: [ipca.refData ? `ref. ${ipca.refData}` : "", proxIpca]
+        .filter(Boolean).join(" · "),
+      chips: chipBig("vs mês anterior", parseNum(ipca.delta), " p.p."),
+      leitura: ipca.selo
+        ? `${ipca.selo.charAt(0).toUpperCase() + ipca.selo.slice(1)}.` : "",
+      faixa: faixaBig(ipca), janelaGrafico: janelaHTML(ipca),
+    }),
+    ibov && bigCard({
+      rot: "Ibovespa", tile: ibov, spark: ibov.caminho,
+      num: ibov.valor.replace(" pts", ""), unidade: "pontos",
+      ref: fechamentoDe(ibov),
+      chips: chipBig("dia", movIbov.dia, "%") +
+        chipBig("semana", movIbov.semana, "%"),
+      leitura: /máxima/.test(ibov.selo || "")
+        ? `${ibov.selo.replace(/^-/, "▼ −")}.` : "",
+      janelaGrafico: janelaHTML(ibov),
+    }),
+    dolar && bigCard({
+      rot: "Dólar · PTAX venda", tile: dolar, spark: dolar.caminho,
+      num: dolar.valorNum != null
+        ? `R$ ${dolar.valorNum.toFixed(4).replace(".", ",")}` : dolar.valor,
+      ref: fechamentoDe(dolar),
+      chips: chipBig("dia", movDolar.dia, "%") +
+        chipBig("semana", movDolar.semana, "%"),
+      janelaGrafico: janelaHTML(dolar),
+    }),
   ].filter(Boolean).join("");
   /* Ordem (23/12): motorista do dia (manchete + big4) -> cards
      "O que mexe com o Brasil" -> agenda -> notícias + montador.
@@ -4569,7 +4652,7 @@ function telaAlocacao(d) {
     ${carrego}
     <h2 class="secao-tit">Ordem de conversa · leitura de cenário${d.gerado_em ? ` · edição de ${esc(String(d.gerado_em).slice(8, 10))}/${esc(String(d.gerado_em).slice(5, 7))}` : ""}</h2>
     <div class="card prat">${rankingHTML}
-      <p class="nota">Ordem de conversa pela leitura de cenário e pelo risco de cada tipo, não pelo maior retorno do cenário abaixo: o cenário líquido pode ordenar diferente porque mistura taxa travada, carrego e hipótese de inflação. No empate da leitura, desempata o cenário. Produto específico é o que você digita no montador.</p>
+      <p class="nota">Ordem de conversa pela leitura de cenário e pelo risco de cada tipo, não pelo maior retorno do cenário abaixo: o cenário líquido pode ordenar diferente porque mistura taxa travada, carrego e hipótese de inflação. No empate da leitura, desempata o cenário.</p>
       ${isentoItem ? `<div class="prat-row prat-isento">
         <div class="prat-tipo"><span class="ordem-rank">fora da ordem · comparação líquida</span>
           <b>${esc(isentoItem.nome)}</b>

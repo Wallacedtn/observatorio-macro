@@ -3704,9 +3704,9 @@ class Exportador:
                       "",
             "spark": r.get("spark") or [],
             "spark_semana": r.get("spark_semana") or [],
-            # Horizontes do mapa (dia/semana/mês/3m/12m) calculados
-            # sobre a série datada; janela sem base é null e a tela
-            # mostra "sem série", sem estimar.
+            # Horizontes (dia/semana/mês/3m/12m/ano/ciclo) sobre a
+            # série datada; janela sem base é null, não vira chip e
+            # a ausência é declarada na nota única sob a grade.
             "horizontes": r.get("horizontes") or {},
             "faixa_12m": r.get("faixa_12m"),
             "faixa_longa": r.get("faixa_longa"),
@@ -5277,7 +5277,13 @@ class Exportador:
             last = frame.iloc[-1]
             alvo = self.pd.Timestamp(last["data"]) - self.pd.DateOffset(months=12)
             antigos = frame[frame["data"] <= alvo]
-            if antigos.empty or float(antigos.iloc[-1]["valor"]) == 0:
+            # Mesma tolerância do chip de 12m (base a até 30 dias do
+            # alvo): sem ela, buraco na série virava "retorno de
+            # 12 meses" contra base de 14+ meses, divergindo do chip.
+            if (antigos.empty
+                    or (alvo - self.pd.Timestamp(
+                        antigos.iloc[-1]["data"])).days > 30
+                    or float(antigos.iloc[-1]["valor"]) == 0):
                 return None, None
             return ((float(last["valor"]) / float(antigos.iloc[-1]["valor"]) - 1)
                     * 100, self.pd.Timestamp(last["data"]))
