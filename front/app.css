@@ -487,3 +487,60 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
   .prat-row{grid-template-columns:1fr;gap:8px}
   .ticker-track{gap:6px 16px}
 }
+
+/* Ao vivo 23/12 06:44 (Wallace olhou o site): desalinhamentos
+   REAIS vistos no screenshot, não genéricos. Ticker em 3 linhas
+   ragged, gráfico dos cards grandes em alturas diferentes,
+   buraco vazio ao lado de notícias/consolidado, tiles com
+   gráfico pulando conforme o texto, frase pronta com vazio
+   enorme, retorno torto. Correção por grade de linhas fixas. */
+/* ticker: grade 5x2, item inteiro numa linha */
+.ticker-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 22px}
+.ticker-track>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* cards grandes: linhas fixas — gráfico sempre na mesma altura */
+.big{display:grid;grid-template-rows:18px 38px 40px 46px auto auto 1fr auto;align-content:start}
+.big .rot{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .ctx{min-height:0}
+.big .spark{margin-top:0;align-self:end}
+.big .ref-det{min-height:34px}
+.big .t-cons{margin-top:2px}
+/* notícias x montador e consolidado x focus: sem buraco —
+   coluna curta acompanha (sticky) em vez de vazio embaixo */
+.grid2{align-items:start}
+.grid2>*:last-child{position:sticky;top:14px}
+/* agenda: esperado com respiro, metadado sem quebrar palavra */
+.ag-cols,.ag-row{grid-template-columns:46px 40px minmax(0,1fr) 92px 132px 52px}
+.ag-esp-meta,.ag-ant-meta{overflow-wrap:normal;word-break:normal}
+/* tiles: linhas fixas — nome/valor/delta/gráfico alinhados,
+   grupo com 5 tiles ocupa a largura toda igual ao de 6 */
+.tiles{grid-auto-flow:row}
+.tile{display:grid;grid-template-rows:34px 26px 36px 48px auto auto 1fr auto;align-content:start}
+.t-nome{min-height:0}
+.t-delta{min-height:0}
+.tile .spark,.tile .barra{margin-top:0;align-self:end}
+.tile .t-prox{margin-top:0;align-self:end}
+/* respostas: número na mesma altura, sem vazio antes da frase */
+.resp-resp{min-height:66px}
+.resp-nums{min-height:118px;align-content:start}
+.frase-pronta{margin-top:12px}
+.resp-grid>.card .resp-gatilho{margin-top:auto;padding-top:10px}
+/* vender: retorno em grade 3 colunas alinhadas, cautela igual */
+.ret-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prat-btn .btn{text-align:center}
+.grid2>.nao-card,.grid2>.card{height:100%}
+/* dados: colunas sem buraco no meio */
+.dados-tab{width:100%}
+@media(max-width:1100px){.ticker-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+  .ticker-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .big{grid-template-rows:auto auto auto auto auto auto auto auto}
+  .tile{grid-template-rows:auto auto auto auto auto auto auto auto}
+  .grid2>*:last-child{position:static}
+  .resp-resp,.resp-nums{min-height:0}
+  .ret-grid{grid-template-columns:1fr}
+}
+.tiles:has(>.tile:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.tiles:has(>.tile:nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.tiles:has(>.tile:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid2>*:last-child{align-self:start}
+.ticker-track{font-size:12px;gap:7px 14px}

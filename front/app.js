@@ -3101,7 +3101,7 @@ function telaAlocacao(d) {
       ${item.gatilho ? `<div class="resp-gatilho"><b>O que mudaria:</b> ${esc(semBp(glossar(item.gatilho)))}</div>` : ""}</div>
     <div class="prat-btn">${btnMontador(item)}
       ${(item.objetivos || []).filter(([o]) => o !== item.objetivo)
-        .map(([o, rot]) => `<button type="button" class="btn btn-montador btn-sec btn-chip" data-objetivo="${esc(o)}" data-tipo="${esc(item.tipo)}">${esc(rot)}</button>`).join("")}</div></div>`).join("");
+        .map(([o, rot]) => `<button type="button" class="btn btn-montador btn-sec btn-chip" data-objetivo="${esc(o)}" data-tipo="${esc(item.tipo)}">Montar mensagem · ${esc(rot)}</button>`).join("")}</div></div>`).join("");
 
   const sim = p.sim;
   const cenarioIpca = sim.ipca_mais_5a != null && p.focusIpca != null
@@ -3242,7 +3242,7 @@ function telaDados(d) {
     .replace(/fora da leitura aprovada/g, "não entra nesta edição")
     .replace(/sem dado na base/g, "sem dado coletado")
     .replace(/^—$/, "sem registro nesta edição");
-  const ausencias = (d.ausencias || []).map((a) => {
+  const ausencias = (d.ausencias || []).filter((a, i, arr) => !(/^[a-z_]+$/.test(a.secao || "") && arr.some((b) => b !== a && String(b.secao || "").toLowerCase().includes(String(a.secao).toLowerCase())))).map((a) => {
     let mot = motivoHumano(a.motivo);
     if (mot.includes("não entra (") && !mot.endsWith(")")) mot += ")";
     return `<tr><td>${esc(nomeHumano(a.secao))}</td><td class="sem txt-cell">${esc(mot)}</td></tr>`;
