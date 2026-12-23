@@ -30,7 +30,8 @@ def test_overnight_reading_declara_snapshot_e_ref():
             {"label": "Nasdaq futuro", "variation": 1.2, "ref": "18/12/2026"},
             {"label": "VIX", "variation": -5.0, "ref": "18/12/2026"}]
     text = abertura.overnight_reading(rows)
-    assert "favorável ao risco" in text and "não tempo real" in text
+    # Rodada 23/12: frase genérica sai, mecanismo pro Brasil entra.
+    assert "ajuda bolsa e real aqui" in text and "não tempo real" in text
     assert abertura.overnight_reading([]) is None
 
 

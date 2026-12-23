@@ -98,6 +98,16 @@ def week_change(pairs, *, mode: str = "pct") -> dict | None:
 _JANELAS = (("semana", 7, 4), ("mes", 30, 7),
             ("meses3", 91, 14), ("meses12", 365, 30))
 
+# Ciclo de alta da Selic (auditoria 23/12/2026): mínima de 10,50%
+# de 09/05/2024 a 18/09/2024, primeira alta em 19/09/2024, pico de
+# 15% de 19/06/2025 a 18/03/2026. A véspera da primeira alta é a
+# base do horizonte "ciclo" e da faixa do ciclo — só onde a série
+# alcança essa data com observação real; série que começa depois
+# (dólar/UST/Brent/VIX/minério/DXY desde dez/2024) não ganha o
+# rótulo de ciclo, ganha a própria janela declarada.
+CICLO_INICIO = "2024-09-18"
+SELIC_MINIMA_INICIO = "2024-05-09"
+
 
 def _pares_limpos(pairs) -> dict:
     by_date: dict = {}
@@ -119,7 +129,8 @@ def horizontes_de(pairs, *, mode: str = "pct") -> dict:
     """
     by_date = _pares_limpos(pairs)
     out = {"dia": None, "semana": None, "mes": None,
-           "meses3": None, "meses12": None}
+           "meses3": None, "meses12": None, "ano": None,
+           "ciclo": None}
     if len(by_date) < 2:
         return out
     dates = sorted(by_date)
@@ -139,8 +150,84 @@ def horizontes_de(pairs, *, mode: str = "pct") -> dict:
                       if target - pd.Timedelta(days=tol) <= d <= target]
         if candidates:
             out[nome] = delta(by_date[candidates[-1]])
+    # Ano (YTD): base é a última observação de dezembro do ano
+    # anterior. Série que só começa em janeiro não tem fechamento
+    # do ano anterior — sem base, sem chip (não é "desde janeiro").
+    fim_ano_anterior = pd.Timestamp(year=last_date.year - 1,
+                                    month=12, day=31)
+    if last_date > fim_ano_anterior:
+        cand_ano = [d for d in dates
+                    if fim_ano_anterior - pd.Timedelta(days=31)
+                    <= d <= fim_ano_anterior]
+        if cand_ano:
+            out["ano"] = delta(by_date[cand_ano[-1]])
+    # Ciclo: base é a observação da véspera da primeira alta da
+    # Selic (18/09/2024), tolerância de 10 dias para trás. Série
+    # que começa depois disso não alcança o ciclo: None declarado,
+    # nunca variação desde o início da série renomeada de ciclo.
+    inicio_ciclo = pd.Timestamp(CICLO_INICIO)
+    if last_date > inicio_ciclo:
+        cand_ciclo = [d for d in dates
+                      if inicio_ciclo - pd.Timedelta(days=10)
+                      <= d <= inicio_ciclo]
+        if cand_ciclo:
+            out["ciclo"] = delta(by_date[cand_ciclo[-1]])
     return {k: (round(v, 4) if v is not None else None)
             for k, v in out.items()}
+
+
+_MESES_CURTOS = ("jan", "fev", "mar", "abr", "mai", "jun",
+                 "jul", "ago", "set", "out", "nov", "dez")
+
+
+def faixa_longa_de(pairs) -> dict | None:
+    """Faixa da janela mais longa honesta que a série sustenta.
+
+    Série que alcança a véspera da primeira alta da Selic
+    (18/09/2024) ganha a faixa do ciclo, rotulada como ciclo.
+    Série mais curta ganha a própria janela declarada ("desde
+    dez/2024 · ~2 anos", "desde nov/2025") — nunca o rótulo de
+    ciclo que ela não alcança. Sem série suficiente (menos de 40
+    observações ou menos de ~6 meses de janela: ANBIMA com 1 data
+    na cópia, DI com 1 observação por contrato), devolve None e a
+    tela declara a ausência em vez de fabricar faixa.
+
+    ``posicao``: 0 = fundo da faixa, 100 = topo. ``percentil``:
+    parcela das observações da janela abaixo do nível atual
+    (régua declarada, só com série suficiente).
+    """
+    by_date = _pares_limpos(pairs)
+    if len(by_date) < 40:
+        return None
+    dates = sorted(by_date)
+    last_date, last = dates[-1], by_date[dates[-1]]
+    inicio_ciclo = pd.Timestamp(CICLO_INICIO)
+    if dates[0] <= inicio_ciclo < last_date:
+        janela = [d for d in dates if d >= inicio_ciclo]
+        rotulo = "ciclo de alta da Selic · desde 18/09/2024"
+        janela_nome = "ciclo"
+        desde = inicio_ciclo
+    else:
+        janela = dates
+        desde = dates[0]
+        janela_nome = "serie"
+        rotulo = (f"desde {_MESES_CURTOS[desde.month - 1]}/"
+                  f"{desde.year}")
+        anos = (last_date - desde).days / 365.25
+        if anos >= 1.5:
+            rotulo += f" · ~{round(anos)} anos"
+    if len(janela) < 40 or (last_date - janela[0]).days < 180:
+        return None
+    valores = [by_date[d] for d in janela]
+    lo, hi = min(valores), max(valores)
+    if hi == lo:
+        return None
+    return {"min": round(lo, 4), "max": round(hi, 4),
+            "posicao": round((last - lo) / (hi - lo) * 100),
+            "percentil": round(percentile_rank(valores, last)),
+            "desde": desde.strftime("%d/%m/%Y"),
+            "rotulo": rotulo, "janela": janela_nome,
+            "obs": len(valores)}
 
 
 def faixa_12m_de(pairs) -> dict | None:
@@ -539,6 +626,7 @@ def _linha_overnight_serie(root, agora, *, group, label, relative,
         "spark_semana": spark_semana,
         "horizontes": horizontes,
         "faixa_12m": faixa_12m_de(pairs),
+        "faixa_longa": faixa_longa_de(pairs),
         "spark_12m": spark_12m_de(pairs),
         "group": group,
         "parcial": parcial,
@@ -653,6 +741,7 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "week_delta": week_delta,
                 "horizontes": horizontes,
                 "faixa_12m": faixa_12m_de(pairs),
+                "faixa_longa": faixa_longa_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
                 "parcial": parcial_de(parte, ref_ts),
                 "fonte": f"B3 DerivativeQuotation/DI1, contrato {ticker} "
@@ -699,6 +788,7 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "week_delta": week_delta,
                 "horizontes": horizontes,
                 "faixa_12m": faixa_12m_de(pairs),
+                "faixa_longa": faixa_longa_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
                 "parcial": parcial_de(ifix, ref_ts),
                 "fonte": ("B3 oficial (indexStatisticsProxy) + Yahoo "
@@ -758,7 +848,7 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
         # pregões pintava vermelho ao lado de semana verde (S&P, 21/12):
         # leitor via contradição, e era contradição visual mesmo.
         spark, spark_semana = [], []
-        horizontes, faixa_12m, spark_12m = {}, None, []
+        horizontes, faixa_12m, faixa_longa, spark_12m = {}, None, None, []
         if column.endswith("_var_pct"):
             week, week_delta = ("semana indisponível: só a variação do dia "
                                 "é coletada, sem nível"), None
@@ -805,12 +895,14 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
                 horizontes = {**horizontes,
                               "dia": round(float(variation), 4)}
             faixa_12m = faixa_12m_de(pairs)
+            faixa_longa = faixa_longa_de(pairs)
             spark_12m = spark_12m_de(pairs)
         rows.append({
             "spark": spark,
             "spark_semana": spark_semana,
             "horizontes": horizontes,
             "faixa_12m": faixa_12m,
+            "faixa_longa": faixa_longa,
             "spark_12m": spark_12m,
             "group": grupo,
             "parcial": parcial,
@@ -867,12 +959,16 @@ def overnight_reading(rows: list[dict]) -> str | None:
     if not fut:
         return None
     avg = sum(fut) / len(fut)
+    # Frase genérica sai: a leitura diz o mecanismo pro Brasil com
+    # o número ao lado, ou não diz nada além dos números.
     if avg >= 0.3 and (vix is None or vix <= 0):
-        mood = "vento externo favorável ao risco"
+        mood = ("ambiente externo ajuda bolsa e real aqui "
+                "(menos pressão sobre dólar e curva)")
     elif avg <= -0.3 and (vix is None or vix >= 0):
-        mood = "vento externo de aversão a risco"
+        mood = ("ambiente externo pressiona dólar e bolsa aqui, "
+                "mesmo sem notícia brasileira")
     else:
-        mood = "vento externo misto/sem direção clara"
+        mood = "sem sinal conjunto dos futuros e do VIX"
     fut_ref = next((by_label[k]["ref"] for k in ("S&P 500 futuro", "Nasdaq futuro")
                     if k in by_label), None)
     parts = [f"Futuros EUA {term.fmt_br(avg, 2, '%', signed=True)} em média"
@@ -931,6 +1027,7 @@ def brazil_close_rows(root: Path, approved: set[str],
             "horizontes": horizontes_de(
                 pairs, mode="pct" if delta_mode == "pct" else "pp"),
             "faixa_12m": faixa_12m_de(pairs),
+            "faixa_longa": faixa_longa_de(pairs),
             "spark_12m": spark_12m_de(pairs),
         })
 
@@ -974,6 +1071,7 @@ def brazil_close_rows(root: Path, approved: set[str],
                 # Horizontes em p.p. (a tela não usa bp na face).
                 "horizontes": horizontes_de(pares_pre, mode="pp"),
                 "faixa_12m": faixa_12m_de(pares_pre),
+                "faixa_longa": faixa_longa_de(pares_pre),
                 "spark_12m": spark_12m_de(pares_pre),
             })
             if vertex["years"] == 5 and vertex.get("real") is not None:
@@ -994,6 +1092,7 @@ def brazil_close_rows(root: Path, approved: set[str],
                     "week_delta": week_delta,
                     "horizontes": horizontes_de(pares_real, mode="pp"),
                     "faixa_12m": faixa_12m_de(pares_real),
+                    "faixa_longa": faixa_longa_de(pares_real),
                     "spark_12m": spark_12m_de(pares_real),
                 })
     else:

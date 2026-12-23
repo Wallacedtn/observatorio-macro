@@ -882,7 +882,8 @@ def test_proximos_dias_igual_prototipo_opcao1():
     assert "grid-template-columns:50px 42px minmax(0,1fr) 64px 118px 54px" in css
     assert "<span>Data</span><span>Hora</span><span>Dado</span>" in app
     assert '<span class="r">Anterior</span>' in app
-    assert "Esperado / ref." in app
+    # Rodada 23/12: Anterior | Esperado | Resultado sempre.
+    assert ">Esperado</span>" in app and ">Resultado</span>" in app
     assert "Anterior → esperado" not in app
     # Números lado a lado: duas células próprias, sem empilhar.
     assert 'class="ag-nums-m' in app and ".ag-nums-m{display:contents}" in css

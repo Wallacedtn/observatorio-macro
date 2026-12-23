@@ -986,16 +986,23 @@ def _spark_semana(frame, abertura):
     return valores if len(valores) >= 2 and valores[0] != valores[-1] else []
 
 
-def _escada(frame, meses: int = 24):
+def _escada(frame, meses: int = 24, desde: str | None = None,
+            rotulo: str | None = None):
     """Escada de decisões (Wallace 21/12): série em degrau parada na
-    janela curta (Selic 30 pregões reta) ganha gráfico dos últimos
-    24 meses, degrau em cada mudança, x proporcional ao tempo.
+    janela curta (Selic 30 pregões reta) ganha gráfico de degraus,
+    x proporcional ao tempo. Para a Selic, a janela é o ciclo
+    inteiro (desde a mínima de 10,50% em 09/05/2024): 24 meses
+    cortavam a mínima e o gráfico começava no meio da alta.
     Sem mudança na janela, sem gráfico (nada de reta disfarçada)."""
     serie = _serie_limpa(frame)
     if serie is None:
         return None
     fim = serie.iloc[-1]["data"]
-    inicio = fim - __import__("pandas").DateOffset(months=meses)
+    if desde:
+        inicio = __import__("pandas").Timestamp(desde)
+        meses = max(1, round((fim - inicio).days / 30.44))
+    else:
+        inicio = fim - __import__("pandas").DateOffset(months=meses)
     antes = serie[serie["data"] <= inicio]
     if antes.empty:
         return None
@@ -1010,7 +1017,8 @@ def _escada(frame, meses: int = 24):
         return None
     degraus.append([fim.strftime("%Y-%m-%d"), degraus[-1][1]])
     return {"inicio": degraus[0][0], "fim": degraus[-1][0],
-            "meses": meses, "degraus": degraus}
+            "meses": meses, "degraus": degraus,
+            "rotulo": rotulo or ""}
 
 
 def _referencia_detalhe(nome, frame, valor, leitura=""):
@@ -1396,6 +1404,147 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
               "perde na marcação." if _pressiona else
               "Fato: dado divulgado abaixo do esperado abre espaço "
               "pra Selic cair; o pré travado valoriza na marcação."))
+        return selos[:3]
+    # Fato com canal macro sem verbo de preço (auditoria 23/12:
+    # fiscal/reforma/tarifa/commodity saíam sem selo). Direção só
+    # do fato publicado; dois lados defensáveis = ▲▼ sem azul;
+    # opinião vaga ("pode comprometer", "desafios") segue sem selo.
+    _agro = tem("soja", "milho", "trigo", "cafe", "acucar")
+    if _agro and not tem("deve", "pode"):
+        if tem("caem", "cai", "caiu", "cairam", "em queda",
+               "recuam", "recua"):
+            selo("pré", "favorece",
+                 "Fato: commodity de alimento em queda alivia o "
+                 "preço de comida e a inflação esperada; a curva "
+                 "tende a fechar e o pré travado valoriza na "
+                 "marcação.")
+        elif tem("sobem", "sobe", "subiu", "subiram", "em alta",
+                 "avancam", "avanca"):
+            selo("pré", "pressiona",
+                 "Fato: commodity de alimento em alta pressiona o "
+                 "preço de comida e a inflação esperada; a curva "
+                 "tende a abrir e quem tem pré longo perde na "
+                 "marcação.")
+    if tem("minerio de ferro") and not tem("deve", "pode"):
+        if tem("sobe", "subiu", "em alta", "avanca", "avancou"):
+            selo("bolsa", "favorece",
+                 "Fato: minério em alta sustenta receita de "
+                 "exportação e de mineradora; quem está em ações "
+                 "ganha.")
+        elif tem("cai", "caiu", "em queda", "recua", "recuou"):
+            selo("bolsa", "pressiona",
+                 "Fato: minério em queda derruba receita de "
+                 "exportação e de mineradora; quem está em ações "
+                 "perde.")
+    if not tem("deve", "pode", "quer ", "pretende"):
+        if tem("arrecadacao") and tem(
+                "sobe", "subiu", "em alta", "recorde", "cresce",
+                "cresceu", "aumenta", "aumentou"):
+            selo("pré", "favorece",
+                 "Fato: arrecadação maior reduz a necessidade de "
+                 "o governo se endividar; prêmio do prazo longo "
+                 "tende a cair e o pré travado valoriza.")
+        elif tem("arrecadacao") and tem(
+                "cai", "caiu", "em queda", "recua", "recuou"):
+            selo("pré", "pressiona",
+                 "Fato: arrecadação menor aumenta a necessidade "
+                 "de o governo se endividar; prêmio do prazo longo "
+                 "tende a subir e quem tem pré longo perde na "
+                 "marcação.")
+        if tem("superavit primario", "superavit do governo",
+               "superavit fiscal"):
+            selo("pré", "favorece",
+                 "Fato: superávit primário reduz a trajetória da "
+                 "dívida; prêmio do prazo longo tende a cair e o "
+                 "pré travado valoriza.")
+        if tem("deficit primario") and tem(
+                "aumenta", "aumentou", "sobe", "subiu", "maior"):
+            selo("pré", "pressiona",
+                 "Fato: déficit primário maior acelera a dívida; "
+                 "prêmio do prazo longo tende a subir e quem tem "
+                 "pré longo perde na marcação.")
+        if tem("corte de gastos", "contencao de gastos",
+               "congelamento de gastos") and tem(
+                "anuncia", "anunciado", "aprovado", "aprova",
+                "decide", "decidiu"):
+            selo("pré", "favorece",
+                 "Fato: contenção de gasto decidida alivia a "
+                 "trajetória da dívida; prêmio do prazo longo "
+                 "tende a cair e o pré travado valoriza.")
+        if tem("inadimplencia") and tem(
+                "sobe", "subiu", "em alta", "aumenta", "aumentou"):
+            selo("bolsa", "pressiona",
+                 "Fato: inadimplência subindo aumenta a perda de "
+                 "quem emprestou; ação de banco e de varejo sofre.")
+        elif tem("inadimplencia") and tem(
+                "cai", "caiu", "em queda", "recua", "recuou"):
+            selo("bolsa", "favorece",
+                 "Fato: inadimplência caindo reduz a perda de quem "
+                 "emprestou; ação de banco e de varejo ganha.")
+        if tem("concessoes de credito", "credito concedido") and tem(
+                "sobem", "sobe", "subiu", "em alta", "cresce"):
+            selo("bolsa", "favorece",
+                 "Fato: crédito sendo concedido sustenta consumo e "
+                 "receita de banco; quem está em ações ganha.")
+    # Tarifa/proteção e reforma tributária: canal existe, direção
+    # por classe pode ser oposta — fato decidido ganha seta por
+    # classe; intenção/projeção fica ▲▼ sem azul (sem número com
+    # base comparável, azul seria invenção).
+    if tem("tarifa sobre import", "tarifas sobre import",
+           "imposto de importacao", "proteger a industria",
+           "proteger industria", "protecao a industria",
+           "taxar importac", "taxacao de importac"):
+        if tem("prepara", "estuda", "quer ", "pretende", "planeja",
+               "pode", "deve", "avalia"):
+            proj("pré", None,
+                 "Projeção: proteção à indústria encareceria o "
+                 "importado e pressionaria preço e inflação (▼ no "
+                 "pré); é intenção declarada, sem decisão nem "
+                 "número com base comparável — sem azul.")
+            proj("bolsa", None,
+                 "Projeção: a mesma proteção sustentaria a receita "
+                 "da indústria local (▲ na bolsa); intenção "
+                 "declarada não é fato, por isso ▲▼ sem azul.")
+        else:
+            selo("pré", "pressiona",
+                 "Fato: tarifa/proteção decidida encarece o "
+                 "importado e pressiona preço e inflação; a curva "
+                 "tende a abrir e quem tem pré longo perde.")
+            selo("bolsa", "favorece",
+                 "Fato: tarifa/proteção decidida sustenta a "
+                 "receita da indústria local; quem está em ações "
+                 "do setor ganha.")
+        return selos[:3]
+    if tem("reforma tributaria", "tributaria", "cbs", "ibs") and tem(
+            "arrecadar", "arrecadacao", "aliquota",
+            "carga tributaria"):
+        proj("pré", None,
+             "Projeção: arrecadação maior aliviaria a dívida e o "
+             "prêmio do prazo longo (▲ no pré); sem base comparável "
+             "coletada pra dizer se é mais que o esperado, sem "
+             "azul.")
+        proj("bolsa", None,
+             "Projeção: o mesmo aumento é custo pra empresa e pode "
+             "comprimir lucro (▼ na bolsa); sem o desenho final, "
+             "▲▼ sem azul.")
+        return selos[:3]
+    # Adiamento só sela como fato/acordo publicado; elogio ou
+    # opinião sobre o adiamento ("setor elogia/vê como positivo")
+    # é opinião, sem selo.
+    if tem("reforma tributaria", "tributaria") and (
+            tem("acordo por adiamento", "adiamento segue valido",
+                "adiamento aprovado", "adiamento decidido",
+                "adia a reforma", "reforma tributaria adiada",
+                "tributaria adiada")):
+        proj("pré", None,
+             "Fato com dois lados: adiamento posterga a "
+             "arrecadação nova e mantém a pressão sobre a dívida "
+             "(▼ no pré); sem número com base comparável, sem "
+             "azul.")
+        proj("bolsa", None,
+             "Fato com dois lados: adiamento alivia o custo de "
+             "adaptação das empresas no curto prazo (▲ na bolsa); "
+             "sem saber o desenho final, ▲▼ sem azul.")
         return selos[:3]
     if not expectativa:
         # Componente subindo pressionando a inflação é fato contra o
@@ -2520,16 +2669,28 @@ class Exportador:
                         "segue pagando acima da inflação, sem folga"
                         if _real > 0 else
                         "não está pagando acima da inflação")
+                # Sem frase genérica: o risco do título longo só
+                # entra com o número que o sustenta (dívida em 12m);
+                # sem ele, a frase fica só no fato do pós-fixado.
+                _risco_longo = (
+                    f"; o título longo segue refém da dívida, que "
+                    f"subiu {term.fmt_br(divida_12m, 1, ' p.p.')} em "
+                    "12 meses e mantém o prêmio do prazo alto"
+                    if divida_12m is not None and divida_12m > 0
+                    else "")
                 frases.append(
-                    f"Na prática, a renda fixa pós-fixada {_pos}, "
-                    "enquanto título longo continua sensível a qualquer "
-                    "piora fiscal ou de inflação.")
+                    f"Na prática, a renda fixa pós-fixada {_pos}"
+                    f"{_risco_longo}.")
             elif selic is not None:
                 frases.append(
                     f"A Selic está em {term.fmt_br(selic, 2, '%')} ao ano; "
                     "sem inflação aprovada nesta edição, não fecho a conta "
                     "do ganho acima da inflação.")
-            if divida_12m is not None and divida_12m > 0:
+            # Dívida já entrou com número na frase do pós-fixado
+            # (fato uma vez); aqui ela só aparece se aquela frase
+            # não existiu (Selic sem IPCA aprovado).
+            if (divida_12m is not None and divida_12m > 0
+                    and not (selic is not None and ipca12 is not None)):
                 frases.append(
                     f"O ponto de atenção é a dívida pública, que subiu "
                     f"{term.fmt_br(divida_12m, 1, ' p.p.')} em 12 meses e "
@@ -2670,6 +2831,7 @@ class Exportador:
                 "semana": semana,
                 "horizontes": row.get("horizontes") or {},
                 "faixa_12m": row.get("faixa_12m"),
+                "faixa_longa": row.get("faixa_longa"),
                 "spark_12m": row.get("spark_12m") or [],
                 # Coleta intraday (DI/IFIX) é parcial, não fechamento;
                 # fonte declarada quando a linha a carrega.
@@ -3325,6 +3487,7 @@ class Exportador:
             # mostra "sem série", sem estimar.
             "horizontes": r.get("horizontes") or {},
             "faixa_12m": r.get("faixa_12m"),
+            "faixa_longa": r.get("faixa_longa"),
             "spark_12m": r.get("spark_12m") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
         } for r in rows]
@@ -3471,9 +3634,17 @@ class Exportador:
         if spark_semana:
             spark_semana[-1] = _round(valor, 4)
         # Série parada na janela curta (Selic): escada de decisões
-        # 24 meses em vez de card sem gráfico ou reta muda.
-        escada = (_escada(spark_frame)
-                  if spark and max(spark) == min(spark) else None)
+        # do ciclo inteiro (desde a mínima de 10,50% em 09/05/2024)
+        # em vez de card sem gráfico ou reta muda; 24 meses cortavam
+        # a mínima e escondiam de onde a alta partiu.
+        escada = (_escada(
+            spark_frame,
+            desde=(self.m["abertura"].SELIC_MINIMA_INICIO
+                   if nome == "Meta Selic" else None),
+            rotulo=("ciclo de alta da Selic, desde a mínima de "
+                    "10,50% (09/05/2024)" if nome == "Meta Selic"
+                    else None))
+            if spark and max(spark) == min(spark) else None)
         return {**base, "spark": spark, "spark_janela": spark_janela,
                 "escada": escada,
                 "spark_delta": spark_delta, "spark_semana": spark_semana,
@@ -4270,8 +4441,12 @@ class Exportador:
                 anterior_curva = curve.get("previous_date")
                 dias_curva = ((curve["date"] - anterior_curva).days
                               if anterior_curva is not None else None)
+                # "1 mês" só com leitura anterior a 23–37 dias:
+                # delta contra 08/09 rotulado de mês era o defeito
+                # (auditoria 23/12); fora da janela, a data manda.
                 janela_curva = (
-                    "em ~1 mês" if dias_curva is not None and dias_curva <= 45
+                    "em ~1 mês" if dias_curva is not None
+                    and 23 <= dias_curva <= 37
                     else f"desde {anterior_curva:%d/%m/%Y} (leitura anterior "
                          "na base, com buraco entre as datas)"
                     if anterior_curva is not None
@@ -4299,9 +4474,24 @@ class Exportador:
                 "delta_pregao_anterior_bp": (
                     term.fmt_br(v["delta_day_bp"], 0, " bp", signed=True)
                     if v["delta_day_bp"] is not None else AUSENTE),
+                # delta_bp é contra a leitura anterior na base,
+                # seja ela de quando for: só vira "1 mês" com a
+                # anterior a 23–37 dias (08/09 não é mês de 22/12).
+                # Fora disso, o delta vai com a data dele.
                 "delta_1mes_bp": (
                     term.fmt_br(v["delta_bp"], 0, " bp", signed=True)
+                    if v["delta_bp"] is not None
+                    and curve.get("previous_date") is not None
+                    and 23 <= (curve["date"]
+                               - curve["previous_date"]).days <= 37
+                    else AUSENTE),
+                "delta_anterior_bp": (
+                    term.fmt_br(v["delta_bp"], 0, " bp", signed=True)
                     if v["delta_bp"] is not None else AUSENTE),
+                "anterior_data": (
+                    curve["previous_date"].strftime("%d/%m/%Y")
+                    if curve.get("previous_date") is not None
+                    else None),
             } for v in vertices],
             "serie": {  # curva completa p/ gráfico do front
                 "anos": [_round(a, 3) for a in curve["years"]],

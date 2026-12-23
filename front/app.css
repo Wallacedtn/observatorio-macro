@@ -691,3 +691,30 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cons-frente{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;align-items:center}
 .cb-card .cb-chips:empty{display:none}
 @media(max-width:760px){.ag-feriado{padding:9px 16px}.biblioteca{padding:12px}}
+
+/* Rodada ciclo/faixa 23/12: agenda com Anterior | Esperado |
+   Resultado sempre (cabeçalho não troca de semântica quando um
+   item sai); barra de surpresa neutra; faixa longa com percentil
+   declarado no card. Mesma escala tipográfica da agenda. */
+.ag-cols,.ag-row{grid-template-columns:46px 40px minmax(0,1fr) 84px 118px 104px 52px;column-gap:12px}
+.ag-row.sem-nums{grid-template-columns:46px 40px minmax(0,1fr) 84px 118px 104px 52px}
+.ag-row.sem-nums .ag-ev{grid-column:3/7}
+.ag-row.sem-nums .ag-imp{grid-column:7}
+.ag-surpresa{margin-top:5px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.ag-surpresa-barra{display:block;width:72px;height:5px;background:#1a2740;border-radius:99px;overflow:hidden}
+.ag-surpresa-barra i{display:block;height:100%;background:#93a1b8;border-radius:99px}
+.ag-surpresa-rot{font-size:11px;color:#9fb0c6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cb-faixa span:nth-child(2){text-align:center}
+@media(max-width:760px){
+  .ag-row,.ag-row.sem-nums{grid-template-columns:62px minmax(0,1fr) auto}
+  .ag-row.sem-nums .ag-ev{grid-column:2}
+  .ag-row.sem-nums .ag-imp{grid-column:3}
+  .ag-nums-m{gap:18px;flex-wrap:wrap}
+  .ag-num-futuro{display:none}
+  .ag-surpresa{align-items:flex-start}
+}
+.ag-cols,.ag-row{grid-template-columns:46px 40px minmax(0,1fr) 84px 134px 112px 52px}
+.ag-row.sem-nums{grid-template-columns:46px 40px minmax(0,1fr) 84px 134px 112px 52px}
+.ag-ref{overflow-wrap:break-word}
+.cb-faixa>span:first-child,.cb-faixa>span:last-child{white-space:nowrap}
+@media(max-width:760px){.ag-row,.ag-row.sem-nums{grid-template-columns:62px minmax(0,1fr) auto}}

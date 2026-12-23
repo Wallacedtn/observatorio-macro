@@ -224,5 +224,6 @@ def test_coletor_fusos_bls_e_ibge_html():
 def test_front_pos_divulgacao_espelho():
     app = (ROOT / "front/app.js").read_text(encoding="utf-8")
     assert "divulgadoHoje" in app and "veio em" in app
-    assert "Esperado / ref." in app
+    # Rodada 23/12: cabeçalho fixo Anterior | Esperado | Resultado.
+    assert ">Esperado</span>" in app and ">Resultado</span>" in app
     assert "!e.divulgado" in app

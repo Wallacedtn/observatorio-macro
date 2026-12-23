@@ -46,15 +46,17 @@ def test_selo_projecao_sem_azul_sem_base():
         "inflacao",
         "Inflação, IA e dívida: Os maiores desafios para os bancos centrais em 2027",
         {})
-    assert selos and all(s["estado"] == "projecao" and s["espera"] is None
-                         for s in selos), selos
+    # Rodada 23/12: título de desafios sem fato nem projeção com
+    # base é dúvida — sem selo (antes esperava ▲▼ genérico).
+    assert selos == [], selos
     soja = ef.selos_noticia(
         "inflacao",
         "Soja, milho e trigo caem em Chicago enquanto operadores aguardam relatório de inflação dos EUA",
         {})
-    # Contrato 23/12: prévia de release sem marcador na agenda =
-    # sem selo (não projeta "quando sair" sem release confirmado).
-    assert soja == [], soja
+    # Rodada 23/12: queda de commodity de alimento é fato com
+    # canal (alivia inflação esperada), não prévia de release.
+    assert [(s["classe"], s["estado"], s["direcao"]) for s in soja] == [
+        ("pré", "fato", "favorece")], soja
 
 
 def test_front_espelho():
