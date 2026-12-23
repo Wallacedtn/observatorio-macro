@@ -721,7 +721,9 @@ def motivo_overnight(ativo: str, noticias: list[dict]) -> str:
 # notícia de anteontem não explica o número de hoje.
 _PQ_TERMOS = [
     (("brent", "wti", "petroleo"),
-     ("petroleo", "brent", "wti", "opep", "opec", "barril")),
+     ("petroleo", "brent", "wti", "opep", "opec", "barril",
+      "ira", "ormuz", "eia", "estoques de petroleo",
+      "crude oil", "oil prices")),
     (("minerio",), ("minerio de ferro", "minerio", "vale", "aco na china",
                     "demanda da china")),
     (("vix",), ("vix", "aversao a risco", "fuga de risco",
@@ -731,10 +733,10 @@ _PQ_TERMOS = [
                            "banco central americano")),
     (("prefixada", "pre 10", "di futuro"),
      ("taxas dos dis", "juros futuros", "curva de juros", "ipca-15",
-      "ipca", "selic", "copom", "fiscal", "divida",
-      "focus")),
-    (("ipca+",), ("ipca-15", "ipca", "tesouro ipca",
-                  "juro real")),
+      "ipca", "previa da inflacao", "inflacao", "selic", "copom",
+      "fiscal", "divida", "focus")),
+    (("ipca+",), ("ipca-15", "ipca", "previa da inflacao",
+                  "inflacao", "tesouro ipca", "juro real")),
     (("dolar", "ptax"), ("dolar", "cambio", "real se", "real cai",
                          "real sobe")),
     (("ibovespa", "ifix"), ("ibovespa", "bolsa", "acoes", "b3")),
@@ -5581,6 +5583,20 @@ class Exportador:
             raw = term.read_csv(self.raiz, "data/noticias/noticias.csv")
             curated = self.m["conteudo_curadoria"].prepare_editorial_news(
                 raw, today=self.pd.Timestamp(self.agora.replace(tzinfo=None)), days=2)
+            # Pool completo p/ "Por que hoje": casar só nas 12 da face
+            # perdia a notícia que explica o card (Brent 23/12: queda
+            # forte, notícia de petróleo fora do top 12 -> bloco vazio).
+            self._pool_noticias = [{
+                "titulo": str(r.get("titulo") or ""),
+                "resumo": str(r.get("resumo") or ""),
+                "fonte": str(r.get("fonte") or ""),
+                "url": str(r.get("link") or ""),
+                "data": (r["data"].strftime("%d/%m/%Y")
+                         if hasattr(r.get("data"), "strftime") else ""),
+                "publicado_em": (r["data"].isoformat()
+                                 if hasattr(r.get("data"), "isoformat")
+                                 else ""),
+            } for _, r in curated.iterrows()]
             selected = self.m["conteudo_curadoria"].select_editorial_highlights(
                 curated, limit=24)
             items = list(self.m["content_lens"].build_content_briefing(
@@ -5828,8 +5844,9 @@ class Exportador:
         allocation = self.m["investment_lens"].build_allocation_view(data)
         agenda, agenda_rotulo = self.agenda(data)
         noticias = self.noticias(agenda, data)
-        overnight, overnight_leitura = self.overnight(noticias)
-        mudou = self.mudou(noticias)
+        pool = getattr(self, "_pool_noticias", None) or noticias
+        overnight, overnight_leitura = self.overnight(pool)
+        mudou = self.mudou(pool)
         term = self.m["term"]
         # Frescor declarado na edição: o front compara com o relógio
         # do leitor e mostra banner honesto se a automação atrasar

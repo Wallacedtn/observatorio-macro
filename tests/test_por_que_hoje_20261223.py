@@ -79,3 +79,15 @@ def test_pre_com_ipca15_relevante():
                         fonte="Agência Brasil")]
     q = ef.por_que_hoje("Prefixada 10a (ANBIMA)", -0.05, noticias, HOJE)
     assert q and q["fonte"] == "Agência Brasil"
+
+
+def test_brent_titulo_ira_ormuz_casa():
+    # 23/12 real: queda veio de Trump afastar ataque ao Irã + estoque
+    # EUA acima do esperado; título sem a palavra petróleo precisa
+    # casar pelo contexto (Irã/Ormuz), com direção coerente.
+    noticias = [noticia(
+        "Petróleo cai após Trump afastar ataque ao Irã e estoque dos EUA subir")]
+    assert ef.por_que_hoje("Petróleo Brent", -6.07, noticias, HOJE)
+    so_contexto = [noticia("Trump diz não ter plano imediato de atacar o Irã; "
+                           "petróleo recua")]
+    assert ef.por_que_hoje("Petróleo Brent", -6.07, so_contexto, HOJE)

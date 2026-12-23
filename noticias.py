@@ -71,6 +71,10 @@ RSS_FED_PRESS_ALL = "https://www.federalreserve.gov/feeds/press_all.xml"
 RSS_FED_PRESS_MONETARY = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 RSS_FED_SPEECHES = "https://www.federalreserve.gov/feeds/speeches.xml"
 RSS_BOE_NEWS = "https://www.bankofengland.co.uk/rss/news"
+# Energia oficial EUA (EIA Today in Energy, RSS público verificado
+# 23/12/2026): contexto de petróleo/estoques p/ card de Brent; sem
+# fonte de commodity, queda forte ficava sem notícia que correlacione.
+RSS_EIA_TODAY_IN_ENERGY = "https://www.eia.gov/rss/todayinenergy.xml"
 
 OECD_BASE = "https://www.oecd.org"
 OECD_NEWSROOM_URL = f"{OECD_BASE}/en/about/newsroom.html"
@@ -1496,6 +1500,11 @@ def atualizar_noticias_multifonte_csv(
         {
             "fonte": "Banco do Japão",
             "rss_url": RSS_BOJ_WHATSNEW,
+            "escopo": "Global",
+        },
+        {
+            "fonte": "EIA (energia EUA)",
+            "rss_url": RSS_EIA_TODAY_IN_ENERGY,
             "escopo": "Global",
         },
         {
