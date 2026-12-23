@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "status": "atencao",
-  "gerado_em": "2026-12-23T00:26:06-03:00",
+  "status": "ok",
+  "gerado_em": "2026-12-23T10:08:23-03:00",
   "resumo": {
-    "ok": 22,
-    "atencao": 2,
+    "ok": 24,
+    "atencao": 0,
     "erro": 0
   },
   "fontes": [
@@ -20,11 +20,11 @@
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 2 dias",
-      "referencia": "2026-12-21",
-      "idade_dias": 2,
-      "linhas": 500
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-22",
+      "idade_dias": 1,
+      "linhas": 501
     },
     {
       "nome": "PTAX",
@@ -65,19 +65,19 @@
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 2 dias",
-      "referencia": "2026-12-21",
-      "idade_dias": 2,
-      "linhas": 180044
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-22",
+      "idade_dias": 1,
+      "linhas": 180102
     },
     {
       "nome": "Mercados globais",
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-22",
-      "idade_dias": 1,
+      "referencia": "2026-12-23",
+      "idade_dias": 0,
       "linhas": 589
     },
     {

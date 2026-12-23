@@ -1,19 +1,23 @@
 {
   "ok": true,
-  "gerado_em": "2026-12-23T03:26:05",
+  "gerado_em": "2026-12-23T13:08:23",
   "eventos_total": 1142,
   "eventos_proximos_60d": 47,
   "fontes": {
     "BLS_ics": 0,
     "BEA_ics": 106,
     "Fed_fomc_html": 16,
-    "IBGE_api": 12,
+    "IBGE_api": 0,
+    "IBGE_api_erro": "RuntimeError('IBGE API indisponível: HTTPError(\\'403 para https://servicodados.ibge.gov.br/api/v3/calendario/?de=2026-11-23&ate=2027-06-21&qtd=1000&page=1: <!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=",
+    "IBGE_html": 0,
+    "IBGE_html_erro": "HTTPError('403 para https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html: <!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endi')",
     "BCB_ics": 779,
     "ECB_html": 16,
     "Eurostat_html": 77,
     "NBS_html": 142,
     "GACC_html": 0,
-    "CN": 142
+    "CN": 142,
+    "IBGE_preservado": 12
   },
-  "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
+  "observacao": "⚠️ Retorno parcial preservado da agenda anterior: IBGE (12 eventos). Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
