@@ -141,11 +141,19 @@ DATASETS: tuple[DatasetSpec, ...] = (
         24,
         bloqueante=False,
     ),
+    # DPF: estoque do mês M só sai no RMD do fim de M+1 (out/2026
+    # divulgado em 30/11/2026) e o seguinte no fim de M+2 — da
+    # referência (dia 1º de M) até a véspera da próxima divulgação
+    # são ~90 dias. Aviso de 75 derrubava a última divulgação
+    # oficial pra "atenção" e tirava o estoque da leitura todo mês
+    # (82 dias em 22/12/2026, com novembro ainda não divulgado).
+    # 95 = próxima divulgação + folga de coleta; 120 = ciclo
+    # inteiro perdido, aí oculta.
     DatasetSpec(
         "Dívida Pública Federal (estoque)",
         "data/fiscal/divida_publica_federal_tri.csv",
         ("data",),
-        75,
+        95,
         120,
         24,
         bloqueante=False,

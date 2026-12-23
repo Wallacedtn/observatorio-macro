@@ -189,3 +189,28 @@ def test_auditoria_reprova_br_sem_essencial_e_status_ausente(tmp_path):
                "fontes": {"IBGE_ausente": 1}})
     assert resultado["estado"] == "erro"
     assert "parcial" in resultado["mensagem"]
+
+
+def test_dpf_ultimo_rmd_nao_vira_atencao_antes_da_proxima_divulgacao(tmp_path):
+    # Estoque de out/2026 divulgado no RMD de 30/11/2026; o de
+    # novembro só sai no fim de dezembro. Em 22/12 (82 dias da
+    # referência) é a última divulgação oficial: ok, não atenção.
+    from verificar_dados import DATASETS
+
+    spec = next(s for s in DATASETS
+                if s.nome == "Dívida Pública Federal (estoque)")
+    path = tmp_path / spec.arquivo
+    path.parent.mkdir(parents=True)
+    datas = pd.date_range("2024-11-01", periods=24, freq="MS")
+    pd.DataFrame({"data": datas.strftime("%Y-%m-%d"),
+                  "valor": [9.5] * 24}).to_csv(path, index=False)
+
+    assert check_dataset(spec, tmp_path,
+                         pd.Timestamp("2026-12-22"))["estado"] == "ok"
+    # Passou da divulgação seguinte + folga: atenção.
+    assert check_dataset(spec, tmp_path,
+                         pd.Timestamp("2027-01-10"))["estado"] == "atencao"
+    # Ciclo inteiro perdido: oculta (não bloqueante).
+    velho = check_dataset(spec, tmp_path, pd.Timestamp("2027-02-05"))
+    assert velho["estado"] == "atencao"
+    assert "ocultado" in velho["mensagem"]
