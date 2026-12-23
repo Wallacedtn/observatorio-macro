@@ -1975,6 +1975,9 @@ class Exportador:
                             else "ausente" if row["value"] == AUSENTE
                             else "estável"),
                 "semana": semana,
+                "horizontes": row.get("horizontes") or {},
+                "faixa_12m": row.get("faixa_12m"),
+                "spark_12m": row.get("spark_12m") or [],
                 "leitura": self._leitura_mudou(row, semana),
             })
         return out
@@ -2392,6 +2395,12 @@ class Exportador:
                       "",
             "spark": r.get("spark") or [],
             "spark_semana": r.get("spark_semana") or [],
+            # Horizontes do mapa (dia/semana/mês/3m/12m) calculados
+            # sobre a série datada; janela sem base é null e a tela
+            # mostra "sem série", sem estimar.
+            "horizontes": r.get("horizontes") or {},
+            "faixa_12m": r.get("faixa_12m"),
+            "spark_12m": r.get("spark_12m") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
         } for r in rows]
         return out, abertura.overnight_reading(rows)

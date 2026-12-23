@@ -1642,25 +1642,25 @@ function agendaHTML(d) {
     ${linhas}
     <div class="ag-foot"><span><b>Impacto</b> = quanto o dado costuma mexer em juro, dólar e bolsa</span><span>Toque no nome do dado: o que é e por que importa</span></div></div>`;
 }
-function mundoHTML(d) {
-  const rows = d.overnight || [];
-  if (!rows.length) return "";
-  const quer = ["S&P 500", "Nasdaq", "Nikkei 225", "Stoxx 600 (ETF)", "UST 10a", "VIX", "Ouro", "Petróleo Brent"];
-  const rotulo = {"Stoxx 600 (ETF)": "Europa (Stoxx)", "UST 10a": "Juro EUA 10 anos",
-                  "VIX": "VIX — medo do mercado", "Nikkei 225": "Nikkei (Japão)",
-                  "S&P 500": "S&P 500 (EUA)", "Nasdaq": "Nasdaq (EUA)", "Petróleo Brent": "Petróleo Brent"};
-  const EXPLICA_MUNDO = {
-    "S&P 500": ["Índice das 500 maiores empresas dos EUA.", "O que importa é a direção do dia e da semana, não o nível em pontos.", "Bolsa americana subindo costuma ajudar a bolsa daqui e segurar o dólar; caindo forte, o contrário."],
-    "Nasdaq": ["Índice das empresas de tecnologia dos EUA.", "É o índice que mais oscila lá fora: direção do dia e da semana é o que conta.", "Tecnologia caindo lá fora costuma pesar no apetite por risco aqui também."],
-    "Nikkei 225": ["Índice da bolsa do Japão, que fecha antes de o Brasil abrir.", "Serve como termômetro da madrugada: direção, não nível.", "Ásia em alta na madrugada tende a abrir o dia com apetite por risco; em queda, cautela."],
-    "Stoxx 600 (ETF)": ["Índice amplo das bolsas da Europa.", "Só a variação interessa aqui: Europa subindo ou caindo no dia.", "Europa em queda costuma vir com dólar forte no mundo todo, inclusive aqui."],
-    "Ouro": ["Preço da onça de ouro em dólar.", "Ouro subindo forte costuma ser busca de proteção em momento de medo; caindo, alívio.", "Não mexe direto na renda fixa daqui, mas confirma (ou não) o clima de medo do VIX."],
-    "Petróleo Brent": ["Preço do barril de petróleo Brent, referência mundial.", "Petróleo subindo encarece combustível e empurra a inflação; caindo, barateia os dois.", "Mexe em Petrobras, inflação esperada e, por tabela, na expectativa de Selic."],
-  };
-  const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, simples(t)]));
-  /* Stale fora também na defesa do front (Stoxx de 17/12 em
-     22/12): referência com 3+ dias úteis até a edição não entra
-     com semana enganosa. */
+/* "O que mexe com o Brasil" (23/12, protótipo aprovado pelo
+   Wallace; substitui o mapa de 27 células que ele rejeitou: índice
+   sem influência aqui é balela, célula que só diz caiu/subiu não
+   ensina). Oito cards didáticos, cada frase ganhando o lugar:
+   leitura âmbar diz o fato do dia, o corpo não repete. Número vem
+   do JSON na hora de desenhar; frase que depende de nível é
+   calculada (acima/abaixo da Selic, inflação embutida vs teto,
+   VIX vs 20/30) ou genérica verdadeira. Dado que some degrada o
+   card declarando, sem quebrar a página. Horizonte que a série
+   não sustenta simplesmente não vira chip. */
+function cardsBrasilHTML(d) {
+  const mudou = Object.fromEntries((d.mudou || []).map((m) => [m.rotulo, m]));
+  const ov = Object.fromEntries((d.overnight || []).map((r) => [r.ativo, r]));
+  const ind = Object.fromEntries((d.indicadores || []).map((t) => [t.nome, t]));
+  const vert = Object.fromEntries(((d.curva || {}).vertices || [])
+    .map((v) => [v.anos, v]));
+  const selic = parseNum(ind["Meta Selic"]?.valor);
+  /* Stale fora: referência com 3+ dias úteis até a edição não entra
+     com variação enganosa (mesma defesa do mapa). */
   const diasUteisAteEdicao = (ref) => {
     const m = String(ref || "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
     const g = String(d.gerado_em || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -1675,56 +1675,311 @@ function mundoHTML(d) {
     }
     return dias;
   };
-  const sel = quer.map((q) => rows.find((r) => r.ativo === q))
-    .filter(Boolean)
-    .filter((r) => diasUteisAteEdicao(r.referencia) < 3);
-  const ref = sel[0]?.referencia ? String(sel[0].referencia).slice(0, 5) : "";
-  const pill = (txt, rot) => {
-    if (!txt) return "";
-    const v = parseNum(txt);
-    const neg = String(txt).trim().startsWith("-");
-    /* Uma cor por bloco: gráfico é da semana, então só o pill da
-       semana é colorido; o do dia vai neutro com seta e sinal. */
-    const cls = rot !== "semana" || v == null || v === 0 ? "neutro" : neg ? "cai" : "sobe";
-    const seta = v == null || v === 0 ? "●" : neg ? "▼" : "▲";
-    /* Seta não substitui sinal, pill do Lá fora idem: ▲ +1,20% · ▼ -0,06%. */
-    const sinal = v == null || v === 0 ? "" : neg ? "-" : "+";
-    return `<span class="var-pill ${cls}"><small>${rot}</small> ${seta} ${sinal}${esc(String(txt).trim().replace(/^[+\-−]/, ""))}</span>`;
+  const semanaDoTexto = (txt) => {
+    const m = String(txt || "").match(/([+-][\d.,]+)\s*(%|p\.p\.) na semana/);
+    return m ? parseNum(m[1]) : null;
   };
-  const linhas = sel.map((r) => {
-    const semTxt = /na semana/.test(r.semana || "") && !/indisponível/.test(r.semana)
-      ? r.semana.replace(" na semana", "").replace(/\s*\(vs.*\)/, "") : "";
-    const bolsa = ["S&P 500", "Nasdaq", "Nikkei 225", "Stoxx 600 (ETF)"].includes(r.ativo);
-    const valor = bolsa ? "" : r.ativo === "VIX" && !/pts/.test(r.valor) ? `${r.valor} pts` : r.valor;
-    const tile = r.ativo === "UST 10a" ? ind["UST 10a"] : r.ativo === "VIX" ? ind["VIX"] : null;
-    const nome = tile && EXPLICA[tile.nomeOriginal]
-      ? explicaTile({...tile, nome: rotulo[r.ativo] || r.ativo,
-                     valor: valor || tile.valor})
-      : EXPLICA_MUNDO[r.ativo]
-        ? explicaTexto(rotulo[r.ativo] || r.ativo, rotulo[r.ativo] || r.ativo, EXPLICA_MUNDO[r.ativo])
-        : esc(rotulo[r.ativo] || r.ativo);
-    // Gráfico = semana do pill, ponto-base idêntico (spark_semana).
-    // JSON antigo sem o campo: últimos 6 pontos da série de 24, nunca
-    // a janela inteira nem o gráfico longo do tile de juro/VIX.
-    const spark = r.spark_semana?.length >= 2 ? r.spark_semana
-      : r.spark?.length >= 4 ? r.spark.slice(-6) : [];
-    const consequencia = r.ativo === "Petróleo Brent" ? `<div class="mundo-nota">mexe em combustível, inflação e Petrobras</div>`
-      : r.ativo === "Ouro" ? `<div class="mundo-nota">${parseNum(semTxt) > 0 ? "subindo na semana: busca de proteção" : parseNum(semTxt) < 0 ? "caindo na semana: menos busca de proteção" : "busca de proteção quando sobe"}</div>` : "";
-    const vixNota = r.ativo === "VIX"
-      ? `<div class="mundo-nota">${parseNum(r.valor) < 20 ? "abaixo de 20: medo baixo" : parseNum(r.valor) < 30 ? "20–30: atenção" : "acima de 30: medo alto"}</div>` : "";
-    const refLinha = (r.referencia ? String(r.referencia).slice(0, 5) : "")
-      + (r.parcial ? " · parcial" : "");
-    return `<div class="mundo-row">
-      <div class="mundo-nome">${nome}${valor ? `<span class="mundo-valor">${esc(valor)}${refLinha ? ` · ${esc(refLinha)}` : ""}</span>` : refLinha ? `<span class="mundo-valor">${esc(refLinha)}</span>` : ""}${vixNota}${consequencia}</div>
-      <div class="mundo-spark">${sparkHTML(spark, false)}</div>
-      <div class="mundo-vars">${pill(r.variacao_pct, "dia")}${pill(semTxt, "semana")}</div></div>`;
-  }).join("");
-  const algumParcial = sel.some((r) => r.parcial);
-  return `<div class="card"><h2>Lá fora · dia e semana</h2>
-    ${linhas}
-    <p class="nota">${algumParcial
-      ? "Coleta antes do fechamento de parte das bolsas: número parcial, não fechamento. "
-      : "Foto do último fechamento. "}Verde subiu, vermelho caiu — gráfico da semana, igual ao número ao lado.</p></div>`;
+  /* Mês do spark de 24 pregões (21 atrás ≈ 1 mês), só sem o
+     horizonte calculado pelo exportador na série datada. */
+  const mesDoSpark = (spark, pp) => {
+    const s = (spark || []).filter((x) => typeof x === "number");
+    if (s.length < 22) return null;
+    const base = s[s.length - 22], last = s[s.length - 1];
+    if (!base) return null;
+    return pp ? last - base : (last / base - 1) * 100;
+  };
+  /* Faixa: 12 meses quando o exportador manda série que cobre;
+     senão a do spark (~1 mês), rotulada como tal. */
+  const faixaDe = (r, spark) => {
+    if (r?.faixa_12m && r.faixa_12m.max > r.faixa_12m.min)
+      return {pos: r.faixa_12m.posicao, rot: "12 meses",
+              min: r.faixa_12m.min, max: r.faixa_12m.max};
+    const s = (spark || []).filter((x) => typeof x === "number");
+    if (s.length >= 12) {
+      const min = Math.min(...s), max = Math.max(...s);
+      if (max > min) return {pos: Math.round((s[s.length - 1] - min) /
+        (max - min) * 100), rot: "~1 mês", min, max};
+    }
+    return null;
+  };
+  const posTxt = (f) => f.pos >= 80 ? "perto do topo" :
+    f.pos <= 20 ? "perto do fundo" : f.pos >= 60 ? "parte alta" :
+    f.pos <= 40 ? "parte baixa" : "meio";
+  /* Horizontes de uma linha do "mudou" (curva, Ibovespa, dólar):
+     exportador novo manda calculados; sem eles, dia/semana dos
+     textos e mês do spark do indicador irmão, quando existe. */
+  const hzMudou = (rotulo, pp, sparkIrmao) => {
+    const m = mudou[rotulo];
+    if (!m) return {};
+    const hz = m.horizontes || {};
+    return {
+      dia: hz.dia ?? parseNum(semBp(String(m.delta || ""))),
+      semana: hz.semana ?? semanaDoTexto(m.semana),
+      mes: hz.mes ?? mesDoSpark(sparkIrmao, pp),
+    };
+  };
+  const hzOvernight = (ativo, pp) => {
+    const r = ov[ativo];
+    if (!r || diasUteisAteEdicao(r.referencia) >= 3) return {};
+    const hz = r.horizontes || {};
+    return {
+      dia: hz.dia ?? parseNum(r.variacao_pct),
+      semana: hz.semana ?? semanaDoTexto(r.semana),
+      mes: hz.mes ?? mesDoSpark(r.spark, pp),
+    };
+  };
+  const chip = (rot, v, pp) => v == null ? "" :
+    `<span class="cb-chip">${rot} <b class="${v > 0 ? "sobe" : v < 0 ? "cai" : "neutro-txt"}">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${pp ? " p.p." : "%"}</b></span>`;
+  const chips = (hz, pp, extra) =>
+    [chip("dia", hz.dia, pp), chip("semana", hz.semana, pp),
+     chip("mês", hz.mes, pp), extra || ""].filter(Boolean).join("");
+  const faixaHTML = (f, fmtPonta) => !f ? "" :
+    `<div class="barra"><span style="left:${Math.max(0, Math.min(100, f.pos))}%"></span></div>
+     <div class="cb-faixa"><span>${esc(fmtPonta(f.min))}</span><span>faixa de ${esc(f.rot)}</span><span>${esc(fmtPonta(f.max))}</span></div>`;
+  const bloco = (rot, txt) => txt ?
+    `<div class="cb-bloco"><b>${rot}</b>${txt}</div>` : "";
+  /* Card sem dado: declara a ausência e mantém o conceito curto —
+     nunca número velho disfarçado, nunca buraco na grade. */
+  const card = (c) => `<article class="cb-card${c.falta ? " cb-falta" : ""}">
+    <div class="cb-rot">${esc(c.rot)}</div>
+    ${c.selo ? `<div><span class="cb-selo">${esc(c.selo)}</span></div>` : ""}
+    <div class="cb-num${c.falta ? " cb-num-falta" : ""}">${c.num}</div>
+    <div class="cb-ref">${esc(c.ref)}</div>
+    ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
+    ${c.faixa || ""}
+    ${c.ctx ? `<p class="cb-ctx">${c.ctx}</p>` : ""}
+    ${bloco("O que é", c.que)}
+    ${bloco("Por que mexe com o Brasil", c.porque)}
+    <div class="cb-cliente"><div class="cb-caixa"><b>E daí pro cliente</b>${c.cliente}</div>
+    ${c.gatilho ? `<p class="cb-gatilho"><b>${c.falta ? "Pra entrar:" : "Muda a leitura se:"}</b> ${c.gatilho}</p>` : ""}</div>
+  </article>`;
+  const semDado = (rot, que, porque, cliente) => card({
+    rot, falta: true, selo: "sem dado nesta edição", num: "—",
+    ref: "ausência declarada, sem número inventado",
+    que, porque, cliente,
+    gatilho: "a base voltar na próxima coleta.",
+  });
+
+  /* --- Pré 10 anos --- */
+  const pre10m = mudou["Prefixada 10a (ANBIMA)"];
+  const pre10 = parseNum(pre10m?.valor) ?? vert[10]?.prefixada ?? null;
+  const hzPre = hzMudou("Prefixada 10a (ANBIMA)", true);
+  if (hzPre.mes == null && vert[10]?.delta_1mes_bp != null)
+    hzPre.mes = parseNum(vert[10].delta_1mes_bp) / 100;
+  const cardPre = pre10 == null ? semDado("Juro longo Brasil · pré 10 anos",
+    "Taxa fixa que o governo paga pra captar por 10 anos — o <strong>preço do dinheiro longo</strong> e a régua de todo título pré-fixado.",
+    "Juro longo subindo derruba o preço de quem já tem título longo no extrato; caindo, faz o contrário.",
+    "É a taxa que decide se travar pré longo hoje compensa — sem ela, não dá pra afirmar.")
+  : card({
+    rot: "Juro longo Brasil · pré 10 anos",
+    num: `${fmt(pre10)}% <small>ao ano</small>`,
+    ref: `curva ANBIMA${pre10m?.referencia ? " · " + pre10m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
+    chips: chips(hzPre, true),
+    ctx: selic == null ? "" : pre10 > selic
+      ? `Acima da Selic (${fmt(selic)}%): o mercado cobra prêmio pra emprestar por 10 anos.`
+      : pre10 < selic
+        ? `Abaixo da Selic (${fmt(selic)}%): o mercado espera juro menor no caminho.`
+        : `Igual à Selic (${fmt(selic)}%): sem prêmio pelo prazo de 10 anos.`,
+    que: "Taxa fixa que o governo paga pra captar por 10 anos — o <strong>preço do dinheiro longo</strong> e a régua de todo título pré-fixado.",
+    porque: "Quando sobe, o preço de quem já tem título longo <strong>cai no extrato</strong> (marcação a mercado) e o crédito longo encarece. Quando cai, o contrário.",
+    cliente: "A taxa contratada não muda, o caminho sim. Taxa nesse nível só existe porque o juro está alto: entrar agora e realizar quando o ciclo virar.",
+    gatilho: "voltar a abrir por fiscal ou inflação — o extrato do pré longo sofre primeiro.",
+  });
+
+  /* --- IPCA+ 5 anos --- */
+  const real5m = mudou["IPCA+ 5a (ANBIMA)"];
+  const real5 = parseNum(real5m?.valor) ?? vert[5]?.ipca_mais ?? null;
+  const pre5 = parseNum(mudou["Prefixada 5a (ANBIMA)"]?.valor) ??
+    vert[5]?.prefixada ?? null;
+  /* Inflação embutida por Fisher, dos dois vértices de 5 anos. */
+  const embutida = vert[5]?.breakeven ??
+    (pre5 != null && real5 != null
+      ? ((1 + pre5 / 100) / (1 + real5 / 100) - 1) * 100 : null);
+  const hzReal = hzMudou("IPCA+ 5a (ANBIMA)", true);
+  const cardReal = real5 == null ? semDado("IPCA+ 5 anos · juro real",
+    "Quanto o título paga <strong>acima do IPCA</strong>, travado na compra.",
+    "É a proteção contra inflação precificada: inflação média acima da embutida, IPCA+ ganha do pré; abaixo, perde.",
+    "Pra objetivo longo, é o ganho real contratado — sem o número, não dá pra comparar com o pré.")
+  : card({
+    rot: "IPCA+ 5 anos · juro real",
+    num: `${fmt(real5)}% <small>acima da inflação</small>`,
+    ref: `curva ANBIMA${real5m?.referencia ? " · " + real5m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
+    chips: chips(hzReal, true, embutida == null ? "" :
+      `<span class="cb-chip">inflação embutida <b>${fmt(embutida)}% a.a.</b></span>`),
+    ctx: embutida == null ? "" : embutida > 4.5
+      ? `Embutida de ${fmt(embutida)}% acima do teto da meta (4,50%): o mercado não acredita em inflação na meta em 5 anos.`
+      : embutida >= 3
+        ? `Embutida de ${fmt(embutida)}% dentro da meta (teto 4,50%), mas acima do centro (3,00%).`
+        : `Embutida de ${fmt(embutida)}% abaixo do centro da meta (3,00%): o mercado acredita no Banco Central.`,
+    que: `Quanto o título paga <strong>acima do IPCA</strong>.${embutida != null && pre5 != null ? ` Com a inflação embutida, empata com o pré de 5 anos (${fmt(pre5)}%).` : ""}`,
+    porque: embutida == null
+      ? "É a proteção contra inflação precificada: inflação média acima da embutida, IPCA+ ganha do pré; abaixo, perde."
+      : `Inflação média acima de ${fmt(embutida)}% ao ano, o IPCA+ ganha do pré; abaixo, perde.`,
+    cliente: "Pra objetivo longo — aposentadoria, previdência — é ganho real contratado com proteção. O extrato oscila no caminho; o contrato, não.",
+    gatilho: "a inflação embutida cair pra perto da meta — sinal de credibilidade de volta.",
+  });
+
+  /* --- Dólar PTAX (nível já está no big4: aqui entra a leitura) --- */
+  const dolarM = mudou["Dólar PTAX venda"];
+  const dolarInd = ind["PTAX venda"];
+  const dolar = parseNum(dolarM?.valor) ?? parseNum(dolarInd?.valor);
+  const hzDolar = hzMudou("Dólar PTAX venda", false, dolarInd?.spark);
+  const faixaDolar = faixaDe(dolarM, dolarInd?.spark);
+  const cardDolar = dolar == null ? semDado("Dólar · PTAX venda",
+    "Preço oficial do dólar. Caiu = real valorizou; subiu = real desvalorizou.",
+    "Dólar alto encarece importado e combustível, pressiona a inflação e segura o corte da Selic.",
+    "Quem tem ativo lá fora sente no extrato em reais — sem a cotação, não dá pra medir.")
+  : card({
+    rot: "Dólar · PTAX venda",
+    num: `R$ ${fmt(dolar, 4)}`,
+    ref: `fechamento${dolarM?.referencia ? " · " + dolarM.referencia : dolarInd?.referencia ? " · " + dolarInd.referencia : ""}`,
+    chips: chips(hzDolar, false),
+    faixa: faixaHTML(faixaDolar, (v) => `R$ ${fmt(v)}`),
+    ctx: faixaDolar
+      ? `${posTxt(faixaDolar) === "meio" ? "Meio" : posTxt(faixaDolar).replace(/^./, (c) => c.toUpperCase())} da faixa de ${faixaDolar.rot}${hzDolar.mes != null ? `: real ${hzDolar.mes < 0 ? "mais forte" : hzDolar.mes > 0 ? "mais fraco" : "estável"} no mês — não é só o dia.` : "."}`
+      : "",
+    que: "Preço oficial do dólar. Caiu = real valorizou; subiu = real desvalorizou.",
+    porque: "Dólar alto encarece importado e combustível → <strong>inflação</strong> → Banco Central segura o corte da Selic. Baixo faz o caminho inverso e ajuda a bolsa.",
+    cliente: "Quem tem fundo cambial ou ativo lá fora perde em reais quando o dólar cai — é o preço da proteção, não erro da carteira.",
+    gatilho: "o juro dos EUA voltar a subir e puxar o dólar global.",
+  });
+
+  /* --- Ibovespa (idem: leitura, não repetição do big4) --- */
+  const ibovM = mudou["Ibovespa"];
+  const ibovInd = ind["Ibovespa"];
+  const ibov = parseNum(ibovM?.valor) ?? parseNum(ibovInd?.valor);
+  const hzIbov = hzMudou("Ibovespa", false, ibovInd?.spark);
+  const faixaIbov = faixaDe(ibovM, ibovInd?.spark);
+  const max5 = String(ibovInd?.leitura || "").match(
+    /([\d,]+)% (abaixo|acima) da máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2}\/\d{4})\)/);
+  const ruido = hzIbov.dia != null && hzIbov.semana != null &&
+    hzIbov.dia * hzIbov.semana < 0;
+  const cardIbov = ibov == null ? semDado("Ibovespa",
+    "Índice das ações mais negociadas da B3 — bancos, Petrobras e Vale pesam muito.",
+    "Com a Selic alta, a renda fixa paga bem sem risco de bolsa: ação precisa prometer mais pra atrair dinheiro.",
+    "Sem o índice, não dá pra separar ruído de tendência na conversa.")
+  : card({
+    rot: "Ibovespa",
+    num: `${fmt(ibov, 0)} <small>pontos</small>`,
+    ref: `fechamento${ibovM?.referencia ? " · " + ibovM.referencia : ibovInd?.referencia ? " · " + ibovInd.referencia : ""}`,
+    chips: chips(hzIbov, false),
+    faixa: faixaHTML(faixaIbov, (v) => fmt(v, 0)),
+    ctx: [faixaIbov ? `${posTxt(faixaIbov) === "meio" ? "Meio" : posTxt(faixaIbov).replace(/^./, (c) => c.toUpperCase())} da faixa de ${faixaIbov.rot}` : "",
+          max5 ? `${max5[1]}% ${max5[2]} da máxima de 5 anos (${max5[3]}, ${max5[4]})` : ""]
+      .filter(Boolean).join(" e ") +
+      (ruido ? ". O dia e a semana apontam pra lados opostos." : faixaIbov || max5 ? "." : ""),
+    que: "Índice das ações mais negociadas da B3 — bancos, Petrobras e Vale pesam muito. Não é “a bolsa inteira”.",
+    porque: selic == null
+      ? "Juro caindo no futuro é o vento a favor clássico da bolsa; juro alto faz a renda fixa competir sem risco."
+      : `Com Selic a ${fmt(selic)}%, a renda fixa paga bem sem risco de bolsa: ação precisa prometer mais. Juro caindo no futuro é o vento a favor.`,
+    cliente: ruido
+      ? "Dia contra a semana é ruído, não tendência. Quem vende no susto troca o ativo barato pelo caro."
+      : "Nível sozinho não diz se está caro ou barato — a faixa e o juro longo dizem mais que o dia.",
+    gatilho: "o juro longo fechar de forma consistente — aí o dinheiro migra da renda fixa pra bolsa.",
+  });
+
+  /* --- Juro EUA 10 anos --- */
+  const ust = ov["UST 10a"];
+  const ustVal = ust && diasUteisAteEdicao(ust.referencia) < 3
+    ? parseNum(ust.valor) : parseNum(ind["UST 10a"]?.valor);
+  const hzUst = hzOvernight("UST 10a", true);
+  const faixaUst = faixaDe(ust, ust?.spark || ind["UST 10a"]?.spark);
+  const diferenca = pre10 != null && ustVal != null ? pre10 - ustVal : null;
+  const cardUst = ustVal == null ? semDado("Juro EUA 10 anos",
+    "Quanto o governo dos EUA paga pra captar por 10 anos — a <strong>régua do dinheiro no mundo</strong>.",
+    "Juro americano subindo puxa o dólar global e pressiona real e curva longa aqui.",
+    "É o canal externo que explica pré e bolsa sofrendo sem notícia brasileira.")
+  : card({
+    rot: "Juro EUA 10 anos",
+    num: `${fmt(ustVal)}% <small>ao ano</small>`,
+    ref: `Treasury 10a${ust?.referencia ? " · " + ust.referencia : ind["UST 10a"]?.referencia ? " · " + ind["UST 10a"].referencia : ""}`,
+    chips: chips(hzUst, true),
+    faixa: faixaHTML(faixaUst, (v) => `${fmt(v)}%`),
+    ctx: [faixaUst ? `${posTxt(faixaUst) === "meio" ? "Meio" : posTxt(faixaUst).replace(/^./, (c) => c.toUpperCase())} da faixa de ${faixaUst.rot}` : "",
+          diferenca != null ? `diferença pro juro longo brasileiro: ${fmt(diferenca)} p.p.` : ""]
+      .filter(Boolean).join(". ") +
+      (diferenca != null ? "" : faixaUst ? "." : ""),
+    que: "Quanto o governo dos EUA paga pra captar por 10 anos — a <strong>régua do dinheiro no mundo</strong>: todo o resto compete com ela.",
+    porque: "Sobe → dólar global forte → dinheiro sai de emergente → <strong>real pressionado e curva longa abrindo</strong>. O canal externo mais direto que existe.",
+    cliente: "Quando esse juro sobe, pré longo e bolsa aqui sofrem mesmo sem notícia brasileira. Explicar isso evita o cliente culpar a carteira.",
+    gatilho: "voltar pra baixo de forma consistente — alivia dólar e juro longo aqui.",
+  });
+
+  /* --- Brent --- */
+  const brent = ov["Petróleo Brent"];
+  const brentVal = brent && diasUteisAteEdicao(brent.referencia) < 3
+    ? parseNum(brent.valor) : null;
+  const hzBrent = hzOvernight("Petróleo Brent", false);
+  const faixaBrent = faixaDe(brent, brent?.spark);
+  const cardBrent = brentVal == null ? semDado("Petróleo Brent",
+    "Preço de referência do petróleo no mundo. O Brasil exporta petróleo, mas importa derivados.",
+    "Petróleo subindo ajuda Petrobras e royalties, mas pressiona combustível e inflação.",
+    "O mesmo fato ajuda um bolso e atrapalha o outro — sem o preço, não dá pra medir.")
+  : card({
+    rot: "Petróleo Brent",
+    num: `US$ ${fmt(brentVal)}`,
+    ref: `fechamento${brent?.referencia ? " · " + brent.referencia : ""}`,
+    chips: chips(hzBrent, false),
+    faixa: faixaHTML(faixaBrent, (v) => `US$ ${fmt(v)}`),
+    ctx: hzBrent.semana != null && hzBrent.mes != null &&
+        hzBrent.semana * hzBrent.mes < 0
+      ? `Semana e mês em direções opostas: movimento recente dentro da faixa, não tendência longa confirmada.`
+      : faixaBrent ? `${posTxt(faixaBrent) === "meio" ? "Meio" : posTxt(faixaBrent).replace(/^./, (c) => c.toUpperCase())} da faixa de ${faixaBrent.rot}.` : "",
+    que: "Preço de referência do petróleo no mundo. O Brasil exporta petróleo, mas importa derivados.",
+    porque: "Sobe → <strong>Petrobras e royalties ganham</strong>, mas o combustível pressiona a <strong>inflação</strong> e segura o corte da Selic. Ajuda a bolsa e atrapalha o juro.",
+    cliente: "Quem tem Petrobras comemora; quem espera corte de juro pro pré longo ganhar, espera mais. Mesmo fato, dois bolsos opostos.",
+    gatilho: faixaBrent
+      ? `romper o topo da faixa de ${faixaBrent.rot} (US$ ${fmt(faixaBrent.max)}) e ficar — vira pressão de inflação, não ruído.`
+      : "alta consistente virar pressão de inflação, não só oscilação da semana.",
+  });
+
+  /* --- VIX --- */
+  const vix = ov["VIX"];
+  const vixVal = vix && diasUteisAteEdicao(vix.referencia) < 3
+    ? parseNum(vix.valor) : parseNum(ind["VIX"]?.valor);
+  const hzVix = hzOvernight("VIX", false);
+  const faixaVix = faixaDe(vix, vix?.spark || ind["VIX"]?.spark);
+  const cardVix = vixVal == null ? semDado("VIX · medo do mercado",
+    "Preço do “seguro” contra queda da bolsa americana: sobe quando o investidor paga caro por proteção.",
+    "Medo alto lá fora tira dinheiro de emergente primeiro: dólar sobe e Ibovespa cai aqui.",
+    "É o termômetro do apetite por risco na conversa com o cliente.")
+  : card({
+    rot: "VIX · medo do mercado",
+    num: `${fmt(vixVal, 1)} <small>pontos</small>`,
+    ref: `fechamento${vix?.referencia ? " · " + vix.referencia : ind["VIX"]?.referencia ? " · " + ind["VIX"].referencia : ""}`,
+    chips: chips(hzVix, false),
+    faixa: faixaHTML(faixaVix, (v) => fmt(v, 1)),
+    ctx: vixVal < 20
+      ? `Abaixo de 20: medo baixo${hzVix.semana != null && hzVix.semana < 0 ? ", e caindo na semana" : ""}.`
+      : vixVal < 30
+        ? "Entre 20 e 30: atenção — proteção ficou cara."
+        : "Acima de 30: medo alto, fuga de risco.",
+    que: "Preço do “seguro” contra queda da bolsa americana. Sobe quando o investidor paga caro por proteção — ou seja, quando está com medo.",
+    porque: "Medo alto lá fora → dinheiro foge de emergente primeiro → <strong>dólar sobe e Ibovespa cai aqui</strong>, mesmo sem notícia brasileira.",
+    cliente: vixVal < 20
+      ? "Medo baixo não é sinal de comprar tudo: é o ambiente em que o cliente topa risco — e em que se combina o plano pra quando o medo voltar."
+      : "Medo alto não é ordem de vender: é o momento de conferir se o plano combinado aguenta a oscilação.",
+    gatilho: vixVal < 20
+      ? "passar de 20 e acelerar — atenção; acima de 30, fuga de risco."
+      : "voltar pra baixo de 20 de forma consistente — alívio confirmado.",
+  });
+
+  /* --- China/minério: proposta declarada, sem número --- */
+  const cardMinerio = card({
+    rot: "China · minério de ferro", falta: true,
+    selo: "proposta · falta coletar", num: "—",
+    ref: "sem número: não inventamos dado",
+    que: "Preço do minério que a China compra do Brasil. China construindo e produzindo aço puxa esse preço.",
+    porque: "Minério sobe → <strong>Vale e balança comercial ganham</strong> → dólar entra, real ajuda. O canal China→Brasil mais direto — mais que qualquer índice asiático.",
+    cliente: "Quem tem Vale ou fundo de ações sente esse preço no extrato sem saber o nome dele. O card ensina o canal antes do susto.",
+    gatilho: "coletor diário de minério a custo zero, com fonte e data declaradas.",
+  });
+
+  const semSemanaCurva = hzPre.semana == null || hzReal.semana == null;
+  return `<div class="cb-head"><h2>O que mexe com o Brasil</h2>
+    <p class="nota cb-intro">Só o que muda preço, extrato e conversa com cliente aqui dentro — foto do último fechamento, não tempo real.${semSemanaCurva ? " A curva ANBIMA ainda está acumulando histórico: semana do pré/IPCA+ entra quando a série sustentar." : ""}</p></div>
+    <div class="cb-grade">${[cardPre, cardReal, cardDolar, cardIbov,
+      cardUst, cardBrent, cardVix, cardMinerio].join("")}</div>`;
 }
 function gradeHTML(d) {
   const grupos = {};
@@ -2196,10 +2451,14 @@ function telaHoje(d) {
       dolar.referencia || "",
       dolar.caminho, fechamentoDe(dolar), dolar, janelaHTML(dolar)),
   ].filter(Boolean).join("");
+  /* Ordem (23/12): motorista do dia (manchete + big4) -> cards
+     "O que mexe com o Brasil" -> agenda -> notícias + montador.
+     Grade de indicadores é biblioteca: vem depois. */
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
+    <section class="cb-wrap">${cardsBrasilHTML(d)}</section>
+    <section class="agenda-wrap">${agendaHTML(d)}</section>
     <section class="grid2">${noticiasHTML(d)}${montadorHTML(d)}</section>
-    <section class="grid2">${agendaHTML(d)}${mundoHTML(d)}</section>
     ${gradeHTML(d)}
     <section class="grid2">${consolidadoHTML(d)}${focusHTML(d)}</section>`;
 }

@@ -89,6 +89,100 @@ def week_change(pairs, *, mode: str = "pct") -> dict | None:
             "base": base, "last": last}
 
 
+# ------------------------------------------------- horizontes (mapa)
+# Wallace 23/12: variação só do dia é tela de call (pregão); o site
+# precisa dizer se o movimento é ruído ou tendência. Janelas são
+# calculadas sobre a série datada real; sem observação-base dentro
+# da tolerância, a janela devolve None e a tela mostra "sem série"
+# neutro — nunca número estimado.
+_JANELAS = (("semana", 7, 4), ("mes", 30, 7),
+            ("meses3", 91, 14), ("meses12", 365, 30))
+
+
+def _pares_limpos(pairs) -> dict:
+    by_date: dict = {}
+    for date, value in pairs or []:
+        stamp = pd.to_datetime(date, errors="coerce")
+        number = _num(value)
+        if pd.notna(stamp) and number is not None:
+            by_date[pd.Timestamp(stamp).normalize()] = number
+    return by_date
+
+
+def horizontes_de(pairs, *, mode: str = "pct") -> dict:
+    """Variação em cada horizonte com base real na série datada.
+
+    ``mode``: "pct" (variação %) ou "pp" (diferença em p.p., juros).
+    Base de cada janela: última observação até a data-alvo, dentro
+    da tolerância — fora dela, None. ``dia`` é vs observação
+    anterior, só se ela estiver a até 5 dias (feriado não vira dia).
+    """
+    by_date = _pares_limpos(pairs)
+    out = {"dia": None, "semana": None, "mes": None,
+           "meses3": None, "meses12": None}
+    if len(by_date) < 2:
+        return out
+    dates = sorted(by_date)
+    last_date, last = dates[-1], by_date[dates[-1]]
+
+    def delta(base):
+        if mode == "pct":
+            return None if base == 0 else (last / base - 1) * 100
+        return last - base
+
+    prev_date = dates[-2]
+    if (last_date - prev_date).days <= 5:
+        out["dia"] = delta(by_date[prev_date])
+    for nome, dias, tol in _JANELAS:
+        target = last_date - pd.Timedelta(days=dias)
+        candidates = [d for d in dates
+                      if target - pd.Timedelta(days=tol) <= d <= target]
+        if candidates:
+            out[nome] = delta(by_date[candidates[-1]])
+    return {k: (round(v, 4) if v is not None else None)
+            for k, v in out.items()}
+
+
+def faixa_12m_de(pairs) -> dict | None:
+    """Onde o nível está na própria faixa de 12 meses.
+
+    Exige série cobrindo ~12 meses (span ≥ 300 dias e ≥ 40 obs.):
+    faixa de série curta rotulada como 12 meses seria invenção.
+    ``posicao``: 0 = fundo da faixa, 100 = topo.
+    """
+    by_date = _pares_limpos(pairs)
+    if len(by_date) < 40:
+        return None
+    dates = sorted(by_date)
+    last_date, last = dates[-1], by_date[dates[-1]]
+    janela = [by_date[d] for d in dates
+              if d >= last_date - pd.Timedelta(days=365)]
+    if len(janela) < 40 or (dates[-1] - dates[0]).days < 300:
+        return None
+    lo, hi = min(janela), max(janela)
+    if hi == lo:
+        return None
+    return {"min": round(lo, 4), "max": round(hi, 4),
+            "posicao": round((last - lo) / (hi - lo) * 100)}
+
+
+def spark_12m_de(pairs, pontos: int = 52) -> list:
+    """Caminho de ~12 meses amostrado (1 ponto/semana) p/ o detalhe."""
+    by_date = _pares_limpos(pairs)
+    if len(by_date) < 40:
+        return []
+    dates = sorted(by_date)
+    if (dates[-1] - dates[0]).days < 300:
+        return []
+    last_date = dates[-1]
+    janela = [d for d in dates if d >= last_date - pd.Timedelta(days=365)]
+    if len(janela) <= pontos:
+        return [round(by_date[d], 4) for d in janela]
+    passo = (len(janela) - 1) / (pontos - 1)
+    idx = sorted({round(i * passo) for i in range(pontos)})
+    return [round(by_date[janela[i]], 4) for i in idx]
+
+
 def week_text(pairs, *, mode: str = "pct", decimals: int = 2,
               suffix: str = "%") -> tuple[str, float | None]:
     """Texto rotulado da semana; ausência declarada quando não há base."""
@@ -392,6 +486,7 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
         # pregões pintava vermelho ao lado de semana verde (S&P, 21/12):
         # leitor via contradição, e era contradição visual mesmo.
         spark, spark_semana = [], []
+        horizontes, faixa_12m, spark_12m = {}, None, []
         if column.endswith("_var_pct"):
             week, week_delta = ("semana indisponível: só a variação do dia "
                                 "é coletada, sem nível"), None
@@ -425,9 +520,18 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
                                 if resultado["base_date"] <= d
                                 <= resultado["last_date"]]
             spark = [round(por_ref[d], 4) for d in sorted(por_ref)][-24:]
+            # Horizontes do mapa: mesma série datada, janelas maiores.
+            # Sem base na tolerância a janela é None (tela: sem série).
+            horizontes = horizontes_de(
+                pairs, mode="pp" if var_pp else "pct")
+            faixa_12m = faixa_12m_de(pairs)
+            spark_12m = spark_12m_de(pairs)
         rows.append({
             "spark": spark,
             "spark_semana": spark_semana,
+            "horizontes": horizontes,
+            "faixa_12m": faixa_12m,
+            "spark_12m": spark_12m,
             "group": grupo,
             "parcial": parcial,
             "label": label,
@@ -505,8 +609,9 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                      else value - float(previous["valor"]))
         change = (term.fmt_br(delta, 2, "%" if delta_mode == "pct" else " p.p.", signed=True)
                   + " vs pregão anterior") if delta is not None else "—"
+        pairs = list(zip(frame["data"], frame["valor"]))
         week, week_delta = week_text(
-            list(zip(frame["data"], frame["valor"])),
+            pairs,
             mode="pct" if delta_mode == "pct" else "pp",
             suffix="%" if delta_mode == "pct" else " p.p.")
         rows.append({
@@ -519,6 +624,10 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
             "raw_delta_pct": delta if delta_mode == "pct" else None,
             "week_text": week,
             "week_delta": week_delta,
+            "horizontes": horizontes_de(
+                pairs, mode="pct" if delta_mode == "pct" else "pp"),
+            "faixa_12m": faixa_12m_de(pairs),
+            "spark_12m": spark_12m_de(pairs),
         })
 
     series_row("Ibovespa", term.SRC_IBOV, "data/curto_prazo/ibovespa_ipea.csv", decimals=0)
@@ -544,9 +653,9 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
             if vertex["years"] not in (2, 5, 10):
                 continue
             delta = vertex.get("delta_day_bp")
+            pares_pre = vertex_pairs.get((vertex["years"], "TAXA_PREF"), [])
             week, week_delta = week_text(
-                vertex_pairs.get((vertex["years"], "TAXA_PREF"), []),
-                mode="bp", decimals=0, suffix=" bp")
+                pares_pre, mode="bp", decimals=0, suffix=" bp")
             rows.append({
                 "label": f"Prefixada {vertex['years']}a (ANBIMA)",
                 "value": term.fmt_br(vertex["rate"], 2, "% a.a."),
@@ -558,12 +667,16 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                 "raw_delta_bp": delta,
                 "week_text": week,
                 "week_delta": week_delta,
+                # Horizontes em p.p. (a tela não usa bp na face).
+                "horizontes": horizontes_de(pares_pre, mode="pp"),
+                "faixa_12m": faixa_12m_de(pares_pre),
+                "spark_12m": spark_12m_de(pares_pre),
             })
             if vertex["years"] == 5 and vertex.get("real") is not None:
                 real_delta = vertex.get("real_delta_day_bp")
+                pares_real = vertex_pairs.get((5, "TAXA_IPCA"), [])
                 week, week_delta = week_text(
-                    vertex_pairs.get((5, "TAXA_IPCA"), []),
-                    mode="bp", decimals=0, suffix=" bp")
+                    pares_real, mode="bp", decimals=0, suffix=" bp")
                 rows.append({
                     "label": "IPCA+ 5a (ANBIMA)",
                     "value": term.fmt_br(vertex["real"], 2, "% a.a. real"),
@@ -575,6 +688,9 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                     "raw_delta_bp": real_delta,
                     "week_text": week,
                     "week_delta": week_delta,
+                    "horizontes": horizontes_de(pares_real, mode="pp"),
+                    "faixa_12m": faixa_12m_de(pares_real),
+                    "spark_12m": spark_12m_de(pares_real),
                 })
     else:
         rows.append({"label": "Curva ANBIMA", "value": "—",
