@@ -171,7 +171,10 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
     if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
-    if re.search(r"tarifa|tariff|exporta|exports?|importa|imports?|balanca|trade|comerc", texto):
+    # importa/exporta com fronteira: "importância" não é comércio
+    # exterior (Mpox, 22/12 noite).
+    if re.search(r"tarifa|tariff|exportacao|exporta\b|exportam|\bexports?\b|"
+                 r"importacao|importa\b|importam|\bimports?\b|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
     if re.search(r"petroleo|oil|ormuz|ira|commodit", texto):
         return "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
@@ -189,7 +192,7 @@ _HIGH_SIGNAL = (
 _MEDIUM_SIGNAL = (
     r"juros|salario|wages?|renda|income|industria|industry|varejo|retail|servicos|services|"
     r"tarifaco|tarifa de importacao|tariff|commodit|ormuz|trade|"
-    r"atividade|producao|exporta|importa|balanca comercial|deficit|superavit|orcamento|"
+    r"atividade|producao|exportacao|exporta\b|exportam|importacao|importa\b|importam|balanca comercial|deficit|superavit|orcamento|"
     # "China"/"Europa" sozinhos não são canal macro (22/12: "China
     # adverte EUA..." geopolítica sem impacto direto liderou a lista
     # só pelo nome do país + bônus Agência/frescor). País entra pelo
@@ -307,6 +310,29 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         texto_titulo,
     ):
         return 0.0
+    # Liveblog ("ao vivo") é página que se atualiza, não fato
+    # fechado (23/12: "Ibovespa Hoje Ao Vivo: Confira..." na lista
+    # do IPCA-15). Só escapa se o título já traz o fechamento.
+    if re.search(r"\bao vivo\b|liveblog", texto_titulo) and not re.search(
+        r"(fecha|fechou|encerra|encerrou).{0,40}(alta|baixa|queda|positivo|negativo)",
+        texto_titulo,
+    ):
+        return 0.0
+    # Fato de uma empresa só sem canal macro (23/12: Light perde na
+    # Justiça, ação da CSN, Farmtech vira financeira) não é notícia
+    # do assessor, mesmo citando tributo/Ibovespa/crédito. Só escapa
+    # com fato nacional no título.
+    if re.search(
+        r"\bacao d[aeo] [a-z]|(perde|ganha|vence) na justica|"
+        r"disputa sobre creditos tributarios|vira financeira|"
+        r"vira banco\b|maior (baixa|alta) do ibovespa.{0,60}\bacao\b",
+        texto_titulo,
+    ) and not re.search(
+        r"selic|copom|ipca|focus|fiscal|arcabouco|arrecadacao|"
+        r"reforma tributaria|pib|divida publica|divida bruta",
+        texto_titulo,
+    ):
+        return 0.0
     score = 4.0 * len(re.findall(_HIGH_SIGNAL, texto_titulo))
     score += 2.0 * len(re.findall(_MEDIUM_SIGNAL, texto_titulo))
     score += 1.0 * len(re.findall(_HIGH_SIGNAL, texto))
@@ -404,6 +430,20 @@ def _tema_repetido(titulo: str) -> str:
         return "dolar_intraday"
     if re.search(r"ibovespa (futuro|hoje)", texto):
         return "ibovespa_intraday"
+    # Mesmo release em várias fontes (23/12: IPCA-15 de 0,67% em
+    # InfoMoney, IBGE x2, CNN e Poder360 = 5 dos 12 itens): o fato
+    # entra uma vez. Chave = indicador + número do título; ângulo
+    # com outro número ("alimentos sobem 1,34% no IPCA-15") fica.
+    numero = re.search(r"(\d+,\d+)\s*%", texto)
+    if numero:
+        # "Prévia da inflação foi de 0,67%" (IBGE) é o mesmo release
+        # do "IPCA-15 sobe 0,67%" (complementar), sem citar a sigla.
+        if "ipca-15" in texto or "previa da inflacao" in texto:
+            return f"release_ipca-15_{numero.group(1)}"
+        for indicador in ("ipca", "pib", "desemprego",
+                          "desocupacao", "pnad"):
+            if indicador in texto:
+                return f"release_{indicador}_{numero.group(1)}"
     return ""
 
 
@@ -433,6 +473,24 @@ def prepare_editorial_news(
     out["titulo"] = [item[0] for item in localized]
     out["resumo"] = [item[1] for item in localized]
     out["data"] = pd.to_datetime(out["data"], errors="coerce")
+    # Base guarda Brasília tz-naive (naive NÃO é UTC: não converter).
+    # Linha tz-aware (feed novo/cache) não pode derrubar a edição
+    # inteira com TypeError de comparação (exportador capturava e
+    # publicava zero notícias): converte só quem tem fuso.
+    if getattr(out["data"].dtype, "tz", None) is not None:
+        out["data"] = (out["data"].dt.tz_convert("America/Sao_Paulo")
+                       .dt.tz_localize(None))
+    elif out["data"].dtype == object:
+        def _sem_fuso(valor):
+            ts = pd.to_datetime(valor, errors="coerce")
+            if pd.isna(ts):
+                return pd.NaT
+            ts = pd.Timestamp(ts)
+            if ts.tz is not None:
+                ts = ts.tz_convert("America/Sao_Paulo").tz_localize(None)
+            return ts
+        out["data"] = pd.to_datetime(out["data"].map(_sem_fuso),
+                                     errors="coerce")
     inicio = pd.Timestamp(today).normalize() - pd.Timedelta(days=days)
     fim = pd.Timestamp(today).normalize() + pd.Timedelta(days=1)
     out = out[out["data"].notna() & out["data"].between(inicio, fim, inclusive="left")]
@@ -496,8 +554,23 @@ def prepare_editorial_news(
     # maior score (Agência tem bônus e tende a vencer).
     repetidos = out[out["_tema_repetido"].ne("")]
     if len(repetidos) > 1:
+        # Release repetido: fica a fonte principal/oficial (Agência
+        # Brasil > IBGE/BCB > complementar), não o título mais
+        # "rico" do complementar. Capítulo jurídico/intraday: fica
+        # o mais recente, como antes.
+        def _prioridade(fonte):
+            chave = _normalizar(fonte)
+            if chave == "agencia brasil":
+                return 3
+            if chave in {"ibge", "banco central do brasil"}:
+                return 2
+            return 1
+        repetidos = repetidos.assign(
+            _prio=[_prioridade(f) if str(t).startswith("release_") else 0
+                   for f, t in zip(repetidos["fonte"],
+                                   repetidos["_tema_repetido"])])
         manter = repetidos.sort_values(
-            ["data", "score"], ascending=[False, False]) \
+            ["_prio", "data", "score"], ascending=[False, False, False]) \
             .drop_duplicates(subset=["_tema_repetido"], keep="first").index
         out = out[(out["_tema_repetido"].eq(""))
                   | out.index.isin(manter)].copy()
@@ -540,6 +613,34 @@ def select_editorial_highlights(news: pd.DataFrame, limit: int = 3) -> pd.DataFr
         chosen_tokens.append(tk)
         sources.add(_normalizar(ordered.loc[picked].get("fonte", "")))
         themes.add(str(ordered.loc[picked].get("tema", "")))
+    # Agência Brasil é a fonte principal ENTRE COMPARÁVEIS: se há
+    # item dela no pool curado, do mesmo dia (ou da véspera) do fato
+    # mais fresco e a até 6 pontos do último escolhido (o tamanho
+    # do bônus dela), ele entra no lugar do último complementar —
+    # edição com Agência coletada e zero Agência na tela não se
+    # repete por ranking (22/12 noite). Fato fresco de hoje continua
+    # vencendo Agência velha: comparável exige frescor parecido.
+    def _eh_agencia(idx):
+        return _normalizar(ordered.loc[idx].get("fonte", "")) == "agencia brasil"
+    if chosen and not any(_eh_agencia(i) for i in chosen):
+        datas = pd.to_datetime(ordered["data"], errors="coerce")
+        fresco = datas.loc[chosen].max()
+        piso = min(float(ordered.loc[i].get("score", 0) or 0)
+                   for i in chosen)
+        candidatos = [
+            i for i in ordered.index
+            if i not in chosen and _eh_agencia(i)
+            and pd.notna(datas.loc[i]) and pd.notna(fresco)
+            and datas.loc[i] >= fresco.normalize() - pd.Timedelta(days=1)
+            and float(ordered.loc[i].get("score", 0) or 0) >= piso - 6.0
+        ]
+        if candidatos:
+            melhor = max(candidatos,
+                         key=lambda i: float(ordered.loc[i].get("score", 0) or 0))
+            ultimo = min(chosen,
+                         key=lambda i: float(ordered.loc[i].get("score", 0) or 0))
+            chosen[chosen.index(ultimo)] = melhor
+            chosen.sort(key=lambda i: -float(ordered.loc[i].get("score", 0) or 0))
     return ordered.loc[chosen].reset_index(drop=True)
 
 

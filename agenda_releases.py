@@ -681,7 +681,7 @@ def _parse_bea_ics(text: str) -> pd.DataFrame:
             {
                 "data": data_iso,
                 "hora_local": hora or "",
-                "timezone": "US/Eastern",
+                "timezone": "America/New_York",
                 "regiao": "US",
                 "pais": "EUA",
                 "evento": evento_pt or summary,
@@ -772,7 +772,7 @@ def _parse_fed_fomc_calendar(html: str, years: set[int]) -> pd.DataFrame:
                 {
                     "data": dt.isoformat(),
                     "hora_local": "14:00",
-                    "timezone": "US/Eastern",
+                    "timezone": "America/New_York",
                     "regiao": "US",
                     "pais": "EUA",
                     "evento": evento,
@@ -1008,7 +1008,10 @@ def _parse_bls_ics(text: str) -> pd.DataFrame:
         if tipo is None:
             continue
 
-        data_iso, hora = _dt_to_fields(dt)
+        # BLS publica o ICS em UTC (13:30Z = 08:30 Eastern no inverno):
+        # sem converter, a hora UTC era rotulada US/Eastern e a agenda
+        # exibia o dado americano 5h depois do real em Brasília.
+        data_iso, hora = _dt_to_fields_tz(dt, "America/New_York")
         if not data_iso:
             continue
 
@@ -1017,7 +1020,7 @@ def _parse_bls_ics(text: str) -> pd.DataFrame:
             {
                 "data": data_iso,
                 "hora_local": hora or "",
-                "timezone": "US/Eastern",
+                "timezone": "America/New_York",
                 "regiao": "US",
                 "pais": "EUA",
                 "evento": evento_pt,
@@ -1075,7 +1078,10 @@ def _parse_ibge_calendar(html: str) -> pd.DataFrame:
         rows.append(
             {
                 "data": dt.isoformat(),
-                "hora_local": "",
+                # Divulgação do IBGE é às 09:00 de Brasília (mesma
+                # hora da API v3/calendário conhecido); sem hora, o
+                # evento ficava "hoje sai" o dia inteiro pós-dado.
+                "hora_local": "09:00",
                 "timezone": "America/Sao_Paulo",
                 "regiao": "BR",
                 "pais": "Brasil",

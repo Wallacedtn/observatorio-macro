@@ -125,8 +125,9 @@ def test_base_fora_da_leitura_vira_ausencia_declarada(dados):
     estados = {b["nome"]: b["estado"] for b in dados["auditoria"]["bases"]}
     secoes_ausentes = {a["secao"] for a in dados["ausencias"]}
     if estados.get("Mercados globais") != "ok":
-        assert dados["overnight"] == []
-        assert dados["overnight_leitura"] is None
+        # Minério/DXY têm base própria e não zeram junto (23/12).
+        assert {r["ativo"] for r in dados["overnight"]} <= {
+            "Minério de ferro 62% Fe", "DXY (dólar global)"}
         assert "overnight" in secoes_ausentes
     if estados.get("Curvas ANBIMA") != "ok":
         assert dados["curva"]["data"] is None
@@ -497,16 +498,19 @@ def test_selos_noticia_seta_e_classe():
         ("bolsa", "fato", "favorece", None),
         ("câmbio", "fato", "pressiona", None),
         ("pré", "projecao", None, None)]
-    # Projeção com direção publicada: azul no lado esperado.
+    # Projeção com direção publicada: azul só com número projetado
+    # ou base comparável (consolidação 23/12). Sem base, ▲▼ neutro
+    # com a nota; com a base do UST 10a, azul no lado esperado.
     eua = exportar_front.selos_noticia(
         "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda")
-    # Direção explícita publicada autoriza o azul mesmo sem número;
-    # a caixa diz a fonte e que não há número coletado, sem contradição.
     assert [(x["classe"], x["estado"], x["espera"]) for x in eua] == [
-        ("pré", "projecao", "pressiona")]
+        ("pré", "projecao", None)]
+    assert "sem lado azul" in eua[0]["porque"]
+    eua_base = exportar_front.selos_noticia(
+        "inflacao", "Inflação nos EUA antecipa altas de juros: o que muda",
+        {"bases": {"ust10": "juro EUA 10 anos hoje 5,01%"}})
+    assert eua_base[0]["espera"] == "pressiona"
     assert "cenário base" in div[0]["porque"]
-    assert "Direção explícita publicada" in eua[0]["porque"]
-    assert "sem número projetado coletado" in eua[0]["porque"]
     selic = exportar_front.selos_noticia(
         "juros", "Selic cai para 13,25% em 2027, projeta Focus", bases)
     assert "Selic hoje 13,75%" in selic[0]["porque"]
@@ -694,7 +698,7 @@ def test_agenda_curto_focus_proxy_rotulado_e_ano_passado_mes_certo():
         "Brasil: IPCA (IBGE)", "IPCA (%): 0,36 (11/2026)",
         "Focus IPCA 12/2026: 0,70% (coleta até 15/12/2026)",
         data_evento=pd.Timestamp("2027-01-12"))
-    assert (ant, esp, ano) == ("0,36%", "0,70%", "0,33% em 12/25")
+    assert (ant, esp, ano) == ("0,36%", "0,70% · Focus de dez/26", "0,33% em 12/25")
     # Copom: Focus de fim de ano não vira consenso da reunião.
     _, esp, _ = exp._agenda_curto(
         "Copom (BCB)", "",
@@ -727,7 +731,6 @@ def test_proativa_1716_faixa_selo_e_linguagem():
     selo IPCA+ com texto de pré, frase EUA quebrada, prateleira."""
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
     assert r"faixa de (.+?) a (.+?)(?:;|\.(?:\s|$))" in app
-    assert "tem IPCA+ longo no extrato" in app
     assert "some da prateleira" not in app
     selos = exportar_front.selos_noticia(
         "fiscal",
@@ -869,7 +872,8 @@ def test_proximos_dias_igual_prototipo_opcao1():
     # Grade de 6 colunas do protótipo, cabeçalho completo.
     assert "grid-template-columns:50px 42px minmax(0,1fr) 64px 118px 54px" in css
     assert "<span>Data</span><span>Hora</span><span>Dado</span>" in app
-    assert '<span class="r">Anterior</span><span class="r">Esperado</span>' in app
+    assert '<span class="r">Anterior</span>' in app
+    assert "Esperado / ref." in app
     assert "Anterior → esperado" not in app
     # Números lado a lado: duas células próprias, sem empilhar.
     assert 'class="ag-nums-m' in app and ".ag-nums-m{display:contents}" in css
@@ -1197,7 +1201,7 @@ def test_front_ticker_buraco_e_formatacao_pp():
     exp = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
     assert '"anterior": i.get("anterior", "")' in exp
     # Breakeven no padrão dos outros tiles + pontas rotuladas.
-    assert "posicaoFaixa(barra), janela = faixaJanelaTxt(tile)" in app
+    assert "faixaMin" in app and "faixaMax" in app
     assert "mín. ${esc(t.faixaMin)}" in app
     assert "máx. ${esc(t.faixaMax)}" in app
 

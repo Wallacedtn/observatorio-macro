@@ -110,10 +110,23 @@ def _main_conteudo() -> int:
         items = int(len(news))
     agora_sp = pd.Timestamp(datetime.now(LOCAL_TZ)).tz_localize(None)
     recent_cutoff = agora_sp.normalize() - pd.Timedelta(days=7)
+    # Fonte principal zerada na rodada (cache de ontem não conta) e
+    # falha de feed confessam "parcial": edição de 22/12 noite saiu
+    # sem nenhuma Agência Brasil com status "ok".
+    agencia_rodada = None
+    falhas_fontes: list = []
+    if news is not None:
+        agencia_rodada = getattr(news, "attrs", {}).get(
+            "agencia_brasil_itens_rodada")
+        falhas_fontes = getattr(news, "attrs", {}).get(
+            "falhas_fontes") or []
+    parcial_noticias = bool(falhas_fontes) or agencia_rodada == 0
     status = {
         "generated_at": datetime.now(LOCAL_TZ).isoformat(timespec="seconds"),
-        "status": ("ok" if not failures else
-                   "parcial" if len(failures) < 2 else "error"),
+        "status": ("error" if len(failures) >= 2 else
+                   "parcial" if failures or parcial_noticias else "ok"),
+        "agencia_brasil_itens_rodada": agencia_rodada,
+        "falhas_fontes": falhas_fontes,
         "focus_status": "error" if focus_error is not None else "ok",
         "focus_error": focus_error,
         "failures": failures,
@@ -132,9 +145,12 @@ def _main_conteudo() -> int:
         focus_result["error"] = focus_error
     news_result: dict[str, object] = {
         "stage": "news_and_rule_based_curation",
-        "status": "error" if news_error is not None else "ok",
+        "status": ("error" if news_error is not None else
+                   "parcial" if parcial_noticias else "ok"),
         "items": items,
         "active_sources": int(len(source_counts)),
+        "agencia_brasil_itens_rodada": agencia_rodada,
+        "falhas_fontes": falhas_fontes,
         "cost": "zero",
     }
     if news_error is not None:

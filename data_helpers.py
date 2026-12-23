@@ -29,12 +29,9 @@ def _get_with_retry(
             "com TESOURO_ALLOW_NETWORK=1 para atualizar os CSVs."
         )
 
-    # Alguns provedores bloqueiam o User-Agent padrão do requests.
-    default_headers = {
-        "User-Agent": "Mozilla/5.0 (compatible; TesouroMacroDashboard/1.0; +https://github.com/)",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    }
-    req_headers = {**default_headers, **(headers or {})}
+    # UA/Accept padrão vêm do http_teto (identificado, 22/12/2026);
+    # o UA próprio daqui sobrescrevia o dele com um nome antigo.
+    req_headers = dict(headers or {})
 
     # Teto TOTAL de parede (ver http_teto.py).
     from http_teto import get_com_teto

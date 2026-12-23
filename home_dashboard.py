@@ -323,6 +323,10 @@ def _global_panel(root, approved):
                 body_rows += f"<tr><td colspan='4'><b>{html.escape(current_group)}</b></td></tr>"
             age = row.get('age_days')
             ref = row['ref'] + (f" · há {age}d" if age is not None and age > 1 else "")
+            if row.get('ref_atrasada'):
+                # Nikkei de ontem entre as outras Ásia de hoje não é
+                # o mesmo pregão: declara na linha, não só na data.
+                ref += " · pregão anterior ao dos vizinhos"
             body_rows += (
                 f"<tr><td>{html.escape(row['label'])}</td><td class='num'>{html.escape(row['value'])}</td>"
                 f"<td class='num term-{row['tone']}'>{html.escape(row['variation_text'])}</td>"

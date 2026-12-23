@@ -232,7 +232,7 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .brasil-tab{font-variant-numeric:tabular-nums;table-layout:fixed}
 .brasil-tab .c-nome{width:30%}.brasil-tab .c-valor{width:15%}
 .brasil-tab .c-leitura{width:37%}.brasil-tab .c-ref{width:18%}
-.brasil-tab td:nth-child(2){text-align:right;white-space:nowrap}
+.brasil-tab td:nth-child(2){text-align:right;white-space:normal;overflow-wrap:anywhere}
 .brasil-tab .leitura-cell{text-align:left;line-height:1.45}
 .brasil-tab .ref-cell{text-align:right;white-space:normal}
 .brasil-tab th.th-leitura{text-align:left}
@@ -497,6 +497,12 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 /* ticker: grade 5x2, item inteiro numa linha */
 .ticker-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 22px}
 .ticker-track>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Referência nunca truncada (23/12: "…" comia a data): item em flex,
+   só o nome encolhe com ellipsis; valor, delta e data são fixos.
+   Grade 5x2 e alinhamento inalterados. */
+.ticker-item{display:flex;align-items:baseline;min-width:0}
+.ticker-nome{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ticker-item>b,.ticker-item>.neutro-txt,.ticker-item>.ticker-ref{flex:none}
 /* cards grandes: linhas fixas — gráfico sempre na mesma altura */
 .big{display:grid;grid-template-rows:18px 38px 40px 46px auto auto 1fr auto;align-content:start}
 .big .rot{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -577,3 +583,34 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-selo{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ambar);border:1px solid #8a5a12;background:#2a1d08;border-radius:999px;padding:3px 10px;margin:10px 0 2px}
 @media(max-width:1020px){.cb-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cb-grade{grid-template-columns:1fr}.cb-num{font-size:27px}}
+
+/* Varredura 23/12: mobile sem corte no título do card grande
+   ("INFLAÇÃO · IPCA 12 M…" com o i fora da tela) e meta do topo
+   sem quebra ragged. */
+@media(max-width:760px){
+  .big .rot{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;line-height:1.35}
+  .meta{font-size:11px;max-width:46%}
+  .cb-num{white-space:normal}
+}
+.brasil-tab td:nth-child(2) b{white-space:normal;overflow-wrap:anywhere}
+
+/* Consolidação varredura 23/12: faixa DI/IFIX, ticker inteiro,
+   agenda sem número órfão. */
+/* DI janeiro + IFIX: faixa de pregão abaixo dos cards, sem buraco */
+.cb-faixa-br{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-top:12px;padding:11px 14px;background:#0e1626;border:1px solid var(--linha);border-radius:12px;font-size:12.5px;color:var(--txt2);font-variant-numeric:tabular-nums}
+.cb-faixa-tit{font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--mut)}
+.cb-faixa-item{white-space:nowrap}
+.cb-faixa-rot{color:var(--mut)}
+@media(max-width:600px){.cb-faixa-item{white-space:normal}}
+/* Ticker: 10 itens curados em 5x2 (S&P/VIX/WTI dentro); item
+   quebra em vez de truncar nome ou referência. */
+.ticker-track>span{white-space:normal;overflow:visible;text-overflow:clip}
+.ticker-item{flex-wrap:wrap;column-gap:6px;row-gap:1px}
+.ticker-nome{overflow:visible;text-overflow:clip;white-space:nowrap}
+.ticker b{margin-left:0}
+@media(max-width:1100px){.ticker-track{grid-template-columns:repeat(5,minmax(0,1fr));font-size:11.5px;gap:7px 12px}}
+@media(max-width:760px){.ticker-track{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px;gap:8px 14px}}
+/* Agenda: delta rotulado e "sem consenso" alinhado à coluna */
+.ag-v.sem-consenso{font-size:12px;font-weight:600;color:#8fa0b8;line-height:1.35;text-align:right}
+.ag-delta .ag-delta-lab{color:#67788f;font-weight:600}
+@media(max-width:760px){.ag-v.sem-consenso{text-align:left}}

@@ -78,9 +78,15 @@ def test_alocacao_isento_fora_e_cenario_honesto():
 
 def test_selos_azul_direcao_explicita_e_intencao():
     import exportar_front as ef
+    # Azul só com número projetado ou base comparável (23/12):
+    # direção explícita sem número/base fica ▲▼ neutro com nota.
     selos = ef.selos_noticia("juros", "Selic deve cair no próximo ano, diz mercado")
-    assert any(x["espera"] for x in selos), selos
-    assert any("Direção explícita publicada" in x["porque"] for x in selos)
+    assert selos and not any(x["espera"] for x in selos), selos
+    assert any("sem lado azul" in x["porque"] for x in selos)
+    com_base = ef.selos_noticia(
+        "juros", "Selic deve cair no próximo ano, diz mercado",
+        {"bases": {"selic": "Selic hoje 13,75% a.a."}})
+    assert any(x["espera"] for x in com_base), com_base
     intencao = ef.selos_noticia(
         "fiscal", "Governo quer reduzir a Selic e cortar juros")
     assert not any(x["espera"] for x in intencao), intencao
@@ -89,16 +95,20 @@ def test_selos_azul_direcao_explicita_e_intencao():
 
 def test_exportador_main_exit_e_dpf_gate():
     src = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
-    assert 'if not aud.get("vigente") or aud.get("erros") or not aud.get("ok")' in src
+    assert 'aprovado = bool(aud.get("vigente")) and not aud.get("erros")' in src
     assert 'if not self.ok("Dívida Pública Federal (estoque)")' in src
-    assert "Agência Brasil é a fonte principal: quando presente" in src
+    assert "Agência Brasil é a fonte principal ENTRE COMPARÁVEIS" in src
     assert "Agenda indisponível nesta edição" in src
 
 
 def test_automacao_strict_focus_vazio_frescor():
     ver = (ROOT / "verificar_dados.py").read_text(encoding="utf-8")
     mon = (ROOT / "monitorar_publicacao.py").read_text(encoding="utf-8")
-    assert 'payload["status"] == "ok"' in ver and 'payload["status"] == "ok"' in mon
+    # verificar_dados strict segue ok-only; monitor strict reprova
+    # só erro — atenção de fonte opcional não é falha de publicação
+    # (23/12, #691/issue #31).
+    assert 'payload["status"] == "ok"' in ver
+    assert 'payload["status"] in ("ok", "atencao")' in mon
     foc = (ROOT / "dados_focus.py").read_text(encoding="utf-8")
     assert "_salvar_sem_regressao" in foc and "cache preservado" in foc
     trust = (ROOT / "data_trust_lens.py").read_text(encoding="utf-8")

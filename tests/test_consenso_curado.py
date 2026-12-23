@@ -9,8 +9,14 @@ def test_consenso_ipca15_2312_com_fonte_e_validade():
     # Outro evento/data ou vencido: some, sem Focus substituto.
     assert ae.event_expectation("Brasil: IPCA-15 (IBGE)", "2027-01-23",
         now=pd.Timestamp("2026-12-22T10:00:00-03:00")) is None
+    # Pós-divulgação o consenso continua comparável do resultado
+    # (23/12: valid_until era o instante da divulgação); sai depois
+    # da janela de exibição do resultado.
+    pos = ae.event_expectation("Brasil: IPCA-15 (IBGE)", "2026-12-23",
+        now=pd.Timestamp("2026-12-24T10:00:00-03:00"))
+    assert pos["esperado"] == 0.67 and pos["resultado"] == 0.67
     assert ae.event_expectation("Brasil: IPCA-15 (IBGE)", "2026-12-23",
-        now=pd.Timestamp("2026-12-24T10:00:00-03:00")) is None
+        now=pd.Timestamp("2026-12-26T10:00:00-03:00")) is None
 
 def test_consensos_agenda_proxima_com_fonte_e_validade():
     agora = pd.Timestamp("2026-12-22T10:00:00-03:00")
@@ -23,10 +29,10 @@ def test_consensos_agenda_proxima_com_fonte_e_validade():
         item = ae.event_expectation(evento, data, now=agora)
         assert item and trecho in item["esperado_texto"], evento
         assert item["fonte"] and item["valid_until"] and item["url"]
-    # Sem consenso publicado: só anterior, expectativa não inventada.
+    # Sem consenso publicado: texto declara a ausência, sem número.
     item = ae.event_expectation("Comércio internacional (BEA)",
                                 "2027-01-07", now=agora)
-    assert item and "esperado_texto" not in item
+    assert item and "sem consenso" in item["esperado_texto"]
     assert "120,3" in item["anterior_texto"]
 
 def test_frescor_diario_conta_dia_util():

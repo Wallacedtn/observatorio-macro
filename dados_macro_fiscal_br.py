@@ -515,6 +515,66 @@ PNAD_TAXA_DESOCUPACAO_URL = (
 )
 
 
+
+_MESES_ABREV = ["jan", "fev", "mar", "abr", "mai", "jun",
+                "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def _pnad_df_de_codigos(codigos_valores) -> Optional[pd.DataFrame]:
+    """[(periodo_codigo YYYYMM do mês final, valor)] -> formato do CSV."""
+    linhas = []
+    for codigo, valor in codigos_valores:
+        codigo = int(codigo)
+        ano, mes = divmod(codigo, 100)
+        if not (1 <= mes <= 12) or valor is None:
+            continue
+        tri = "-".join(_MESES_ABREV[(mes - 1 - k) % 12]
+                       for k in (2, 1, 0))
+        linhas.append({
+            "periodo_label": f"{tri} {ano}",
+            "periodo_codigo": codigo,
+            "ano": ano,
+            "tri_key": tri,
+            "valor": float(valor),
+        })
+    if not linhas:
+        return None
+    return (pd.DataFrame(linhas)
+            .drop_duplicates("periodo_codigo", keep="last")
+            .sort_values(["ano", "periodo_codigo"]).reset_index(drop=True))
+
+
+def _baixar_pnad_fallback(erro_sidra) -> Optional[pd.DataFrame]:
+    from ibge_fallback import (baixar_agregado_ibge, baixar_serie_sgs,
+                               registrar_aviso)
+    try:
+        linhas = baixar_agregado_ibge(6381, [4099], periodos=200)
+        df = _pnad_df_de_codigos(
+            [(l["periodo"], l["valor"]) for l in linhas["4099"]])
+        if df is None or len(df) < 24:
+            raise ValueError("servicodados PNAD: série curta")
+        registrar_aviso(
+            f"PNAD: SIDRA falhou ({erro_sidra}); série veio do "
+            "servicodados.ibge.gov.br (API oficial do IBGE).")
+        return df
+    except Exception as exc:  # noqa: BLE001
+        logger.error("PNAD servicodados falhou: %s", exc)
+    try:
+        sgs = baixar_serie_sgs(24369, meses=200)
+        df = _pnad_df_de_codigos(
+            [(d.year * 100 + d.month, v)
+             for d, v in zip(sgs["data"], sgs["valor"])])
+        if df is None or len(df) < 24:
+            raise ValueError("SGS 24369: série curta")
+        registrar_aviso(
+            "PNAD: SIDRA e servicodados falharam; série veio do "
+            "SGS/BCB 24369 (republicação oficial).")
+        return df
+    except Exception as exc:  # noqa: BLE001
+        logger.error("PNAD SGS 24369 falhou: %s", exc)
+    return None
+
+
 def _baixar_pnad_desemprego_df() -> Optional[pd.DataFrame]:
     """Baixa a PNAD (taxa de desocupação) e normaliza em um DataFrame.
 
@@ -534,8 +594,11 @@ def _baixar_pnad_desemprego_df() -> Optional[pd.DataFrame]:
         resp.raise_for_status()
         dados = resp.json()
     except Exception as exc:  # noqa: BLE001
+        # 403 do SIDRA no CI (23/12/2026): mesma tabela no
+        # servicodados; depois SGS/BCB 24369 (conferido: 01/10/2026
+        # 5,1 = ago-set-out/2026 do cache). Fallback registrado.
         logger.error("Erro ao baixar PNAD (tabela 6381): %s", exc)
-        return None
+        return _baixar_pnad_fallback(exc)
 
     if not dados or len(dados) < 2:
         return None
@@ -634,6 +697,18 @@ def atualizar_pnad_desemprego_csv() -> pd.DataFrame:
     df = _baixar_pnad_desemprego_df()
     if df is None or df.empty:
         raise RuntimeError("Não foi possível atualizar o CSV de desemprego (PNAD).")
+    if CSV_PNAD_DESEMPREGO.exists() and CSV_PNAD_DESEMPREGO.stat().st_size > 0:
+        try:
+            ref_cache = pd.to_numeric(
+                pd.read_csv(CSV_PNAD_DESEMPREGO,
+                            usecols=["periodo_codigo"])["periodo_codigo"],
+                errors="coerce").max()
+        except Exception:
+            ref_cache = None
+        if ref_cache is not None and pd.notna(ref_cache) \
+                and df["periodo_codigo"].max() < ref_cache:
+            raise RuntimeError(
+                "PNAD: resposta regrediu a referência; cache preservado.")
 
     CSV_PNAD_DESEMPREGO.parent.mkdir(parents=True, exist_ok=True)
     salvar_csv_atomico(df, CSV_PNAD_DESEMPREGO, index=False)

@@ -345,6 +345,27 @@ def test_grafico_la_fora_e_a_semana_do_pill(monkeypatch):
     assert abs((semana[-1] / semana[0] - 1) * 100
                - sp["week_delta"]) < 0.01
     js = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert "Verde subiu, vermelho caiu — gráfico da semana" in js
-    assert "spark_semana" in js and "ehValor" not in js
+    assert "Verde subiu, vermelho caiu" in js  # cards substituíram o mapa
+    assert "ehValor" not in js
     assert "24 pregões — a cor dele" not in js
+
+
+def test_horizontes_mapa_janela_sem_base_e_none():
+    # Wallace 23/12: mapa só com variação do dia é tela de call;
+    # horizonte longo só entra com base real na série datada.
+    datas = pd.bdate_range("2025-01-01", "2026-12-22")
+    pairs = [(d, 100 + i * 0.1) for i, d in enumerate(datas)]
+    h = abertura.horizontes_de(pairs)
+    assert all(h[k] is not None and h[k] > 0
+               for k in ("dia", "semana", "mes", "meses3", "meses12"))
+    assert h["meses12"] > h["meses3"] > h["mes"] > h["semana"] > h["dia"]
+    faixa = abertura.faixa_12m_de(pairs)
+    assert faixa["posicao"] == 100 and faixa["max"] > faixa["min"]
+    assert len(abertura.spark_12m_de(pairs)) == 52
+    # Série curta: mês/3m/12m não são estimados, faixa não é inventada.
+    curto = [(d, 10.0) for d in pd.bdate_range("2026-12-01", "2026-12-22")]
+    hc = abertura.horizontes_de(curto, mode="pp")
+    assert hc["mes"] is None and hc["meses3"] is None
+    assert hc["meses12"] is None
+    assert abertura.faixa_12m_de(curto) is None
+    assert abertura.spark_12m_de(curto) == []

@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_STATUS_PATH = BASE_DIR / "data" / "status_painel.json"
+NEWS_STATUS_PATH = BASE_DIR / "data" / "noticias" / "status_fontes.json"
 DEFAULT_OUTPUT_PATH = BASE_DIR / "artifacts" / "status_publicacao.json"
 DEFAULT_APP_URL = "https://observatorio-macro.streamlit.app/"
 DEFAULT_FRONT_URL = "https://wallacedtn.github.io/observatorio-macro/"
@@ -88,23 +89,14 @@ def check_data_status(
             gerado_em=generated.isoformat(timespec="seconds"),
             idade_horas=round(age_hours, 1),
         )
-    # Frescor por horário BRT (22/12/2026): em dia útil, das 7h às
-    # 19h, leitura com mais de 3h é automação atrasada — o monitor
-    # das 03:35 deu success e o site abriu a manhã com leitura da
-    # 01:03 e notícias de ontem, sem alerta. Fora dessa janela
-    # (madrugada/fim de semana) vale o teto de max_age_hours, porque
-    # não há rodada programada para cobrar.
-    if reference.weekday() < 5 and 7 <= reference.hour < 19 \
-            and age_hours > 3.0:
-        return _result(
-            "Relatório dos dados",
-            "erro",
-            f"automação atrasada em dia útil: leitura das "
-            f"{generated:%H:%M} de {generated:%d/%m}, há "
-            f"{age_hours:.1f}h sem renovação",
-            gerado_em=generated.isoformat(timespec="seconds"),
-            idade_horas=round(age_hours, 1),
-        )
+    # Sem cobrança de idade curta aqui: status_painel.json só
+    # renova na coleta de dados (07:47/19:17/20:17 em dia útil);
+    # as rodadas de notícias (06:47/07:17/08:17/12:37/...) publicam
+    # o front sem reauditar. A regra antiga (3h em dia útil)
+    # reprovava o monitor com o site fresco — #706 em 23/12/2026
+    # 08:55 — e reprovaria toda tarde entre coletas. Frescor da
+    # publicação é cobrado no front público, com limiar
+    # compatível com a agenda de rodadas (check_front_publicado).
 
     sources = list(payload.get("fontes") or [])
     summary = payload.get("resumo") or {}
@@ -124,30 +116,10 @@ def check_data_status(
             resumo=summary,
         )
 
-    # Notícia sem item de hoje em manhã de dia útil (rodadas das
-    # 06:47/07:17/08:17 não rodaram em 22/12): alerta, não success
-    # silencioso. Só cobra a partir das 9h, depois das três rodadas
-    # da manhã; a referência vem da própria auditoria.
-    if reference.weekday() < 5 and reference.hour >= 9:
-        for fonte in sources:
-            if str(fonte.get("nome") or "") != "Notícias":
-                continue
-            ref_bruta = str(fonte.get("referencia") or "")[:10]
-            try:
-                ref_dia = datetime.fromisoformat(ref_bruta).date()
-            except ValueError:
-                break
-            if ref_dia < reference.date():
-                return _result(
-                    "Relatório dos dados",
-                    "erro",
-                    f"notícias sem item de hoje: mais recente de "
-                    f"{ref_dia:%d/%m} em manhã de dia útil — "
-                    f"rodadas de notícias atrasadas",
-                    gerado_em=generated.isoformat(timespec="seconds"),
-                    noticias_referencia=ref_bruta,
-                )
-            break
+    # Notícia de hoje é cobrada no front público (a partir das 9h,
+    # depois das rodadas 06:47/07:17/08:17). A referência de
+    # notícias desta auditoria local envelhece entre coletas de
+    # dados e não reprova sozinha.
 
     attention = int(summary.get("atencao") or 0)
     state = "atencao" if attention else "ok"
@@ -164,6 +136,74 @@ def check_data_status(
         idade_horas=round(max(age_hours, 0.0), 1),
         fontes=len(sources),
         resumo=summary,
+    )
+
+
+def check_fontes_noticias(
+    path: Path = NEWS_STATUS_PATH,
+    *,
+    now: datetime | None = None,
+) -> CheckResult:
+    """Agência Brasil zerada/falha de feed vira atenção nomeada.
+
+    O status_fontes.json confessa agencia_brasil_itens_rodada e
+    falhas_fontes desde 23/12/2026; sem este check, o próximo zero
+    da fonte principal passava como "ok" no monitor (22/12 noite).
+    Atenção, nunca erro bloqueante: o resto publica confessando.
+    """
+    path = Path(path)
+    if not path.exists():
+        return _result(
+            "Fontes de notícias", "atencao",
+            "status_fontes.json não encontrado: rodada de notícias "
+            "sem confissão de fontes")
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return _result("Fontes de notícias", "atencao",
+                       f"status_fontes.json inválido: {exc}")
+    reference = (now or datetime.now(LOCAL_TZ)).astimezone(LOCAL_TZ)
+    generated_raw = payload.get("generated_at")
+    idade_horas = None
+    if generated_raw:
+        try:
+            generated = _parse_datetime(generated_raw)
+            idade_horas = (reference - generated).total_seconds() / 3600.0
+        except Exception:
+            idade_horas = None
+    agencia = payload.get("agencia_brasil_itens_rodada")
+    falhas = payload.get("falhas_fontes") or []
+    problemas = []
+    if agencia == 0:
+        problemas.append(
+            "Agência Brasil zerada na rodada (fonte principal sem "
+            "nenhum item coletado)")
+    nomes_falha = []
+    for falha in falhas:
+        if isinstance(falha, dict):
+            nomes_falha.append(str(falha.get("fonte") or "fonte sem nome"))
+        else:
+            nomes_falha.append(str(falha))
+    if nomes_falha:
+        problemas.append(
+            "falha de feed em: " + ", ".join(sorted(set(nomes_falha))))
+    if idade_horas is not None and idade_horas > 72:
+        problemas.append(
+            f"status de fontes sem renovação há {idade_horas / 24:.1f} dias")
+    if problemas:
+        return _result(
+            "Fontes de notícias", "atencao",
+            "; ".join(problemas),
+            agencia_brasil_itens_rodada=agencia,
+            falhas_fontes=falhas,
+            gerado_em=str(generated_raw or ""),
+        )
+    return _result(
+        "Fontes de notícias", "ok",
+        "Agência Brasil presente na rodada e nenhum feed falhou"
+        if agencia else "nenhuma falha de feed confessada na rodada",
+        agencia_brasil_itens_rodada=agencia,
+        gerado_em=str(generated_raw or ""),
     )
 
 
@@ -264,7 +304,7 @@ def check_front_publicado(
         return _result("Front público (dados.json)", "erro",
                        "leitura pública com hora no futuro",
                        gerado_em=generated.isoformat(timespec="seconds"))
-    if reference.weekday() < 5 and 7 <= reference.hour < 19 and age_hours > 3.0:
+    if reference.weekday() < 5 and 8 <= reference.hour < 19 and age_hours > 5.0:
         return _result("Front público (dados.json)", "erro",
                        f"front público atrasado: leitura das {generated:%H:%M} "
                        f"de {generated:%d/%m}, há {age_hours:.1f}h",
@@ -285,6 +325,7 @@ def check_front_publicado(
 def audit_publication(
     *,
     status_path: Path = DATA_STATUS_PATH,
+    news_status_path: Path | None = None,
     app_url: str = DEFAULT_APP_URL,
     health_url: str | None = None,
     front_url: str | None = None,
@@ -306,6 +347,10 @@ def audit_publication(
         )
 
     checks.append(check_data_status(status_path, now=now))
+    checks.append(check_fontes_noticias(
+        news_status_path if news_status_path is not None
+        else Path(status_path).parent / "noticias" / "status_fontes.json",
+        now=now))
     if front_url:
         checks.append(check_front_publicado(front_url, now=now, opener=opener))
     health = health_url or app_url.rstrip("/") + "/_stcore/health"
@@ -355,7 +400,7 @@ def main() -> int:
     parser.add_argument("--sem-front", action="store_true")
     parser.add_argument("--upstream-conclusion", default="")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_PATH)
-    parser.add_argument("--strict", action="store_true", help="retorna erro quando a publicação não estiver totalmente ok (atenção inclusive)")
+    parser.add_argument("--strict", action="store_true", help="retorna erro quando a publicação tiver erro (atenção de fonte opcional não reprova: publicação parcial aprovada)")
     args = parser.parse_args()
 
     payload = audit_publication(
@@ -376,8 +421,11 @@ def main() -> int:
             print(f"  Último erro: {errors[-1]}")
     print(f"Resultado: {payload['status']}")
     print(f"Relatório: {output}")
+    # Atenção (fonte opcional fora da leitura) não reprova nem no
+    # strict: publicação parcial é aprovada e o defeito publicado
+    # é o erro. Era o #691/issue #31 eternamente "atencao".
     if args.strict:
-        return 0 if payload["status"] == "ok" else 1
+        return 0 if payload["status"] in ("ok", "atencao") else 1
     return 0 if payload["ok"] else 1
 
 

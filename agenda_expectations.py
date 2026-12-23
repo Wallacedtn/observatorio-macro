@@ -4,6 +4,36 @@ from pathlib import Path
 import pandas as pd
 
 
+def _instante(valor):
+    ts = pd.Timestamp(valor)
+    return ts.tz_localize('UTC') if ts.tzinfo is None else ts.tz_convert('UTC')
+
+
+def resultado_curado(item, *, now=None):
+    """Resultado pós-divulgação só com fonte e data de coleta.
+
+    Resultado sem ``resultado_fonte`` + ``resultado_coletado_em`` (ou
+    texto/curto) não entra: número solto na curadoria não vira fato.
+    ``resultado_exibir_ate`` limita a exibição; sem ele, vale a janela
+    padrão do chamador (evento + 2 dias).
+    """
+    if not isinstance(item, dict):
+        return None
+    if not (item.get('resultado_fonte')
+            and item.get('resultado_coletado_em')):
+        return None
+    if item.get('resultado') is None and not (
+            item.get('resultado_texto') or item.get('resultado_curto')):
+        return None
+    if now is not None and item.get('resultado_exibir_ate'):
+        try:
+            if _instante(now) >= _instante(item['resultado_exibir_ate']):
+                return None
+        except (ValueError, TypeError):
+            return None
+    return {k: v for k, v in item.items() if k.startswith('resultado')}
+
+
 def event_expectation(event, event_end, *, now=None, path=None):
     text=str(event).casefold()
     # Consenso curado geral da agenda: só entra com fonte, data do
@@ -11,23 +41,54 @@ def event_expectation(event, event_end, *, now=None, path=None):
     # gratuita estruturada de consenso (Broadcast/Valor/Bloomberg são
     # pagos), a curadoria é manual e datada — nunca Focus de outra
     # série disfarçado de esperado.
+    #
+    # Pós-divulgação (23/12/2026): valid_until é o frescor da coleta
+    # do consenso, não o fim da exibição. O IPCA-15 tinha
+    # valid_until = 12:00Z = 09:00 de Brasília, o instante exato da
+    # divulgação: o esperado sumia justamente quando virava o
+    # comparável do resultado. Consenso que estava válido até perto
+    # da divulgação continua exibível por 2 dias depois do evento
+    # (resultado vs esperado vs anterior); consenso vencido muito
+    # antes do evento continua fora, e resultado curado só entra
+    # com fonte + data de coleta (resultado_curado).
     try:
         curado=json.loads((Path(__file__).parent/'data/agenda/consenso_curado.json').read_text(encoding='utf-8-sig'))
-        clock=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
-        clock=clock.tz_localize('UTC') if clock.tzinfo is None else clock.tz_convert('UTC')
+        clock=pd.Timestamp.now(tz='UTC') if now is None else _instante(now)
+        dia_evento=pd.Timestamp(event_end).normalize()
         for item in curado.get('consensos',[]):
-            if str(item.get('evento_contem','')).casefold() in text and \
-               pd.Timestamp(event_end).date()==pd.Timestamp(item['data_evento']).date() and \
-               clock<pd.Timestamp(item['valid_until']):
-                return {'curado':True, **item}
+            if str(item.get('evento_contem','')).casefold() not in text:
+                continue
+            if dia_evento!=pd.Timestamp(item['data_evento']).normalize():
+                continue
+            valid_until=_instante(item['valid_until'])
+            # Janela pós: até o fim do 2º dia depois do evento
+            # (data do evento é dia de Brasília; margem em UTC).
+            fim_pos=(dia_evento+pd.Timedelta(days=3)).tz_localize('UTC')
+            valido_ate_a_divulgacao=valid_until>=(
+                dia_evento-pd.Timedelta(days=1)).tz_localize('UTC')
+            if clock<valid_until or (
+                    valido_ate_a_divulgacao and clock<fim_pos):
+                saida={'curado':True, **item}
+                # Resultado coletado depois do relógio da edição não
+                # vaza pra trás (replay pré-divulgação não sabe o fato).
+                coletado=str(item.get('resultado_coletado_em') or '')
+                if coletado and clock.tz_convert(
+                        'America/Sao_Paulo').strftime('%Y-%m-%d')<coletado:
+                    for chave in [k for k in saida
+                                  if k.startswith('resultado')]:
+                        saida.pop(chave)
+                if resultado_curado(item, now=clock) is None:
+                    for chave in [k for k in saida
+                                  if k.startswith('resultado')]:
+                        saida.pop(chave)
+                return saida
     except (OSError,ValueError,KeyError,TypeError):
         pass
     if not any(term in text for term in ('bce:', 'ecb:')) or 'monetária' not in text:
         return None
     try:
         payload=json.loads(Path(path or Path(__file__).parent/'data/agenda/expectativa_bce.json').read_text(encoding='utf-8-sig'))
-        clock=pd.Timestamp.now(tz='UTC') if now is None else pd.Timestamp(now)
-        clock=clock.tz_localize('UTC') if clock.tzinfo is None else clock.tz_convert('UTC')
+        clock=pd.Timestamp.now(tz='UTC') if now is None else _instante(now)
         if clock>=pd.Timestamp(payload['valid_until']) or clock<pd.Timestamp(payload['verified_at'],tz='UTC'):
             return None
         if pd.Timestamp(event_end).date()!=pd.Timestamp(payload['event_date']).date():

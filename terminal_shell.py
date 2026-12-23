@@ -34,6 +34,12 @@ SRC_CREDITO = "Crédito BCB"
 SRC_AGENDA = "Agenda macro"
 SRC_NUCLEOS = "Núcleos e difusão IPCA"
 SRC_EXTERNO = "Setor externo BCB"
+# Bases novas de 23/12/2026, aprovação própria na auditoria
+# (verificar_dados.py): não ficam reféns de Mercados globais.
+SRC_MINERIO = "Minério de ferro (futuro CME)"
+SRC_DXY = "DXY (dólar global)"
+SRC_DI_JANEIRO = "DI futuro janeiro (B3)"
+SRC_IFIX = "IFIX"
 
 
 def fmt_br(value, decimals=2, suffix="", signed=False):

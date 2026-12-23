@@ -57,11 +57,19 @@ def _gravar_status_coleta(falhas, sucessos: int) -> dict:
     from escrita_atomica import salvar_json_atomico
 
     status = "ok" if not falhas else ("parcial" if sucessos else "erro")
+    # Fallback oficial que salvou uma série não é sucesso silencioso:
+    # entra como aviso nomeado (a série está fresca, a via mudou).
+    try:
+        from ibge_fallback import AVISOS_FALLBACK
+        avisos = list(AVISOS_FALLBACK)
+    except Exception:
+        avisos = []
     payload = {
         "gerado_em": _agora().isoformat(timespec="seconds"),
         "status": status,
         "coletores_ok": sucessos,
         "falhas": [{"coletor": nome, "erro": erro} for nome, erro in falhas],
+        "avisos": avisos,
     }
     try:
         salvar_json_atomico(STATUS_COLETA_PATH, payload, ensure_ascii=False)
@@ -96,6 +104,7 @@ from atividade_ibge import (
 )
 from noticias import atualizar_noticias_multifonte_csv
 from mercados_globais import atualizar_mercados_globais_csv
+from dados_faltantes_coletores import atualizar_dados_faltantes
 from agenda_releases import atualizar_agenda_releases_csv, validar_status_agenda_releases_ou_erro
 from credito_bcb import atualizar_credito_bcb
 from nucleos_externo_bcb import atualizar_nucleos_externo
@@ -432,10 +441,28 @@ def _main_coleta() -> int:
         falhas.append(("Mercados Globais", str(e)))
         print(f"    ❌ Erro ao atualizar Mercados Globais: {e}")
 
-    # 16a) Diferencial nominal de juros 10Y (derivado de ANBIMA + Treasury 10y)
+    # 16a) Dados faltantes (minério TIO=F, DXY, IFIX, DI janeiro B3):
+    # CSV próprio por série; falha parcial confessa nomeada no
+    # status_coleta e não derruba a rodada nem as outras séries.
+    try:
+        print("[16a] Atualizando dados faltantes (minério/DXY/IFIX/DI)...")
+        faltantes = atualizar_dados_faltantes()
+        for nome_faltante, item in (faltantes or {}).items():
+            if item.get("ok"):
+                sucessos.append("ok")
+                print(f"    ✔ {nome_faltante} ok ({item.get('linhas')} linhas).")
+            else:
+                falhas.append((f"Dados faltantes: {nome_faltante}",
+                               str(item.get("erro") or "falha sem detalhe")))
+                print(f"    ❌ {nome_faltante}: {item.get('erro')}")
+    except Exception as e:
+        falhas.append(("Dados faltantes", str(e)))
+        print(f"    ❌ Erro ao atualizar dados faltantes: {e}")
+
+    # 16b) Diferencial nominal de juros 10Y (derivado de ANBIMA + Treasury 10y)
     # Deve rodar depois de Mercados Globais, que consolida o ^TNX/Yahoo.
     try:
-        print("[16a] Recalculando diferencial de juros 10Y Brasil-EUA...")
+        print("[16b] Recalculando diferencial de juros 10Y Brasil-EUA...")
         df_spread = _exigir_nao_vazio("Diferencial 10Y", atualizar_spread_10y())
         sucessos.append("ok")
         print(f"    ✔ Diferencial 10Y ok ({len(df_spread)} observações).")
@@ -443,9 +470,9 @@ def _main_coleta() -> int:
         falhas.append(("Diferencial 10Y", str(e)))
         print(f"    ❌ Erro ao recalcular diferencial 10Y: {e}")
 
-    # 16b) Agenda macro – calendário de releases do painel
+    # 16c) Agenda macro – calendário de releases do painel
     try:
-        print("[16b] Atualizando agenda macro (releases BR/EUA/Europa)...")
+        print("[16c] Atualizando agenda macro (releases BR/EUA/Europa)...")
         csv_path, status_path = atualizar_agenda_releases_csv()
         # strict=True: a agenda é a última etapa, então validar aqui não
         # derruba nenhum coletor anterior — só impede ✔/exit 0 quando o

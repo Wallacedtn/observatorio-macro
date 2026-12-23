@@ -3529,7 +3529,7 @@ def montar_tabela_ibovespa() -> pd.DataFrame:
         var_12m = f"{var_12m_val:+.2f}%" if var_12m_val is not None else "-"
         var_24m = f"{var_24m_val:+.2f}%" if var_24m_val is not None else "-"
 
-        fonte = "Ipeadata (GM366_IBVSP366)"
+        fonte = "B3 via Yahoo Finance (^BVSP); reserva IpeaData"
 
         linhas.append(
             {
@@ -3558,7 +3558,7 @@ def montar_tabela_ibovespa() -> pd.DataFrame:
                 "Var. ano": "-",
                 "Var. 12m": "-",
                 "Var. 24m": "-",
-                "Fonte": "Ipeadata",
+                "Fonte": "B3 via Yahoo Finance (^BVSP); reserva IpeaData",
             }
         )
 
@@ -5419,10 +5419,17 @@ def _agenda_anterior_consenso(event: str, event_date, overview: dict, region: st
         if value is not None:
             consenso = f"Focus PIB {event_ts.year}: {term.fmt_br(value, 2, '% no ano')} (não é o t/t do trimestre)"
     expectation = event_expectation(event, event_date)
-    if expectation:
+    if expectation and {"measure", "current", "expected"} <= set(expectation):
         consenso = (f"{expectation['measure']}: {term.fmt_br(expectation['current'], 2, '%')} → "
                     f"{term.fmt_br(expectation['expected'], 2, '%')} esperado "
-                    f"({expectation['expectation_label']})")
+                    f"({expectation.get('expectation_label', '')})")
+    elif expectation and expectation.get("esperado_texto"):
+        # Consenso curado da agenda (formato próprio, sem measure).
+        consenso = str(expectation["esperado_texto"])
+    elif expectation and expectation.get("esperado") is not None:
+        consenso = (f"{term.fmt_br(expectation['esperado'], 2)} "
+                    f"{expectation.get('unidade', '')} "
+                    f"({expectation.get('fonte', 'consenso curado')})").strip()
     return anterior, consenso
 
 
@@ -5849,7 +5856,7 @@ def render_tesouro_direto(data: dict | None = None) -> None:
         "pré empata o IPCA+ da curva interpolada. Spread só p/ zero-cupom dentro do prazo da curva ANBIMA (sem extrapolação); com cupons/amortização = —. "
         "Carry só p/ vencimento ≥12m e título não amortizante (Educa+/Renda+ = —). "
         "Duration só p/ zero-cupom sem cupons; com cupons/amortização = — (fluxo não está na base). "
-        "Taxas brutas, antes de IR/taxas de custódia; marcação a mercado pode gerar ganho/perda antes do vencimento.")
+        "Taxas brutas, antes de IR/taxas de custódia; sair antes do prazo é pelo preço de mercado do dia, que pode ser maior ou menor.")
 
 
 def _return_12m(frame: pd.DataFrame):
@@ -5882,7 +5889,7 @@ def render_returns_12m() -> None:
     ibov, ibov_ref = _return_12m(term._series(BASE_DIR, "data/curto_prazo/ibovespa_ipea.csv")) \
         if term.SRC_IBOV in approved else (None, None)
     if ibov is not None:
-        rows_data.append(("Ibovespa (preço, sem dividendos)", ibov, f"IPEA · até {ibov_ref:%d/%m/%Y}"))
+        rows_data.append(("Ibovespa (preço, sem dividendos)", ibov, f"B3/Yahoo · até {ibov_ref:%d/%m/%Y}"))
     ptax, ptax_ref = _return_12m(term._series(BASE_DIR, "data/curto_prazo/ptax_venda.csv")) \
         if term.SRC_PTAX in approved else (None, None)
     if ptax is not None:

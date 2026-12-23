@@ -317,9 +317,14 @@ def _first_nonempty(*vals: str) -> str:
 
 
 _DEFAULT_FEED_HEADERS = {
-    # Alguns sites bloqueiam requests sem UA.
-    "User-Agent": "Mozilla/5.0 (compatible; TesouroMacroDashboard/1.0)",
+    # UA identificado do Observatório (mesmo do http_teto): o UA
+    # antigo "TesouroMacroDashboard" sobrescrevia o cabeçalho do
+    # get_com_teto e desfazia a correção de WAF gov de 22/12/2026
+    # justamente nos feeds gov (Agência Brasil/EBC, BCB, IBGE).
+    "User-Agent": ("Mozilla/5.0 (compatible; ObservatorioMacro/1.0; "
+                   "+https://wallacedtn.github.io/observatorio-macro/)"),
     "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9",
 }
 
 
@@ -1063,137 +1068,44 @@ def _economia_score(text: str) -> int:
     Regras:
     - Score >= 1 => relevante.
     - Palavras de veto derrubam para 0 (esporte, cultura, entretenimento etc.).
+    - Casamento com fronteira de palavra sobre texto sem acento:
+      substring solta fazia "importância" virar importação (Mpox,
+      22/12 noite), "parte" vetar por "arte", "série histórica"
+      vetar por "série" e "gás" não pontuar por falta de acento.
     """
+    import unicodedata
 
-    t = str(text or "").lower()
-    if not t:
+    bruto = unicodedata.normalize("NFKD", str(text or ""))
+    t = "".join(c for c in bruto if not unicodedata.combining(c)).lower()
+    if not t.strip():
         return 0
 
-    veto = [
-        "futebol",
-        "campeonato",
-        "copa",
-        "olimp",
-        "nba",
-        "tenis",
-        "show",
-        "festival",
-        "cinema",
-        "filme",
-        "série",
-        "serie",
-        "celebr",
-        "música",
-        "musica",
-        "novela",
-        "teatro",
-        "arte",
-        "cultura",
-        "religião",
-        "religiao",
-    ]
-    if any(v in t for v in veto):
+    veto = (
+        r"futebol|campeonato|copa\b|olimp\w*|nba|tenis|show\b|festival|"
+        r"cinema|filme|serie de tv|celebr\w*|musica|novela|teatro|"
+        r"arte\b|cultura|religiao"
+    )
+    if re.search(r"\b(?:" + veto + r")", t):
         return 0
 
-    # Keywords PT/EN (macro, política econômica, mercado, fiscal/monetário, trabalho etc.)
-    kw = [
-        "econom",
-        "macro",
-        "fiscal",
-        "orçamento",
-        "orcamento",
-        "tribut",
-        "imposto",
-        "taxa",
-        "juros",
-        "interest rate",
-        "interest rates",
-        "policy rate",
-        "policy rates",
-        "rate cut",
-        "rate hike",
-        "selic",
-        "copom",
-        "banco central",
-        "central bank",
-        "monetary",
-        "monetary policy",
-        "policy decision",
-        "refinancing",
-        "liquidity",
-        "prudential",
-        "supervis",
-        "financial stability",
-        "infl",
-        "ipca",
-        "cpi",
-        "wage",
-        "wage growth",
-        "gdp",
-        "pib",
-        "crescimento",
-        "growth",
-        "recess",
-        "desemp",
-        "unemploy",
-        "jobs",
-        "emprego",
-        "salário",
-        "salario",
-        "renda",
-        "crédito",
-        "credito",
-        "câmbio",
-        "cambio",
-        "dólar",
-        "dolar",
-        "trade",
-        "comércio",
-        "comercio",
-        "balança",
-        "balanca",
-        "export",
-        "import",
-        "tariff",
-        "tarifa",
-        "commodit",
-        "oil",
-        "petroleo",
-        "petróleo",
-        "energia",
-        "gas",
-        "bonds",
-        "yield",
-        "treasury",
-        "market",
-        "bolsa",
-        "ações",
-        "acoes",
-        "invest",
-        "financ",
-        "loan",
-        "financing",
-        "debt",
-        "dívida",
-        "divida",
-        "deficit",
-        "superavit",
-        "primary balance",
-        "governo",
-        "congresso",
-        "senado",
-        "parlament",
-        "minist",
-        "decreto",
-        "regula",
-    ]
-
-    score = 0
-    for k in kw:
-        if k in t:
-            score += 1
-
-    return score
+    # Keywords PT/EN (macro, política econômica, mercado, fiscal/
+    # monetário, trabalho etc.), radicais onde a família é econômica.
+    kw = (
+        r"econom\w*|macro|fiscal|orcamento|tribut\w*|imposto|taxa\b|"
+        r"juros|interest rates?|policy rates?|rate (?:cut|hike)|selic|"
+        r"copom|banco central|central bank|monetary|policy decision|"
+        r"refinancing|liquidity|prudential|supervis\w*|"
+        r"financial stability|infl\w*|ipca|cpi|wages?|gdp|pib|"
+        r"crescimento|growth|recess\w*|desemp\w*|unemploy\w*|jobs|"
+        r"emprego|salario|renda|credito|cambio|dolar|trade|comercio|"
+        r"balanca|exporta\w*|importa(?:cao|coes)?\b|importam|importou|"
+        r"imports?\b|tariff|tarifa|commodit\w*|oil\b|petroleo|energia|"
+        r"gas\b|bonds|yield|treasury|market|bolsa|acoes|invest\w*|"
+        r"financ\w*|loan|financing|debt|divida|deficit|superavit|"
+        r"primary balance|governo|congresso|senado|parlament\w*|"
+        r"minist\w*|decreto|regula\w*"
+    )
+    return len(re.findall(r"\b(?:" + kw + r")", t))
 
 
 def _is_economia_related(title: str, summary: str, min_score: int = 1) -> bool:
@@ -1594,6 +1506,15 @@ def atualizar_noticias_multifonte_csv(
     ]
 
     rows: list[dict] = []
+    # Falha de fonte não é silêncio: cada rota que quebra entra aqui
+    # e vai pro status (atualizar_conteudo). Agência Brasil zerada
+    # com complementar fresco publicava como "ok" (22/12 noite).
+    falhas_fontes: list[dict] = []
+
+    def _registra_falha(fonte, url, exc):
+        falhas_fontes.append({"fonte": str(fonte), "url": str(url),
+                              "erro": str(exc)[:300]})
+        print(f"[NOTICIAS] Falha ao ler {fonte} ({url}): {exc}")
 
     # IBGE: a API pública é mais estável em ambientes automatizados do que
     # raspar a Agência de Notícias, que pode bloquear robôs.
@@ -1623,84 +1544,12 @@ def atualizar_noticias_multifonte_csv(
                 }
             )
     except Exception as exc:
-        print(f"[NOTICIAS] Falha ao ler API do IBGE ({API_IBGE_NOTICIAS}): {exc}")
+        _registra_falha("IBGE", API_IBGE_NOTICIAS, exc)
 
-    # Extra Brasil: raspa a listagem de Economia para coletar mais itens do mês.
-    # (RSS da Agência Brasil pode vir curto; a listagem costuma ter bem mais.)
-    try:
-        links = _scrape_agencia_brasil_listagem_economia(max_pages=10, max_links=160)
-        n = 0
-        for link in links:
-            if n >= int(max_items_por_fonte):
-                break
-            it = _parse_agencia_brasil_artigo(link)
-            if not it:
-                continue
-
-            titulo = str(it.get("titulo") or "").strip()
-            resumo = str(it.get("resumo") or "").strip()
-            if not titulo:
-                continue
-
-            if somente_economia and not _is_economia_related(titulo, resumo, min_score=min_score_economia):
-                continue
-
-            data_item = _normalize_item_date(it.get("data"), fonte="Agência Brasil", link=link)
-
-            rows.append(
-                {
-                    "data": data_item,
-                    "titulo": titulo,
-                    "resumo": resumo,
-                    "link": str(it.get("link") or "").strip(),
-                    "imagem_url": str(it.get("imagem_url") or "").strip(),
-                    "imagem_local": "",
-                    "fonte": "Agência Brasil",
-                    "escopo": "Brasil",
-                    "rss_url": AGENCIA_BRASIL_ECONOMIA_URL,
-                    "atualizado_em": pd.Timestamp(datetime.now()),
-                }
-            )
-            n += 1
-    except Exception:
-        pass
-
-    # Extra Global (PT-BR): Agência Brasil – editoria Internacional.
-    try:
-        links = _scrape_agencia_brasil_listagem_internacional(max_pages=10, max_links=160)
-        n = 0
-        for link in links:
-            if n >= int(max_items_por_fonte):
-                break
-            it = _parse_agencia_brasil_artigo(link)
-            if not it:
-                continue
-
-            titulo = str(it.get("titulo") or "").strip()
-            resumo = str(it.get("resumo") or "").strip()
-            if not titulo:
-                continue
-
-            data_item = _normalize_item_date(it.get("data"), fonte="Agência Brasil", link=link)
-
-            rows.append(
-                {
-                    "data": data_item,
-                    "titulo": titulo,
-                    "resumo": resumo,
-                    "link": str(it.get("link") or "").strip(),
-                    "imagem_url": str(it.get("imagem_url") or "").strip(),
-                    "imagem_local": "",
-                    "fonte": "Agência Brasil",
-                    "escopo": "Global",
-                    "rss_url": AGENCIA_BRASIL_INTERNACIONAL_URL,
-                    "atualizado_em": pd.Timestamp(datetime.now()),
-                }
-            )
-            n += 1
-    except Exception:
-        pass
-
+    # RSS primeiro (3 pedidos baratos pra Agência Brasil): raspar a
+    # listagem ANTES do RSS abria até 20 páginas de listagem + 320
+    # páginas de artigo sem pacing no host gov — receita pra WAF
+    # bloquear o IP e derrubar também o RSS da fonte principal.
     for src in fontes:
         rss_url = src.get("rss_url")
         fonte = src.get("fonte")
@@ -1710,7 +1559,10 @@ def atualizar_noticias_multifonte_csv(
             xml_text = _fetch_feed_text(str(rss_url), timeout=30, max_attempts=2)
             parsed = _parse_feed_items(xml_text, str(rss_url))
         except Exception as e:
-            print(f"[NOTICIAS] Falha ao ler feed {fonte} ({rss_url}): {e}")
+            _registra_falha(fonte, rss_url, e)
+            continue
+        if not parsed:
+            _registra_falha(fonte, rss_url, "feed respondeu sem itens")
             continue
 
         n = 0
@@ -1745,6 +1597,67 @@ def atualizar_noticias_multifonte_csv(
                 }
             )
             n += 1
+
+    # Complemento Agência Brasil por listagem só quando o RSS veio
+    # curto/zerado, com teto de artigos e pacing no host gov.
+    agencia_rss = sum(1 for r in rows if r.get("fonte") == "Agência Brasil")
+    if agencia_rss < 10:
+        import time as _time
+
+        teto_artigos = min(int(max_items_por_fonte), 25)
+        for rotulo, raspar, escopo, url_listagem, filtrar in (
+            ("Agência Brasil (listagem Economia)",
+             _scrape_agencia_brasil_listagem_economia, "Brasil",
+             AGENCIA_BRASIL_ECONOMIA_URL, True),
+            ("Agência Brasil (listagem Internacional)",
+             _scrape_agencia_brasil_listagem_internacional, "Global",
+             AGENCIA_BRASIL_INTERNACIONAL_URL, False),
+        ):
+            try:
+                links = raspar(max_pages=3, max_links=60)
+                if not links:
+                    _registra_falha(rotulo, url_listagem,
+                                    "listagem sem links (bloqueio ou "
+                                    "mudança de template)")
+                    continue
+                n = 0
+                for link in links:
+                    if n >= teto_artigos:
+                        break
+                    _time.sleep(0.35)  # pacing host gov, como no http_teto
+                    it = _parse_agencia_brasil_artigo(link)
+                    if not it:
+                        continue
+                    titulo = str(it.get("titulo") or "").strip()
+                    resumo = str(it.get("resumo") or "").strip()
+                    if not titulo:
+                        continue
+                    if filtrar and somente_economia and not _is_economia_related(
+                            titulo, resumo, min_score=min_score_economia):
+                        continue
+                    rows.append(
+                        {
+                            "data": _normalize_item_date(
+                                it.get("data"), fonte="Agência Brasil",
+                                link=link),
+                            "titulo": titulo,
+                            "resumo": resumo,
+                            "link": str(it.get("link") or "").strip(),
+                            "imagem_url": str(it.get("imagem_url") or "").strip(),
+                            "imagem_local": "",
+                            "fonte": "Agência Brasil",
+                            "escopo": escopo,
+                            "rss_url": url_listagem,
+                            "atualizado_em": pd.Timestamp(datetime.now()),
+                        }
+                    )
+                    n += 1
+                if n == 0:
+                    _registra_falha(rotulo, url_listagem,
+                                    "links coletados, nenhum artigo "
+                                    "aproveitável")
+            except Exception as exc:
+                _registra_falha(rotulo, url_listagem, exc)
 
     df = pd.DataFrame(rows)
     if df.empty:
@@ -1806,10 +1719,18 @@ def atualizar_noticias_multifonte_csv(
         raise RuntimeError(
             "Notícias: nenhuma fonte retornou itens nesta rodada; "
             "cache anterior preservado, coleta NÃO é sucesso.")
-    if not (df.get("fonte", pd.Series(dtype=str)).astype(str)
-            .str.contains("Agência Brasil")).any():
+    # Contagem da rodada ANTES do cache: cache com Agência de ontem
+    # não disfarça a fonte principal zerada hoje. Vai em df.attrs
+    # pro status confessar "parcial" (atualizar_conteudo).
+    agencia_rodada = int((df.get("fonte", pd.Series(dtype=str)).astype(str)
+                          == "Agência Brasil").sum())
+    if agencia_rodada == 0:
         print("[NOTICIAS] AVISO: Agência Brasil sem itens nesta rodada "
               "(fonte principal ausente).")
+        falhas_fontes.append({
+            "fonte": "Agência Brasil", "url": RSS_AGENCIA_BRASIL_ECONOMIA,
+            "erro": "fonte principal sem itens nesta rodada "
+                    "(RSS + listagem)"})
 
     # Uma fonte indisponível não deve desaparecer do acervo no mesmo dia.
     # Mantemos itens recentes do último CSV e substituímos pelo link quando a
@@ -1850,6 +1771,12 @@ def atualizar_noticias_multifonte_csv(
     df = df.drop(columns=["_cache_order"], errors="ignore")
     if len(df) > int(max_total):
         df = df.head(int(max_total)).copy()
+
+    # Grava já: baixar texto completo/imagem é enriquecimento e não
+    # pode segurar a edição — teto de parede no meio do download
+    # antes perdia a rodada inteira (CSV só era escrito no fim).
+    NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    salvar_csv_atomico(df, NOTICIAS_CSV, index=False)
 
     # Preserva thumbnails já baixadas em execuções anteriores.
     # Isso evita “sumir imagem” quando o usuário roda com baixar_imagens=False.
@@ -1979,6 +1906,8 @@ def atualizar_noticias_multifonte_csv(
     NOTICIAS_CSV.parent.mkdir(parents=True, exist_ok=True)
     salvar_csv_atomico(df, NOTICIAS_CSV, index=False)
     print(f"[NOTICIAS] CSV multi-fonte atualizado com {len(df)} itens em {NOTICIAS_CSV}")
+    df.attrs["falhas_fontes"] = falhas_fontes
+    df.attrs["agencia_brasil_itens_rodada"] = agencia_rodada
     return df
 
 

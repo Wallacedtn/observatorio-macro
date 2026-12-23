@@ -42,7 +42,7 @@ def _get_json(url: str) -> list[dict]:
             "Rede desabilitada. Rode a atualização com TESOURO_ALLOW_NETWORK=1."
         )
     last_error: Exception | None = None
-    for _ in range(3):
+    for _ in range(2):
         r = _get_with_retry(
             url,
             max_attempts=2,
@@ -57,7 +57,7 @@ def _get_json(url: str) -> list[dict]:
         if isinstance(data, list):
             return data
         last_error = RuntimeError("resposta JSON em formato inesperado")
-    raise RuntimeError(f"SIDRA: resposta inválida após três tentativas: {last_error}")
+    raise RuntimeError(f"SIDRA: resposta inválida após duas tentativas: {last_error}")
 
 
 def _parse_periodo_sidra(row: dict) -> Optional[pd.Timestamp]:
@@ -161,26 +161,103 @@ def _validar_e_salvar_pib(df: pd.DataFrame, out_path: Path = PIB_TRIMESTRAL_CSV)
     return valid
 
 
+def _pib_via_servicodados() -> pd.DataFrame:
+    """Mesma tabela 5932 pela outra API do IBGE (host diferente)."""
+    from ibge_fallback import baixar_agregado_ibge
+    linhas = baixar_agregado_ibge(
+        5932, [6561, 6562, 6564], periodos=24,
+        classificacao="11255[90707,93404,93406,93407,93408]")
+    registros = [
+        {"D4C": l["categoria"], "D2C": variavel, "D3C": l["periodo"],
+         "V": l["valor"]}
+        for variavel, ls in linhas.items() for l in ls
+    ]
+    return _sidra_pib_to_df(registros)
+
+
 def atualizar_pib_trimestral_csv(out_path: Path = PIB_TRIMESTRAL_CSV) -> pd.DataFrame:
     setores = "90707,93404,93406,93407,93408"
     url = (
         "https://apisidra.ibge.gov.br/values/t/5932/n1/all/"
         f"v/6561,6562,6564/p/last24/c11255/{setores}?formato=json"
     )
-    df = _validar_e_salvar_pib(_sidra_pib_to_df(_get_json(url)), out_path)
+    try:
+        bruto = _sidra_pib_to_df(_get_json(url))
+    except Exception as exc_sidra:  # noqa: BLE001 - fallback oficial
+        from ibge_fallback import registrar_aviso
+        try:
+            bruto = _pib_via_servicodados()
+        except Exception as exc_sd:  # noqa: BLE001
+            raise RuntimeError(
+                f"PIB: SIDRA falhou ({exc_sidra}) e servicodados "
+                f"também ({exc_sd}); cache preservado.") from exc_sd
+        registrar_aviso(
+            f"PIB: SIDRA falhou ({exc_sidra}); série veio do "
+            "servicodados.ibge.gov.br (API oficial do IBGE).")
+    df = _validar_e_salvar_pib(bruto, out_path)
     ref = pd.Period(df["data"].iloc[-1], freq="Q")
     print(f"[PIB] CSV atualizado: {out_path} ({len(df)} trimestres). Último: {ref.quarter}T{ref.year}")
     return df
 
 
-def _montar_3_metricas(url_mom: str, url_ytd: str, url_12m: str) -> pd.DataFrame:
-    df_m = _sidra_to_df(url_mom).rename(columns={"valor": "var_mom"})
-    df_y = _sidra_to_df(url_ytd).rename(columns={"valor": "acum_ano"})
-    df_12 = _sidra_to_df(url_12m).rename(columns={"valor": "acum_12m"})
+_METRICAS = ("var_mom", "acum_ano", "acum_12m")
 
-    df = df_m.merge(df_y, on="data", how="outer").merge(df_12, on="data", how="outer")
-    df = df.sort_values("data").reset_index(drop=True)
-    return df
+
+def _pivot_3_metricas(registros: list[dict], variaveis: tuple) -> pd.DataFrame:
+    """registros: dicts com variavel/periodo(YYYYMM)/valor."""
+    por_var = {str(v): nome for v, nome in zip(variaveis, _METRICAS)}
+    partes = []
+    for variavel, nome in por_var.items():
+        linhas = [(pd.to_datetime(r["periodo"], format="%Y%m",
+                                  errors="coerce"), r["valor"])
+                  for r in registros if str(r["variavel"]) == variavel]
+        partes.append(pd.DataFrame(linhas, columns=["data", nome])
+                      .dropna(subset=["data"]))
+    df = partes[0]
+    for parte in partes[1:]:
+        df = df.merge(parte, on="data", how="outer")
+    return df.sort_values("data").reset_index(drop=True)
+
+
+def _montar_3_metricas(nome: str, tabela: int, variaveis: tuple,
+                       classificacao_sidra: str,
+                       classificacao_sd: str) -> pd.DataFrame:
+    """Uma requisição SIDRA com as 3 variáveis (antes: 3 por série,
+    9 na rodada — rajada que ajuda a disparar o WAF, 403 em
+    23/12/2026); se o SIDRA bloquear, mesma tabela no servicodados."""
+    vars_url = ",".join(str(v) for v in variaveis)
+    url = (f"https://apisidra.ibge.gov.br/values/t/{tabela}/n1/all/"
+           f"v/{vars_url}/p/last60/{classificacao_sidra}?formato=json")
+    try:
+        registros = [
+            {"variavel": row.get("D2C"), "periodo": str(row.get("D3C", "")),
+             "valor": pd.to_numeric(
+                 str(row.get("V", "")).replace(",", "."), errors="coerce")}
+            for row in _get_json(url)[1:]
+        ]
+        registros = [r for r in registros if pd.notna(r["valor"])]
+        if not registros:
+            raise RuntimeError("SIDRA retornou sem valores")
+        return _pivot_3_metricas(registros, variaveis)
+    except Exception as exc_sidra:  # noqa: BLE001 - fallback oficial
+        from ibge_fallback import baixar_agregado_ibge, registrar_aviso
+        try:
+            linhas = baixar_agregado_ibge(
+                tabela, list(variaveis), periodos=60,
+                classificacao=classificacao_sd)
+        except Exception as exc_sd:  # noqa: BLE001
+            raise RuntimeError(
+                f"{nome}: SIDRA falhou ({exc_sidra}) e servicodados "
+                f"também ({exc_sd}); cache preservado.") from exc_sd
+        registrar_aviso(
+            f"{nome}: SIDRA falhou ({exc_sidra}); série veio do "
+            "servicodados.ibge.gov.br (API oficial do IBGE).")
+        registros = [
+            {"variavel": variavel, "periodo": l["periodo"],
+             "valor": l["valor"]}
+            for variavel, ls in linhas.items() for l in ls
+        ]
+        return _pivot_3_metricas(registros, variaveis)
 
 
 def _validar_e_salvar(df: pd.DataFrame, out_path: Path, nome: str) -> pd.DataFrame:
@@ -224,36 +301,30 @@ def _validar_e_salvar(df: pd.DataFrame, out_path: Path, nome: str) -> pd.DataFra
 
 
 def atualizar_pmc_csv(out_path: Path = PMC_CSV) -> pd.DataFrame:
-    base = "https://apisidra.ibge.gov.br/values/"
-    url_mom = base + "t/8880/n1/all/v/11708/p/last60/c11046/56734/d/v11708%201"
-    url_ytd = base + "t/8880/n1/all/v/11710/p/last60/c11046/56734/d/v11710%201"
-    url_12m = base + "t/8880/n1/all/v/11711/p/last60/c11046/56734/d/v11711%201"
-
-    df = _validar_e_salvar(_montar_3_metricas(url_mom, url_ytd, url_12m), out_path, "PMC")
+    df = _validar_e_salvar(
+        _montar_3_metricas("PMC", 8880, (11708,11710,11711),
+                           "c11046/56734", "11046[56734]"),
+        out_path, "PMC")
     print(f"[PMC] CSV atualizado: {out_path} ({len(df)} linhas). Último mês: {df['data'].iloc[-1].strftime('%m/%Y')}")
     return df
 
 
 
 def atualizar_pms_csv(out_path: Path = PMS_CSV) -> pd.DataFrame:
-    base = "https://apisidra.ibge.gov.br/values/"
-    url_mom = base + "t/5906/n1/all/v/11623/p/last60/c11046/56726/d/v11623%201"
-    url_ytd = base + "t/5906/n1/all/v/11625/p/last60/c11046/56726/d/v11625%201"
-    url_12m = base + "t/5906/n1/all/v/11626/p/last60/c11046/56726/d/v11626%201"
-
-    df = _validar_e_salvar(_montar_3_metricas(url_mom, url_ytd, url_12m), out_path, "PMS")
+    df = _validar_e_salvar(
+        _montar_3_metricas("PMS", 5906, (11623,11625,11626),
+                           "c11046/56726", "11046[56726]"),
+        out_path, "PMS")
     print(f"[PMS] CSV atualizado: {out_path} ({len(df)} linhas). Último mês: {df['data'].iloc[-1].strftime('%m/%Y')}")
     return df
 
 
 
 def atualizar_pim_csv(out_path: Path = PIM_CSV) -> pd.DataFrame:
-    base = "https://apisidra.ibge.gov.br/values/"
-    url_mom = base + "t/8888/n1/all/v/11601/p/last60/c544/129314/d/v11601%201"
-    url_ytd = base + "t/8888/n1/all/v/11603/p/last60/c544/129314/d/v11603%201"
-    url_12m = base + "t/8888/n1/all/v/11604/p/last60/c544/129314/d/v11604%201"
-
-    df = _validar_e_salvar(_montar_3_metricas(url_mom, url_ytd, url_12m), out_path, "PIM-PF")
+    df = _validar_e_salvar(
+        _montar_3_metricas("PIM-PF", 8888, (11601,11603,11604),
+                           "c544/129314", "544[129314]"),
+        out_path, "PIM-PF")
     print(f"[PIM-PF] CSV atualizado: {out_path} ({len(df)} linhas). Último mês: {df['data'].iloc[-1].strftime('%m/%Y')}")
     return df
 

@@ -384,13 +384,13 @@ _WORLD_SPECS = [
 
 
 def _world_cell(frame: pd.DataFrame, column: str):
-    """(valor, variação, data_ref) da última observação não nula da coluna."""
+    """(valor, variação, data_ref, coletado_em) da última observação."""
     if frame.empty or column not in frame.columns:
-        return None, None, None
+        return None, None, None, None
     values = pd.to_numeric(frame[column], errors="coerce")
     valid = frame[values.notna()]
     if valid.empty:
-        return None, None, None
+        return None, None, None, None
     row = valid.iloc[-1]
     base = column
     for suffix in ("_nivel", "_usd", "_var_pct"):
@@ -400,12 +400,13 @@ def _world_cell(frame: pd.DataFrame, column: str):
     ref = row.get(f"{base}_data_ref")
     if ref is None or (isinstance(ref, float) and math.isnan(ref)):
         ref = row.get("data")
+    coletado = row.get("coletado_em") if "coletado_em" in frame.columns else None
     if column.endswith("_var_pct"):
         variation = float(row[column])
-        return None, variation, ref
+        return None, variation, ref, coletado
     var_column = f"{base}_var_pp" if base.startswith("ust_") else f"{base}_var_pct"
     variation = _num(row.get(var_column)) if var_column in frame.columns else None
-    return float(row[column]), variation, ref
+    return float(row[column]), variation, ref, coletado
 
 
 # Hora de fechamento aproximada em Brasília (sem horário de verão
@@ -417,7 +418,40 @@ _FECHAMENTO_BRT = {
     "Stoxx 600 (ETF)": 13.5, "DAX": 13.5, "FTSE 100": 13.5,
     "CAC 40": 13.5, "FTSE MIB": 13.5,
     "S&P 500": 18.0, "Nasdaq": 18.0, "VIX": 18.0,
+    "UST 5a": 18.0, "UST 10a": 18.0, "UST 30a": 18.0,
+    # CME/ICE/NY fecham ~17h ET = 19h BRT no inverno americano.
+    # Brent/WTI/Ouro/FX de hoje coletados de manhã são parciais
+    # (23/12: Brent de hoje vinha parcial:false e o front contornava
+    # pela data da edição).
+    "Minério de ferro 62% Fe": 19.0, "DXY (dólar global)": 19.0,
+    "Petróleo Brent": 19.0, "Petróleo WTI": 19.0, "Ouro": 19.0,
+    "EUR/USD": 19.0, "GBP/USD": 19.0, "USD/JPY": 19.0,
+    "USD/CNY": 19.0,
 }
+
+
+def _parcial_de(ref_ts, label, coletado_em, agora) -> bool:
+    """Parcial = referência do dia da coleta, coletada antes do
+    fechamento daquela bolsa (BRT). Hora de coleta gravada manda
+    (``coletado_em`` do CSV); sem ela (base antiga), a hora da
+    exportação é o proxy — e referência anterior ao dia da coleta
+    é fechamento, nunca parcial."""
+    if label not in _FECHAMENTO_BRT or ref_ts is None or pd.isna(ref_ts):
+        return False
+    ref_dia = pd.Timestamp(ref_ts).normalize()
+    coletado = pd.to_datetime(coletado_em, errors="coerce", utc=True) \
+        if coletado_em is not None else None
+    if coletado is not None and pd.notna(coletado):
+        hora_brt = coletado.tz_convert("America/Sao_Paulo")
+        if ref_dia < hora_brt.normalize().tz_localize(None):
+            return False
+        if ref_dia > hora_brt.normalize().tz_localize(None):
+            return True
+        return hora_brt.hour + hora_brt.minute / 60.0 < _FECHAMENTO_BRT[label]
+    if ref_dia != agora.normalize():
+        return False
+    hora = agora.hour + agora.minute / 60.0
+    return hora < _FECHAMENTO_BRT[label] if (agora.hour or agora.minute) else True
 
 
 def _dias_uteis_entre(inicio, fim) -> int:
@@ -429,6 +463,223 @@ def _dias_uteis_entre(inicio, fim) -> int:
         if cursor.weekday() < 5:
             dias += 1
     return dias
+
+
+# ------------------------------------- dados faltantes (23/12/2026)
+# Séries novas de dados_faltantes_coletores.py, em CSV próprio
+# (data,valor,fonte,simbolo,coletado_em): minério diário e DXY no
+# overnight; DI de janeiro e IFIX no fechamento BR. Mesmas defesas do
+# resto: stale (3+ dias úteis) fora, parcial rotulado, horizonte só
+# com base real na série. Aprovação própria na auditoria
+# (verificar_dados/terminal_shell, 23/12); quem exporta filtra pela
+# base de cada série, sem refém do gate de Mercados globais.
+def _ler_serie_csv(root: Path, relative: str) -> pd.DataFrame:
+    path = Path(root) / relative
+    if not path.exists() or path.stat().st_size == 0:
+        return pd.DataFrame()
+    try:
+        frame = pd.read_csv(path)
+    except Exception:
+        return pd.DataFrame()
+    if frame.empty or "data" not in frame.columns:
+        return pd.DataFrame()
+    frame["data"] = pd.to_datetime(frame["data"], errors="coerce")
+    return frame.dropna(subset=["data"]).sort_values("data")
+
+
+def _pares_de(frame: pd.DataFrame, coluna: str = "valor") -> list:
+    if frame.empty or coluna not in frame.columns:
+        return []
+    valores = pd.to_numeric(frame[coluna], errors="coerce")
+    return [(d, float(v)) for d, v in zip(frame["data"], valores)
+            if pd.notna(v)]
+
+
+def _linha_overnight_serie(root, agora, *, group, label, relative,
+                           decimals, prefix, up_is_bad, fonte):
+    frame = _ler_serie_csv(root, relative)
+    pairs = _pares_de(frame)
+    if not pairs:
+        return None
+    pairs = sorted(_pares_limpos(pairs).items())
+    ref_ts, value = pairs[-1]
+    today_ts = agora.normalize()
+    if _dias_uteis_entre(ref_ts, today_ts) >= 3:
+        return None  # stale: fora, igual ao resto do overnight
+    horizontes = horizontes_de(pairs, mode="pct")
+    variation = horizontes.get("dia")
+    week, week_delta = week_text(pairs, mode="pct")
+    resultado = week_change(pairs, mode="pct")
+    spark_semana = ([round(v, 4) for d, v in pairs
+                     if resultado["base_date"] <= d <= resultado["last_date"]]
+                    if resultado else [])
+    coletado = None
+    if "coletado_em" in frame.columns:
+        linhas_ref = frame[frame["data"] == ref_ts]
+        if not linhas_ref.empty:
+            coletado = linhas_ref.iloc[-1].get("coletado_em")
+    parcial = _parcial_de(ref_ts, label, coletado, agora)
+    return {
+        "spark": [round(v, 4) for _d, v in pairs][-24:],
+        "spark_semana": spark_semana,
+        "horizontes": horizontes,
+        "faixa_12m": faixa_12m_de(pairs),
+        "spark_12m": spark_12m_de(pairs),
+        "group": group,
+        "parcial": parcial,
+        "label": label,
+        "value": prefix + term.fmt_br(value, decimals),
+        "variation": variation,
+        "variation_text": (term.fmt_br(variation, 2, "%", signed=True)
+                           if variation is not None else "—"),
+        "week_text": week,
+        "week_delta": week_delta,
+        "tone": term._tone(variation, up_is_bad=up_is_bad),
+        "ref": ref_ts.strftime("%d/%m/%Y"),
+        "age_days": int((today_ts - ref_ts).days),
+        "fonte": fonte,
+        "_ref_ts": ref_ts,
+    }
+
+
+def _linhas_dados_faltantes_overnight(root: Path, agora) -> list[dict]:
+    specs = [
+        ("Commodities", "Minério de ferro 62% Fe",
+         "data/mundo/minerio_ferro_diario.csv", 2, "US$ ", False,
+         "futuro CME/COMEX 62% Fe CFR China (TSI) via Yahoo TIO=F, "
+         "US$/tonelada seca"),
+        ("Câmbio global", "DXY (dólar global)",
+         "data/mundo/dxy_diario.csv", 2, "", True,
+         "ICE U.S. Dollar Index via Yahoo DX-Y.NYB"),
+    ]
+    rows = []
+    for group, label, relative, decimals, prefix, up_is_bad, fonte in specs:
+        row = _linha_overnight_serie(
+            root, agora, group=group, label=label, relative=relative,
+            decimals=decimals, prefix=prefix, up_is_bad=up_is_bad,
+            fonte=fonte)
+        if row is not None:
+            rows.append(row)
+    return rows
+
+
+def _base_nova_ok(fonte, approved, auditadas) -> bool:
+    """Base nova entra se aprovada; auditoria antiga que ainda não
+    conhece a base não a apaga (frescor na linha protege, próxima
+    auditoria julga). auditadas=None = chamador sem auditoria."""
+    if approved is None or fonte in approved:
+        return True
+    return auditadas is not None and fonte not in auditadas
+
+
+def _linhas_dados_faltantes_brasil(root: Path, approved=None,
+                                   auditadas=None) -> list[dict]:
+    """DI de janeiro curto + IFIX, no formato de brazil_close_rows."""
+    agora = pd.Timestamp.now(tz="America/Sao_Paulo").tz_localize(None)
+    today_ts = agora.normalize()
+    rows = []
+
+    def parcial_de(frame, ref_ts):
+        if ref_ts != today_ts:
+            return False
+        coletado = pd.to_datetime(
+            frame["coletado_em"].iloc[-1], errors="coerce", utc=True) \
+            if "coletado_em" in frame.columns and not frame.empty else None
+        if coletado is not None and pd.notna(coletado):
+            hora = coletado.tz_convert("America/Sao_Paulo")
+            return hora.hour + hora.minute / 60.0 < 18.0
+        return agora.hour + agora.minute / 60.0 < 18.0
+
+    # DI futuro: os dois janeiros entre 6 meses e 3 anos (jan/28 e
+    # jan/29 em dez/2026; jan/27 vence em dias e é quase a Selic spot).
+    di = _ler_serie_csv(root, "data/curto_prazo/di_futuro_janeiro.csv")
+    if not _base_nova_ok(term.SRC_DI_JANEIRO, approved, auditadas):
+        di = pd.DataFrame()
+    if not di.empty and "ticker" in di.columns:
+        di["vencimento"] = pd.to_datetime(di.get("vencimento"),
+                                          errors="coerce")
+        candidatos = []
+        for ticker, parte in di.groupby("ticker"):
+            venc = parte["vencimento"].max()
+            if pd.isna(venc):
+                continue
+            meses = (venc - today_ts).days / 30.44
+            if 6 <= meses <= 36:
+                candidatos.append((venc, str(ticker), parte))
+        for venc, ticker, parte in sorted(candidatos)[:2]:
+            pairs = sorted(_pares_limpos(
+                _pares_de(parte, "taxa_pct_aa")).items())
+            if not pairs:
+                continue
+            ref_ts, taxa = pairs[-1]
+            if _dias_uteis_entre(ref_ts, today_ts) >= 3:
+                continue
+            ultima = parte[parte["data"] == ref_ts].iloc[-1]
+            var_bp = _num(ultima.get("var_dia_bp"))
+            week, week_delta = week_text(pairs, mode="bp", decimals=0,
+                                         suffix=" bp")
+            horizontes = horizontes_de(pairs, mode="pp")
+            if horizontes.get("dia") is None and var_bp is not None:
+                # Dia contra o ajuste anterior (pregão anterior da B3),
+                # em p.p. como os demais horizontes de juro.
+                horizontes = {**horizontes,
+                              "dia": round(var_bp / 100, 4)}
+            rows.append({
+                "label": f"DI futuro jan/{venc:%y} (B3)",
+                "value": term.fmt_br(taxa, 2, "% a.a."),
+                "change": (term.fmt_br(var_bp, 0, " bp", signed=True)
+                           + " vs ajuste anterior"
+                           if var_bp is not None else "—"),
+                "tone": term._tone(var_bp, up_is_bad=True),
+                "ref": ref_ts.strftime("%d/%m/%Y"),
+                "raw_value": taxa,
+                "raw_delta_bp": var_bp,
+                "week_text": week,
+                "week_delta": week_delta,
+                "horizontes": horizontes,
+                "faixa_12m": faixa_12m_de(pairs),
+                "spark_12m": spark_12m_de(pairs),
+                "parcial": parcial_de(parte, ref_ts),
+                "fonte": f"B3 DerivativeQuotation/DI1, contrato {ticker} "
+                         f"(vencimento {venc:%d/%m/%Y})",
+            })
+
+    # IFIX: série acumulada pelo coletor (fonte sem histórico); dia vem
+    # da série ou, no primeiro ponto, da variação declarada pela fonte.
+    ifix = _ler_serie_csv(root, "data/curto_prazo/ifix_diario.csv") \
+        if _base_nova_ok(term.SRC_IFIX, approved, auditadas) \
+        else pd.DataFrame()
+    pairs = sorted(_pares_limpos(_pares_de(ifix)).items())
+    if pairs:
+        ref_ts, value = pairs[-1]
+        if _dias_uteis_entre(ref_ts, today_ts) < 3:
+            horizontes = horizontes_de(pairs, mode="pct")
+            delta = horizontes.get("dia")
+            if delta is None and "var_dia_pct" in ifix.columns:
+                delta = _num(ifix[ifix["data"] == ref_ts]
+                             .iloc[-1].get("var_dia_pct"))
+                if delta is not None:
+                    horizontes = {**horizontes, "dia": round(delta, 4)}
+            week, week_delta = week_text(pairs, mode="pct")
+            rows.append({
+                "label": "IFIX (fundos imobiliários)",
+                "value": term.fmt_br(value, 0),
+                "change": (term.fmt_br(delta, 2, "%", signed=True)
+                           + " vs pregão anterior"
+                           if delta is not None else "—"),
+                "tone": term._tone(delta, up_is_bad=False),
+                "ref": ref_ts.strftime("%d/%m/%Y"),
+                "raw_value": value,
+                "raw_delta_pct": delta,
+                "week_text": week,
+                "week_delta": week_delta,
+                "horizontes": horizontes,
+                "faixa_12m": faixa_12m_de(pairs),
+                "spark_12m": spark_12m_de(pairs),
+                "parcial": parcial_de(ifix, ref_ts),
+                "fonte": "Yahoo IFIX.SA (índice B3), snapshot acumulado",
+            })
+    return rows
 
 
 def overnight_rows(root: Path, *, today=None) -> list[dict]:
@@ -443,16 +694,16 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
     lista (Stoxx de 17/12 exibido em 22/12 com semana enganosa).
     """
     frame = term._world_frame(root)
-    if frame.empty:
-        return []
     agora = pd.Timestamp(today) if today is not None else pd.Timestamp.now()
     today_ts = agora.normalize()
     rows = []
-    for group, label, column, decimals, prefix, suffix, up_is_bad, var_pp in _WORLD_SPECS:
-        value, variation, ref = _world_cell(frame, column)
+    # Base global vazia não apaga minério/DXY (CSV próprio, abaixo).
+    specs = _WORLD_SPECS if not frame.empty else []
+    for group, label, column, decimals, prefix, suffix, up_is_bad, var_pp in specs:
+        value, variation, ref, coletado = _world_cell(frame, column)
         if value is None and variation is None and column.endswith("_nivel"):
             # Base anterior ao histórico europeu: só a variação do dia existe.
-            value, variation, ref = _world_cell(
+            value, variation, ref, coletado = _world_cell(
                 frame, column[: -len("_nivel")] + "_var_pct")
             if variation is not None:
                 column = column[: -len("_nivel")] + "_var_pct"
@@ -462,15 +713,10 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
         age = int((today_ts - ref_ts.normalize()).days) if pd.notna(ref_ts) else None
         if pd.notna(ref_ts) and _dias_uteis_entre(ref_ts, today_ts) >= 3:
             continue  # stale: fora, em vez de semana sobre dado velho
-        # Parcial: referência é hoje e a coleta foi antes do
-        # fechamento daquela bolsa. Sem hora de coleta conhecida
-        # (today só com data), não afirma fechamento de hoje.
-        parcial = False
-        if pd.notna(ref_ts) and ref_ts.normalize() == today_ts \
-                and label in _FECHAMENTO_BRT:
-            hora_coleta = agora.hour + agora.minute / 60.0
-            parcial = hora_coleta < _FECHAMENTO_BRT[label] \
-                if (agora.hour or agora.minute) else True
+        # Parcial honesto na raiz: hora de coleta gravada no CSV
+        # (coletado_em) vs fechamento BRT da bolsa; base antiga sem
+        # a coluna cai no proxy da hora de exportação.
+        parcial = _parcial_de(ref_ts, label, coletado, agora)
         grupo = group
         if parcial and "fechamento" in grupo:
             grupo = grupo.replace("(fechamento)", "(parcial)") \
@@ -524,6 +770,14 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             # Sem base na tolerância a janela é None (tela: sem série).
             horizontes = horizontes_de(
                 pairs, mode="pp" if var_pp else "pct")
+            if variation is not None:
+                # Dia = variação do coletor (vs fechamento anterior
+                # da fonte). A base do par anterior no CSV pode ser
+                # snapshot intraday de ontem, e o chip contradizia o
+                # ticker (VIX 23/12: horizontes.dia -0,86% vs
+                # variacao_pct +1,18%). Chip e ticker, mesma história.
+                horizontes = {**horizontes,
+                              "dia": round(float(variation), 4)}
             faixa_12m = faixa_12m_de(pairs)
             spark_12m = spark_12m_de(pairs)
         rows.append({
@@ -546,7 +800,30 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             "tone": term._tone(variation, up_is_bad=up_is_bad),
             "ref": ref_ts.strftime("%d/%m/%Y") if pd.notna(ref_ts) else "—",
             "age_days": age,
+            "_ref_ts": ref_ts if pd.notna(ref_ts) else None,
         })
+    # Minério diário e DXY (CSV próprio dos coletores novos): entram
+    # antes da checagem de referência atrasada, com as mesmas defesas.
+    rows.extend(_linhas_dados_faltantes_overnight(root, agora))
+    # Referência atrasada ao lado dos vizinhos do mesmo grupo
+    # (Nikkei de ontem entre as outras Ásia de hoje): a linha não é
+    # do mesmo pregão e não pode parecer comparável ao fechamento
+    # dos vizinhos. Declara na linha; não inventa fechamento.
+    for row in rows:
+        base_grupo = row["group"].split(" (")[0]
+        refs_vizinhos = [r["_ref_ts"] for r in rows
+                         if r["group"].split(" (")[0] == base_grupo
+                         and r["_ref_ts"] is not None]
+        ref_max = max(refs_vizinhos) if refs_vizinhos else None
+        atrasada = bool(row["_ref_ts"] is not None and ref_max is not None
+                        and row["_ref_ts"] < ref_max)
+        row["ref_atrasada"] = atrasada
+        row["nota_ref"] = (
+            f"referência de {row['ref']}, anterior à dos vizinhos "
+            f"({ref_max:%d/%m/%Y}) — não é o mesmo pregão"
+            if atrasada else "")
+    for row in rows:
+        del row["_ref_ts"]
     return rows
 
 
@@ -582,7 +859,8 @@ def overnight_reading(rows: list[dict]) -> str | None:
 
 
 # ------------------------------------------------- fechamento anterior BR
-def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
+def brazil_close_rows(root: Path, approved: set[str],
+                      auditadas=None) -> list[dict]:
     """Fechamento anterior do Brasil: o que mudou desde o último pregão."""
     rows = []
 
@@ -697,6 +975,10 @@ def brazil_close_rows(root: Path, approved: set[str]) -> list[dict]:
                      "change": "fora da leitura aprovada", "tone": "", "ref": "—",
                      "week_text": "semana indisponível: base fora da leitura aprovada",
                      "week_delta": None})
+    # DI futuro de janeiro + IFIX (coletores novos, CSV próprio):
+    # só entram com referência fresca; ausência é declarada na tela.
+    rows.extend(_linhas_dados_faltantes_brasil(
+        root, approved, auditadas))
     return rows
 
 

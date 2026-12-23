@@ -53,17 +53,7 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
     if not ALLOW_NETWORK:
         return pd.DataFrame()
 
-    from http_teto import get_com_teto
-    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=60.0, tentativas=2)
-    resp.raise_for_status()
-
-
-    df = pd.read_csv(
-        io.StringIO(resp.text),
-        sep=";",
-        decimal=",",
-        encoding="latin1",
-    )
+    df = _baixar_csv_tesouro()
 
     # 3) Salva o CSV bruto para uso futuro
     try:
@@ -74,6 +64,47 @@ def carregar_tesouro_bruto() -> pd.DataFrame:
         pass
 
     return df
+
+
+def _baixar_csv_tesouro() -> pd.DataFrame:
+    """CSV oficial de 14,8 MB sem gzip: 23,7s fora do CI numa vez e
+    ~75 KB/s (6,8 MB em 90s) noutra, no mesmo dia (23/12/2026) —
+    teto fixo de 60s/connect 5s estourava no CI. Download resumível
+    por Range com orçamento total de 150s: continua de onde parou
+    em vez de recomeçar do zero; sem progresso, corta nomeado."""
+    from http_teto import get_com_teto_resumivel
+    resp = get_com_teto_resumivel(TESOURO_CSV_URL, teto_total_s=150.0,
+                                  teto_tentativa_s=50.0)
+    resp.raise_for_status()
+    df = pd.read_csv(io.StringIO(resp.text), sep=";", decimal=",",
+                     encoding="latin1")
+    if df.empty or len(df) < 1000:
+        raise RuntimeError(
+            f"Tesouro Direto: CSV com {len(df)} linhas; cache preservado.")
+    return df
+
+
+def _validar_contra_cache(df: pd.DataFrame) -> None:
+    """Download truncado/regredido nunca substitui a última base boa."""
+    col = _encontrar_coluna(df, "data", "base") or _encontrar_coluna(df, "data")
+    if not col:
+        raise RuntimeError("Tesouro Direto: CSV sem coluna de data base; "
+                           "cache preservado.")
+    ref_nova = pd.to_datetime(df[col], dayfirst=True, errors="coerce").max()
+    if TD_DATA_PATH.exists() and TD_DATA_PATH.stat().st_size > 0:
+        try:
+            cache = pd.read_csv(TD_DATA_PATH, usecols=lambda c: "ata" in c)
+            col_cache = (_encontrar_coluna(cache, "data", "base")
+                         or _encontrar_coluna(cache, "data"))
+            ref_cache = pd.to_datetime(cache[col_cache], dayfirst=True,
+                                       errors="coerce").max()
+        except Exception:
+            ref_cache = pd.NaT
+        if pd.notna(ref_cache) and pd.notna(ref_nova) and ref_nova < ref_cache:
+            raise RuntimeError(
+                f"Tesouro Direto: CSV termina em {ref_nova:%d/%m/%Y}, "
+                f"antes do cache ({ref_cache:%d/%m/%Y}); cache preservado.")
+
 
 def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
     """
@@ -86,17 +117,8 @@ def atualizar_cache_tesouro_bruto() -> pd.DataFrame:
             "Rede desabilitada (runtime CSV-only). Rode o job com TESOURO_ALLOW_NETWORK=1 para atualizar o Tesouro Direto."
         )
 
-    from http_teto import get_com_teto
-    resp = get_com_teto(TESOURO_CSV_URL, teto_total_s=60.0, tentativas=2)
-    resp.raise_for_status()
-
-
-    df = pd.read_csv(
-        io.StringIO(resp.text),
-        sep=";",
-        decimal=",",
-        encoding="latin1",
-    )
+    df = _baixar_csv_tesouro()
+    _validar_contra_cache(df)
 
     TD_DATA_DIR.mkdir(parents=True, exist_ok=True)
     salvar_csv_atomico(df, TD_DATA_PATH, index=False)

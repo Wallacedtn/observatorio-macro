@@ -464,6 +464,10 @@ def atualizar_mercados_globais_csv() -> pd.DataFrame:
 
     row = {
         "data": snap_date,
+        # Hora da coleta (BRT): é ela que decide parcial vs
+        # fechamento no overnight, não a hora da exportação.
+        # Linhas de histórico sobreposto ficam sem coletado_em.
+        "coletado_em": datetime.now(TZ).isoformat(timespec="seconds"),
         # Ásia
         "nikkei_nivel": getattr(nikkei, "close", None),
         "nikkei_var_pct": getattr(nikkei, "var_pct", None),
@@ -676,7 +680,7 @@ def carregar_mercados_globais_csv(path: Path = MERCADOS_GLOBAIS_CSV) -> pd.DataF
     for coluna in df.columns:
         if coluna.endswith("_data_ref"):
             df[coluna] = pd.to_datetime(df[coluna], errors="coerce")
-        elif coluna != "data":
+        elif coluna not in ("data", "coletado_em"):
             df[coluna] = pd.to_numeric(df[coluna], errors="coerce")
     return (
         df.dropna(subset=["data"])

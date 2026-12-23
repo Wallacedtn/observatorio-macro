@@ -46,7 +46,80 @@ def _parse_periodo(p: str) -> pd.Timestamp:
         return pd.NaT
 
 
-def baixar_ipca_mensal_ultimos_anos() -> pd.DataFrame:
+# SGS/BCB republica o mesmo índice (conferido contra o cache em
+# 23/12/2026: 433 out/26 0,14 nov/26 0,36; 7478 dez/26 0,67).
+SGS_IPCA = 433
+SGS_IPCA15 = 7478
+
+
+def _df_de_linhas(periodos_valores) -> pd.DataFrame:
+    df = pd.DataFrame(periodos_valores, columns=["data", "valor"])
+    df["data"] = pd.to_datetime(df["data"], errors="coerce")
+    df["valor"] = pd.to_numeric(df["valor"], errors="coerce")
+    return (df.dropna().sort_values("data")
+            .drop_duplicates("data", keep="last").reset_index(drop=True))
+
+
+def _baixar_com_fallback(nome, tabela, variavel, codigo_sgs, baixar_sidra):
+    """SIDRA -> servicodados (mesmo IBGE) -> SGS/BCB. Falha de todas
+    sobe nomeando cada via; fallback usado fica registrado."""
+    erros = []
+    try:
+        return baixar_sidra()
+    except Exception as exc:  # noqa: BLE001 - tenta a próxima via oficial
+        erros.append(f"SIDRA: {exc}")
+    from ibge_fallback import (baixar_agregado_ibge, baixar_serie_sgs,
+                               registrar_aviso)
+    try:
+        linhas = baixar_agregado_ibge(tabela, [variavel], periodos=60)
+        df = _df_de_linhas(
+            [(_parse_periodo(l["periodo"]), l["valor"])
+             for l in linhas[str(variavel)]])
+        if len(df) < 24:
+            raise ValueError(f"servicodados {nome}: só {len(df)} meses")
+        registrar_aviso(
+            f"{nome}: SIDRA falhou ({erros[0]}); série veio do "
+            f"servicodados.ibge.gov.br (API oficial do IBGE).")
+        return df
+    except Exception as exc:  # noqa: BLE001
+        erros.append(f"servicodados: {exc}")
+    try:
+        df = baixar_serie_sgs(codigo_sgs, meses=61).tail(60) \
+            .reset_index(drop=True)
+        if len(df) < 24:
+            raise ValueError(f"SGS {codigo_sgs}: só {len(df)} meses")
+        registrar_aviso(
+            f"{nome}: SIDRA e servicodados falharam; série veio do "
+            f"SGS/BCB {codigo_sgs} (republicação oficial do índice).")
+        return df
+    except Exception as exc:  # noqa: BLE001
+        erros.append(f"SGS {codigo_sgs}: {exc}")
+    raise RuntimeError(f"{nome}: todas as vias oficiais falharam — "
+                       + " | ".join(erros))
+
+
+def _validar_e_salvar(df, caminho, nome):
+    """Anti-vazio/regressão: resposta pior que o cache não substitui
+    a última base boa (antes gravava direto)."""
+    if df is None or len(df) < 24:
+        raise RuntimeError(f"{nome}: série curta/vazia; cache preservado.")
+    if caminho.exists() and caminho.stat().st_size > 0:
+        try:
+            ref_cache = pd.to_datetime(
+                pd.read_csv(caminho, usecols=["data"])["data"],
+                errors="coerce").max()
+        except Exception:
+            ref_cache = pd.NaT
+        if pd.notna(ref_cache) and df["data"].max() < ref_cache:
+            raise RuntimeError(
+                f"{nome}: resposta termina em {df['data'].max():%m/%Y}, "
+                f"antes do cache ({ref_cache:%m/%Y}); cache preservado.")
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    salvar_csv_atomico(df, caminho, index=False, encoding="utf-8")
+    return df
+
+
+def _baixar_ipca_sidra() -> pd.DataFrame:
     """
     Baixa o IPCA mensal (%), últimos 60 meses, direto do SIDRA.
     Retorna DataFrame com colunas ['data', 'valor'].
@@ -105,7 +178,7 @@ def baixar_ipca_mensal_ultimos_anos() -> pd.DataFrame:
     return df
 
 
-def baixar_ipca15_mensal_ultimos_anos() -> pd.DataFrame:
+def _baixar_ipca15_sidra() -> pd.DataFrame:
     """Baixa o IPCA-15 mensal (%), últimos 60 meses, direto do SIDRA."""
     url = (
         f"https://apisidra.ibge.gov.br/values/"
@@ -160,6 +233,18 @@ def baixar_ipca15_mensal_ultimos_anos() -> pd.DataFrame:
     return df
 
 
+def baixar_ipca_mensal_ultimos_anos() -> pd.DataFrame:
+    return _baixar_com_fallback(
+        "IPCA", IBGE_TABELA_IPCA, IBGE_VARIAVEL_IPCA, SGS_IPCA,
+        _baixar_ipca_sidra)
+
+
+def baixar_ipca15_mensal_ultimos_anos() -> pd.DataFrame:
+    return _baixar_com_fallback(
+        "IPCA-15", IBGE_TABELA_IPCA15, IBGE_VARIAVEL_IPCA15, SGS_IPCA15,
+        _baixar_ipca15_sidra)
+
+
 def atualizar_ipca_mensal_csv() -> pd.DataFrame:
     """
     Baixa IPCA mensal do SIDRA e grava em:
@@ -167,10 +252,8 @@ def atualizar_ipca_mensal_csv() -> pd.DataFrame:
 
     Esse CSV é o que o indicadores_macro_br.py vai ler no modo offline-first.
     """
-    df = baixar_ipca_mensal_ultimos_anos()
-
-    DATA_PRECOS_DIR.mkdir(parents=True, exist_ok=True)
-    salvar_csv_atomico(df, IPCA_MENSAL_CSV, index=False, encoding="utf-8")
+    df = _validar_e_salvar(baixar_ipca_mensal_ultimos_anos(),
+                           IPCA_MENSAL_CSV, "IPCA")
 
     logger.info(
         "CSV do IPCA mensal atualizado: %d linhas em %s",
@@ -190,10 +273,8 @@ def atualizar_ipca_mensal_csv() -> pd.DataFrame:
 
 def atualizar_ipca15_mensal_csv() -> pd.DataFrame:
     """Baixa IPCA-15 mensal do SIDRA e grava em data/precos/ipca15_mensal_ibge.csv."""
-    df = baixar_ipca15_mensal_ultimos_anos()
-
-    DATA_PRECOS_DIR.mkdir(parents=True, exist_ok=True)
-    salvar_csv_atomico(df, IPCA15_MENSAL_CSV, index=False, encoding="utf-8")
+    df = _validar_e_salvar(baixar_ipca15_mensal_ultimos_anos(),
+                           IPCA15_MENSAL_CSV, "IPCA-15")
 
     logger.info(
         "CSV do IPCA-15 mensal atualizado: %d linhas em %s",

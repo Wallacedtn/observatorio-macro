@@ -20,8 +20,11 @@ CSV_CAGED_SALDO = BASE_DIR / "data" / "mercado_trabalho" / "caged_saldo_brasil.c
 # (use o mesmo serid que você já usa hoje no indicadores_macro_br)
 CAGED_SERIE_ID = "CAGED12_SALDON12"
 
+# https (o http antigo redirecionava e somava um round-trip no host
+# que já tomou timeout no CI em 23/12/2026; payload é pequeno,
+# 11 KB/1,9s fora do CI — o problema é connect/host, não tamanho).
 IPEADATA_URL = (
-    "http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO="
+    "https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO="
     f"'{CAGED_SERIE_ID}')"
 )
 
@@ -40,7 +43,8 @@ def baixar_caged_saldo_ipeadata(max_anos: int = 10) -> pd.DataFrame:
         )
 
     from http_teto import get_com_teto
-    resp = get_com_teto(IPEADATA_URL, teto_total_s=15.0, tentativas=2)
+    resp = get_com_teto(IPEADATA_URL, teto_total_s=25.0, tentativas=3,
+                        timeout_conexao_s=10.0)
     resp.raise_for_status()
     dados = resp.json()
 
@@ -89,7 +93,22 @@ def atualizar_caged_saldo_brasil_csv(max_anos: int = 10) -> pd.DataFrame:
         data/mercado_trabalho/caged_saldo_brasil.csv
     """
     df = baixar_caged_saldo_ipeadata(max_anos=max_anos)
-
+    if df is None or df.empty:
+        raise RuntimeError("Caged: série vazia; cache preservado.")
+    # Anti-regressão: resposta que termina antes do cache não substitui
+    # a última base boa.
+    if CSV_CAGED_SALDO.exists() and CSV_CAGED_SALDO.stat().st_size > 0:
+        try:
+            ref_cache = pd.to_datetime(
+                pd.read_csv(CSV_CAGED_SALDO, usecols=["data"])["data"],
+                errors="coerce").max()
+        except Exception:
+            ref_cache = pd.NaT
+        ref_nova = pd.to_datetime(df["data"], errors="coerce").max()
+        if pd.notna(ref_cache) and pd.notna(ref_nova) and ref_nova < ref_cache:
+            raise RuntimeError(
+                f"Caged: resposta termina em {ref_nova:%m/%Y}, antes do "
+                f"cache ({ref_cache:%m/%Y}); cache preservado.")
     CSV_CAGED_SALDO.parent.mkdir(parents=True, exist_ok=True)
     salvar_csv_atomico(df, CSV_CAGED_SALDO, index=False)
 

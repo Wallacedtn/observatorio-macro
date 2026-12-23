@@ -92,13 +92,38 @@ def _status(tmp_path, gerado, noticias_ref="2026-12-22"):
     return path
 
 
+def _front_opener(gerado, noticias):
+    payload = json.dumps({"gerado_em": gerado,
+                          "noticias": [{"data": d} for d in noticias]})
+
+    class FakeResp:
+        status = 200
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+        def getcode(self):
+            return 200
+        def read(self, n):
+            return payload.encode()
+    return lambda req, timeout: FakeResp()
+
+
 def test_monitor_manha_dia_util_leitura_velha_e_erro(tmp_path):
+    # Contrato 23/12 (#706): frescor é cobrado no front público.
+    # A auditoria local só renova na coleta de dados; cobrá-la de
+    # manhã reprovava o monitor com o site fresco.
     path = _status(tmp_path, "2026-12-22T01:03:12-03:00",
                    noticias_ref="2026-12-21")
-    result = monitor.check_data_status(
+    local = monitor.check_data_status(
         path, now=datetime(2026, 12, 22, 9, 24, tzinfo=TZ))
+    assert local.estado == "ok"
+    # Manhã de dia útil com front parado na madrugada: erro.
+    result = monitor.check_front_publicado(
+        now=datetime(2026, 12, 22, 9, 24, tzinfo=TZ),
+        opener=_front_opener("2026-12-22T01:03:12-03:00", ["21/12/2026"]))
     assert result.estado == "erro"
-    assert "automação atrasada" in result.mensagem
+    assert "atrasado" in result.mensagem
 
 
 def test_monitor_madrugada_e_fim_de_semana_nao_cobra(tmp_path):
@@ -117,12 +142,13 @@ def test_monitor_madrugada_e_fim_de_semana_nao_cobra(tmp_path):
 
 
 def test_monitor_noticias_sem_hoje_apos_9h(tmp_path):
-    path = _status(tmp_path, "2026-12-22T08:30:00-03:00",
-                   noticias_ref="2026-12-21")
-    result = monitor.check_data_status(
-        path, now=datetime(2026, 12, 22, 9, 24, tzinfo=TZ))
+    # Notícia de hoje é cobrada no front público a partir das 9h
+    # (contrato 23/12); a referência local envelhece entre coletas.
+    result = monitor.check_front_publicado(
+        now=datetime(2026, 12, 22, 9, 24, tzinfo=TZ),
+        opener=_front_opener("2026-12-22T08:30:00-03:00", ["21/12/2026"]))
     assert result.estado == "erro"
-    assert "notícias sem item de hoje" in result.mensagem
+    assert "sem notícia de hoje" in result.mensagem
 
 
 def test_overnight_parcial_e_stale_fora(monkeypatch):

@@ -167,6 +167,53 @@ DATASETS: tuple[DatasetSpec, ...] = (
         24,
         bloqueante=False,
     ),
+    # Bases novas de 23/12/2026 (dados_faltantes_coletores.py), cada
+    # uma com aprovação própria: minério/DXY não ficam reféns do
+    # gate de Mercados globais, DI/IFIX idem. Não bloqueantes:
+    # defasagem vira atenção e a linha some da leitura (frescor de
+    # 3 dias úteis no overnight/fechamento BR), nunca número velho.
+    DatasetSpec(
+        "Minério de ferro (futuro CME)",
+        "data/mundo/minerio_ferro_diario.csv",
+        ("data",),
+        1,
+        5,
+        100,
+        bloqueante=False,
+        dias_uteis=True,
+    ),
+    DatasetSpec(
+        "DXY (dólar global)",
+        "data/mundo/dxy_diario.csv",
+        ("data",),
+        1,
+        5,
+        100,
+        bloqueante=False,
+        dias_uteis=True,
+    ),
+    DatasetSpec(
+        "DI futuro janeiro (B3)",
+        "data/curto_prazo/di_futuro_janeiro.csv",
+        ("data",),
+        1,
+        5,
+        20,
+        bloqueante=False,
+        dias_uteis=True,
+    ),
+    # IFIX acumula snapshot (fonte sem histórico): começa com 1
+    # linha e cresce 1/dia; mínimo maior reprovaria a base nova.
+    DatasetSpec(
+        "IFIX",
+        "data/curto_prazo/ifix_diario.csv",
+        ("data",),
+        1,
+        5,
+        1,
+        bloqueante=False,
+        dias_uteis=True,
+    ),
 )
 
 

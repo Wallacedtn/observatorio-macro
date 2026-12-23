@@ -62,20 +62,26 @@ def agregar(csv_bytes: bytes) -> pd.DataFrame:
     return serie
 
 
-def baixar(timeout: int = 60, session=None) -> pd.DataFrame:
+def baixar(timeout: int = 180, session=None) -> pd.DataFrame:
     if not ALLOW_NETWORK:
         raise RuntimeError("Rede desabilitada. Execute o job com "
                            "TESOURO_ALLOW_NETWORK=1.")
     from http_teto import get_com_teto
     get = session.get if session is not None else None
-    meta = get_com_teto(CKAN_API, teto_total_s=min(float(timeout), 20.0), tentativas=2, get=get)
+    meta = get_com_teto(CKAN_API, teto_total_s=min(float(timeout), 20.0), tentativas=3, timeout_conexao_s=10.0, get=get)
     meta.raise_for_status()
     recursos = meta.json()["result"]["resources"]
     csv_url = next((r["url"] for r in recursos
                     if str(r.get("format", "")).upper() == "CSV"), None)
     if not csv_url:
         raise ValueError("CKAN do Tesouro sem recurso CSV da DPF.")
-    resposta = get_com_teto(csv_url, teto_total_s=min(float(timeout), 30.0), tentativas=2, get=get)
+    # CSV de 12,3 MB sem gzip: 21,5s fora do CI (23/12/2026) e
+    # velocidade instável no mesmo host — teto de 30s estourava no
+    # CI. Resumível por Range, orçamento total de 150s.
+    from http_teto import get_com_teto_resumivel
+    resposta = get_com_teto_resumivel(
+        csv_url, teto_total_s=min(float(timeout), 150.0),
+        teto_tentativa_s=50.0, get=get)
     resposta.raise_for_status()
     return agregar(resposta.content)
 
