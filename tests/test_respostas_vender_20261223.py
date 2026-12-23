@@ -46,7 +46,7 @@ def test_carrego_e_erro_a_evitar_em_cada_linha(tmp_path):
     out = render(tmp_path, edicao())
     # Enquadramento: carrego alto, desafio é risco/comportamento.
     assert "o carrego já paga" in out["alocacao"]
-    assert "bater o CDI todo mês" in out["alocacao"]
+    assert "carrego é o rendimento que cai mês a mês" in out["alocacao"]
     assert "controlar risco e comportamento" in out["alocacao"]
     # Erro a evitar: 6 respostas + 4 linhas da ordem + isento.
     assert out["brasil"].count("Erro a evitar") == 6

@@ -236,6 +236,20 @@ h2 details.conceito summary{font-size:13px;text-transform:uppercase;letter-spaci
 .brasil-tab .leitura-cell{text-align:left;line-height:1.45}
 .brasil-tab .ref-cell{text-align:right;white-space:normal}
 .brasil-tab th.th-leitura{text-align:left}
+/* Contribuição do IPCA por grupo: barras divergentes do zero */
+.contrib-ipca{margin-top:14px;border-top:1px solid #1e2a42;padding-top:12px}
+.contrib-ipca h3{font-size:14px;margin-bottom:6px}
+.contrib-leitura{font-size:13.5px;color:#c3cede;line-height:1.45;margin-bottom:10px}
+.contrib-linha{display:grid;grid-template-columns:minmax(150px,34%) 1fr 76px;gap:10px;align-items:center;padding:3px 0;font-variant-numeric:tabular-nums}
+.contrib-nome{font-size:13px;line-height:1.3}
+.contrib-sub{display:block;font-size:11px;color:#71809a}
+.contrib-trilho{position:relative;height:12px;background:#0b1220;border-radius:3px}
+.contrib-trilho::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#3b527a}
+.contrib-barra{position:absolute;top:2px;bottom:2px;border-radius:2px}
+.contrib-barra.sobe{background:#f5b942}
+.contrib-barra.segura{background:#5b8def}
+.contrib-valor{font-size:13px;font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:560px){.contrib-linha{grid-template-columns:minmax(118px,42%) 1fr 68px;gap:7px}}
 .var-pill.cautela{color:#f5b942;border-color:#4a3a14;background:#241c0d}
 .aviso-conflito{color:#f5b942}
 .dados-tab{font-variant-numeric:tabular-nums}
@@ -449,6 +463,7 @@ h2,.grupo{font-size:12.5px;letter-spacing:.09em}
 .cons-frente{padding:10px 0}
 .cons-top{font-size:13px;line-height:1.55}
 .focus-seq{font-size:12px;line-height:1.5}
+.focus-disp{font-size:11px;color:#93a1b8;margin-top:1px;white-space:nowrap}
 /* respostas: cards da linha com frase no mesmo nível */
 .resp-grid{align-items:stretch}
 .resp-grid>.card{display:flex;flex-direction:column}
@@ -718,3 +733,7 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .ag-ref{overflow-wrap:break-word}
 .cb-faixa>span:first-child,.cb-faixa>span:last-child{white-space:nowrap}
 @media(max-width:760px){.ag-row,.ag-row.sem-nums{grid-template-columns:62px minmax(0,1fr) auto}}
+
+.cb-porquehoje{margin:8px 0 0;font-size:13px;line-height:1.45}
+.cb-porquehoje a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cb-pq-meta{color:var(--muted,#888);font-size:12px}

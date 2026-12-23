@@ -42,6 +42,7 @@ def _mock_pesados(monkeypatch, tmp_path, falhas=None):
         "atualizar_caged_saldo_brasil_csv": df,
         "atualizar_ipca_mensal_csv": df,
         "atualizar_ipca15_mensal_csv": df,
+        "atualizar_ipca_grupos_csv": df,
         "importar_sondagens_fgv_csv_wide": None,
         "atualizar_fgv_indice": None,
         "rebuild_sondagens_fgv_consolidado": None,
@@ -55,6 +56,9 @@ def _mock_pesados(monkeypatch, tmp_path, falhas=None):
         "atualizar_divida_dpf": df,
         "atualizar_noticias_multifonte_csv": df,
         "atualizar_mercados_globais_csv": df,
+        # Sem mock, o coletor real tentava rede e os testes de
+        # "todos ok" falhavam na cópia (23/12/2026).
+        "atualizar_dados_faltantes": {"minerio": {"ok": True, "linhas": 1}},
         "atualizar_spread_10y": df,
         "atualizar_agenda_releases_csv": (
             tmp_path / "agenda.csv",
@@ -185,12 +189,14 @@ def test_pesados_todos_falham_retorna_um(monkeypatch, tmp_path, capsys):
             "atualizar_divida_bruta_csv", "atualizar_resultado_primario_csv",
             "atualizar_pnad_desemprego_csv", "atualizar_caged_saldo_brasil_csv",
             "atualizar_ipca_mensal_csv", "atualizar_ipca15_mensal_csv",
+            "atualizar_ipca_grupos_csv",
             "atualizar_fgv_indice", "rebuild_sondagens_fgv_consolidado",
             "atualizar_ibcbr_csv", "atualizar_pim_csv", "atualizar_pms_csv",
             "atualizar_pmc_csv", "atualizar_pib_trimestral_csv",
             "atualizar_credito_bcb", "atualizar_nucleos_externo",
             "atualizar_divida_dpf", "atualizar_noticias_multifonte_csv",
-            "atualizar_mercados_globais_csv", "atualizar_spread_10y",
+            "atualizar_mercados_globais_csv", "atualizar_dados_faltantes",
+            "atualizar_spread_10y",
             "atualizar_agenda_releases_csv",
         )},
     )

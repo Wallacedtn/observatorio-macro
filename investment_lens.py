@@ -328,8 +328,11 @@ def build_allocation_view(data: dict) -> list[dict]:
         },
         {
             "asset_class": "Bolsa brasileira",
-            "stance": "pede cautela" if ibc is not None and ibc < 0 else "neutro",
-            "rationale": ("O avanço mensal da atividade ajuda a leitura de receitas; juros e crédito ainda exigem seleção setorial." if activity_positive else "A atividade aguarda uma referência válida." if ibc is None else "A atividade ficou estável na comparação mensal; acompanhe os demais setores." if ibc == 0 else "O recuo mensal da atividade pede atenção às receitas e margens. Um mês isolado não caracteriza uma tendência."),
+            # Movimento menor que 0,2% no mês é neutro (mesma régua
+            # declarada em Dados & Fontes): sinal sozinho não vira
+            # cautela nem avanço — magnitude primeiro.
+            "stance": "pede cautela" if ibc is not None and ibc < -0.2 else "neutro",
+            "rationale": ("O avanço mensal da atividade ajuda a leitura de receitas; juros e crédito ainda exigem seleção setorial." if ibc is not None and ibc > 0.2 else "A atividade aguarda uma referência válida." if ibc is None else "O recuo mensal da atividade pede atenção às receitas e margens. Um mês isolado não caracteriza uma tendência." if ibc < -0.2 else f"Atividade estável, perto de zero no mês (IBC-Br {ibc_text} m/m): movimento assim não muda a leitura de receitas; juros e crédito seguem exigindo seleção setorial."),
             "evidence": f"IBC-Br {ibc_text} m/m · Selic {selic_text}",
             f"watch": f"Ganha força se o IBC-Br ({ibc_text} m/m) seguir ≥0 com a Selic ({selic_text}) em queda rumo ao limiar de 10,00%.",
         },

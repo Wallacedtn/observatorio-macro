@@ -52,7 +52,11 @@ def _baixar_focus_anuais() -> pd.DataFrame:
         "&$orderby=Data%20desc"
         "&$format=json"
         "&$filter=baseCalculo%20eq%200"
-        "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana,baseCalculo"
+        # DesvioPadrao/numeroRespondentes: dispersão entre os
+        # economistas (incerteza da mediana). Mínimo/máximo ficam
+        # fora: extremo é uma projeção isolada, não medida de acordo.
+        "&$select=Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana,"
+        "DesvioPadrao,numeroRespondentes,baseCalculo"
     )
     resp = _get_with_retry(url, timeout=60)
     dados = resp.json().get("value", [])

@@ -142,7 +142,7 @@ SOURCE_CADENCES = {
                      # ficavam em atenção mesmo com dado de hoje.
                      "Minério de ferro (futuro CME)", "DXY (dólar global)",
                      "DI futuro janeiro (B3)", "IFIX"), "diaria"),
-    **dict.fromkeys(("IPCA", "IBC-Br", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB"), "mensal"),
+    **dict.fromkeys(("IPCA", "IPCA por grupo", "IBC-Br", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB"), "mensal"),
     "Focus": "semanal", "Desemprego": "mensal_lenta", "PIB trimestral": "trimestral",
     # DPF: estoque do mês M sai no fim de M+1 (RMD/PAF) — cadência
     # mensal lenta, não diária; sem cadastro ela caía em

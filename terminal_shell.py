@@ -533,7 +533,8 @@ def focus_rows(root: Path) -> dict | None:
     frame = read_csv(
         root,
         "data/expectativas/focus_expectativas_anuais.csv",
-        ("Indicador", "IndicadorDetalhe", "Data", "DataReferencia", "Mediana", "baseCalculo"),
+        ("Indicador", "IndicadorDetalhe", "Data", "DataReferencia", "Mediana",
+         "DesvioPadrao", "numeroRespondentes", "baseCalculo"),
     )
     if frame.empty:
         return None
@@ -566,9 +567,27 @@ def focus_rows(root: Path) -> dict | None:
         values = {}
         revisions = {}
         serie_revisao = {}
+        dispersao = {}
         for year in (current_year, current_year + 1):
             year_rows = subset[subset["ano_ref"] == year]
             values[year] = float(year_rows.iloc[-1]["Mediana"]) if not year_rows.empty else None
+            # Dispersão da MESMA linha da mediana exibida (a Selic do
+            # ano corrente some da coleta no fim do ano: mediana e
+            # desvio vêm juntos da última linha daquele ano). Cache
+            # antigo sem as colunas -> None, nunca número inventado.
+            dispersao[year] = None
+            if not year_rows.empty and "DesvioPadrao" in year_rows.columns:
+                ultima = year_rows.iloc[-1]
+                desvio = pd.to_numeric(
+                    pd.Series([ultima.get("DesvioPadrao")]), errors="coerce").iloc[0]
+                if pd.notna(desvio):
+                    resp = pd.to_numeric(
+                        pd.Series([ultima.get("numeroRespondentes")]),
+                        errors="coerce").iloc[0]
+                    dispersao[year] = {
+                        "desvio": float(desvio),
+                        "respondentes": int(resp) if pd.notna(resp) else None,
+                    }
             # mesma janela de 28 dias do focus_summary (Brasil) — sem divergência home×Brasil
             older = year_rows[year_rows["Data"] <= latest_date - pd.Timedelta(days=28)]
             revisions[year] = (values[year] - float(older.iloc[-1]["Mediana"])
@@ -605,7 +624,7 @@ def focus_rows(root: Path) -> dict | None:
             }
         rows.append({
             "serie": serie, "serie_revisao": serie_revisao,
-            "sequencia": sequencia,
+            "sequencia": sequencia, "dispersao": dispersao,
             "label": label,
             "current": values[current_year],
             "next": values[current_year + 1],

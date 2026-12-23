@@ -92,7 +92,8 @@ from dados_macro_fiscal_br import (
     atualizar_resultado_primario_csv,
     atualizar_pnad_desemprego_csv,
 )
-from ipca_ibge import atualizar_ipca_mensal_csv, atualizar_ipca15_mensal_csv
+from ipca_ibge import (atualizar_ipca_grupos_csv, atualizar_ipca_mensal_csv,
+                       atualizar_ipca15_mensal_csv)
 from caged_saldo_brasil import atualizar_caged_saldo_brasil_csv
 from fgv_confianca import atualizar_fgv_indice, rebuild_sondagens_fgv_consolidado, importar_sondagens_fgv_csv_wide
 from ibcbr_bcb import atualizar_ibcbr_csv
@@ -291,6 +292,16 @@ def _main_coleta() -> int:
         falhas.append(("IPCA-15 mensal", str(e)))
         print(f"    ❌ Erro ao atualizar IPCA-15 mensal: {e}")
     
+    # 11c) IPCA por grupo – contribuição em p.p. (IBGE/SIDRA 7060)
+    try:
+        print("[11c] Atualizando IPCA por grupo (contribuição, IBGE/SIDRA)...")
+        df_grupos = _exigir_nao_vazio("IPCA por grupo", atualizar_ipca_grupos_csv())
+        sucessos.append("ok")
+        print(f"    ✔ IPCA por grupo ok ({len(df_grupos)} linhas).")
+    except Exception as e:
+        falhas.append(("IPCA por grupo", str(e)))
+        print(f"    ❌ Erro ao atualizar IPCA por grupo: {e}")
+
     # 12) FGV – Índices de Confiança (Antecedentes)
     # Importação manual, cada índice e o consolidado são independentes:
     # a falha de um não impede os demais, mas entra na lista final.

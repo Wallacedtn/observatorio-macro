@@ -91,6 +91,19 @@ DATASETS: tuple[DatasetSpec, ...] = (
         100,
     ),
     DatasetSpec("IPCA", "data/precos/ipca_mensal_ibge.csv", ("data",), 75, 120, 24),
+    # Contribuição por grupo (SIDRA 7060): mesma cadência do IPCA,
+    # não bloqueante — sem ela a seção de preços perde só a
+    # composição, nunca o número do mês. 130 linhas = 13 meses ×
+    # (9 grupos + índice geral); mínimo 90 tolera janela menor.
+    DatasetSpec(
+        "IPCA por grupo",
+        "data/precos/ipca_grupos_ibge.csv",
+        ("data",),
+        75,
+        120,
+        90,
+        bloqueante=False,
+    ),
     DatasetSpec("IBC-Br", "data/atividade/ibcbr.csv", ("data",), 115, 155, 24),
     DatasetSpec("PIB trimestral", "data/atividade/pib_trimestral.csv", ("data",), 190, 250, 8),
     DatasetSpec("Indústria", "data/atividade/pim_pf.csv", ("data",), 115, 155, 24),

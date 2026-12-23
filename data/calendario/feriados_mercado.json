@@ -4,11 +4,12 @@
  "mercados": {
   "BR_B3": {
    "nome": "B3 (bolsa brasileira)",
-   "fonte": "B3",
+   "fonte": "B3 (2027: Ofício Circular 057/2026-VNC, de 17/11/2026)",
    "url": "https://www.b3.com.br/pt_br/noticias/calendario-de-negociacao-da-b3-confira-o-funcionamento-da-bolsa-em-2026.htm",
+   "documento_2027": "Ofício Circular 057/2026-VNC — Calendário de feriados em 2027 e funcionamento da B3 em 10/02/2027 (Quarta-feira de Cinzas), Quadro A; feriados de São Paulo 25/01 e 09/07 com funcionamento normal (Quadro B), fora da lista",
    "coletado_em": "2026-12-23",
-   "cobertura_ate": "2026-12-31",
-   "atencao": "Calendário B3 de 2027 não confirmado em fonte oficial nesta coleta; cobertura declarada só até 2026-12-31.",
+   "cobertura_ate": "2027-12-31",
+   "atencao": null,
    "feriados": [
     {
      "data": "2026-01-01",
@@ -83,6 +84,72 @@
     },
     {
      "data": "2026-12-31",
+     "nome": "Véspera de Ano Novo (sem sessão)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-01",
+     "nome": "Confraternização Universal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-08",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-09",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-10",
+     "nome": "Quarta-feira de Cinzas",
+     "tipo": "abertura_tardia",
+     "detalhe": "sessão abre às 13h"
+    },
+    {
+     "data": "2027-03-26",
+     "nome": "Sexta-feira Santa",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-04-21",
+     "nome": "Tiradentes",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-05-27",
+     "nome": "Corpus Christi",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-09-07",
+     "nome": "Independência do Brasil",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-10-12",
+     "nome": "Nossa Senhora Aparecida",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-02",
+     "nome": "Finados",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-15",
+     "nome": "Proclamação da República",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-12-24",
+     "nome": "Véspera de Natal (sem sessão)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-12-31",
      "nome": "Véspera de Ano Novo (sem sessão)",
      "tipo": "sem_pregao"
     }

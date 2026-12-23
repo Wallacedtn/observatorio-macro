@@ -26,6 +26,35 @@ DATA_DIR = BASE_DIR / "data"
 DATA_PRECOS_DIR = DATA_DIR / "precos"
 IPCA_MENSAL_CSV = DATA_PRECOS_DIR / "ipca_mensal_ibge.csv"
 IPCA15_MENSAL_CSV = DATA_PRECOS_DIR / "ipca15_mensal_ibge.csv"
+IPCA_GRUPOS_CSV = DATA_PRECOS_DIR / "ipca_grupos_ibge.csv"
+
+# IPCA por grupo (o que puxou o mês): tabela 7060 do SIDRA traz, para
+# o índice geral e os 9 grupos, variação mensal (63) e peso mensal
+# (66), classificação 315 nível 1. Contribuição do grupo em p.p. =
+# variação × peso/100 — a conta que o IBGE publica como impacto.
+# Conferido em 23/12/2026 contra o índice geral nos últimos 13 meses:
+# soma das contribuições difere do IPCA do mês por no máximo
+# 0,005 p.p. (arredondamento da variação a 2 casas) e os pesos somam
+# 100. Custo zero, mesma via oficial das séries acima.
+IBGE_TABELA_IPCA_GRUPOS = 7060
+IBGE_VARIAVEL_PESO = 66
+IBGE_CLASSIFICACAO_GRUPOS = 315
+IPCA_GERAL_CODIGO = "7169"
+IPCA_GRUPOS = {
+    "7170": "Alimentação e bebidas",
+    "7445": "Habitação",
+    "7486": "Artigos de residência",
+    "7558": "Vestuário",
+    "7625": "Transportes",
+    "7660": "Saúde e cuidados pessoais",
+    "7712": "Despesas pessoais",
+    "7766": "Educação",
+    "7786": "Comunicação",
+}
+# Tolerância da soma: variação publicada com 2 casas gera até
+# ~0,005 p.p. de resíduo medido; 0,02 pega grupo trocado/faltante
+# sem reprovar arredondamento.
+TOLERANCIA_SOMA_PP = 0.02
 
 
 def _parse_periodo(p: str) -> pd.Timestamp:
@@ -288,6 +317,175 @@ def atualizar_ipca15_mensal_csv() -> pd.DataFrame:
         f"variação: {ultimo['valor']:.2f}%"
     )
 
+    return df
+
+
+def _montar_grupos(registros) -> pd.DataFrame:
+    """Registros (periodo, codigo, variavel, valor) -> CSV longo.
+
+    Uma linha por mês × grupo (+ índice geral, contribuição vazia
+    para ninguém somar o total junto com as partes). Mês incompleto
+    (grupo ou peso faltando) sai inteiro: composição parcial
+    publicada como se fosse o mês é pior que mês nenhum.
+    """
+    valores = {}
+    for periodo, codigo, variavel, valor in registros:
+        if codigo != IPCA_GERAL_CODIGO and codigo not in IPCA_GRUPOS:
+            continue
+        valores.setdefault((periodo, codigo), {})[str(variavel)] = valor
+    linhas = []
+    for (periodo, codigo), par in sorted(valores.items()):
+        if "63" not in par or "66" not in par:
+            continue
+        variacao, peso = float(par["63"]), float(par["66"])
+        linhas.append({
+            "data": _parse_periodo(periodo),
+            "codigo": codigo,
+            "grupo": ("Índice geral" if codigo == IPCA_GERAL_CODIGO
+                      else IPCA_GRUPOS[codigo]),
+            "variacao_pct": variacao,
+            "peso_pct": peso,
+            "contribuicao_pp": (None if codigo == IPCA_GERAL_CODIGO
+                                else variacao * peso / 100.0),
+        })
+    df = pd.DataFrame(linhas)
+    if df.empty:
+        raise ValueError("IPCA por grupo: nenhum registro aproveitável.")
+    completos = [data for data, bloco in df.groupby("data")
+                 if set(bloco["codigo"]) == {IPCA_GERAL_CODIGO, *IPCA_GRUPOS}]
+    df = df[df["data"].isin(completos)]
+    if df.empty:
+        raise ValueError("IPCA por grupo: nenhum mês com os 9 grupos.")
+    return (df.sort_values(["data", "codigo"])
+              .reset_index(drop=True))
+
+
+def _baixar_grupos_sidra() -> pd.DataFrame:
+    codigos = ",".join([IPCA_GERAL_CODIGO, *IPCA_GRUPOS])
+    url = (
+        f"https://apisidra.ibge.gov.br/values/"
+        f"t/{IBGE_TABELA_IPCA_GRUPOS}/{IBGE_NIVEL_BRASIL}"
+        f"/v/{IBGE_VARIAVEL_IPCA},{IBGE_VARIAVEL_PESO}/p/last13"
+        f"/c{IBGE_CLASSIFICACAO_GRUPOS}/{codigos}"
+    )
+    from http_teto import get_com_teto
+    resp = get_com_teto(url, teto_total_s=20.0, tentativas=2)
+    resp.raise_for_status()
+    dados = resp.json()
+    if not dados or len(dados) < 2:
+        raise ValueError("SIDRA (IPCA por grupo) retornou vazio.")
+    header = dados[0]
+    coluna = {}
+    for col, titulo in header.items():
+        titulo = str(titulo).lower()
+        if titulo.startswith("variável (código)"):
+            coluna["variavel"] = col
+        elif titulo.startswith("mês (código)"):
+            coluna["periodo"] = col
+        elif "geral, grupo" in titulo and "(código)" in titulo:
+            coluna["codigo"] = col
+    if len(coluna) < 3:
+        raise ValueError(f"SIDRA (IPCA por grupo): cabeçalho inesperado {header}")
+    registros = []
+    for linha in dados[1:]:
+        try:
+            valor = float(str(linha["V"]).replace(",", "."))
+        except (KeyError, TypeError, ValueError):
+            continue
+        registros.append((str(linha[coluna["periodo"]]),
+                          str(linha[coluna["codigo"]]),
+                          str(linha[coluna["variavel"]]), valor))
+    return _montar_grupos(registros)
+
+
+def _baixar_grupos_servicodados() -> pd.DataFrame:
+    from ibge_fallback import baixar_agregado_ibge
+    codigos = ",".join([IPCA_GERAL_CODIGO, *IPCA_GRUPOS])
+    linhas = baixar_agregado_ibge(
+        IBGE_TABELA_IPCA_GRUPOS,
+        [IBGE_VARIAVEL_IPCA, IBGE_VARIAVEL_PESO], periodos=13,
+        classificacao=f"{IBGE_CLASSIFICACAO_GRUPOS}[{codigos}]")
+    registros = [(l["periodo"], l["categoria"], variavel, l["valor"])
+                 for variavel, itens in linhas.items() for l in itens]
+    return _montar_grupos(registros)
+
+
+def baixar_ipca_grupos() -> pd.DataFrame:
+    """SIDRA -> servicodados (mesmo IBGE). Sem via BCB: o SGS não
+    republica peso por grupo conferido aqui — sem inventar código,
+    a falha das duas vias sobe nomeada e o cache fica."""
+    erros = []
+    try:
+        return _baixar_grupos_sidra()
+    except Exception as exc:  # noqa: BLE001 - tenta a outra via oficial
+        erros.append(f"SIDRA: {exc}")
+    try:
+        df = _baixar_grupos_servicodados()
+    except Exception as exc:  # noqa: BLE001
+        erros.append(f"servicodados: {exc}")
+        raise RuntimeError(
+            "IPCA por grupo: vias oficiais falharam — " + " | ".join(erros))
+    from ibge_fallback import registrar_aviso
+    registrar_aviso(
+        f"IPCA por grupo: SIDRA falhou ({erros[0]}); grupos vieram do "
+        f"servicodados.ibge.gov.br (API oficial do IBGE).")
+    return df
+
+
+def _validar_e_salvar_grupos(df, caminho=IPCA_GRUPOS_CSV):
+    """Anti-parcial/regressão, no padrão das séries acima: a soma das
+    contribuições do último mês tem que fechar com o índice geral e
+    os pesos somarem 100; resposta pior que o cache não substitui a
+    última base boa."""
+    if df is None or df.empty:
+        raise RuntimeError("IPCA por grupo: resposta vazia; cache preservado.")
+    ultimo = df["data"].max()
+    bloco = df[df["data"] == ultimo]
+    grupos = bloco[bloco["codigo"] != IPCA_GERAL_CODIGO]
+    geral = bloco[bloco["codigo"] == IPCA_GERAL_CODIGO]
+    if len(grupos) != len(IPCA_GRUPOS) or len(geral) != 1:
+        raise RuntimeError(
+            f"IPCA por grupo: {ultimo:%m/%Y} incompleto "
+            f"({len(grupos)} grupos); cache preservado.")
+    soma_pesos = float(grupos["peso_pct"].sum())
+    soma_contrib = float(grupos["contribuicao_pp"].sum())
+    total = float(geral.iloc[0]["variacao_pct"])
+    if abs(soma_pesos - 100.0) > 0.5:
+        raise RuntimeError(
+            f"IPCA por grupo: pesos somam {soma_pesos:.2f} em "
+            f"{ultimo:%m/%Y}, não 100; cache preservado.")
+    if abs(soma_contrib - total) > TOLERANCIA_SOMA_PP:
+        raise RuntimeError(
+            f"IPCA por grupo: contribuições somam {soma_contrib:+.3f} p.p. "
+            f"contra IPCA de {total:+.2f}% em {ultimo:%m/%Y}; "
+            f"cache preservado.")
+    if caminho.exists() and caminho.stat().st_size > 0:
+        try:
+            ref_cache = pd.to_datetime(
+                pd.read_csv(caminho, usecols=["data"])["data"],
+                errors="coerce").max()
+        except Exception:
+            ref_cache = pd.NaT
+        if pd.notna(ref_cache) and ultimo < ref_cache:
+            raise RuntimeError(
+                f"IPCA por grupo: resposta termina em {ultimo:%m/%Y}, "
+                f"antes do cache ({ref_cache:%m/%Y}); cache preservado.")
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    salvar_csv_atomico(df, caminho, index=False, encoding="utf-8")
+    return df
+
+
+def atualizar_ipca_grupos_csv() -> pd.DataFrame:
+    """Baixa a contribuição por grupo e grava
+    data/precos/ipca_grupos_ibge.csv (13 meses × 9 grupos + geral)."""
+    df = _validar_e_salvar_grupos(baixar_ipca_grupos())
+    ultimo = df["data"].max()
+    bloco = df[(df["data"] == ultimo)
+               & (df["codigo"] != IPCA_GERAL_CODIGO)]
+    maior = bloco.loc[bloco["contribuicao_pp"].abs().idxmax()]
+    print(f"IPCA por grupo {ultimo:%m/%Y}: maior contribuição "
+          f"{maior['grupo']} {maior['contribuicao_pp']:+.2f} p.p. "
+          f"({len(df)} linhas).")
     return df
 
 

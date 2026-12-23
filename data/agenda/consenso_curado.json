@@ -27,14 +27,19 @@
       "evento_contem": "Renda e gastos pessoais",
       "data_evento": "2026-12-23",
       "esperado_texto": "PCE núcleo +0,2% no mês · 3,3% em 12m; renda +0,3% · gastos +0,3% (consenso de mercado via Reuters/calendários, 20–22/12)",
-      "esperado_curto": "PCE núcleo +0,2% m/m · 3,3% a/a",
+      "esperado_curto": "PCE núcleo +0,2% no mês · 3,3% em 12m",
       "anterior_texto": "PCE núcleo out/26: +0,3% no mês · 3,3% em 12m; renda +0,7% · gastos +0,3%",
-      "anterior_curto": "PCE núcleo +0,3% m/m",
+      "anterior_curto": "PCE núcleo +0,3% no mês · 3,3% em 12m",
       "fonte": "consenso Reuters/calendários econômicos",
       "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-pce-inflation-test-follows-stock-market-rebound-1653770",
       "coletado_em": "2026-12-22",
       "valid_until": "2026-12-23T16:00:00Z",
-      "nota": "PCE é a inflação preferida do Fed; divergência: núcleo 12m 3,2% FactSet x 3,3% Reuters."
+      "nota": "PCE é a inflação preferida do Fed; divergência: núcleo 12m 3,2% FactSet x 3,3% Reuters.",
+      "resultado_curto": "PCE núcleo +0,2% no mês",
+      "resultado_texto": "PCE núcleo de nov/26: +0,2% no mês, em linha com o esperado (InfoMoney, 23/12/2026)",
+      "resultado_fonte": "InfoMoney (23/12/2026)",
+      "resultado_coletado_em": "2026-12-23",
+      "resultado_exibir_ate": "2026-12-26T03:00:00Z"
     },
     {
       "evento_contem": "Desemprego PNAD",

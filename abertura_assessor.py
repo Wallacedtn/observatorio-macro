@@ -319,13 +319,13 @@ _NEWS_RULES = [
       ("câmbio", "juro aqui bem acima do lá fora tende a segurar o dólar; "
        "estreitar a diferença pressiona o câmbio.")]),
     ("fiscal",
-     r"fiscal|divida|deficit|superavit|arrecadacao|receita federal|orcamento"
-     r"|arcabouco|imposto|tribut|gasto publico|resultado primario",
+     r"fiscal(?:is)?\b|divida|deficit|superavit|arrecadacao|receita federal|orcamento"
+     r"|arcabouco|imposto|tribut(?:aria|ario|acao|os|a)?\b|gasto publico|resultado primario",
      "Conta pública mexe com a confiança: dívida subindo rápido faz o "
      "mercado cobrar juro maior pelo prazo longo.",
      [("pós-fixado", "menos exposto no curto prazo: rende perto da Selic "
        "enquanto ela estiver alta."),
-      ("pré-fixado", "piora fiscal eleva a taxa longa (preço cai no "
+      ("pré-fixado", "piora fiscal eleva a taxa longa (preço cai na "
        "marcação); melhora fiscal faz o contrário."),
       ("IPCA+", "a taxa real longa também sobe com prêmio fiscal maior, "
        "baixando o preço de quem tem prazo longo."),
@@ -355,7 +355,7 @@ _NEWS_RULES = [
       ("câmbio", "crescimento consistente atrai fluxo e segura o dólar; "
        "recessão costuma pressionar.")]),
     ("comercio_tarifas",
-     r"tarifa|tariff|exportacao|exporta\b|importacao|importa\b|balanca comercial|comercio exterior|trade war",
+     r"tarifa(?:s)? de importacao|tarifaco|tariff|exportacao|exporta\b|importacao|importa\b|balanca comercial|comercio exterior|trade war",
      "Comércio exterior mexe com dólar, preço de importados e lucro de "
      "quem exporta ou depende de insumo de fora.",
      [("câmbio", "canal mais direto: tarifa e fluxo comercial mudam "
@@ -408,7 +408,7 @@ def news_impact(title, summary="", theme="", scope="") -> dict:
     # Título manda no tema: dívida com "Selic" no resumo continua fiscal;
     # PIB com "BC" no título continua atividade.
     prioridade = None
-    if re.search(r"divida|fiscal|deficit|superavit|orcamento|arcabouco", titulo_txt):
+    if re.search(r"divida|fiscal(?:is)?\b|deficit|superavit|orcamento|arcabouco", titulo_txt):
         prioridade = "fiscal"
     elif re.search(r"\bpib\b|crescimento|atividade|emprego|desemprego|industria|varejo", titulo_txt) \
             and not re.search(r"copom|decisao de juros|taxa de juros", titulo_txt):
@@ -1214,14 +1214,16 @@ def real_rate_ruler(root: Path, approved: set[str], data: dict) -> list[dict]:
             # percentil com <24 meses é precisão falsa: só exibe com história mínima
             pct = percentile_rank(history, ex_post) if len(history) >= 24 else None
             ruler = (f"CDI de 12 meses {term.fmt_br(accumulated['valor'], 2, '%')} "
-                     f"menos IPCA de 12 meses {term.fmt_br(ipca12, 2, '%')}: "
-                     "o que sobrou acima da inflação no ano que passou")
+                     f"descontada a inflação de 12 meses "
+                     f"{term.fmt_br(ipca12, 2, '%')}, em conta composta "
+                     "(não é subtração simples): o que sobrou acima "
+                     "da inflação no ano que passou")
             if pct is not None:
                 ruler += (f" · percentil {term.fmt_br(pct, 0)} (só cerca de "
                           f"{term.fmt_br(pct, 0)}% dos {len(history)} meses da "
                           "história disponível pagaram menos acima da inflação) "
                           "— régua de comparação, não previsão")
-            lines.append({"label": "Juro real já realizado (CDI menos IPCA, 12 meses)",
+            lines.append({"label": "Juro real já realizado (CDI descontada a inflação, 12 meses)",
                           "value": term.fmt_br(ex_post, 2, "% a.a."), "ruler": ruler})
     curve = term.curve_data(root) if term.SRC_CURVAS in approved else None
     if curve:

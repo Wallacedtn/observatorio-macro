@@ -18,11 +18,12 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Mercados globais": {"institution": "Yahoo Finance / FRED", "cadence": "Diária, em dias úteis", "purpose": "Juros americanos, volatilidade, commodities e ativos globais.", "used_in": "Hoje · O que vender hoje"},
     "Focus": {"institution": "Banco Central do Brasil", "cadence": "Semanal", "purpose": "Expectativas do mercado para inflação, juros, câmbio e atividade.", "used_in": "Hoje · Respostas · O que vender hoje"},
     "IPCA": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Inflação oficial e principal referência do poder de compra.", "used_in": "Hoje · Respostas · O que vender hoje"},
+    "IPCA por grupo": {"institution": "IBGE (SIDRA tabela 7060)", "cadence": "Mensal", "purpose": "Contribuição de cada grupo ao IPCA do mês (variação × peso): o que puxou e o que segurou a inflação.", "used_in": "Respostas"},
     "IBC-Br": {"institution": "Banco Central do Brasil", "cadence": "Mensal", "purpose": "Sinal antecedente da direção da atividade econômica.", "used_in": "Hoje · Respostas"},
     "PIB trimestral": {"institution": "IBGE", "cadence": "Trimestral", "purpose": "Medida ampla da produção e do ritmo da economia.", "used_in": "Respostas"},
-    "Indústria": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Produção industrial e sensibilidade ao ciclo econômico.", "used_in": "Respostas"},
-    "Serviços": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Ritmo do setor com maior peso na economia brasileira.", "used_in": "Respostas"},
-    "Varejo": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Força do consumo e transmissão de renda e crédito.", "used_in": "Respostas"},
+    "Indústria": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Produção industrial e sensibilidade ao ciclo econômico.", "used_in": "Respostas (detalhe)"},
+    "Serviços": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Ritmo do setor com maior peso na economia brasileira.", "used_in": "Respostas (detalhe)"},
+    "Varejo": {"institution": "IBGE", "cadence": "Mensal", "purpose": "Força do consumo e transmissão de renda e crédito.", "used_in": "Respostas (detalhe)"},
     "Crédito BCB": {"institution": "Banco Central do Brasil", "cadence": "Mensal", "purpose": "Custo, volume e qualidade do crédito para famílias e empresas.", "used_in": "Hoje · Respostas · O que vender hoje"},
     "Emprego formal": {"institution": "Ministério do Trabalho / Caged", "cadence": "Mensal", "purpose": "Criação líquida de vínculos formais e força da renda.", "used_in": "Respostas"},
     "Desemprego": {"institution": "IBGE / PNAD Contínua", "cadence": "Mensal", "purpose": "Ociosidade do trabalho, renda e pressão sobre serviços.", "used_in": "Hoje · Respostas"},
@@ -33,14 +34,14 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Dívida Pública Federal (estoque)": {"institution": "Tesouro Nacional (Tesouro Transparente)", "cadence": "Mensal", "purpose": "Estoque nominal da DPF em mercado (interna + externa, sem carteira do BC): cenário base das projeções de dívida.", "used_in": "Hoje · Respostas"},
     "Setor externo BCB": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Transações correntes, investimento direto e reservas: financiamento externo do país.", "used_in": "Respostas"},
     "Minério de ferro (futuro CME)": {"institution": "Futuro CME 62% Fe via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Canal China→Brasil: Vale, balança comercial e câmbio.", "used_in": "Hoje"},
-    "DXY (dólar global)": {"institution": "Índice ICE do dólar via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Dólar contra as moedas fortes: pressão global sobre o real.", "used_in": "Hoje"},
+    "DXY (dólar global)": {"institution": "Índice ICE do dólar via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Dólar contra as moedas fortes: pressão global sobre o real. Coletado e auditado; sem card próprio nesta edição.", "used_in": "Dados (auditoria)"},
     "DI futuro janeiro (B3)": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Juro futuro curto negociado: expectativa de Selic no pregão.", "used_in": "Hoje"},
     "IFIX": {"institution": "B3 via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Índice de fundos imobiliários: cota contra o carrego da Selic.", "used_in": "Hoje"},
 }
 
 _GROUPS = (
     ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais", "Minério de ferro (futuro CME)", "DXY (dólar global)", "DI futuro janeiro (B3)", "IFIX"}),
-    ("Economia brasileira", {"Focus", "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB", "Dívida Pública Federal (estoque)"}),
+    ("Economia brasileira", {"Focus", "IPCA", "IPCA por grupo", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB", "Dívida Pública Federal (estoque)"}),
     ("Conteúdo e calendário", {"Notícias", "Agenda macro"}),
 )
 

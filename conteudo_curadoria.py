@@ -27,12 +27,12 @@ _THEMES = (
     ),
     (
         "Fiscal e política econômica",
-        r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|"
-        r"tarifa|tariff|orcamento|budget|arcabouco|exportacao|exporta\b|\bexports?\b|importacao|importa\b|\bimports?\b|balanca|trade|comercio|comercial",
+        r"fiscal(?:is)?\b|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|"
+        r"tarifa(?:s)? (?:de importacao|sobre)|tarifaco|tariff|orcamento|budget|arcabouco|exportacao|exporta\b|\bexports?\b|importacao|importa\b|\bimports?\b|balanca|trade|comercio|comercial",
     ),
     (
         "Mercados e cenário global",
-        r"cambio|exchange rate|dolar|dollar|ibovespa|petroleo|oil|commodit|ouro|gold|ormuz|risco pais|risco fiscal|"
+        r"cambio|exchange rate|dolar|dollar|ibovespa|petroleo|oil|commodit|ouro|gold|ormuz|risco pais|risco fiscal(?:is)?\b|"
         r"china|europa|europe|sanções|sancoes|sanctions|\bira\b|"
         r"\bbolsa\b.{0,50}\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b|"
         r"\b(?:sobe|cai|fecha|avanca|recua|alta|queda)\b.{0,50}\bbolsa\b|\bbolsa de valores\b|"
@@ -169,11 +169,11 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Ajuda a avaliar consumo, inflação de serviços e capacidade de pagamento das famílias."
     if re.search(r"credito|credit|inadimpl|delinquen", texto):
         return "Afeta consumo, investimento, spreads e a percepção de risco das carteiras de crédito."
-    if re.search(r"fiscal|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
+    if re.search(r"fiscal(?:is)?\b|divida|debt|deficit|superavit|surplus|imposto|\btax(?:es)?\b|tribut(?:aria|ario|acao|os)\b|arrecadacao|receita federal|orcamento|budget|arcabouco", texto):
         return "Pode mudar o prêmio fiscal, os juros longos e a confiança nos ativos brasileiros."
     # importa/exporta com fronteira: "importância" não é comércio
     # exterior (Mpox, 22/12 noite).
-    if re.search(r"tarifa|tariff|exportacao|exporta\b|exportam|\bexports?\b|"
+    if re.search(r"tarifa(?:s)? (?:de importacao|sobre)|tarifaco|tariff|exportacao|exporta\b|exportam|\bexports?\b|"
                  r"importacao|importa\b|importam|\bimports?\b|balanca|trade|comerc", texto):
         return "Pode afetar crescimento, câmbio, margens empresariais e setores ligados ao comércio exterior."
     if re.search(r"petroleo|oil|ormuz|ira|commodit", texto):
@@ -186,7 +186,7 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
 _HIGH_SIGNAL = (
     r"focus|ipca|inflacao|inflation|selic|copom|monetary policy|politica monetaria|interest rates?|arrecadacao|"
     r"\b(?:fomc|fed|bce|ecb|cpi|gdp)\b|pib|growth|desemprego|desocupacao|unemployment|emprego|employment|"
-    r"credito|credit|fiscal|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|"
+    r"credito|credit|fiscal(?:is)?\b|divida|debt|dolar|dollar|cambio|exchange rate|ibovespa|petroleo|oil|"
     r"tribut(?:aria|ario|acao|os)\b|imposto|\btax(?:es)?\b|arcabouco|tesouro nacional|reforma tributaria"
 )
 _MEDIUM_SIGNAL = (
@@ -234,7 +234,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         r"como (declarar|consultar).*imposto de renda",
         texto_titulo,
     ) and not re.search(
-        r"selic|copom|ipca|inflacao|focus|fiscal|arcabouco|"
+        r"selic|copom|ipca|inflacao|focus|fiscal(?:is)?\b|arcabouco|"
         r"arrecadacao|reforma tributaria|pib|divida publica",
         texto_titulo,
     ):
@@ -243,7 +243,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
     # "prêmio em dólar" em esporte não escapa.
     escape = (
         r"imposto|tribut(?:aria|ario|acao|os)\b|\btax(?:es)?\b|selic|copom|ipca|"
-        r"inflacao|inflation|fiscal|divida|pib|focus|arrecadacao|credito|"
+        r"inflacao|inflation|fiscal(?:is)?\b|divida|pib|focus|arrecadacao|credito|"
         r"emprego|desemprego|desocupacao|arcabouco|politica monetaria|monetary policy"
     )
     if re.search(_NON_ECONOMIC_TITLE, texto_titulo) and not re.search(
@@ -270,7 +270,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         texto_titulo,
     ) and not re.search(
         r"selic|ipca|inflacao|juros|dolar|ibovespa|bolsa|divida|pib|"
-        r"focus|fiscal|reforma tributaria|cambio",
+        r"focus|fiscal(?:is)?\b|reforma tributaria|cambio",
         texto_titulo,
     ):
         return 0.0
@@ -286,7 +286,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         texto_titulo,
     ) and not re.search(
         r"reforma tributaria|arrecadacao federal|receita federal|"
-        r"arcabouco|fiscal|selic|ipca|focus",
+        r"arcabouco|fiscal(?:is)?\b|selic|ipca|focus",
         texto_titulo,
     ):
         return 0.0
@@ -305,7 +305,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         r"share no varejo",
         texto_titulo,
     ) and not re.search(
-        r"selic|copom|ipca|focus|fiscal|arcabouco|arrecadacao|"
+        r"selic|copom|ipca|focus|fiscal(?:is)?\b|arcabouco|arrecadacao|"
         r"reforma tributaria|pib|divida publica|divida bruta",
         texto_titulo,
     ):
@@ -328,7 +328,7 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         r"vira banco\b|maior (baixa|alta) do ibovespa.{0,60}\bacao\b",
         texto_titulo,
     ) and not re.search(
-        r"selic|copom|ipca|focus|fiscal|arcabouco|arrecadacao|"
+        r"selic|copom|ipca|focus|fiscal(?:is)?\b|arcabouco|arrecadacao|"
         r"reforma tributaria|pib|divida publica|divida bruta",
         texto_titulo,
     ):
