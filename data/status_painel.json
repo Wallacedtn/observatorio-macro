@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-22T13:30:56-03:00",
+  "gerado_em": "2026-12-23T00:26:06-03:00",
   "resumo": {
-    "ok": 23,
-    "atencao": 1,
+    "ok": 22,
+    "atencao": 2,
     "erro": 0
   },
   "fontes": [
@@ -13,17 +13,17 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-22",
+      "referencia": "2026-12-23",
       "idade_dias": 0,
       "linhas": 1462
     },
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "ok",
-      "mensagem": "dentro da janela esperada",
+      "estado": "atencao",
+      "mensagem": "verificar defasagem: 2 dias",
       "referencia": "2026-12-21",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 500
     },
     {
@@ -32,7 +32,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 501
     },
     {
@@ -40,35 +40,35 @@
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
+      "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 8366
+      "linhas": 8367
     },
     {
       "nome": "Curvas ANBIMA",
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
+      "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 3134
+      "linhas": 3153
     },
     {
       "nome": "Diferencial de juros BR–EUA",
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-21",
+      "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 121
+      "linhas": 122
     },
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
-      "estado": "ok",
-      "mensagem": "dentro da janela esperada",
+      "estado": "atencao",
+      "mensagem": "verificar defasagem: 2 dias",
       "referencia": "2026-12-21",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 180044
     },
     {
@@ -77,8 +77,8 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
-      "idade_dias": 0,
-      "linhas": 588
+      "idade_dias": 1,
+      "linhas": 589
     },
     {
       "nome": "Focus",
@@ -86,7 +86,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-18",
-      "idade_dias": 4,
+      "idade_dias": 5,
       "linhas": 50000
     },
     {
@@ -95,7 +95,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 51,
+      "idade_dias": 52,
       "linhas": 60
     },
     {
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 286
     },
     {
@@ -113,7 +113,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 83,
+      "idade_dias": 84,
       "linhas": 24
     },
     {
@@ -122,7 +122,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 60
     },
     {
@@ -131,7 +131,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 60
     },
     {
@@ -140,7 +140,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 60
     },
     {
@@ -149,7 +149,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 95
     },
     {
@@ -158,7 +158,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 82
     },
     {
@@ -167,7 +167,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 176
     },
     {
@@ -176,7 +176,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
-      "idade_dias": 21,
+      "idade_dias": 22,
       "linhas": 1498
     },
     {
@@ -184,7 +184,7 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-22",
+      "referencia": "2026-12-23",
       "idade_dias": 0,
       "linhas": 320
     },
@@ -194,16 +194,16 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 51,
+      "idade_dias": 52,
       "linhas": 120
     },
     {
       "nome": "Dívida Pública Federal (estoque)",
       "arquivo": "data/fiscal/divida_publica_federal_tri.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 82 dias",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 82,
+      "idade_dias": 83,
       "linhas": 110
     },
     {
@@ -212,7 +212,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 51,
+      "idade_dias": 52,
       "linhas": 120
     },
     {
@@ -227,7 +227,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-22"
+      "auditada_em": "2026-12-23"
     }
   ]
 }
