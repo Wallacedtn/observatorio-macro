@@ -86,11 +86,11 @@ assert(selic.includes("Juro real esperado"), "apoio Selic");
 // IPCA: teto da meta é comparação que a faixa não diz — fica
 // no marcador e no apoio, sem leitura solta.
 assert(ipca.includes("acima do teto"));
-assert(ipca.includes("faixa 12 meses") && ipca.includes("3,81%"));
+assert(ipca.includes("faixa dos últimos 12 meses") && ipca.includes("3,81%"));
 assert(ipca.includes("Meta / teto"), "apoio IPCA");
 // Ibovespa/Dólar: semana inicial com seta+sinal na cor da
 // convenção do site; distância da máxima de 5 anos no rodapé.
-assert(ibov.includes("+2,14%") && ibov.includes("na semana"));
+assert(ibov.includes("+2,14%") && ibov.includes("em 7 dias"));
 assert(ibov.includes("Da máxima de 5 anos") && ibov.includes("−20,6%"));
 assert(dolar.includes('class="cai">▼ −2,13%'),
   "dólar caindo é vermelho (convenção do site)");

@@ -2893,14 +2893,17 @@ class Exportador:
             depois = [d for d in datas if fim < d
                       <= fim + self.pd.Timedelta(days=7)]
             if antes and depois:
-                anos = (ultima - datas[0]).days / 365.25
-                rotulo = (f"faixa {round(anos)} anos" if anos >= 1.5
-                          else f"desde {_mes_ano(datas[0])}")
+                # Wallace 23/12: prazo/faixa sem data exige
+                # adivinhação — decisão diz quando foi e a faixa
+                # diz desde quando ela é.
                 out["decisao"] = {
                     "delta": round(por_data[depois[0]]
                                    - por_data[antes[-1]], 4),
                     "faixa": abertura.faixa_janela_de(
-                        pairs, rotulo=rotulo, min_obs=40)}
+                        pairs,
+                        rotulo=f"faixa desde {_mes_ano(datas[0])}",
+                        min_obs=40),
+                    "sufixo": f"na decisão de {fim:%d/%m/%Y}"}
         # Ano: base é o nível vigente no fim de dezembro anterior
         # (última obs. de dezembro, perto do fim do mês); faixa
         # mín–máx das observações do ano-calendário.
@@ -2917,8 +2920,11 @@ class Exportador:
                 "sufixo": f"em {ultima.year} até aqui"}
         delta12 = abertura.horizontes_de(pairs, mode="pp").get("meses12")
         if delta12 is not None:
-            out["m12"] = {"delta": delta12,
-                          "faixa": abertura.faixa_12m_rotulada(pairs)}
+            base12 = ultima - self.pd.DateOffset(months=12)
+            out["m12"] = {
+                "delta": delta12,
+                "faixa": abertura.faixa_12m_rotulada(pairs),
+                "sufixo": f"em 12 meses · desde {_mes_ano(base12)}"}
         inicio_ciclo = self.pd.Timestamp(abertura.CICLO_INICIO)
         minima_desde = self.pd.Timestamp(abertura.SELIC_MINIMA_INICIO)
         alcanca = any(inicio_ciclo - self.pd.Timedelta(days=10)
@@ -2926,11 +2932,22 @@ class Exportador:
         if alcanca and ultima > inicio_ciclo:
             minima = min(v for d, v in por_data.items()
                          if d >= minima_desde)
+            pico = max(v for d, v in por_data.items()
+                       if d >= minima_desde)
+            # Wallace 23/12: "ciclo" sozinho não diz que ciclo é
+            # esse — sufixo e faixa declaram mínima, quando e pico,
+            # com os números reais da série.
             out["ciclo"] = {
                 "delta": round(atual - minima, 4),
                 "faixa": abertura.faixa_janela_de(
-                    pairs, rotulo="ciclo de alta", desde=inicio_ciclo,
-                    min_obs=40)}
+                    pairs,
+                    rotulo=("ciclo de alta · desde "
+                            f"{_mes_ano(inicio_ciclo)}"),
+                    desde=inicio_ciclo, min_obs=40),
+                "sufixo": (
+                    "desde a mínima de "
+                    f"{minima:.2f}% em {_mes_ano(inicio_ciclo)}"
+                    f" · pico de {pico:.2f}%").replace(".", ",")}
         return out
 
     def _ipca_janelas(self) -> dict:
@@ -2965,8 +2982,12 @@ class Exportador:
             ref = datas_m[-1]
             out["mes"] = {
                 "delta": round(valores[-1], 4),
-                "faixa": faixa_obs(valores[-12:], valores[-1],
-                                   "meses do ano"),
+                "faixa": faixa_obs(
+                    valores[-12:], valores[-1],
+                    (f"meses de {_mes_ano(datas_m[-12])} a "
+                     f"{_mes_ano(ref)}")
+                    if len(datas_m) >= 12
+                    else "meses divulgados"),
                 "sufixo": (f"em {_mes_ano(ref)} · mês fechado "
                            "divulgado")}
             # Ano: acumulado composto dos meses divulgados do
@@ -2998,8 +3019,14 @@ class Exportador:
             valores = [float(v) for v in ipca12["valor"]]
             out["m12"] = {
                 "delta": round(valores[-1] - valores[-13], 4),
-                "faixa": faixa_obs(valores[-12:], valores[-1],
-                                   "faixa 12 meses")}
+                "faixa": faixa_obs(
+                    valores[-12:], valores[-1],
+                    f"faixa {_mes_ano(datas[-12])[:-4]}"
+                    f"{str(datas[-12].year)[-2:]}–"
+                    f"{_mes_ano(datas[-1])[:-4]}"
+                    f"{str(datas[-1].year)[-2:]}"),
+                "sufixo": (f"em 12 meses · vs "
+                           f"{_mes_ano(datas[-13])}")}
             # 4 anos: base ~48 meses atrás (tolerância de 45 dias);
             # sem observação lá, janela null — não renomeia a série
             # mais curta de 4 anos.
@@ -3009,12 +3036,18 @@ class Exportador:
             if cand:
                 janela4 = [v for d, v in zip(datas, valores)
                            if d > alvo]
-                faixa4 = (faixa_obs(janela4, valores[-1],
-                                    "faixa 4 anos")
-                          if len(janela4) >= 40 else None)
+                faixa4 = (faixa_obs(
+                    janela4, valores[-1],
+                    f"faixa {_mes_ano(alvo)[:-4]}"
+                    f"{str(alvo.year)[-2:]}–"
+                    f"{_mes_ano(datas[-1])[:-4]}"
+                    f"{str(datas[-1].year)[-2:]}")
+                    if len(janela4) >= 40 else None)
                 out["a4"] = {
                     "delta": round(valores[-1] - valores[cand[-1]], 4),
-                    "faixa": faixa4}
+                    "faixa": faixa4,
+                    "sufixo": (f"em 4 anos · vs "
+                               f"{_mes_ano(datas[cand[-1]])}")}
         return out
 
     def _apoio_big4(self) -> dict:

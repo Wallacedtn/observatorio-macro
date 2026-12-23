@@ -820,3 +820,41 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 @media(max-width:600px){
   .cb-card.hh-card .cb-num{font-size:30px}
 }
+
+/* Escala tipográfica única dos cards (Wallace 23/12, print:
+   títulos quebrando, rodapé com tamanhos/pesos diferentes).
+   Uma escala só pro big4 e pros didáticos: rótulo 11, número
+   36/32, unidade 13, delta 14, texto 13, apoio 12, meta 11.
+   Título reserva 2 linhas em todos — número alinha na grade
+   mesmo quando um título quebra e o vizinho não. */
+.hh-card .cb-rot{font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1.4;min-height:31px;text-wrap:balance}
+.big.hh-card .cb-num{font-size:36px}
+.cb-card.hh-card .cb-num,.cb-card.hh-card.cb-largo .cb-num{font-size:32px}
+.hh-card .cb-num{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;margin:10px 0 2px}
+.hh-card .cb-num small{font-size:13px;font-weight:600;color:#93a3bf;letter-spacing:0;white-space:nowrap}
+.hh-card .cb-ref{font-size:11px;line-height:1.4;min-height:16px}
+.hh-seg{margin-top:14px}
+.hh-seg-btn{font-size:11px;font-weight:700}
+.hh-delta{font-size:14px;font-weight:800;margin-top:12px;min-height:20px}
+.hh-delta-sub{font-size:12px;font-weight:600}
+.hh-faixa{margin-top:32px}
+.hh-marcador{font-size:11px;font-weight:700}
+.hh-pontas{font-size:11px;font-weight:600}
+.hh-card .cb-extra,.hh-card .cb-ctx,.hh-card .cb-gatilho,.hh-card .cb-porquehoje{font-size:12px;line-height:1.5}
+.hh-card .cb-bloco,.hh-card .cb-caixa{font-size:13px;line-height:1.55}
+.hh-card .cb-bloco b,.hh-card .cb-caixa b{font-size:11px;letter-spacing:.07em}
+.hh-apoios{padding-top:14px}
+.hh-apoio small{font-size:11px;font-weight:700;letter-spacing:.07em;line-height:1.4;min-height:31px}
+.hh-apoio strong{font-size:18px;font-weight:800;line-height:1.2}
+.hh-apoio span{font-size:11px;line-height:1.4}
+@media(max-width:760px){
+  .big.hh-card .cb-num{font-size:26px}
+  .cb-card.hh-card .cb-num,.cb-card.hh-card.cb-largo .cb-num{font-size:28px}
+  .hh-card .cb-num small{font-size:12px}
+  .hh-seg-btn{font-size:10.5px}
+  .hh-apoio strong{font-size:16px}
+}
+@media(max-width:600px){.cb-card.hh-card .cb-num{font-size:28px}}
+.hh-faixa-rot{min-width:0;text-align:center}
+@media(max-width:760px){.hh-pontas{font-size:10px;gap:4px}}
+.hh-delta{min-height:40px}

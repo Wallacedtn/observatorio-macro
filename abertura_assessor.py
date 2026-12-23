@@ -306,9 +306,21 @@ def faixa_janela_de(pairs, *, rotulo: str, dias: int | None = None,
 
 
 def faixa_12m_rotulada(pairs) -> dict | None:
-    """Faixa 12m com rótulo, mesmos critérios de faixa_12m_de."""
+    """Faixa 12m com rótulo datado (Wallace 23/12: "12m de quê?"
+    não pode exigir adivinhação), mesmos critérios de
+    faixa_12m_de."""
     faixa = faixa_12m_de(pairs)
-    return {**faixa, "rotulo": "faixa 12 meses"} if faixa else None
+    if not faixa:
+        return None
+    by_date = _pares_limpos(pairs)
+    dates = sorted(by_date)
+    janela = [d for d in dates
+              if d >= dates[-1] - pd.Timedelta(days=365)]
+    rotulo = (f"faixa {_MESES_CURTOS[janela[0].month - 1]}/"
+              f"{janela[0].year % 100:02d}–"
+              f"{_MESES_CURTOS[dates[-1].month - 1]}/"
+              f"{dates[-1].year % 100:02d}")
+    return {**faixa, "rotulo": rotulo}
 
 
 def _faixa_periodo(by_date, datas_periodo, referencia, rotulo):
@@ -359,16 +371,41 @@ def janelas_de(pairs, *, mode: str = "pct",
             out["sufixo"] = sufixo
         return out
 
-    out = {
-        "dia": janela(h.get("dia"), faixa_12m),
-        "semana": janela(h.get("semana"), faixa_12m),
-        "mes": None, "mes_ant": None, "ano": None,
-        "m12": janela(h.get("meses12"), faixa_12m),
-    }
     by_date = _pares_limpos(pairs)
+    dates = sorted(by_date)
+    # Sufixo datado (Wallace 23/12): dia/semana/12m dizem contra
+    # quando comparam, não só o nome do prazo.
+    def base_em(dias, tol):
+        if len(dates) < 2:
+            return None
+        alvo = dates[-1] - pd.Timedelta(days=dias)
+        cand = [d for d in dates
+                if alvo - pd.Timedelta(days=tol) <= d <= alvo]
+        return cand[-1] if cand else None
+
+    def mes_ano_curto(d):
+        return f"{_MESES_CURTOS[d.month - 1]}/{d.year}"
+
+    base_sem = base_em(7, 4)
+    base_12 = base_em(365, 30)
+    out = {
+        "dia": janela(
+            h.get("dia"), faixa_12m,
+            f"vs pregão anterior · {dates[-2]:%d/%m/%Y}"
+            if len(dates) >= 2
+            and (dates[-1] - dates[-2]).days <= 10 else None),
+        "semana": janela(
+            h.get("semana"), faixa_12m,
+            f"em 7 dias · desde {base_sem:%d/%m/%Y}"
+            if base_sem is not None else None),
+        "mes": None, "mes_ant": None, "ano": None,
+        "m12": janela(
+            h.get("meses12"), faixa_12m,
+            f"em 12 meses · desde {mes_ano_curto(base_12)}"
+            if base_12 is not None else None),
+    }
     if len(by_date) < 2:
         return out
-    dates = sorted(by_date)
     last_date, last = dates[-1], by_date[dates[-1]]
 
     def delta(para, de):

@@ -588,7 +588,7 @@ function escadaRotulo(escada, curto) {
      big4 a faixa histórica já mostra a mínima (10,50%): repetir
      valor e data no rótulo era o fato duas vezes, fica "ciclo". */
   const janela = escada.rotulo
-    ? (curto ? "escada de decisões do ciclo de alta"
+    ? (curto ? `escada de decisões desde a mínima de ${fmt(dg[0][1])}%`
              : `escada de decisões · ${escada.rotulo}`)
     : `escada de decisões, últimos ${meses} ${meses === 1 ? "mês" : "meses"}`;
   if (!dif) return `${janela} · sem variação líquida`;
@@ -1198,21 +1198,25 @@ const PRAZOS_H = {
   selic: [["decisao", "decisão", "última decisão"],
           ["ano", "ano", "ano até aqui"],
           ["m12", "12m", "últimos 12 meses"],
-          ["ciclo", "ciclo", "ciclo de alta"]],
+          ["ciclo", "ciclo", "ciclo de alta da Selic, desde a mínima"]],
   ipca: [["mes", "mês fech.", "mês fechado divulgado"],
          ["ano", "ano", "acumulado no ano"],
          ["m12", "12m", "últimos 12 meses"],
-         ["a4", "4 anos", "4 anos"]],
+         ["a4", "4 anos", "últimos 4 anos"]],
 };
-const SUFIXO_H = {dia: "no dia", semana: "na semana",
+/* Sufixo padrão declara a janela (Wallace 23/12: leitor não
+   adivinha que ciclo/12m/4 anos são esses); o exportador manda
+   o sufixo datado, este é o fallback de JSON antigo. */
+const SUFIXO_H = {dia: "vs pregão anterior", semana: "em 7 dias",
   mes: "no mês corrente", mes_ant: "no mês passado fechado",
-  ano: "no ano até aqui", m12: "em 12 meses",
-  decisao: "na última decisão", ciclo: "no ciclo",
-  a4: "em 4 anos"};
+  ano: "no ano até aqui", m12: "nos últimos 12 meses",
+  decisao: "na última decisão do Copom",
+  ciclo: "desde a mínima do ciclo de alta",
+  a4: "nos últimos 4 anos"};
 const METODO_H = {
   diario: "Seletor de prazo: dia, semana, mês corrente (contra o fechamento do mês anterior), mês passado fechado inteiro, ano até aqui (contra o fechamento de dezembro anterior) e últimos 12 meses. A variação e a faixa do período mudam juntas; em dia e semana a faixa é a de contexto de 12 meses, declarada no rótulo. Prazo riscado não tem observação nesta janela.",
-  selic: "A Selic não muda em pregão: o seletor usa o ritmo da série — última decisão, ano até aqui, 12 meses e ciclo. Prazo riscado não tem observação nesta janela. A faixa exibida é a declarada no rótulo dela.",
-  ipca: "Inflação é mensal: mês fechado é o último divulgado (não há mês corrente antes da divulgação), ano é o acumulado composto dos meses divulgados, e 12 meses/4 anos são a variação da inflação de 12 meses em pontos percentuais. Prazo riscado não tem observação nesta janela.",
+  selic: "A Selic não muda em pregão: o seletor usa o ritmo da série — última decisão do Copom, ano até aqui, últimos 12 meses e o ciclo de alta desde a mínima (10,50% em set/2024, pico de 15,00%). Prazo riscado não tem observação nesta janela. A faixa exibida é a declarada no rótulo dela.",
+  ipca: "Inflação é mensal: mês fechado é o último divulgado (não há mês corrente antes da divulgação), ano é o acumulado composto dos meses divulgados, e últimos 12 meses/4 anos são a variação da inflação de 12 meses em pontos percentuais. Prazo riscado não tem observação nesta janela.",
 };
 const rotuloFaixaH = (rot, padrao) => {
   const r = String(rot || "").trim();
@@ -1249,7 +1253,7 @@ const janelasNormH = (src, prazos) => Object.fromEntries(
    Wallace pegou. Ano vem do horizontes.ano (calendário). Sem
    delta, prazo null (riscado), mesmo com faixa conhecida. */
 function janelasFallbackH(entry, hz, spark) {
-  const f12 = faixaNormH(entry?.faixa_12m, "faixa 12 meses");
+  const f12 = faixaNormH(entry?.faixa_12m, "faixa dos últimos 12 meses");
   const fl = faixaNormH(entry?.faixa_longa);
   /* Sem faixa exportada, a barrinha lê o spark da edição
      (~1 mês, rotulado) em vez de sumir da face. */
@@ -1260,7 +1264,7 @@ function janelasFallbackH(entry, hz, spark) {
     ? {min: Math.min(...sp), max: Math.max(...sp),
        pos: Math.round((sp[sp.length - 1] - Math.min(...sp)) /
          (Math.max(...sp) - Math.min(...sp)) * 100),
-       rot: "faixa ~1 mês"} : null;
+       rot: "faixa dos últimos ~30 dias"} : null;
   const ctx = f12 || fl || fSpark;
   const mk = (delta, faixa) => delta == null ? null
     : {delta, faixa: faixa || null};
@@ -1414,14 +1418,20 @@ function selicJanelasFallbackH(tile) {
   const m12 = nivel12 == null ? null : {delta: atual - nivel12,
     faixa: max12 > min12 ? {min: min12, max: max12,
       pos: Math.round((atual - min12) / (max12 - min12) * 100),
-      rot: "faixa 12 meses"} : null};
+      rot: "faixa dos últimos 12 meses"} : null};
   let mudanca = null;
   for (let i = dg.length - 1; i > 0; i--)
     if (dg[i][1] !== dg[i - 1][1]) { mudanca = i; break; }
   const decisao = mudanca == null ? null
     : {delta: dg[mudanca][1] - dg[mudanca - 1][1], faixa: faixaCtx};
-  const sufixos = mudanca == null ? {} : {decisao:
-    `na última mudança · ${dg[mudanca][0].slice(8, 10)}/${dg[mudanca][0].slice(5, 7)}/${dg[mudanca][0].slice(0, 4)}`};
+  const minimaEsc = Math.min(...dg.map(([, v]) => v));
+  const picoEsc = Math.max(...dg.map(([, v]) => v));
+  const dataMinima = dg.filter(([, v]) => v === minimaEsc).pop()[0];
+  const sufixos = {ciclo:
+    `desde a mínima de ${fmt(minimaEsc)}% em ${dataMinima.slice(5, 7)}/${dataMinima.slice(0, 4)} · pico de ${fmt(picoEsc)}%`,
+    m12: `em 12 meses · desde ${corte.slice(5, 7)}/${corte.slice(0, 4)}`};
+  if (mudanca != null) sufixos.decisao =
+    `na última mudança · ${dg[mudanca][0].slice(8, 10)}/${dg[mudanca][0].slice(5, 7)}/${dg[mudanca][0].slice(0, 4)}`;
   const ciclo = faixaCtx ? {delta: atual - faixaCtx.min,
     faixa: faixaCtx} : null;
   /* Ano: nível vigente no fim de dezembro anterior, da escada. */
@@ -1457,7 +1467,7 @@ function ipcaJanelasFallbackH(d, tile) {
     ? {min: Math.min(...sparkMes), max: Math.max(...sparkMes),
        pos: Math.round((mesVal - Math.min(...sparkMes)) /
          (Math.max(...sparkMes) - Math.min(...sparkMes)) * 100),
-       rot: "meses do ano"} : null;
+       rot: "últimos 12 meses divulgados"} : null;
   const spark12 = (tile?.spark || [])
     .filter((x) => typeof x === "number");
   const faixa12 = spark12.length >= 6 &&
@@ -1465,7 +1475,7 @@ function ipcaJanelasFallbackH(d, tile) {
     ? {min: Math.min(...spark12), max: Math.max(...spark12),
        pos: Math.round((atual - Math.min(...spark12)) /
          (Math.max(...spark12) - Math.min(...spark12)) * 100),
-       rot: "faixa 12 meses"} : null;
+       rot: "faixa dos últimos 12 meses"} : null;
   return {
     mes: mesVal == null ? null : {delta: mesVal, faixa: faixaMes},
     m12: atual == null || spark12.length < 13 ? null
@@ -3161,10 +3171,10 @@ function cardsBrasilHTML(d) {
       meses12: hzIfix.meses12}, "%", (v) => fmt(v, 0)),
     ctx: leitura(faixaIfix
       ? faixaIfix.pos >= 60
-        ? "Cota na parte alta do retrato — o carrego da renda fixa compete menos com ela aqui."
+        ? "Aqui o carrego da renda fixa compete menos com a cota."
         : faixaIfix.pos <= 40
-          ? "Cota na parte baixa do retrato — é o juro alto cobrando da cota, não necessariamente do imóvel."
-          : "Cota no meio do retrato, sem extremo pra chamar de barata ou cara."
+          ? "É o juro alto cobrando da cota, não necessariamente do imóvel."
+          : "Sem extremo pra chamar a cota de barata ou cara."
       : ""),
     que: "Índice das cotas dos fundos imobiliários listados na B3 — mede <strong>preço de cota</strong>, não o rendimento mensal que cai na conta.",
     porque: "Selic e juro longo altos fazem a renda fixa competir com o dividendo do fundo: a cota cai mesmo com o imóvel alugado. Juro caindo faz o caminho inverso.",
@@ -3883,11 +3893,9 @@ function telaHoje(d) {
       apoios: [
         maxIbov && {rot: "Da máxima de 5 anos",
           valor: maxIbov.valor, sub: maxIbov.sub},
-        posIbov12 != null && {rot: "Posição na faixa 12m",
-          valor: marcadorH(posIbov12),
-          sub: posIbov12 <= 20 ? "perto do piso do ano"
-            : posIbov12 >= 80 ? "perto do topo do ano"
-            : "sem extremo no ano"},
+        posIbov12 != null && {rot: "Posição na faixa de 12m",
+          valor: `${Math.round(posIbov12)}%`,
+          sub: "da faixa · 0 piso, 100 topo"},
       ],
     }),
     dolar && bigCard({

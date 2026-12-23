@@ -76,7 +76,7 @@ def test_janelas_delta_e_faixa_exata_da_janela():
     for nome in ("dia", "semana", "m12"):
         assert j[nome]["faixa"]["min"] == round(min(janela_12m), 4)
         assert j[nome]["faixa"]["max"] == round(max(janela_12m), 4)
-        assert j[nome]["faixa"]["rotulo"] == "faixa 12 meses"
+        assert j[nome]["faixa"]["rotulo"] == "faixa dez/25–dez/26"
         assert j[nome]["faixa"]["posicao"] == 100
     # Delta na mesma unidade de horizontes (% aqui).
     h = abertura.horizontes_de(pairs)
@@ -95,7 +95,8 @@ def test_janelas_serie_curta_delta_sem_faixa_e_sem_base_null():
     pairs = [(pd.Timestamp("2026-12-21"), 13.90),
              (pd.Timestamp("2026-12-22"), 13.94)]
     j = abertura.janelas_de(pairs, mode="pp")
-    assert j["dia"] == {"delta": 0.04, "faixa": None}
+    assert j["dia"]["delta"] == 0.04 and j["dia"]["faixa"] is None
+    assert j["dia"]["sufixo"] == "vs pregão anterior · 21/12/2026"
     assert j["semana"] is None and j["mes"] is None
     assert j["mes_ant"] is None and j["ano"] is None
     assert j["m12"] is None
@@ -121,7 +122,7 @@ def test_mudou_e_overnight_carregam_janelas_na_copia():
         assert set(row["janelas"]) == {"dia", "semana", "mes", "mes_ant", "ano", "m12"}
     ibov = mudou["Ibovespa"]["janelas"]
     assert ibov["mes"]["faixa"]["rotulo"] == "faixa dez/2026"
-    assert ibov["m12"]["faixa"]["rotulo"] == "faixa 12 meses"
+    assert ibov["m12"]["faixa"]["rotulo"].startswith("faixa ") and "–" in ibov["m12"]["faixa"]["rotulo"]
     assert ibov["dia"]["delta"] == mudou["Ibovespa"]["horizontes"]["dia"]
     # ANBIMA na cópia tem 1 data de curva: sem dia/semana/mês/12m
     # inventados — janelas null declaradas.
@@ -148,7 +149,8 @@ def test_selic_janelas_decisao_m12_ciclo_na_copia():
     # Última decisão (08–09/12/2026) manteve: delta 0, faixa da
     # série inteira rotulada pelo que ela sustenta (4 anos).
     assert j["decisao"]["delta"] == 0.0
-    assert j["decisao"]["faixa"]["rotulo"] == "faixa 4 anos"
+    assert j["decisao"]["faixa"]["rotulo"] == "faixa desde dez/2022"
+    assert j["decisao"]["sufixo"].startswith("na decisão de ")
     assert j["decisao"]["faixa"]["min"] == 10.5
     assert j["decisao"]["faixa"]["max"] == 15.0
     # Ano: contra o nível de dez/2025 (15,00), faixa de 2026.
@@ -157,12 +159,15 @@ def test_selic_janelas_decisao_m12_ciclo_na_copia():
     assert j["ano"]["sufixo"] == "em 2026 até aqui"
     # 12m: caiu de 15,00 para 13,75; faixa 12m exata.
     assert j["m12"]["delta"] == -1.25
-    assert j["m12"]["faixa"] == {"min": 13.75, "max": 15.0,
-                                 "posicao": 0,
-                                 "rotulo": "faixa 12 meses"}
+    assert j["m12"]["faixa"]["min"] == 13.75
+    assert j["m12"]["faixa"]["max"] == 15.0
+    assert j["m12"]["faixa"]["rotulo"] == "faixa dez/25–dez/26"
+    assert j["m12"]["sufixo"] == "em 12 meses · desde dez/2025"
     # Ciclo: desde a mínima de 10,50, faixa do ciclo de alta.
     assert j["ciclo"]["delta"] == 3.25
-    assert j["ciclo"]["faixa"]["rotulo"] == "ciclo de alta"
+    assert j["ciclo"]["faixa"]["rotulo"] == "ciclo de alta · desde set/2024"
+    assert j["ciclo"]["sufixo"] == ("desde a mínima de 10,50% em "
+                                   "set/2024 · pico de 15,00%")
     assert j["ciclo"]["faixa"]["min"] == 10.5
     # Base fora da leitura aprovada: null declarado, sem número.
     assert _exp(set())._selic_janelas() == {
@@ -181,9 +186,11 @@ def test_ipca_janelas_mes_m12_a4_na_copia():
     ultimos12 = mensal["valor"].iloc[-12:]
     assert j["mes"]["faixa"]["min"] == round(float(ultimos12.min()), 4)
     assert j["mes"]["faixa"]["max"] == round(float(ultimos12.max()), 4)
-    assert j["mes"]["faixa"]["rotulo"] == "meses do ano"
-    assert j["m12"]["faixa"]["rotulo"] == "faixa 12 meses"
-    assert j["a4"]["faixa"]["rotulo"] == "faixa 4 anos"
+    assert j["mes"]["faixa"]["rotulo"] == "meses de dez/2025 a nov/2026"
+    assert j["m12"]["faixa"]["rotulo"] == "faixa dez/25–nov/26"
+    assert j["m12"]["sufixo"] == "em 12 meses · vs nov/2025"
+    assert j["a4"]["faixa"]["rotulo"] == "faixa nov/22–nov/26"
+    assert j["a4"]["sufixo"] == "em 4 anos · vs nov/2022"
     assert 0 <= j["a4"]["faixa"]["posicao"] <= 100
     assert j["mes"]["sufixo"] == "em nov/2026 · mês fechado divulgado"
     # Ano: acumulado composto jan–nov/2026 dos meses divulgados.

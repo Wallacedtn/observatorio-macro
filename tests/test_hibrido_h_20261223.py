@@ -199,7 +199,7 @@ assert(ipca.includes("Meta / teto") &&
   ipca.includes("6,04%"), "apoios IPCA");
 assert(ibov.includes("Da máxima de 5 anos") &&
   ibov.includes("−20,6%") &&
-  ibov.includes("Posição na faixa 12m"), "apoios Ibovespa");
+  ibov.includes("Posição na faixa de 12m") && ibov.includes("da faixa · 0 piso"), "apoios Ibovespa");
 assert(dolar.includes("Focus · câmbio fim/2027") &&
   dolar.includes("R$ 5,55") &&
   dolar.includes("Diferencial BR–EUA 10a") &&
@@ -335,7 +335,7 @@ assert(ipca.includes("no topo · acima do teto"),
   "marcador IPCA do spark");
 // Dólar/Ibovespa: dia/semana/mês dos textos+spark, 12m riscado,
 // faixa de contexto do spark rotulada.
-assert(dolar.includes("faixa ~1 mês"), "faixa do spark rotulada");
+assert(dolar.includes("faixa dos últimos ~30 dias"), "faixa do spark rotulada");
 assert(dolar.includes('data-prazo="m12" disabled'),
   "12m sem observação é riscado, não zero");
 assert(ibov.includes("hh-apoios-um") || ibov.includes("hh-apoios"),
