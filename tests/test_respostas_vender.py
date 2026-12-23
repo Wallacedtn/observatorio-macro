@@ -205,7 +205,7 @@ def test_seis_perguntas_com_frase_e_detalhe(tmp_path):
         "Crédito está perigoso?", "E o dólar? O Brasil está bem lá fora?"]
     assert out["brasil"].count("resp-card") == 6
     assert out["brasil"].count("Copiar frase") == 6
-    assert out["brasil"].count("O que mudaria") == 6
+    assert out["brasil"].count("Muda a leitura se") == 6
     assert out["brasil"].count("<details") >= 6  # detalhe atrás de clique
     assert "4,82%" in out["frases"][0] and "5,38%" in out["frases"][0]
     assert ">—<" not in out["brasil"]  # ausência sem travessão vazio
@@ -253,9 +253,9 @@ def test_ordem_e_leitura_de_cenario_nao_recomendacao(tmp_path):
     for nome in ("Pós-fixado", "IPCA+", "Prefixado", "Crédito privado",
                  "Isento (LCI/LCA)"):
         assert ranking.count(f"<b>{nome}</b>") == 1, nome
-    assert ranking.count("O que mudaria") == 5  # gatilho em cada linha
+    assert ranking.count("Muda a leitura se") == 5  # gatilho em cada linha
     assert ranking.count("btn-montador") >= 5  # principal + chips de objetivo
-    assert "Onde a leitura pede cautela" in out["alocacao"]
+    assert "Fora da ordem · comportamento a evitar" in out["alocacao"]
     assert "hipótese declarada" in texto
     # equivalência só na tabela, sem repetir o número na linha do isento
     assert out["alocacao"].count("116,1% do CDI") == 1
@@ -331,7 +331,7 @@ def test_v3_faixa_com_escala_e_sem_regua_inventada(tmp_path):
     assert "faixa 71,4–83,3% do PIB" in out["brasil"]
     assert "janela de 5 anos" in out["brasil"]
     assert "9,18–10,33 p.p." in out["brasil"]
-    assert "em 18/12/2026" in out["brasil"]  # diferencial datado
+    assert "(18/12/2026)" in out["brasil"]  # diferencial datado
     # causalidade do dolar: cobre 1,5 vez, nao "falta pouco"
     assert "cobre 1,5 vez o déficit" in out["frases"][5]
     assert "falta pouco" not in out["frases"][5]
@@ -377,9 +377,9 @@ def test_sem_compliance_na_face_brasil_alocacao(tmp_path):
                        "1 meses", "1 vão contra"):
             assert banida not in face, (tela, banida)
     # Card inflação: número com referência humana, sem promessa.
-    assert "inflação média de 6,11% ao ano nos preços" in out["brasil"]
+    assert "inflação média de 6,11% ao ano" in out["brasil"]
     assert "média que empata pré e IPCA+" in out["brasil"]
-    assert "Focus de 5,38% é só para 2027" in out["brasil"]
+    assert "o Focus acima é só para 2027" in out["brasil"]
     # Título de qualidade é linha do montador, não das abas.
     assert "título de qualidade" not in out["brasil"]
     assert "título de qualidade" not in out["alocacao"]

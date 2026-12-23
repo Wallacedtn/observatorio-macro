@@ -31,10 +31,14 @@ _SOURCE_PROFILES: dict[str, dict[str, str]] = {
     "Núcleos e difusão IPCA": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Inflação subjacente (EX0/EX3/MS/DP/P55) e difusão: qualidade do IPCA para a leitura do Copom.", "used_in": "Respostas"},
     "Dívida Pública Federal (estoque)": {"institution": "Tesouro Nacional (Tesouro Transparente)", "cadence": "Mensal", "purpose": "Estoque nominal da DPF em mercado (interna + externa, sem carteira do BC): cenário base das projeções de dívida.", "used_in": "Hoje · Respostas"},
     "Setor externo BCB": {"institution": "Banco Central do Brasil (SGS)", "cadence": "Mensal", "purpose": "Transações correntes, investimento direto e reservas: financiamento externo do país.", "used_in": "Respostas"},
+    "Minério de ferro (futuro CME)": {"institution": "Futuro CME 62% Fe via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Canal China→Brasil: Vale, balança comercial e câmbio.", "used_in": "Hoje"},
+    "DXY (dólar global)": {"institution": "Índice ICE do dólar via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Dólar contra as moedas fortes: pressão global sobre o real.", "used_in": "Hoje"},
+    "DI futuro janeiro (B3)": {"institution": "B3", "cadence": "Diária, em dias úteis", "purpose": "Juro futuro curto negociado: expectativa de Selic no pregão.", "used_in": "Hoje"},
+    "IFIX": {"institution": "B3 via Yahoo Finance", "cadence": "Diária, em dias úteis", "purpose": "Índice de fundos imobiliários: cota contra o carrego da Selic.", "used_in": "Hoje"},
 }
 
 _GROUPS = (
-    ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais"}),
+    ("Mercados e juros", {"Selic", "CDI", "PTAX", "Ibovespa", "Curvas ANBIMA", "Diferencial de juros BR–EUA", "Tesouro Direto", "Mercados globais", "Minério de ferro (futuro CME)", "DXY (dólar global)", "DI futuro janeiro (B3)", "IFIX"}),
     ("Economia brasileira", {"Focus", "IPCA", "IBC-Br", "PIB trimestral", "Indústria", "Serviços", "Varejo", "Crédito BCB", "Emprego formal", "Desemprego", "Confiança FGV", "Núcleos e difusão IPCA", "Setor externo BCB", "Dívida Pública Federal (estoque)"}),
     ("Conteúdo e calendário", {"Notícias", "Agenda macro"}),
 )
@@ -81,7 +85,7 @@ def build_data_trust_report(payload: dict[str, Any] | None, *, now=None) -> dict
         reference = raw.get("referencia") or raw.get("auditada_em")
         message = str(raw.get("mensagem") or "Situação não detalhada.")
         cadence = SOURCE_CADENCES.get(name)
-        freshness, freshness_message = freshness_state(reference, cadence, now=now) if cadence else ("indisponivel", "Cadência não cadastrada")
+        freshness, freshness_message = freshness_state(reference, cadence, now=now) if cadence else ("indisponivel", "Ritmo de divulgação não declarado")
         if state not in {"ok", "atencao", "erro"}:
             state = "atencao"
             message = "Estado de auditoria desconhecido"

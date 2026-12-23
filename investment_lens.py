@@ -66,7 +66,7 @@ def build_global_market_readout(data: dict) -> dict[str, str]:
         "watch": (f"VIX {_format_br(vix, 1)} vs limiares 20 (atenção) e 30 (medo alto)"
                   + (f"; distância ao 30: {_format_br(30 - vix, 1)} pontos." if vix is not None else ".")
                   if vix is not None else
-                  f"Treasury 10 anos {_format_br(treasury_10y, 2, '%')}; volatilidade sem leitura nesta edição."),
+                  f"Treasury 10 anos {_format_br(treasury_10y, 2, '%')} — juro americano nesse nível compete com o título longo daqui e segura a taxa longa."),
     }
 
 
@@ -319,7 +319,7 @@ def build_allocation_view(data: dict) -> list[dict]:
             "asset_class": "Crédito privado",
             "stance": "pede cautela" if credit_pressure else "neutro",
             "rationale": "Spreads precisam compensar juros ao tomador e inadimplência; seleção de emissores permanece central.",
-            "evidence": f"Juros ao tomador {juros_text} · inadimplência {inad_text}",
+            "evidence": f"Juros ao tomador total {juros_text} · inadimplência {inad_text}",
             f"watch": f"Melhora se a inadimplência ({inad_text}) voltar a <4,0% e os juros ao tomador ({juros_text}) a <25,0% a.a. (limiares da regra).",
         },
         {
@@ -333,7 +333,7 @@ def build_allocation_view(data: dict) -> list[dict]:
             "asset_class": "Fundos imobiliários",
             "stance": "pede cautela" if rates_restrictive else "neutro",
             "rationale": ("Juros altos elevam a taxa de desconto; renda, contratos e qualidade dos imóveis exigem atenção." if rates_restrictive else "Renda recorrente, vacância, contratos e endividamento orientam a análise dos fundos."),
-            "evidence": f"Selic {selic_text} · juros ao tomador {juros_text}",
+            "evidence": f"Selic {selic_text} · juros ao tomador total {juros_text}",
             f"watch": f"Melhora se a Selic ({selic_text}) cair abaixo de 10,00% (distância {_format_br(abs(selic_value - 10) if selic_value is not None else None, 2, ' p.p.')}) sem deterioração da renda dos fundos.",
         },
         {

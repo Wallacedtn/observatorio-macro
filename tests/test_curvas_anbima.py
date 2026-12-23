@@ -39,8 +39,12 @@ class _Resp:
 
 
 def _baixar(monkeypatch, texto):
+    import http_teto
     monkeypatch.setattr(ca, "ALLOW_NETWORK", True)
-    monkeypatch.setattr(ca.requests, "get", lambda *a, **k: _Resp(texto))
+    # O download passa por http_teto.get_com_teto (import local em
+    # curvas_anbima); mockar requests.get não intercepta mais.
+    monkeypatch.setattr(http_teto, "get_com_teto",
+                        lambda *a, **k: _Resp(texto))
     monkeypatch.setattr(ca, "_hoje_brt", lambda: date(2026, 12, 21))
     return ca._baixar_curva_zero_ultima()
 

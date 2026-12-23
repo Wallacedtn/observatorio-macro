@@ -16,11 +16,14 @@ def test_frases_dia_ressalva_previa_e_sem_focus_duplicado():
     d = json.loads((ROOT / "data/montador/frases_dia.json").read_text(encoding="utf-8"))
     todas = [t for tons in d["frases"].values() for ps in tons.values() for t in ps]
     assert not any("Focus tem o Focus" in t for t in todas)
-    com_numero = [t for t in todas if "0,70%" in t]
+    assert d["data"] == "2026-12-23"
+    com_numero = [t for t in todas if "0,67%" in t]
     assert com_numero
     for t in com_numero:
-        assert "não é a expectativa da prévia" in t, t
-        assert "esperado 0,70" not in t and "esperando 0,70" not in t
+        # Resultado divulgado, em linha com o consenso: nunca
+        # "esperado 0,67" (resultado não é expectativa) nem Focus.
+        assert "esperado 0,67" not in t and "esperando 0,67" not in t, t
+        assert "Focus" not in t.split("0,67%")[0].rsplit(".", 1)[-1], t
     # previdência genérica não presume PGBL
     prev = " ".join(t for ps in d["frases"]["previdencia"].values() for t in ps)
     assert "se o seu caso for PGBL" in prev or "se for PGBL" in prev

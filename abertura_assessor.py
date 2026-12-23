@@ -1269,6 +1269,11 @@ def glossar_texto(texto: str) -> str:
     # (IPCA-15 (prévia da inflação))" não pode nascer).
     saida = saida.replace("(prévia da inflação) (prévia da inflação)",
                           "(prévia da inflação)")
+    # Fonte que já pôs a sigla entre parênteses: "(IPCA-15)" expandido
+    # virava "(IPCA-15 (prévia da inflação))" — parêntese dentro de
+    # parêntese, gloss duplicado na tela.
+    saida = saida.replace("(IPCA-15 (prévia da inflação))",
+                          "(IPCA-15, prévia da inflação)")
     saida = re.sub(r"inflação oficial \(IPCA\)(\s*\+)", r"IPCA\1", saida)
     for tecnico, simples in (
             ("papéis corrigidos pela Taxa Selic", "papéis atrelados à Selic"),

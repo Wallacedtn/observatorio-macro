@@ -852,7 +852,7 @@ def test_focus_didatico_consequencia_sem_repetir_periodo():
     assert 'sinal}R$ ${fmt(Math.abs(q.acumulado))}' in app
     for cons in ("segura o corte da Selic", "Pós segue acompanhando a Selic",
                  "derruba o lucro das empresas e aumenta o risco de quem emprestou pra elas",
-                 "encarece o que o Brasil importa"):
+                 "menos alívio no câmbio"):
         assert cons in app, cons
     # Varredura: número sem utilidade ganha consequência ou sai.
     for txt in ("ritmo recente:", "praticamente parado no mês",

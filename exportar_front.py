@@ -325,6 +325,233 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
     return base
 
 
+def agenda_cenario(evento: str, regiao: str = "", impacto: str = "",
+                   expectativa_curta: str = "",
+                   anterior_curto: str = "") -> dict:
+    """Cenário acima/abaixo de evento FUTURO de alto impacto (23/12).
+
+    Curto, condicional e do indicador: mecanismo e consequência para
+    o Brasil/cliente, sem prometer direção de preço como certeza e
+    sem repetir o fato que manchete/subtítulo já dizem. A base é
+    declarada: consenso, projeção de casa (rotulada), referência de
+    outra série (rotulada) ou, sem consenso público, o anterior como
+    comparável. Espelho no front (cenarioAgenda) para JSON antigo.
+    """
+    if "alto" not in _sem_acento(impacto):
+        return {}
+    texto = _sem_acento(evento)
+    fora = _sem_acento(regiao) not in ("", "br", "brasil")
+    esp = _sem_acento(expectativa_curta)
+    if esp.startswith("sem consenso") or esp.startswith("sem numero") \
+            or not esp:
+        base = "anterior" if anterior_curto else "sem_base"
+    elif "projecao" in esp:
+        base = "projecao"
+    elif esp.startswith("referencia") or "focus" in esp:
+        base = "referencia"
+    else:
+        base = "consenso"
+    rotulo_acima, rotulo_abaixo = "", ""
+
+    def par(acima, abaixo):
+        return {"acima": acima, "abaixo": abaixo, "base": base,
+                "rotulo_acima": rotulo_acima,
+                "rotulo_abaixo": rotulo_abaixo}
+
+    # Ata não tem número: o cenário é o tom, não acima/abaixo.
+    if "ata do fomc" in texto or ("ata" in texto and "fomc" in texto):
+        rotulo_acima, rotulo_abaixo = "Tom duro", "Tom brando"
+        return par(
+            "Fed sinalizando juro alto por mais tempo tende a manter "
+            "dólar e juro americano pressionados; aqui, real e juro "
+            "longo sentem primeiro",
+            "Fed mais perto de cortar tende a aliviar dólar e juro "
+            "americano; aqui, abre espaço para a curva fechar e quem "
+            "travou taxa ganhar na marcação")
+    if "ata" in texto and ("copom" in texto or "banco central" in texto):
+        rotulo_acima, rotulo_abaixo = "Tom duro", "Tom brando"
+        return par(
+            "Banco Central preocupado com inflação segura a Selic "
+            "alta por mais tempo: pós-fixado segue pagando bem e a "
+            "curva tende a abrir",
+            "Banco Central mais confortável abre espaço para corte "
+            "mais cedo: a curva tende a fechar e quem travou taxa "
+            "ganha na marcação")
+    if "copom" in texto or ("selic" in texto and "focus" not in texto):
+        return par(
+            "Selic maior ou tom mais duro que o esperado mantém o "
+            "pós-fixado pagando o juro alto por mais tempo; a curva "
+            "tende a abrir e o pré longo perde na marcação",
+            "Corte ou tom mais brando que o esperado tende a fechar "
+            "a curva: quem travou taxa ganha na marcação, e o "
+            "pós-fixado passa a render menos daqui para frente")
+    if "focus" in texto:
+        return par(
+            "Revisão de inflação e Selic para cima segura o corte "
+            "esperado e tende a abrir a curva",
+            "Revisão para baixo abre espaço para corte mais cedo e "
+            "tende a fechar a curva")
+    # Inflação: canal é o banco central do dado, não genérico.
+    if "igp" in texto:
+        return par(
+            "Reajuste de aluguel e contrato indexado tende a ficar maior e o "
+            "sinal de preço no atacado reforça a cautela do Banco "
+            "Central com a Selic",
+            "Reajuste indexado menor e menos pressão de atacado "
+            "aliviam um canal de inflação que o Banco Central "
+            "acompanha")
+    if not fora and ("ipca" in texto or "inpc" in texto
+                     or "inflacao" in texto):
+        return par(
+            "O Banco Central demora mais a baixar a Selic: a curva "
+            "tende a abrir, o pré longo perde na marcação e o "
+            "pós-fixado segue pagando o juro alto",
+            "Abre espaço para corte da Selic mais cedo: a curva "
+            "tende a fechar e quem travou taxa ganha na marcação; "
+            "no mês, o IPCA+ corrige menos")
+    if "renda e gastos" in texto or "pce" in texto or "cpi" in texto \
+            or (fora and "inflacao" in texto and "eua" in _sem_acento(regiao)):
+        return par(
+            "Inflação de serviços americana forte faz o Fed demorar "
+            "a cortar: juro americano e dólar tendem a subir, "
+            "pressionando real e juro longo aqui",
+            "Inflação americana mais fraca alivia juro americano e "
+            "dólar; aqui, abre espaço para a curva fechar")
+    if "hicp" in texto or (fora and "inflacao" in texto):
+        return par(
+            "O Banco Central Europeu demora a aliviar: euro e juro "
+            "global mais pressionados pesam no apetite por risco e "
+            "no dólar aqui",
+            "Inflação europeia mais fraca alivia o juro global e o "
+            "apetite por risco; o canal para cá é dólar e fluxo")
+    if "precos ao produtor" in texto or "ppi" in texto:
+        return par(
+            "Preço na fábrica subindo antecede inflação ao "
+            "consumidor e segura o alívio do juro lá fora; aqui, "
+            "dólar e juro longo sentem",
+            "Preço na fábrica cedendo reduz a pressão futura sobre "
+            "a inflação ao consumidor e o juro lá fora")
+    # Fiscal: "acima" é pior (déficit maior), rótulo diz isso.
+    if any(t in texto for t in ("primario", "fiscal", "fiscais", "divida",
+                                "resultado do governo")):
+        rotulo_acima = "Pior que o esperado"
+        rotulo_abaixo = "Melhor que o esperado"
+        return par(
+            "Déficit maior ou dívida subindo mais rápido faz o "
+            "investidor cobrar prêmio maior pelo prazo longo: a "
+            "curva tende a abrir, o dólar fica pressionado e o pré "
+            "longo perde na marcação",
+            "Conta melhor que o esperado alivia o prêmio fiscal: a "
+            "curva tende a fechar e quem travou taxa longa ganha "
+            "na marcação")
+    # Trabalho no Brasil: desemprego e Caged têm sinais opostos.
+    if not fora and ("desemprego" in texto or "pnad" in texto):
+        return par(
+            "Desemprego maior esfria renda e consumo e alivia a "
+            "inflação de serviços, abrindo espaço para a Selic "
+            "cair; o outro lado é varejo e banco com cliente mais "
+            "apertado",
+            "Desemprego menor é emprego forte: sustenta renda, "
+            "consumo e inflação de serviços, e segura o corte da "
+            "Selic")
+    if "caged" in texto or (not fora and "emprego formal" in texto):
+        return par(
+            "Mais vagas formais sustentam renda e consumo e a "
+            "inflação de serviços, segurando o corte da Selic",
+            "Menos vagas esfriam renda e consumo e aliviam a "
+            "inflação de serviços, abrindo espaço para a Selic "
+            "cair")
+    if fora and ("desemprego" in texto or "payroll" in texto
+                 or "emprego" in texto):
+        return par(
+            "Mercado de trabalho fraco lá fora aproxima corte de "
+            "juro do banco central de lá e tende a aliviar dólar "
+            "e juro global aqui",
+            "Emprego forte lá fora segura o juro de lá alto por "
+            "mais tempo e tende a pressionar dólar e juro longo "
+            "aqui")
+    if "pmi" in texto and "china" in _sem_acento(regiao + evento):
+        return par(
+            "Atividade chinesa mais forte sustenta demanda por "
+            "minério e exportação brasileira: ajuda Vale, bolsa e "
+            "real",
+            "Atividade chinesa fraca pesa em minério e exportação: "
+            "Vale e real sentem primeiro")
+    if "pmi" in texto:
+        return par(
+            "Atividade expandindo sustenta lucro e apetite por "
+            "risco; o canal para cá é dólar e fluxo",
+            "Atividade contraindo pesa em lucro e apetite por "
+            "risco; o canal para cá é dólar e fluxo")
+    if not fora and any(t in texto for t in ("servicos", "pms")):
+        return par(
+            "Serviço forte é o que mais pressiona a inflação "
+            "persistente: segura a Selic alta por mais tempo",
+            "Serviço fraco alivia a inflação persistente e abre "
+            "espaço para a Selic cair, mas pesa em renda e lucro")
+    if not fora and any(t in texto for t in ("varejo", "pmc")):
+        return par(
+            "Consumo forte sustenta varejo e arrecadação, mas "
+            "também a inflação de serviços que segura a Selic",
+            "Consumo fraco alivia a pressão de preço e abre "
+            "espaço para a Selic cair, mas pesa em varejo e "
+            "crédito")
+    if not fora and any(t in texto for t in ("industria", "pim")):
+        return par(
+            "Indústria reagindo sustenta emprego e lucro do setor; "
+            "sozinha, não muda a Selic — o conjunto da atividade "
+            "muda",
+            "Indústria fraca confirma atividade esfriando e "
+            "alivia a pressão para manter a Selic alta")
+    if not fora and any(t in texto for t in ("ibc", "pib", "atividade")):
+        return par(
+            "Atividade forte sustenta lucro das empresas e "
+            "arrecadação, mas segura o corte da Selic",
+            "Atividade fraca abre espaço para a Selic cair e a "
+            "curva fechar, mas pesa em lucro e arrecadação")
+    if "credito" in texto or "inadimpl" in texto:
+        return par(
+            "Crédito mais caro ou atraso subindo pesa em consumo "
+            "e no risco de quem emprestou: crédito privado precisa "
+            "pagar prêmio maior para compensar",
+            "Crédito e atraso cedendo aliviam consumo e o risco "
+            "de quem emprestou; o prêmio do crédito privado tende "
+            "a ficar menos exigente")
+    if any(t in texto for t in ("comercio internacional", "balanca",
+                                "conta corrente", "exporta")):
+        return par(
+            "Saldo externo maior é mais dólar entrando e tende a "
+            "segurar o câmbio",
+            "Saldo externo menor é menos dólar entrando e tende a "
+            "pressionar o câmbio")
+    if fora and any(t in texto for t in ("pib", "gdp", "industrial",
+                                         "producao", "varejo",
+                                         "consumo")):
+        return par(
+            "Atividade forte lá fora sustenta apetite por risco e "
+            "exportação brasileira, mas pode segurar o juro de lá "
+            "alto; o canal para cá é dólar e fluxo",
+            "Atividade fraca lá fora pesa em apetite por risco e "
+            "exportação; o canal para cá é dólar e fluxo")
+    if any(t in texto for t in ("fomc", "fed", "bce", "ecb",
+                                "politica monetaria")):
+        return par(
+            "Juro lá fora alto por mais tempo tende a manter "
+            "dólar e juro global pressionados; aqui, real e juro "
+            "longo sentem",
+            "Alívio do juro lá fora tende a aliviar dólar e juro "
+            "global; aqui, abre espaço para a curva fechar")
+    # Alto sem regra própria: declara o canal, sem fingir leitura
+    # do indicador que a base não sustenta.
+    return par(
+        "Surpresa para cima tende a mexer primeiro em juro e "
+        "dólar, pelo canal do dado; o tamanho depende da distância "
+        "para a base ao lado",
+        "Surpresa para baixo tende a mexer primeiro em juro e "
+        "dólar, pelo canal do dado; o tamanho depende da distância "
+        "para a base ao lado")
+
+
 
 # ------------------------------------------------ agenda pós-divulgação
 # 23/12/2026: o IPCA-15 saiu às 09:00 e sumiu da agenda (prepare
@@ -933,7 +1160,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 porque += (" Número projetado no título: "
                            + m.group(0).strip()
                            + " (fonte: título da notícia; sem consenso "
-                           "coletado na base).")
+                           "nesta edição).")
             else:
                 # Direção explícita publicada no título autoriza o
                 # azul mesmo sem número (número/fonte quando houver;
@@ -941,7 +1168,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 # diz isso sem contradizer o selo.
                 porque += (" Direção explícita publicada no título "
                            "(fonte: título da notícia); sem número "
-                           "projetado coletado na base.")
+                           "projetado nesta edição.")
         selos.append({"classe": classe, "estado": "projecao",
                       "direcao": None, "espera": espera, "porque": porque})
 
@@ -1120,7 +1347,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
     def com_base(nota, chave):
         base = bases.get(chave)
         return nota + (f" Cenário base: {base}." if base else
-                       " Sem cenário base coletado na base.")
+                       " Sem cenário base nesta edição.")
     if tem("inflacao nos eua", "inflacao dos eua", "inflacao americana",
            "juros nos eua", "juros americanos", " fed ",
            "fed eleva", "fed corta"):
@@ -1207,7 +1434,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             nota_base = (f" Cenário base: {base_div}"
                          "; azul é a direção explícita do título.")
         elif espera:
-            nota_base = " Sem cenário base coletado na base."
+            nota_base = " Sem cenário base nesta edição."
         elif base_div:
             nota_base = (f" Cenário base: {base_div} — conceito "
                          "diferente da Dívida Pública Federal nominal "
@@ -1215,7 +1442,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                          "não dá pra dizer se o número projetado é "
                          "maior que o cenário base, por isso sem azul.")
         else:
-            nota_base = (" Sem cenário base coletado na base, por "
+            nota_base = (" Sem cenário base nesta edição, por "
                          "isso sem azul.")
         _mnum = _re2.search(r"R\$\s*[\d.,]+\s*(?:trilhões|trilhão|"
                             r"bilhões|bilhão)?", titulo or "", _re2.I)
@@ -1460,11 +1687,7 @@ class Exportador:
                 "inflação) ainda não têm uma linha própria nesta "
                 "auditoria. Eles aparecem sempre com fonte e data, e "
                 "saem da leitura quando ficam velhos demais para a "
-                "divulgação mensal deles. Criar a linha própria de "
-                "cada um é pendência registrada.",
-                "Base em atenção ou fora não sustenta leitura nova: "
-                "fica visível aqui para conferência, com a data do "
-                "último dado, até voltar a ficar em dia.",
+                "divulgação mensal deles.",
             ],
         }
 
@@ -2460,6 +2683,14 @@ class Exportador:
         item.setdefault("resultado_fonte", "")
         item["surpresa"] = ""
         item["leitura_pos"] = ""
+        # Cenário só de evento futuro de alto impacto; divulgado já
+        # tem resultado vs esperado (leitura_pos), cenário seria
+        # repetir a espera depois do fato.
+        item["cenario"] = {} if divulgado else agenda_cenario(
+            item.get("evento", ""), item.get("regiao", ""),
+            item.get("impacto", ""),
+            item.get("expectativa_curta", ""),
+            item.get("anterior_curto", ""))
         if not divulgado:
             return item
         if resultado:
@@ -2488,12 +2719,10 @@ class Exportador:
                 and not leitura.startswith(surpresa) else leitura)
         else:
             item.pop("_esperado_num", None)
-            item["resultado"] = ("divulgado; resultado ainda não entrou "
-                                 "na base coletada")
+            item["resultado"] = "divulgado; resultado na próxima edição"
             item["leitura_pos"] = (
-                "já divulgado: não usar enquadramento de espera "
-                "(\"hoje sai\"/\"antes do dado\") até o resultado "
-                "entrar na base")
+                "Já divulgado; o resultado entra na próxima edição. "
+                "Até lá, o esperado ao lado é a referência.")
         return item
 
     def agenda(self, data):
@@ -3625,6 +3854,148 @@ class Exportador:
                 proxima=proxima(("credito", "inadimpl"))))
         return [_tile_simples(tile) for tile in tiles]
 
+    def _curva_comparacao(self, curve):
+        """Curva hoje vs 1 semana vs 1 mês, só de série real acumulada.
+
+        Base de cada janela: última observação até a data-alvo,
+        dentro da tolerância (semana 7±4 dias, mês 30±7 — as mesmas
+        de horizontes_de). Sem observação na janela, a janela volta
+        None e o front declara "acumulando desde DD/MM": número de
+        outra data não é renomeado de semana/mês. DI de janeiro
+        compara o mesmo contrato (ticker), nunca janeiro contra
+        outro janeiro.
+        """
+        term = self.m["term"]
+        pd = self.pd
+        hoje = pd.Timestamp(curve["date"]).normalize()
+
+        def base_janela(datas, dias, tol):
+            alvo = hoje - pd.Timedelta(days=dias)
+            cand = [d for d in datas
+                    if alvo - pd.Timedelta(days=tol) <= d <= alvo]
+            return cand[-1] if cand else None
+
+        def fmt_data(ts):
+            return pd.Timestamp(ts).strftime("%d/%m/%Y") if ts is not None else None
+
+        anbima = {"desde": None, "hoje": None, "semana": None,
+                  "mes": None}
+        frame = term._curve_frame(self.raiz)
+        if frame is not None and not frame.empty:
+            datas = sorted(pd.Timestamp(d).normalize()
+                           for d in frame["data_curva"].unique())
+            anbima["desde"] = fmt_data(datas[0])
+
+            def vertices_em(data):
+                parte = frame[pd.to_datetime(frame["data_curva"])
+                              .dt.normalize() == data]
+                if parte.empty:
+                    return None
+                pre, real5 = {}, None
+                for anos in (2, 5, 10):
+                    dist = (parte["PRAZO_DU"] - anos * 252).abs()
+                    if dist.min() > TOLERANCIA_VERTICE_DU:
+                        continue
+                    linha = parte.iloc[dist.argsort().iloc[0]]
+                    pre[str(anos)] = _round(linha["TAXA_PREF"])
+                    if anos == 5 and _num(linha.get("TAXA_IPCA")) is not None:
+                        real5 = _round(linha["TAXA_IPCA"])
+                if not pre:
+                    return None
+                return {"data": fmt_data(data), "pre": pre,
+                        "ipca_mais_5a": real5}
+
+            atual = vertices_em(hoje) or {
+                "data": fmt_data(hoje),
+                "pre": {str(v["years"]): _round(v["rate"])
+                        for v in curve["vertices"]
+                        if v["years"] in (2, 5, 10)},
+                "ipca_mais_5a": next(
+                    (_round(v["real"]) for v in curve["vertices"]
+                     if v["years"] == 5 and v.get("real") is not None),
+                    None)}
+            anbima["hoje"] = atual
+            for nome, dias, tol in (("semana", 7, 4), ("mes", 30, 7)):
+                base = base_janela(datas, dias, tol)
+                if base is None or base == hoje:
+                    continue
+                snap = vertices_em(base)
+                if not snap:
+                    continue
+                snap["delta_bp"] = {
+                    anos: round((atual["pre"][anos] - taxa) * 100)
+                    for anos, taxa in snap["pre"].items()
+                    if atual["pre"].get(anos) is not None}
+                if atual.get("ipca_mais_5a") is not None and \
+                        snap.get("ipca_mais_5a") is not None:
+                    snap["delta_ipca_mais_5a_bp"] = round(
+                        (atual["ipca_mais_5a"]
+                         - snap["ipca_mais_5a"]) * 100)
+                anbima[nome] = snap
+
+        di = {"desde": None, "contratos": []}
+        caminho = self.raiz / "data/curto_prazo/di_futuro_janeiro.csv"
+        if caminho.exists():
+            try:
+                bruto = pd.read_csv(caminho)
+            except Exception:
+                bruto = pd.DataFrame()
+            if not bruto.empty and {"data", "ticker", "vencimento",
+                                    "taxa_pct_aa"} <= set(bruto.columns):
+                bruto = bruto.copy()
+                bruto["data"] = pd.to_datetime(bruto["data"],
+                                               errors="coerce")
+                bruto["vencimento"] = pd.to_datetime(
+                    bruto["vencimento"], errors="coerce")
+                bruto["taxa_pct_aa"] = pd.to_numeric(
+                    bruto["taxa_pct_aa"], errors="coerce")
+                bruto = bruto.dropna(subset=["data", "ticker",
+                                             "vencimento",
+                                             "taxa_pct_aa"])
+                if not bruto.empty:
+                    di["desde"] = fmt_data(bruto["data"].min())
+                    candidatos = []
+                    for ticker, parte in bruto.groupby("ticker"):
+                        venc = parte["vencimento"].max()
+                        meses = (venc - hoje).days / 30.44
+                        if 6 <= meses <= 36:
+                            candidatos.append((venc, str(ticker), parte))
+                    for venc, ticker, parte in sorted(candidatos)[:2]:
+                        serie = (parte.sort_values("data")
+                                 .drop_duplicates("data", keep="last"))
+                        datas = [pd.Timestamp(d).normalize()
+                                 for d in serie["data"]]
+                        taxas = {pd.Timestamp(d).normalize(): float(t)
+                                 for d, t in zip(serie["data"],
+                                                 serie["taxa_pct_aa"])}
+                        data_hoje = datas[-1]
+                        item = {
+                            "ticker": ticker,
+                            "rotulo": f"DI jan/{venc:%y}",
+                            "vencimento": fmt_data(venc),
+                            "desde": fmt_data(datas[0]),
+                            "data_hoje": fmt_data(data_hoje),
+                            "hoje": _round(taxas[data_hoje]),
+                            "semana": None, "mes": None}
+                        for nome, dias, tol in (("semana", 7, 4),
+                                                ("mes", 30, 7)):
+                            # Janela conta da última observação do
+                            # contrato, não da data da curva ANBIMA.
+                            alvo = data_hoje - pd.Timedelta(days=dias)
+                            cand = [d for d in datas
+                                    if alvo - pd.Timedelta(days=tol)
+                                    <= d <= alvo]
+                            if cand:
+                                base = cand[-1]
+                                item[nome] = {
+                                    "data": fmt_data(base),
+                                    "taxa": _round(taxas[base]),
+                                    "delta_bp": round(
+                                        (taxas[data_hoje]
+                                         - taxas[base]) * 100)}
+                        di["contratos"].append(item)
+        return {"anbima": anbima, "di_janeiro": di}
+
     def curva(self):
         term = self.m["term"]
         explicacao_base = (
@@ -3640,14 +4011,14 @@ class Exportador:
             "ganha na marcação e realiza.")
         if not self.ok(term.SRC_CURVAS):
             self.ausente("curva", FORA)
-            return {"data": None, "vertices": [],
+            return {"data": None, "vertices": [], "comparacao": {},
                     "explicacao": explicacao_base + " Nesta edição a curva "
                     "está fora da leitura aprovada, então nenhum vértice é "
                     "exibido."}
         curve = term.curve_data(self.raiz)
         if not curve:
             self.ausente("curva", "sem curva na base aprovada")
-            return {"data": None, "vertices": [],
+            return {"data": None, "vertices": [], "comparacao": {},
                     "explicacao": explicacao_base + " Nesta edição não há "
                     "curva na base aprovada."}
         vertices = [v for v in curve["vertices"]
@@ -3696,6 +4067,7 @@ class Exportador:
                        if v5["delta_bp"] > 0 else "sem efeito de preço."))
         return {
             "data": curve["date"].strftime("%d/%m/%Y"),
+            "comparacao": self._curva_comparacao(curve),
             "explicacao": explicacao,
             "vertices": [{
                 "anos": v["years"],
