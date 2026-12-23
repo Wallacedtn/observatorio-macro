@@ -1,1 +1,1 @@
-{"gerado_em": "2026-12-23T18:35:43-03:00", "status": "ok", "coletores_ok": 30, "falhas": [], "avisos": []}
+{"gerado_em": "2026-12-23T18:53:00-03:00", "status": "parcial", "coletores_ok": 29, "falhas": [{"coletor": "DPF", "erro": "GET falhou após 3 tentativa(s) (teto 20s cada, connect 10s, fase ReadTimeout) em https://www.tesourotransparente.gov.br/ckan/api/3/action/package_show?id=0998f610-bc25-4ce3-b32c-a873447500c2: HTTPSConnectionPool(host='www.tesourotransparente.gov.br', port=443): Read timed out. (read timeout=20)"}], "avisos": []}
