@@ -495,6 +495,17 @@ def prepare_editorial_news(
     fim = pd.Timestamp(today).normalize() + pd.Timedelta(days=1)
     out = out[out["data"].notna() & out["data"].between(inicio, fim, inclusive="left")]
     out = out[out["titulo"].ne("")].copy()
+    # Prévia vencida fora: título de espera ("o que esperar", "sai
+    # hoje/amanhã", "à espera") de dia anterior já foi atropelado
+    # pelo fato — republicar como espera é notícia velha disfarçada.
+    _hoje_dia = pd.Timestamp(today).normalize()
+    _previa = out["titulo"].map(lambda t: bool(re.search(
+        r"o que esperar|a espera|aguarda|no radar|quando sair|"
+        r"sai hoje|sai amanha|deve sair|antes da divulgacao",
+        _normalizar(t))))
+    out = out[~(_previa & (out["data"].dt.normalize() < _hoje_dia))].copy()
+    if out.empty:
+        return pd.DataFrame(columns=columns)
     if out.empty:
         return pd.DataFrame(columns=columns)
 
@@ -574,6 +585,27 @@ def prepare_editorial_news(
             .drop_duplicates(subset=["_tema_repetido"], keep="first").index
         out = out[(out["_tema_repetido"].eq(""))
                   | out.index.isin(manter)].copy()
+    # Fato > expectativa no mesmo release: saiu o dado, a prévia do
+    # mesmo indicador sai da lista (não compete com o fato).
+    def _grupo_release(titulo):
+        texto = _normalizar(titulo)
+        for grupo, termos in (("ipca-15", ("ipca-15", "previa da inflacao")),
+                              ("ipca", ("ipca",)), ("focus", ("focus",)),
+                              ("copom", ("copom",))):
+            if any(termo in texto for termo in termos):
+                return grupo
+        return ""
+    def _eh_expectativa(titulo):
+        return bool(re.search(
+            r"o que esperar|a espera|aguarda|no radar|quando sair|"
+            r"sai hoje|sai amanha|deve sair|antes da divulgacao|"
+            r"expectativa para|mercado espera",
+            _normalizar(titulo)))
+    _grupos = out["titulo"].map(_grupo_release)
+    _expect = out["titulo"].map(_eh_expectativa)
+    _grupos_com_fato = set(_grupos[(_grupos != "") & (~_expect)])
+    if _grupos_com_fato:
+        out = out[~(_expect & _grupos.isin(_grupos_com_fato))].copy()
     # Intraday velho: no máximo um, o mais recente (o que mais se
     # aproxima do fechamento); os demais contradizem e saem.
     velhos = out[out["_velho_intraday"]]

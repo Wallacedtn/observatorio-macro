@@ -52,7 +52,9 @@ def test_selo_projecao_sem_azul_sem_base():
         "inflacao",
         "Soja, milho e trigo caem em Chicago enquanto operadores aguardam relatório de inflação dos EUA",
         {})
-    assert soja and all(s["espera"] is None for s in soja), soja
+    # Contrato 23/12: prévia de release sem marcador na agenda =
+    # sem selo (não projeta "quando sair" sem release confirmado).
+    assert soja == [], soja
 
 
 def test_front_espelho():

@@ -454,8 +454,23 @@ def _parcial_de(ref_ts, label, coletado_em, agora) -> bool:
     return hora < _FECHAMENTO_BRT[label] if (agora.hour or agora.minute) else True
 
 
-def _dias_uteis_entre(inicio, fim) -> int:
-    """Dias úteis (seg–sex) de ``inicio`` (exclusive) a ``fim``."""
+def _dias_uteis_entre(inicio, fim, mercado=None) -> int:
+    """Dias de pregão de ``inicio`` (exclusive) a ``fim``.
+
+    Com ``mercado`` (BR_B3/US_NYSE/...), feriado confirmado não conta
+    como atraso: fechamento de 23/12 lido em 28/12 tem 1 pregão de
+    idade na B3. Sem mercado ou sem cobertura do calendário, seg–sex.
+    """
+    if mercado:
+        try:
+            import feriados_mercado
+            pregoes = feriados_mercado.dias_pregao_entre(
+                pd.Timestamp(inicio).date(), pd.Timestamp(fim).date(),
+                mercado)
+        except Exception:
+            pregoes = None
+        if pregoes is not None:
+            return pregoes
     dias, cursor = 0, pd.Timestamp(inicio).normalize()
     alvo = pd.Timestamp(fim).normalize()
     while cursor < alvo:
@@ -504,7 +519,7 @@ def _linha_overnight_serie(root, agora, *, group, label, relative,
     pairs = sorted(_pares_limpos(pairs).items())
     ref_ts, value = pairs[-1]
     today_ts = agora.normalize()
-    if _dias_uteis_entre(ref_ts, today_ts) >= 3:
+    if _dias_uteis_entre(ref_ts, today_ts, "US_NYSE") >= 3:
         return None  # stale: fora, igual ao resto do overnight
     horizontes = horizontes_de(pairs, mode="pct")
     variation = horizontes.get("dia")
@@ -612,7 +627,7 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
             if not pairs:
                 continue
             ref_ts, taxa = pairs[-1]
-            if _dias_uteis_entre(ref_ts, today_ts) >= 3:
+            if _dias_uteis_entre(ref_ts, today_ts, "BR_B3") >= 3:
                 continue
             ultima = parte[parte["data"] == ref_ts].iloc[-1]
             var_bp = _num(ultima.get("var_dia_bp"))
@@ -644,15 +659,24 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                          f"(vencimento {venc:%d/%m/%Y})",
             })
 
-    # IFIX: série acumulada pelo coletor (fonte sem histórico); dia vem
-    # da série ou, no primeiro ponto, da variação declarada pela fonte.
+    # IFIX: histórico oficial B3 (ifix_b3_oficial.csv, backfill
+    # 23/12/2026 validado contra fechamentos conhecidos) + snapshot
+    # Yahoo do dia quando mais novo (intraday parcial). Dia vem da
+    # série ou, no primeiro ponto, da variação declarada pela fonte.
+    _ifix_ok = _base_nova_ok(term.SRC_IFIX, approved, auditadas)
     ifix = _ler_serie_csv(root, "data/curto_prazo/ifix_diario.csv") \
-        if _base_nova_ok(term.SRC_IFIX, approved, auditadas) \
-        else pd.DataFrame()
-    pairs = sorted(_pares_limpos(_pares_de(ifix)).items())
+        if _ifix_ok else pd.DataFrame()
+    ifix_oficial = _ler_serie_csv(
+        root, "data/curto_prazo/ifix_b3_oficial.csv") \
+        if _ifix_ok else pd.DataFrame()
+    _pares = _pares_limpos(_pares_de(ifix_oficial))
+    for _d, _v in _pares_limpos(_pares_de(ifix)).items():
+        if _d not in _pares or _d > max(_pares):
+            _pares[_d] = _v
+    pairs = sorted(_pares.items())
     if pairs:
         ref_ts, value = pairs[-1]
-        if _dias_uteis_entre(ref_ts, today_ts) < 3:
+        if _dias_uteis_entre(ref_ts, today_ts, "BR_B3") < 3:
             horizontes = horizontes_de(pairs, mode="pct")
             delta = horizontes.get("dia")
             if delta is None and "var_dia_pct" in ifix.columns:
@@ -677,7 +701,9 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "faixa_12m": faixa_12m_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
                 "parcial": parcial_de(ifix, ref_ts),
-                "fonte": "Yahoo IFIX.SA (índice B3), snapshot acumulado",
+                "fonte": ("B3 oficial (indexStatisticsProxy) + Yahoo "
+                          "IFIX.SA snapshot do dia" if len(pairs) > 2
+                          else "Yahoo IFIX.SA (índice B3), snapshot acumulado"),
             })
     return rows
 
@@ -711,7 +737,7 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             continue
         ref_ts = pd.to_datetime(ref, errors="coerce")
         age = int((today_ts - ref_ts.normalize()).days) if pd.notna(ref_ts) else None
-        if pd.notna(ref_ts) and _dias_uteis_entre(ref_ts, today_ts) >= 3:
+        if pd.notna(ref_ts) and _dias_uteis_entre(ref_ts, today_ts, "US_NYSE" if group.startswith(("EUA", "Futuros EUA", "Juros EUA")) else None) >= 3:
             continue  # stale: fora, em vez de semana sobre dado velho
         # Parcial honesto na raiz: hora de coleta gravada no CSV
         # (coletado_em) vs fechamento BRT da bolsa; base antiga sem

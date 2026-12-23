@@ -111,9 +111,10 @@ def test_ipca15_pre_pos_e_futuro(tmp_path):
     assert "veio em 0,67%" in manchete
     assert "hoje sai" not in manchete.lower()
     assert "antes do dado" not in (manchete + sub).lower()
-    for trecho in ("esperado 0,67%", "anterior 0,22%",
-                   "em linha com o esperado", "não muda a leitura"):
-        assert trecho in sub
+    # Subtítulo pós só consequência (23/12): esperado/anterior
+    # ficam na linha da agenda, não repetem no subtítulo.
+    assert "esperado" not in sub and "anterior" not in sub
+    assert "não muda a leitura" in sub.lower()
     # Fato uma vez: o resultado já está na manchete ("veio em
     # 0,67%"); o subtítulo enxuto não o repete.
     assert "resultado 0,67%" not in sub

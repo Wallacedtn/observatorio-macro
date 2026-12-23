@@ -17,13 +17,13 @@ Quatro séries, todas a custo zero, fonte pública e data declarada:
 - **DXY** — ``DX-Y.NYB`` (Yahoo): ICE U.S. Dollar Index (6 moedas).
   É outro índice que o dólar amplo do Fed (``DTWEXBGS``, já coletado);
   entra com o nome próprio, sem substituir o amplo.
-- **IFIX** — ``IFIX.SA`` (Yahoo, índice B3 de fundos imobiliários, em
-  pontos). O Yahoo só devolve o ponto corrente (sem histórico em
-  nenhuma janela/intervalo testados em 23/12/2026) e a API pública de
-  cotação da B3 responde ``Index not available`` para IFIX; por isso o
-  coletor ACUMULA um snapshot por dia e semana/mês/faixa só aparecem
-  quando a série acumulada sustentar — sem backfill inventado e sem
-  proxy de ETF (XFIX11 é preço de cota, não pontos do índice).
+- **IFIX** — snapshot do dia ``IFIX.SA`` (Yahoo) + histórico oficial
+  B3 em ``ifix_b3_oficial.csv`` (``indexStatisticsProxy/IndexCall/
+  GetMonthlyEvolution``, janela de 1 dia = fechamento do dia;
+  backfill 23/12/2026 validado: fechamento 2025 = 3775,31 e
+  2026-12-22 = 3561,16). Sem proxy de ETF (XFIX11 é preço de cota,
+  não pontos do índice). Licença comercial de uso/redistribuição do
+  dado B3: decisão pendente do Wallace — registrada, não decidida.
 - **DI futuro de janeiro (curto)** — API pública de cotação da B3
   (``DerivativeQuotation/DI1``, a mesma que ``di_futuro_b3.py`` já
   consultava fora do pipeline). Guarda os contratos de janeiro
@@ -47,9 +47,10 @@ ou nula; quem rotula parcial é a abertura, pela hora de coleta.
 
 from __future__ import annotations
 
+import json
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote as _url_quote
 from zoneinfo import ZoneInfo
@@ -392,3 +393,68 @@ if __name__ == "__main__":
 
     print(json.dumps(atualizar_dados_faltantes(),
                      ensure_ascii=False, indent=2, default=str))
+
+
+def atualizar_ifix_b3_oficial(base_dir: Path, *, dias: int = 400) -> dict:
+    """Backfill/atualiza fechamentos diários oficiais do IFIX (B3).
+
+    Endpoint público sistemaswebb3-listados indexStatisticsProxy/
+    IndexCall/GetMonthlyEvolution com janela de 1 dia devolve o
+    fechamento daquele dia ([] em dia sem pregão). Grava separado do
+    snapshot Yahoo em data/curto_prazo/ifix_b3_oficial.csv, merge
+    atômico, só dias úteis ainda ausentes. Fonte declarada na linha.
+    Licença comercial: decisão do Wallace (registrada, não decidida).
+    """
+    import base64 as _b64
+    if not ALLOW_NETWORK:
+        raise RuntimeError("rede desligada (TESOURO_ALLOW_NETWORK != 1)")
+    path = Path(base_dir) / "data/curto_prazo/ifix_b3_oficial.csv"
+    existentes: dict[str, float] = {}
+    if path.exists():
+        for linha in path.read_text(encoding="utf-8").splitlines()[1:]:
+            partes = linha.split(",")
+            if len(partes) >= 2:
+                try:
+                    existentes[partes[0]] = float(partes[1])
+                except ValueError:
+                    pass
+    hoje = datetime.now(tz=ZoneInfo("America/Sao_Paulo")).date()
+    coletado = hoje.isoformat()
+    novos = 0
+    for i in range(dias, -1, -1):
+        dia = hoje - timedelta(days=i)
+        if dia.weekday() >= 5 or dia.isoformat() in existentes:
+            continue
+        payload = _b64.b64encode(json.dumps({
+            "language": "pt-br", "index": "IFIX",
+            "dateInitial": dia.isoformat(),
+            "dateFinal": dia.isoformat()}).encode()).decode()
+        url = ("https://sistemaswebb3-listados.b3.com.br/"
+               "indexStatisticsProxy/IndexCall/GetMonthlyEvolution/"
+               + payload)
+        try:
+            resp = get_com_teto(url, headers=_B3_HEADERS,
+                                teto_total_s=30, tentativas=2)
+            resp.raise_for_status()
+            dados = resp.json()
+        except Exception:
+            continue
+        if isinstance(dados, list) and dados:
+            valor = dados[0].get("indexClosingRate")
+            if valor is not None and 500 < float(valor) < 20000:
+                existentes[dia.isoformat()] = float(valor)
+                novos += 1
+    if not existentes:
+        raise RuntimeError("IFIX B3 oficial: nenhum fechamento obtido")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    linhas = ["data,valor,fonte,coletado_em"]
+    for dia in sorted(existentes):
+        linhas.append(
+            f"{dia},{existentes[dia]},"
+            "B3 indexStatisticsProxy GetMonthlyEvolution,"
+            f"{coletado}")
+    tmp = path.with_suffix(".csv.tmp")
+    tmp.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return {"path": str(path), "pontos": len(existentes),
+            "novos": novos, "ultimo": max(existentes)}

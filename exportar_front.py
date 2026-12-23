@@ -372,7 +372,7 @@ def agenda_cenario(evento: str, regiao: str = "", impacto: str = "",
         rotulo_acima, rotulo_abaixo = "Tom duro", "Tom brando"
         return par(
             "Banco Central preocupado com inflação segura a Selic "
-            "alta por mais tempo: pós-fixado segue pagando bem e a "
+            "alta por mais tempo: pós-fixado segue rendendo perto da Selic e a "
             "curva tende a abrir",
             "Banco Central mais confortável abre espaço para corte "
             "mais cedo: a curva tende a fechar e quem travou taxa "
@@ -607,12 +607,12 @@ def _agenda_leitura_pos(evento, regiao, surpresa):
         if surpresa == "acima do esperado":
             return ("segura o corte da Selic e a curva abre: pré "
                     "longo perde na marcação, pós-fixado segue "
-                    "pagando o juro alto")
+                    "rendendo perto da Selic")
         if surpresa == "abaixo do esperado":
             return ("abre espaço para corte da Selic mais cedo: "
                     "quem travou taxa ganha na marcação")
         return ("não muda a leitura: sem alívio novo para a Selic "
-                "cair, o pós-fixado segue pagando o juro alto")
+                "cair, o pós-fixado segue rendendo perto da Selic")
     if "copom" in texto or ("selic" in texto and "focus" not in texto):
         return ("decisão já na mesa: o que precifica daqui é o tom "
                 "sobre os próximos passos, não a taxa de hoje")
@@ -764,8 +764,8 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
         return ""
     if nome == "IPCA 12 meses":
         return ("acima do teto (4,50%)" if valor > 4.5 else
-                "dentro da meta (teto 4,50%)" if valor >= 1.5
-                else "abaixo da meta (piso 1,50%)")
+                "dentro da faixa (1,50–4,50%)" if valor >= 1.5
+                else "abaixo do piso (1,50%)")
     if nome == "IPCA do mês":
         return ("acima do ritmo do teto" if valor > 0.37 else
                 "ritmo da meta" if valor <= 0.25 else "inflação do mês")
@@ -779,11 +779,15 @@ def _selo_tile(nome: str, valor, delta_num, barra, leitura: str) -> str:
     if nome == "CDI 12 meses":
         return "pós-fixado em 12 meses"
     if nome == "Breakeven 5a (Fisher)":
+        # Piso e teto: abaixo de 1,50% não é só "abaixo da meta",
+        # é fora da faixa pelo piso.
         if valor > 4.5:
             return "acima do teto (4,50%)"
         if valor >= 3:
-            return "acima da meta (3%)"
-        return "abaixo da meta (3%)"
+            return "acima da meta, dentro da faixa"
+        if valor >= 1.5:
+            return "abaixo da meta, dentro da faixa"
+        return "abaixo do piso (1,50%)"
     if nome == "PTAX venda":
         if delta_num is None or delta_num == 0:
             return "dólar oficial"
@@ -1012,7 +1016,7 @@ def _escada(frame, meses: int = 24):
 def _referencia_detalhe(nome, frame, valor, leitura=""):
     """Número de referência que dá sentido ao selo (meta, máxima, faixa)."""
     if nome == "IPCA 12 meses":
-        return "meta 3,00% · teto 4,50%"
+        return "meta 3,00% · faixa 1,50–4,50%"
     if nome == "Meta Selic":
         m = _re.search(r"sem mudança desde (\d{2}/\d{2}/\d{4})", leitura or "")
         return f"nesse nível desde {m.group(1)}" if m else ""
@@ -1048,15 +1052,29 @@ def _referencia_detalhe(nome, frame, valor, leitura=""):
 
 
 def expectativas_agenda(agenda) -> dict:
-    out = {}
+    """Marcadores de release p/ selos: futuro E divulgado.
+
+    Divulgado não some: é ele que aposenta a prévia vencida (selo vira
+    fato pela surpresa, ou nenhum). ``releases`` lista cada evento da
+    agenda com estado; sem marcador aqui, título de prévia não ganha
+    selo de projeção nem nota "quando sair".
+    """
+    out = {"releases": []}
     for a in agenda or []:
-        if a.get("divulgado"):
-            continue
+        out["releases"].append({
+            "evento": a.get("evento") or "",
+            "regiao": a.get("regiao") or "",
+            "data": a.get("data") or "",
+            "hora": a.get("hora") or "",
+            "divulgado": bool(a.get("divulgado")),
+            "resultado_curto": a.get("resultado_curto") or "",
+            "surpresa": a.get("surpresa") or "",
+            "expectativa_curta": a.get("expectativa_curta") or "",
+            "anterior_curto": a.get("anterior_curto") or "",
+        })
         if "ipca-15" in str(a.get("evento", "")).lower() and \
                 a.get("expectativa_curta") and a.get("anterior_curto"):
             def num(s):
-                # "0,70% · Focus IPCA cheio (...)" -> 0.70: o rótulo da
-                # fonte não pode apagar o número da expectativa.
                 import re as _re
                 m = _re.search(r"-?\d[\d.]*,\d+|-?\d+", str(s or ""))
                 if not m:
@@ -1065,14 +1083,21 @@ def expectativas_agenda(agenda) -> dict:
                     return float(m.group(0).replace(".", "").replace(",", "."))
                 except ValueError:
                     return None
-            out["ipca-15"] = {"valor": num(a["expectativa_curta"]),
-                              "anterior": num(a["anterior_curto"]),
-                              "rotulo": a.get("expectativa") or
-                              "Focus " + str(a["expectativa_curta"])}
+            out["ipca-15"] = {
+                "valor": num(a["expectativa_curta"]),
+                "anterior": num(a["anterior_curto"]),
+                "rotulo": a.get("expectativa") or
+                "Focus " + str(a["expectativa_curta"]),
+                "divulgado": bool(a.get("divulgado")),
+                "data": a.get("data") or "",
+                "resultado": num(a.get("resultado_curto")),
+                "resultado_curto": a.get("resultado_curto") or "",
+                "surpresa": a.get("surpresa") or "",
+            }
     return out
 
-
-def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
+def selos_noticia(categoria: str, titulo: str, expectativas=None,
+                  publicado_em=None) -> list:
     """Sistema do Wallace (21/12): FATO publicado = seta única verde/
     vermelha. PROJEÇÃO de fato futuro = as duas setas juntas ▲▼
     neutras (pode puxar pra qualquer lado quando virar fato); se há
@@ -1082,6 +1107,66 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
     Espelho de selosNoticia no front."""
     t = _sem_acento(titulo)
     selos: list = []
+    exp_pre = expectativas or {}
+    releases = exp_pre.get("releases") or []
+
+    def _release(termos, divulgado=None):
+        for r in releases:
+            if divulgado is not None and bool(r.get("divulgado")) != divulgado:
+                continue
+            if any(termo in _sem_acento(r.get("evento")) for termo in termos):
+                return r
+        return None
+
+    def _data_release(r):
+        import re as _re_d
+        m = _re_d.match(r"(\d{2})/(\d{2})/(\d{4})", str(r.get("data") or ""))
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else ""
+
+    _pub_dia = str(publicado_em or "")[:10]
+    # Prévia vencida: título de espera publicado depois da divulgação
+    # do release não projeta "quando sair" — vira fato pela surpresa
+    # conhecida, ou nenhum selo.
+    _previa = any(k in t for k in (
+        "o que esperar", "a espera", "aguarda", "aguardando", "no radar",
+        "quando sair", "antes da divulgacao", "sai hoje", "sai amanha",
+        "deve sair", "pode sair", "expectativa para", "previa do",
+        "previa da"))
+    _tema_release = None
+    for _termos in (("ipca-15", "ipca 15"), ("ipca",), ("focus",),
+                    ("copom",), ("pmi",), ("desemprego", "pnad"),
+                    ("renda e gastos", "pce")):
+        if any(k in t for k in _termos) or (
+                _termos == ("ipca-15", "ipca 15")
+                and "previa da inflacao" in t):
+            _tema_release = _termos
+            break
+    if _previa and _tema_release:
+        _rel = _release(_tema_release, divulgado=True)
+        if _rel is None and _tema_release[0].startswith("ipca-15"):
+            _e15 = exp_pre.get("ipca-15") or {}
+            if _e15.get("divulgado"):
+                _rel = {"data": _e15.get("data") or "",
+                        "surpresa": _e15.get("surpresa") or "",
+                        "resultado_curto": _e15.get("resultado_curto") or ""}
+        if _rel is not None and (not _pub_dia
+                                 or _pub_dia >= _data_release(_rel)):
+            _surp = _sem_acento(_rel.get("surpresa"))
+            if "acima do esperado" in _surp:
+                return [{"classe": "pré", "estado": "divulgado",
+                         "direcao": "pressiona", "espera": None,
+                         "porque": ("Fato: dado já divulgado acima do "
+                                    "esperado segura o corte da Selic; "
+                                    "a curva tende a abrir e quem tem "
+                                    "pré longo perde na marcação.")}]
+            if "abaixo do esperado" in _surp:
+                return [{"classe": "pré", "estado": "divulgado",
+                         "direcao": "favorece", "espera": None,
+                         "porque": ("Fato: dado já divulgado abaixo do "
+                                    "esperado abre espaço pra Selic "
+                                    "cair; o pré travado valoriza na "
+                                    "marcação.")}]
+            return []
 
     def selo(classe, direcao, porque):
         for x in selos:
@@ -1168,21 +1253,23 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 # diz isso sem contradizer o selo.
                 porque += (" Direção explícita publicada no título "
                            "(fonte: título da notícia); sem número "
-                           "projetado nesta edição.")
+                           "projetado coletado.")
         selos.append({"classe": classe, "estado": "projecao",
                       "direcao": None, "espera": espera, "porque": porque})
 
     def tem(*ks):
         return any(k in t for k in ks)
 
-    expectativa = tem("no radar", "a espera", "aguarda", "aguardando",
+    # "aguarda/desafios" genéricos não são projeção de release:
+    # sem marcador de dado/consenso/direção, dúvida fica sem selo.
+    expectativa = tem("no radar", "a espera",
                       "pode ", "podem ", "deve ", "devem ", "espera ",
                       "esperam ", "aposta", "antecipa", "amanha",
                       "semana que vem", "projeta", "projetam", "projecao",
                       "estima ", "estimam", "estimativa", "preve ",
                       "preveem", "tende a", "sinaliza", "deve fechar",
                       "fechar o ano", "ameaca", "risco de", "quer ",
-                      "pretende", "planeja", "promete", "desafios")
+                      "pretende", "planeja", "promete")
     def _dist_txt(a, verbos):
         # Ativo e verbo com distância ("dólar, com inflação no radar,
         # recua"; "Ibovespa engata 3ª alta seguida"): até 60 chars,
@@ -1263,6 +1350,53 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
              "Fato: regra que dá fôlego pros bancos emprestarem "
              "sustenta receita de crédito; quem está em ações de "
              "bancos ganha.")
+    # Revisão Focus publicada é fato (o boletim saiu), não projeção:
+    # economistas elevaram/reduziram a expectativa no papel.
+    if tem("focus") and not tem("deve", "pode") and (
+            tem("eleva", "elevou", "aumenta", "aumentou",
+                "revisa para cima", "revisou para cima")
+            or (tem("projecao", "expectativa")
+                and tem("sobe", "subiu"))) and tem(
+            "inflacao", "ipca", "selic", "juros"):
+        selo("pré", "pressiona",
+             "Fato: revisão do Focus publicada para cima segura a "
+             "Selic alta; a curva tende a abrir e quem tem pré longo "
+             "perde na marcação.")
+        return selos[:3]
+    if tem("focus") and not tem("deve", "pode") and (
+            tem("reduz", "reduziu", "corta", "cortou",
+                "revisa para baixo", "revisou para baixo")
+            or (tem("projecao", "expectativa")
+                and tem("cai", "caiu"))) and tem(
+            "inflacao", "ipca", "selic", "juros"):
+        selo("pré", "favorece",
+             "Fato: revisão do Focus publicada para baixo abre "
+             "espaço pra Selic cair; o pré travado valoriza na "
+             "marcação.")
+        return selos[:3]
+    # Fato acima/abaixo do esperado ganha seta (inflação/atividade
+    # forte pressiona o pré; desemprego acima é o sinal inverso).
+    _surp_acima = tem("acima do esperado", "veio acima",
+                      "surpreendeu para cima", "acima das expectativas",
+                      "acima do consenso")
+    _surp_abaixo = tem("abaixo do esperado", "veio abaixo",
+                       "surpreendeu para baixo",
+                       "abaixo das expectativas", "abaixo do consenso",
+                       "menos que o esperado")
+    if (_surp_acima or _surp_abaixo) and tem(
+            "ipca", "inflacao", "previa", "pmi", "pib", "industria",
+            "varejo", "servicos", "atividade", "desemprego", "pnad",
+            "emprego", "caged"):
+        _inverso = tem("desemprego", "pnad") and not tem(
+            "ipca", "inflacao")
+        _pressiona = _surp_acima != _inverso
+        selo("pré", "pressiona" if _pressiona else "favorece",
+             ("Fato: dado divulgado acima do esperado segura o corte "
+              "da Selic; a curva tende a abrir e quem tem pré longo "
+              "perde na marcação." if _pressiona else
+              "Fato: dado divulgado abaixo do esperado abre espaço "
+              "pra Selic cair; o pré travado valoriza na marcação."))
+        return selos[:3]
     if not expectativa:
         # Componente subindo pressionando a inflação é fato contra o
         # pré (23/12: "Alimentos sobem 1,34% no IPCA-15 e pressionam
@@ -1327,32 +1461,48 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                 "divida sobe", "divida subiu", "federal sobe", "federal subiu", "bruta sobe", "bruta subiu", "atinge recorde", "atingiu recorde", "divida aumenta",
                 "divida aumentou", "divida recorde", "divida atinge",
                 "divida atingiu"):
+            _selic_base = _agenda_num(
+                ((expectativas or {}).get("bases") or {}).get("selic"))
+            _taxa_alta = (_selic_base is not None and _selic_base >= 10)
             selo("pré", "pressiona",
                  "Fato: dívida maior faz o investidor exigir juro maior "
                  "pra emprestar ao governo por muitos anos. Juro longo "
                  "maior derruba o preço de quem já tem título prefixado "
-                 "longo na marcação. Quem entra agora pega a taxa que "
-                 "só existe porque o juro está alto e realiza quando "
-                 "o ciclo virar.")
+                 "longo na marcação. "
+                 + ("Quem entra agora pega a taxa que só existe porque "
+                    "o juro está alto e realiza quando o ciclo virar."
+                    if _taxa_alta else
+                    "Quem entra agora trava a taxa de hoje e realiza "
+                    "se o ciclo virar."))
             selo("IPCA+", "pressiona",
                  "Fato: dívida maior faz o investidor exigir juro real "
                  "maior no IPCA+ longo. Taxa real maior derruba o preço "
-                 "de quem já tem IPCA+ longo na marcação. Quem entra "
-                 "agora trava inflação mais a taxa que só existe "
-                 "porque o juro está alto e realiza quando o ciclo "
-                 "virar.")
+                 "de quem já tem IPCA+ longo na marcação. "
+                 + ("Quem entra agora trava inflação mais a taxa que "
+                    "só existe porque o juro está alto e realiza "
+                    "quando o ciclo virar."
+                    if _taxa_alta else
+                    "Quem entra agora trava inflação mais a taxa real "
+                    "de hoje e realiza se o ciclo virar."))
         return selos[:3]
     exp = expectativas or {}
     bases = exp.get("bases") or {}
     def com_base(nota, chave):
         base = bases.get(chave)
         return nota + (f" Cenário base: {base}." if base else
-                       " Sem cenário base nesta edição.")
+                       " Sem base comparável coletada.")
+    _rel_eua_futuro = _release(
+        ("renda e gastos", "pce", "fomc", "fed", "pmi"), divulgado=False)
     if tem("inflacao nos eua", "inflacao dos eua", "inflacao americana",
            "juros nos eua", "juros americanos", " fed ",
-           "fed eleva", "fed corta"):
-        espera, nota = None, ("ainda não saiu: quando sair, pode puxar "
-                              "a taxa longa pra qualquer lado.")
+           "fed eleva", "fed corta") and not (
+            tem("no radar", "a espera", "aguarda", "quando sair",
+                "o que esperar") and _rel_eua_futuro is None):
+        espera, nota = None, (
+            "ainda não saiu: quando sair, pode puxar a taxa longa "
+            "pra qualquer lado." if _rel_eua_futuro is not None else
+            "sem direção esperada coletada, pode puxar a taxa longa "
+            "pra qualquer lado.")
         if tem("acima do esperado", "antecipa altas", "alta de juros", "altas de juros",
                "deve subir", "pode subir", "elevar os juros",
                "subir os juros"):
@@ -1434,7 +1584,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             nota_base = (f" Cenário base: {base_div}"
                          "; azul é a direção explícita do título.")
         elif espera:
-            nota_base = " Sem cenário base nesta edição."
+            nota_base = " Sem base comparável coletada."
         elif base_div:
             nota_base = (f" Cenário base: {base_div} — conceito "
                          "diferente da Dívida Pública Federal nominal "
@@ -1442,7 +1592,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
                          "não dá pra dizer se o número projetado é "
                          "maior que o cenário base, por isso sem azul.")
         else:
-            nota_base = (" Sem cenário base nesta edição, por "
+            nota_base = (" Sem base comparável coletada, por "
                          "isso sem azul.")
         _mnum = _re2.search(r"R\$\s*[\d.,]+\s*(?:trilhões|trilhão|"
                             r"bilhões|bilhão)?", titulo or "", _re2.I)
@@ -1483,16 +1633,40 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None) -> list:
             proj("pós", "pressiona",
                  com_base("Projeção: Selic menor reduziria o carrego do pós; "
                  "azul é o lado projetado.", "selic"))
-    if tem("ipca-15", "ipca", "inflacao") and not tem("eua", "americana"):
+    _rel_infl_futuro = _release(("ipca-15", "ipca 15", "ipca"),
+                                divulgado=False)
+    # Gate é de prévia de release: inflação temática genérica (sem
+    # ipca/prévia/sai/espera no título) segue projeção normal.
+    _release_like = tem("ipca", "previa", "sai hoje", "sai amanha",
+                        "a espera", "aguarda", "no radar",
+                        "divulgacao", "quando sair")
+    import re as _re_marc
+    _marcador_infl = (_rel_infl_futuro is not None
+                      or bool(exp.get("ipca-15"))
+                      or bool(_re_marc.search(r"[\d.,]+\s*%", titulo or "")
+                              and tem("consenso", "mercado espera",
+                                      "economistas esperam", "focus"))
+                      or not _release_like)
+    if tem("ipca-15", "ipca", "inflacao") and not tem("eua", "americana") \
+            and _marcador_infl:
         espera = None
-        nota = ("quando sair, acima do esperado abre a curva e quem tem "
-                "pré longo perde na marcação; abaixo, o contrário.")
+        nota = (("quando sair, acima do esperado abre a curva e quem "
+                 "tem pré longo perde na marcação; abaixo, o "
+                 "contrário.") if _rel_infl_futuro is not None else
+                ("acima do esperado abre a curva e quem tem pré longo "
+                 "perde na marcação; abaixo, o contrário."))
+        import re as _re_infl
+        _azul_infl_ok = bool(
+            _re_infl.search(r"[\d.,]+\s*%", titulo or "")
+            and tem("focus", "consenso", "bloomberg", "mercado espera",
+                    "economistas esperam", "projeta", "projetam")
+            and (exp.get("ipca-15") or bases.get("ipca_mensal")))
         if tem("pode acelerar", "deve acelerar", "acelerar"):
-            espera = "pressiona"
+            espera = "pressiona" if _azul_infl_ok else None
             nota = ("a projeção publicada é de aceleração, que abriria a "
                     "curva e faria quem tem pré longo perder na marcação.")
         elif tem("pode desacelerar", "deve desacelerar", "desacelerar"):
-            espera = "favorece"
+            espera = "favorece" if _azul_infl_ok else None
             nota = ("a projeção publicada é de desaceleração, que fecharia "
                     "a curva e faria quem tem pré longo ganhar na marcação.")
         elif tem("ipca-15") and exp.get("ipca-15"):
@@ -2052,6 +2226,18 @@ class Exportador:
                 numero = f" {m.group(2) or ''}{m.group(3)}"
                 hoje_dir[rotulo] = direcao
                 hoje_mov.append(f"{rotulo} {verbo}{numero} hoje")
+        # Sem pregão no Brasil hoje, movimento "hoje" de bolsa/dólar
+        # não entra na manchete (feriado não tem pregão pra subir).
+        try:
+            import feriados_mercado as _fer
+            _br_hoje = _fer.eh_pregao(
+                agora.date(), "BR_B3",
+                path=self.raiz / "data/calendario/feriados_mercado.json") \
+                if agora is not None else None
+        except Exception:
+            _br_hoje = None
+        if _br_hoje is False:
+            hoje_mov, hoje_dir = [], {}
         # Bolsa primeiro (é o pregão), dólar depois.
         hoje_mov.sort(key=lambda t: 0 if t.startswith("bolsa") else 1)
         semana_contra = []
@@ -2164,25 +2350,12 @@ class Exportador:
             # com magnitude, semana não entra de carona.
             if hoje_mov:
                 manchete += "; " + " e ".join(hoje_mov[:2])
-            # Subtítulo só acrescenta: esperado/anterior (a
-            # manchete já deu resultado e surpresa) + consequência.
-            # Data/hora e resultado repetidos saem (23/12/2026).
-            bits = []
-            esp = str(e.get("expectativa_curta") or "")
-            if esp and not esp.startswith("referência"):
-                bits.append(f"esperado {esp}")
-            ant = str(e.get("anterior_curto") or "")
-            if ant:
-                bits.append(f"anterior {ant}")
+            # Subtítulo pós é só consequência: esperado/anterior
+            # ficam na linha da agenda, manchete já deu resultado e
+            # surpresa — repetir aqui é redundância (23/12).
             leitura = str(e.get("leitura_pos") or "")
-            subtitulo = " · ".join(bits)
-            if leitura:
-                leitura = leitura[:1].upper() + leitura[1:] \
-                    if not bits else leitura
-                subtitulo += (f" — {leitura}." if bits
-                              else f"{leitura}.")
-            elif subtitulo:
-                subtitulo += "."
+            subtitulo = (f"{leitura[:1].upper() + leitura[1:]}."
+                         if leitura else "")
             # Próximo gatilho só se estiver perto; daqui a 5 dias
             # é agenda, não manchete.
             if proximo and _dias(proximo) <= 2:
@@ -2331,15 +2504,26 @@ class Exportador:
             frases = []
             if selic is not None and ipca12 is not None:
                 relacao = ("acima do teto da meta (4,50%)" if ipca12 > 4.5
-                           else "dentro da faixa da meta (teto de 4,50%)")
+                           else "abaixo do piso da meta (1,50%)"
+                           if ipca12 < 1.5
+                           else "dentro da faixa da meta (1,50–4,50%)")
                 frases.append(
                     f"A Selic está em {term.fmt_br(selic, 2, '%')} ao ano e a "
                     f"inflação de 12 meses, em {term.fmt_br(ipca12, 2, '%')}, "
                     f"{relacao}.")
+                # "Bem acima da inflação" só comparando Selic x IPCA:
+                # juro real (Fisher) >= 3% é bem acima; entre 0 e 3 é
+                # acima; <= 0 não é acima coisa nenhuma.
+                _real = ((1 + selic / 100) / (1 + ipca12 / 100) - 1) * 100
+                _pos = ("segue pagando um juro bem acima da inflação"
+                        if _real >= 3 else
+                        "segue pagando acima da inflação, sem folga"
+                        if _real > 0 else
+                        "não está pagando acima da inflação")
                 frases.append(
-                    "Na prática, a renda fixa pós-fixada segue pagando um "
-                    "juro bem acima da inflação, enquanto título longo "
-                    "continua sensível a qualquer piora fiscal ou de inflação.")
+                    f"Na prática, a renda fixa pós-fixada {_pos}, "
+                    "enquanto título longo continua sensível a qualquer "
+                    "piora fiscal ou de inflação.")
             elif selic is not None:
                 frases.append(
                     f"A Selic está em {term.fmt_br(selic, 2, '%')} ao ano; "
@@ -2371,26 +2555,50 @@ class Exportador:
             leitura = " · ".join(partes) + "."
 
         # O que o cenário significa por classe (sem recomendar ativo).
+        # Limiar documentado: "taxa que só existe porque o juro está
+        # alto" e "juro em dois dígitos" só com Selic >= 10% (mesmo
+        # limiar do carrego forte em investment_lens). Abaixo disso,
+        # frase condicional/neutra — a taxa travada continua valendo
+        # se o ciclo virar, sem afirmar juro alto que não há.
+        _juro_alto = selic is not None and selic >= 10
         textos_classe = {
-            "Pós-fixados":
+            "Pós-fixados": (
                 "Rende perto da Selic/CDI: com juro em dois dígitos, é onde "
-                "o retorno aparece sem depender de queda de taxa.",
-            "Prefixados":
+                "o retorno aparece sem depender de queda de taxa."
+                if _juro_alto else
+                "Rende perto da Selic/CDI: o retorno acompanha a taxa "
+                "básica, sem depender de queda de taxa."),
+            "Prefixados": (
                 "Taxa que só existe porque o juro está alto; se o "
-                "ciclo virar, quem travou ganha na marcação.",
-            "Tesouro IPCA+":
+                "ciclo virar, quem travou ganha na marcação."
+                if _juro_alto else
+                "Taxa travada na compra; se o ciclo virar e a curva "
+                "fechar, quem travou ganha na marcação."),
+            "Tesouro IPCA+": (
                 "Protege da inflação, com taxa que só existe porque "
                 "o juro está alto; se o ciclo virar, quem travou "
-                "ganha na marcação.",
-            "Crédito privado":
+                "ganha na marcação."
+                if _juro_alto else
+                "Protege da inflação com taxa real travada na compra; "
+                "se o ciclo virar, quem travou ganha na marcação."),
+            "Crédito privado": (
                 "O prêmio pago precisa compensar o risco do emissor; com "
-                "inadimplência alta, seleção importa mais que taxa.",
-            "Bolsa brasileira":
+                "inadimplência alta, seleção importa mais que taxa."
+                if inad is not None and inad >= 4 else
+                "O prêmio pago precisa compensar o risco do emissor; "
+                "seleção importa mais que taxa."),
+            "Bolsa brasileira": (
                 "Depende de lucro das empresas e do juro: juro alto por "
-                "mais tempo pesa no valor das ações.",
-            "Fundos imobiliários":
+                "mais tempo pesa no valor das ações."
+                if _juro_alto else
+                "Depende de lucro das empresas e do juro: taxa menor "
+                "alivia o desconto sobre lucros futuros."),
+            "Fundos imobiliários": (
                 "Renda de aluguel compete com a renda fixa: juro alto "
-                "pressiona a cota, renda e contratos sustentam.",
+                "pressiona a cota, renda e contratos sustentam."
+                if _juro_alto else
+                "Renda de aluguel compete com a renda fixa: renda, "
+                "contratos e vacância sustentam a cota."),
             "Dólar e exterior":
                 "Diversifica o risco Brasil; o retorno em reais depende do "
                 "ativo lá fora e do câmbio ao mesmo tempo.",
@@ -2410,9 +2618,10 @@ class Exportador:
             })
 
         return {
-            "regime": titulo_simples,
-            "titulo_simples": titulo_simples,
-            "manchete": manchete,
+            # Manchete uma vez: regime/titulo_simples/titulo eram a
+            # mesma frase em quatro campos. Sem insumo, a manchete é
+            # a ausência declarada.
+            "manchete": titulo_simples,
             "subtitulo": subtitulo,
             "resumo": resumo,
             "significado_classes": significado_classes,
@@ -2420,7 +2629,6 @@ class Exportador:
             "juro_real_ex_ante": (term.fmt_br(ex_ante, 2, "% a.a.")
                                   if ex_ante is not None else AUSENTE),
             "leitura": leitura,
-            "titulo": titulo_simples,
             "risco_elevados": risks["elevated_count"],
             "juro_real_detalhe": detalhe,
             "regua_juro_real": [
@@ -2714,9 +2922,9 @@ class Exportador:
             item["surpresa"] = surpresa
             leitura = _agenda_leitura_pos(
                 item["evento"], item.get("regiao", ""), surpresa)
-            item["leitura_pos"] = (
-                f"{surpresa}: {leitura}" if surpresa and leitura
-                and not leitura.startswith(surpresa) else leitura)
+            # leitura_pos é só consequência: surpresa já vai no
+            # campo próprio, prefixo repetia o fato (23/12).
+            item["leitura_pos"] = leitura
         else:
             item.pop("_esperado_num", None)
             item["resultado"] = "divulgado; resultado na próxima edição"
@@ -3323,8 +3531,11 @@ class Exportador:
                 f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, acima do "
                 "teto da meta (4,50%): mantém pressão para juro alto por "
                 "mais tempo." if v > 4.5 else
+                f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, abaixo do "
+                "piso da meta (1,50%): inflação fraca demais também é "
+                "fora da faixa." if v < 1.5 else
                 f"Inflação de 12 meses em {term.fmt_br(v, 2, '%')}, dentro da "
-                "faixa da meta (teto de 4,50%): alivia a pressão sobre os juros."),
+                "faixa da meta (1,50–4,50%): alivia a pressão sobre os juros."),
             proxima=proxima(("ipca",), excluir=("ipca-15", "ipca 15", "ipca-e", "especial",
                          "regional"))))
         tiles.append(self._tile(
@@ -4005,10 +4216,19 @@ class Exportador:
             "que o mercado espera é a inflação média que empata pré e IPCA+ — "
             "acima dela o IPCA+ tende a ganhar, abaixo o prefixado. Quando "
             "a curva 'fecha' (taxas caem), o preço de quem já tem o título "
-            "sobe na marcação; quando 'abre' (taxas sobem), o preço cai. "
+            "sobe na marcação; quando 'abre' (taxas sobem), o preço cai. ")
+        # "Taxa que só existe porque o juro está alto" só com Selic
+        # >= 10% (limiar documentado); abaixo, frase condicional.
+        _selic_curva, _, _ = (self._ultimo(
+            self._serie("data/curto_prazo/selic_meta_aa.csv"))
+            if self.ok(term.SRC_SELIC) else (None, None, None))
+        explicacao_base += (
             "A taxa de entrada é a que só existe porque o juro está "
             "alto: se o ciclo virar e a curva fechar, quem travou "
-            "ganha na marcação e realiza.")
+            "ganha na marcação e realiza."
+            if _selic_curva is not None and _selic_curva >= 10 else
+            "Se o ciclo virar e a curva fechar, quem travou a taxa "
+            "de entrada ganha na marcação e realiza.")
         if not self.ok(term.SRC_CURVAS):
             self.ausente("curva", FORA)
             return {"data": None, "vertices": [], "comparacao": {},
@@ -4929,17 +5149,19 @@ class Exportador:
             out.append({
                 "titulo_curto": abertura.glossar_texto(str(item["title"])),
                 "resumo_curto": abertura.resumo_curto(resumo),
-                "impacto_curto": "",
-                "impacto_selos": selos_noticia(
+                # selos é o campo vivo (impacto_selos/impacto_curto
+                # mortos saíram); publicado_em aposenta prévia vencida.
+                "selos": selos_noticia(
                     impacto["categoria"], str(item["title"]),
                     {**expectativas_agenda(agenda),
-                     "bases": self._bases_selos(data or {})}),
+                     "bases": self._bases_selos(data or {})},
+                    publicado_em=publicado),
                 "titulo": str(item["title"]), "fonte": str(item["source"]),
                 "data": str(item["date"]), "publicado_em": publicado,
                 "tema": str(item["theme"]),
                 "resumo": resumo, "url": str(item["link"] or ""),
                 "escopo": str(item["scope"]),
-                "por_que_importa": impacto["relevancia"],
+                # relevancia é o texto; por_que_importa duplicado saiu.
                 "relevancia": impacto["relevancia"],
                 # Relevância numérica da curadoria p/ o front ordenar
                 # (texto de impacto não é número).
@@ -4961,9 +5183,15 @@ class Exportador:
         genérico do objetivo ou o específico digitado, e
         {argumento_tipo} é o argumento do chip pré/pós/IPCA+ que o
         front insere — sem ele, o chip não mudaria o texto). Arquivo
-        ausente ou inválido = None e o front usa o texto embutido;
+        ausente ou inválido = estado indisponível declarado com
+        motivo (front usa o texto embutido);
         frase velha nunca finge ser de hoje: a data vai junto."""
         caminho = self.raiz / "data/montador/frases_dia.json"
+
+        def _declarado(motivo, data=None):
+            return {"data": data, "frases": None,
+                    "estado": "indisponivel", "motivo": motivo}
+
         try:
             bruto = json.loads(caminho.read_text(encoding="utf-8"))
             frases = bruto["frases"]
@@ -4971,19 +5199,19 @@ class Exportador:
                          "dinheiro_novo", "liquidez_vencendo", "retencao",
                          "previdencia"}
             if set(frases) != objetivos:
-                return None
+                return _declarado("objetivos do montador incompletos no arquivo de frases do dia")
             for tons in frases.values():
                 if set(tons) != {"direto", "consultivo"}:
-                    return None
+                    return _declarado("tons do montador incompletos no arquivo de frases do dia")
                 for paragrafos in tons.values():
                     if not (isinstance(paragrafos, list) and paragrafos
                             and all(isinstance(t, str) and t.strip()
                                     for t in paragrafos)):
-                        return None
+                        return _declarado("frase do dia vazia ou inválida no arquivo do montador")
                     junto = " ".join(paragrafos).lower()
                     if "{produto}" not in junto or \
                             "{argumento_tipo}" not in junto:
-                        return None
+                        return _declarado("frase do dia sem {produto}/{argumento_tipo}")
                     # "Levar até o vencimento" é furada como argumento
                     # de venda (Wallace 21/12 23:35) e "extrato oscila"
                     # é frase de compliance, não comercial (23:40):
@@ -4992,12 +5220,12 @@ class Exportador:
                     # porque o juro está alto, realiza quando o ciclo
                     # virar — sem promessa de prazo nem de ganho.
                     if _frase_reprovada(junto) or "breakeven" in junto:
-                        return None
+                        return _declarado("frase do dia com enquadramento reprovado")
                     # Focus do IPCA cheio não é esperado da prévia:
                     # frase que atribui o número à prévia sem a
                     # ressalva explícita não entra (10/14 em 22/12).
                     if "focus tem o focus" in junto:
-                        return None
+                        return _declarado("frase do dia com Focus mal atribuído à prévia")
                     for paragrafo in paragrafos:
                         baixo = paragrafo.lower()
                         if ("prévia" in baixo or "ipca-15" in baixo) and \
@@ -5024,10 +5252,10 @@ class Exportador:
                                     and any(abs(n - float(c["esperado"])) < 0.005 for n in nums)
                                     for c in curados)
                                 if not ok_curado:
-                                    return None
+                                    return _declarado("frase do dia atribui número à prévia sem consenso curado")
                             if "focus" in baixo and not ressalva and \
                                     "ipca cheio" not in baixo:
-                                return None
+                                return _declarado("frase do dia atribui Focus à prévia sem ressalva")
             # Frase escrita antes da divulgação não segue no ar
             # depois do dado: "hoje sai"/"antes do dado" citando
             # evento já divulgado hoje reprova o montador do dia
@@ -5054,15 +5282,35 @@ class Exportador:
                             if any(t in junto for t in tokens) or \
                                     ("ipca-15" in nome
                                      and "prévia" in junto):
-                                return None
+                                return _declarado("frase do dia em enquadramento pré de dado já divulgado")
             from datetime import timedelta
             validas = {self.agora.date().isoformat(),
                        (self.agora.date() + timedelta(days=1)).isoformat()}
             if bruto.get("data") not in validas:
-                return None  # frase vencida não finge ser de hoje
-            return {"data": bruto.get("data"), "frases": frases}
+                return _declarado("frase do dia vencida: data fora de hoje/amanhã", bruto.get("data"))  # frase vencida não finge ser de hoje
+            return {"data": bruto.get("data"), "frases": frases,
+                    "estado": "ok", "motivo": ""}
         except Exception:
-            return None
+            return _declarado("arquivo de frases do dia ausente ou inválido")
+
+    def _calendario(self) -> dict:
+        """Hoje + próximos 14 dias de pregão BR/EUA (feriados_mercado).
+
+        Arquivo ausente/inválido ou data sem cobertura vai declarado
+        no próprio bloco (br/eua None + atenção), nunca presumido.
+        """
+        try:
+            import feriados_mercado
+            return feriados_mercado.resumo_hoje(
+                self.agora.date(),
+                path=self.raiz / "data/calendario/feriados_mercado.json")
+        except Exception as exc:
+            return {"hoje": {"data": self.agora.date().isoformat(),
+                             "br": None, "br_nome": "", "eua": None,
+                             "eua_nome": "", "proximo_pregao_br": None,
+                             "proximo_pregao_eua": None,
+                             "atencao": f"calendário indisponível: {exc}"},
+                    "proximos": []}
 
     def exportar(self) -> dict:
         auditoria = self.auditoria()
@@ -5085,7 +5333,6 @@ class Exportador:
             if datas_noticias else ""
         return {
             "gerado_em": self.agora.isoformat(timespec="seconds"),
-            "exportado_em": self.agora.isoformat(timespec="seconds"),
             "frescor": {
                 "auditoria_em": auditoria.get("gerada_em", ""),
                 "leitura_hora": self.agora.strftime("%H:%M"),
@@ -5110,6 +5357,7 @@ class Exportador:
             "noticias": noticias,
             "divida_dpf": self._divida_dpf(),
             "montador_dia": self.montador_dia(agenda),
+            "calendario": self._calendario(),
             "ticker": [{
                 "rotulo": i["label"], "valor": i["value"], "delta": i["delta"],
                 "referencia": i.get("referencia", ""),

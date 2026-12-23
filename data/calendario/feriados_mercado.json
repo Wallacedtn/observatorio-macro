@@ -1,0 +1,473 @@
+{
+ "descricao": "Feriados de mercado curados de fontes oficiais; data fora da cobertura de um mercado é declarada sem cobertura, nunca presumida pregão.",
+ "coletado_em": "2026-12-23",
+ "mercados": {
+  "BR_B3": {
+   "nome": "B3 (bolsa brasileira)",
+   "fonte": "B3",
+   "url": "https://www.b3.com.br/pt_br/noticias/calendario-de-negociacao-da-b3-confira-o-funcionamento-da-bolsa-em-2026.htm",
+   "coletado_em": "2026-12-23",
+   "cobertura_ate": "2026-12-31",
+   "atencao": "Calendário B3 de 2027 não confirmado em fonte oficial nesta coleta; cobertura declarada só até 2026-12-31.",
+   "feriados": [
+    {
+     "data": "2026-01-01",
+     "nome": "Confraternização Universal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-16",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-17",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-18",
+     "nome": "Quarta-feira de Cinzas",
+     "tipo": "abertura_tardia",
+     "detalhe": "sessão abre às 13h"
+    },
+    {
+     "data": "2026-04-03",
+     "nome": "Sexta-feira Santa",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-04-21",
+     "nome": "Tiradentes",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-05-01",
+     "nome": "Dia do Trabalho",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-06-04",
+     "nome": "Corpus Christi",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-09-07",
+     "nome": "Independência",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-10-12",
+     "nome": "Nossa Senhora Aparecida",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-02",
+     "nome": "Finados",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-20",
+     "nome": "Consciência Negra",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-12-24",
+     "nome": "Véspera de Natal (sem sessão)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-12-25",
+     "nome": "Natal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-12-31",
+     "nome": "Véspera de Ano Novo (sem sessão)",
+     "tipo": "sem_pregao"
+    }
+   ]
+  },
+  "BR_ANBIMA": {
+   "nome": "ANBIMA (renda fixa)",
+   "fonte": "ANBIMA",
+   "url": "https://www.anbima.com.br/feriados/fer_nacionais/2026.asp",
+   "url_2027": "https://www.anbima.com.br/feriados/fer_nacionais/2027.asp",
+   "coletado_em": "2026-12-23",
+   "cobertura_ate": "2027-12-31",
+   "atencao": null,
+   "feriados": [
+    {
+     "data": "2026-01-01",
+     "nome": "Confraternização Universal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-16",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-17",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-04-03",
+     "nome": "Sexta-feira Santa",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-04-21",
+     "nome": "Tiradentes",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-05-01",
+     "nome": "Dia do Trabalho",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-06-04",
+     "nome": "Corpus Christi",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-09-07",
+     "nome": "Independência",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-10-12",
+     "nome": "Nossa Senhora Aparecida",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-02",
+     "nome": "Finados",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-20",
+     "nome": "Consciência Negra",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-12-25",
+     "nome": "Natal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-01",
+     "nome": "Confraternização Universal",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-08",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-09",
+     "nome": "Carnaval",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-03-26",
+     "nome": "Sexta-feira Santa",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-04-21",
+     "nome": "Tiradentes",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-05-27",
+     "nome": "Corpus Christi",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-09-07",
+     "nome": "Independência",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-10-12",
+     "nome": "Nossa Senhora Aparecida",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-02",
+     "nome": "Finados",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-15",
+     "nome": "Proclamação da República",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-12-25",
+     "nome": "Natal",
+     "tipo": "sem_pregao"
+    }
+   ]
+  },
+  "US_NYSE": {
+   "nome": "NYSE (bolsa americana)",
+   "fonte": "NYSE/ICE",
+   "url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx",
+   "coletado_em": "2026-12-23",
+   "cobertura_ate": "2027-12-31",
+   "atencao": null,
+   "feriados": [
+    {
+     "data": "2026-01-01",
+     "nome": "New Year's Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-01-19",
+     "nome": "Martin Luther King Jr. Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-16",
+     "nome": "Washington's Birthday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-04-03",
+     "nome": "Good Friday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-05-25",
+     "nome": "Memorial Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-06-19",
+     "nome": "Juneteenth",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-07-03",
+     "nome": "Independence Day (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-09-07",
+     "nome": "Labor Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-26",
+     "nome": "Thanksgiving",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-27",
+     "nome": "Day after Thanksgiving",
+     "tipo": "fechamento_cedo",
+     "detalhe": "fecha às 13h ET"
+    },
+    {
+     "data": "2026-12-24",
+     "nome": "Christmas Eve",
+     "tipo": "fechamento_cedo",
+     "detalhe": "fecha às 13h ET"
+    },
+    {
+     "data": "2026-12-25",
+     "nome": "Christmas Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-01",
+     "nome": "New Year's Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-18",
+     "nome": "Martin Luther King Jr. Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-15",
+     "nome": "Washington's Birthday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-03-26",
+     "nome": "Good Friday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-05-31",
+     "nome": "Memorial Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-06-18",
+     "nome": "Juneteenth (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-07-05",
+     "nome": "Independence Day (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-09-06",
+     "nome": "Labor Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-25",
+     "nome": "Thanksgiving",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-26",
+     "nome": "Day after Thanksgiving",
+     "tipo": "fechamento_cedo",
+     "detalhe": "fecha às 13h ET"
+    },
+    {
+     "data": "2027-12-24",
+     "nome": "Christmas Day (observado)",
+     "tipo": "sem_pregao"
+    }
+   ]
+  },
+  "US_FED": {
+   "nome": "Federal Reserve (K.8)",
+   "fonte": "Federal Reserve",
+   "url": "https://www.federalreserve.gov/aboutthefed/k8.htm",
+   "coletado_em": "2026-12-23",
+   "cobertura_ate": "2027-12-31",
+   "atencao": null,
+   "feriados": [
+    {
+     "data": "2026-01-01",
+     "nome": "New Year's Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-01-19",
+     "nome": "Martin Luther King Jr. Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-02-16",
+     "nome": "Washington's Birthday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-05-25",
+     "nome": "Memorial Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-06-19",
+     "nome": "Juneteenth",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-07-03",
+     "nome": "Independence Day (observado)",
+     "tipo": "board_fechado",
+     "detalhe": "Board fechado (K.8)"
+    },
+    {
+     "data": "2026-09-07",
+     "nome": "Labor Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-10-12",
+     "nome": "Columbus Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-11",
+     "nome": "Veterans Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-11-26",
+     "nome": "Thanksgiving",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2026-12-25",
+     "nome": "Christmas Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-01",
+     "nome": "New Year's Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-01-18",
+     "nome": "Martin Luther King Jr. Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-02-15",
+     "nome": "Washington's Birthday",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-05-31",
+     "nome": "Memorial Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-06-18",
+     "nome": "Juneteenth (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-07-05",
+     "nome": "Independence Day (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-09-06",
+     "nome": "Labor Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-10-11",
+     "nome": "Columbus Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-11",
+     "nome": "Veterans Day",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-11-25",
+     "nome": "Thanksgiving",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-12-24",
+     "nome": "Christmas Day (observado)",
+     "tipo": "sem_pregao"
+    },
+    {
+     "data": "2027-12-31",
+     "nome": "New Year's Day (observado)",
+     "tipo": "board_fechado",
+     "detalhe": "Board fechado (K.8)"
+    }
+   ]
+  }
+ }
+}

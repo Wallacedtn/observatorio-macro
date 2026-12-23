@@ -241,7 +241,7 @@ def check_http_endpoint(
                 },
             )
             with open_url(request, timeout=timeout_seconds) as response:
-                status = int(getattr(response, "status", response.getcode()))
+                status = int(getattr(response, "status", None) or response.getcode())
                 body = response.read(64_000).decode("utf-8", errors="replace")
             if status != 200:
                 raise RuntimeError(f"HTTP {status}")
@@ -290,7 +290,7 @@ def check_front_publicado(
                                         "Accept": "application/json",
                                         "Cache-Control": "no-cache"})
         with open_url(request, timeout=20) as response:
-            status = int(getattr(response, "status", response.getcode()))
+            status = int(getattr(response, "status", None) or response.getcode())
             body = response.read(2_000_000).decode("utf-8", errors="replace")
         if status != 200:
             raise RuntimeError(f"HTTP {status}")
@@ -300,24 +300,39 @@ def check_front_publicado(
         return _result("Front público (dados.json)", "erro",
                        f"dados.json público indisponível ou inválido: {exc}", url=url)
     age_hours = (reference - generated).total_seconds() / 3600.0
+    # Feriado/fim de semana no Brasil: sem pregão, sem cobrança de
+    # front/notícia de hoje — ok declarado, não erro de automação.
+    # Calendário indisponível/sem cobertura volta à regra seg–sex.
+    try:
+        import feriados_mercado
+        _status_br = feriados_mercado.status_dia(
+            reference.date(), "BR_B3",
+            path=BASE_DIR / "data/calendario/feriados_mercado.json")
+    except Exception:
+        _status_br = {"pregao": None, "nome": ""}
+    sem_pregao_br = _status_br.get("pregao") is False
     if age_hours < -0.25:
         return _result("Front público (dados.json)", "erro",
                        "leitura pública com hora no futuro",
                        gerado_em=generated.isoformat(timespec="seconds"))
-    if reference.weekday() < 5 and 8 <= reference.hour < 19 and age_hours > 5.0:
+    if not sem_pregao_br and reference.weekday() < 5 and 8 <= reference.hour < 19 and age_hours > 5.0:
         return _result("Front público (dados.json)", "erro",
                        f"front público atrasado: leitura das {generated:%H:%M} "
                        f"de {generated:%d/%m}, há {age_hours:.1f}h",
                        gerado_em=generated.isoformat(timespec="seconds"),
                        idade_horas=round(age_hours, 1))
-    if reference.weekday() < 5 and reference.hour >= 9:
+    if not sem_pregao_br and reference.weekday() < 5 and reference.hour >= 9:
         datas = [str(n.get("data") or "") for n in payload.get("noticias") or []]
         if reference.strftime("%d/%m/%Y") not in datas:
             return _result("Front público (dados.json)", "erro",
                            "front público sem notícia de hoje em manhã de dia útil",
                            gerado_em=generated.isoformat(timespec="seconds"))
     return _result("Front público (dados.json)", "ok",
-                   "leitura pública dentro da janela",
+                   (f"sem pregão no Brasil hoje"
+                    f"{' (' + _status_br['nome'] + ')' if _status_br.get('nome') else ''}: "
+                    "sem cobrança de front/notícia de hoje"
+                    if sem_pregao_br else
+                    "leitura pública dentro da janela"),
                    gerado_em=generated.isoformat(timespec="seconds"),
                    idade_horas=round(max(age_hours, 0.0), 1))
 

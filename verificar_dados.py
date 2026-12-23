@@ -30,6 +30,7 @@ class DatasetSpec:
     formato_data: str | None = None
     bloqueante: bool = True
     dias_uteis: bool = False
+    mercado: str | None = None
 
 
 DATASETS: tuple[DatasetSpec, ...] = (
@@ -216,6 +217,23 @@ DATASETS: tuple[DatasetSpec, ...] = (
     ),
 )
 
+# Mercado de pregão por base diária (feriados_mercado): idade conta
+# pregão confirmado, não dia útil genérico — 23/12 lido em 28/12 é
+# 1 pregão na B3, não atraso de 3 dias úteis.
+_MERCADO_POR_NOME = {
+    "CDI": "BR_B3", "PTAX": "BR_B3", "Ibovespa": "BR_B3",
+    "Curvas ANBIMA": "BR_ANBIMA", "Tesouro Direto": "BR_B3",
+    "Diferencial de juros BR–EUA": "US_NYSE",
+    "Mercados globais": "US_NYSE",
+    "Minério de ferro (futuro CME)": "US_NYSE",
+    "DXY (dólar global)": "US_NYSE",
+    "DI futuro janeiro (B3)": "BR_B3", "IFIX": "BR_B3",
+}
+DATASETS = tuple(
+    DatasetSpec(**{**spec.__dict__,
+                   "mercado": spec.mercado or _MERCADO_POR_NOME.get(spec.nome)})
+    for spec in DATASETS)
+
 
 def _read_csv(path: Path) -> pd.DataFrame:
     last_error: Exception | None = None
@@ -284,11 +302,21 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
 
     latest = pd.Timestamp(dates.max()).normalize()
     if spec.dias_uteis and latest <= today:
-        # Base diária: sexta lida na segunda é ontem (1 dia útil, ok);
-        # sexta lida na terça já é atraso (2) e vira atenção, não "ok".
-        import numpy as _np
-
-        age_days = int(_np.busday_count(latest.date(), today.date()))
+        # Base diária: idade em pregões do mercado da base (feriado
+        # confirmado não é atraso). Sem cobertura do calendário,
+        # busday seg–sex como reserva declarada no resultado.
+        age_days = None
+        if spec.mercado:
+            try:
+                import feriados_mercado
+                age_days = feriados_mercado.dias_pregao_entre(
+                    latest.date(), today.date(), spec.mercado,
+                    path=base_dir / "data/calendario/feriados_mercado.json")
+            except Exception:
+                age_days = None
+        if age_days is None:
+            import numpy as _np
+            age_days = int(_np.busday_count(latest.date(), today.date()))
     else:
         age_days = int((today - latest).days)
     if age_days < -2:
@@ -322,6 +350,7 @@ def check_dataset(spec: DatasetSpec, base_dir: Path, today: pd.Timestamp) -> dic
         referencia=latest.date().isoformat(),
         idade_dias=age_days,
         linhas=len(frame),
+        mercado=spec.mercado,
     )
 
 
@@ -395,7 +424,18 @@ def check_agenda(base_dir: Path, today: pd.Timestamp) -> dict:
     try:
         payload = json.loads(status_path.read_text(encoding="utf-8"))
         generated = pd.Timestamp(payload["gerado_em"]).normalize()
-        status_age = int((today - generated).days)
+        # Idade do status em pregões B3: agenda auditada em 23/12 e
+        # lida em 28/12 não envelheceu 5 dias de mercado (24/25 sem
+        # sessão). Sem cobertura, dias corridos como reserva.
+        try:
+            import feriados_mercado
+            status_age = feriados_mercado.dias_pregao_entre(
+                generated.date(), today.date(), "BR_B3",
+                path=base_dir / "data/calendario/feriados_mercado.json")
+        except Exception:
+            status_age = None
+        if status_age is None:
+            status_age = int((today - generated).days)
     except Exception as exc:
         return _result("Agenda macro", relative, "erro", f"status da agenda inválido: {exc}")
 
@@ -415,12 +455,12 @@ def check_agenda(base_dir: Path, today: pd.Timestamp) -> dict:
             auditada_em=generated.date().isoformat(),
         )
 
-    if status_age > 10:
+    if status_age > 7:
         state = "erro"
-        message = f"agenda não auditada há {status_age} dias"
-    elif status_age > 4:
+        message = f"agenda não auditada há {status_age} pregões"
+    elif status_age > 3:
         state = "atencao"
-        message = f"agenda não auditada há {status_age} dias"
+        message = f"agenda não auditada há {status_age} pregões"
     else:
         state = "ok"
         message = "cobertura futura confirmada"

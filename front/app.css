@@ -679,3 +679,15 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
   .seg-tab td,.seg-tab th{white-space:normal;overflow-wrap:break-word}
   .seg-tab th{font-size:10px}
 }
+
+/* ajustes 23/12: feriado, biblioteca, consolidado sem valores */
+.ticker[hidden]{display:none}
+.banner-feriado{margin-top:16px;background:#0d1b2e;border:1px solid #2a4a73;color:#bcd6f5;border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.45}
+.banner-feriado b{color:#7db3f0}
+.ag-feriado{padding:9px 14px;border-bottom:1px solid #1b2942;background:#0d1b2e;color:#bcd6f5;font-size:12.5px;line-height:1.45}
+.biblioteca{margin-top:18px;border:1px solid #24344f;border-radius:14px;padding:14px 16px;background:#0c1524}
+.biblioteca>summary{cursor:pointer;color:#a7b4c8;font-size:14px;font-weight:650}
+.biblioteca .secao{margin-top:16px}
+.cons-frente{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;align-items:center}
+.cb-card .cb-chips:empty{display:none}
+@media(max-width:760px){.ag-feriado{padding:9px 16px}.biblioteca{padding:12px}}

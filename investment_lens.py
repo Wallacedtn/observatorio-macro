@@ -311,7 +311,11 @@ def build_allocation_view(data: dict) -> list[dict]:
         {
             "asset_class": "Tesouro IPCA+",
             "stance": "neutro",
-            "rationale": "Protege da inflação, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação.",
+            # "Taxa que só existe porque o juro está alto" só com
+            # Selic >= 10% (limiar do carrego forte); abaixo, neutro.
+            "rationale": ("Protege da inflação, com taxa que só existe porque o juro está alto; se o ciclo virar, quem travou ganha na marcação."
+                          if rates_restrictive else
+                          "Protege da inflação com taxa real travada na compra; se o ciclo virar, quem travou ganha na marcação."),
             "evidence": f"IPCA 12m {ipca_text} · dívida {debt_text} em 12m",
             f"watch": f"Comparar a taxa real do título com a inflação que o mercado espera embutida nos preços; pressão fiscal cai se a dívida 12m ({debt_text}) inverter de sinal.",
         },

@@ -53,10 +53,19 @@ def test_schema_obrigatorio(dados):
     for base in aud["bases"]:
         assert {"nome", "estado", "referencia", "fonte", "usada_em"} <= set(base)
         assert base["estado"] in {"ok", "atencao", "erro"}
-    assert {"regime", "risco_prioritario", "juro_real_ex_ante",
-            "leitura", "titulo_simples", "resumo",
+    # Manchete uma vez: regime/titulo_simples/titulo duplicados
+    # saíram (23/12); manchete é o campo vivo.
+    assert {"manchete", "risco_prioritario", "juro_real_ex_ante",
+            "leitura", "resumo",
             "significado_classes"} <= set(dados["veredito"])
-    assert dados["veredito"]["titulo_simples"]
+    assert dados["veredito"]["manchete"]
+    assert "regime" not in dados["veredito"]
+    assert "titulo_simples" not in dados["veredito"]
+    assert "calendario" in dados
+    assert {"data", "br", "br_nome", "eua", "eua_nome",
+            "proximo_pregao_br", "proximo_pregao_eua"} <= \
+        set(dados["calendario"]["hoje"])
+    assert len(dados["calendario"]["proximos"]) == 14
     assert dados["veredito"]["resumo"]
     for item in dados["veredito"]["significado_classes"]:
         assert {"classe", "leitura"} <= set(item) and item["leitura"]
@@ -157,7 +166,7 @@ def test_auditoria_vencida_suspende_tudo():
     assert dados["focus"]["linhas"] == []
     assert dados["agenda"] == []
     assert dados["noticias"] == []
-    assert dados["veredito"]["regime"] == \
+    assert dados["veredito"]["manchete"] == \
         "Sem dados aprovados para resumir o cenário"
     assert dados["alocacao"]["tesouro"] == []
     # Tiles com base auditada: ausência; sem base própria (fiscal/IPCA-15)
@@ -207,8 +216,8 @@ _JARGAO_BANIDO = ("carrego", "ex-ante", "ex-post", "limiar da regra",
 
 
 def test_textos_publicos_sem_jargao(dados):
-    textos = [dados["veredito"]["titulo_simples"], dados["veredito"]["resumo"],
-              dados["veredito"]["leitura"], dados["veredito"]["regime"],
+    textos = [dados["veredito"]["manchete"], dados["veredito"]["resumo"],
+              dados["veredito"]["leitura"],
               dados["veredito"]["juro_real_detalhe"],
               dados["focus"]["leitura"], dados["curva"]["explicacao"]]
     textos += [c["leitura"]
@@ -487,8 +496,9 @@ def test_selos_noticia_seta_e_classe():
         "cambio_bolsa", "Dólar cai 0,31% e fecha a semana a R$ 5,65")
     assert [(x["classe"], x["estado"], x["direcao"]) for x in dolar] == [
         ("câmbio", "fato", "pressiona")]
-    # Caso Wallace: fatos do pregão + inflação EUA "no radar" como
-    # projeção ▲▼ pré SEM azul (dado não saiu, sem direção esperada).
+    # Caso Wallace, contrato 23/12: fatos do pregão; inflação EUA
+    # "no radar" sem marcador de release na agenda = sem selo de
+    # projeção (não projeta "quando sair" sem release confirmado).
     caso = exportar_front.selos_noticia(
         "inflacao",
         "Ibovespa sobe com reforma tributária e inflação dos EUA no "
@@ -496,8 +506,7 @@ def test_selos_noticia_seta_e_classe():
     assert [(x["classe"], x["estado"], x["direcao"], x["espera"])
             for x in caso] == [
         ("bolsa", "fato", "favorece", None),
-        ("câmbio", "fato", "pressiona", None),
-        ("pré", "projecao", None, None)]
+        ("câmbio", "fato", "pressiona", None)]
     # Projeção com direção publicada: azul só com número projetado
     # ou base comparável (consolidação 23/12). Sem base, ▲▼ neutro
     # com a nota; com a base do UST 10a, azul no lado esperado.
@@ -528,10 +537,10 @@ def test_selos_noticia_seta_e_classe():
         ("pré", "projecao", None)]
     assert "Focus" in ipca15[0]["porque"]
     assert "não é consenso da prévia" in ipca15[0]["porque"]
-    # Sem expectativa na base, projeção fica sem azul.
+    # Sem marcador de release, prévia não ganha selo (23/12).
     sem = exportar_front.selos_noticia(
         "inflacao", "Mercado à espera do IPCA-15, que sai amanhã")
-    assert sem[0]["espera"] is None
+    assert sem == []
     # Fato publicado segue seta única.
     fato = exportar_front.selos_noticia(
         "inflacao", "Inflação nos EUA subiu acima do esperado")

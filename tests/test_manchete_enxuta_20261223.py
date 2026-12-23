@@ -63,8 +63,9 @@ def test_divulgado_hoje_enxuto():
     assert "23/12/2026" not in sub
     assert "em linha" not in sub
     assert "Próximo" not in sub
-    assert "esperado 0,67%" in sub and "anterior 0,22%" in sub
-    assert "não muda a leitura" in sub
+    # Subtítulo pós só consequência: esperado/anterior na agenda.
+    assert "esperado" not in sub and "anterior" not in sub
+    assert "não muda a leitura" in sub.lower()
 
 
 def test_pre_divulgacao_enxuto():

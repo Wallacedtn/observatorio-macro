@@ -52,7 +52,25 @@ def parse_reference_date(value):
         return None
 
 
-def freshness_state(reference, cadence: str, *, now=None) -> tuple[str, str]:
+# Mercado de pregão por fonte diária: feriado confirmado não é atraso.
+# Sem mercado (notícia, por exemplo) a conta segue seg–sex.
+SOURCE_MERCADOS = {
+    **dict.fromkeys(("Selic", "CDI", "PTAX", "Ibovespa", "Tesouro Direto",
+                     "DI futuro janeiro (B3)", "IFIX", "Agenda macro"),
+                    "BR_B3"),
+    "Curvas ANBIMA": "BR_ANBIMA",
+    **dict.fromkeys(("Diferencial de juros BR–EUA", "Mercados globais",
+                     "Minério de ferro (futuro CME)",
+                     "DXY (dólar global)"), "US_NYSE"),
+}
+
+
+def mercado_da_fonte(nome: str):
+    return SOURCE_MERCADOS.get(nome)
+
+
+def freshness_state(reference, cadence: str, *, now=None,
+                    mercado: str | None = None) -> tuple[str, str]:
     """Avalia frescor respeitando a frequência natural de cada indicador."""
     ref = parse_reference_date(reference)
     if ref is None:
@@ -95,8 +113,20 @@ def freshness_state(reference, cadence: str, *, now=None) -> tuple[str, str]:
     # Cadência diária é de pregão: fim de semana não é atraso.
     # Referência de sexta lida na terça são 2 dias úteis, não 4
     # corridos — contar corrido derrubava Ibovespa/CDI toda terça.
-    uteis = sum(1 for i in range(1, days + 1)
-                if (ref + pd.Timedelta(days=i)).weekday() < 5)
+    uteis = None
+    if mercado:
+        # Pregão de verdade: 23/12 lido em 28/12 é 1 pregão (24/25 sem
+        # sessão na B3), não 3 dias úteis. Sem cobertura confirmada,
+        # cai pra seg–sex declarado, nunca pra feriado inventado.
+        try:
+            import feriados_mercado
+            uteis = feriados_mercado.dias_pregao_entre(
+                ref.date(), today.date(), mercado)
+        except Exception:
+            uteis = None
+    if uteis is None:
+        uteis = sum(1 for i in range(1, days + 1)
+                    if (ref + pd.Timedelta(days=i)).weekday() < 5)
     if uteis <= 2:
         return "atualizado", "Dado recente"
     if uteis <= 5:
@@ -127,7 +157,7 @@ def filter_overview(data, *, now=None):
     for key, cadence in {"selic": "diaria", "ipca": "mensal", "ibc": "mensal", "pib": "trimestral", "pnad": "mensal_lenta", "divida": "mensal"}.items():
         item = result.get(key) or {}
         ref = item.get("data") if item.get("data") is not None else item.get("referencia")
-        if freshness_state(ref, cadence, now=now)[0] in {"defasado", "indisponivel"}:
+        if freshness_state(ref, cadence, now=now, mercado="BR_B3" if cadence == "diaria" else None)[0] in {"defasado", "indisponivel"}:
             result[key] = {}
     for group in ("atividade", "credito"):
         result[group] = {
@@ -136,7 +166,7 @@ def filter_overview(data, *, now=None):
         }
     world = result.get("world") or {}
     for value, ref in (("vix_nivel", "vix_data_ref"), ("ust_10y", "ust_10y_data_ref"), ("ouro_usd", "ouro_data_ref"), ("wti_usd", "wti_data_ref"), ("sp500_nivel", "sp500_data_ref")):
-        if freshness_state(world.get(ref), "diaria", now=now)[0] in {"defasado", "indisponivel"}:
+        if freshness_state(world.get(ref), "diaria", now=now, mercado="US_NYSE")[0] in {"defasado", "indisponivel"}:
             world.pop(value, None)
     result["world"] = world
     return result

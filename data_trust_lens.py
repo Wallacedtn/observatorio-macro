@@ -3,7 +3,8 @@ from __future__ import annotations
 from typing import Any
 
 import pandas as pd
-from data_freshness import audit_freshness, freshness_state, SOURCE_CADENCES
+from data_freshness import (audit_freshness, freshness_state,
+                            mercado_da_fonte, SOURCE_CADENCES)
 
 
 _SOURCE_PROFILES: dict[str, dict[str, str]] = {
@@ -85,7 +86,7 @@ def build_data_trust_report(payload: dict[str, Any] | None, *, now=None) -> dict
         reference = raw.get("referencia") or raw.get("auditada_em")
         message = str(raw.get("mensagem") or "Situação não detalhada.")
         cadence = SOURCE_CADENCES.get(name)
-        freshness, freshness_message = freshness_state(reference, cadence, now=now) if cadence else ("indisponivel", "Ritmo de divulgação não declarado")
+        freshness, freshness_message = freshness_state(reference, cadence, now=now, mercado=mercado_da_fonte(name)) if cadence else ("indisponivel", "Ritmo de divulgação não declarado")
         if state not in {"ok", "atencao", "erro"}:
             state = "atencao"
             message = "Estado de auditoria desconhecido"

@@ -43,7 +43,10 @@ def test_exportador_recusa_frase_previa_sem_ressalva(tmp_path):
     alvo.mkdir(parents=True)
     (alvo / "frases_dia.json").write_text(
         json.dumps({"data": "2026-12-22", "frases": frases}), encoding="utf-8")
-    assert exp.montador_dia() is None
+    # Montador declarado (23/12): indisponível com motivo, não None mudo.
+    montador = exp.montador_dia()
+    assert montador["estado"] == "indisponivel"
+    assert montador["frases"] is None and montador["motivo"]
 
 
 def test_montador_front_tipo_qualidade_conta_vgbl():
