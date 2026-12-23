@@ -1580,9 +1580,19 @@ function agendaHTML(d) {
     /* Linha sem número: sem travessão feio nas colunas — a
        consequência ocupa a largura. Grade terminal aprovada fica
        nas linhas com número. */
+    /* Número com rótulo ("PCE núcleo +0,3% m/m"): rótulo pequeno em
+       cima, valor numa linha só — fontes conversando, sem empilhar
+       palavra por palavra na coluna estreita (Wallace 22/12 noite). */
+    const numFmt = (txt, cls) => {
+      if (!txt) return "";
+      if (/^sem consenso/i.test(txt)) return `<div class="ag-v sem-consenso">${esc(txt)}</div>`;
+      const m = String(txt).match(/^([^\d+\-−]*?)\s*([+\-−]?\d[\d.,]*\s*%.*)$/);
+      if (m && m[1].trim()) return `<div class="ag-vlab">${esc(m[1].trim())}</div><div class="ag-v ${cls}">${esc(m[2].trim())}</div>`;
+      return `<div class="ag-v ${cls}">${esc(txt)}</div>`;
+    };
     const numeros = temNum ? `<div class="ag-nums-m">
-      <div class="ag-num"><span class="ag-lab">Anterior</span><div class="ag-v dim">${ant ? esc(ant) : ""}</div>${anoPassado && !espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
-      <div class="ag-num"><span class="ag-lab">${ehReferencia ? "Referência" : "Esperado"}</span><div class="ag-v">${espValor ? esc(espValor) : ""}</div>${delta ? `<div>${delta}</div>` : ""}${espRefTxt ? `<div class="ag-ref">${esc(espRefTxt)}</div>` : ""}${anoPassado && espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
+      <div class="ag-num"><span class="ag-lab">Anterior</span>${numFmt(ant, "dim")}${anoPassado && !espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
+      <div class="ag-num"><span class="ag-lab">${ehReferencia ? "Referência" : "Esperado"}</span>${numFmt(espValor, "")}${delta ? `<div>${delta}</div>` : ""}${espRefTxt ? `<div class="ag-ref">${esc(espRefTxt)}</div>` : ""}${anoPassado && espValor ? `<div class="ag-ref">ano passado ${esc(anoPassado)}</div>` : ""}</div>
     </div>` : "";
     const conceito = e.conceito ||
       (CONCEITOS.find(([re]) => re.test(e.evento || "")) || [])[1] || "";
@@ -1628,7 +1638,7 @@ function agendaHTML(d) {
   agendaHTML._ultimaData = null;
   return `<div class="card agenda-card">
     <div class="ag-head"><h2>Próximos dias</h2><span class="ag-head-sub">o que pode mexer no preço</span><span class="ag-head-dir">horário de Brasília</span></div>
-    <div class="ag-cols"><span>Data</span><span>Hora</span><span>Dado</span><span class="r">Anterior</span><span class="r">Esperado / referência</span><span class="r">Impacto</span></div>
+    <div class="ag-cols"><span>Data</span><span>Hora</span><span>Dado</span><span class="r">Anterior</span><span class="r">Esperado</span><span class="r">Impacto</span></div>
     ${linhas}
     <div class="ag-foot"><span><b>Impacto</b> = quanto o dado costuma mexer em juro, dólar e bolsa</span><span>Toque no nome do dado: o que é e por que importa</span></div></div>`;
 }

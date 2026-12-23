@@ -348,3 +348,31 @@ table td{overflow-wrap:break-word}
 .prat-btn{display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .btn-chip{margin-top:0;padding:6px 12px;font-size:12.5px}
 @media(max-width:760px){.prat-head{display:none}.prat-btn{flex-direction:row;flex-wrap:wrap}}
+
+/* Agenda redesenho 22/12 noite (Wallace: fontes não conversam):
+   uma escala tipográfica só — título 15/650, consequência 13,
+   número 15 tabular, metadado 11; colunas numéricas largas o
+   bastante pra valor numa linha; alinhamento pelo topo comum. */
+.ag-cols,.ag-row{grid-template-columns:52px 44px minmax(0,1fr) 96px 124px 56px;column-gap:14px}
+.ag-cols span{font-size:10px;letter-spacing:.11em;white-space:nowrap}
+.ag-row{padding-top:16px;padding-bottom:16px}
+.ag-dow{font-size:10.5px}
+.ag-dia{font-size:15px;font-weight:700;line-height:1.3}
+.ag-hora{font-size:13px;padding-top:15px;color:#8fa0b8}
+.ag-ev{font-size:15px;font-weight:650;line-height:1.35}
+.ag-ev details.conceito summary{font-size:15px}
+.ag-cons{font-size:13px;line-height:1.55;color:#9fb0c6;margin-top:4px;max-width:54ch}
+.ag-v{font-size:15px;font-weight:700;line-height:1.35;white-space:nowrap}
+.ag-v.dim{font-weight:600;color:#9fb0c6}
+.ag-v.sem-consenso{font-size:12px;font-weight:500;color:#67788f;white-space:normal;line-height:1.4;padding-top:2px}
+.ag-vlab{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#67788f;line-height:1.3;margin-bottom:1px}
+.ag-delta{font-size:11.5px}
+.ag-ref{font-size:11px;line-height:1.45;color:#7d8ea6;margin-top:3px}
+.ag-imp{padding-top:4px}
+.ag-ticks i{width:13px;height:3.5px}
+.ag-ticks i.on{background:#dbe4f0}
+.ag-imp span:last-child{font-size:10px;margin-top:6px;color:#8fa0b8}
+.ag-head h2{font-size:13.5px}
+.ag-head-sub,.ag-head-dir{font-size:11.5px}
+.ag-foot{font-size:11.5px}
+@media(max-width:760px){.ag-hora{padding-top:0}.ag-v{white-space:normal}}
