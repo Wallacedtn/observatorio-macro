@@ -3,10 +3,14 @@ APP = (Path(__file__).resolve().parents[1] / "front" / "app.js").read_text(encod
 
 def test_card_selic_sem_inflacao_repetida():
     assert "inflação 12m ${ipca.valor}" not in APP
-    # 23/12 (big4 no padrão didático): mecanismo genérico sai do
-    # card-número; fica no tripé clicável. Fato do dia em chip.
+    # 23/12 (híbrido H): mecanismo genérico fora do card-número
+    # (fica no tripé clicável) e o fato do prazo entra pelo
+    # seletor decisão·12m·ciclo, não por chip de dia.
     assert "pós-fixado acompanha a Selic" not in APP
-    assert 'chipBigTexto("dia", selic.delta)' in APP
+    assert "chipBig" not in APP
+    assert "d.veredito?.selic_janelas" in APP
+    assert "prazos: PRAZOS_H.selic" in APP
+    assert 'inicial: "decisao"' in APP
 
 def test_escada_selic_neutra_com_pico():
     assert 'const cor = "#c3cede"' in APP

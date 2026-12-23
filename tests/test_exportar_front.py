@@ -738,8 +738,13 @@ def test_escada_selic_decisoes_24_meses():
     parada = frame.assign(valor=13.75)
     assert exportar_front._escada(parada) is None
     app = (ROOT / "front" / "app.js").read_text(encoding="utf-8")
-    assert "escadaHTML(tile.escada, true)" in app
-    assert "escada de decisões" in app and "selic.caminho" in app
+    # Híbrido H (23/12): sem gráfico de escada empilhado no big4;
+    # a escada sustenta os prazos do fallback (JSON antigo) e o
+    # gráfico segue na grade de indicadores.
+    assert "escadaHTML(tile.escada, true)" not in app
+    assert "selicJanelasFallbackH" in app
+    assert "escadaHTML(t.escada)" in app
+    assert "escada de decisões" in app
 
 def test_proativa_1716_faixa_selo_e_linguagem():
     """Varredura 21/12 17:16: faixa truncada no ponto de milhar,

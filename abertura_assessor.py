@@ -257,6 +257,180 @@ def faixa_12m_de(pairs) -> dict | None:
             "posicao": round((last - lo) / (hi - lo) * 100)}
 
 
+# ------------------------------------------------- janelas (híbrido H)
+# Wallace 23/12/2026: cada janela (dia/semana/mês/12m) carrega o
+# delta E a faixa mín–máx EXATA das observações da janela, com a
+# posição do nível atual nela — é a régua que diz se o movimento é
+# ruído ou tendência. Dia/semana usam a faixa de contexto de 12
+# meses, declarada no rótulo (faixa de 1 dia/1 semana não é régua).
+# Janela sem base na tolerância de horizontes_de volta None; faixa
+# sem série que cubra a janela volta None (delta pode existir) —
+# mín–máx de meia janela rotulado de mês/12 meses seria invenção.
+def faixa_janela_de(pairs, *, rotulo: str, dias: int | None = None,
+                    desde=None, min_obs: int = 5,
+                    cobertura_dias: int | None = None) -> dict | None:
+    """Mín–máx exato das observações da janela + posição do atual.
+
+    Janela: últimos ``dias`` dias até a última observação, ou desde
+    ``desde``. Exige ``min_obs`` observações na janela e, se
+    ``cobertura_dias``, que a observação mais antiga da janela
+    esteja a pelo menos isso da última (a janela precisa estar
+    coberta, não só ter pontos no fim dela).
+    """
+    by_date = _pares_limpos(pairs)
+    if len(by_date) < 2:
+        return None
+    dates = sorted(by_date)
+    last_date, last = dates[-1], by_date[dates[-1]]
+    if desde is not None:
+        corte = pd.Timestamp(desde).normalize()
+        if dates[0] > corte:
+            return None  # série começa depois: não cobre a janela
+    elif dias is not None:
+        corte = last_date - pd.Timedelta(days=dias)
+    else:
+        corte = dates[0]
+    janela = [d for d in dates if corte <= d <= last_date]
+    if len(janela) < min_obs:
+        return None
+    if cobertura_dias is not None and \
+            (last_date - janela[0]).days < cobertura_dias:
+        return None
+    valores = [by_date[d] for d in janela]
+    lo, hi = min(valores), max(valores)
+    if hi == lo:
+        return None
+    return {"min": round(lo, 4), "max": round(hi, 4),
+            "posicao": round((last - lo) / (hi - lo) * 100),
+            "rotulo": rotulo}
+
+
+def faixa_12m_rotulada(pairs) -> dict | None:
+    """Faixa 12m com rótulo, mesmos critérios de faixa_12m_de."""
+    faixa = faixa_12m_de(pairs)
+    return {**faixa, "rotulo": "faixa 12 meses"} if faixa else None
+
+
+def _faixa_periodo(by_date, datas_periodo, referencia, rotulo):
+    """Mín–máx exato do período; posição do valor de referência
+    (no mês passado fechado, o fechamento dele — não o nível de
+    hoje, que já é de outro mês)."""
+    if len(datas_periodo) < 2:
+        return None
+    valores = [by_date[d] for d in datas_periodo]
+    lo, hi = min(valores), max(valores)
+    if hi == lo:
+        return None
+    return {"min": round(lo, 4), "max": round(hi, 4),
+            "posicao": round((referencia - lo) / (hi - lo) * 100),
+            "rotulo": rotulo}
+
+
+def janelas_de(pairs, *, mode: str = "pct",
+               horizontes: dict | None = None) -> dict:
+    """Janelas do seletor: as perguntas do cliente (Wallace
+    23/12/2026) — {dia, semana, mes, mes_ant, ano, m12}.
+
+    ``mes`` é o mês-calendário corrente até aqui contra o
+    fechamento do mês anterior; ``mes_ant`` é o mês passado
+    fechado inteiro (fechamento dele contra o fechamento do mês
+    anterior a ele); ``ano`` é o ano-calendário até aqui contra o
+    fechamento de dezembro anterior. Janela móvel de 30 dias não
+    é "mês" e não entra com esse nome (horizontes.mes continua
+    sendo 30 dias para a tabela de segunda, "1 mês atrás").
+    Fechamento de período exige observação a até 10 dias do fim
+    do período (feriadão); sem ela, janela None — base de outro
+    mês renomeada seria invenção. Cada janela é None ou
+    ``{delta, faixa, sufixo}``: faixa mín–máx exata do período
+    (dia/semana: faixa de contexto de 12 meses, declarada), ou
+    None sem série suficiente. ``horizontes`` permite reusar o
+    delta já publicado na linha (dia do coletor no overnight,
+    bp do DI) em vez de recalcular outra história.
+    """
+    h = horizontes if horizontes is not None else horizontes_de(
+        pairs, mode=mode)
+    faixa_12m = faixa_12m_rotulada(pairs)
+
+    def janela(delta, faixa, sufixo=None):
+        if delta is None:
+            return None
+        out = {"delta": round(float(delta), 4), "faixa": faixa}
+        if sufixo:
+            out["sufixo"] = sufixo
+        return out
+
+    out = {
+        "dia": janela(h.get("dia"), faixa_12m),
+        "semana": janela(h.get("semana"), faixa_12m),
+        "mes": None, "mes_ant": None, "ano": None,
+        "m12": janela(h.get("meses12"), faixa_12m),
+    }
+    by_date = _pares_limpos(pairs)
+    if len(by_date) < 2:
+        return out
+    dates = sorted(by_date)
+    last_date, last = dates[-1], by_date[dates[-1]]
+
+    def delta(para, de):
+        if mode == "pct":
+            return None if de == 0 else (para / de - 1) * 100
+        return para - de
+
+    def fechamento(ano, mes):
+        """Última obs. do mês, só se perto do fim dele."""
+        cand = [d for d in dates if d.year == ano and d.month == mes]
+        if not cand:
+            return None
+        fim = (pd.Timestamp(ano, mes, 1)
+               + pd.offsets.MonthEnd(0))
+        return cand[-1] if (fim - cand[-1]).days <= 10 else None
+
+    def periodo(ano, mes):
+        return [d for d in dates if d.year == ano and d.month == mes]
+
+    def mes_ano(ano, mes):
+        return f"{_MESES_CURTOS[mes - 1]}/{ano}"
+
+    # Mês corrente: nível atual contra o fechamento do mês
+    # anterior; faixa das observações do mês corrente.
+    ant = (pd.Timestamp(last_date.year, last_date.month, 1)
+           - pd.offsets.MonthBegin(1))
+    base_mes = fechamento(ant.year, ant.month)
+    if base_mes is not None:
+        out["mes"] = janela(
+            delta(last, by_date[base_mes]),
+            _faixa_periodo(
+                by_date, periodo(last_date.year, last_date.month),
+                last,
+                f"faixa {mes_ano(last_date.year, last_date.month)}"),
+            f"em {mes_ano(last_date.year, last_date.month)} até aqui")
+    # Mês passado fechado: fechamento dele contra o fechamento
+    # do mês anterior a ele; faixa e posição são dele.
+    fim_ant = fechamento(ant.year, ant.month)
+    ant2 = ant - pd.offsets.MonthBegin(1)
+    base_ant = fechamento(ant2.year, ant2.month)
+    if fim_ant is not None and base_ant is not None:
+        out["mes_ant"] = janela(
+            delta(by_date[fim_ant], by_date[base_ant]),
+            _faixa_periodo(
+                by_date, periodo(ant.year, ant.month),
+                by_date[fim_ant],
+                f"faixa {mes_ano(ant.year, ant.month)}"),
+            f"em {mes_ano(ant.year, ant.month)} · mês fechado")
+    # Ano: nível atual contra o fechamento de dezembro anterior;
+    # faixa das observações do ano-calendário.
+    base_ano = fechamento(last_date.year - 1, 12)
+    if base_ano is not None:
+        out["ano"] = janela(
+            delta(last, by_date[base_ano]),
+            _faixa_periodo(
+                by_date,
+                [d for d in dates if d.year == last_date.year],
+                last, f"faixa {last_date.year}"),
+            f"em {last_date.year} até aqui")
+    return out
+
+
 def spark_12m_de(pairs, pontos: int = 52) -> list:
     """Caminho de ~12 meses amostrado (1 ponto/semana) p/ o detalhe."""
     by_date = _pares_limpos(pairs)
@@ -629,6 +803,7 @@ def _linha_overnight_serie(root, agora, *, group, label, relative,
         "spark": [round(v, 4) for _d, v in pairs][-24:],
         "spark_semana": spark_semana,
         "horizontes": horizontes,
+        "janelas": janelas_de(pairs, horizontes=horizontes),
         "faixa_12m": faixa_12m_de(pairs),
         "faixa_longa": faixa_longa_de(pairs),
         "spark_12m": spark_12m_de(pairs),
@@ -744,6 +919,8 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "week_text": week,
                 "week_delta": week_delta,
                 "horizontes": horizontes,
+                "janelas": janelas_de(pairs, mode="pp",
+                                      horizontes=horizontes),
                 "faixa_12m": faixa_12m_de(pairs),
                 "faixa_longa": faixa_longa_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
@@ -791,6 +968,7 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "week_text": week,
                 "week_delta": week_delta,
                 "horizontes": horizontes,
+                "janelas": janelas_de(pairs, horizontes=horizontes),
                 "faixa_12m": faixa_12m_de(pairs),
                 "faixa_longa": faixa_longa_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
@@ -906,6 +1084,17 @@ def overnight_rows(root: Path, *, today=None) -> list[dict]:
             "spark": spark,
             "spark_semana": spark_semana,
             "horizontes": horizontes,
+            # Só variação do dia coletada (sem nível): dia existe
+            # com faixa None; as outras janelas, sem série, None.
+            "janelas": (janelas_de(pairs, mode="pp" if var_pp else "pct",
+                                   horizontes=horizontes)
+                        if not column.endswith("_var_pct") else {
+                            "dia": ({"delta": round(float(variation), 4),
+                                     "faixa": None}
+                                    if variation is not None else None),
+                            "semana": None, "mes": None,
+                            "mes_ant": None, "ano": None,
+                            "m12": None}),
             "faixa_12m": faixa_12m,
             "faixa_longa": faixa_longa,
             "spark_12m": spark_12m,
@@ -1040,6 +1229,8 @@ def brazil_close_rows(root: Path, approved: set[str],
             "week_delta": week_delta,
             "horizontes": horizontes_de(
                 pairs, mode="pct" if delta_mode == "pct" else "pp"),
+            "janelas": janelas_de(
+                pairs, mode="pct" if delta_mode == "pct" else "pp"),
             "faixa_12m": faixa_12m_de(pairs),
             "faixa_longa": faixa_longa_de(pairs),
             "spark_12m": spark_12m_de(pairs),
@@ -1071,6 +1262,12 @@ def brazil_close_rows(root: Path, approved: set[str],
             pares_pre = vertex_pairs.get((vertex["years"], "TAXA_PREF"), [])
             week, week_delta = week_text(
                 pares_pre, mode="bp", decimals=0, suffix=" bp")
+            horizontes_pre = horizontes_de(pares_pre, mode="pp")
+            if horizontes_pre.get("dia") is None and delta is not None:
+                # Dia do vértice (vs pregão anterior da curva) em
+                # p.p.: janela do dia existe mesmo sem série p/ faixa.
+                horizontes_pre = {**horizontes_pre,
+                                  "dia": round(delta / 100, 4)}
             rows.append({
                 "label": f"Prefixada {vertex['years']}a (ANBIMA)",
                 "value": term.fmt_br(vertex["rate"], 2, "% a.a."),
@@ -1083,7 +1280,9 @@ def brazil_close_rows(root: Path, approved: set[str],
                 "week_text": week,
                 "week_delta": week_delta,
                 # Horizontes em p.p. (a tela não usa bp na face).
-                "horizontes": horizontes_de(pares_pre, mode="pp"),
+                "horizontes": horizontes_pre,
+                "janelas": janelas_de(pares_pre, mode="pp",
+                                      horizontes=horizontes_pre),
                 "faixa_12m": faixa_12m_de(pares_pre),
                 "faixa_longa": faixa_longa_de(pares_pre),
                 "spark_12m": spark_12m_de(pares_pre),
@@ -1093,6 +1292,11 @@ def brazil_close_rows(root: Path, approved: set[str],
                 pares_real = vertex_pairs.get((5, "TAXA_IPCA"), [])
                 week, week_delta = week_text(
                     pares_real, mode="bp", decimals=0, suffix=" bp")
+                horizontes_real = horizontes_de(pares_real, mode="pp")
+                if horizontes_real.get("dia") is None \
+                        and real_delta is not None:
+                    horizontes_real = {**horizontes_real,
+                                       "dia": round(real_delta / 100, 4)}
                 rows.append({
                     "label": "IPCA+ 5a (ANBIMA)",
                     "value": term.fmt_br(vertex["real"], 2, "% a.a. real"),
@@ -1104,7 +1308,9 @@ def brazil_close_rows(root: Path, approved: set[str],
                     "raw_delta_bp": real_delta,
                     "week_text": week,
                     "week_delta": week_delta,
-                    "horizontes": horizontes_de(pares_real, mode="pp"),
+                    "horizontes": horizontes_real,
+                    "janelas": janelas_de(pares_real, mode="pp",
+                                          horizontes=horizontes_real),
                     "faixa_12m": faixa_12m_de(pares_real),
                     "faixa_longa": faixa_longa_de(pares_real),
                     "spark_12m": spark_12m_de(pares_real),

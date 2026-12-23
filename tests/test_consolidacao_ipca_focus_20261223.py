@@ -75,9 +75,11 @@ def test_espelho_front_selos_e_legenda():
 def test_regua_faixa_unica_sem_percentil_na_face():
     assert "percentil ${f.percentil}" not in JS
     assert "percentil ${fl.percentil}" not in JS
-    assert '"no fundo"' in JS and '"no topo"' in JS
-    # dólar/Ibovespa: valor atual junto da faixa
-    assert "agora ${esc(atual)}" in JS
+    # Híbrido H: marcador rotulado da barrinha G (no piso/no topo/
+    # parte baixa/meio/parte alta), pontas mín–máx declaradas.
+    assert '"no piso"' in JS and '"no topo"' in JS
+    assert '"parte baixa"' in JS and '"parte alta"' in JS
+    assert "hh-marcador" in JS and "hh-pontas" in JS
 
 
 def test_feriado_sabado_e_fechamento_cedo():

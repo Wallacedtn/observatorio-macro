@@ -695,12 +695,12 @@ function faixaJulgamento(t) {
   const janela = faixaJanelaTxt({contexto: ctx, referencia: t.refData});
   return `Pra julgar: faixa de ${faixaPonta(m[1])} a ${faixaPonta(m[2])}${janela ? ` (${janela})` : desde ? ` desde ${desde[1]}` : ""}${onde}.`;
 }
-function explicaTile(t) {
+function explicaTile(t, metodo) {
   const e = EXPLICA[t.nomeOriginal];
   if (!e) return "";
   const faixa = faixaJulgamento(t);
   return `<details class="conceito explica"><summary><span class="palavra">${esc(t.nome)}</span> <span class="info-i" title="o que é, como julgar e o que muda">i</span></summary>
-    <div class="det"><b>${esc(t.nome)} · ${esc(t.valor)}</b><br>${esc(suavizarTaxaAlta(e[0]))}<br>${esc(suavizarTaxaAlta(e[1]))}${faixa ? `<br>${esc(faixa)}` : ""}<br><b>E daí:</b> ${esc(suavizarTaxaAlta(e[2]))}</div></details>`;
+    <div class="det"><b>${esc(t.nome)} · ${esc(t.valor)}</b><br>${esc(suavizarTaxaAlta(e[0]))}<br>${esc(suavizarTaxaAlta(e[1]))}${faixa ? `<br>${esc(faixa)}` : ""}${metodo ? `<br>${esc(metodo)}` : ""}<br><b>E daí:</b> ${esc(suavizarTaxaAlta(e[2]))}</div></details>`;
 }
 function explicaTexto(rotulo, titulo, linhas) {
   return `<details class="conceito explica"><summary><span class="palavra">${esc(rotulo)}</span> <span class="info-i" title="o que é, como julgar e o que muda">i</span></summary>
@@ -1157,73 +1157,329 @@ function janelaHTML(t) {
     ? `${t.janelaRotulo}: <span class="${t.janelaDelta.cls}">${t.janelaDelta.seta} ${t.janelaDelta.texto}</span>`
     : "";
 }
-/* Big4 alinhado aos cards didáticos (23/12): mesma gramática
-   cb-* (rótulo, número+unidade, ref., chips, leitura curta neutra,
-   faixa, gráfico com janela declarada). Divisão de função: big4 =
-   número do dia; "O que mexe com o Brasil" = ensino.
-   Janela do gráfico, uma lógica só, declarada sob a grade e no
-   rótulo de cada card: caminho recente no ritmo da série — 30
-   pregões no mercado diário (Ibovespa/dólar), 12 meses na
-   inflação mensal (IPCA), escada de decisões no ciclo da Selic
-   (ela não muda em pregão: 30 pregões seria reta muda). Janela
-   longa (faixa/chips até o ciclo) é do card didático; gráfico do
-   ciclo aqui repetiria o chip "ciclo" de lá.
-   Faixa: Selic/IPCA, sem card didático próprio, carregam a faixa
-   histórica (janela própria declarada, distinta da do gráfico —
-   "histórica · 4 anos" não é o ciclo da escada). Dólar/Ibovespa
-   não repetem a faixa longa do didático: no mesmo lugar entra o
-   mín–máx do próprio gráfico, pra estrutura alinhar sem buraco
-   nem tendência repetida. Leitura só com comparação que faixa/
-   marcador não diz: Selic sem leitura ("parte alta da faixa"
-   repetia o marcador), IPCA mantém o teto da meta, Ibovespa a
-   distância da máxima. Cor (23/12): âmbar é ação/alerta clicável;
-   leitura vai neutra, direção só verde/vermelho. Chip de dia/
-   semana neutro com seta+sinal: a cor de direção do bloco é a do
-   gráfico da janela declarada, com o número dela embaixo dele. */
-const chipBig = (rot, v, unidade) => v == null ? "" :
-  `<span class="cb-chip">${esc(rot)} <b class="neutro-txt">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${unidade}</b></span>`;
-/* Chip que não é horizonte (referência do pós-fixado): tracejado,
-   mesma convenção do cb-chip-extra dos cards didáticos. */
-const chipBigTexto = (rot, texto, extra) => !texto ? "" :
-  `<span class="cb-chip${extra ? " cb-chip-extra" : ""}">${esc(rot)} <b>${esc(texto)}</b></span>`;
-/* Faixa histórica do contexto (mín–máx + janela declarada), mesma
-   barra/marcador dos cards didáticos. Posição é dentro da faixa
-   exibida (posFaixa), não percentil. Sem faixa no dado, nada. */
-const faixaBig = (tile) => {
-  if (!tile || tile.posFaixa == null || !tile.faixaMin || !tile.faixaMax)
-    return "";
-  const janela = String(tile.faixaJanela || "").replace(/^janela de /, "");
-  const min = tile.faixaMax.endsWith(" a.a.") && tile.faixaMin.endsWith(" a.a.")
-    ? tile.faixaMin.slice(0, -5) : tile.faixaMin; // unidade uma vez, na ponta direita
-  return `<div class="barra" aria-hidden="true"><span style="left:${Math.max(0, Math.min(100, tile.posFaixa))}%"></span></div>
-    <div class="cb-faixa"><span>${esc(min)}</span><span>faixa histórica${janela ? ` · ${esc(janela)}` : ""}</span><span>${esc(tile.faixaMax)}</span></div>`;
+/* ---------- híbrido H (Wallace 23/12/2026, protótipo aprovado
+   opcao-h-hibrido-seletor): base E terminal premium (gradiente,
+   fio de luz no topo, número grande, rodapé com 2 apoios) +
+   barrinha G (trilha grossa 10px, marcador rotulado com a
+   posição) + seletor segmentado de prazo por card. Substitui
+   chips de horizonte e gráfico/faixa empilhados do big4; a nota
+   metodológica sai da face e o método fica no clique ⓘ.
+   Interface do exportador (frente paralela, consumo defensivo):
+   mudou[]/overnight[] trazem `janelas` {dia,semana,mes,mes_ant,
+   ano,m12} — as perguntas do cliente (Wallace 23/12): mês é o
+   mês-calendário corrente, mês ant. o mês passado fechado, ano
+   o ano-calendário até aqui; cada prazo null ou {delta, faixa:
+   {min,max,posicao,rotulo}|null, sufixo?} com o período nomeado
+   no sufixo; veredito.selic_janelas {decisao,ano,m12,ciclo} e
+   veredito.ipca_janelas {mes,ano,m12,a4} no ritmo deles (ipca
+   mês = mês fechado divulgado, ano = acumulado composto, em %;
+   m12/a4 em p.p.); veredito.proximo_copom {inicio,fim,decisao,fonte}
+   e veredito.apoio_big4 {diferencial_br_eua_10a {valor_bp,
+   referencia}, ibovespa_maxima_5a {valor,data,distancia_pct},
+   breakeven_5a {valor,referencia}} — null sem fonte aprovada.
+   JSON antigo sem janelas degrada sem quebrar:
+   horizontes/faixa_12m/faixa_longa quando existirem, escada da
+   Selic e spark do IPCA pros prazos que eles sustentam.
+   Prazo null = botão riscado, disabled, "sem observação nesta
+   janela" — ausência declarada, nunca zero inventado. Variação
+   e faixa mudam juntas; seletor independente por card; estado
+   inicial semana (Selic decisão, IPCA 12 meses).
+   Cor: convenção atual do site, sem desvio (21/12) — verde
+   subiu, vermelho caiu, em tudo; o dólar caindo verde do
+   protótipo NÃO entra. Âmbar só ação/alerta (foco do botão). */
+/* Rótulo curto na face (seis prazos cabem no mobile), nome
+   inteiro no title/aria e no sufixo do delta. */
+const PRAZOS_H = {
+  diario: [["dia", "dia", "dia"], ["semana", "sem", "semana"],
+           ["mes", "mês", "mês corrente"],
+           ["mes_ant", "mês ant.", "mês passado fechado"],
+           ["ano", "ano", "ano até aqui"],
+           ["m12", "12m", "últimos 12 meses"]],
+  selic: [["decisao", "decisão", "última decisão"],
+          ["ano", "ano", "ano até aqui"],
+          ["m12", "12m", "últimos 12 meses"],
+          ["ciclo", "ciclo", "ciclo de alta"]],
+  ipca: [["mes", "mês fech.", "mês fechado divulgado"],
+         ["ano", "ano", "acumulado no ano"],
+         ["m12", "12m", "últimos 12 meses"],
+         ["a4", "4 anos", "4 anos"]],
 };
-/* Mín–máx do caminho do gráfico (dólar/Ibovespa): posição do nível
-   de hoje dentro da janela desenhada, derivada dos pontos reais
-   exportados — não é a faixa longa do card didático. */
-const faixaGraficoBig = (tile, fmtPonta) => {
-  const v = (tile?.caminho || []).filter((x) => typeof x === "number");
-  if (v.length < 2) return "";
-  const min = Math.min(...v), max = Math.max(...v);
-  if (!(max > min)) return "";
-  const pos = Math.round((v[v.length - 1] - min) / (max - min) * 100);
-  return `<div class="barra" aria-hidden="true"><span style="left:${pos}%"></span></div>
-    <div class="cb-faixa"><span>${esc(fmtPonta(min, false))}</span><span>mín–máx do gráfico</span><span>${esc(fmtPonta(max, true))}</span></div>`;
+const SUFIXO_H = {dia: "no dia", semana: "na semana",
+  mes: "no mês corrente", mes_ant: "no mês passado fechado",
+  ano: "no ano até aqui", m12: "em 12 meses",
+  decisao: "na última decisão", ciclo: "no ciclo",
+  a4: "em 4 anos"};
+const METODO_H = {
+  diario: "Seletor de prazo: dia, semana, mês corrente (contra o fechamento do mês anterior), mês passado fechado inteiro, ano até aqui (contra o fechamento de dezembro anterior) e últimos 12 meses. A variação e a faixa do período mudam juntas; em dia e semana a faixa é a de contexto de 12 meses, declarada no rótulo. Prazo riscado não tem observação nesta janela.",
+  selic: "A Selic não muda em pregão: o seletor usa o ritmo da série — última decisão, ano até aqui, 12 meses e ciclo. Prazo riscado não tem observação nesta janela. A faixa exibida é a declarada no rótulo dela.",
+  ipca: "Inflação é mensal: mês fechado é o último divulgado (não há mês corrente antes da divulgação), ano é o acumulado composto dos meses divulgados, e 12 meses/4 anos são a variação da inflação de 12 meses em pontos percentuais. Prazo riscado não tem observação nesta janela.",
 };
+const rotuloFaixaH = (rot, padrao) => {
+  const r = String(rot || "").trim();
+  if (!r) return padrao || "faixa";
+  if (/^faixa\b/i.test(r) || /^(ciclo|desde|meses)\b/i.test(r)) return r;
+  return `faixa ${r}`;
+};
+function faixaNormH(f, padrao) {
+  if (!f || typeof f !== "object") return null;
+  const min = parseNum(f.min), max = parseNum(f.max);
+  const pos = parseNum(f.posicao ?? f.pos);
+  if (min == null || max == null || !(max > min) || pos == null)
+    return null;
+  return {min, max, pos: Math.max(0, Math.min(100, pos)),
+          rot: rotuloFaixaH(f.rotulo ?? f.rot, padrao)};
+}
+function janelaNormH(j) {
+  if (!j || typeof j !== "object") return null;
+  const delta = typeof j.delta === "number" && Number.isFinite(j.delta)
+    ? j.delta : parseNum(j.delta);
+  const faixa = faixaNormH(j.faixa);
+  if (delta == null && !faixa) return null;
+  return {delta, faixa,
+          sufixo: typeof j.sufixo === "string" ? j.sufixo : null};
+}
+const janelasNormH = (src, prazos) => Object.fromEntries(
+  prazos.map(([k]) => [k, janelaNormH(src ? src[k] : null)]));
+/* Fallback série diária (JSON antigo): delta dos horizontes já
+   calculados na face; faixa de contexto é a de 12 meses (ou a
+   longa, com o rótulo dela), declarada no rótulo, nunca
+   disfarçada de faixa do prazo. Mês/mês ant. ficam null: o
+   horizontes.mes antigo é janela móvel de 30 dias, não o
+   mês-calendário — renomear seria o rótulo desonesto que o
+   Wallace pegou. Ano vem do horizontes.ano (calendário). Sem
+   delta, prazo null (riscado), mesmo com faixa conhecida. */
+function janelasFallbackH(entry, hz, spark) {
+  const f12 = faixaNormH(entry?.faixa_12m, "faixa 12 meses");
+  const fl = faixaNormH(entry?.faixa_longa);
+  /* Sem faixa exportada, a barrinha lê o spark da edição
+     (~1 mês, rotulado) em vez de sumir da face. */
+  const sp = (entry?.spark || spark || [])
+    .filter((x) => typeof x === "number");
+  const fSpark = sp.length >= 12 &&
+    Math.max(...sp) > Math.min(...sp)
+    ? {min: Math.min(...sp), max: Math.max(...sp),
+       pos: Math.round((sp[sp.length - 1] - Math.min(...sp)) /
+         (Math.max(...sp) - Math.min(...sp)) * 100),
+       rot: "faixa ~1 mês"} : null;
+  const ctx = f12 || fl || fSpark;
+  const mk = (delta, faixa) => delta == null ? null
+    : {delta, faixa: faixa || null};
+  const h = hz || {};
+  return {dia: mk(h.dia, ctx), semana: mk(h.semana, ctx),
+          mes: null, mes_ant: null, ano: mk(h.ano, ctx),
+          m12: mk(h.meses12, f12 || fl)};
+}
+function janelasDeH(entry, hz, stale, spark) {
+  if (stale) return {dia: null, semana: null, mes: null,
+                     mes_ant: null, ano: null, m12: null};
+  if (entry && entry.janelas && typeof entry.janelas === "object") {
+    const j = janelasNormH(entry.janelas, PRAZOS_H.diario);
+    /* Edição anterior aos prazos do cliente: o mes dela é 30
+       dias móveis, não mês corrente — sai até a rodada nova;
+       ano cai no horizontes.ano de calendário. */
+    if (!("mes_ant" in entry.janelas)) {
+      j.mes = null;
+      if (!j.ano && hz?.ano != null)
+        j.ano = {delta: hz.ano, faixa: j.m12?.faixa || null};
+    }
+    return j;
+  }
+  return janelasFallbackH(entry, hz, spark);
+}
+/* Marcador rotulado (barrinha G): palavra derivada da posição
+   dentro da faixa exibida; extremo ~0/100 vira "no piso"/"no
+   topo". Extra é leitura que a posição não diz (IPCA acima do
+   teto da meta). */
+function marcadorH(pos, extra) {
+  const base = pos <= 2 ? "no piso" : pos >= 98 ? "no topo"
+    : pos < 40 ? "parte baixa" : pos <= 60 ? "meio da faixa"
+    : "parte alta";
+  return extra ? `${base} · ${extra}` : base;
+}
+function deltaHTMLH(j, prazo, cfg) {
+  const sufixo = j?.sufixo || (cfg.sufixos && cfg.sufixos[prazo]) ||
+    SUFIXO_H[prazo];
+  if (!j || j.delta == null)
+    return `<span class="neutro-txt">sem variação calculada</span> <span class="hh-delta-sub">${esc(sufixo)}</span>`;
+  const v = j.delta;
+  /* "era X" só onde a conta é exata (delta em p.p. sobre o nível
+     atual: Selic/IPCA); em % seria derivação com arredondamento
+     disfarçado de fato. */
+  const era = cfg.eraPrazos?.includes(prazo) && cfg.valor != null && v !== 0
+    ? ` · era ${cfg.fmtPonta(cfg.valor - v, true)}` : "";
+  if (v === 0)
+    return `<span class="neutro-txt">sem mudança</span> <span class="hh-delta-sub">${esc(sufixo)}${esc(era)}</span>`;
+  const unidade = (cfg.unidades && cfg.unidades[prazo]) || cfg.unidade;
+  return `<span class="${v > 0 ? "sobe" : "cai"}">${v > 0 ? "▲ +" : "▼ −"}${fmt(Math.abs(v), cfg.casas ?? 2)}${unidade}</span> <span class="hh-delta-sub">${esc(sufixo)}${esc(era)}</span>`;
+}
+function faixaHTMLH(j, prazo, cfg) {
+  if (!j || !j.faixa)
+    return `<div class="hh-faixa hh-faixa-vazia" aria-hidden="true"></div>`;
+  /* Aceita faixa normalizada e a crua do exportador
+     (posicao/rotulo), pra nenhum caminho depender da ordem. */
+  const f = {min: j.faixa.min, max: j.faixa.max,
+    pos: Math.max(0, Math.min(100, j.faixa.pos ?? j.faixa.posicao ?? 50)),
+    rot: j.faixa.rot || rotuloFaixaH(j.faixa.rotulo)};
+  const extra = cfg.marcadorExtra ? cfg.marcadorExtra(prazo, f) : "";
+  const cls = f.pos < 28 ? " hh-mk-esq" : f.pos > 72 ? " hh-mk-dir" : "";
+  return `<div class="hh-faixa"><span class="hh-marcador${cls}" style="left:${f.pos}%">${esc(marcadorH(f.pos, extra))}</span><div class="hh-trilha" aria-hidden="true"><span class="hh-ponto" style="left:${f.pos}%"></span></div><div class="hh-pontas"><span>${esc(cfg.fmtPonta(f.min, false))}</span><span class="hh-faixa-rot">${esc(f.rot)}</span><span>${esc(cfg.fmtPonta(f.max, true))}</span></div></div>`;
+}
+/* Registro dos prazos renderizados: o clique troca delta+faixa
+   juntos sem re-renderizar a tela (estado independente por
+   card, some no próximo render como o resto da face). */
+const HH_DADOS = {};
+let HH_SEQ = 0;
+function seletorHTMLH(cfg) {
+  const disponiveis = cfg.prazos.filter(([k]) => cfg.janelas[k]);
+  if (!disponiveis.length) return "";
+  const inicial = cfg.janelas[cfg.inicial] ? cfg.inicial
+    : disponiveis[0][0];
+  const id = `hh-${++HH_SEQ}`;
+  const dados = {};
+  for (const [k] of cfg.prazos)
+    if (cfg.janelas[k]) dados[k] = {
+      delta: deltaHTMLH(cfg.janelas[k], k, cfg),
+      faixa: faixaHTMLH(cfg.janelas[k], k, cfg)};
+  HH_DADOS[id] = dados;
+  const btns = cfg.prazos.map(([k, rot, nome]) => cfg.janelas[k]
+    ? `<button type="button" class="hh-seg-btn${k === inicial ? " on" : ""}" data-prazo="${k}" aria-pressed="${k === inicial}" aria-label="${esc(nome || rot)}" title="${esc(nome || rot)}">${esc(rot)}</button>`
+    : `<button type="button" class="hh-seg-btn" data-prazo="${k}" disabled aria-label="${esc(nome || rot)}: sem observação nesta janela" title="sem observação nesta janela">${esc(rot)}</button>`
+  ).join("");
+  return `<div class="hh-seletor" data-hh="${id}"><div class="hh-seg hh-seg-${cfg.prazos.length}" role="group" aria-label="Prazo da leitura">${btns}</div><div class="hh-delta" aria-live="polite">${dados[inicial].delta}</div><div class="hh-faixa-wrap">${dados[inicial].faixa}</div></div>`;
+}
+function aplicarPrazoH(raiz, prazo) {
+  const dados = raiz && HH_DADOS[raiz.dataset?.hh];
+  if (!dados || !dados[prazo]) return false;
+  raiz.querySelectorAll(".hh-seg-btn").forEach((b) => {
+    const on = b.dataset.prazo === prazo;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const d = raiz.querySelector(".hh-delta");
+  if (d) d.innerHTML = dados[prazo].delta;
+  const f = raiz.querySelector(".hh-faixa-wrap");
+  if (f) f.innerHTML = dados[prazo].faixa;
+  return true;
+}
+function ligarSeletoresH(escopo) {
+  (escopo || document).querySelectorAll(".hh-seletor").forEach((raiz) =>
+    raiz.querySelectorAll(".hh-seg-btn:not([disabled])").forEach((b) =>
+      b.addEventListener("click", () =>
+        aplicarPrazoH(raiz, b.dataset.prazo))));
+}
+/* Rodapé do big4 (base E): 2 números de apoio reais divididos
+   por fio; campo que falta, apoio some — nada inventado. */
+function apoiosHTMLH(apoios) {
+  const lista = (apoios || []).filter((a) => a && a.valor);
+  if (!lista.length) return "";
+  return `<div class="hh-apoios${lista.length === 1 ? " hh-apoios-um" : ""}">${
+    lista.map((a) => `<div class="hh-apoio"><small>${esc(a.rot)}</small><strong>${esc(a.valor)}</strong>${a.sub ? `<span>${esc(a.sub)}</span>` : ""}</div>`).join("")}</div>`;
+}
+const focusLinhaH = (d, re, ano) => {
+  const linhas = ((d.focus || {}).linhas || [])
+    .filter((l) => re.test(l.indicador || ""));
+  if (!linhas.length) return null;
+  return ano === "maior"
+    ? linhas.reduce((a, b) => (b.ano > a.ano ? b : a))
+    : linhas.reduce((a, b) => (b.ano < a.ano ? b : a));
+};
+/* Fallback Selic (JSON antigo, sem selic_janelas): escada de
+   decisões sustenta 12 meses (nível vigente há 12 meses e
+   mín–máx do período) e a última mudança; ciclo é contra a
+   mínima da faixa histórica do contexto. "Decisão" aqui é a
+   última mudança datada — sem a data da última reunião na
+   edição, não se afirma manutenção que o JSON não traz. */
+function selicJanelasFallbackH(tile) {
+  const atual = tile?.valorNum;
+  const dg = (tile?.escada?.degraus || [])
+    .filter((x) => Array.isArray(x) && typeof x[1] === "number");
+  const faixaCtx = tile && tile.posFaixa != null && tile.faixaMin &&
+    tile.faixaMax ? faixaNormH({min: tile.faixaMin, max: tile.faixaMax,
+      posicao: tile.posFaixa,
+      rotulo: String(tile.faixaJanela || "").replace(/^janela de /, "")},
+      "faixa histórica") : null;
+  if (atual == null || dg.length < 2)
+    return {janelas: {decisao: null, ano: null, m12: null,
+                      ciclo: null}, sufixos: {}};
+  const fim = dg[dg.length - 1][0];
+  const corte = (() => { const d = new Date(fim + "T00:00:00Z");
+    d.setUTCFullYear(d.getUTCFullYear() - 1);
+    return d.toISOString().slice(0, 10); })();
+  const vigentes = dg.filter(([data]) => data <= corte);
+  const nivel12 = vigentes.length ? vigentes[vigentes.length - 1][1]
+    : null;
+  const vals12 = dg.filter(([data]) => data > corte)
+    .map(([, v]) => v).concat(nivel12 ?? [], atual);
+  const min12 = Math.min(...vals12), max12 = Math.max(...vals12);
+  const m12 = nivel12 == null ? null : {delta: atual - nivel12,
+    faixa: max12 > min12 ? {min: min12, max: max12,
+      pos: Math.round((atual - min12) / (max12 - min12) * 100),
+      rot: "faixa 12 meses"} : null};
+  let mudanca = null;
+  for (let i = dg.length - 1; i > 0; i--)
+    if (dg[i][1] !== dg[i - 1][1]) { mudanca = i; break; }
+  const decisao = mudanca == null ? null
+    : {delta: dg[mudanca][1] - dg[mudanca - 1][1], faixa: faixaCtx};
+  const sufixos = mudanca == null ? {} : {decisao:
+    `na última mudança · ${dg[mudanca][0].slice(8, 10)}/${dg[mudanca][0].slice(5, 7)}/${dg[mudanca][0].slice(0, 4)}`};
+  const ciclo = faixaCtx ? {delta: atual - faixaCtx.min,
+    faixa: faixaCtx} : null;
+  /* Ano: nível vigente no fim de dezembro anterior, da escada. */
+  const anoAtual = Number(fim.slice(0, 4));
+  const vigDez = dg.filter(([data]) => data <= `${anoAtual - 1}-12-31`);
+  const nivelDez = vigDez.length ? vigDez[vigDez.length - 1][1] : null;
+  const valsAno = dg.filter(([data]) =>
+    data >= `${anoAtual}-01-01`).map(([, v]) => v)
+    .concat(nivelDez ?? [], atual);
+  const minAno = Math.min(...valsAno), maxAno = Math.max(...valsAno);
+  const ano = nivelDez == null ? null : {delta: atual - nivelDez,
+    faixa: maxAno > minAno ? {min: minAno, max: maxAno,
+      pos: Math.round((atual - minAno) / (maxAno - minAno) * 100),
+      rot: `faixa ${anoAtual}`} : null,
+    sufixo: `em ${anoAtual} até aqui`};
+  return {janelas: {decisao, ano, m12, ciclo}, sufixos};
+}
+/* Fallback IPCA (JSON antigo, sem ipca_janelas): mês do tile
+   "IPCA do mês" com a faixa dos meses do spark dele; 12 meses
+   do spark de 13 pontos do IPCA 12m (primeiro ponto = 12 meses
+   atrás, mín–máx do período). 4 anos sem delta na edição:
+   prazo null, riscado — a faixa histórica sozinha não vira
+   variação inventada. */
+function ipcaJanelasFallbackH(d, tile) {
+  const atual = tile?.valorNum;
+  const mesTile = (d.indicadores || [])
+    .find((t) => t.nome === "IPCA do mês");
+  const mesVal = parseNum(mesTile?.valor);
+  const sparkMes = (mesTile?.spark || [])
+    .filter((x) => typeof x === "number").slice(-12);
+  const faixaMes = sparkMes.length >= 6 &&
+    Math.max(...sparkMes) > Math.min(...sparkMes)
+    ? {min: Math.min(...sparkMes), max: Math.max(...sparkMes),
+       pos: Math.round((mesVal - Math.min(...sparkMes)) /
+         (Math.max(...sparkMes) - Math.min(...sparkMes)) * 100),
+       rot: "meses do ano"} : null;
+  const spark12 = (tile?.spark || [])
+    .filter((x) => typeof x === "number");
+  const faixa12 = spark12.length >= 6 &&
+    Math.max(...spark12) > Math.min(...spark12)
+    ? {min: Math.min(...spark12), max: Math.max(...spark12),
+       pos: Math.round((atual - Math.min(...spark12)) /
+         (Math.max(...spark12) - Math.min(...spark12)) * 100),
+       rot: "faixa 12 meses"} : null;
+  return {
+    mes: mesVal == null ? null : {delta: mesVal, faixa: faixaMes},
+    m12: atual == null || spark12.length < 13 ? null
+      : {delta: atual - spark12[spark12.length - 13], faixa: faixa12},
+    ano: null, a4: null};
+}
 function bigCard(c) {
-  const tile = c.tile;
-  const grafico = (tile && tile.escada && escadaHTML(tile.escada, true))
-    || sparkHTML(c.spark, true);
-  const janelaGrafico = tile && tile.escada && grafico
-    ? escadaRotulo(tile.escada, true) : c.janelaGrafico;
-  const titulo = tile && EXPLICA[tile.nomeOriginal]
-    ? explicaTile({...tile, nome: c.rot}) : esc(c.rot);
-  return `<div class="card big"><div class="cb-rot">${titulo}</div>
+  const titulo = c.tile && EXPLICA[c.tile.nomeOriginal]
+    ? explicaTile({...c.tile, nome: c.rot}, c.metodo) : esc(c.rot);
+  return `<div class="card big hh-card"><div class="cb-rot">${titulo}</div>
     <div class="cb-num">${esc(c.num)}${c.unidade ? ` <small>${esc(c.unidade)}</small>` : ""}</div>
     ${c.ref ? `<div class="cb-ref">${esc(c.ref)}</div>` : ""}
-    ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
-    <div class="big-contexto">${c.leitura ? `<p class="cb-ctx">${esc(c.leitura)}</p>` : ""}${c.faixa || ""}</div>
-    <div class="big-grafico">${grafico || ""}${grafico && janelaGrafico ? `<div class="t-janela">gráfico · ${janelaGrafico}</div>` : ""}</div>
+    ${c.seletor || ""}
+    ${apoiosHTMLH(c.apoios)}
   </div>`;
 }
 function expectativasAgenda(d) {
@@ -2482,13 +2738,6 @@ function cardsBrasilHTML(d) {
     }
     return null;
   };
-  /* Uma régua só: palavra e marcador leem a posição dentro da
-     faixa mín–máx exibida. Percentil (tempo no nível) brigava
-     com os dois e saiu da face. */
-  const posTxt = (f) => f.pos >= 98 ? "no topo" :
-    f.pos <= 2 ? "no fundo" : f.pos >= 80 ? "perto do topo" :
-    f.pos <= 20 ? "perto do fundo" : f.pos >= 60 ? "parte alta" :
-    f.pos <= 40 ? "parte baixa" : "meio";
   /* Horizontes de uma linha do "mudou" (curva, Ibovespa, dólar):
      exportador novo manda calculados; sem eles, dia/semana dos
      textos e mês do spark do indicador irmão, quando existe. */
@@ -2519,31 +2768,17 @@ function cardsBrasilHTML(d) {
       ano: hz.ano ?? null, ciclo: hz.ciclo ?? null,
     };
   };
-  const chip = (rot, v, pp) => v == null ? "" :
-    `<span class="cb-chip">${rot} <b class="${v > 0 ? "sobe" : v < 0 ? "cai" : "neutro-txt"}">${v > 0 ? "▲ +" : v < 0 ? "▼ −" : "● "}${fmt(Math.abs(v))}${pp ? " p.p." : "%"}</b></span>`;
-  /* Chips completos onde a série sustenta: dia/semana/mês/3m/12m/
-     ano/ciclo. Janela sem base real não vira chip; a ausência é
-     declarada uma vez embaixo da grade, não em cada card. */
-  const chips = (hz, pp, extra, desde) =>
-    [chip("dia", hz.dia, pp), chip("semana", hz.semana, pp),
-     chip("mês", hz.mes, pp), chip("3m", hz.meses3, pp),
-     chip("12m", hz.meses12, pp), chip("ano", hz.ano, pp),
-     chip("ciclo", hz.ciclo, pp), extra || ""]
-      .filter(Boolean).join("");
-  /* Dólar/Ibovespa: nível e dia/semana estão no big4 logo acima
-     (número do dia); no card didático ficam mês em diante, faixa
-     com o "agora" de âncora e o ensino — fato uma vez. */
-  const chipsLongos = (hz, pp) =>
-    [chip("mês", hz.mes, pp), chip("3m", hz.meses3, pp),
-     chip("12m", hz.meses12, pp), chip("ano", hz.ano, pp),
-     chip("ciclo", hz.ciclo, pp)].filter(Boolean).join("");
-  /* Marcador na faixa + percentil declarado (Kriterion Quant:
-     faixa histórica com marcador e percentil dizem onde o nível
-     está sem inventar índice). Percentil só vem com série
-     suficiente do exportador. */
-  const faixaHTML = (f, fmtPonta, atual) => !f ? "" :
-    `<div class="barra"><span style="left:${Math.max(0, Math.min(100, f.pos))}%"></span></div>
-     <div class="cb-faixa"><span>${esc(fmtPonta(f.min))}</span><span>faixa: ${esc(f.rot)}${atual ? ` · agora ${esc(atual)}` : ""}</span><span>${esc(fmtPonta(f.max))}</span></div>`;
+  /* Híbrido H: chips de horizonte e faixa solta viram seletor
+     segmentado (dia·sem·mês·mês ant.·ano·12m) + barrinha G com
+     marcador rotulado; variação e faixa mudam juntas. Dólar e
+     Ibovespa ganham o seletor sem repetir o nível do big4 —
+     fato uma vez vale pro número, seletor é leitura de prazo.
+     Método no clique ⓘ do rótulo, não em nota na face. */
+  const seletorDe = (entry, hz, unidade, fmtPonta, stale, spark) =>
+    seletorHTMLH({prazos: PRAZOS_H.diario,
+      janelas: janelasDeH(entry, hz, stale, spark),
+      inicial: "semana", unidade, fmtPonta});
+  const infoMetodo = `<details class="conceito explica hh-info"><summary><span class="info-i" title="como ler o seletor de prazo">i</span></summary><div class="det">${esc(METODO_H.diario)}</div></details>`;
   /* Referência de hoje com coleta da manhã não é fechamento:
      Brent/VIX de 23/12 às 10:14 vinham rotulados "fechamento".
      Regra pela data da edição (vale mesmo se a flag parcial do
@@ -2588,12 +2823,12 @@ function cardsBrasilHTML(d) {
   /* Card sem dado some da grade; a ausência vira um aviso único
      embaixo dela, sem cartões de travessão. */
   const faltantes = [];
-  const card = (c) => `<article class="cb-card${c.largo ? " cb-largo" : ""}">
-    <div class="cb-rot">${esc(c.rot)}</div>
+  const card = (c) => `<article class="cb-card hh-card${c.largo ? " cb-largo" : ""}">
+    <div class="cb-rot hh-rot"><span>${esc(c.rot)}</span>${infoMetodo}</div>
     ${c.num ? `<div class="cb-num${c.falta ? " cb-num-falta" : ""}">${c.num}</div>` : ""}
     ${c.ref ? `<div class="cb-ref">${esc(c.ref)}</div>` : ""}
-    ${c.chips ? `<div class="cb-chips">${c.chips}</div>` : ""}
-    ${c.faixa || ""}
+    ${c.seletor || ""}
+    ${c.extra ? `<p class="cb-extra">${c.extra}</p>` : ""}
     ${c.ctx ? `<p class="cb-ctx">${c.ctx}</p>` : ""}
     ${c.porqueHoje || ""}
     ${bloco("O que é", c.que)}
@@ -2630,8 +2865,7 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(pre10m),
     num: `${fmt(pre10)}% <small>ao ano</small>`,
     ref: `curva ANBIMA${pre10m?.referencia ? " · " + pre10m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
-    chips: chips(hzPre, true),
-    faixa: faixaHTML(faixaDe(pre10m), (v) => `${fmt(v)}%`),
+    seletor: seletorDe(pre10m, hzPre, " p.p.", (v) => `${fmt(v)}%`),
     ctx: leitura(
       [selic == null ? "" : pre10 > selic
         ? `Acima da Selic (${fmt(selic)}%) — o mercado cobra prêmio pra emprestar por 10 anos.`
@@ -2664,9 +2898,9 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(real5m),
     num: `${fmt(real5)}% <small>acima da inflação</small>`,
     ref: `curva ANBIMA${real5m?.referencia ? " · " + real5m.referencia : d.curva?.data ? " · " + d.curva.data : ""}`,
-    chips: chips(hzReal, true, embutida == null ? "" :
-      `<span class="cb-chip cb-chip-extra">inflação embutida <b>${fmt(embutida)}% a.a.</b></span>`),
-    faixa: faixaHTML(faixaDe(real5m), (v) => `${fmt(v)}%`),
+    seletor: seletorDe(real5m, hzReal, " p.p.", (v) => `${fmt(v)}%`),
+    extra: embutida == null ? ""
+      : `inflação embutida <b>${fmt(embutida)}% a.a.</b>`,
     ctx: leitura(
       [embutida == null ? "" : embutida > 4.5
         ? "Inflação embutida acima do teto da meta (4,50%) — o mercado não acredita em inflação na meta em 5 anos."
@@ -2704,8 +2938,9 @@ function cardsBrasilHTML(d) {
        do dia da referência, nunca parcial intraday). */
     num: "", ref: dolarM?.referencia
       ? `PTAX venda · fechamento · ${dolarM.referencia}` : "",
-    chips: chipsLongos(hzDolar, false),
-    faixa: faixaHTML(faixaDolar, (v) => `R$ ${fmt(v)}`, `R$ ${fmt(dolar, 4)}`),
+    seletor: seletorDe(dolarM, hzDolar, "%",
+      (v, ehMax) => ehMax ? fmt(v) : `R$ ${fmt(v)}`, false,
+      dolarInd?.spark),
     ctx: leitura(
       faixaDolar
         ? faixaDolar.pos >= 60
@@ -2739,8 +2974,8 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(ibovM),
     num: "", ref: ibovM?.referencia
       ? `B3 · ${refFoto(ibovM.referencia, ibovM.parcial)}` : "",
-    chips: chipsLongos(hzIbov, false),
-    faixa: faixaHTML(faixaIbov, (v) => fmt(v, 0), fmt(ibov, 0)),
+    seletor: seletorDe(ibovM, hzIbov, "%", (v) => fmt(v, 0), false,
+      ibovInd?.spark),
     ctx: leitura(
       ruido ? "Dia e semana em direções opostas — ruído, não tendência." : ""),
     que: "Índice das ações mais negociadas da B3 — bancos, Petrobras e Vale pesam muito. Não é “a bolsa inteira”.",
@@ -2772,8 +3007,9 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(ust),
     num: `${fmt(ustVal)}% <small>ao ano</small>`,
     ref: `Treasury 10a${(ust?.referencia || ind["UST 10a"]?.referencia) ? " · " + refFoto(ust?.referencia || ind["UST 10a"].referencia, ust?.parcial) : ""}`,
-    chips: chips(hzUst, true),
-    faixa: faixaHTML(faixaUst, (v) => `${fmt(v)}%`),
+    seletor: seletorDe(ust, hzUst, " p.p.", (v) => `${fmt(v)}%`,
+      ust && diasUteisAteEdicao(ust.referencia) >= 3,
+      ind["UST 10a"]?.spark),
     ctx: leitura(
       diferenca != null
         ? `Diferença pro juro longo brasileiro de ${fmt(diferenca)} p.p. — é o prêmio pra ficar no Brasil.`
@@ -2801,8 +3037,7 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(brent),
     num: `US$ ${fmt(brentVal)}`,
     ref: refFoto(brent?.referencia, brent?.parcial),
-    chips: chips(hzBrent, false),
-    faixa: faixaHTML(faixaBrent, (v) => `US$ ${fmt(v)}`),
+    seletor: seletorDe(brent, hzBrent, "%", (v) => `US$ ${fmt(v)}`),
     ctx: leitura(
       hzBrent.dia != null && Math.abs(hzBrent.dia) >= 2
         ? `${hzBrent.dia < 0 ? "Queda" : "Alta"} forte ${brent?.parcial || (brent?.referencia === hojeEdicao && (horaEdicao == null || horaEdicao < 18)) ? "hoje, ainda no parcial — dia parcial não fecha tendência" : "no fechamento"}${hzBrent.semana != null && hzBrent.semana * hzBrent.dia < 0 ? `, ainda ${hzBrent.semana > 0 ? "acima" : "abaixo"} do nível de uma semana atrás` : ""}.`
@@ -2832,8 +3067,9 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(vix),
     num: `${fmt(vixVal, 1)} <small>pontos</small>`,
     ref: refFoto(vix?.referencia || ind["VIX"]?.referencia, vix?.parcial),
-    chips: chips(hzVix, false),
-    faixa: faixaHTML(faixaVix, (v) => fmt(v, 1)),
+    seletor: seletorDe(vix, hzVix, "%", (v) => fmt(v, 1),
+      vix && diasUteisAteEdicao(vix.referencia) >= 3,
+      ind["VIX"]?.spark),
     ctx: leitura(
       vixVal < 20 ? "Abaixo de 20 — medo baixo."
         : vixVal < 30 ? "Entre 20 e 30 — atenção, proteção ficou cara."
@@ -2861,8 +3097,8 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(minerio),
     num: `US$ ${fmt(minerioVal)} <small>/t</small>`,
     ref: `futuro CME 62% Fe CFR China · ${refFoto(minerio.referencia, minerio.parcial)}`,
-    chips: chips(hzMinerio, false),
-    faixa: faixaHTML(faixaMinerio, (v) => `US$ ${fmt(v, 0)}`),
+    seletor: seletorDe(minerio, hzMinerio, "%",
+      (v) => `US$ ${fmt(v, 0)}`),
     ctx: "",
     que: "Preço do minério que a China compra do Brasil (futuro CME 62% Fe, entregue na China — não é o preço à vista).",
     porque: "Minério sobe → <strong>Vale e balança comercial ganham</strong> → dólar entra, real ajuda. O canal China→Brasil mais direto — mais que qualquer índice asiático.",
@@ -2894,11 +3130,11 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(di),
     num: `${fmt(diVal)}% <small>ao ano</small>`,
     ref: `B3 · ${refFoto(di.referencia, di.parcial)}`,
-    chips: chips({dia: hzDI.dia ?? parseNum(semBp(String(di.delta || ""))),
-      semana: hzDI.semana, mes: hzDI.mes, meses3: hzDI.meses3,
-      meses12: hzDI.meses12, ano: hzDI.ano, ciclo: hzDI.ciclo}, true,
-      diCurto ? `<span class="cb-chip cb-chip-extra">${esc(diCurto.rotulo.replace("DI futuro ", "").replace(" (B3)", ""))} <b>${fmt(parseNum(diCurto.valor))}%</b></span>` : ""),
-    faixa: faixaHTML(faixaDe(di), (v) => `${fmt(v)}%`),
+    seletor: seletorDe(di, {dia: hzDI.dia ??
+        parseNum(semBp(String(di.delta || ""))),
+      semana: hzDI.semana, mes: hzDI.mes, meses12: hzDI.meses12},
+      " p.p.", (v) => `${fmt(v)}%`),
+    extra: diCurto ? `${esc(diCurto.rotulo.replace("DI futuro ", "").replace(" (B3)", ""))} <b>${fmt(parseNum(diCurto.valor))}%</b>` : "",
     ctx: leitura(selic == null ? "" : diVal < selic
       ? `Abaixo da Selic de hoje (${fmt(selic)}%): o mercado precifica juro menor no caminho até esse janeiro.`
       : diVal > selic
@@ -2919,10 +3155,10 @@ function cardsBrasilHTML(d) {
     porqueHoje: pqHoje(ifixM),
     num: `${fmt(parseNum(ifixM.valor), 0)} <small>pontos</small>`,
     ref: `B3 · ${refFoto(ifixM.referencia, ifixM.parcial)}`,
-    chips: chips({dia: hzIfix.dia ?? parseNum(semBp(String(ifixM.delta || ""))),
-      semana: hzIfix.semana, mes: hzIfix.mes, meses3: hzIfix.meses3,
-      meses12: hzIfix.meses12, ano: hzIfix.ano, ciclo: hzIfix.ciclo}, false),
-    faixa: faixaHTML(faixaIfix, (v) => fmt(v, 0)),
+    seletor: seletorDe(ifixM, {dia: hzIfix.dia ??
+        parseNum(semBp(String(ifixM.delta || ""))),
+      semana: hzIfix.semana, mes: hzIfix.mes,
+      meses12: hzIfix.meses12}, "%", (v) => fmt(v, 0)),
     ctx: leitura(faixaIfix
       ? faixaIfix.pos >= 60
         ? "Cota na parte alta do retrato — o carrego da renda fixa compete menos com ela aqui."
@@ -2937,17 +3173,9 @@ function cardsBrasilHTML(d) {
       ? `romper o topo da faixa (${fmt(faixaIfix.max, 0)} pontos) e ficar — sinal de que o juro longo aliviou de forma consistente.`
       : "o juro longo fechar de forma consistente — é o vento a favor da cota.",
   });
-  /* Padrão dos chips declarado uma vez (Wallace 23/12: conjunto
-     variava por ativo sem padrão visível). Ordem sempre dia ·
-     semana · mês · 3m · 12m · ano · ciclo; dólar/Ibovespa têm
-     dia/semana no big4 logo acima e aqui do mês em diante (fato
-     uma vez). Janela que a série não alcança não vira chip nem
-     "sem série" repetido em cada card — a ausência é esta nota. */
-  const notaChips = `<p class="nota cb-nota-chips">Chips de movimento sempre nesta ordem: dia · semana · mês · 3m · 12m · ano · ciclo. No dólar e no Ibovespa, dia e semana estão no card de cima; aqui, do mês em diante. Janela que a série não alcança fica fora — ausência não é zero. Ano = desde o fechamento de dezembro; ciclo = desde 18/09/2024, véspera da primeira alta da Selic.</p>`;
   return `<div class="cb-head"><h2>O que mexe com o Brasil</h2></div>
     <div class="cb-grade">${[cardPre, cardReal, cardDolar, cardIbov,
       cardUst, cardBrent, cardVix, cardMinerio, cardDI, cardIfix].join("")}</div>
-    ${notaChips}
     ${faltantes.length ? `<p class="nota">Sem dado nesta edição, fora da leitura: ${esc(faltantes.join(" · "))}.</p>` : ""}`;
 }
 function gradeHTML(d) {
@@ -3510,61 +3738,173 @@ function telaHoje(d) {
      nível/tendência e mecanismo ficam no card didático; aqui só
      nível, dia/semana e gráfico (Ibovespa mantém a distância da
      máxima de 5 anos, que o didático não repete). */
-  const movIbov = movDe("Ibovespa", ibov);
-  const movDolar = movDe("Dólar PTAX venda", dolar);
-  const cdiTicker = (d.ticker || []).find((t) => /CDI a\.a\./.test(t.rotulo || ""));
-  const cdi12 = c.ind["CDI 12 meses"];
   const proxIpca = (() => {
     const prox15 = agendaEfetiva(d).find((e) => /IPCA-15/i.test(e.evento || "") && !e.divulgado);
     return prox15 ? `próxima prévia (IPCA-15): ${String(prox15.data || "").slice(0, 5)}`
       : ipca?.prox ? `próximo IPCA cheio: ${ipca.prox}` : "";
   })();
+  const movIbov = movDe("Ibovespa", ibov);
+  const movDolar = movDe("Dólar PTAX venda", dolar);
+  /* Híbrido H: seletor por card + rodapé de 2 apoios reais.
+     Janelas do exportador quando vierem; JSON antigo cai nos
+     fallbacks (horizontes/faixa_12m, escada, spark). Apoio sem
+     campo na edição some, sem número inventado. */
+  const hzBig = (rot, tile, mov) => {
+    const hz = mudou[rot]?.horizontes || {};
+    return {dia: hz.dia ?? mov.dia, semana: hz.semana ?? mov.semana,
+            ano: hz.ano ?? null, meses12: hz.meses12 ?? null};
+  };
+  const selicJan = d.veredito?.selic_janelas
+    ? {janelas: janelasNormH(d.veredito.selic_janelas, PRAZOS_H.selic),
+       sufixos: {}}
+    : selicJanelasFallbackH(selic);
+  const ipcaJan = d.veredito?.ipca_janelas
+    ? janelasNormH(d.veredito.ipca_janelas, PRAZOS_H.ipca)
+    : ipcaJanelasFallbackH(d, ipca);
+  const ibovJan = janelasDeH(mudou["Ibovespa"],
+    hzBig("Ibovespa", ibov, movIbov), false, ibov?.spark);
+  const dolarJan = janelasDeH(mudou["Dólar PTAX venda"],
+    hzBig("Dólar PTAX venda", dolar, movDolar), false, dolar?.spark);
+  const focusSelic = focusLinhaH(d, /selic/i, "maior");
+  const focusCambio = focusLinhaH(d, /c[âa]mbio/i, "maior");
+  const focusIpca = focusLinhaH(d, /^ipca/i, "menor");
+  const boletim = d.focus?.boletim
+    ? `mediana Focus · boletim ${d.focus.boletim}` : "mediana Focus";
+  /* Exportador: proximo_copom {inicio, fim, decisao, fonte} do
+     calendário BCB coletado — a face mostra o intervalo da
+     reunião ("Copom 26–27/01"), não só o primeiro dia. String
+     (fixture/edição antiga) passa como veio. */
+  const copom = (() => {
+    const pc = d.veredito?.proximo_copom;
+    if (!pc) return "";
+    if (typeof pc === "string")
+      return /copom/i.test(pc) ? pc : `Copom ${pc}`;
+    const ini = String(pc.inicio || pc.data || pc.quando || "");
+    const fim = String(pc.fim || pc.decisao || "");
+    if (!ini) return "";
+    if (!fim || fim === ini) return `Copom ${ini.slice(0, 5)}`;
+    return ini.slice(3) === fim.slice(3)
+      ? `Copom ${ini.slice(0, 2)}–${fim.slice(0, 5)}`
+      : `Copom ${ini.slice(0, 5)}–${fim.slice(0, 5)}`;
+  })();
+  const juroReal = d.veredito?.juro_real_ex_ante;
+  const focusInfl12 = String(d.veredito?.juro_real_detalhe || "")
+    .match(/Focus espera para os próximos 12 meses \(([\d,]+%)/);
+  /* Apoios estruturados do exportador (veredito.apoio_big4, só
+     fonte aprovada) mandam; JSON antigo sem o campo cai na
+     derivação anterior (indicador/curva/leitura/ticker). */
+  const apoio = d.veredito?.apoio_big4 || {};
+  const embutida5 = apoio.breakeven_5a?.valor ??
+    parseNum(c.ind["Breakeven 5a (Fisher)"]?.valor) ??
+    (d.curva?.vertices || []).find((v) => v.anos === 5)?.breakeven ??
+    null;
+  const embutidaRef = apoio.breakeven_5a?.referencia
+    ? `curva ANBIMA ${String(apoio.breakeven_5a.referencia).slice(0, 5)}`
+    : "curva ANBIMA";
+  const maxIbov = apoio.ibovespa_maxima_5a?.valor != null
+    ? {valor: `${apoio.ibovespa_maxima_5a.distancia_pct < 0 ? "−" : "+"}${fmt(Math.abs(apoio.ibovespa_maxima_5a.distancia_pct), 1)}%`,
+       sub: `${fmt(apoio.ibovespa_maxima_5a.valor, 0)} em ${apoio.ibovespa_maxima_5a.data}`}
+    : (() => {
+        const m = String(ibov?.leitura || "").match(
+          /([\d,]+)% (abaixo|acima) da máxima de 5 anos \(([\d.]+) em (\d{2}\/\d{2}\/\d{4})\)/);
+        return m ? {valor: `${m[2] === "abaixo" ? "−" : "+"}${m[1]}%`,
+                    sub: `${m[3]} em ${m[4]}`} : null;
+      })();
+  const posIbov12 = ibovJan.m12?.faixa?.pos;
+  const diferenca = apoio.diferencial_br_eua_10a?.valor_bp != null
+    ? apoio.diferencial_br_eua_10a.valor_bp / 100
+    : (() => {
+        const t = c.ind["Diferencial BR–EUA 10a"];
+        const v = parseNum(t?.valor);
+        if (v != null) return /bp/.test(t.valor || "") ? v / 100 : v;
+        const tk = (d.ticker || [])
+          .find((x) => /DIF\. BR/.test(x.rotulo || ""));
+        return parseNum(tk?.valor);
+      })();
+  const diferencaSub = apoio.diferencial_br_eua_10a?.referencia
+    ? `prêmio do juro longo · ${String(apoio.diferencial_br_eua_10a.referencia).slice(0, 5)}`
+    : "prêmio do juro longo";
   const big4 = [
     selic && bigCard({
-      rot: "Selic · taxa básica", tile: selic, spark: selic.caminho,
+      rot: "Selic · taxa básica", tile: selic, metodo: METODO_H.selic,
       num: selic.valor.replace(" a.a.", ""), unidade: "ao ano",
       ref: selic.referencia || refDe(selic),
-      /* CDI não é horizonte do card: é a referência de rendimento
-         do pós-fixado — chip tracejado (cb-chip-extra) e verbo
-         "rendeu", pra não disfarçar de chip dia/semana. */
-      chips: (selic.delta ? chipBigTexto("dia", selic.delta) : "") +
-        (cdi12 && /\d/.test(cdi12.valor || "")
-          ? chipBigTexto("pós-fixado · CDI 12m rendeu", cdi12.valor, true)
-          : cdiTicker ? chipBigTexto("pós-fixado · CDI ao ano",
-                                     cdiTicker.valor, true) : ""),
-      faixa: faixaBig(selic),
+      seletor: seletorHTMLH({prazos: PRAZOS_H.selic,
+        janelas: selicJan.janelas, inicial: "decisao",
+        unidade: " p.p.", valor: selic.valorNum,
+        sufixos: selicJan.sufixos, eraPrazos: ["ano", "m12"],
+        fmtPonta: (v) => `${fmt(v)}%`}),
+      apoios: [
+        juroReal && {rot: "Juro real esperado", valor: juroReal,
+          sub: focusInfl12
+            ? `Selic menos inflação Focus 12m (${focusInfl12[1]})`
+            : "Selic menos inflação esperada (Focus 12m)"},
+        focusSelic && {rot: `Focus · Selic fim/${focusSelic.ano}`,
+          valor: `${focusSelic.mediana}%`,
+          sub: copom || boletim},
+      ],
     }),
     ipca && bigCard({
-      rot: "Inflação · IPCA 12 meses", tile: ipca, spark: ipca.caminho,
+      rot: "Inflação · IPCA 12 meses", tile: ipca, metodo: METODO_H.ipca,
       num: ipca.valor,
       ref: [ipca.refData ? `ref. ${ipca.refData}` : "", proxIpca]
         .filter(Boolean).join(" · "),
-      chips: chipBig("vs mês anterior", parseNum(ipca.delta), " p.p."),
-      leitura: ipca.selo
-        ? `${ipca.selo.charAt(0).toUpperCase() + ipca.selo.slice(1)}.` : "",
-      faixa: faixaBig(ipca), janelaGrafico: janelaHTML(ipca),
+      seletor: seletorHTMLH({prazos: PRAZOS_H.ipca,
+        janelas: ipcaJan, inicial: "m12", unidade: " p.p.",
+        valor: ipca.valorNum, eraPrazos: ["m12", "a4"],
+        sufixos: {mes: "no mês fechado divulgado"},
+        unidades: {mes: "%", ano: "%"},
+        marcadorExtra: (prazo) => (prazo === "m12" || prazo === "a4") &&
+          ipca.valorNum != null && ipca.valorNum > 4.5
+          ? "acima do teto" : "",
+        fmtPonta: (v) => `${fmt(v)}%`}),
+      apoios: [
+        {rot: "Meta / teto", valor: "3,00% / 4,50%",
+         sub: ipca.valorNum == null ? ""
+           : ipca.valorNum > 4.5 ? "acima do teto"
+           : ipca.valorNum >= 1.5 ? "dentro da faixa da meta"
+           : "abaixo do piso"},
+        embutida5 != null
+          ? {rot: "Inflação embutida 5a", valor: `${fmt(embutida5)}%`,
+             sub: focusIpca
+               ? `${embutidaRef} · Focus ${focusIpca.ano}: ${focusIpca.mediana}%`
+               : embutidaRef}
+          : focusIpca && {rot: `Focus · IPCA ${focusIpca.ano}`,
+              valor: `${focusIpca.mediana}%`, sub: boletim},
+      ],
     }),
     ibov && bigCard({
-      rot: "Ibovespa", tile: ibov, spark: ibov.caminho,
+      rot: "Ibovespa", tile: ibov, metodo: METODO_H.diario,
       num: ibov.valor.replace(" pts", ""), unidade: "pontos",
       ref: fechamentoDe(ibov),
-      chips: chipBig("dia", movIbov.dia, "%") +
-        chipBig("semana", movIbov.semana, "%"),
-      leitura: /máxima/.test(ibov.selo || "")
-        ? `${ibov.selo.replace(/^-/, "▼ −")}.` : "",
-      faixa: faixaGraficoBig(ibov, (v) => fmt(v, 0)),
-      janelaGrafico: janelaHTML(ibov),
+      seletor: seletorHTMLH({prazos: PRAZOS_H.diario,
+        janelas: ibovJan, inicial: "semana", unidade: "%",
+        fmtPonta: (v) => fmt(v, 0)}),
+      apoios: [
+        maxIbov && {rot: "Da máxima de 5 anos",
+          valor: maxIbov.valor, sub: maxIbov.sub},
+        posIbov12 != null && {rot: "Posição na faixa 12m",
+          valor: marcadorH(posIbov12),
+          sub: posIbov12 <= 20 ? "perto do piso do ano"
+            : posIbov12 >= 80 ? "perto do topo do ano"
+            : "sem extremo no ano"},
+      ],
     }),
     dolar && bigCard({
-      rot: "Dólar · PTAX venda", tile: dolar, spark: dolar.caminho,
+      rot: "Dólar · PTAX venda", tile: dolar, metodo: METODO_H.diario,
       num: dolar.valorNum != null
         ? `R$ ${dolar.valorNum.toFixed(4).replace(".", ",")}` : dolar.valor,
       ref: fechamentoDe(dolar),
-      chips: chipBig("dia", movDolar.dia, "%") +
-        chipBig("semana", movDolar.semana, "%"),
-      faixa: faixaGraficoBig(dolar,
-        (v, ehMax) => ehMax ? fmt(v) : `R$ ${fmt(v)}`),
-      janelaGrafico: janelaHTML(dolar),
+      seletor: seletorHTMLH({prazos: PRAZOS_H.diario,
+        janelas: dolarJan, inicial: "semana", unidade: "%",
+        fmtPonta: (v, ehMax) => ehMax ? fmt(v) : `R$ ${fmt(v)}`}),
+      apoios: [
+        focusCambio && {rot: `Focus · câmbio fim/${focusCambio.ano}`,
+          valor: `R$ ${focusCambio.mediana}`, sub: boletim},
+        diferenca != null && {rot: "Diferencial BR–EUA 10a",
+          valor: `${fmt(diferenca)} p.p.`,
+          sub: diferencaSub},
+      ],
     }),
   ].filter(Boolean).join("");
   /* Ordem (23/12): motorista do dia (manchete + big4) -> cards
@@ -3572,7 +3912,6 @@ function telaHoje(d) {
      Grade de indicadores é biblioteca: vem depois. */
   return `<h1>${esc(frase)}${/[.!?]$/.test(frase) ? "" : "."}</h1><p class="sub">${esc(sub)}</p>
     <section class="big4">${big4}</section>
-    <p class="nota big4-regra">Gráfico no ritmo da série: 30 pregões no mercado diário, 12 meses na inflação mensal, escada de decisões no ciclo da Selic. A faixa longa de dólar e Ibovespa fica no card abaixo; aqui entra o mín–máx do gráfico.</p>
     ${segundaHTML(d)}
     <section class="cb-wrap">${cardsBrasilHTML(d)}</section>
     <section class="agenda-wrap">${agendaHTML(d)}</section>
@@ -4833,7 +5172,7 @@ function render() {
   $("#app").innerHTML = bannerFrescorHTML(DADOS) + (r === "brasil" ? telaBrasil(DADOS)
     : r === "alocacao" ? telaAlocacao(DADOS)
     : r === "dados" ? telaDados(DADOS) : telaHoje(DADOS));
-  if (r === "hoje") ligarMontador(DADOS);
+  if (r === "hoje") { ligarMontador(DADOS); ligarSeletoresH(); }
   if (r === "brasil") { ligarCopiarFrases(); ligarBotoesMontador(); }
   if (r === "alocacao") { ligarSimulador(DADOS); ligarBotoesMontador(); }
   window.scrollTo(0, 0);

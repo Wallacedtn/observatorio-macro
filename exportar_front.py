@@ -42,6 +42,10 @@ FORA = "fora da leitura aprovada"
 # o último vértice usual é 2.394 DU (9,5a) para o "~10a". Além de um
 # passo (0,5a) o vértice fica fora — renomear 8a/9a para 10a inventa dado.
 TOLERANCIA_VERTICE_DU = 126
+# Híbrido H (23/12/2026): janela sem sustentação é null, mas a
+# chave sempre existe — o front não precisa adivinhar ausência.
+JANELAS_NULAS = {"dia": None, "semana": None, "mes": None,
+                 "mes_ant": None, "ano": None, "m12": None}
 
 
 def _vertice_na_tolerancia(vertice) -> bool:
@@ -2811,6 +2815,255 @@ class Exportador:
         return ("Sem gatilho novo hoje",
                 "Nenhum dado de alto impacto na agenda de 30 dias.")
 
+    # --------------------------------------- janelas Selic/IPCA (H)
+    def _reunioes_copom(self) -> list:
+        """Reuniões do Copom do calendário BCB coletado (agenda).
+
+        Dias consecutivos de "Copom (reunião)" formam uma reunião
+        (início, fim=decisão). Sem agenda aprovada ou sem o evento
+        na base, lista vazia — decisão/próximo Copom viram null
+        declarado, nunca data de memória.
+        """
+        term = self.m["term"]
+        if not self.ok(term.SRC_AGENDA):
+            return []
+        raw = term.read_csv(self.raiz, "data/agenda/agenda_releases.csv")
+        if raw.empty or not {"data", "evento"} <= set(raw.columns):
+            return []
+        copom = raw[raw["evento"].astype(str)
+                    .str.contains("Copom (reunião)", regex=False)]
+        datas = sorted({self.pd.Timestamp(d).normalize() for d in
+                        self.pd.to_datetime(copom["data"],
+                                            errors="coerce").dropna()})
+        reunioes = []
+        for dia in datas:
+            if reunioes and (dia - reunioes[-1][1]).days == 1:
+                reunioes[-1] = (reunioes[-1][0], dia)
+            else:
+                reunioes.append((dia, dia))
+        return reunioes
+
+    def _proximo_copom(self):
+        """Próxima reunião do Copom (a agenda de 30 dias pode não
+        alcançá-la; o calendário coletado alcança)."""
+        hoje = self.pd.Timestamp(self.agora.replace(tzinfo=None)).normalize()
+        for inicio, fim in self._reunioes_copom():
+            if fim >= hoje:
+                return {"inicio": inicio.strftime("%d/%m/%Y"),
+                        "fim": fim.strftime("%d/%m/%Y"),
+                        "decisao": fim.strftime("%d/%m/%Y"),
+                        "fonte": "calendário do BCB (agenda coletada)"}
+        return None
+
+    def _selic_janelas(self) -> dict:
+        """{decisao, ano, m12, ciclo} da Selic meta, delta em p.p.
+
+        decisao: variação da última decisão do Copom (0 se manteve),
+        lida da série contra o calendário coletado; faixa = mín–máx
+        de toda a série disponível, rotulada pelo que ela sustenta.
+        ano: ano-calendário até aqui contra o nível no fechamento
+        de dezembro anterior, faixa do ano. m12: vs ~12 meses
+        atrás, faixa 12 meses. ciclo: desde a mínima do ciclo de
+        alta, faixa do ciclo. Sem base aprovada ou sem observação
+        na tolerância, janela null.
+        """
+        term, abertura = self.m["term"], self.m["abertura"]
+        nulas = {"decisao": None, "ano": None, "m12": None,
+                 "ciclo": None}
+        if not self.ok(term.SRC_SELIC):
+            return nulas
+        frame = self._serie("data/curto_prazo/selic_meta_aa.csv")
+        if frame is None or len(frame) < 2:
+            return nulas
+        pairs = list(zip(frame["data"], frame["valor"]))
+        por_data = abertura._pares_limpos(pairs)
+        datas = sorted(por_data)
+        ultima, atual = datas[-1], por_data[datas[-1]]
+        out = dict(nulas)
+        # Decisão: última reunião encerrada antes da última
+        # observação (a série já reflete a decisão) e recente o
+        # bastante para o calendário não estar defasado.
+        hoje = self.pd.Timestamp(self.agora.replace(tzinfo=None)).normalize()
+        reunioes = [(i, f) for i, f in self._reunioes_copom()
+                    if f < ultima and f <= hoje
+                    and (ultima - f).days <= 120]
+        if reunioes:
+            fim = reunioes[-1][1]
+            antes = [d for d in datas if d <= fim]
+            depois = [d for d in datas if fim < d
+                      <= fim + self.pd.Timedelta(days=7)]
+            if antes and depois:
+                anos = (ultima - datas[0]).days / 365.25
+                rotulo = (f"faixa {round(anos)} anos" if anos >= 1.5
+                          else f"desde {_mes_ano(datas[0])}")
+                out["decisao"] = {
+                    "delta": round(por_data[depois[0]]
+                                   - por_data[antes[-1]], 4),
+                    "faixa": abertura.faixa_janela_de(
+                        pairs, rotulo=rotulo, min_obs=40)}
+        # Ano: base é o nível vigente no fim de dezembro anterior
+        # (última obs. de dezembro, perto do fim do mês); faixa
+        # mín–máx das observações do ano-calendário.
+        dez_ant = [d for d in datas
+                   if d.year == ultima.year - 1 and d.month == 12]
+        if dez_ant and (self.pd.Timestamp(ultima.year - 1, 12, 31)
+                        - dez_ant[-1]).days <= 10:
+            out["ano"] = {
+                "delta": round(atual - por_data[dez_ant[-1]], 4),
+                "faixa": abertura._faixa_periodo(
+                    por_data,
+                    [d for d in datas if d.year == ultima.year],
+                    atual, f"faixa {ultima.year}"),
+                "sufixo": f"em {ultima.year} até aqui"}
+        delta12 = abertura.horizontes_de(pairs, mode="pp").get("meses12")
+        if delta12 is not None:
+            out["m12"] = {"delta": delta12,
+                          "faixa": abertura.faixa_12m_rotulada(pairs)}
+        inicio_ciclo = self.pd.Timestamp(abertura.CICLO_INICIO)
+        minima_desde = self.pd.Timestamp(abertura.SELIC_MINIMA_INICIO)
+        alcanca = any(inicio_ciclo - self.pd.Timedelta(days=10)
+                      <= d <= inicio_ciclo for d in datas)
+        if alcanca and ultima > inicio_ciclo:
+            minima = min(v for d, v in por_data.items()
+                         if d >= minima_desde)
+            out["ciclo"] = {
+                "delta": round(atual - minima, 4),
+                "faixa": abertura.faixa_janela_de(
+                    pairs, rotulo="ciclo de alta", desde=inicio_ciclo,
+                    min_obs=40)}
+        return out
+
+    def _ipca_janelas(self) -> dict:
+        """{mes, ano, m12, a4} do IPCA no ritmo da série mensal.
+
+        mes: o mês fechado divulgado (não há mês corrente de
+        inflação antes da divulgação), delta em %. ano: acumulado
+        composto dos meses divulgados do ano-calendário, em %,
+        faixa do caminho do acumulado mês a mês. m12/a4: variação
+        do IPCA de 12 meses em p.p. Faixas mín–máx exatas."""
+        term = self.m["term"]
+        nulas = {"mes": None, "ano": None, "m12": None, "a4": None}
+        if not self.ok(term.SRC_IPCA):
+            return nulas
+        mensal = self._serie("data/precos/ipca_mensal_ibge.csv")
+        ipca12 = term.ipca_12m_series(self.raiz)
+        out = dict(nulas)
+
+        def faixa_obs(valores, atual, rotulo):
+            if len(valores) < 12:
+                return None
+            lo, hi = min(valores), max(valores)
+            if hi == lo:
+                return None
+            return {"min": round(lo, 4), "max": round(hi, 4),
+                    "posicao": round((atual - lo) / (hi - lo) * 100),
+                    "rotulo": rotulo}
+
+        if mensal is not None and len(mensal) >= 1:
+            valores = [float(v) for v in mensal["valor"]]
+            datas_m = [self.pd.Timestamp(d) for d in mensal["data"]]
+            ref = datas_m[-1]
+            out["mes"] = {
+                "delta": round(valores[-1], 4),
+                "faixa": faixa_obs(valores[-12:], valores[-1],
+                                   "meses do ano"),
+                "sufixo": (f"em {_mes_ano(ref)} · mês fechado "
+                           "divulgado")}
+            # Ano: acumulado composto dos meses divulgados do
+            # ano-calendário da última referência. Exige janeiro
+            # na base — acumulado parcial renomeado de ano, não.
+            do_ano = [(d, v) for d, v in zip(datas_m, valores)
+                      if d.year == ref.year]
+            if do_ano and do_ano[0][0].month == 1:
+                caminho, acumulado = [], 1.0
+                for _d, v in do_ano:
+                    acumulado *= 1 + v / 100
+                    caminho.append((acumulado - 1) * 100)
+                faixa_ano = None
+                if len(caminho) >= 2 and max(caminho) > min(caminho):
+                    faixa_ano = {
+                        "min": round(min(caminho), 4),
+                        "max": round(max(caminho), 4),
+                        "posicao": round(
+                            (caminho[-1] - min(caminho))
+                            / (max(caminho) - min(caminho)) * 100),
+                        "rotulo": f"acumulado {ref.year}"}
+                out["ano"] = {
+                    "delta": round(caminho[-1], 4),
+                    "faixa": faixa_ano,
+                    "sufixo": (f"acumulado em {ref.year} "
+                               f"até {_mes_ano(ref)}")}
+        if ipca12 is not None and len(ipca12) >= 13:
+            datas = [self.pd.Timestamp(d) for d in ipca12["data"]]
+            valores = [float(v) for v in ipca12["valor"]]
+            out["m12"] = {
+                "delta": round(valores[-1] - valores[-13], 4),
+                "faixa": faixa_obs(valores[-12:], valores[-1],
+                                   "faixa 12 meses")}
+            # 4 anos: base ~48 meses atrás (tolerância de 45 dias);
+            # sem observação lá, janela null — não renomeia a série
+            # mais curta de 4 anos.
+            alvo = datas[-1] - self.pd.DateOffset(months=48)
+            cand = [i for i, d in enumerate(datas)
+                    if alvo - self.pd.Timedelta(days=45) <= d <= alvo]
+            if cand:
+                janela4 = [v for d, v in zip(datas, valores)
+                           if d > alvo]
+                faixa4 = (faixa_obs(janela4, valores[-1],
+                                    "faixa 4 anos")
+                          if len(janela4) >= 40 else None)
+                out["a4"] = {
+                    "delta": round(valores[-1] - valores[cand[-1]], 4),
+                    "faixa": faixa4}
+        return out
+
+    def _apoio_big4(self) -> dict:
+        """Números de apoio do big4 em forma estruturada, só de
+        fonte real aprovada (o resto já vive em focus.linhas,
+        curva.vertices e veredito.juro_real_ex_ante)."""
+        term = self.m["term"]
+        apoio = {"diferencial_br_eua_10a": None,
+                 "ibovespa_maxima_5a": None, "breakeven_5a": None}
+        if self.ok(term.SRC_DIFERENCIAL):
+            spread = term.spread_series(self.raiz)
+            if not spread.empty:
+                last = spread.iloc[-1]
+                apoio["diferencial_br_eua_10a"] = {
+                    "valor_bp": round(float(last["spread_pb"]), 1),
+                    "referencia": self.pd.Timestamp(
+                        last["data"]).strftime("%d/%m/%Y")}
+        if self.ok(term.SRC_IBOV):
+            frame = self._serie("data/curto_prazo/ibovespa_ipea.csv")
+            if frame is not None and len(frame) >= 2:
+                ultima = self.pd.Timestamp(frame.iloc[-1]["data"])
+                janela = frame[frame["data"]
+                               > ultima - self.pd.DateOffset(years=5)]
+                # "5 anos" só se a série cobre ~5 anos; base curta
+                # não ganha o rótulo.
+                if not janela.empty and (
+                        ultima - self.pd.Timestamp(
+                            janela.iloc[0]["data"])).days >= 1640:
+                    maxima = janela.loc[janela["valor"].idxmax()]
+                    atual = float(frame.iloc[-1]["valor"])
+                    apoio["ibovespa_maxima_5a"] = {
+                        "valor": round(float(maxima["valor"])),
+                        "data": self.pd.Timestamp(
+                            maxima["data"]).strftime("%d/%m/%Y"),
+                        "distancia_pct": round(
+                            (atual / float(maxima["valor"]) - 1) * 100, 2)}
+        if self.ok(term.SRC_CURVAS):
+            curve = term.curve_data(self.raiz)
+            if curve:
+                v5 = next((v for v in curve["vertices"]
+                           if v["years"] == 5
+                           and _vertice_na_tolerancia(v)
+                           and v.get("breakeven") is not None), None)
+                if v5 is not None:
+                    apoio["breakeven_5a"] = {
+                        "valor": _round(v5["breakeven"]),
+                        "referencia": curve["date"].strftime("%d/%m/%Y")}
+        return apoio
+
     def veredito(self, data, allocation, agenda=None, mudou=None,
                  overnight=None, noticias=None):
         term, abertura = self.m["term"], self.m["abertura"]
@@ -3007,6 +3260,13 @@ class Exportador:
             "risco_prioritario": risks["priority"],
             "juro_real_ex_ante": (term.fmt_br(ex_ante, 2, "% a.a.")
                                   if ex_ante is not None else AUSENTE),
+            # Híbrido H: janelas com faixa exata (null sem base),
+            # próximo Copom do calendário coletado e apoio do big4
+            # estruturado — só fonte real aprovada.
+            "selic_janelas": self._selic_janelas(),
+            "ipca_janelas": self._ipca_janelas(),
+            "proximo_copom": self._proximo_copom(),
+            "apoio_big4": self._apoio_big4(),
             "leitura": leitura,
             "risco_elevados": risks["elevated_count"],
             "juro_real_detalhe": detalhe,
@@ -3048,6 +3308,7 @@ class Exportador:
                             else "estável"),
                 "semana": semana,
                 "horizontes": row.get("horizontes") or {},
+                "janelas": row.get("janelas") or dict(JANELAS_NULAS),
                 "faixa_12m": row.get("faixa_12m"),
                 "faixa_longa": row.get("faixa_longa"),
                 "spark_12m": row.get("spark_12m") or [],
@@ -3708,6 +3969,7 @@ class Exportador:
             # série datada; janela sem base é null, não vira chip e
             # a ausência é declarada na nota única sob a grade.
             "horizontes": r.get("horizontes") or {},
+            "janelas": r.get("janelas") or dict(JANELAS_NULAS),
             "faixa_12m": r.get("faixa_12m"),
             "faixa_longa": r.get("faixa_longa"),
             "spark_12m": r.get("spark_12m") or [],

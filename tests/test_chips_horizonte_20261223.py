@@ -1,12 +1,14 @@
-"""Frente 1 (23/12/2026): chips de horizonte e dólar.
+"""Frente 1 (23/12/2026): horizontes e dólar; front no híbrido H.
 
-Padrão adotado: ordem sempre dia · semana · mês · 3m · 12m · ano ·
-ciclo em todos os cards "O que mexe com o Brasil"; dólar/Ibovespa
-têm dia/semana no big4 e aqui do mês em diante (fato uma vez).
-Janela que a série não alcança não vira chip nem "sem série"
-repetido — ausência declarada uma vez na nota sob a grade.
-Dólar: mesma base/corte de dia em chip, big4, tile e ticker
-(pregão anterior até 10 dias; buraco maior, sem dia em nenhum).
+Backend (horizontes_de/mudou) segue como adotado: dia é o pregão
+anterior até 10 dias (buraco maior, sem dia em nenhum bloco —
+chip, big4, tile e ticker contam a mesma história) e ciclo só
+com base real. No front, os chips de horizonte viraram o
+seletor segmentado do híbrido H (dia · semana · mês · 12 meses
+em todos os cards "O que mexe com o Brasil", dólar/Ibovespa
+inclusive, sem repetir o nível do big4); janela que a série não
+alcança é botão riscado disabled, método no clique ⓘ e nenhuma
+nota metodológica na face.
 """
 import shutil
 import subprocess
@@ -77,6 +79,8 @@ def test_horizontes_dolar_serie_desde_dez2024_sem_ciclo():
 
 
 def test_front_ordem_chips_nota_unica_e_ref_dolar():
+    # Nome histórico mantido; a gramática é a do híbrido H:
+    # seletor dia·semana·mês·12m, sem nota na face.
     node = shutil.which("node")
     assert node, "node necessário para exercitar o front"
     script = r"""
@@ -136,32 +140,41 @@ const d = {gerado_em: "2026-12-23T14:30:00-03:00",
      horizontes: hz, spark: []},
   ]};
 const html = cardsBrasilHTML(d);
-const ordem = ["dia", "semana", "mês", "3m", "12m", "ano", "ciclo"];
-// Cada card: chips de horizonte na ordem padrão, sem repetir.
+// Cada card: seletor na ordem dia·semana·mês·12 meses, sem chip.
 for (const card of html.split('<article class="cb-card').slice(1)) {
-  const rotulos = [...card.matchAll(/cb-chip[^"]*">([^ <]+) /g)]
-    .map((m) => m[1]).filter((r) => ordem.includes(r));
-  const idx = rotulos.map((r) => ordem.indexOf(r));
-  assert(idx.every((v, i) => i === 0 || v > idx[i - 1]),
-    "ordem quebrada: " + rotulos.join(","));
+  const prazos = [...card.matchAll(/data-prazo="(\\w+)"/g)]
+    .map((m) => m[1]);
+  assert.deepStrictEqual(prazos,
+    ["dia", "semana", "mes", "mes_ant", "ano", "m12"],
+    "ordem do seletor quebrada: " + prazos.join(","));
+  assert(!card.includes("cb-chip"), "chip fora do didático");
+  assert(card.includes("hh-info"), "método no clique ⓘ");
 }
-// Dólar/Ibovespa: aqui do mês em diante (dia/semana no big4).
-const dolarCard = html.split("DÓLAR · PTAX VENDA")[1] ||
-  html.split("Dólar · PTAX venda")[1];
-assert(dolarCard.includes("mês") && !dolarCard.split("cb-faixa")[0]
-  .includes(">dia "), "dólar repetiu dia/semana do big4");
+// Prazo sem base: riscado disabled com title, nunca zero nem
+// "sem série" repetido (pré/IPCA+/DI só têm o dia aqui).
+assert(html.includes('data-prazo="semana" disabled ') &&
+  html.includes('title="sem observação nesta janela"'),
+  "semana sem base riscada");
+assert(!html.includes("sem série"));
+// Dólar/Ibovespa: seletor completo no H, sem repetir o nível
+// do big4 (fato uma vez vale pro número).
+const dolarCard = html.split("Dólar · PTAX venda")[1]
+  .split("</article>")[0];
+assert(!dolarCard.includes("cb-num"), "dólar repetiu o nível do big4");
+assert(dolarCard.includes('data-prazo="dia"') &&
+  dolarCard.includes('data-prazo="m12"'), "seletor completo");
 // Referência datada do dólar: PTAX fechamento, nunca parcial.
 assert(html.includes("PTAX venda · fechamento · 22/12/2026"));
 assert(!/PTAX[^<]*parcial/.test(html));
-// Nota única do padrão + ausência declarada; sem "sem série"
-// repetido por card.
-assert(html.split("cb-nota-chips").length === 2);
-assert(html.includes("dia · semana · mês · 3m · 12m · ano · ciclo"));
-assert(html.includes("ausência não é zero"));
-assert(html.includes("ciclo = desde 18/09/2024"));
-assert(!html.includes("sem série"));
-// Chip extra (inflação embutida) distinto do horizonte.
-assert(html.includes("cb-chip-extra"));
+// Nota metodológica fora da face; método no ⓘ de cada card.
+assert(!html.includes("cb-nota-chips"));
+assert(!html.includes("ausência não é zero"));
+assert(html.includes("Prazo riscado não tem observação"));
+// Ciclo declarado no rótulo da faixa, não em chip de ciclo.
+assert(html.includes("desde 18/09/2024"));
+// Extra que não é horizonte (inflação embutida) segue como
+// linha própria, sem chip tracejado.
+assert(html.includes("inflação embutida <b>6,04% a.a.</b>"));
 console.log("chips-ok");
 `);
 """
@@ -173,9 +186,9 @@ console.log("chips-ok");
 
 def test_retorno_12m_alocacao_mesma_tolerancia_do_chip():
     # Origem: base do retorno 12m (Alocação) a até 30 dias do alvo,
-    # igual ao chip meses12 — buraco não vira 12m contra 14 meses.
+    # igual ao prazo meses12 — buraco não vira 12m contra 14 meses.
     src = (ROOT / "exportar_front.py").read_text(encoding="utf-8")
     trecho = src[src.index("def retorno_12m"):src.index("retornos = []")]
     assert "> 30" in trecho
     css = (ROOT / "front/app.css").read_text(encoding="utf-8")
-    assert ".cb-chip-extra" in css and ".cb-nota-chips" in css
+    assert ".cb-chip" not in css and ".hh-seg-btn:disabled" in css

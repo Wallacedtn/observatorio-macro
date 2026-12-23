@@ -2,7 +2,9 @@
 
 Faixa da janela mais longa honesta (ciclo desde 18/09/2024 onde a
 série alcança; desde dez/2024 onde ela começa; ANBIMA/DI sem faixa
-fabricada), chips dia/semana/mês/3m/12m/ano/ciclo, mês falso do
+fabricada), horizontes dia/semana/mês/3m/12m/ano/ciclo no
+backend (front no híbrido H: seletor dia·semana·mês·12 meses),
+mês falso do
 pré corrigido, selos fato com canal macro, agenda Anterior |
 Esperado | Resultado com barra de surpresa, frases genéricas fora.
 """
@@ -176,13 +178,18 @@ console.log("agenda-ok");
 
 
 def test_front_cards_faixa_e_chips():
+    # Nome histórico; front no híbrido H (seletor, sem chips).
     app = (ROOT / "front/app.js").read_text(encoding="utf-8")
     assert "faixa_longa" in app and "percentil" in app
-    assert 'chip("ciclo"' in app and 'chip("ano"' in app
-    assert 'chip("12m"' in app and 'chip("3m"' in app
-    # Dólar/Ibovespa sem repetir dia/semana do big4.
-    assert "chipsLongos(hzDolar" in app
-    assert "chipsLongos(hzIbov" in app
+    assert "cb-chip" not in app and "chipsLongos" not in app
+    # Seletor dos prazos do cliente: dia·sem·mês·mês ant.·ano·12m
+    # (rótulo curto, nome inteiro no title/aria).
+    assert '["mes_ant", "mês ant.", "mês passado fechado"]' in app
+    assert '["ano", "ano", "ano até aqui"]' in app
+    assert '["m12", "12m", "últimos 12 meses"]' in app
+    # Dólar/Ibovespa: seletor completo sem repetir o nível do big4.
+    assert "seletorDe(dolarM, hzDolar" in app
+    assert "seletorDe(ibovM, hzIbov" in app
     # Mês falso do pré: gate de distância no front e no exportador.
     assert "gap >= 23 && gap <= 37" in app
     css = (ROOT / "front/app.css").read_text(encoding="utf-8")

@@ -582,13 +582,6 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-num small{font-size:14px;color:var(--txt2);font-weight:700}
 .cb-num-falta{color:var(--mut2)}
 .cb-ref{font-size:11.5px;color:var(--mut2)}
-.cb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 4px}
-.cb-chip{font-size:12px;border:1px solid #2b3d5c;border-radius:999px;padding:3px 9px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
-.cb-chip b{font-weight:800}
-/* Chip que não é horizonte (inflação embutida, jan curto do DI):
-   tracejado pra não quebrar a leitura da ordem dia→ciclo. */
-.cb-chip-extra{border-style:dashed}
-.cb-nota-chips{margin-top:12px}
 .cb-card .barra{margin:12px 0 5px}
 .cb-faixa{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut2);font-variant-numeric:tabular-nums}
 .cb-ctx{font-size:12.5px;color:var(--txt2);margin-top:8px;line-height:1.45}
@@ -706,7 +699,6 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .biblioteca>summary{cursor:pointer;color:#a7b4c8;font-size:14px;font-weight:650}
 .biblioteca .secao{margin-top:16px}
 .cons-frente{display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;align-items:center}
-.cb-card .cb-chips:empty{display:none}
 @media(max-width:760px){.ag-feriado{padding:9px 16px}.biblioteca{padding:12px}}
 
 /* Rodada ciclo/faixa 23/12: agenda com Anterior | Esperado |
@@ -740,29 +732,21 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .cb-porquehoje a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cb-pq-meta{color:var(--muted,#888);font-size:12px}
 
-/* Big4 no padrão dos cards didáticos (23/12): mesma gramática
-   cb-* (rótulo/número/ref/chips/leitura/faixa), gráfico alinhado
-   embaixo nos quatro, breakpoints da grade didática. O tripé
-   clicável do rótulo fica, sem o sublinhado pontilhado. */
+/* Big4 (23/12, híbrido H abaixo): rótulo/número/ref cb-* +
+   seletor segmentado e barrinha G; breakpoints da grade
+   didática. O tripé clicável do rótulo fica, sem o sublinhado
+   pontilhado. */
 .big4{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .big{display:flex;flex-direction:column;min-width:0;padding:16px}
 .big .cb-rot details.conceito summary{font-size:inherit;color:inherit}
 .big .cb-rot .palavra{border-bottom:0}
 .big .barra{margin:12px 0 5px}
-/* Contexto (leitura + faixa) com altura comum e faixa alinhada
-   embaixo nos quatro: sem leitura, o espaço fica acima da faixa,
-   não um buraco entre chips e gráfico. */
-.big-contexto{display:flex;flex-direction:column;justify-content:flex-end;min-height:58px}
-.big4-regra{margin-top:8px}
-.big-grafico{margin-top:auto;padding-top:10px}
-.big-grafico .spark{margin:0}
 .big .t-janela{margin-top:4px}
 @media(max-width:1020px){.big4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .big .cb-rot{font-size:11px}
   .big .cb-num{font-size:23px}
   .big .cb-num small{font-size:12px;white-space:nowrap}
-  .big .cb-chip{font-size:10.5px;padding:3px 6px}
   .big .cb-faixa{font-size:10px;gap:4px}
   .big .cb-faixa span:nth-child(2){text-align:center;line-height:1.25}
 }
@@ -774,3 +758,65 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 @media(max-width:600px){.cb-largo{grid-column:span 1}}
 /* Respostas: 4 números em card de meia largura viram 2x2, não 3+1 órfão */
 .resp-nums:has(>.resp-num:nth-child(4):last-child):not(.cenario-nums){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Híbrido H (Wallace 23/12/2026, protótipo aprovado): base E
+   terminal premium (gradiente, fio de luz no topo, número
+   grande, rodapé com 2 apoios divididos por fio) + barrinha G
+   (trilha grossa 10px, marcador rotulado) + seletor segmentado
+   de prazo por card. Vale pro big4 e pros didáticos "O que
+   mexe com o Brasil"; chips de horizonte e gráfico empilhado
+   saíram. Âmbar só ação/alerta (foco); direção verde/vermelho
+   na convenção do site (verde subiu, vermelho caiu). */
+.hh-card{position:relative;background:linear-gradient(165deg,#131d31,#0d1526 60%);border:1px solid #223254;border-radius:20px;padding:22px 20px 18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hh-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#3d6bff,#7aa2ff)}
+.big.hh-card .cb-num{font-size:40px;font-weight:850;letter-spacing:-.03em;margin:12px 0 2px}
+.big.hh-card .cb-num small{font-size:15px;color:#93a3bf;font-weight:600;letter-spacing:0}
+.cb-card.hh-card .cb-num{font-size:34px;font-weight:850;letter-spacing:-.03em;margin:12px 0 2px}
+.cb-card.hh-card.cb-largo .cb-num{font-size:38px}
+.hh-card .cb-rot{font-size:11px;font-weight:800;letter-spacing:.13em;color:#93a3bf}
+.hh-rot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hh-info{flex:none}
+.hh-info summary{list-style:none}
+.hh-info summary::-webkit-details-marker{display:none}
+.hh-seg{display:flex;background:#0a1222;border:1px solid #223254;border-radius:99px;padding:3px;margin:16px 0 0}
+/* Seis prazos do cliente: duas linhas de três, rótulo curto —
+   apertar seis numa linha só quebra no mobile e no big4. */
+.hh-seg-6{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;row-gap:2px}
+.hh-seg-btn{flex:1;background:none;border:0;color:#7d8aa5;font:inherit;font-size:11.5px;font-weight:750;padding:6px 2px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.hh-seg-btn.on{background:linear-gradient(180deg,#2c4a7d,#223d6b);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.hh-seg-btn:disabled{color:#3d4a63;cursor:not-allowed;text-decoration:line-through}
+.hh-seg-btn:focus-visible{outline:2px solid #f5b942;outline-offset:1px}
+.hh-delta{margin:14px 0 0;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;min-height:22px;line-height:1.35}
+.hh-delta-sub{font-size:12px;color:#7d8aa5;font-weight:600}
+.hh-faixa{margin:34px 0 6px;position:relative}
+.hh-faixa-vazia{min-height:47px;margin-top:34px}
+.hh-marcador{position:absolute;top:-24px;transform:translateX(-50%);font-size:11px;font-weight:800;color:#dbe6fb;background:#1b2a4a;border:1px solid #2e4470;padding:2px 8px;border-radius:99px;white-space:nowrap;transition:left .35s}
+.hh-marcador.hh-mk-esq{transform:translateX(-8%)}
+.hh-marcador.hh-mk-dir{transform:translateX(-92%)}
+.hh-trilha{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#16223c,#2c4a7d 55%,#4a74b8)}
+.hh-ponto{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid #0d1526;transform:translate(-50%,-50%);transition:left .35s}
+.hh-pontas{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#66748f;margin-top:8px;font-variant-numeric:tabular-nums}
+.hh-pontas>span:first-child,.hh-pontas>span:last-child{white-space:nowrap}
+.hh-faixa-rot{text-align:center}
+.cb-extra{margin-top:10px;font-size:12.5px;color:var(--txt2);font-variant-numeric:tabular-nums}
+.cb-extra b{color:var(--txt);font-weight:800}
+.hh-apoios{display:grid;grid-template-columns:1fr 1fr;margin-top:auto;padding-top:16px;border-top:1px solid #1e2c4a}
+.hh-apoios-um{grid-template-columns:1fr}
+.hh-apoio+.hh-apoio{border-left:1px solid #1e2c4a;padding-left:14px}
+.hh-apoio small{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#7d8aa5;font-weight:700;line-height:1.35;min-height:28px}
+.hh-apoio strong{display:block;font-size:19px;font-variant-numeric:tabular-nums;margin-top:3px}
+.hh-apoio span{font-size:11.5px;color:#93a3bf;line-height:1.35;display:block;margin-top:2px}
+@media(max-width:760px){
+  .hh-card{padding:18px 16px}
+  .big.hh-card .cb-num{font-size:24px;white-space:nowrap}
+  .big.hh-card .cb-num small{font-size:12px}
+  .cb-card.hh-card .cb-num,.cb-card.hh-card.cb-largo .cb-num{font-size:27px}
+  .hh-seg-btn{font-size:10px;padding:6px 1px}
+  .hh-marcador{font-size:10px;padding:2px 6px}
+  .hh-pontas{font-size:10px;gap:4px}
+  .hh-apoio strong{font-size:16px}
+  .hh-apoio small{min-height:28px}
+}
+@media(max-width:600px){
+  .cb-card.hh-card .cb-num{font-size:30px}
+}
