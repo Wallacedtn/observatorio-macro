@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-23T11:30:56-03:00",
+  "gerado_em": "2026-12-23T12:52:15-03:00",
   "resumo": {
     "ok": 27,
     "atencao": 1,
@@ -15,7 +15,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 1462
+      "linhas": 1462,
+      "mercado": null
     },
     {
       "nome": "CDI",
@@ -24,7 +25,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 501
+      "linhas": 501,
+      "mercado": "BR_B3"
     },
     {
       "nome": "PTAX",
@@ -33,7 +35,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 501
+      "linhas": 501,
+      "mercado": "BR_B3"
     },
     {
       "nome": "Ibovespa",
@@ -42,7 +45,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 8367
+      "linhas": 8367,
+      "mercado": "BR_B3"
     },
     {
       "nome": "Curvas ANBIMA",
@@ -51,7 +55,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 3153
+      "linhas": 3153,
+      "mercado": "BR_ANBIMA"
     },
     {
       "nome": "Diferencial de juros BR–EUA",
@@ -60,7 +65,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 122
+      "linhas": 122,
+      "mercado": "US_NYSE"
     },
     {
       "nome": "Tesouro Direto",
@@ -69,7 +75,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 180102
+      "linhas": 180102,
+      "mercado": "BR_B3"
     },
     {
       "nome": "Mercados globais",
@@ -78,7 +85,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 589
+      "linhas": 589,
+      "mercado": "US_NYSE"
     },
     {
       "nome": "Focus",
@@ -87,7 +95,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-18",
       "idade_dias": 5,
-      "linhas": 50000
+      "linhas": 50000,
+      "mercado": null
     },
     {
       "nome": "IPCA",
@@ -96,7 +105,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 52,
-      "linhas": 60
+      "linhas": 60,
+      "mercado": null
     },
     {
       "nome": "IBC-Br",
@@ -105,7 +115,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 286
+      "linhas": 286,
+      "mercado": null
     },
     {
       "nome": "PIB trimestral",
@@ -114,7 +125,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
       "idade_dias": 84,
-      "linhas": 24
+      "linhas": 24,
+      "mercado": null
     },
     {
       "nome": "Indústria",
@@ -123,7 +135,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 60
+      "linhas": 60,
+      "mercado": null
     },
     {
       "nome": "Serviços",
@@ -132,7 +145,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 60
+      "linhas": 60,
+      "mercado": null
     },
     {
       "nome": "Varejo",
@@ -141,7 +155,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 60
+      "linhas": 60,
+      "mercado": null
     },
     {
       "nome": "Crédito BCB",
@@ -150,7 +165,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 95
+      "linhas": 95,
+      "mercado": null
     },
     {
       "nome": "Emprego formal",
@@ -159,7 +175,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 82
+      "linhas": 82,
+      "mercado": null
     },
     {
       "nome": "Desemprego",
@@ -168,7 +185,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 176
+      "linhas": 176,
+      "mercado": null
     },
     {
       "nome": "Confiança FGV",
@@ -177,7 +195,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
       "idade_dias": 22,
-      "linhas": 1498
+      "linhas": 1498,
+      "mercado": null
     },
     {
       "nome": "Notícias",
@@ -186,7 +205,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 320
+      "linhas": 320,
+      "mercado": null
     },
     {
       "nome": "Núcleos e difusão IPCA",
@@ -195,7 +215,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 52,
-      "linhas": 120
+      "linhas": 120,
+      "mercado": null
     },
     {
       "nome": "Dívida Pública Federal (estoque)",
@@ -204,7 +225,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
       "idade_dias": 83,
-      "linhas": 110
+      "linhas": 110,
+      "mercado": null
     },
     {
       "nome": "Setor externo BCB",
@@ -213,7 +235,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 52,
-      "linhas": 120
+      "linhas": 120,
+      "mercado": null
     },
     {
       "nome": "Minério de ferro (futuro CME)",
@@ -222,7 +245,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 502
+      "linhas": 502,
+      "mercado": "US_NYSE"
     },
     {
       "nome": "DXY (dólar global)",
@@ -231,7 +255,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 503
+      "linhas": 503,
+      "mercado": "US_NYSE"
     },
     {
       "nome": "DI futuro janeiro (B3)",
@@ -247,7 +272,8 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 1
+      "linhas": 1,
+      "mercado": "BR_B3"
     },
     {
       "nome": "Agenda macro",
