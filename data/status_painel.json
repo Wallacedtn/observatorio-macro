@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "status": "ok",
-  "gerado_em": "2026-12-23T10:08:23-03:00",
+  "status": "atencao",
+  "gerado_em": "2026-12-23T11:30:56-03:00",
   "resumo": {
-    "ok": 24,
-    "atencao": 0,
+    "ok": 27,
+    "atencao": 1,
     "erro": 0
   },
   "fontes": [
@@ -214,6 +214,40 @@
       "referencia": "2026-11-01",
       "idade_dias": 52,
       "linhas": 120
+    },
+    {
+      "nome": "Minério de ferro (futuro CME)",
+      "arquivo": "data/mundo/minerio_ferro_diario.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-22",
+      "idade_dias": 1,
+      "linhas": 502
+    },
+    {
+      "nome": "DXY (dólar global)",
+      "arquivo": "data/mundo/dxy_diario.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-23",
+      "idade_dias": 0,
+      "linhas": 503
+    },
+    {
+      "nome": "DI futuro janeiro (B3)",
+      "arquivo": "data/curto_prazo/di_futuro_janeiro.csv",
+      "estado": "atencao",
+      "mensagem": "apenas 15 linhas; mínimo esperado: 20",
+      "linhas": 15
+    },
+    {
+      "nome": "IFIX",
+      "arquivo": "data/curto_prazo/ifix_diario.csv",
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-23",
+      "idade_dias": 0,
+      "linhas": 1
     },
     {
       "nome": "Agenda macro",
