@@ -55,11 +55,11 @@ def test_manchete_pregao_hoje_manda_sobre_semana():
         {}, _AGENDA, _MUDOU, None, None, False, noticias=_NOTICIAS_HOJE)
     assert "prévia da inflação (IPCA-15)" in manchete
     assert "bolsa cai mais de 1% hoje" in manchete
-    assert "dólar sobe hoje" in manchete
+    # 23/12 (Wallace): movimento sem magnitude não entra.
+    assert "dólar sobe hoje" not in manchete
     # Semana não lidera contradizendo o dia; entra como contraste.
     assert "na semana" not in manchete
-    assert "direção contrária da semana" in sub
-    assert "na semana, dólar caiu 2,13% e bolsa subiu 2,35%" in sub
+    assert "Na semana, porém, bolsa subiu 2,35%" in sub
 
 
 def test_manchete_sem_fato_fresco_mantem_semana():
@@ -67,7 +67,7 @@ def test_manchete_sem_fato_fresco_mantem_semana():
               for n in _NOTICIAS_HOJE]
     manchete, sub = _exp()._manchete(
         {}, _AGENDA, _MUDOU, None, None, False, noticias=velhas)
-    assert "dólar caiu 2,13% na semana" in manchete
+    assert "dólar caiu 2,13%" in manchete and manchete.count("na semana") == 1
     assert "hoje" not in manchete.split(";")[1]
 
 
@@ -104,5 +104,5 @@ def test_front_espelho_sem_canal_nao_lidera():
     assert 'n.categoria !== "sem_canal_mapeado"' in app
     assert "canalMacro.test(n.titulo" in app
     # Espelho da manchete: pregão de hoje manda sobre a semana.
-    assert "Pregão de hoje vai na direção contrária da semana" in app
+    assert "Na semana, porém," in app
     assert "hojeMov.slice(0, 2)" in app

@@ -378,16 +378,14 @@ def _agenda_leitura_pos(evento, regiao, surpresa):
     fora = _sem_acento(regiao) not in ("", "br", "brasil")
     if any(t in texto for t in ("ipca", "igp-m", "igp")) and not fora:
         if surpresa == "acima do esperado":
-            return ("inflação acima do esperado segura o corte da Selic "
-                    "e a curva abre: pré longo perde na marcação, "
-                    "pós-fixado segue pagando o juro alto")
+            return ("segura o corte da Selic e a curva abre: pré "
+                    "longo perde na marcação, pós-fixado segue "
+                    "pagando o juro alto")
         if surpresa == "abaixo do esperado":
-            return ("inflação abaixo do esperado abre espaço para corte "
-                    "da Selic mais cedo: quem travou taxa ganha na "
-                    "marcação")
-        return ("em linha com o esperado, não muda a leitura: sem "
-                "alívio novo para a Selic cair, o pós-fixado segue "
-                "pagando o juro alto")
+            return ("abre espaço para corte da Selic mais cedo: "
+                    "quem travou taxa ganha na marcação")
+        return ("não muda a leitura: sem alívio novo para a Selic "
+                "cair, o pós-fixado segue pagando o juro alto")
     if "copom" in texto or ("selic" in texto and "focus" not in texto):
         return ("decisão já na mesa: o que precifica daqui é o tom "
                 "sobre os próximos passos, não a taxa de hoje")
@@ -1816,10 +1814,19 @@ class Exportador:
                     rf"(\d{{1,2}}(?:[.,]\d{{1,2}})?\s*%)?", titulo)
                 if not m:
                     continue
+                # Movimento do dia só com magnitude relevante
+                # (23/12/2026, Wallace: "bolsa sobe hoje e dólar
+                # sobe hoje" é cláusula fraca e redundante). Sem
+                # número no título da notícia, não entra.
+                if not m.group(3):
+                    continue
+                mag = float(m.group(3).replace("%", "").strip()
+                            .replace(",", "."))
+                if mag < (0.7 if rotulo == "bolsa" else 0.4):
+                    continue
                 direcao = -1 if m.group(1) in ("cai", "recua", "queda", "baixa", "negativo") else 1
                 verbo = "cai" if direcao < 0 else "sobe"
-                numero = (f" {m.group(2) or ''}{m.group(3)}"
-                          if m.group(3) else "")
+                numero = f" {m.group(2) or ''}{m.group(3)}"
                 hoje_dir[rotulo] = direcao
                 hoje_mov.append(f"{rotulo} {verbo}{numero} hoje")
         # Bolsa primeiro (é o pregão), dólar depois.
@@ -1835,8 +1842,15 @@ class Exportador:
                     f"{rotulo} {'caiu' if sem[0] < 0 else 'subiu'} "
                     f"{term.fmt_br(abs(sem[0]), 2, '%')}")
         mov_manchete = hoje_mov or mov
-        nota_semana = (" Pregão de hoje vai na direção contrária da "
-                       "semana: na semana, " + " e ".join(semana_contra)
+        def junta_mov(itens):
+            # "dólar caiu X na semana e bolsa subiu Y na semana" repete
+            # a janela: ela entra uma vez, no fim.
+            itens = list(itens[:2])
+            if len(itens) == 2 and all(t.endswith(" na semana")
+                                       for t in itens):
+                itens[0] = itens[0][:-len(" na semana")]
+            return " e ".join(itens)
+        nota_semana = (" Na semana, porém, " + " e ".join(semana_contra)
                        + "." if semana_contra else "")
         # Fato brasileiro primeiro: dado do Brasil de alto impacto em até
         # 5 dias manda na manchete, mesmo se um dado de fora sair antes
@@ -1923,11 +1937,14 @@ class Exportador:
             else:
                 manchete = (f"{nome} já saiu hoje; resultado ainda "
                             "não entrou na base")
-            if mov_manchete:
-                manchete += "; " + " e ".join(mov_manchete[:2])
-            bits = [f"{e.get('data')} {e.get('hora') or ''}".strip()]
-            if resultado:
-                bits.append(f"resultado {resultado}")
+            # Divulgado: manchete é o fato; movimento só intradiário
+            # com magnitude, semana não entra de carona.
+            if hoje_mov:
+                manchete += "; " + " e ".join(hoje_mov[:2])
+            # Subtítulo só acrescenta: esperado/anterior (a
+            # manchete já deu resultado e surpresa) + consequência.
+            # Data/hora e resultado repetidos saem (23/12/2026).
+            bits = []
             esp = str(e.get("expectativa_curta") or "")
             if esp and not esp.startswith("referência"):
                 bits.append(f"esperado {esp}")
@@ -1937,19 +1954,23 @@ class Exportador:
             leitura = str(e.get("leitura_pos") or "")
             subtitulo = " · ".join(bits)
             if leitura:
-                subtitulo += f" — {leitura}."
-            else:
+                leitura = leitura[:1].upper() + leitura[1:] \
+                    if not bits else leitura
+                subtitulo += (f" — {leitura}." if bits
+                              else f"{leitura}.")
+            elif subtitulo:
                 subtitulo += "."
-            if proximo:
-                subtitulo += (f" Próximo gatilho: "
-                              f"{nome_evento(proximo)}, "
+            # Próximo gatilho só se estiver perto; daqui a 5 dias
+            # é agenda, não manchete.
+            if proximo and _dias(proximo) <= 2:
+                subtitulo += (f" Próximo: {nome_evento(proximo)}, "
                               f"{quando(proximo)}.")
             return manchete, subtitulo + nota_semana
         if alto:
             e = alto[0]
             manchete = f"{quando(e).capitalize()} sai {nome_evento(e)}"
             if mov_manchete:
-                manchete += "; " + " e ".join(mov_manchete[:2])
+                manchete += "; " + junta_mov(mov_manchete)
             ant = str(e.get("anterior_curto") or "")
             esp = str(e.get("expectativa_curta") or "")
             bits = [f"{e.get('data')} {e.get('hora') or ''}".strip()]
@@ -1985,13 +2006,10 @@ class Exportador:
                         f"referência Focus IPCA cheio: {esp.split(' · ')[0]}"
                     bits.append(ref + coleta)
                     subtitulo = " · ".join(bits) + (
-                        " — a prévia mede do meio do mês passado ao "
-                        "meio deste mês; o Focus é o mês cheio "
-                        "inteiro: referência, não o mesmo número "
-                        "esperado. Prévia forte segura o corte da "
-                        "Selic e a curva abre (pré longo perde na "
-                        "marcação); prévia fraca faz o contrário e "
-                        "quem travou taxa ganha.") + nota_semana
+                        " — prévia e Focus medem janelas diferentes: "
+                        "referência, não o mesmo esperado. Prévia "
+                        "forte segura o corte da Selic; fraca abre "
+                        "espaço pra ele.") + nota_semana
                     return manchete, subtitulo
                 bits.append("sem consenso da decisão na base")
                 bits.append(esp if esp.startswith("referência")
@@ -2010,7 +2028,7 @@ class Exportador:
             subtitulo = " · ".join(bits) + (f" — {importa.rstrip('.')}." if importa else ".")
             return manchete, subtitulo + nota_semana
         if mov_manchete:
-            manchete = "; ".join(mov_manchete).capitalize()
+            manchete = junta_mov(mov_manchete).capitalize()
             subtitulo = (f"Próximo gatilho: {nome_evento(proximo)} "
                          f"{quando(proximo)}." if proximo else
                          "Sem dado de alto impacto nos próximos dias.")

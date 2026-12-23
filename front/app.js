@@ -646,6 +646,13 @@ function resumoCurto(n) {
   if (n.resumo_curto) return limpa(glossar(n.resumo_curto));
   let r = limpa(glossar(n.resumo || ""));
   if (r.startsWith("A fonte publicou só o título")) return "";
+  // Resumo que repete o título não acrescenta: sai (23/12/2026).
+  const norm = (t) => String(t || "").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ").trim();
+  const tit = norm(n.titulo), res = norm(r);
+  if (tit && res && (res.startsWith(tit.slice(0, 60))
+      || tit.startsWith(res.slice(0, 60)))) return "";
   if (r.length > 190) {
     const corte = r.slice(0, 190);
     const pos = Math.max(corte.lastIndexOf(". "), corte.lastIndexOf(", "));
@@ -2551,10 +2558,12 @@ function telaHoje(d) {
         if (hojeDir[rotulo]) continue;
         const m = titulo.match(new RegExp(
           "(?:" + ativo.source + ").{0,40}?\\b(cai|sobe|recua|avança|queda|alta|baixa|negativo|positivo)\\b\\s*(mais de\\s*)?(\\d{1,2}(?:[.,]\\d{1,2})?\\s*%)?", "i"));
-        if (!m) continue;
+        if (!m || !m[3]) continue; // sem magnitude, não entra (23/12)
+        const mag = parseFloat(m[3].replace("%", "").replace(",", "."));
+        if (!(mag >= (rotulo === "bolsa" ? 0.7 : 0.4))) continue;
         const dir = /cai|recua|queda|baixa|negativo/i.test(m[1]) ? -1 : 1;
         hojeDir[rotulo] = dir;
-        hojeMov.push(`${rotulo} ${dir < 0 ? "cai" : "sobe"}${m[3] ? ` ${m[2] || ""}${m[3]}` : ""} hoje`);
+        hojeMov.push(`${rotulo} ${dir < 0 ? "cai" : "sobe"} ${m[2] || ""}${m[3]} hoje`);
       }
     }
     hojeMov.sort((a, b) => (a.startsWith("bolsa") ? 0 : 1) - (b.startsWith("bolsa") ? 0 : 1));
@@ -2569,7 +2578,7 @@ function telaHoje(d) {
         && Math.abs(ibovSem) >= 1)
       semanaContra.push(`bolsa ${ibovSem < 0 ? "caiu" : "subiu"} ${fmt(Math.abs(ibovSem))}%`);
     const notaSemana = semanaContra.length
-      ? ` Pregão de hoje vai na direção contrária da semana: na semana, ${semanaContra.join(" e ")}.`
+      ? ` Na semana, porém, ${semanaContra.join(" e ")}.`
       : "";
     if (divulgadoHoje) {
       const e = divulgadoHoje;
@@ -2582,11 +2591,14 @@ function telaHoje(d) {
         : `${nomePos} já saiu hoje; resultado ainda não entrou na base`)
         + (hojeMov.length ? `; ${hojeMov.slice(0, 2).join(" e ")}` : "");
       const espPos = String(e.expectativa_curta || "");
-      const bitsPos = [e.resultado_curto ? `resultado ${e.resultado_curto}` : "",
-        espPos && !/^referência/i.test(espPos) ? `esperado ${espPos}` : "",
+      // Subtítulo só acrescenta: esperado/anterior + consequência.
+      // Resultado/data já estão na manchete e na agenda (23/12).
+      const bitsPos = [espPos && !/^referência/i.test(espPos) ? `esperado ${espPos}` : "",
         e.anterior_curto ? `anterior ${e.anterior_curto}` : ""].filter(Boolean).join(" · ");
-      sub = `${e.data}${e.hora ? ` · ${e.hora}` : ""}${bitsPos ? ` · ${bitsPos}` : ""}${e.leitura_pos ? ` — ${e.leitura_pos}.` : "."}`
-        + (futuros[0] ? ` Próximo gatilho: ${eventoSimples(futuros[0]).toLowerCase()}, ${futuros[0].dias === 0 ? "hoje" : futuros[0].dias === 1 ? "amanhã" : `em ${futuros[0].dias} dias (${String(futuros[0].data || "").slice(0, 5)})`}.` : "")
+      const leituraPos = String(e.leitura_pos || "")
+        .replace(/^(em linha com o esperado|inflação (acima|abaixo) do esperado),?\s*/i, "");
+      sub = (bitsPos + (leituraPos ? `${bitsPos ? " — " : ""}${bitsPos ? leituraPos : leituraPos.charAt(0).toUpperCase() + leituraPos.slice(1)}.` : bitsPos ? "." : ""))
+        + (futuros[0] && (futuros[0].dias ?? 99) <= 2 ? ` Próximo: ${eventoSimples(futuros[0]).toLowerCase()}, ${futuros[0].dias === 0 ? "hoje" : futuros[0].dias === 1 ? "amanhã" : `em ${futuros[0].dias} dias (${String(futuros[0].data || "").slice(0, 5)})`}.` : "")
         + notaSemana;
     } else if (alto) {
       const quando = alto.dias === 0 ? "Hoje" : alto.dias === 1 ? "Amanhã" : `Em ${alto.dias} dias (${String(alto.data || "").slice(0, 5)})`;
@@ -2615,7 +2627,7 @@ function telaHoje(d) {
           alto.ano_passado ? `ano passado ${alto.ano_passado}` : "",
           "sem consenso da prévia na base",
           ref + (mColeta ? ` (coleta até ${mColeta[1]})` : "")].filter(Boolean).join(" · ");
-        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — a prévia mede do meio do mês passado ao meio deste mês; o Focus é o mês cheio inteiro: referência, não o mesmo número esperado. Prévia forte segura o corte da Selic e a curva abre (pré longo perde na marcação); prévia fraca faz o contrário e quem travou taxa ganha.` + notaSemana;
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""} · ${nums} — prévia e Focus medem janelas diferentes: referência, não o mesmo esperado. Prévia forte segura o corte da Selic; fraca abre espaço pra ele.` + notaSemana;
       } else {
         const rotulaAA = (t) => String(t || "").replace(/([+-]?[\d.,]+%\s*)a\/a/g, "$1em 12 meses");
         const nums = [alto.anterior_curto ? `anterior ${rotulaAA(alto.anterior_curto)}` : "",
