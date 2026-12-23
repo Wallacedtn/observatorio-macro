@@ -3399,7 +3399,7 @@ async function iniciar() {
     return `<span>${esc(TICKER_NOME[t.rotulo] || t.rotulo)}<b>${esc(valor)}${t.rotulo === "VIX" && !/pts/.test(valor) ? " pts" : ""}</b>${deltaTxt}${refTxt}</span>`;
   }).join("");
   $("#ticker").innerHTML = itens
-    ? `<div class="ticker-track">${itens}${itens}</div>` : "";
+    ? `<div class="ticker-track">${itens}</div>` : "";
   $("#rodape").textContent =
     "Fontes: Banco Central, IBGE, B3, ANBIMA, Tesouro Nacional, FGV e imprensa pública · " +
     "cada número com sua data de referência · informativo, sem recomendação de investimento.";

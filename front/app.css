@@ -376,3 +376,114 @@ table td{overflow-wrap:break-word}
 .ag-head-sub,.ag-head-dir{font-size:11.5px}
 .ag-foot{font-size:11.5px}
 @media(max-width:760px){.ag-hora{padding-top:0}.ag-v{white-space:normal}}
+
+/* Varredura visual 23/12 (Wallace: muita coisa desalinhada, fontes
+   não conversam): UM sistema pra site todo. Escala única —
+   título de seção 12,5 · texto 13,5/1,55 · metadado 11,5 ·
+   número tabular. Alturas iguais por linha com rodapé colado no
+   fundo, ação sempre âmbar da marca, verde/vermelho só direção. */
+:root{--txt:#e8edf5;--txt2:#c3cede;--mut:#93a1b8;--mut2:#71809a;--linha:#1e2a42;--ambar:#f5b942}
+body{font-size:14px;line-height:1.5}
+.wrap{padding:0 20px 36px}
+h1{font-size:30px;letter-spacing:-.01em;margin:24px 0 6px}
+.sub{font-size:13.5px;line-height:1.55;margin-bottom:18px;max-width:96ch}
+h2,.grupo{font-size:12.5px;letter-spacing:.09em}
+.grupo{margin:22px 0 10px;color:var(--mut)}
+.secao{margin-top:26px}
+.card{padding:18px;border-radius:14px}
+.agenda-card{border-radius:14px;padding:0}
+/* ticker parado e inteiro: marquee cortava o primeiro item */
+.ticker{overflow:visible;padding:9px 0}
+.ticker-track{animation:none;flex-wrap:wrap;width:auto;gap:8px 24px;font-size:12.5px}
+.ticker b{font-variant-numeric:tabular-nums}
+/* cards grandes: mesma altura, gráfico e rodapé alinhados */
+.big4{align-items:stretch}
+.big{display:flex;flex-direction:column}
+.big .rot{font-size:12px;min-height:30px;line-height:1.3}
+.big .num{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.big .ctx{font-size:13px;line-height:1.45;min-height:38px}
+.big .spark{margin-top:auto;padding-top:8px}
+.big .ref-det{font-size:11.5px;line-height:1.45}
+.big .t-cons{font-size:12.5px}
+/* notícia x montador: montador não estica vazio */
+.grid2{align-items:start}
+.noticia{padding:12px 0}
+.noticia .tit{font-size:15.5px;line-height:1.35}
+.noticia .res{font-size:13.5px;line-height:1.55}
+.fonte{font-size:11.5px;margin-top:5px}
+.legenda-selos{font-size:11.5px;line-height:1.5}
+/* montador conversa com o resto: ação âmbar, verde só direção */
+.montador{background:#101a2c;border-color:#24334f}
+.montador h2{color:var(--mut)}
+.campo label{color:var(--mut);font-size:11px}
+.campo input{background:#0b1220;border-color:#2b3d5c;color:var(--txt)}
+.chip{background:#0b1220;border-color:#2b3d5c;color:var(--txt2)}
+.chip:hover{border-color:var(--ambar)}
+.chip.sel{background:var(--ambar);border-color:var(--ambar);color:#241a02}
+.msg{background:#0b1220;border-color:#24334f;color:var(--txt);font-size:14px}
+.btn{background:var(--ambar);color:#241a02}
+.campo input:focus{outline-color:var(--ambar)}
+/* agenda: consequência respira, números não roubam a coluna */
+.ag-cols,.ag-row{grid-template-columns:46px 40px minmax(0,1fr) 82px 108px 52px;column-gap:12px}
+.ag-cons{max-width:none;font-size:13px}
+.ag-ev{font-size:15px}
+/* lá fora: nome | gráfico fixo | pílulas da mesma largura */
+.mundo-row{grid-template-columns:minmax(0,1fr) 120px 132px;gap:14px;padding:10px 0}
+.mundo-nome{font-size:14px;font-weight:600}
+.mundo-valor{font-size:12.5px;font-variant-numeric:tabular-nums}
+.mundo-nota{font-size:11.5px;line-height:1.45}
+.var-pill{min-width:132px;text-align:right;font-variant-numeric:tabular-nums}
+/* tiles: altura igual na linha, blocos na mesma ordem visual */
+.tiles{align-items:stretch}
+.tile{padding:14px}
+.t-nome{font-size:12.5px;min-height:32px}
+.t-valor{font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+.t-delta{font-size:12px;line-height:1.4;min-height:34px;font-variant-numeric:tabular-nums}
+.tile .spark,.tile .barra{margin-top:auto}
+.t-ref{font-size:12px;line-height:1.45}
+.t-cons{font-size:12.5px;line-height:1.5;margin-top:8px}
+.tile .t-prox{font-size:11.5px;margin-top:auto;padding-top:6px}
+.t-faixa-escala{font-size:10.5px}
+/* consolidado + focus lado a lado sem brigar */
+.cons-sintese{font-size:18px;line-height:1.4}
+.cons-frente{padding:10px 0}
+.cons-top{font-size:13px;line-height:1.55}
+.focus-seq{font-size:12px;line-height:1.5}
+/* respostas: cards da linha com frase no mesmo nível */
+.resp-grid{align-items:stretch}
+.resp-grid>.card{display:flex;flex-direction:column}
+.resp-q{font-size:19px}
+.resp-resp{font-size:14.5px;line-height:1.55;min-height:44px}
+.resp-v{font-size:22px}
+.resp-r{font-size:12px;line-height:1.5}
+.resp-cons{font-size:13.5px;line-height:1.6}
+.frase-pronta{margin-top:auto}
+.resp-acoes{margin-top:2px}
+.resp-gatilho{font-size:12.5px;line-height:1.55}
+/* vender hoje: colunas com respiro igual */
+.prat{padding:8px 18px 16px}
+.prat-row{grid-template-columns:170px 1fr 1.7fr auto;gap:18px;padding:14px 0}
+.prat-taxa{font-size:16px;line-height:1.4}
+.prat-arg{font-size:13.5px;line-height:1.6}
+.cenario-nums .resp-r{max-width:none}
+/* dados & fontes: tabela no mesmo ritmo */
+.dados-tab{font-size:13.5px}
+.dados-tab td,.dados-tab th{padding:9px 6px}
+table{font-size:13.5px}
+td,th{padding:8px 6px}
+.nota{font-size:11.5px;line-height:1.55}
+footer{font-size:11.5px;margin-top:28px;padding-top:14px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .wrap{padding:0 14px 28px}
+  h1{font-size:24px}
+  .big .num{font-size:26px}
+  .big .rot{min-height:0}.big .ctx{min-height:0}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .t-delta{min-height:0}
+  .mundo-row{grid-template-columns:minmax(0,1fr) auto}
+  .var-pill{min-width:118px}
+  .resp-resp{min-height:0}
+  .prat-row{grid-template-columns:1fr;gap:8px}
+  .ticker-track{gap:6px 16px}
+}
