@@ -3,56 +3,56 @@
   "frases": {
     "captacao": {
       "direto": [
-        "Posso te mostrar uma operação ainda esta manhã, antes das 9h? Sai a prévia da inflação (IPCA-15) — o consenso do mercado espera alta de 0,67% no mês, contra 0,22% em novembro. É esse número que o mercado usa para precificar por quanto tempo a Selic fica em 13,75%.",
-        "Esperar o resultado não te coloca em posição melhor: se a prévia vier abaixo do esperado, a taxa de {produto} pode cair junto com a expectativa de juro; se vier acima, você entra depois, com a mesma condição que já existe agora. Decidindo antes das 9h, a condição de hoje está na mesa.",
+        "Posso te mostrar uma operação ainda hoje? Saiu a prévia da inflação (IPCA-15): alta de 0,67% no mês, exatamente o consenso do mercado, e 5,08% em 12 meses, acima do teto da meta, de 4,50%.",
+        "O dado não trouxe alívio para o juro cair logo: inflação nesse nível mantém a Selic em 13,75% por mais tempo, e é esse juro alto que sustenta a condição de {produto} que tenho para te mostrar. Quem esperava um número fraco para decidir ficou sem esse argumento.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."
       ],
       "consultivo": [
-        "Podemos olhar uma operação antes da prévia da inflação, que sai hoje às 9h? O consenso do mercado espera alta de 0,67% no mês, contra 0,22% em novembro, e a inflação em 12 meses está em 4,82%, acima do teto da meta, de 4,50%.",
-        "A objeção natural é esperar o número. O problema é que, depois das 9h, todo mundo decide ao mesmo tempo — e condição boa de {produto} não fica esperando o mercado inteiro se mexer. Olhando agora, você decide com a condição atual, não com a que sobrar depois do dado.",
+        "Podemos olhar uma operação com o dado já na mesa? A prévia da inflação (IPCA-15) veio em 0,67% no mês, em linha com o consenso do mercado, e acumulou 5,08% em 12 meses.",
+        "Inflação acima do teto da meta, de 4,50%, não abre espaço para o Banco Central reduzir a Selic de 13,75% tão cedo. Para o seu dinheiro, isso significa que a condição de {produto} continua existindo justamente porque o juro segue alto — e condição assim se aproveita enquanto ela está na mesa, não quando o ciclo já virou.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos taxa, prazo e risco com os números na mesa."
       ]
     },
     "saldo_parado": {
       "direto": [
-        "Aplicamos parte ou a totalidade do seu saldo em conta ainda hoje? Às 9h sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e saldo parado não rende nada com a inflação em 12 meses em 4,82%.",
-        "Esperar o dado custa dos dois lados: se a inflação confirmar o esperado, a Selic segue em 13,75% e você perdeu rendimento à toa; se vier menor, a condição de {produto} que tenho agora pode mudar junto com as taxas. Melhor dar destino ao saldo antes das 9h.",
+        "Aplicamos parte ou a totalidade do seu saldo em conta ainda hoje? A prévia da inflação (IPCA-15) saiu em 0,67% no mês, exatamente o consenso do mercado, com 5,08% em 12 meses — saldo parado perde para essa inflação todos os dias.",
+        "Com a inflação acima do teto da meta, a Selic de 13,75% deve ficar onde está por mais tempo. É o rendimento que {produto} captura e que o saldo em conta não captura: cada dia parado é rendimento que não volta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mostro as opções."
       ],
       "consultivo": [
-        "Podemos dar um destino melhor para o seu saldo em conta? Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
-        "Hoje às 9h sai a prévia da inflação, com consenso do mercado em alta de 0,67% no mês, contra 0,22% em novembro. Esperar para decidir parece cautela, mas aqui a cautela tem preço: inflação forte mantém o juro alto e você ficou fora; inflação fraca pode derrubar a condição de {produto} que existe agora. Aplicando antes do dado, você não perde nem o rendimento nem a condição de hoje.",
+        "Podemos dar um destino melhor para o seu saldo em conta? Com a Selic em 13,75% e a prévia da inflação (IPCA-15) em 5,08% em 12 meses, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
+        "O resultado de hoje, 0,67% no mês, veio em linha com o consenso do mercado e não muda o cenário: inflação acima do teto da meta mantém o juro alto por mais tempo. Aplicando em {produto}, o saldo passa a render nesse juro em vez de ficar exposto só à inflação.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós definirmos quanto aplicar e em qual prazo."
       ]
     },
     "realocacao": {
       "direto": [
-        "Podemos revisar uma parte da sua alocação antes das 9h? Sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e é esse dado que mexe na expectativa de quando a Selic sai dos 13,75%.",
-        "Minha proposta é mover uma parte para {produto}. Esperar o resultado parece prudente, mas é o contrário: se o dado vier fraco, as taxas podem cair na hora e a condição de agora desaparecer. Se vier forte, você já fez a troca com a condição atual.",
+        "Podemos revisar uma parte da sua alocação hoje? A prévia da inflação (IPCA-15) veio em 0,67% no mês, exatamente o consenso do mercado, e 5,08% em 12 meses: o dado confirma inflação acima do teto da meta e Selic em 13,75% por mais tempo.",
+        "Minha proposta é mover uma parte para {produto} aproveitando essa condição. Esperar um alívio da inflação para decidir era a aposta de quem ficou de fora — o número de hoje não trouxe esse alívio.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós olharmos os números juntos."
       ],
       "consultivo": [
-        "Podemos revisitar sua alocação com um dado concreto? Hoje às 9h sai a prévia da inflação, o consenso do mercado espera alta de 0,67% no mês e a inflação em 12 meses, 4,82%, segue acima do teto da meta. Isso mantém a Selic em 13,75% por mais tempo — mas o mercado se antecipa e as taxas se mexem antes de qualquer decisão do Banco Central.",
-        "É por isso que faz sentido mover uma parte para {produto} agora, e não depois das 9h. Esperando, você só usa a condição de hoje se ela sobreviver ao número; decidindo antes, a troca é feita com ela na mesa. O dólar caiu 2,13% na semana e a bolsa subiu 2,14%: o mercado já está se posicionando, não esperando.",
+        "Podemos revisitar sua alocação com o dado já divulgado? A prévia da inflação (IPCA-15) acumulou 5,08% em 12 meses, acima do teto da meta, de 4,50%, com alta de 0,67% no mês.",
+        "Isso mantém a Selic em 13,75% por mais tempo, mas o mercado se antecipa: quando a inflação começar a ceder de forma consistente, as taxas se mexem antes de qualquer decisão do Banco Central. Mover uma parte para {produto} agora é usar a condição que o juro alto ainda oferece.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós compararmos com o que você tem hoje, posição a posição."
       ]
     },
     "dinheiro_novo": {
       "direto": [
-        "Quando esse recurso novo entrar, já deixamos o destino definido? Hoje às 9h sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e esse dado pode mexer nas taxas antes mesmo de o dinheiro chegar.",
-        "Minha sugestão é {produto}, para ele já começar rendendo na chegada. Esperar o dado e depois decidir significa dinheiro parado na conta nos primeiros dias — justamente com a Selic em 13,75%, quando cada dia parado custa caro.",
+        "Quando esse recurso novo entrar, já deixamos o destino definido? A prévia da inflação (IPCA-15) saiu em 0,67% no mês, em linha com o consenso do mercado, e 5,08% em 12 meses.",
+        "Minha sugestão é {produto}, para ele já começar rendendo na chegada. Com a Selic em 13,75% e a inflação acima do teto da meta, recurso parado na conta nos primeiros dias é rendimento perdido sem necessidade.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor e data."
       ],
       "consultivo": [
-        "Podemos definir o destino desse recurso novo antes de ele entrar? O cenário de hoje é Selic em 13,75%, inflação em 4,82% em 12 meses e, às 9h, a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
-        "Se esperarmos o dado para só então pensar, o dinheiro chega, fica parado e nós decidimos correndo — possivelmente com condição pior, se a inflação vier menor e as taxas caírem. Deixando {produto} escolhido agora, o recurso entra já rendendo, sem dia parado na conta.",
+        "Podemos definir o destino desse recurso novo antes de ele entrar? O cenário de hoje é Selic em 13,75%, prévia da inflação (IPCA-15) em 5,08% em 12 meses e nenhum sinal de queda rápida do juro.",
+        "O resultado do mês, 0,67%, veio exatamente no consenso do mercado: inflação nesse nível não abre espaço para corte de Selic tão cedo. Deixando {produto} escolhido agora, o recurso entra direto rendendo, sem dia parado na conta.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor, data e prazo."
       ]
@@ -60,13 +60,13 @@
     "liquidez_vencendo": {
       "direto": [
         "Com esse vencimento chegando fora, podemos trazer o recurso para cá? Tenho {produto} para reaplicar o valor na sequência, sem ficar parado entre um vencimento e outro.",
-        "E tem o horário: hoje às 9h sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês. Esperar o dado para reaplicar deixa o dinheiro parado e ainda corre o risco de a condição mudar se a inflação vier menor. Com a Selic em 13,75%, cada dia parado é rendimento perdido.",
+        "O cenário ajuda: a prévia da inflação (IPCA-15) veio em 0,67% no mês, em linha com o consenso do mercado, e 5,08% em 12 meses, o que mantém a Selic em 13,75% por mais tempo. Reaplicar sem intervalo é capturar esse juro desde o primeiro dia.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos a transferência."
       ],
       "consultivo": [
-        "Posso te propor o destino desse vencimento antes de ele cair na conta? Hoje a Selic está em 13,75%, a inflação em 12 meses em 4,82% e, às 9h, sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
-        "Se esperarmos o vencimento e o dado para decidir, o recurso fica parado justamente no juro mais alto — e, se a inflação surpreender para baixo, a condição de {produto} que consigo agora pode não estar mais lá. Trazendo para cá com a reaplicação já combinada, você não perde um dia de rendimento nem a condição atual.",
+        "Posso te propor o destino desse vencimento antes de ele cair na conta? Hoje a Selic está em 13,75% e a prévia da inflação (IPCA-15) acumulou 5,08% em 12 meses, acima do teto da meta.",
+        "Com inflação nesse nível, o juro alto deve durar mais — e é ele que sustenta a condição de {produto} que consigo agora. Trazendo o recurso para cá com a reaplicação já combinada, você não perde um dia de rendimento entre o vencimento e a nova aplicação.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos valor e data da transferência."
       ]
@@ -74,13 +74,13 @@
     "retencao": {
       "direto": [
         "Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? Tenho {produto} e te passo taxa, prazo, risco e rendimento líquido para comparar item a item.",
-        "Hoje às 9h sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — mas esperar o dado não muda essa comparação, só pode mudar a condição, e para pior, se a inflação vier menor. Com a Selic em 13,75%, vale comparar com a condição que existe agora, não com a que sobrar depois das 9h.",
+        "O dado de hoje reforça a comparação: a prévia da inflação (IPCA-15) veio em 0,67% no mês, exatamente o consenso do mercado, com 5,08% em 12 meses. Inflação acima do teto da meta mantém a Selic em 13,75% — vale comparar com a condição que esse juro sustenta agora.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mando os números."
       ],
       "consultivo": [
-        "Posso te mostrar a conta completa antes de você movimentar? Se a decisão for pelos números, é essa conta que vale. O cenário é Selic em 13,75%, inflação em 4,82% em 12 meses e, hoje às 9h, a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês.",
-        "Esperar o dado não melhora a comparação: ele mexe com a expectativa de juro para todo mundo ao mesmo tempo, e a condição de {produto} que tenho agora pode mudar junto com as taxas. Comparando antes das 9h, você decide com a condição real na mesa, não com uma promessa pós-dado.",
+        "Posso te mostrar a conta completa antes de você movimentar? Se a decisão for pelos números, é essa conta que vale. O cenário é Selic em 13,75% e prévia da inflação (IPCA-15) em 5,08% em 12 meses, acima do teto da meta, de 4,50%.",
+        "O resultado do mês, 0,67%, em linha com o consenso do mercado, não trouxe o alívio que faria o juro cair logo. A condição de {produto} que tenho agora existe porque esse juro segue alto: comparar hoje é comparar com a condição real na mesa.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos item a item."
       ]
@@ -88,13 +88,13 @@
     "previdencia": {
       "direto": [
         "Podemos falar do seu aporte em previdência ainda este ano? Quero te mostrar {produto} e como ele se combina com o seu imposto e a sucessão.",
-        "Aqui esperar tem custo concreto: se o seu caso for PGBL e você declarar no modelo completo, o aporte feito até o fim do ano é o que deduz no Imposto de Renda, até 12% da renda tributável. Hoje sai a prévia da inflação e o dado pode mexer nas taxas, mas não muda esse prazo — dezembro é o limite.",
+        "Aqui o prazo é concreto: se o seu caso for PGBL e você declarar no modelo completo, o aporte feito até o fim do ano é o que deduz no Imposto de Renda, até 12% da renda tributável. E o aporte entra num juro alto: a prévia da inflação (IPCA-15) veio em 0,67% no mês e 5,08% em 12 meses, sem abrir espaço para a Selic sair dos 13,75% tão cedo.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós desenharmos isso."
       ],
       "consultivo": [
-        "Podemos revisitar sua previdência com o calendário a favor? Se for PGBL e você declarar no modelo completo, aporte até o fim do ano deduz até 12% da renda tributável, e a previdência ainda organiza a sucessão fora do inventário. Com a Selic em 13,75% e a inflação em 4,82% em 12 meses, o aporte também entra num juro alto, não num dinheiro parado.",
-        "Hoje às 9h sai a prévia da inflação — o consenso do mercado espera alta de 0,67% no mês — e faz sentido olhar o dado, mas esperar esse dado não é motivo para adiar o aporte: no PGBL de quem declara no modelo completo, o benefício fiscal é do ano-calendário e não volta em janeiro. Nós escolhemos {produto} agora e ajustamos a carteira depois do dado.",
+        "Podemos revisitar sua previdência com o calendário a favor? Se for PGBL e você declarar no modelo completo, aporte até o fim do ano deduz até 12% da renda tributável, e a previdência ainda organiza a sucessão fora do inventário.",
+        "O aporte também entra num juro alto, não num dinheiro parado: Selic em 13,75% e prévia da inflação (IPCA-15) em 5,08% em 12 meses, acima do teto da meta, mantêm esse juro por mais tempo. Nós escolhemos {produto} agora e o benefício fiscal deste ano não se perde.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós montarmos os dois cenários com os seus números."
       ]
