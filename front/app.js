@@ -2191,7 +2191,7 @@ function noticiasHTML(d) {
     `</div>`;
 }
 const EVENTO_SIMPLES = [
-  [/IGP-M/i, "IGP-M — atacado e aluguéis (FGV), não o IPCA"],
+  [/IGP-M/i, "IGP-M — atacado e aluguéis (FGV)"],
   [/INPC/i, "INPC — inflação da cesta de menor renda"],
   [/^Focus/i, "Focus — expectativas dos economistas"],
   [/IPCA-15/i, "IPCA-15 — prévia da inflação"],
@@ -2220,8 +2220,8 @@ function porqueImporta(e) {
   const t = String(e.evento || "").toLowerCase();
   if (/ipca-15/.test(t)) return "é a prévia do IPCA: antecipa a inflação do mês e mexe na expectativa de quando a Selic cai";
   if (/copom/.test(t)) return "decide a Selic e o tom do comunicado move a curva inteira";
-  if (/igp/.test(t)) return "não é o IPCA da meta: acima do esperado, o reajuste de aluguel e contrato fica maior e o sinal de atacado reforça a cautela com a Selic";
-  if (/inpc/.test(t)) return "reajusta benefício e salário; não é o IPCA da meta nem decide a Selic sozinho";
+  if (/igp/.test(t)) return "acima do esperado, o reajuste de aluguel e contrato fica maior e o sinal de atacado reforça a cautela com a Selic";
+  if (/inpc/.test(t)) return "reajusta benefício e salário, sem decidir a Selic sozinho";
   if (/hicp/.test(t)) return "é a régua do Banco Central Europeu: forte, segura o alívio do juro global e pressiona dólar e curva aqui";
   if (/cpi/.test(t)) return "é a régua do Fed: forte, segura o corte lá fora e pressiona dólar e juro longo aqui";
   if (/precos ao produtor|ppi/.test(t)) return "preço na fábrica antecede a inflação ao consumidor e segura o alívio do juro lá fora";
@@ -2762,7 +2762,7 @@ const WIDGETS_V3 = (() => {
 
   /* ---------- 3. Agenda visual (só Brasil + ata do Fed) ---------- */
   const CANAL = {
-    "IGP-M (FGV)": "aluguel e atacado — não é o IPCA",
+    "IGP-M (FGV)": "reajuste de aluguel e preço no atacado",
     "Desemprego PNAD Contínua (IBGE)": "atividade e renda",
     "Resultado primário do Governo Central (Tesouro)": "fiscal que o mercado precifica",
     "Estatísticas fiscais (BCB)": "dívida e resultado nominal",
