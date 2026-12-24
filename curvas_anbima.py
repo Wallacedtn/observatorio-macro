@@ -101,6 +101,16 @@ def _extrair_data_curva(texto: str) -> Optional[date]:
     return None
 
 
+URL_CURVA_ZERO = "https://www.anbima.com.br/informacoes/est-termo/CZ-down.asp"
+_HEADERS_CURVA_ZERO = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/122.0.0.0 Safari/537.36"
+    )
+}
+
+
 def _baixar_curva_zero_ultima() -> pd.DataFrame:
     """Baixa a Curva Zero ANBIMA (última disponível) e devolve
     DataFrame com colunas numéricas:
@@ -110,48 +120,77 @@ def _baixar_curva_zero_ultima() -> pd.DataFrame:
         - TAXA_PREF   (float, % a.a.)
         - TAXA_IPCA   (float, % a.a.)
     """
-    url = "https://www.anbima.com.br/informacoes/est-termo/CZ-down.asp"
-
-    headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/122.0.0.0 Safari/537.36"
-        )
-    }
-
-    _log(f"Baixando Curva Zero (última disponível) de {url}", level="debug")
-
     if not ALLOW_NETWORK:
         _log(
             "Rede desabilitada (runtime CSV-only). Atualize os CSVs via job com TESOURO_ALLOW_NETWORK=1.",
             level="warning",
         )
         return pd.DataFrame()
-
     try:
         from http_teto import get_com_teto
-        resp = get_com_teto(url, headers=headers, teto_total_s=15.0, tentativas=2)
+        resp = get_com_teto(URL_CURVA_ZERO, headers=_HEADERS_CURVA_ZERO,
+                            teto_total_s=15.0, tentativas=2)
         resp.raise_for_status()
     except Exception as e:  # noqa: BLE001
         _log(f"Erro HTTP ao baixar Curva Zero: {e}")
         return pd.DataFrame()
+    return _parse_curva_zero(resp.text, salvar_debug=True)
 
-    _log(f"Resposta HTTP {resp.status_code} para Curva Zero", level="debug")
 
-    texto = resp.text
+def _baixar_curva_zero_data(dia: date) -> pd.DataFrame:
+    """Curva Zero de um pregão passado, via POST ``Dt_Ref``.
+
+    Medido em 24/12/2026: o CZ-down.asp devolve a curva da data
+    pedida, mas só retém os últimos ~6 pregões (16–23/12/2026
+    responderam; 15/12 e anteriores, corpo vazio). Ou seja: buraco
+    de coleta maior que uma semana NÃO tem backfill nesta fonte —
+    semana/mês dos vértices ficam riscados até a série reacumular
+    (foi o que aconteceu com o buraco set–dez/2026). Dentro da
+    janela, completar os pregões que faltam a cada rodada impede o
+    buraco de nascer. Corpo vazio (feriado ou fora da retenção) e
+    curva com data diferente da pedida devolvem vazio: ausência
+    declarada, nunca a curva de outro dia renomeada.
+    """
+    if not ALLOW_NETWORK:
+        return pd.DataFrame()
+    try:
+        from http_teto import post_com_teto
+        resp = post_com_teto(
+            URL_CURVA_ZERO,
+            data={"Dt_Ref": dia.strftime("%d/%m/%Y")},
+            headers=_HEADERS_CURVA_ZERO, teto_total_s=15.0, tentativas=2)
+        resp.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        _log(f"Erro HTTP ao baixar Curva Zero de {dia}: {e}")
+        return pd.DataFrame()
+    df = _parse_curva_zero(resp.text)
+    if df.empty:
+        return df
+    if set(df["data_curva"]) != {dia}:
+        _log(f"Curva Zero pedida para {dia} veio datada de "
+             f"{sorted(set(df['data_curva']))}; descartada.",
+             level="warning")
+        return pd.DataFrame()
+    return df
+
+
+def _parse_curva_zero(texto: str, *, salvar_debug: bool = False
+                      ) -> pd.DataFrame:
+    """Vértices da Curva Zero a partir do texto do CZ-down.asp."""
     if not texto.strip():
         _log("Corpo da resposta vazio (nenhum texto).")
         return pd.DataFrame()
 
-    # salva resposta crua para eventual debug
-    try:
-        os.makedirs(BASE_DIR, exist_ok=True)
-        debug_path = os.path.join(BASE_DIR, "debug_curva_zero_raw.csv")
-        salvar_texto_atomico(debug_path, texto, encoding="latin-1")
-        _log(f"Resposta crua salva em {debug_path}", level="debug")
-    except Exception as e:  # noqa: BLE001
-        _log(f"Erro ao gravar arquivo de debug: {e}")
+    # salva resposta crua para eventual debug (só a última curva;
+    # backfill por data não sobrescreve o debug da coleta do dia)
+    if salvar_debug:
+        try:
+            os.makedirs(BASE_DIR, exist_ok=True)
+            debug_path = os.path.join(BASE_DIR, "debug_curva_zero_raw.csv")
+            salvar_texto_atomico(debug_path, texto, encoding="latin-1")
+            _log(f"Resposta crua salva em {debug_path}", level="debug")
+        except Exception as e:  # noqa: BLE001
+            _log(f"Erro ao gravar arquivo de debug: {e}")
 
     # Data efetiva da curva vem do arquivo, nunca do relógio: o endpoint
     # devolve a ÚLTIMA curva disponível, que em fim de semana/feriado (ou
@@ -307,6 +346,49 @@ def atualizar_todas_as_curvas(data: Optional[datetime] = None) -> None:
     df_curva["data_ref"] = data_ref
 
     _append_historico_full(df_curva)
+    # Completa pregões recentes que faltarem enquanto a ANBIMA ainda
+    # os retém (~6 pregões): rodada perdida num dia não pode virar
+    # buraco permanente com semana/mês riscados (24/12/2026).
+    # Falha aqui não derruba a curva do dia já gravada.
+    try:
+        resumo = atualizar_curvas_anbima_historico(dias=15)
+        _log(f"Backfill ANBIMA: {resumo}", level="warning")
+    except Exception as e:  # noqa: BLE001
+        _log(f"Backfill ANBIMA falhou ({e}); curva do dia preservada.",
+             level="warning")
+
+
+def atualizar_curvas_anbima_historico(dias: int = 15) -> dict:
+    """Completa curvas dos últimos ``dias`` que faltam no histórico.
+
+    A fonte só retém os últimos ~6 pregões (medido 24/12/2026):
+    data fora da retenção ou feriado devolve vazio e continua
+    ausente — o seletor risca o prazo, sem interpolação por cima
+    do buraco. Retorna contagem honesta do que entrou e do que
+    seguiu faltando.
+    """
+    hoje = _hoje_brt()
+    existentes: set[date] = set()
+    try:
+        hist = pd.read_csv(PATH_FULL, usecols=["data_curva"])
+        existentes = set(pd.to_datetime(
+            hist["data_curva"], errors="coerce").dt.date.dropna())
+    except Exception:  # noqa: BLE001 - sem histórico, tudo falta
+        existentes = set()
+    completadas, sem_resposta = [], []
+    for i in range(1, dias + 1):
+        dia = hoje - timedelta(days=i)
+        if dia.weekday() >= 5 or dia in existentes:
+            continue
+        df = _baixar_curva_zero_data(dia)
+        if df.empty:
+            sem_resposta.append(dia.isoformat())
+            continue
+        df = df.copy()
+        df["data_ref"] = hoje
+        _append_historico_full(df)
+        completadas.append(dia.isoformat())
+    return {"completadas": completadas, "sem_resposta": sem_resposta}
 
 
 # =============================================================================

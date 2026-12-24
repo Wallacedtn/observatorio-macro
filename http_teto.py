@@ -107,10 +107,31 @@ class RespostaTeto:
                 response=self)
 
 
-def get_com_teto(
+def get_com_teto(url: str, **kwargs) -> RespostaTeto:
+    """GET com teto total por tentativa; devolve RespostaTeto (sem raise
+    de status — quem chama decide, como com requests.get)."""
+    return _com_teto("GET", url, **kwargs)
+
+
+def post_com_teto(url: str, *, data: Optional[dict] = None,
+                  **kwargs) -> RespostaTeto:
+    """POST (form) com o mesmo teto/retry do GET.
+
+    Existe para o CZ-down.asp da ANBIMA, que só devolve a curva de uma
+    data passada via POST ``Dt_Ref`` (24/12/2026: sem isso, semana/mês
+    dos vértices ANBIMA não têm backfill e um buraco de coleta vira
+    prazo riscado permanente). Retry em 403/429/5xx repete o mesmo
+    form — leitura idempotente, sem efeito colateral na fonte.
+    """
+    return _com_teto("POST", url, data=data, **kwargs)
+
+
+def _com_teto(
+    metodo: str,
     url: str,
     *,
     params: Optional[dict] = None,
+    data: Optional[dict] = None,
     headers: Optional[dict] = None,
     teto_total_s: float = TETO_PADRAO_S,
     tentativas: int = TENTATIVAS_PADRAO,
@@ -120,11 +141,14 @@ def get_com_teto(
     max_bytes: int = MAX_BYTES_PADRAO,
     get=None,
 ) -> RespostaTeto:
-    """GET com teto total por tentativa; devolve RespostaTeto (sem raise
-    de status — quem chama decide, como com requests.get)."""
     teto = max(1.0, float(teto_total_s))
     tentativas = max(1, int(tentativas))
-    fazer_get = get if get is not None else requests.get
+    if get is not None:
+        fazer_get = get
+    elif metodo == "POST":
+        fazer_get = requests.post
+    else:
+        fazer_get = requests.get
     headers_finais = {**HEADERS_PADRAO, **(headers or {})}
     ultimo_erro: Optional[Exception] = None
     tentativa = 0
@@ -139,6 +163,7 @@ def get_com_teto(
             with fazer_get(
                 url,
                 params=params,
+                data=data,
                 headers=headers_finais,
                 timeout=(timeout_conexao_s, timeout_leitura_s),
                 stream=True,

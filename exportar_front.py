@@ -270,19 +270,64 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
     texto = _sem_acento(evento)
     fora = _sem_acento(regiao) not in ("", "br", "brasil")
     if "focus" in texto:
-        base = ("Mostra para onde os economistas revisaram inflação, Selic, "
-                "PIB e câmbio; revisão de inflação/juro para cima costuma "
+        base = ("Mostra para onde os economistas revisaram IPCA, Selic, "
+                "PIB e câmbio; revisão de IPCA/Selic para cima costuma "
                 "pressionar taxa longa e dólar.")
+    elif "ata" in texto and ("fomc" in texto or "fed" in texto):
+        base = ("Não é decisão nova: é o registro da reunião do Fed. O que "
+                "mexe no preço é o tom sobre o próximo passo do juro "
+                "americano — chega aqui pelo dólar e pelo juro longo.")
+    elif "ata" in texto and ("copom" in texto or "banco central" in texto):
+        base = ("Não é decisão nova: é o registro da reunião do Copom. O "
+                "que mexe no preço é o tom sobre os próximos passos da "
+                "Selic — e a curva inteira repricifica.")
     elif "copom" in texto or ("selic" in texto and "focus" not in texto):
         base = ("É a decisão da taxa básica: muda o rendimento do "
                 "pós-fixado daqui para frente e a expectativa embutida "
                 "nos prefixados, na bolsa e no câmbio.")
-    elif any(t in texto for t in ("ipca", "inflacao", "hicp", "cpi", "igp-m", "igp",
-                                  "precos ao produtor", "ppi", "inpc")):
-        base = ("Inflação é o dado que mais mexe com a expectativa de "
-                "juros: acima do esperado, o banco central demora a "
-                "aliviar; abaixo, abre espaço para juro menor — e isso "
-                "precifica pré-fixado, IPCA+, bolsa e câmbio.")
+    elif "igp" in texto:
+        # IGP-M/DI/10 (FGV): atacado pesa mais que o varejo; corrige
+        # aluguel e contrato. Não é o IPCA da meta nem corrige IPCA+.
+        base = ("É o índice da FGV, puxado pelo preço no atacado e usado "
+                "em reajuste de aluguel e contrato — não é o IPCA da "
+                "meta do Banco Central. Acima do esperado, o reajuste "
+                "indexado fica maior e o sinal de atacado reforça a "
+                "cautela com a Selic; abaixo, alivia esse canal.")
+    elif "ipca-15" in texto or "ipca 15" in texto:
+        base = ("É a prévia do IPCA do mês, não o número final: acima do "
+                "esperado, o Banco Central demora a baixar a Selic; "
+                "abaixo, abre espaço para corte mais cedo — e a curva "
+                "repricifica antes do IPCA cheio.")
+    elif "inpc" in texto:
+        base = ("É a inflação da cesta de menor renda (IBGE), que reajusta "
+                "benefício e salário — não é o IPCA da meta. O canal é "
+                "renda e gasto público, não a decisão direta da Selic.")
+    elif "hicp" in texto or (fora and "inflacao" in texto
+                             and "europa" in _sem_acento(regiao)):
+        base = ("É a inflação ao consumidor da zona do euro (HICP), a "
+                "régua do Banco Central Europeu — não é o IPCA daqui. "
+                "Acima do esperado, o BCE demora a aliviar e o juro "
+                "global pressiona dólar e curva aqui.")
+    elif "cpi" in texto or (fora and "inflacao" in texto):
+        base = ("É a inflação ao consumidor dos EUA (CPI), régua do Fed "
+                "— não é o IPCA daqui. Acima do esperado, o Fed demora "
+                "a cortar e dólar e juro americano pressionam o Brasil.")
+    elif "precos ao produtor" in texto or "ppi" in texto:
+        base = ("É preço na porta da fábrica, que antecede a inflação ao "
+                "consumidor — não é inflação ao consumidor. Subindo, "
+                "segura o alívio do juro lá fora; cedendo, reduz a "
+                "pressão futura.")
+    elif "ipca" in texto or "inflacao" in texto:
+        base = ("É o IPCA, a inflação oficial que a meta do Banco Central "
+                "persegue e que corrige o IPCA+: acima do esperado, o "
+                "Banco Central demora a baixar a Selic; abaixo, abre "
+                "espaço para corte mais cedo — e isso precifica "
+                "pré-fixado, IPCA+, bolsa e câmbio.")
+    elif "renda e gastos" in texto or "pce" in texto:
+        base = ("Renda e consumo das famílias nos EUA, com o PCE núcleo: "
+                "é a inflação de serviços que o Fed mais acompanha. "
+                "Forte, segura o corte lá fora e pressiona dólar e "
+                "juro longo aqui.")
     elif "credito" in texto:
         base = ("Crédito caro ou inadimplência subindo pesa no consumo "
                 "e no risco de quem emprestou: prêmio de crédito privado "
@@ -296,26 +341,43 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
                                   "conta corrente", "exporta")):
         base = ("Fluxo de comércio e de dólares: superávit maior tende a "
                 "segurar o câmbio; deterioração pressiona.")
+    elif "pmi" in texto and "china" in _sem_acento(regiao):
+        base = ("Atividade da China: forte, sustenta demanda por minério "
+                "e exportação brasileira (Vale, bolsa e real); fraca, "
+                "pesa nos três. Acima de 50 expande, abaixo contrai.")
     elif any(t in texto for t in ("pib", "gdp", "ibc", "pmi", "industrial",
                                   "industria", "producao", "atividade")):
-        base = ("Mede o ritmo da economia: atividade forte sustenta lucro "
-                "das empresas e pode manter o juro alto; fraqueza "
-                "prolongada faz o contrário.")
+        base = (("Mede o ritmo da economia lá fora: forte sustenta "
+                 "apetite por risco e exportação brasileira, mas pode "
+                 "segurar o juro de lá alto; fraca faz o contrário."
+                 if fora else
+                 "Mede o ritmo da economia: atividade forte sustenta "
+                 "lucro das empresas e pode manter a Selic alta; "
+                 "fraqueza prolongada faz o contrário."))
     elif any(t in texto for t in ("desemprego", "emprego", "trabalho", "caged", "pnad")):
-        base = ("Emprego sustenta renda e consumo — e pressiona preço de "
-                "serviços; é peça central para inflação e para o lucro "
-                "de varejo e bancos.")
+        base = (("Emprego lá fora muda a pressa do banco central de lá "
+                 "em cortar o juro: mercado de trabalho forte segura "
+                 "o juro alto e pressiona dólar e curva aqui."
+                 if fora else
+                 "Emprego sustenta renda e consumo — e pressiona preço "
+                 "de serviços; é peça central para o IPCA e para o "
+                 "lucro de varejo e bancos."))
     elif "servicos" in texto or "pms" in texto:
         base = ("Serviços são o maior setor da economia e o que mais "
                 "pressiona a inflação persistente: volume forte sustenta "
                 "renda e segura a Selic; fraco, o contrário.")
     elif any(t in texto for t in ("varejo", "consumo", "renda", "gastos")):
-        base = ("Mostra a força do consumo das famílias, que puxa receita "
-                "de varejo e serviços e ajuda a ler a inflação de serviços.")
+        base = (("Consumo das famílias lá fora: forte sustenta atividade "
+                 "e segura o alívio do juro de lá; fraco alivia o juro "
+                 "global e o dólar aqui."
+                 if fora else
+                 "Mostra a força do consumo das famílias, que puxa "
+                 "receita de varejo e serviços e ajuda a ler a "
+                 "inflação de serviços."))
     elif "credito" in texto or "inadimpl" in texto:
         base = ("Crédito e atraso mostram se famílias e empresas estão "
                 "pagando: piora aperta consumo e lucro de quem empresta.")
-    elif "fiscal" in texto or "divida" in texto or "primario" in texto:
+    elif any(t in texto for t in ("fiscal", "fiscais", "divida", "primario")):
         base = ("Conta pública mexe com a confiança: dívida subindo rápido "
                 "faz o mercado cobrar juro maior pelo prazo longo e "
                 "pressiona o câmbio.")
@@ -323,7 +385,10 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         base = ("Divulgação oficial acompanhada pelo mercado: o que mexe "
                 "no preço é a surpresa em relação ao que já está "
                 "precificado, não o número sozinho.")
-    if fora and "lá fora" not in base:
+    # Canal pra cá uma vez: se a frase já diz o canal (dólar/curva
+    # aqui, exportação brasileira), o sufixo genérico é redundância.
+    if fora and "lá fora" not in base and "aqui" not in base \
+            and "brasileir" not in base:
         base += (" É dado de fora: o canal para o Brasil é dólar, fluxo e "
                  "juro global.")
     return base
@@ -618,7 +683,28 @@ def _agenda_leitura_pos(evento, regiao, surpresa):
     """Consequência curta do fato já divulgado, por tema."""
     texto = _sem_acento(evento)
     fora = _sem_acento(regiao) not in ("", "br", "brasil")
-    if any(t in texto for t in ("ipca", "igp-m", "igp")) and not fora:
+    if "igp" in texto and not fora:
+        # Divulgado, o IGP-M não decide a Selic como o IPCA: o efeito
+        # direto é reajuste indexado; o resto é sinal de atacado.
+        if surpresa == "acima do esperado":
+            return ("reajuste de aluguel e contrato indexado tende a "
+                    "ficar maior e o sinal de atacado reforça a cautela "
+                    "do Banco Central — não é o IPCA da meta")
+        if surpresa == "abaixo do esperado":
+            return ("reajuste indexado menor e menos pressão de atacado "
+                    "aliviam um canal de inflação — sem mudar sozinho "
+                    "a leitura da Selic")
+        return ("em linha: reajuste indexado sem surpresa e sem sinal "
+                "novo de atacado — não é o IPCA da meta")
+    if "inpc" in texto and not fora:
+        return ("reajusta benefício e salário da cesta de menor renda; "
+                "não é o IPCA da meta nem decide a Selic sozinho")
+    if any(t in texto for t in ("hicp", "cpi")) or (
+            fora and "inflacao" in texto):
+        return ("inflação de fora já divulgada: o canal para cá é o "
+                "juro do banco central de lá, o dólar e o fluxo — "
+                "não a Selic diretamente")
+    if "ipca" in texto and not fora:
         if surpresa == "acima do esperado":
             return ("segura o corte da Selic e a curva abre: pré "
                     "longo perde na marcação, pós-fixado segue "
@@ -706,10 +792,21 @@ def motivo_overnight(ativo: str, noticias: list[dict]) -> str:
             palavras = termos
             break
     if palavras:
+        import re as _re_motivo
+
+        def _casa(termo, texto):
+            # Fronteira de palavra (mesma régua de por_que_hoje):
+            # substring casava "fed" em "Receita Federal" (motivo
+            # dos futuros/UST/DXY em 24/12), "ouro" em "Tesouro
+            # Selic" e "aco" em "acordo" (minério).
+            return bool(_re_motivo.search(
+                r"(?<![a-z])" + _re_motivo.escape(termo) + r"(?![a-z])",
+                texto))
+
         for noticia in noticias or []:
             texto = _sem_acento(
                 f"{noticia.get('titulo', '')} {noticia.get('resumo', '')}")
-            if any(termo in texto for termo in palavras):
+            if any(_casa(termo, texto) for termo in palavras):
                 return (f"Nas fontes coletadas: “{noticia.get('titulo', '')}” "
                         f"({noticia.get('fonte', 'fonte não identificada')}, "
                         f"{noticia.get('data', 'sem data')}) — contexto "
@@ -1731,6 +1828,46 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
             selo("bolsa", "favorece",
                  "Fato: crédito sendo concedido sustenta consumo e "
                  "receita de banco; quem está em ações ganha.")
+    # IGP-M divulgado não é IPCA: selo diz o canal certo (reajuste
+    # indexado/atacado), sem seta de corte da Selic inventada.
+    if tem("igp-m", "igp-di", "igp-10") and not tem(
+            "deve", "pode", "espera", "projecao", "projeta"):
+        selos.append({"classe": "pré", "estado": "projecao",
+                      "direcao": None, "espera": None,
+                      "porque": ("Fato: IGP-M é o índice da FGV do "
+                                 "atacado e dos aluguéis, não o IPCA da "
+                                 "meta — mexe em reajuste indexado e é "
+                                 "sinal de atacado pro Banco Central, "
+                                 "sem decidir a Selic sozinho. Por "
+                                 "isso ▲▼ sem lado.")})
+        return selos[:3]
+    # Salário mínimo decretado com número: gasto indexado (INSS/BPC)
+    # pressiona o fiscal; renda sustenta consumo. Dois canais, duas
+    # classes — fato de 24/12 saía sem selo.
+    if tem("salario minimo") and tem(
+            "decreto", "confirma", "reajuste", "alta de", "sobe",
+            "subiu", "aumento") and not tem("deve", "pode", "quer "):
+        selo("pré", "pressiona",
+             "Fato: salário mínimo maior reajusta benefício do INSS e "
+             "BPC e pressiona o gasto público; prêmio do prazo longo "
+             "tende a subir e quem tem pré longo perde na marcação.")
+        selo("bolsa", "favorece",
+             "Fato: o mesmo reajuste sustenta renda e consumo das "
+             "famílias; varejo e serviços sentem a favor.")
+        return selos[:3]
+    # Imposto de exportação prorrogado/mantido: custo pra exportadora
+    # (bolsa) e receita pro governo (pré) — lados opostos por classe.
+    if tem("imposto de exportacao") and tem(
+            "prorroga", "prorrogado", "mantem", "mantido", "confirma",
+            "publica") and not tem("deve", "pode", "estuda"):
+        selo("bolsa", "pressiona",
+             "Fato: imposto de exportação mantido é custo pra quem "
+             "exporta (petróleo e commodities); ação do setor sente.")
+        selo("pré", "favorece",
+             "Fato: a mesma prorrogação mantém receita do governo e "
+             "alivia a necessidade de se endividar; prêmio do prazo "
+             "longo tende a cair.")
+        return selos[:3]
     # Tarifa/proteção e reforma tributária: canal existe, direção
     # por classe pode ser oposta — fato decidido ganha seta por
     # classe; intenção/projeção fica ▲▼ sem azul (sem número com
@@ -2159,6 +2296,18 @@ _CONCEITOS = [
     ("industria", "Produção industrial do mês (IBGE)."),
     ("servicos", "Volume de serviços do mês (IBGE), maior pedaço do PIB."),
     ("varejo", "Vendas do varejo no mês (IBGE): consumo das famílias."),
+    ("igp", "Índice da FGV puxado pelo preço no atacado; corrige "
+            "aluguel e contrato. Não é o IPCA da meta nem corrige IPCA+."),
+    ("inpc", "Inflação da cesta de menor renda (IBGE); reajusta "
+             "benefício e salário. Não é o IPCA da meta."),
+    ("credito", "Nota do Banco Central sobre crédito: quanto se "
+                "empresta, a que taxa e quanto está atrasado."),
+    ("fiscais", "Contas do setor público (Banco Central): resultado "
+                "primário e dívida bruta do mês."),
+    ("primario", "Receita menos despesa do governo central, antes dos "
+                 "juros da dívida (Tesouro Nacional)."),
+    ("ata", "Registro da reunião de juros: o tom sobre os próximos "
+            "passos, sem decisão nova."),
 ]
 
 
@@ -2692,8 +2841,18 @@ class Exportador:
                 return "prévia da inflação (IPCA-15)"
             if "copom" in texto:
                 return "decisão de juros do Copom"
+            if "igp" in texto:
+                return "IGP-M da FGV, o índice do atacado e dos aluguéis"
+            if "inpc" in texto:
+                return "INPC, a inflação da cesta de menor renda"
+            if "hicp" in texto:
+                return "inflação da zona do euro (HICP)"
+            if "cpi" in texto:
+                return "inflação ao consumidor dos EUA (CPI)"
+            if "precos ao produtor" in texto or "ppi" in texto:
+                return "preços ao produtor (PPI), na porta da fábrica"
             if "ipca" in texto:
-                return "IPCA do mês"
+                return "IPCA do mês, a inflação oficial"
             if "focus" in texto:
                 return "Focus dos economistas"
             if "renda e gastos" in texto:
@@ -2718,6 +2877,23 @@ class Exportador:
                         "mexe na expectativa de quando a Selic cai")
             if "copom" in texto:
                 return "decide a Selic e o tom do comunicado move a curva inteira"
+            if "igp" in texto:
+                return ("não é o IPCA da meta: acima do esperado, o "
+                        "reajuste de aluguel e contrato fica maior e o "
+                        "sinal de atacado reforça a cautela com a Selic")
+            if "inpc" in texto:
+                return ("reajusta benefício e salário; não é o IPCA da "
+                        "meta nem decide a Selic sozinho")
+            if "hicp" in texto:
+                return ("é a régua do Banco Central Europeu: forte, "
+                        "segura o alívio do juro global e pressiona "
+                        "dólar e curva aqui")
+            if "cpi" in texto:
+                return ("é a régua do Fed: forte, segura o corte lá "
+                        "fora e pressiona dólar e juro longo aqui")
+            if "precos ao produtor" in texto or "ppi" in texto:
+                return ("preço na fábrica antecede a inflação ao "
+                        "consumidor e segura o alívio do juro lá fora")
             if "ipca" in texto:
                 return ("é a inflação oficial: acima do esperado, o Banco "
                         "Central demora a baixar a Selic")
@@ -4192,8 +4368,11 @@ class Exportador:
             spark_frame,
             desde=(self.m["abertura"].SELIC_MINIMA_INICIO
                    if nome == "Meta Selic" else None),
-            rotulo=("ciclo de alta da Selic, desde a mínima de "
-                    "10,50% (09/05/2024)" if nome == "Meta Selic"
+            # Mínima foi platô (mai–set/2024); a alta começa em
+            # 19/09/2024, mesma base do prazo "ciclo" do big4 —
+            # "desde a mínima (09/05)" brigava com o set/2024 dele.
+            rotulo=("Selic: mínima de 10,50% de mai a set/2024 · "
+                    "alta desde 19/09/2024" if nome == "Meta Selic"
                     else None))
             if spark and max(spark) == min(spark) else None)
         return {**base, "spark": spark, "spark_janela": spark_janela,

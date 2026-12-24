@@ -30,7 +30,17 @@ Quatro séries, todas a custo zero, fonte pública e data declarada:
   (jan/27 em diante) com taxa do último negócio, ajuste do dia
   anterior e variação do dia em bp contra o ajuste. Contrato sem
   negócio no dia fica SEM taxa (o ajuste anterior nunca é disfarçado
-  de taxa do dia, defeito do módulo antigo).
+  de taxa do dia, defeito do módulo antigo). O snapshot sozinho só
+  acumula daqui pra frente — nasceu em 23/12/2026 e o seletor
+  semana/mês/ano do card ficou riscado por falta de passado
+  (queixa do Wallace, 24/12/2026). O passado vem do arquivo público
+  da B3 "Pesquisa por pregão" (``SPRD{yymmdd}.zip``, BVBG.187,
+  resumo de derivativos do pregão): ``LastPric`` é o último negócio
+  do pregão — a MESMA definição do ``curPrc`` do snapshot, em versão
+  de fechamento — e ``PrvsAdjstdQtTax`` é o ajuste anterior.
+  ``AdjstdQtTax`` (taxa de ajuste oficial) vai em coluna própria
+  para auditoria, nunca misturada em ``taxa_pct_aa``. Dia sem pregão
+  devolve ZIP vazio (22 bytes) e não vira observação.
 
 Padrão da casa: rede só com ``TESOURO_ALLOW_NETWORK=1``, toda chamada
 via ``http_teto.get_com_teto`` (teto total de parede + retry limitado),
@@ -47,12 +57,16 @@ ou nula; quem rotula parcial é a abertura, pela hora de coleta.
 
 from __future__ import annotations
 
+import io
 import json
 import math
 import re
-from datetime import datetime, timedelta
+import time
+import zipfile
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote as _url_quote
+from xml.etree import ElementTree as _ET
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -333,7 +347,15 @@ def _parse_snapshot_b3(payload: dict) -> pd.DataFrame:
 
 
 def atualizar_di_futuro_janeiro(destino: Path = DI_JANEIRO_CSV) -> pd.DataFrame:
-    """Snapshot diário dos DI de janeiro, acumulado por (data, ticker)."""
+    """Snapshot diário dos DI de janeiro, acumulado por (data, ticker).
+
+    Depois do snapshot, completa o passado que faltar (arquivo SPRD
+    da B3) com orçamento de tempo por rodada: sem isso o seletor
+    semana/mês/ano do card fica riscado até a série acumular um ano
+    de coletas (24/12/2026). Falha do backfill não derruba o
+    snapshot já gravado — confessa no print e a próxima rodada tenta
+    de novo (datas já completadas não são rebaixadas).
+    """
     _exigir_rede()
     destino = Path(destino)
     resp = get_com_teto(API_B3_DI1, headers=_B3_HEADERS,
@@ -355,7 +377,213 @@ def atualizar_di_futuro_janeiro(destino: Path = DI_JANEIRO_CSV) -> pd.DataFrame:
             .reset_index(drop=True))
     destino.parent.mkdir(parents=True, exist_ok=True)
     salvar_csv_atomico(df, destino, index=False)
+    try:
+        resumo = atualizar_di_futuro_janeiro_historico(
+            destino, dias=400, orcamento_s=60.0)
+        print(f"[DADOS FALTANTES] di_futuro_janeiro histórico: "
+              f"{resumo['datas_novas']} pregões completados, "
+              f"{resumo['restantes']} restantes, "
+              f"{resumo['falhas']} falhas")
+        df = pd.read_csv(destino)
+    except Exception as erro:  # snapshot vale sem o passado
+        print(f"[DADOS FALTANTES] di_futuro_janeiro histórico FALHOU "
+              f"({erro}); snapshot do dia preservado")
     return df
+
+
+# ------------------------------------------- DI: passado (SPRD/BVBG.187)
+URL_SPRD_B3 = ("https://www.b3.com.br/pesquisapregao/download"
+               "?filelist=SPRD{yymmdd}.zip")
+_FONTE_SPRD = ("B3 Pesquisa por pregão SPRD (BVBG.187) — LastPric "
+               "(último negócio do pregão)")
+
+
+def _vencimento_di_janeiro(ticker: str) -> str | None:
+    """Vencimento do DI1Faa: primeiro dia útil de janeiro do ano aa.
+
+    1º de janeiro é feriado nacional, então é o primeiro dia de
+    semana a partir de 02/01 (confere com o mtrtyCode do snapshot:
+    DI1F27 2027-01-04, DI1F28 2028-01-03, DI1F29 2029-01-02). O
+    BVBG.187 não traz o vencimento; sem ele a abertura descarta o
+    contrato (não sabe se está entre 6 e 36 meses).
+    """
+    m = re.fullmatch(r"DI1F(\d{2})", str(ticker))
+    if not m:
+        return None
+    dia = date(2000 + int(m.group(1)), 1, 2)
+    while dia.weekday() >= 5:
+        dia += timedelta(days=1)
+    return dia.isoformat()
+
+
+def _parse_sprd_b3(content: bytes, dia: date) -> pd.DataFrame:
+    """DI de janeiro de um ``SPRD{yymmdd}.zip`` (BVBG.187).
+
+    ZIP externo -> ZIP interno -> XMLs do pregão (preliminar e
+    definitivo; usa o de maior nome, o último publicado). Dia sem
+    pregão: ZIP vazio -> DataFrame vazio, sem observação inventada.
+    ``TradDt`` diferente do dia pedido descarta o arquivo inteiro:
+    datar pelo nome do arquivo sem conferir o conteúdo é como o
+    snapshot de feriado virou ponto falso em 24/12/2026.
+    """
+    colunas = ["data", "ticker", "vencimento", "taxa_pct_aa",
+               "ajuste_anterior_pct_aa", "var_dia_bp",
+               "contratos_negociados", "contratos_abertos",
+               "taxa_ajuste_pct_aa", "fonte", "coletado_em"]
+    try:
+        externo = zipfile.ZipFile(io.BytesIO(content))
+        internos = [n for n in externo.namelist()
+                    if n.lower().endswith(".zip")]
+        if not internos:
+            return pd.DataFrame(columns=colunas)
+        interno = zipfile.ZipFile(io.BytesIO(externo.read(internos[0])))
+    except zipfile.BadZipFile:
+        return pd.DataFrame(columns=colunas)
+    xmls = [n for n in interno.namelist() if n.lower().endswith(".xml")]
+    if not xmls:
+        return pd.DataFrame(columns=colunas)
+    coletado = _agora().isoformat(timespec="seconds")
+    linhas = []
+    with interno.open(max(xmls)) as arquivo:
+        for _evento, el in _ET.iterparse(arquivo, events=("end",)):
+            if not el.tag.endswith("}PricRpt"):
+                continue
+            ticker = el.findtext(".//{*}TckrSymb") or ""
+            if re.fullmatch(r"DI1F\d{2}", ticker):
+                trad_dt = el.findtext(".//{*}TradDt/{*}Dt")
+                if trad_dt != dia.isoformat():
+                    return pd.DataFrame(columns=colunas)
+                taxa = _num(el.findtext(".//{*}LastPric"))
+                if taxa is not None and not _dentro_da_faixa(
+                        "di_taxa", taxa):
+                    taxa = None
+                ajuste = _num(el.findtext(".//{*}PrvsAdjstdQtTax"))
+                linhas.append({
+                    "data": dia.isoformat(),
+                    "ticker": ticker,
+                    "vencimento": _vencimento_di_janeiro(ticker),
+                    # Sem negócio no pregão (sem LastPric), taxa
+                    # vazia — mesma regra do snapshot. A taxa de
+                    # ajuste oficial vai na coluna própria.
+                    "taxa_pct_aa": taxa,
+                    "ajuste_anterior_pct_aa": ajuste,
+                    "var_dia_bp": (round((taxa - ajuste) * 100, 2)
+                                   if taxa is not None
+                                   and ajuste is not None else None),
+                    # RglrTxsQty é nº de negócios, não de contratos:
+                    # não renomear para contratos_negociados.
+                    "contratos_negociados": None,
+                    "contratos_abertos": _num(
+                        el.findtext(".//{*}OpnIntrst")),
+                    "taxa_ajuste_pct_aa": _num(
+                        el.findtext(".//{*}AdjstdQtTax")),
+                    "fonte": _FONTE_SPRD,
+                    "coletado_em": coletado,
+                })
+            el.clear()
+    if not linhas:
+        return pd.DataFrame(columns=colunas)
+    return (pd.DataFrame(linhas, columns=colunas)
+              .sort_values("ticker").reset_index(drop=True))
+
+
+def atualizar_di_futuro_janeiro_historico(
+        destino: Path = DI_JANEIRO_CSV, *, dias: int = 400,
+        orcamento_s: float | None = None,
+        hoje: date | None = None) -> dict:
+    """Completa pregões passados do DI de janeiro via SPRD da B3.
+
+    Só datas anteriores a hoje (o pregão corrente é do snapshot).
+    Prioridade: últimos 70 dias primeiro (bases de semana/mês/mês
+    anterior do seletor), depois o resto do mais antigo para o mais
+    novo (base de ano/12m é o fechamento de dezembro anterior).
+    Data já completada pelo SPRD não é rebaixada; data que só tem
+    snapshot intradiário é refeita uma vez com o fechamento do
+    pregão (LastPric), com a fonte declarada na linha. Feriado
+    conhecido (calendário B3) nem é pedido; fora da cobertura do
+    calendário, ZIP vazio = sem pregão, sem observação gravada.
+    ``orcamento_s`` limita o tempo por rodada — o que faltar fica
+    para a próxima, contado em ``restantes``.
+    """
+    _exigir_rede()
+    destino = Path(destino)
+    hoje = hoje or _agora().date()
+    if destino.exists() and destino.stat().st_size > 0:
+        try:
+            antigo = pd.read_csv(destino)
+        except Exception:
+            antigo = pd.DataFrame()
+    else:
+        antigo = pd.DataFrame()
+    completadas: set[str] = set()
+    if not antigo.empty and "fonte" in antigo.columns:
+        completadas = set(antigo.loc[
+            antigo["fonte"].astype(str).str.contains("SPRD", na=False),
+            "data"].astype(str))
+    try:
+        import feriados_mercado as _fer
+        eh_pregao = lambda d: _fer.eh_pregao(d, "BR_B3")  # noqa: E731
+    except Exception:
+        eh_pregao = lambda d: None  # noqa: E731
+    candidatas = []
+    for i in range(1, dias + 1):
+        dia = hoje - timedelta(days=i)
+        if dia.weekday() >= 5 or dia.isoformat() in completadas:
+            continue
+        if eh_pregao(dia) is False:
+            continue
+        candidatas.append(dia)
+    recentes = sorted((d for d in candidatas
+                       if (hoje - d).days <= 70), reverse=True)
+    antigas = sorted(d for d in candidatas if (hoje - d).days > 70)
+    fila = recentes + antigas
+    inicio = time.monotonic()
+    novas, falhas, tentadas, gravadas = [], 0, 0, 0
+
+    def _gravar():
+        # Grava em lotes: backfill longo interrompido não perde o
+        # que já baixou (a próxima rodada pula datas completadas).
+        nonlocal antigo, novas, gravadas
+        if not novas:
+            return
+        partes = [p for p in (antigo, *novas)
+                  if p is not None and not p.empty]
+        df = pd.concat(partes, ignore_index=True)
+        antigo = (df.sort_values(["data", "ticker"])
+                    .drop_duplicates(subset=["data", "ticker"],
+                                     keep="last")
+                    .reset_index(drop=True))
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        salvar_csv_atomico(antigo, destino, index=False)
+        gravadas += len(novas)
+        novas = []
+
+    for dia in fila:
+        if (orcamento_s is not None and tentadas
+                and time.monotonic() - inicio > orcamento_s):
+            break
+        tentadas += 1
+        url = URL_SPRD_B3.format(yymmdd=dia.strftime("%y%m%d"))
+        try:
+            resp = get_com_teto(url, headers=_B3_HEADERS,
+                                teto_total_s=30.0, tentativas=2)
+            resp.raise_for_status()
+            frame = _parse_sprd_b3(resp.content, dia)
+        except Exception:
+            falhas += 1
+            continue
+        if not frame.empty:
+            novas.append(frame)
+            if len(novas) >= 40:
+                _gravar()
+    restantes = len(fila) - tentadas
+    _gravar()
+    if not gravadas and falhas and tentadas == falhas:
+        raise RuntimeError(
+            f"DI histórico SPRD: {falhas} datas tentadas, todas "
+            "falharam; histórico anterior preservado")
+    return {"datas_novas": gravadas, "tentadas": tentadas,
+            "restantes": restantes, "falhas": falhas}
 
 
 # -------------------------------------------------------------- orquestra

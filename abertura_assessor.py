@@ -503,8 +503,25 @@ def week_text(pairs, *, mode: str = "pct", decimals: int = 2,
 # afirma a direção do fato nem recomenda ativo: a direção só entra quando
 # o próprio título/resumo da fonte a traz.
 _NEWS_RULES = [
+    ("igp",
+     r"igp-m|igp-di|igp-10|\bigp\b",
+     "IGP-M é o índice da FGV do atacado e dos aluguéis, não o IPCA da "
+     "meta: mexe em reajuste indexado e é sinal de atacado pro Banco "
+     "Central, sem decidir a Selic sozinho.",
+     [("pré-fixado", "sinal de atacado forte reforça a cautela com a "
+       "Selic e pode abrir a curva; fraco alivia esse canal."),
+      ("bolsa", "reajuste indexado maior pesa em custo de aluguel e "
+       "contrato das empresas; menor alivia.")]),
+    ("inflacao_fora",
+     r"\bcpi\b|\bhicp\b|inflacao (?:americana|europeia|nos eua|na europa|da zona do euro)",
+     "Inflação de fora é régua do Fed/BCE, não o IPCA daqui: forte, "
+     "segura o corte lá fora e pressiona dólar e juro longo aqui.",
+     [("pré-fixado", "juro global pressionado tende a abrir a curva "
+       "aqui; alívio lá fora tende a fechar."),
+      ("câmbio", "canal mais direto: inflação forte lá fora sustenta "
+       "o dólar; fraca alivia.")]),
     ("inflacao",
-     r"ipca|inpc|igp|inflacao|inflation|consumer prices|\bcpi\b|\bhicp\b"
+     r"ipca|inpc|inflacao|inflation|consumer prices"
      r"|precos ao consumidor|wage tracker|salarios|nucleos de inflacao",
      "Inflação mexe com a expectativa de juros: acima do esperado, o "
      "banco central demora a aliviar; abaixo, abre espaço para juro menor.",
@@ -957,16 +974,26 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 # em p.p. como os demais horizontes de juro.
                 horizontes = {**horizontes,
                               "dia": round(var_bp / 100, 4)}
+                change_bp, change_rotulo = var_bp, " vs ajuste anterior"
+            elif horizontes.get("dia") is not None:
+                # Com série (backfill SPRD, 24/12/2026), a face do
+                # card mostra o MESMO dia do seletor: último negócio
+                # contra o pregão anterior. Mostrar +1 bp vs ajuste
+                # na face e −4 bp no seletor dia eram duas histórias.
+                change_bp = horizontes["dia"] * 100
+                change_rotulo = " vs pregão anterior"
+            else:
+                change_bp, change_rotulo = None, ""
             rows.append({
                 "label": f"DI futuro jan/{venc:%y} (B3)",
                 "value": term.fmt_br(taxa, 2, "% a.a."),
-                "change": (term.fmt_br(var_bp, 0, " bp", signed=True)
-                           + " vs ajuste anterior"
-                           if var_bp is not None else "—"),
-                "tone": term._tone(var_bp, up_is_bad=True),
+                "change": (term.fmt_br(change_bp, 0, " bp", signed=True)
+                           + change_rotulo
+                           if change_bp is not None else "—"),
+                "tone": term._tone(change_bp, up_is_bad=True),
                 "ref": ref_ts.strftime("%d/%m/%Y"),
                 "raw_value": taxa,
-                "raw_delta_bp": var_bp,
+                "raw_delta_bp": change_bp,
                 "week_text": week,
                 "week_delta": week_delta,
                 "horizontes": horizontes,
@@ -976,8 +1003,10 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
                 "faixa_longa": faixa_longa_de(pairs),
                 "spark_12m": spark_12m_de(pairs),
                 "parcial": parcial_de(parte, ref_ts),
-                "fonte": f"B3 DerivativeQuotation/DI1, contrato {ticker} "
-                         f"(vencimento {venc:%d/%m/%Y})",
+                "fonte": (f"B3 contrato {ticker} (vencimento "
+                          f"{venc:%d/%m/%Y}), último negócio; dia do "
+                          "snapshot DerivativeQuotation/DI1, histórico "
+                          "do arquivo de pregão SPRD/BVBG.187"),
             })
 
     # IFIX: histórico oficial B3 (ifix_b3_oficial.csv, backfill
@@ -1197,7 +1226,10 @@ def overnight_reading(rows: list[dict]) -> str | None:
     sem isso, devolve None e a tela mostra só os números.
     """
     by_label = {row["label"]: row for row in rows}
-    fut = [by_label[k]["variation"] for k in ("S&P 500 futuro", "Nasdaq futuro")
+    # Média dos três futuros exibidos (S&P, Nasdaq e Dow): média
+    # de dois com o terceiro na tela era número sem dono.
+    fut = [by_label[k]["variation"]
+           for k in ("S&P 500 futuro", "Nasdaq futuro", "Dow futuro")
            if k in by_label and by_label[k]["variation"] is not None]
     vix = by_label.get("VIX", {}).get("variation")
     ust = by_label.get("UST 10a", {}).get("variation")
@@ -1212,6 +1244,15 @@ def overnight_reading(rows: list[dict]) -> str | None:
     elif avg <= -0.3 and (vix is None or vix >= 0):
         mood = ("ambiente externo pressiona dólar e bolsa aqui, "
                 "mesmo sem notícia brasileira")
+    elif avg > 0 and vix is not None and vix < 0:
+        # 24/12: futuros +0,30/+0,29/+0,30 e VIX -1,85% saíam
+        # como "sem sinal conjunto" por 0,01 do limiar — sinal
+        # havia, era pequeno. Magnitude declarada, sem cravar.
+        mood = ("sinal leve de apetite por risco lá fora, "
+                "movimento pequeno dos futuros")
+    elif avg < 0 and vix is not None and vix > 0:
+        mood = ("sinal leve de aversão a risco lá fora, "
+                "movimento pequeno dos futuros")
     else:
         mood = "sem sinal conjunto dos futuros e do VIX"
     fut_ref = next((by_label[k]["ref"] for k in ("S&P 500 futuro", "Nasdaq futuro")

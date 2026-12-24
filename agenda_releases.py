@@ -901,13 +901,20 @@ def _parse_eurostat_events_json(payload: object) -> pd.DataFrame:
         if not macro_re.search(title):
             continue
 
-        # Parse ISO (ex.: 2026-01-29T11:00Z)
+        # Parse ISO (ex.: 2027-01-06T11:00Z). O "Z" do Eurostat é
+        # a hora de parede de Luxemburgo mal rotulada, não UTC:
+        # release sai às 11:00 CET/CEST o ano inteiro (protocolo
+        # Eurostat), e o payload traz 11:00Z também no verão —
+        # converter como UTC gerava 12:00/13:00 em Luxemburgo e
+        # 08:00 em Brasília (certo: 07:00 no inverno, 06:00 no
+        # verão). Vale a hora como veio, fuso Europe/Luxembourg.
         try:
-            dt_utc = datetime.fromisoformat(start_s.replace("Z", "+00:00"))
+            dt_local = datetime.fromisoformat(
+                start_s.replace("Z", "+00:00")).replace(tzinfo=None)
         except Exception:
             continue
 
-        data_iso, hora = _dt_to_fields_tz(dt_utc, "Europe/Luxembourg")
+        data_iso, hora = _dt_to_fields_tz(dt_local, "Europe/Luxembourg")
         if not data_iso:
             continue
 

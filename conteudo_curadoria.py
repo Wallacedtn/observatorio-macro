@@ -159,7 +159,14 @@ def why_news_matters(title: object, summary: object = "", scope: object = "") ->
         return "Pode pressionar inflação global, câmbio e empresas ligadas a energia e commodities."
     if re.search(r"dolar|dollar|cambio|exchange rate|ibovespa|risco|risk|ouro|gold|bolsa de valores", titulo):
         return "Sinaliza mudanças no apetite por risco, no fluxo estrangeiro e no custo de capital."
-    if re.search(r"inflacao|inflation|consumer prices?|ipca|inpc|igp|cpi|hicp", texto):
+    if re.search(r"igp-m|igp-di|\bigp\b", texto):
+        return ("Índice da FGV do atacado e dos aluguéis, não o IPCA da "
+                "meta: mexe em reajuste indexado e é sinal de atacado "
+                "pro Banco Central.")
+    if re.search(r"salario minimo", texto):
+        return ("Reajusta benefício do INSS e BPC (gasto público) e "
+                "sustenta renda e consumo das famílias.")
+    if re.search(r"inflacao|inflation|consumer prices?|ipca|inpc|cpi|hicp", texto):
         return "Pode alterar a leitura de juros reais, renda disponível e duração da política monetária."
     if re.search(r"selic|copom|banco central|central bank|juros|interest rates?|monetary policy|politica monetaria|\b(?:fomc|fed|bce|ecb)\b", texto):
         return "Pode mudar a trajetória da política monetária, a curva de juros e a precificação dos ativos."
