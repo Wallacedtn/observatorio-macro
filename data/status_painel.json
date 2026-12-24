@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-23T18:53:01-03:00",
+  "gerado_em": "2026-12-23T23:46:27-03:00",
   "resumo": {
     "ok": 28,
     "atencao": 1,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-23",
-      "idade_dias": 0,
+      "referencia": "2026-12-24",
+      "idade_dias": -1,
       "linhas": 1462,
       "mercado": null
     },
@@ -25,7 +25,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-22",
       "idade_dias": 1,
-      "linhas": 501,
+      "linhas": 500,
       "mercado": "BR_B3"
     },
     {
@@ -35,7 +35,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 502,
+      "linhas": 501,
       "mercado": "BR_B3"
     },
     {
@@ -85,7 +85,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 589,
+      "linhas": 590,
       "mercado": "US_NYSE"
     },
     {
@@ -253,9 +253,9 @@
       "arquivo": "data/mundo/minerio_ferro_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-22",
-      "idade_dias": 1,
-      "linhas": 502,
+      "referencia": "2026-12-23",
+      "idade_dias": 0,
+      "linhas": 503,
       "mercado": "US_NYSE"
     },
     {
@@ -265,7 +265,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-23",
       "idade_dias": 0,
-      "linhas": 503,
+      "linhas": 504,
       "mercado": "US_NYSE"
     },
     {
@@ -297,7 +297,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-23"
+      "auditada_em": "2026-12-24"
     }
   ]
 }
