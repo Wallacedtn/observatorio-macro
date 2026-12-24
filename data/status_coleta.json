@@ -1,1 +1,1 @@
-{"gerado_em": "2026-12-23T23:46:26-03:00", "status": "parcial", "coletores_ok": 29, "falhas": [{"coletor": "Caged saldo", "erro": "GET falhou após 3 tentativa(s) (teto 25s cada, connect 10s, fase ReadTimeout) em https://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='CAGED12_SALDON12'): HTTPSConnectionPool(host='www.ipeadata.gov.br', port=443): Read timed out. (read timeout=20)"}], "avisos": []}
+{"gerado_em": "2026-12-24T00:23:05-03:00", "status": "ok", "coletores_ok": 30, "falhas": [], "avisos": []}
