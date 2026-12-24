@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-24T14:45:30-03:00",
+  "gerado_em": "2026-12-24T14:55:47-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -55,7 +55,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
       "idade_dias": 0,
-      "linhas": 3191,
+      "linhas": 3229,
       "mercado": "BR_ANBIMA"
     },
     {
@@ -65,7 +65,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
       "idade_dias": 0,
-      "linhas": 124,
+      "linhas": 126,
       "mercado": "US_NYSE"
     },
     {
@@ -275,7 +275,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
       "idade_dias": 0,
-      "linhas": 30,
+      "linhas": 1140,
       "mercado": "BR_B3"
     },
     {

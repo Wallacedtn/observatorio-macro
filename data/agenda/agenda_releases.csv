@@ -976,126 +976,126 @@ data,hora_local,timezone,regiao,pais,evento,referencia,tipo,importancia,fonte,ur
 2026-12-28,08:30,America/Sao_Paulo,BR,Brasil,Brasil: Focus (expectativas),Relatório Focus,expectativas,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2026-12-29,09:00,America/Sao_Paulo,BR,Brasil,Brasil: desemprego PNAD Contínua (IBGE),11/2026,trabalho,alta,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
 2026-12-31,9:30,Asia/Shanghai,CN,China,China: PMI (atividade),Monthly Report on Purchasing Managers’ Index (PMI),atividade,alta,NBS,https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202512/t20251226_1962154.html
-2027-01-06,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-06,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-07,09:00,America/Sao_Paulo,BR,Brasil,Brasil: indústria PIM (IBGE),11/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-01-07,12:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-01-07,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-07,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-07,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-07,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, November 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
-2027-01-08,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-01-08,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-08,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-08,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-12,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IPCA (IBGE),12/2026,inflação,alta,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-01-12,12:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-12,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-13,09:00,America/Sao_Paulo,BR,Brasil,Brasil: serviços PMS (IBGE),11/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-01-14,12:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-14,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-15,09:00,America/Sao_Paulo,BR,Brasil,Brasil: varejo PMC (IBGE),11/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-01-15,12:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-15,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-01-19,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-01-19,12:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-01-19,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-19,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-19,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-19,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-01-26,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-01-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-01-27,14:00,America/New_York,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-01-28,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, December 2026",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2027-01-29,09:00,America/Sao_Paulo,BR,Brasil,Brasil: desemprego PNAD Contínua (IBGE),12/2026,trabalho,alta,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-01-29,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-01,12:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-01-29,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-01,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-02,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-02-02,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-02,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-03,09:00,America/Sao_Paulo,BR,Brasil,Brasil: indústria PIM (IBGE),12/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
 2027-02-03,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-2027-02-04,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-04,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-04,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, December and Annual 2026",setor externo,média,BEA,https://www.bea.gov/news/schedule
-2027-02-05,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-05,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-09,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Food price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-12,12:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-15,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-02-15,12:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-05,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-05,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-09,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Food price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-12,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-15,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-15,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-16,09:00,America/Sao_Paulo,BR,Brasil,Brasil: serviços PMS (IBGE),12/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
 2027-02-17,09:00,America/Sao_Paulo,BR,Brasil,Brasil: varejo PMC (IBGE),12/2026,atividade,média,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
 2027-02-18,09:00,America/Sao_Paulo,BR,Brasil,Brasil: IBC-Br (atividade),Índice de Atividade Econômica do Banco Central (IBC-Br),atividade,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-02-18,12:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-18,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-19,09:00,America/Sao_Paulo,BR,Brasil,Brasil: desemprego PNAD Contínua trimestral (IBGE),10/2026,trabalho,alta,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
 2027-02-24,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-2027-02-24,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-02-24,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-02-25,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, January 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2027-03-02,09:00,America/Sao_Paulo,BR,Brasil,Brasil: PIB — contas nacionais trimestrais (IBGE),10/2026,atividade,alta,IBGE,https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html
-2027-03-02,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-04,12:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-04,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-05,12:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-08,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),30 years HICP,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-02,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-04,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-04,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-05,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-05,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-05,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-08,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),30 years HICP,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-03-09,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, January 2027",setor externo,média,BEA,https://www.bea.gov/news/schedule
-2027-03-15,12:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-15,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-03-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-03-17,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-03-17,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-17,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-03-17,14:00,America/New_York,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-2027-03-18,12:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Annual national accounts - evolution of the income components of GDP,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-18,12:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-19,12:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-03-22,12:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-18,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Annual national accounts - evolution of the income components of GDP,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-18,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-19,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-03-22,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-03-23,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-03-24,08:30,America/New_York,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 4th Quarter and Year 2026",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
 2027-03-25,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-03-31,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, February 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
-2027-04-01,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-02,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-05,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-01,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-02,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-05,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-04-06,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-2027-04-06,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-06,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-06,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),Services producer prices,inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-06,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-04-06,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, February 2027",setor externo,média,BEA,https://www.bea.gov/news/schedule
-2027-04-07,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-16,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-19,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-19,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-20,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-21,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-07,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-15,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-16,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-19,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-19,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-20,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment - update,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-21,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-04-27,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-04-28,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-04-28,14:00,America/New_York,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-04-29,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, March 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
-2027-04-30,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-04-30,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-03,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-03,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-30,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Preliminary flash estimate GDP - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-04-30,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-03,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-03,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-04,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-05-05,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-05,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-05,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, March 2027",setor externo,média,BEA,https://www.bea.gov/news/schedule
-2027-05-10,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-10,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-13,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-14,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-18,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-10,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-10,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-13,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-14,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),Flash estimate GDP and employment - EU and euro area,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-18,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-19,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
-2027-05-20,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-21,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-05-24,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-20,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-21,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-05-24,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-05-27,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, April 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
-2027-06-01,13:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-01,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-03,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-04,13:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-04,13:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-07,13:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-01,11:00,Europe/Luxembourg,EU,Europa,Europa: desemprego (Eurostat),Unemployment,trabalho,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-01,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flash estimate inflation euro area,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-03,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, domestic market",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-04,11:00,Europe/Luxembourg,EU,Europa,Europa: preços ao produtor (PPI) (Eurostat),"Industrial producer prices, external & total",inflação,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-04,11:00,Europe/Luxembourg,EU,Europa,Europa: vendas no varejo (Eurostat),Retail trade,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-07,11:00,Europe/Luxembourg,EU,Europa,Europa: PIB (Eurostat),GDP main aggregates and employment,atividade,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-06-09,14:00,America/New_York,US,EUA,EUA: FOMC (decisão de juros),,política monetária,alta,Fed,https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 2027-06-09,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, April 2027 and Annual Update",setor externo,média,BEA,https://www.bea.gov/news/schedule
 2027-06-15,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-06-15,13:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-15,13:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-15,11:00,Europe/Luxembourg,EU,Europa,Europa: comércio internacional de bens (Eurostat),International trade in goods,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-15,11:00,Europe/Luxembourg,EU,Europa,Europa: produção industrial (Eurostat),Industrial production,atividade,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-06-16,00:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (reunião),Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-06-17,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-18,13:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
-2027-06-21,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-17,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Inflation (HICP),inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-18,11:00,Europe/Luxembourg,EU,Europa,Europa: balanço de pagamentos / conta corrente (Eurostat),Balance of payments,setor externo,média,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-21,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Fuel price inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-06-22,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Copom (ata/comunicado),Ata da Reunião do Copom,política monetária,alta,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
 2027-06-23,,Europe/Frankfurt,EU,Zona do Euro,ECB: reunião de política monetária (dia 2) + coletiva,,política monetária,alta,ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 2027-06-24,08:00,America/Sao_Paulo,BR,Brasil,Brasil: Relatório de Política Monetária (BCB),Relatório de Política Monetária,política monetária,média,BCB,https://www.bcb.gov.br/acessoinformacao/calendariobc
-2027-06-24,13:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flights and package holidays inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
+2027-06-24,11:00,Europe/Luxembourg,EU,Europa,Europa: inflação (HICP) (Eurostat),Flights and package holidays inflation,inflação,alta,Eurostat,https://ec.europa.eu/eurostat/web/main/news/release-calendar
 2027-06-24,08:30,America/New_York,US,EUA,EUA: transações internacionais (BEA),"U.S. International Transactions and Investment Position, 1st Quarter 2027 and Annual Update",setor externo,baixa,BEA,https://www.bea.gov/news/schedule
 2027-06-25,08:30,America/New_York,US,EUA,EUA: renda e gastos pessoais (BEA),"Personal Income and Outlays, May 2027",atividade/inflação,alta,BEA,https://www.bea.gov/news/schedule
 2027-07-07,08:30,America/New_York,US,EUA,EUA: comércio internacional (BEA),"U.S. International Trade in Goods and Services, May 2027",setor externo,média,BEA,https://www.bea.gov/news/schedule
