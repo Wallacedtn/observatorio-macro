@@ -1,1 +1,1 @@
-{"gerado_em": "2026-12-24T11:36:33-03:00", "status": "ok", "coletores_ok": 30, "falhas": [], "avisos": []}
+{"gerado_em": "2026-12-24T14:31:12-03:00", "status": "parcial", "coletores_ok": 29, "falhas": [{"coletor": "Resultado Primário", "erro": "Não foi possível atualizar o CSV de Resultado Primário."}], "avisos": []}

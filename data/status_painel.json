@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-24T11:36:34-03:00",
+  "gerado_em": "2026-12-24T14:31:13-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -33,9 +33,9 @@
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-23",
+      "referencia": "2026-12-24",
       "idade_dias": 0,
-      "linhas": 501,
+      "linhas": 502,
       "mercado": "BR_B3"
     },
     {
@@ -53,9 +53,9 @@
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-23",
-      "idade_dias": 1,
-      "linhas": 3172,
+      "referencia": "2026-12-24",
+      "idade_dias": 0,
+      "linhas": 3191,
       "mercado": "BR_ANBIMA"
     },
     {
@@ -63,9 +63,9 @@
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-23",
-      "idade_dias": 1,
-      "linhas": 123,
+      "referencia": "2026-12-24",
+      "idade_dias": 0,
+      "linhas": 124,
       "mercado": "US_NYSE"
     },
     {
@@ -263,9 +263,9 @@
       "arquivo": "data/mundo/dxy_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-23",
-      "idade_dias": 1,
-      "linhas": 504,
+      "referencia": "2026-12-24",
+      "idade_dias": 0,
+      "linhas": 505,
       "mercado": "US_NYSE"
     },
     {
