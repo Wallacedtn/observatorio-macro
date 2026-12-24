@@ -289,8 +289,8 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
         # IGP-M/DI/10 (FGV): atacado pesa mais que o varejo; corrige
         # aluguel e contrato. Não é o IPCA da meta nem corrige IPCA+.
         base = ("É o índice da FGV, puxado pelo preço no atacado e usado "
-                "em reajuste de aluguel e contrato — não é o IPCA da "
-                "meta do Banco Central. Acima do esperado, o reajuste "
+                "em reajuste de aluguel e contrato. Acima do "
+                "esperado, o reajuste "
                 "indexado fica maior e o sinal de atacado reforça a "
                 "cautela com a Selic; abaixo, alivia esse canal.")
     elif "ipca-15" in texto or "ipca 15" in texto:
@@ -300,17 +300,17 @@ def agenda_porque(evento: str, regiao: str = "") -> str:
                 "repricifica antes do IPCA cheio.")
     elif "inpc" in texto:
         base = ("É a inflação da cesta de menor renda (IBGE), que reajusta "
-                "benefício e salário — não é o IPCA da meta. O canal é "
+                "benefício e salário. O canal é "
                 "renda e gasto público, não a decisão direta da Selic.")
     elif "hicp" in texto or (fora and "inflacao" in texto
                              and "europa" in _sem_acento(regiao)):
         base = ("É a inflação ao consumidor da zona do euro (HICP), a "
-                "régua do Banco Central Europeu — não é o IPCA daqui. "
+                "régua do Banco Central Europeu. "
                 "Acima do esperado, o BCE demora a aliviar e o juro "
                 "global pressiona dólar e curva aqui.")
     elif "cpi" in texto or (fora and "inflacao" in texto):
-        base = ("É a inflação ao consumidor dos EUA (CPI), régua do Fed "
-                "— não é o IPCA daqui. Acima do esperado, o Fed demora "
+        base = ("É a inflação ao consumidor dos EUA (CPI), a régua "
+                "do Fed. Acima do esperado, o Fed demora "
                 "a cortar e dólar e juro americano pressionam o Brasil.")
     elif "precos ao produtor" in texto or "ppi" in texto:
         base = ("É preço na porta da fábrica, que antecede a inflação ao "
@@ -689,16 +689,16 @@ def _agenda_leitura_pos(evento, regiao, surpresa):
         if surpresa == "acima do esperado":
             return ("reajuste de aluguel e contrato indexado tende a "
                     "ficar maior e o sinal de atacado reforça a cautela "
-                    "do Banco Central — não é o IPCA da meta")
+                    "do Banco Central")
         if surpresa == "abaixo do esperado":
             return ("reajuste indexado menor e menos pressão de atacado "
                     "aliviam um canal de inflação — sem mudar sozinho "
                     "a leitura da Selic")
         return ("em linha: reajuste indexado sem surpresa e sem sinal "
-                "novo de atacado — não é o IPCA da meta")
+                "novo de atacado")
     if "inpc" in texto and not fora:
         return ("reajusta benefício e salário da cesta de menor renda; "
-                "não é o IPCA da meta nem decide a Selic sozinho")
+                "sem decidir a Selic sozinho")
     if any(t in texto for t in ("hicp", "cpi")) or (
             fora and "inflacao" in texto):
         return ("inflação de fora já divulgada: o canal para cá é o "
@@ -2878,12 +2878,12 @@ class Exportador:
             if "copom" in texto:
                 return "decide a Selic e o tom do comunicado move a curva inteira"
             if "igp" in texto:
-                return ("não é o IPCA da meta: acima do esperado, o "
+                return ("acima do esperado, o "
                         "reajuste de aluguel e contrato fica maior e o "
                         "sinal de atacado reforça a cautela com a Selic")
             if "inpc" in texto:
-                return ("reajusta benefício e salário; não é o IPCA da "
-                        "meta nem decide a Selic sozinho")
+                return ("reajusta benefício e salário, sem decidir a "
+                        "Selic sozinho")
             if "hicp" in texto:
                 return ("é a régua do Banco Central Europeu: forte, "
                         "segura o alívio do juro global e pressiona "
