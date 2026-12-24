@@ -880,3 +880,83 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
   .ticker-item{flex-wrap:wrap}
 }
 details.explica .det{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;color:#c3cede;margin-top:6px}
+
+/* Varredura final 24/12 (dados vivos 14:16): ticker desktop
+   espremia o rótulo "IPCA 12m" (35px p/ 52px de texto) e lia
+   "IPCA 124,82%"; nome não encolhe mais e o delta mensal
+   encurta pra "m/m" (janela segue declarada, cabe na coluna). Pill de leitura herdava min-width +
+   texto à direita da pill numérica antiga ("favorece" colado
+   na direita com buraco à esquerda): centra, largura igual
+   fica pra alinhar a coluna. Faixa vazia (DI) era buraco sem
+   explicação visível do seletor riscado: ganha rótulo curto. */
+.ticker-nome{flex:none}
+.var-pill{text-align:center}
+.hh-faixa-vazia{display:flex;align-items:center;font-size:11px;font-weight:600;color:#66748f}
+
+/* Widgets v3 — aplicados 24/12/2026. Mesma escala do site (app.css):
+   h1 30 · título de widget 20 · corpo 14 · nota 11.5-12.
+   Âmbar só na ação (botão copiar); verde subiu / vermelho caiu. */
+.w-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+.w-card{margin-top:12px}
+.w-grid .w-card{margin-top:0}
+.w-kicker{color:#93a1b8;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.w-tit{font-size:20px;line-height:1.2;text-transform:none;letter-spacing:0;color:#e8edf5;margin:6px 0 8px}
+.w-sub,.w-leitura{color:#c3cede;font-size:14px;line-height:1.55}
+.w-leitura{margin-top:12px}
+.w-nota{color:#71809a;font-size:12px;line-height:1.5;border-top:1px solid #1e2a42;padding-top:10px;margin-top:12px}
+.w-metodo{margin-top:8px}
+.w-metodo summary{color:#93a1b8;font-size:12.5px}
+.w-metodo div{color:#c3cede;font-size:13px;line-height:1.55;margin-top:6px;max-width:760px}
+.w-escada{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin:14px 0 0}
+.w-degrau{background:#0d1526;border:1px solid #1e2a42;border-radius:12px;padding:14px;min-width:0}
+.w-degrau.destaque{border-color:#5b6b85;background:#131f38}
+.w-degrau span{color:#93a1b8;font-size:12px;display:block;text-transform:uppercase;letter-spacing:.08em}
+.w-degrau.destaque span{color:#e8edf5;font-weight:700}
+.w-degrau b{font-size:22px;display:block;margin:4px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-degrau small{color:#93a1b8;font-size:12px;line-height:1.45;display:block}
+.w-frase{border-left:3px solid #5b6b85;padding:4px 0 4px 14px;color:#e8edf5;font-size:15px;line-height:1.55;font-style:italic;margin-top:14px}
+.w-copiar{margin-top:10px;background:#f5b942;color:#1a1206;border:0;font-weight:700;padding:8px 14px;border-radius:9px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.w-copiar:active{transform:translateY(1px)}
+.w-tab-wrap{overflow-x:auto;margin-top:10px}
+.w-mapa-tab{font-variant-numeric:tabular-nums;min-width:520px}
+.w-mapa-tab th,.w-mapa-tab td{padding:7px 6px;font-size:13px;text-align:center;border-bottom:0}
+.w-mapa-tab thead th{color:#93a1b8;font-size:11px;text-transform:uppercase}
+.w-mapa-tab tbody th{text-align:left;font-weight:600;color:#e8edf5;text-transform:none;letter-spacing:0;font-size:14px;width:26%}
+.w-mapa-tab tbody th small{display:block;color:#71809a;font-weight:400;font-size:11px}
+.w-mapa-tab td.up{background:rgba(46,160,90,var(--i));border-radius:6px}
+.w-mapa-tab td.dn{background:rgba(210,70,70,var(--i));border-radius:6px}
+.w-mapa-tab td.w-na{color:#71809a}
+.w-mapa-tab tr.w-grupo td{text-align:left;color:#93a1b8;font-size:11px;font-weight:800;letter-spacing:.1em;padding-top:14px}
+.w-agenda{list-style:none;margin:6px 0 0;padding:0}
+.w-agenda li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #1e2a42}
+.w-agenda li:last-child{border-bottom:0}
+.w-quando{min-width:76px;flex:none}
+.w-quando b{display:block;font-size:15px}
+.w-quando span{color:#71809a;font-size:12px;white-space:nowrap}
+.w-oque{min-width:0}
+.w-oque b{font-size:15px}
+.w-oque em{color:#93a1b8;font-style:normal;font-size:12.5px}
+.w-oque>span{display:block;color:#c3cede;font-size:13px;margin-top:2px}
+.w-oque .w-alto{display:inline-block;color:#aeb9cc;border:1px solid #2b3d5c;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
+.w-gatilhos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.w-gatilhos div{background:#0d1526;border:1px solid #1e2a42;border-radius:12px;padding:14px;min-width:0}
+.w-gatilhos span{color:#93a1b8;font-size:12px;display:block;line-height:1.4}
+.w-gatilhos b{font-size:19px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.w-gatilhos p{color:#c3cede;font-size:13px;line-height:1.5;margin:6px 0 0}
+.w-cards-metodo{margin-top:10px}
+.w-cards-metodo>summary{color:#93a1b8;font-size:13px}
+.w-cards-metodo .cb-head{display:none}
+.w-cards-metodo .cb-grade{margin-top:12px}
+@media(max-width:900px){.w-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .w-gatilhos{grid-template-columns:1fr}
+  .w-escada{grid-template-columns:1fr}
+  .w-mapa-tab{min-width:0}
+  .w-mapa-tab th,.w-mapa-tab td{padding:6px 3px;font-size:12px}
+  .w-quando{min-width:70px}
+  .w-quando span{white-space:normal;display:block}
+}
+.w-ja-saiu{background:#0d1526;border:1px solid #2b3d5c;border-radius:12px;padding:12px 14px;margin-top:12px}
+.w-ja-saiu>b{color:#93a1b8;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:block}
+.w-ja-saiu span{display:block;color:#c3cede;font-size:14px;line-height:1.55;margin-top:4px}
+.w-ja-saiu span b{color:#e8edf5}
