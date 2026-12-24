@@ -928,6 +928,20 @@ def _linhas_dados_faltantes_brasil(root: Path, approved=None,
         for venc, ticker, parte in sorted(candidatos)[:2]:
             pairs = sorted(_pares_limpos(
                 _pares_de(parte, "taxa_pct_aa")).items())
+            # Ponto datado em dia sem pregão na B3 é snapshot do
+            # fechamento anterior com data do relógio (24/12/2026):
+            # fora da série, senão o delta do dia vira 0 contra o
+            # ajuste e a semana/mês ganham observação falsa.
+            try:
+                import feriados_mercado as _fer
+                _pregao = [(d, v) for d, v in pairs
+                           if _fer.eh_pregao(d, "BR_B3") is not False]
+                # Só descarta o ponto de feriado se sobra pregão
+                # real; base só com ele não some da tela.
+                if _pregao:
+                    pairs = _pregao
+            except Exception:
+                pass
             if not pairs:
                 continue
             ref_ts, taxa = pairs[-1]

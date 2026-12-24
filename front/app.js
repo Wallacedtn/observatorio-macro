@@ -93,6 +93,12 @@ function semPregaoDe(valor, nome) {
   if (/preg[aã]o|abert|[uú]til/.test(t)) return false;
   return null; // desconhecido: não afirma nada
 }
+/* Nome do feriado sem redundância (auditoria visual 24/12): o
+   calendário traz "Véspera de Natal (sem sessão)" e a frase já diz
+   "sem pregão" — parêntese dentro de parêntese, fato duas vezes. */
+function nomeFeriadoLimpo(nome) {
+  return String(nome || "").replace(/\s*\(sem sessão\)\s*/i, "").trim();
+}
 function calendarioHoje(d) {
   const h = d && d.calendario && d.calendario.hoje;
   if (!h) return null;
@@ -958,9 +964,10 @@ function montarMensagem(d) {
   const nome = nomeBruto ? nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1) : "";
   const c = cenario(d);
   const prod = produtoTexto(c);
-  /* Frase do dia vence: data fora de hoje/amanhã não serve fato
-     velho como se fosse de hoje; sem frase válida, texto sem fato
-     datado (objetivo + produto + horário). */
+  /* Frase do dia vence: data fora de hoje/amanhã — e fora do
+     vale_ate sem pregão — não serve fato velho como se fosse de
+     hoje; sem frase válida, texto sem fato datado (objetivo +
+     produto + horário). */
   /* Validade no fuso do leitor (America/Sao_Paulo), não em UTC:
      às 22h de SP o UTC já virou o dia e mataria a frase de hoje. */
   const diaSP = (ms) => new Intl.DateTimeFormat("en-CA",
@@ -968,7 +975,15 @@ function montarMensagem(d) {
      day: "2-digit"}).format(new Date(ms));
   const hojeISO = diaSP(Date.now());
   const amanhaISO = diaSP(Date.now() + 864e5);
-  const fraseValida = [hojeISO, amanhaISO].includes(d.montador_dia?.data);
+  /* Sem pregão (feriado/fim de semana), a frase do último pregão
+     segue valendo: o exportador declara vale_ate (véspera do
+     próximo pregão B3) e o front respeita — JSON gerado no último
+     pregão aberto no feriado não perde a frase. Sem vale_ate
+     (JSON velho/sem calendário), regra antiga hoje/amanhã. */
+  const valeAte = dataISOde(d.montador_dia?.vale_ate);
+  const fraseValida = [hojeISO, amanhaISO].includes(d.montador_dia?.data)
+    || Boolean(valeAte && d.montador_dia?.data < hojeISO
+               && hojeISO <= valeAte);
   /* Sem fato do dia, cada objetivo mantém a própria conversa —
      molde único apagava saldo/retenção/captação. */
   const SEM_FATO = {
@@ -1064,6 +1079,10 @@ function estadoFraseDia(d) {
   if (data === diaSP(Date.now())) return "Frase do dia de hoje, com o fato do dia.";
   if (data === diaSP(Date.now() + 864e5))
     return `Frase do dia de amanhã (${data.slice(8, 10)}/${data.slice(5, 7)}), já escrita.`;
+  const valeAte = dataISOde(d.montador_dia?.vale_ate);
+  if (valeAte && data && data < diaSP(Date.now())
+      && diaSP(Date.now()) <= valeAte)
+    return `Frase do último pregão (${data.slice(8, 10)}/${data.slice(5, 7)}), valendo sem pregão.`;
   return ""; // frase ausente não se anuncia na face: a mensagem sai sem fato datado
 }
 function avisoConflito() {
@@ -1681,15 +1700,24 @@ function selosNoticia(n, d) {
   if (sobeTxt("dolar") && !tem("dolar deve","dolar pode"))
     selo("câmbio","favorece","Fato: dólar subindo, quem tem dólar ganha na conversão pra real.");
   /* Fatos de curva/commodity/crédito (espelho do exportador). */
-  if (tem("taxas dos dis","taxa dos dis","juros futuros","taxas de juros futuros") &&
-      tem("recuam","recua","caem","cai","cedem","fecham em queda"))
+  /* DI misto ("curtas caem e longas sobem") é torção: ▲▼ sem lado. */
+  const _di = tem("taxas dos dis","taxa dos dis","dos dis","juros futuros","taxas de juros futuros");
+  const _diCai = _di && tem("recuam","recua","caem","cai","cedem","fecham em queda");
+  const _diSobe = _di && tem("sobem","sobe","avancam","avanca","fecham em alta");
+  if (_diCai && _diSobe)
+    selos.push({classe:"pré",estado:"projecao",direcao:null,espera:null,
+      porque:"Fato: curva torcendo — taxa curta e longa em direções opostas; o efeito no pré depende do prazo do título, por isso ▲▼ sem lado."});
+  else if (_diCai)
     selo("pré","favorece","Fato: taxa de juro futuro recuando valoriza o pré travado na marcação.");
-  if (tem("taxas dos dis","taxa dos dis","juros futuros","taxas de juros futuros") &&
-      tem("sobem","sobe","avancam","avanca","fecham em alta"))
+  else if (_diSobe)
     selo("pré","pressiona","Fato: taxa de juro futuro subindo derruba o preço do pré travado na marcação.");
-  if (tem("petroleo") && tem("fecha em alta","fechou em alta","sobe","subiu","em alta de"))
+  /* Petróleo: direção do próprio sujeito, não de outro do título
+     ("Wall Street fecha em alta ... queda do petróleo"). */
+  const _petAlta = /petroleo[^.;:]{0,30}\b(sobe|subiu|avanca|avancou|fecha em alta|fechou em alta|em alta)\b|\balta do petroleo\b/.test(t);
+  const _petQueda = /petroleo[^.;:]{0,30}\b(cai|caiu|recua|recuou|fecha em queda|fechou em queda|em queda|em baixa)\b|\b(queda|baixa) do petroleo\b/.test(t);
+  if (_petAlta && !_petQueda)
     selo("pré","pressiona","Fato: petróleo em alta pressiona combustível e inflação esperada; a curva tende a abrir e quem tem pré longo perde na marcação.");
-  if (tem("petroleo") && tem("fecha em queda","fechou em queda","cai","caiu","em queda de"))
+  if (_petQueda && !_petAlta)
     selo("pré","favorece","Fato: petróleo em queda alivia combustível e inflação esperada; a curva tende a fechar e o pré travado valoriza na marcação.");
   if (tem("folego para emprestar","credito compensavel") && tem("bancos","credito"))
     selo("bolsa","favorece","Fato: regra que dá fôlego pros bancos emprestarem sustenta receita de crédito; quem está em ações de bancos ganha.");
@@ -2144,6 +2172,7 @@ function noticiasHTML(d) {
     `</div>`;
 }
 const EVENTO_SIMPLES = [
+  [/IGP-M/i, "IGP-M"],
   [/^Focus/i, "Focus — expectativas dos economistas"],
   [/IPCA-15/i, "IPCA-15 — prévia da inflação"],
   [/^IPCA/i, "IPCA — inflação do mês"],
@@ -2161,7 +2190,7 @@ function eventoSimples(e) {
   if (/pmi/i.test(e.evento || "") && !/china/i.test(e.regiao || e.evento || ""))
     return "PMI — atividade" + (e.regiao ? ` (${e.regiao})` : "");
   for (const [re, rot] of EVENTO_SIMPLES) if (re.test(e.evento || "")) return rot;
-  let nome = String(e.evento || "").replace(/\s*\((IBGE|BEA|BCB|Eurostat)\)\s*/g, "").trim();
+  let nome = String(e.evento || "").replace(/\s*\((IBGE|BEA|BCB|Eurostat|FGV|Tesouro|MTE|Fed)\)\s*/g, "").trim();
   const pais = {EUA: " nos EUA", China: " na China", Europa: " na Europa"}[e.regiao];
   if (pais && !nome.toLowerCase().includes(pais.trim().split(" ").pop().toLowerCase()))
     nome += pais;
@@ -2534,11 +2563,14 @@ function agendaHTML(d) {
       const partes = [];
       const fimDeSemana = (nome) => /^(sábado|domingo)$/i.test(String(nome || "").trim());
       if (semPregaoDe(h.br, h.br_nome) && !fimDeSemana(h.br_nome))
-        partes.push(`sem pregão na B3${h.br_nome ? ` (${h.br_nome})` : ""}`);
+        partes.push(`sem pregão na B3${nomeFeriadoLimpo(h.br_nome) ? ` (${nomeFeriadoLimpo(h.br_nome)})` : ""}`);
       if (semPregaoDe(h.eua, h.eua_nome) && !fimDeSemana(h.eua_nome))
-        partes.push(`sem pregão nos EUA${h.eua_nome ? ` (${h.eua_nome})` : ""}`);
-      else if (h.eua === true && /fecha/i.test(h.eua_nome || ""))
-        partes.push(`EUA fecha cedo (${h.eua_nome})`);
+        partes.push(`sem pregão nos EUA${nomeFeriadoLimpo(h.eua_nome) ? ` (${nomeFeriadoLimpo(h.eua_nome)})` : ""}`);
+      else if (h.eua === true && /fecha/i.test(h.eua_nome || "")) {
+        /* "Christmas Eve (fecha às 13h ET)": fica só a hora. */
+        const horaFecha = String(h.eua_nome).match(/\(([^)]*fecha[^)]*)\)/i);
+        partes.push(`EUA fecha cedo${horaFecha ? ` (${horaFecha[1]})` : ""}`);
+      }
       if (!partes.length) continue;
       vistos.add(iso);
       notas.push(`${dataBRdeISO(iso)}: ${partes.join(" · ")}`);
@@ -2824,11 +2856,16 @@ function cardsBrasilHTML(d) {
       return m ? Date.UTC(+m[3], +m[2] - 1, +m[1]) : null; };
     const dq = parseBR(q.data), de = parseBR(hojeEdicao);
     if (dq != null && de != null && de - dq > 86400000) return "";
-    const meta = [q.fonte, q.hora ? `${q.hora}` : q.data].filter(Boolean).join(" · ");
+    /* Notícia de ontem (feriado: número é do último pregão) não
+       é "por que hoje" sem data — o rótulo diz o dia dela. */
+    const deOntem = dq != null && de != null && de - dq > 0;
+    const meta = [q.fonte, q.data && deOntem ? q.data.slice(0, 5) : null,
+      q.hora || null].filter(Boolean).join(" · ");
     const titulo = q.url
       ? `<a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.resumo)}</a>`
       : esc(q.resumo);
-    return `<p class="cb-porquehoje"><b>Por que hoje:</b> ${titulo}${meta ? ` <span class="cb-pq-meta">(${esc(meta)})</span>` : ""}</p>`;
+    const rotulo = deOntem ? "Por que no último pregão:" : "Por que hoje:";
+    return `<p class="cb-porquehoje"><b>${rotulo}</b> ${titulo}${meta ? ` <span class="cb-pq-meta">(${esc(meta)})</span>` : ""}</p>`;
   };
   /* Card sem dado some da grade; a ausência vira um aviso único
      embaixo dela, sem cartões de travessão. */
@@ -3529,7 +3566,7 @@ function focusHTML(d) {
   }).join("");
   const temDisp = f.linhas.some((l) => l.dispersao);
   return `<div class="card"><h2>${explicaTexto("Focus · o que os economistas esperam", "Focus", ["Pesquisa semanal do Banco Central com economistas de mercado: mediana do que eles esperam para inflação, Selic, PIB e câmbio.", "Pra julgar: inflação esperada acima do teto de 4,50% e Selic esperada alta no fim do ano dizem que o mercado não vê corte de juro tão cedo. Embaixo de cada linha, o que o mercado mudou na projeção nas últimas 9 semanas e o que isso muda pra você.", "E daí: inflação esperada subindo segura a Selic e pode abrir a curva, derrubando quem tem pré longo na marcação; inflação esperada caindo faz o contrário e abre espaço pra travar taxa antes de ela cair."])}</h2>
-    <table><tr><th>projeção do mercado</th>${anos.map((a) => `<th>${a}</th>`).join("")}<th>gráfico: 9 semanas</th></tr>${linhas}</table>
+    <table class="focus-tab"><tr><th>projeção do mercado</th>${anos.map((a) => `<th>${a}</th>`).join("")}<th class="focus-spark">gráfico: 9 semanas</th></tr>${linhas}</table>
     <p class="nota">Respostas até ${esc(String(f.boletim || "").slice(0, 5))} · mediana de quem respondeu nos últimos 30 dias.${temDisp ? " O ± embaixo de cada projeção é o desvio entre os economistas: ± pequeno é acordo, ± grande é cenário disputado — trate a mediana como centro de uma faixa, não como número fechado." : ""} Gráfico e texto de cada linha: últimas 9 semanas, último ponto é a projeção de ${anoSeq}. Expectativa, não promessa.</p></div>`;
 }
 
@@ -3548,7 +3585,7 @@ function bannerFrescorHTML(d, agoraMs) {
   const cal = calendarioHoje(d);
   if (cal && cal._semBR) {
     const dow = new Date(`${diaSPde(Date.now())}T12:00:00Z`).getUTCDay();
-    const nome = cal.br_nome ? ` (${cal.br_nome})` : "";
+    const nome = nomeFeriadoLimpo(cal.br_nome) ? ` (${nomeFeriadoLimpo(cal.br_nome)})` : "";
     const prox = dataISOde(cal.proximo_pregao_br);
     if (dow >= 1 && dow <= 5)
       return `<p class="banner-feriado"><b>Hoje é feriado no Brasil${esc(nome)}:</b> sem pregão na B3${prox ? `; próximo pregão em ${esc(dataBRdeISO(prox))}` : ""}. Os números são do último fechamento, cada um com sua data.</p>`;
@@ -3674,7 +3711,9 @@ function telaHoje(d) {
     } else if (alto) {
       const quando = alto.dias === 0 ? "Hoje" : alto.dias === 1 ? "Amanhã" : `Em ${alto.dias} dias (${String(alto.data || "").slice(0, 5)})`;
       let nomeAlto = eventoSimples(alto);
+      /* Sigla não vira minúscula: "sai IGP-M", nunca "iGP-M"/"igp-m". */
       nomeAlto = /^IPCA-15/.test(nomeAlto) ? "prévia da inflação (IPCA-15)"
+        : /^[A-Z]{2,}/.test(nomeAlto) ? nomeAlto
         : nomeAlto.charAt(0).toLowerCase() + nomeAlto.slice(1);
       frase = `${quando} sai ${nomeAlto}` +
         (hojeMov.length ? `; ${hojeMov.slice(0, 2).join(" e ")}`
@@ -3705,7 +3744,7 @@ function telaHoje(d) {
           espCurta ? (ehRef ? `sem consenso da decisão na base · ${rotulaAA(espCurta)}` : `esperado ${rotulaAA(espCurta)}`)
             : (/ipca-15/i.test(alto.evento || "") ? "sem consenso da prévia coletado" : ""),
           alto.ano_passado ? `ano passado ${String(alto.ano_passado).replace(/\s+em \d{2}\/\d{2}$/, "")}` : ""].filter(Boolean).join(" · ");
-        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}.` : "."}` + notaSemana;
+        sub = `${alto.data}${alto.hora ? ` · ${alto.hora}` : ""}${nums ? ` · ${nums}` : ""}${importa ? ` — ${importa}${/[.!?]$/.test(importa) ? "" : "."}` : "."}` + notaSemana;
       }
     } else if (!agendaLimpa.length) {
       frase = "Agenda indisponível nesta edição";

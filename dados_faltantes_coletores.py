@@ -283,6 +283,20 @@ def _parse_snapshot_b3(payload: dict) -> pd.DataFrame:
         momento = datetime.strptime(str(dt_raw), "%Y-%m-%d %H:%M:%S")
     except (TypeError, ValueError):
         raise RuntimeError(f"B3 DI1: Msg.dtTm ilegível: {dt_raw!r}")
+    # Snapshot datado em dia sem pregão na B3 (feriado/fim de
+    # semana, ex. coleta 24/12 00:23) é o fechamento do pregão
+    # anterior, não observação do feriado: datar pelo relógio da
+    # B3 criava ponto falso em 24/12, delta do seletor 0 contra
+    # +3 bp do card e "parcial" em dia sem sessão (24/12/2026).
+    dia_ref = momento.date()
+    try:
+        import feriados_mercado as _fer
+        for _ in range(10):
+            if _fer.eh_pregao(dia_ref, "BR_B3") is not False:
+                break
+            dia_ref -= timedelta(days=1)
+    except Exception:
+        pass
     linhas = []
     for item in payload.get("Scty") or []:
         ticker = str(item.get("symb") or "")
@@ -297,7 +311,7 @@ def _parse_snapshot_b3(payload: dict) -> pd.DataFrame:
         if taxa is not None and not _dentro_da_faixa("di_taxa", taxa):
             taxa = None
         linhas.append({
-            "data": momento.date().isoformat(),
+            "data": dia_ref.isoformat(),
             "ticker": ticker,
             "vencimento": resumo.get("mtrtyCode"),
             # Sem negócio no dia, taxa fica vazia: ajuste anterior é

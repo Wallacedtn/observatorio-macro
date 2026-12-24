@@ -1550,26 +1550,49 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
     # Fatos de curva/commodity/crédito publicados (22/12 noite:
     # DI recuando, petróleo fechando em alta e crédito com fôlego
     # saíam sem selo nenhum).
-    if tem("taxas dos dis", "taxa dos dis", "juros futuros",
-           "taxas de juros futuros") and tem(
-            "recuam", "recua", "caem", "cai", "cedem", "fecham em queda"):
+    # DI: "taxas curtas dos DIs caem e longas sobem" (23/12) é
+    # torção da curva — dois lados no pré, ▲▼ sem lado; direção
+    # única só quando o título só tem um lado.
+    _di = tem("taxas dos dis", "taxa dos dis", "dos dis",
+              "juros futuros", "taxas de juros futuros")
+    _di_cai = _di and tem("recuam", "recua", "caem", "cai", "cedem",
+                          "fecham em queda")
+    _di_sobe = _di and tem("sobem", "sobe", "avancam", "avanca",
+                           "fecham em alta")
+    if _di_cai and _di_sobe:
+        selos.append({"classe": "pré", "estado": "projecao",
+                      "direcao": None, "espera": None,
+                      "porque": ("Fato: curva torcendo — taxa curta e "
+                                 "longa em direções opostas; o efeito "
+                                 "no pré depende do prazo do título, "
+                                 "por isso ▲▼ sem lado.")})
+    elif _di_cai:
         selo("pré", "favorece",
              "Fato: taxa de juro futuro recuando valoriza o pré "
              "travado na marcação.")
-    if tem("taxas dos dis", "taxa dos dis", "juros futuros",
-           "taxas de juros futuros") and tem(
-            "sobem", "sobe", "avancam", "avanca", "fecham em alta"):
+    elif _di_sobe:
         selo("pré", "pressiona",
              "Fato: taxa de juro futuro subindo derruba o preço do "
              "pré travado na marcação.")
-    if tem("petroleo") and tem("fecha em alta", "fechou em alta",
-                               "sobe", "subiu", "em alta de"):
+    # Petróleo: direção tem que ser do petróleo, não de outro
+    # sujeito do título (23/12: "Wall Street fecha em alta ... e
+    # queda do petróleo" e "Petrobras sobe" selaram petróleo em
+    # alta, o contrário do fato).
+    import re as _re_pet
+    _pet_alta = bool(_re_pet.search(
+        r"petroleo[^.;:]{0,30}\b(sobe|subiu|avanca|avancou|"
+        r"fecha em alta|fechou em alta|em alta)\b"
+        r"|\balta do petroleo\b", t))
+    _pet_queda = bool(_re_pet.search(
+        r"petroleo[^.;:]{0,30}\b(cai|caiu|recua|recuou|"
+        r"fecha em queda|fechou em queda|em queda|em baixa)\b"
+        r"|\b(queda|baixa) do petroleo\b", t))
+    if _pet_alta and not _pet_queda:
         selo("pré", "pressiona",
              "Fato: petróleo em alta pressiona combustível e "
              "inflação esperada; a curva tende a abrir e quem tem "
              "pré longo perde na marcação.")
-    if tem("petroleo") and tem("fecha em queda", "fechou em queda",
-                               "cai", "caiu", "em queda de"):
+    if _pet_queda and not _pet_alta:
         selo("pré", "favorece",
              "Fato: petróleo em queda alivia combustível e inflação "
              "esperada; a curva tende a fechar e o pré travado "
@@ -2678,6 +2701,11 @@ class Exportador:
             if "pmi" in texto and regiao == "china":
                 return "PMI da China (atividade da indústria e dos serviços)"
             nome = str(e.get("evento") or "dado").split("(")[0].strip().lower()
+            # Sigla não vira minúscula na manchete (24/12: "sai igp-m").
+            for _sigla in ("igp-m", "ipca-15", "ipca", "pmi", "pib",
+                           "fomc", "hicp", "ppi", "pnad"):
+                nome = _re.sub(rf"\b{_sigla}\b", _sigla.upper(), nome)
+            nome = _re.sub(r"\bcaged\b", "Caged", nome)
             pais = {"eua": " nos EUA", "china": " na China",
                     "europa": " na Europa"}.get(regiao, "")
             if pais and pais.strip().split()[-1].lower() not in nome:
@@ -3666,7 +3694,10 @@ class Exportador:
             fim = self.pd.Timestamp(row.get("data_fim") or inicio)
             hora = str(row.get("hora_local") or "")
             divulgado = _agenda_divulgado(fim, hora, agora_naive)
-            dias = int((fim.normalize() - hoje).days)
+            # dias conta do início (data exibida), não do fim da
+            # janela: PPI Eurostat 07/01 com fim 08/01 saía "15 dias"
+            # em 24/12, quando faltam 14 (24/12/2026).
+            dias = int((inicio.normalize() - hoje).days)
             if not divulgado and (fim < hoje
                                   or inicio > hoje
                                   + self.pd.Timedelta(days=30)):
@@ -4865,6 +4896,18 @@ class Exportador:
                     for venc, ticker, parte in sorted(candidatos)[:2]:
                         serie = (parte.sort_values("data")
                                  .drop_duplicates("data", keep="last"))
+                        # Ponto em dia sem pregão B3 é snapshot do
+                        # fechamento anterior datado pelo relógio
+                        # (24/12/2026): fora se sobra pregão real.
+                        try:
+                            import feriados_mercado as _fer_di
+                            _mask = serie["data"].map(
+                                lambda d: _fer_di.eh_pregao(
+                                    d, "BR_B3") is not False)
+                            if _mask.any():
+                                serie = serie[_mask]
+                        except Exception:
+                            pass
                         datas = [pd.Timestamp(d).normalize()
                                  for d in serie["data"]]
                         taxas = {pd.Timestamp(d).normalize(): float(t)
@@ -6004,6 +6047,33 @@ class Exportador:
         return (com_canal or out)[:12]
 
     # ------------------------------------------------------------- montar
+    def _vale_ate_frase(self, data_frase):
+        """Último dia em que a frase do dia ainda vale sem pregão.
+
+        Frase escrita num pregão vale até a véspera do próximo pregão
+        B3: em feriado/fim de semana ela é a do último pregão e segue
+        valendo (24/12/2026: frase de 23/12 caía em "indisponivel"
+        porque a validade era só hoje/amanhã). Em dia de pregão o
+        vale_ate é a própria data da frase — frase de ontem não
+        atravessa pregão novo. Sem calendário/cobertura, None:
+        validade não se presume, volta a regra hoje/amanhã.
+        """
+        from datetime import date, timedelta
+        try:
+            dia = date.fromisoformat(str(data_frase).strip()[:10])
+        except (ValueError, TypeError):
+            return None
+        try:
+            import feriados_mercado
+            proximo = feriados_mercado.proximo_pregao(
+                dia, "BR_B3",
+                path=self.raiz / "data/calendario/feriados_mercado.json")
+        except Exception:
+            return None
+        if proximo is None:
+            return None
+        return (proximo - timedelta(days=1)).isoformat()
+
     def montador_dia(self, agenda=None):
         """Frase do dia do montador: textos escritos toda manhã em
         data/montador/frases_dia.json (objetivo x tom, {produto} é o
@@ -6016,7 +6086,7 @@ class Exportador:
         caminho = self.raiz / "data/montador/frases_dia.json"
 
         def _declarado(motivo, data=None):
-            return {"data": data, "frases": None,
+            return {"data": data, "frases": None, "vale_ate": None,
                     "estado": "indisponivel", "motivo": motivo}
 
         try:
@@ -6111,11 +6181,23 @@ class Exportador:
                                      and "prévia" in junto):
                                 return _declarado("frase do dia em enquadramento pré de dado já divulgado")
             from datetime import timedelta
-            validas = {self.agora.date().isoformat(),
-                       (self.agora.date() + timedelta(days=1)).isoformat()}
-            if bruto.get("data") not in validas:
-                return _declarado("frase do dia vencida: data fora de hoje/amanhã", bruto.get("data"))  # frase vencida não finge ser de hoje
+            hoje = self.agora.date()
+            validas = {hoje.isoformat(),
+                       (hoje + timedelta(days=1)).isoformat()}
+            # Sem pregão hoje (feriado/fim de semana no calendário
+            # B3), a frase do último pregão segue valendo até a
+            # véspera do próximo pregão — vale_ate declarado pro
+            # front não matar a frase ao abrir a página no feriado
+            # com JSON gerado no último pregão. Dia de pregão:
+            # regra atual, frase de ontem não entra.
+            vale_ate = self._vale_ate_frase(bruto.get("data"))
+            vale_sem_pregao = bool(
+                vale_ate and str(bruto.get("data")) < hoje.isoformat()
+                <= vale_ate)
+            if bruto.get("data") not in validas and not vale_sem_pregao:
+                return _declarado("frase do dia vencida: data fora de hoje/amanhã e sem pregão que a sustente", bruto.get("data"))  # frase vencida não finge ser de hoje
             return {"data": bruto.get("data"), "frases": frases,
+                    "vale_ate": vale_ate,
                     "estado": "ok", "motivo": ""}
         except Exception:
             return _declarado("arquivo de frases do dia ausente ou inválido")

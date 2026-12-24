@@ -858,3 +858,25 @@ footer{font-size:11.5px;margin-top:28px;padding-top:14px}
 .hh-faixa-rot{min-width:0;text-align:center}
 @media(max-width:760px){.hh-pontas{font-size:10px;gap:4px}}
 .hh-delta{min-height:40px}
+
+/* Auditoria visual 24/12 (feriado, dados vivos 00:23): defeitos
+   vistos na tela — cabeçalho mobile quebrando "fontes em / dia",
+   seletor do IPCA sobrepondo o vizinho no big4 mobile, tabela
+   Focus cortada à direita no mobile (coluna do gráfico escondida
+   no corpo, visível no cabeçalho) e data do petróleo órfã na
+   segunda linha do ticker desktop. */
+.ticker-track{font-size:11.5px;gap:7px 12px}
+.ticker-item{flex-wrap:nowrap}
+@media(max-width:760px){
+  header{align-items:flex-start}
+  .meta{font-size:11px;line-height:1.45;max-width:44%}
+  .meta .ok{white-space:nowrap}
+  .hh-seg{padding:2px}
+  .hh-seg-btn{font-size:9.5px;padding:6px 0;letter-spacing:-.01em}
+  .focus-tab{table-layout:fixed}
+  .focus-tab th:first-child,.focus-tab td:first-child{width:54%}
+  .focus-tab th,.focus-tab td{padding-left:6px;padding-right:6px;vertical-align:top}
+  .focus-disp{white-space:normal}
+  .ticker-item{flex-wrap:wrap}
+}
+details.explica .det{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:400;color:#c3cede;margin-top:6px}
