@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T20:46:04-03:00",
+  "generated_at": "2026-12-24T21:37:44-03:00",
   "status": "parcial",
-  "agencia_brasil_itens_rodada": 26,
+  "agencia_brasil_itens_rodada": 25,
   "falhas_fontes": [
     {
       "fonte": "FMI",
@@ -23,15 +23,15 @@
   "focus_error": null,
   "failures": [],
   "items": 500,
-  "items_last_7_days": 387,
+  "items_last_7_days": 392,
   "active_sources": 15,
   "source_counts": {
-    "CNN Brasil": 139,
+    "CNN Brasil": 143,
     "InfoMoney": 79,
-    "Poder360": 65,
+    "Poder360": 66,
     "Agência Brasil": 55,
-    "Banco da Inglaterra": 34,
     "Banco do Japão": 30,
+    "Banco da Inglaterra": 29,
     "Federal Reserve": 18,
     "EIA (energia EUA)": 16,
     "Banco Central Europeu": 14,
