@@ -1,8 +1,13 @@
 {
-  "generated_at": "2026-12-24T21:37:44-03:00",
+  "generated_at": "2026-12-25T13:52:33-03:00",
   "status": "parcial",
-  "agencia_brasil_itens_rodada": 25,
+  "agencia_brasil_itens_rodada": 22,
   "falhas_fontes": [
+    {
+      "fonte": "IBGE",
+      "url": "https://servicodados.ibge.gov.br/api/v3/noticias/",
+      "erro": "403 para https://servicodados.ibge.gov.br/api/v3/noticias/?qtd=50&page=1: <!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endi"
+    },
     {
       "fonte": "FMI",
       "url": "https://www.imf.org/en/News/rss",
@@ -23,24 +28,24 @@
   "focus_error": null,
   "failures": [],
   "items": 500,
-  "items_last_7_days": 392,
+  "items_last_7_days": 378,
   "active_sources": 15,
   "source_counts": {
-    "CNN Brasil": 143,
-    "InfoMoney": 79,
-    "Poder360": 66,
-    "Agência Brasil": 55,
-    "Banco do Japão": 30,
-    "Banco da Inglaterra": 29,
-    "Federal Reserve": 18,
+    "CNN Brasil": 147,
+    "InfoMoney": 77,
+    "Poder360": 65,
+    "Agência Brasil": 48,
+    "Banco da Inglaterra": 36,
+    "Banco do Japão": 31,
+    "Federal Reserve": 21,
     "EIA (energia EUA)": 16,
     "Banco Central Europeu": 14,
+    "Banco Central do Brasil": 11,
     "Banco do Canadá": 10,
-    "IBGE": 9,
-    "Banco Central do Brasil": 9,
     "NeoFeed": 8,
     "Brazil Journal": 7,
-    "BIS": 7
+    "BIS": 7,
+    "IBGE": 2
   },
   "cost": "zero"
 }
