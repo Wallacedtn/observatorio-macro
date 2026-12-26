@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-25T23:28:00-03:00",
+  "gerado_em": "2026-12-26T00:08:10-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -14,7 +14,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-26",
-      "idade_dias": -1,
+      "idade_dias": 0,
       "linhas": 1462,
       "mercado": null
     },
@@ -85,7 +85,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
       "idade_dias": 0,
-      "linhas": 591,
+      "linhas": 592,
       "mercado": "US_NYSE"
     },
     {
@@ -94,7 +94,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-18",
-      "idade_dias": 7,
+      "idade_dias": 8,
       "linhas": 50000,
       "mercado": null
     },
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 54,
+      "idade_dias": 55,
       "linhas": 60,
       "mercado": null
     },
@@ -114,7 +114,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 54,
+      "idade_dias": 55,
       "linhas": 130,
       "mercado": null
     },
@@ -124,7 +124,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 286,
       "mercado": null
     },
@@ -134,7 +134,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 86,
+      "idade_dias": 87,
       "linhas": 24,
       "mercado": null
     },
@@ -144,7 +144,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 60,
       "mercado": null
     },
@@ -154,7 +154,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 60,
       "mercado": null
     },
@@ -164,7 +164,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 60,
       "mercado": null
     },
@@ -174,7 +174,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 95,
       "mercado": null
     },
@@ -184,7 +184,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 82,
       "mercado": null
     },
@@ -194,7 +194,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 176,
       "mercado": null
     },
@@ -204,7 +204,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
-      "idade_dias": 24,
+      "idade_dias": 25,
       "linhas": 1498,
       "mercado": null
     },
@@ -214,7 +214,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-25",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 320,
       "mercado": null
     },
@@ -224,7 +224,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 54,
+      "idade_dias": 55,
       "linhas": 120,
       "mercado": null
     },
@@ -234,7 +234,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 85,
+      "idade_dias": 86,
       "linhas": 110,
       "mercado": null
     },
@@ -244,7 +244,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 54,
+      "idade_dias": 55,
       "linhas": 120,
       "mercado": null
     },
