@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-25T14:28:33-03:00",
+  "gerado_em": "2026-12-25T23:28:00-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-25",
-      "idade_dias": 0,
+      "referencia": "2026-12-26",
+      "idade_dias": -1,
       "linhas": 1462,
       "mercado": null
     },
@@ -300,7 +300,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-25"
+      "auditada_em": "2026-12-26"
     }
   ]
 }
