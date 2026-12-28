@@ -1,4 +1,644 @@
 Indicador,IndicadorDetalhe,Data,DataReferencia,Mediana,DesvioPadrao,numeroRespondentes,baseCalculo
+Balança comercial,Exportações,2026-12-24,2026,386.0,13.6821,43,0
+Balança comercial,Exportações,2026-12-24,2027,384.0,19.1856,43,0
+Balança comercial,Exportações,2026-12-24,2028,388.3,19.374,36,0
+Balança comercial,Exportações,2026-12-24,2029,399.88,15.0558,28,0
+Balança comercial,Exportações,2026-12-24,2030,412.0,20.3954,27,0
+Balança comercial,Importações,2026-12-24,2026,302.0,10.7136,43,0
+Balança comercial,Importações,2026-12-24,2027,298.6,17.0235,43,0
+Balança comercial,Importações,2026-12-24,2028,305.0,16.1559,36,0
+Balança comercial,Importações,2026-12-24,2029,311.0,17.1911,28,0
+Balança comercial,Importações,2026-12-24,2030,318.02,19.8892,27,0
+Balança comercial,Saldo,2026-12-24,2026,84.0,6.5003,43,0
+Balança comercial,Saldo,2026-12-24,2027,82.9,12.754,43,0
+Balança comercial,Saldo,2026-12-24,2028,83.465,17.703,36,0
+Balança comercial,Saldo,2026-12-24,2029,88.88,19.4136,28,0
+Balança comercial,Saldo,2026-12-24,2030,91.3054,11.0553,27,0
+Conta corrente,,2026-12-24,2026,-60.5,3.7938,43,0
+Conta corrente,,2026-12-24,2027,-58.0,7.9854,43,0
+Conta corrente,,2026-12-24,2028,-62.1,8.3354,37,0
+Conta corrente,,2026-12-24,2029,-60.3,9.8252,31,0
+Conta corrente,,2026-12-24,2030,-60.0,10.5119,30,0
+Resultado primário,,2026-12-24,2026,-0.5,0.1691,61,0
+Resultado primário,,2026-12-24,2027,-0.2,0.3177,60,0
+Resultado primário,,2026-12-24,2028,-0.125,0.3765,54,0
+Resultado primário,,2026-12-24,2029,0.0451,0.4018,48,0
+Resultado primário,,2026-12-24,2030,0.2,0.531,45,0
+Resultado primário,,2026-12-24,2031,0.3,0.603,40,0
+Resultado primário,,2026-12-24,2032,0.45,0.6481,39,0
+Resultado primário,,2026-12-24,2033,0.575,0.6766,39,0
+Resultado primário,,2026-12-24,2034,0.7707,0.7256,39,0
+Resultado primário,,2026-12-24,2035,0.8,0.7731,39,0
+PIB Agropecuária,,2026-12-24,2026,5.0,1.4848,55,0
+PIB Agropecuária,,2026-12-24,2027,1.0,1.7423,53,0
+PIB Agropecuária,,2026-12-24,2028,2.53,0.9473,45,0
+PIB Agropecuária,,2026-12-24,2029,2.6,0.8439,39,0
+PIB Agropecuária,,2026-12-24,2030,2.52,0.8246,39,0
+PIB Indústria,,2026-12-24,2026,1.4,0.3576,55,0
+PIB Indústria,,2026-12-24,2027,0.65,0.692,53,0
+PIB Indústria,,2026-12-24,2028,1.5,0.4408,44,0
+PIB Indústria,,2026-12-24,2029,1.8,0.4046,39,0
+PIB Indústria,,2026-12-24,2030,1.9,0.4249,39,0
+PIB Serviços,,2026-12-24,2026,1.4,0.2792,55,0
+PIB Serviços,,2026-12-24,2027,0.77,0.4955,53,0
+PIB Serviços,,2026-12-24,2028,1.6,0.4247,43,0
+PIB Serviços,,2026-12-24,2029,1.9,0.3364,38,0
+PIB Serviços,,2026-12-24,2030,2.0,0.3103,38,0
+PIB Total,,2026-12-24,2026,1.6725,0.1003,124,0
+PIB Total,,2026-12-24,2027,0.6,0.4823,123,0
+PIB Total,,2026-12-24,2028,1.6,0.4994,93,0
+PIB Total,,2026-12-24,2029,1.935,0.3713,82,0
+PIB Total,,2026-12-24,2030,2.0,0.3629,81,0
+IPCA Administrados,,2026-12-24,2026,4.2815,0.1561,99,0
+IPCA Administrados,,2026-12-24,2027,5.2952,0.997,99,0
+IPCA Administrados,,2026-12-24,2028,4.0,0.597,81,0
+IPCA Administrados,,2026-12-24,2029,3.7,0.5062,64,0
+IPCA Administrados,,2026-12-24,2030,3.7,0.5712,62,0
+Investimento direto no país,,2026-12-24,2026,88.0,8.7187,42,0
+Investimento direto no país,,2026-12-24,2027,80.0,9.3972,42,0
+Investimento direto no país,,2026-12-24,2028,80.0,11.5683,35,0
+Investimento direto no país,,2026-12-24,2029,80.0,12.2241,29,0
+Investimento direto no país,,2026-12-24,2030,80.0,12.9209,28,0
+Resultado nominal,,2026-12-24,2026,-9.15,0.5042,56,0
+Resultado nominal,,2026-12-24,2027,-8.7,0.8613,56,0
+Resultado nominal,,2026-12-24,2028,-8.09,1.0228,50,0
+Resultado nominal,,2026-12-24,2029,-7.5406,1.1552,43,0
+Resultado nominal,,2026-12-24,2030,-7.4,1.3608,41,0
+Resultado nominal,,2026-12-24,2031,-7.1494,1.5127,38,0
+Resultado nominal,,2026-12-24,2032,-7.0295,1.6074,38,0
+Resultado nominal,,2026-12-24,2033,-6.7,1.6882,38,0
+Resultado nominal,,2026-12-24,2034,-6.5,1.8748,38,0
+Resultado nominal,,2026-12-24,2035,-6.2,2.0137,38,0
+Dívida líquida do setor público,,2026-12-24,2026,70.17,0.7787,57,0
+Dívida líquida do setor público,,2026-12-24,2027,74.3001,1.6747,57,0
+Dívida líquida do setor público,,2026-12-24,2028,78.3,2.839,53,0
+Dívida líquida do setor público,,2026-12-24,2029,80.8,4.0289,47,0
+Dívida líquida do setor público,,2026-12-24,2030,83.9,5.162,44,0
+Dívida líquida do setor público,,2026-12-24,2031,85.7539,6.3377,40,0
+Dívida líquida do setor público,,2026-12-24,2032,87.29,7.5447,40,0
+Dívida líquida do setor público,,2026-12-24,2033,88.3209,8.5671,40,0
+Dívida líquida do setor público,,2026-12-24,2034,88.8714,9.8742,40,0
+Dívida líquida do setor público,,2026-12-24,2035,90.1,11.146,40,0
+Dívida bruta do governo geral,,2026-12-24,2026,83.7001,0.8645,59,0
+Dívida bruta do governo geral,,2026-12-24,2027,88.0541,2.0639,59,0
+Dívida bruta do governo geral,,2026-12-24,2028,91.896,2.709,56,0
+Dívida bruta do governo geral,,2026-12-24,2029,94.2,3.7886,49,0
+Dívida bruta do governo geral,,2026-12-24,2030,97.1,4.68,47,0
+Dívida bruta do governo geral,,2026-12-24,2031,99.4,5.7422,43,0
+Dívida bruta do governo geral,,2026-12-24,2032,100.7166,6.8798,43,0
+Dívida bruta do governo geral,,2026-12-24,2033,102.3,7.977,43,0
+Dívida bruta do governo geral,,2026-12-24,2034,102.9,9.1555,43,0
+Dívida bruta do governo geral,,2026-12-24,2035,104.0,10.5078,43,0
+IGP-M,,2026-12-24,2026,6.7748,0.3923,67,0
+IGP-M,,2026-12-24,2027,4.7684,0.9803,68,0
+IGP-M,,2026-12-24,2028,4.0,0.9697,60,0
+IGP-M,,2026-12-24,2029,4.0,0.5855,55,0
+IGP-M,,2026-12-24,2030,4.0,0.5977,53,0
+IPCA,,2026-12-24,2026,5.2133,0.1071,151,0
+IPCA,,2026-12-24,2027,5.3818,0.5148,151,0
+IPCA,,2026-12-24,2028,4.0952,0.47,136,0
+IPCA,,2026-12-24,2029,4.0,0.4968,125,0
+IPCA,,2026-12-24,2030,3.95,0.5486,120,0
+Selic,,2026-12-24,2027,12.75,0.6229,149,0
+Selic,,2026-12-24,2028,11.0,0.8888,134,0
+Selic,,2026-12-24,2029,10.5,1.0619,116,0
+Selic,,2026-12-24,2030,10.0,1.1593,114,0
+Selic,,2026-12-24,2031,10.0,1.157,66,0
+Câmbio,,2026-12-24,2026,5.675,0.1208,120,0
+Câmbio,,2026-12-24,2027,5.55,0.2226,121,0
+Câmbio,,2026-12-24,2028,5.6,0.3032,95,0
+Câmbio,,2026-12-24,2029,5.61,0.3759,90,0
+Câmbio,,2026-12-24,2030,5.6971,0.4146,88,0
+Taxa de desocupação,,2026-12-24,2026,5.125,0.2244,76,0
+Taxa de desocupação,,2026-12-24,2027,5.7,0.461,75,0
+Taxa de desocupação,,2026-12-24,2028,6.2,0.6002,59,0
+Taxa de desocupação,,2026-12-24,2029,6.5,0.6852,54,0
+Taxa de desocupação,,2026-12-24,2030,6.5,0.7588,54,0
+PIB Despesa de consumo da administração pública,,2026-12-24,2026,2.0,0.3997,51,0
+PIB Despesa de consumo da administração pública,,2026-12-24,2027,1.1,0.5454,50,0
+PIB Despesa de consumo da administração pública,,2026-12-24,2028,1.5,0.4613,42,0
+PIB Despesa de consumo da administração pública,,2026-12-24,2029,1.5,0.5273,37,0
+PIB Despesa de consumo da administração pública,,2026-12-24,2030,1.5481,0.4968,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-24,2026,0.8,0.6048,51,0
+PIB Formação Bruta de Capital Fixo,,2026-12-24,2027,0.05,1.2756,50,0
+PIB Formação Bruta de Capital Fixo,,2026-12-24,2028,1.4,0.768,42,0
+PIB Formação Bruta de Capital Fixo,,2026-12-24,2029,2.0,0.6232,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-24,2030,2.0,0.6475,37,0
+PIB Exportação de bens e serviços,,2026-12-24,2026,3.125,1.0567,51,0
+PIB Exportação de bens e serviços,,2026-12-24,2027,3.0,1.5251,50,0
+PIB Exportação de bens e serviços,,2026-12-24,2028,3.0,1.0368,42,0
+PIB Exportação de bens e serviços,,2026-12-24,2029,3.0,0.9458,37,0
+PIB Exportação de bens e serviços,,2026-12-24,2030,3.0,0.9388,37,0
+PIB Importação de bens e serviços,,2026-12-24,2026,3.095,0.7519,51,0
+PIB Importação de bens e serviços,,2026-12-24,2027,1.65,1.4428,50,0
+PIB Importação de bens e serviços,,2026-12-24,2028,2.0,1.1035,42,0
+PIB Importação de bens e serviços,,2026-12-24,2029,2.0,1.2291,37,0
+PIB Importação de bens e serviços,,2026-12-24,2030,2.0,1.1978,37,0
+IPCA Livres,,2026-12-24,2026,5.5354,0.1769,94,0
+IPCA Livres,,2026-12-24,2027,5.3301,0.6704,94,0
+IPCA Livres,,2026-12-24,2028,4.1948,0.5737,77,0
+IPCA Livres,,2026-12-24,2029,4.0,0.5873,62,0
+IPCA Livres,,2026-12-24,2030,3.92,0.6353,62,0
+IPCA Serviços,,2026-12-24,2026,5.53,0.1838,91,0
+IPCA Serviços,,2026-12-24,2027,5.8788,0.8244,91,0
+IPCA Serviços,,2026-12-24,2028,5.0,0.6542,73,0
+IPCA Serviços,,2026-12-24,2029,4.5,0.704,59,0
+IPCA Serviços,,2026-12-24,2030,4.3,0.7389,59,0
+IPCA Bens industrializados,,2026-12-24,2026,2.9236,0.1871,91,0
+IPCA Bens industrializados,,2026-12-24,2027,3.0916,0.7108,91,0
+IPCA Bens industrializados,,2026-12-24,2028,2.7842,0.6698,73,0
+IPCA Bens industrializados,,2026-12-24,2029,3.0,0.8213,59,0
+IPCA Bens industrializados,,2026-12-24,2030,3.0,0.8621,59,0
+IPCA Alimentação no domicílio,,2026-12-24,2026,9.4363,0.7409,92,0
+IPCA Alimentação no domicílio,,2026-12-24,2027,6.8407,1.5437,92,0
+IPCA Alimentação no domicílio,,2026-12-24,2028,4.2994,1.3142,73,0
+IPCA Alimentação no domicílio,,2026-12-24,2029,4.0,0.9354,59,0
+IPCA Alimentação no domicílio,,2026-12-24,2030,4.0,0.9374,59,0
+PIB Despesa de consumo das famílias,,2026-12-24,2026,1.1,0.3417,52,0
+PIB Despesa de consumo das famílias,,2026-12-24,2027,0.7,0.5189,51,0
+PIB Despesa de consumo das famílias,,2026-12-24,2028,1.5,0.3514,43,0
+PIB Despesa de consumo das famílias,,2026-12-24,2029,1.77,0.3161,38,0
+PIB Despesa de consumo das famílias,,2026-12-24,2030,1.7838,0.2726,38,0
+Balança comercial,Exportações,2026-12-23,2026,386.0,13.6284,43,0
+Balança comercial,Exportações,2026-12-23,2027,384.0,19.1856,43,0
+Balança comercial,Exportações,2026-12-23,2028,388.3,19.374,36,0
+Balança comercial,Exportações,2026-12-23,2029,399.88,15.0558,28,0
+Balança comercial,Exportações,2026-12-23,2030,412.0,20.3954,27,0
+Balança comercial,Importações,2026-12-23,2026,302.0,10.6471,43,0
+Balança comercial,Importações,2026-12-23,2027,298.6,17.0235,43,0
+Balança comercial,Importações,2026-12-23,2028,305.0,16.1559,36,0
+Balança comercial,Importações,2026-12-23,2029,311.0,17.1911,28,0
+Balança comercial,Importações,2026-12-23,2030,318.02,19.8892,27,0
+Balança comercial,Saldo,2026-12-23,2026,84.0,6.6108,43,0
+Balança comercial,Saldo,2026-12-23,2027,82.9,12.754,43,0
+Balança comercial,Saldo,2026-12-23,2028,83.465,17.703,36,0
+Balança comercial,Saldo,2026-12-23,2029,88.88,19.4136,28,0
+Balança comercial,Saldo,2026-12-23,2030,91.3054,11.0553,27,0
+Conta corrente,,2026-12-23,2026,-60.5,3.8744,43,0
+Conta corrente,,2026-12-23,2027,-58.0,7.9854,43,0
+Conta corrente,,2026-12-23,2028,-62.1,8.3354,37,0
+Conta corrente,,2026-12-23,2029,-60.3,9.8252,31,0
+Conta corrente,,2026-12-23,2030,-60.0,10.5119,30,0
+Resultado primário,,2026-12-23,2026,-0.5,0.1691,61,0
+Resultado primário,,2026-12-23,2027,-0.2,0.3177,60,0
+Resultado primário,,2026-12-23,2028,-0.1,0.377,54,0
+Resultado primário,,2026-12-23,2029,0.0451,0.4018,48,0
+Resultado primário,,2026-12-23,2030,0.2,0.5287,45,0
+Resultado primário,,2026-12-23,2031,0.3,0.5959,40,0
+Resultado primário,,2026-12-23,2032,0.46,0.6411,39,0
+Resultado primário,,2026-12-23,2033,0.6,0.6712,39,0
+Resultado primário,,2026-12-23,2034,0.7707,0.7218,39,0
+Resultado primário,,2026-12-23,2035,0.8,0.7699,39,0
+PIB Agropecuária,,2026-12-23,2026,4.9,1.489,55,0
+PIB Agropecuária,,2026-12-23,2027,1.0,1.7305,53,0
+PIB Agropecuária,,2026-12-23,2028,2.53,0.9487,45,0
+PIB Agropecuária,,2026-12-23,2029,2.6,0.8439,39,0
+PIB Agropecuária,,2026-12-23,2030,2.52,0.8246,39,0
+PIB Indústria,,2026-12-23,2026,1.4,0.3566,55,0
+PIB Indústria,,2026-12-23,2027,0.65,0.707,53,0
+PIB Indústria,,2026-12-23,2028,1.5,0.4536,44,0
+PIB Indústria,,2026-12-23,2029,1.8,0.4046,39,0
+PIB Indústria,,2026-12-23,2030,1.9,0.4249,39,0
+PIB Serviços,,2026-12-23,2026,1.4,0.2789,55,0
+PIB Serviços,,2026-12-23,2027,0.8,0.4981,53,0
+PIB Serviços,,2026-12-23,2028,1.6,0.4247,43,0
+PIB Serviços,,2026-12-23,2029,1.9,0.3364,38,0
+PIB Serviços,,2026-12-23,2030,2.0,0.3103,38,0
+PIB Total,,2026-12-23,2026,1.6725,0.1018,125,0
+PIB Total,,2026-12-23,2027,0.6,0.4837,124,0
+PIB Total,,2026-12-23,2028,1.6,0.51,94,0
+PIB Total,,2026-12-23,2029,1.935,0.3713,82,0
+PIB Total,,2026-12-23,2030,2.0,0.3629,81,0
+IPCA Administrados,,2026-12-23,2026,4.2815,0.1553,99,0
+IPCA Administrados,,2026-12-23,2027,5.2952,0.998,99,0
+IPCA Administrados,,2026-12-23,2028,4.0,0.6006,81,0
+IPCA Administrados,,2026-12-23,2029,3.7,0.5062,64,0
+IPCA Administrados,,2026-12-23,2030,3.7,0.5712,62,0
+Investimento direto no país,,2026-12-23,2026,88.0,8.6565,42,0
+Investimento direto no país,,2026-12-23,2027,80.0,9.3811,42,0
+Investimento direto no país,,2026-12-23,2028,80.0,11.5683,35,0
+Investimento direto no país,,2026-12-23,2029,80.0,12.2241,29,0
+Investimento direto no país,,2026-12-23,2030,80.0,12.9209,28,0
+Resultado nominal,,2026-12-23,2026,-9.15,0.5086,56,0
+Resultado nominal,,2026-12-23,2027,-8.7,0.8628,56,0
+Resultado nominal,,2026-12-23,2028,-8.09,1.0248,50,0
+Resultado nominal,,2026-12-23,2029,-7.5406,1.1532,43,0
+Resultado nominal,,2026-12-23,2030,-7.4,1.3562,41,0
+Resultado nominal,,2026-12-23,2031,-7.1494,1.5006,38,0
+Resultado nominal,,2026-12-23,2032,-7.0295,1.5921,38,0
+Resultado nominal,,2026-12-23,2033,-6.7,1.6753,38,0
+Resultado nominal,,2026-12-23,2034,-6.5,1.8623,38,0
+Resultado nominal,,2026-12-23,2035,-6.2,2.0008,38,0
+Dívida líquida do setor público,,2026-12-23,2026,70.16,0.7807,57,0
+Dívida líquida do setor público,,2026-12-23,2027,74.4,1.6778,57,0
+Dívida líquida do setor público,,2026-12-23,2028,78.3,2.8402,53,0
+Dívida líquida do setor público,,2026-12-23,2029,80.8,4.0283,47,0
+Dívida líquida do setor público,,2026-12-23,2030,83.9,5.156,44,0
+Dívida líquida do setor público,,2026-12-23,2031,85.7078,6.3247,40,0
+Dívida líquida do setor público,,2026-12-23,2032,87.2,7.5206,40,0
+Dívida líquida do setor público,,2026-12-23,2033,88.3209,8.5346,40,0
+Dívida líquida do setor público,,2026-12-23,2034,88.8714,9.8314,40,0
+Dívida líquida do setor público,,2026-12-23,2035,90.1,11.096,40,0
+Dívida bruta do governo geral,,2026-12-23,2026,83.7001,0.8592,59,0
+Dívida bruta do governo geral,,2026-12-23,2027,88.0541,2.0625,59,0
+Dívida bruta do governo geral,,2026-12-23,2028,91.95,2.7097,56,0
+Dívida bruta do governo geral,,2026-12-23,2029,94.5,3.7892,49,0
+Dívida bruta do governo geral,,2026-12-23,2030,97.1,4.6762,47,0
+Dívida bruta do governo geral,,2026-12-23,2031,99.4,5.7321,43,0
+Dívida bruta do governo geral,,2026-12-23,2032,100.7166,6.8595,43,0
+Dívida bruta do governo geral,,2026-12-23,2033,101.8435,7.9507,43,0
+Dívida bruta do governo geral,,2026-12-23,2034,102.9,9.1199,43,0
+Dívida bruta do governo geral,,2026-12-23,2035,104.0,10.4642,43,0
+IGP-M,,2026-12-23,2026,6.7748,0.3928,67,0
+IGP-M,,2026-12-23,2027,4.7324,0.9788,68,0
+IGP-M,,2026-12-23,2028,4.0,0.97,60,0
+IGP-M,,2026-12-23,2029,4.0,0.5855,55,0
+IGP-M,,2026-12-23,2030,4.0,0.5977,53,0
+IPCA,,2026-12-23,2026,5.2133,0.1094,151,0
+IPCA,,2026-12-23,2027,5.3818,0.5156,151,0
+IPCA,,2026-12-23,2028,4.0952,0.4698,136,0
+IPCA,,2026-12-23,2029,4.0,0.4969,125,0
+IPCA,,2026-12-23,2030,3.95,0.5533,120,0
+Selic,,2026-12-23,2027,12.75,0.6247,149,0
+Selic,,2026-12-23,2028,11.0,0.8923,134,0
+Selic,,2026-12-23,2029,10.5,1.0609,116,0
+Selic,,2026-12-23,2030,10.0,1.1394,114,0
+Selic,,2026-12-23,2031,10.0,1.1336,65,0
+Câmbio,,2026-12-23,2026,5.675,0.1252,120,0
+Câmbio,,2026-12-23,2027,5.55,0.2234,121,0
+Câmbio,,2026-12-23,2028,5.6,0.3039,95,0
+Câmbio,,2026-12-23,2029,5.61,0.3768,90,0
+Câmbio,,2026-12-23,2030,5.6971,0.4157,88,0
+Taxa de desocupação,,2026-12-23,2026,5.115,0.2239,76,0
+Taxa de desocupação,,2026-12-23,2027,5.7,0.4267,75,0
+Taxa de desocupação,,2026-12-23,2028,6.2,0.6002,59,0
+Taxa de desocupação,,2026-12-23,2029,6.5,0.6852,54,0
+Taxa de desocupação,,2026-12-23,2030,6.5,0.7592,54,0
+PIB Despesa de consumo da administração pública,,2026-12-23,2026,2.0,0.3978,51,0
+PIB Despesa de consumo da administração pública,,2026-12-23,2027,1.1,0.5454,50,0
+PIB Despesa de consumo da administração pública,,2026-12-23,2028,1.5,0.4613,42,0
+PIB Despesa de consumo da administração pública,,2026-12-23,2029,1.5,0.5273,37,0
+PIB Despesa de consumo da administração pública,,2026-12-23,2030,1.5481,0.4968,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-23,2026,0.8,0.6017,51,0
+PIB Formação Bruta de Capital Fixo,,2026-12-23,2027,0.05,1.2822,50,0
+PIB Formação Bruta de Capital Fixo,,2026-12-23,2028,1.4,0.768,42,0
+PIB Formação Bruta de Capital Fixo,,2026-12-23,2029,2.0,0.6232,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-23,2030,2.0,0.6475,37,0
+PIB Exportação de bens e serviços,,2026-12-23,2026,3.125,1.0648,51,0
+PIB Exportação de bens e serviços,,2026-12-23,2027,3.0,1.5267,50,0
+PIB Exportação de bens e serviços,,2026-12-23,2028,3.0,1.0368,42,0
+PIB Exportação de bens e serviços,,2026-12-23,2029,3.0,0.9458,37,0
+PIB Exportação de bens e serviços,,2026-12-23,2030,3.0,0.9388,37,0
+PIB Importação de bens e serviços,,2026-12-23,2026,3.095,0.7444,51,0
+PIB Importação de bens e serviços,,2026-12-23,2027,1.7,1.4459,50,0
+PIB Importação de bens e serviços,,2026-12-23,2028,2.0,1.1035,42,0
+PIB Importação de bens e serviços,,2026-12-23,2029,2.0,1.2291,37,0
+PIB Importação de bens e serviços,,2026-12-23,2030,2.0,1.1978,37,0
+IPCA Livres,,2026-12-23,2026,5.5354,0.1813,94,0
+IPCA Livres,,2026-12-23,2027,5.3301,0.6661,94,0
+IPCA Livres,,2026-12-23,2028,4.1857,0.5736,77,0
+IPCA Livres,,2026-12-23,2029,4.0,0.5873,62,0
+IPCA Livres,,2026-12-23,2030,3.92,0.6353,62,0
+IPCA Serviços,,2026-12-23,2026,5.53,0.1899,91,0
+IPCA Serviços,,2026-12-23,2027,5.8788,0.8128,91,0
+IPCA Serviços,,2026-12-23,2028,5.0,0.6553,73,0
+IPCA Serviços,,2026-12-23,2029,4.5,0.7011,59,0
+IPCA Serviços,,2026-12-23,2030,4.3,0.7389,59,0
+IPCA Bens industrializados,,2026-12-23,2026,2.9236,0.1882,91,0
+IPCA Bens industrializados,,2026-12-23,2027,3.1096,0.7101,91,0
+IPCA Bens industrializados,,2026-12-23,2028,2.78,0.6714,73,0
+IPCA Bens industrializados,,2026-12-23,2029,3.0,0.8213,59,0
+IPCA Bens industrializados,,2026-12-23,2030,3.0,0.8621,59,0
+IPCA Alimentação no domicílio,,2026-12-23,2026,9.4633,0.7407,92,0
+IPCA Alimentação no domicílio,,2026-12-23,2027,6.8081,1.5403,92,0
+IPCA Alimentação no domicílio,,2026-12-23,2028,4.2971,1.3181,73,0
+IPCA Alimentação no domicílio,,2026-12-23,2029,4.0,0.9354,59,0
+IPCA Alimentação no domicílio,,2026-12-23,2030,4.0,0.9374,59,0
+PIB Despesa de consumo das famílias,,2026-12-23,2026,1.1,0.3413,52,0
+PIB Despesa de consumo das famílias,,2026-12-23,2027,0.7,0.5189,51,0
+PIB Despesa de consumo das famílias,,2026-12-23,2028,1.5,0.3514,43,0
+PIB Despesa de consumo das famílias,,2026-12-23,2029,1.77,0.3161,38,0
+PIB Despesa de consumo das famílias,,2026-12-23,2030,1.7838,0.2726,38,0
+Balança comercial,Exportações,2026-12-22,2026,386.0,13.7863,42,0
+Balança comercial,Exportações,2026-12-22,2027,383.9,19.3399,42,0
+Balança comercial,Exportações,2026-12-22,2028,387.7,19.5568,35,0
+Balança comercial,Exportações,2026-12-22,2029,399.86,15.3033,27,0
+Balança comercial,Exportações,2026-12-22,2030,412.0,20.7568,26,0
+Balança comercial,Importações,2026-12-22,2026,302.0,10.7698,42,0
+Balança comercial,Importações,2026-12-22,2027,298.45,17.0528,42,0
+Balança comercial,Importações,2026-12-22,2028,305.0,16.3085,35,0
+Balança comercial,Importações,2026-12-22,2029,311.0,17.4155,27,0
+Balança comercial,Importações,2026-12-22,2030,318.02,20.1957,26,0
+Balança comercial,Saldo,2026-12-22,2026,83.25,6.6645,42,0
+Balança comercial,Saldo,2026-12-22,2027,83.1,12.8831,42,0
+Balança comercial,Saldo,2026-12-22,2028,83.43,17.9514,35,0
+Balança comercial,Saldo,2026-12-22,2029,88.9,19.7518,27,0
+Balança comercial,Saldo,2026-12-22,2030,91.6527,11.2471,26,0
+Conta corrente,,2026-12-22,2026,-60.5,3.8744,43,0
+Conta corrente,,2026-12-22,2027,-58.0,7.9854,43,0
+Conta corrente,,2026-12-22,2028,-62.1,8.3354,37,0
+Conta corrente,,2026-12-22,2029,-60.3,9.8252,31,0
+Conta corrente,,2026-12-22,2030,-60.0,10.5119,30,0
+Resultado primário,,2026-12-22,2026,-0.5,0.1692,61,0
+Resultado primário,,2026-12-22,2027,-0.2,0.3099,60,0
+Resultado primário,,2026-12-22,2028,-0.1,0.377,54,0
+Resultado primário,,2026-12-22,2029,0.0451,0.4018,48,0
+Resultado primário,,2026-12-22,2030,0.2,0.5287,45,0
+Resultado primário,,2026-12-22,2031,0.3,0.5959,40,0
+Resultado primário,,2026-12-22,2032,0.46,0.6411,39,0
+Resultado primário,,2026-12-22,2033,0.6,0.6712,39,0
+Resultado primário,,2026-12-22,2034,0.7707,0.7218,39,0
+Resultado primário,,2026-12-22,2035,0.8,0.7699,39,0
+PIB Agropecuária,,2026-12-22,2026,4.9,1.489,55,0
+PIB Agropecuária,,2026-12-22,2027,1.0,1.7305,53,0
+PIB Agropecuária,,2026-12-22,2028,2.53,0.9497,45,0
+PIB Agropecuária,,2026-12-22,2029,2.6,0.8609,39,0
+PIB Agropecuária,,2026-12-22,2030,2.52,0.8167,39,0
+PIB Indústria,,2026-12-22,2026,1.4,0.3566,55,0
+PIB Indústria,,2026-12-22,2027,0.65,0.707,53,0
+PIB Indústria,,2026-12-22,2028,1.5,0.4536,44,0
+PIB Indústria,,2026-12-22,2029,1.8,0.4046,39,0
+PIB Indústria,,2026-12-22,2030,1.9,0.4249,39,0
+PIB Serviços,,2026-12-22,2026,1.4,0.2789,55,0
+PIB Serviços,,2026-12-22,2027,0.8,0.4981,53,0
+PIB Serviços,,2026-12-22,2028,1.6,0.4247,43,0
+PIB Serviços,,2026-12-22,2029,1.9,0.3364,38,0
+PIB Serviços,,2026-12-22,2030,2.0,0.3103,38,0
+PIB Total,,2026-12-22,2026,1.69,0.1026,123,0
+PIB Total,,2026-12-22,2027,0.6,0.4881,122,0
+PIB Total,,2026-12-22,2028,1.6,0.5071,92,0
+PIB Total,,2026-12-22,2029,1.935,0.3565,80,0
+PIB Total,,2026-12-22,2030,2.0,0.3331,79,0
+IPCA Administrados,,2026-12-22,2026,4.2815,0.1525,99,0
+IPCA Administrados,,2026-12-22,2027,5.3,1.0027,99,0
+IPCA Administrados,,2026-12-22,2028,4.0,0.605,80,0
+IPCA Administrados,,2026-12-22,2029,3.7,0.5062,64,0
+IPCA Administrados,,2026-12-22,2030,3.7,0.5712,62,0
+Investimento direto no país,,2026-12-22,2026,88.0,9.0302,42,0
+Investimento direto no país,,2026-12-22,2027,80.0,9.3811,42,0
+Investimento direto no país,,2026-12-22,2028,80.0,11.5683,35,0
+Investimento direto no país,,2026-12-22,2029,80.0,12.2241,29,0
+Investimento direto no país,,2026-12-22,2030,80.0,12.9209,28,0
+Resultado nominal,,2026-12-22,2026,-9.15,0.5086,56,0
+Resultado nominal,,2026-12-22,2027,-8.7,0.8658,56,0
+Resultado nominal,,2026-12-22,2028,-8.09,1.0248,50,0
+Resultado nominal,,2026-12-22,2029,-7.5406,1.1532,43,0
+Resultado nominal,,2026-12-22,2030,-7.4,1.3562,41,0
+Resultado nominal,,2026-12-22,2031,-7.1494,1.5006,38,0
+Resultado nominal,,2026-12-22,2032,-7.0295,1.5921,38,0
+Resultado nominal,,2026-12-22,2033,-6.7,1.6753,38,0
+Resultado nominal,,2026-12-22,2034,-6.5,1.8623,38,0
+Resultado nominal,,2026-12-22,2035,-6.2,2.0008,38,0
+Dívida líquida do setor público,,2026-12-22,2026,70.16,0.7807,57,0
+Dívida líquida do setor público,,2026-12-22,2027,74.4,1.6778,57,0
+Dívida líquida do setor público,,2026-12-22,2028,78.3,2.8402,53,0
+Dívida líquida do setor público,,2026-12-22,2029,80.8,4.0283,47,0
+Dívida líquida do setor público,,2026-12-22,2030,83.9,5.156,44,0
+Dívida líquida do setor público,,2026-12-22,2031,85.7078,6.3247,40,0
+Dívida líquida do setor público,,2026-12-22,2032,87.2,7.5206,40,0
+Dívida líquida do setor público,,2026-12-22,2033,88.3209,8.5346,40,0
+Dívida líquida do setor público,,2026-12-22,2034,88.8714,9.8314,40,0
+Dívida líquida do setor público,,2026-12-22,2035,90.1,11.096,40,0
+Dívida bruta do governo geral,,2026-12-22,2026,83.7001,0.8592,59,0
+Dívida bruta do governo geral,,2026-12-22,2027,88.0541,2.0642,59,0
+Dívida bruta do governo geral,,2026-12-22,2028,91.95,2.7097,56,0
+Dívida bruta do governo geral,,2026-12-22,2029,94.5,3.7892,49,0
+Dívida bruta do governo geral,,2026-12-22,2030,97.1,4.6762,47,0
+Dívida bruta do governo geral,,2026-12-22,2031,99.4,5.7321,43,0
+Dívida bruta do governo geral,,2026-12-22,2032,100.7166,6.8595,43,0
+Dívida bruta do governo geral,,2026-12-22,2033,101.8435,7.9507,43,0
+Dívida bruta do governo geral,,2026-12-22,2034,102.9,9.1199,43,0
+Dívida bruta do governo geral,,2026-12-22,2035,104.0,10.4642,43,0
+IGP-M,,2026-12-22,2026,6.7741,0.3964,67,0
+IGP-M,,2026-12-22,2027,4.7324,0.9697,68,0
+IGP-M,,2026-12-22,2028,4.0,0.9704,60,0
+IGP-M,,2026-12-22,2029,4.0,0.5855,55,0
+IGP-M,,2026-12-22,2030,4.0,0.5977,53,0
+IPCA,,2026-12-22,2026,5.2081,0.1116,150,0
+IPCA,,2026-12-22,2027,5.3783,0.5171,150,0
+IPCA,,2026-12-22,2028,4.0764,0.4744,134,0
+IPCA,,2026-12-22,2029,4.0,0.4988,124,0
+IPCA,,2026-12-22,2030,3.95,0.5556,119,0
+Selic,,2026-12-22,2027,12.75,0.6289,148,0
+Selic,,2026-12-22,2028,11.0,0.9099,133,0
+Selic,,2026-12-22,2029,10.5,1.0906,115,0
+Selic,,2026-12-22,2030,10.0,1.1708,113,0
+Selic,,2026-12-22,2031,10.0,1.1215,61,0
+Câmbio,,2026-12-22,2026,5.68,0.1266,119,0
+Câmbio,,2026-12-22,2027,5.55,0.225,120,0
+Câmbio,,2026-12-22,2028,5.6,0.3093,94,0
+Câmbio,,2026-12-22,2029,5.61,0.3814,89,0
+Câmbio,,2026-12-22,2030,5.6971,0.4196,87,0
+Taxa de desocupação,,2026-12-22,2026,5.13,0.2233,76,0
+Taxa de desocupação,,2026-12-22,2027,5.7,0.4222,75,0
+Taxa de desocupação,,2026-12-22,2028,6.2,0.5947,59,0
+Taxa de desocupação,,2026-12-22,2029,6.5,0.6852,54,0
+Taxa de desocupação,,2026-12-22,2030,6.5,0.7592,54,0
+PIB Despesa de consumo da administração pública,,2026-12-22,2026,2.0,0.3978,51,0
+PIB Despesa de consumo da administração pública,,2026-12-22,2027,1.1,0.5454,50,0
+PIB Despesa de consumo da administração pública,,2026-12-22,2028,1.5,0.4613,42,0
+PIB Despesa de consumo da administração pública,,2026-12-22,2029,1.5,0.5273,37,0
+PIB Despesa de consumo da administração pública,,2026-12-22,2030,1.5481,0.4968,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-22,2026,0.8,0.6017,51,0
+PIB Formação Bruta de Capital Fixo,,2026-12-22,2027,0.05,1.2822,50,0
+PIB Formação Bruta de Capital Fixo,,2026-12-22,2028,1.4,0.768,42,0
+PIB Formação Bruta de Capital Fixo,,2026-12-22,2029,2.0,0.6232,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-22,2030,2.0,0.6475,37,0
+PIB Exportação de bens e serviços,,2026-12-22,2026,3.125,1.0648,51,0
+PIB Exportação de bens e serviços,,2026-12-22,2027,3.0,1.5267,50,0
+PIB Exportação de bens e serviços,,2026-12-22,2028,3.0,1.0368,42,0
+PIB Exportação de bens e serviços,,2026-12-22,2029,3.0,0.9458,37,0
+PIB Exportação de bens e serviços,,2026-12-22,2030,3.0,0.9388,37,0
+PIB Importação de bens e serviços,,2026-12-22,2026,3.095,0.7444,51,0
+PIB Importação de bens e serviços,,2026-12-22,2027,1.7,1.4459,50,0
+PIB Importação de bens e serviços,,2026-12-22,2028,2.0,1.1035,42,0
+PIB Importação de bens e serviços,,2026-12-22,2029,2.0,1.2291,37,0
+PIB Importação de bens e serviços,,2026-12-22,2030,2.0,1.1978,37,0
+IPCA Livres,,2026-12-22,2026,5.5428,0.1823,94,0
+IPCA Livres,,2026-12-22,2027,5.3301,0.6651,94,0
+IPCA Livres,,2026-12-22,2028,4.1903,0.5814,76,0
+IPCA Livres,,2026-12-22,2029,4.0,0.5873,62,0
+IPCA Livres,,2026-12-22,2030,3.92,0.6353,62,0
+IPCA Serviços,,2026-12-22,2026,5.53,0.1929,91,0
+IPCA Serviços,,2026-12-22,2027,5.9353,0.8095,91,0
+IPCA Serviços,,2026-12-22,2028,5.0,0.6572,72,0
+IPCA Serviços,,2026-12-22,2029,4.5,0.7011,59,0
+IPCA Serviços,,2026-12-22,2030,4.3,0.7389,59,0
+IPCA Bens industrializados,,2026-12-22,2026,2.9236,0.1897,91,0
+IPCA Bens industrializados,,2026-12-22,2027,3.1096,0.7103,91,0
+IPCA Bens industrializados,,2026-12-22,2028,2.7821,0.6475,72,0
+IPCA Bens industrializados,,2026-12-22,2029,3.0,0.8213,59,0
+IPCA Bens industrializados,,2026-12-22,2030,3.0,0.8621,59,0
+IPCA Alimentação no domicílio,,2026-12-22,2026,9.5065,0.7439,92,0
+IPCA Alimentação no domicílio,,2026-12-22,2027,6.7763,1.5459,92,0
+IPCA Alimentação no domicílio,,2026-12-22,2028,4.2983,1.3097,72,0
+IPCA Alimentação no domicílio,,2026-12-22,2029,4.0,0.9354,59,0
+IPCA Alimentação no domicílio,,2026-12-22,2030,4.0,0.9374,59,0
+PIB Despesa de consumo das famílias,,2026-12-22,2026,1.1,0.3413,52,0
+PIB Despesa de consumo das famílias,,2026-12-22,2027,0.7,0.5189,51,0
+PIB Despesa de consumo das famílias,,2026-12-22,2028,1.5,0.3514,43,0
+PIB Despesa de consumo das famílias,,2026-12-22,2029,1.77,0.3161,38,0
+PIB Despesa de consumo das famílias,,2026-12-22,2030,1.7838,0.2726,38,0
+Balança comercial,Exportações,2026-12-21,2026,385.5,13.7291,42,0
+Balança comercial,Exportações,2026-12-21,2027,383.9,19.3689,42,0
+Balança comercial,Exportações,2026-12-21,2028,387.7,19.5142,35,0
+Balança comercial,Exportações,2026-12-21,2029,399.86,15.1493,27,0
+Balança comercial,Exportações,2026-12-21,2030,412.0,20.6395,26,0
+Balança comercial,Importações,2026-12-21,2026,301.8,10.746,42,0
+Balança comercial,Importações,2026-12-21,2027,299.15,17.0628,42,0
+Balança comercial,Importações,2026-12-21,2028,305.0,16.3233,35,0
+Balança comercial,Importações,2026-12-21,2029,311.0,17.5157,27,0
+Balança comercial,Importações,2026-12-21,2030,318.02,20.1957,26,0
+Balança comercial,Saldo,2026-12-21,2026,82.0,6.6852,42,0
+Balança comercial,Saldo,2026-12-21,2027,83.1,12.8215,42,0
+Balança comercial,Saldo,2026-12-21,2028,83.43,17.8744,35,0
+Balança comercial,Saldo,2026-12-21,2029,88.9,19.7232,27,0
+Balança comercial,Saldo,2026-12-21,2030,91.2527,11.2289,26,0
+Conta corrente,,2026-12-21,2026,-60.4,3.8222,43,0
+Conta corrente,,2026-12-21,2027,-58.2,7.9911,43,0
+Conta corrente,,2026-12-21,2028,-62.1,8.3543,37,0
+Conta corrente,,2026-12-21,2029,-60.3,9.8318,31,0
+Conta corrente,,2026-12-21,2030,-60.0,10.5091,30,0
+Resultado primário,,2026-12-21,2026,-0.5,0.1692,61,0
+Resultado primário,,2026-12-21,2027,-0.2,0.3119,60,0
+Resultado primário,,2026-12-21,2028,-0.15,0.3794,54,0
+Resultado primário,,2026-12-21,2029,0.0001,0.4029,48,0
+Resultado primário,,2026-12-21,2030,0.2,0.529,45,0
+Resultado primário,,2026-12-21,2031,0.3,0.596,40,0
+Resultado primário,,2026-12-21,2032,0.45,0.6392,39,0
+Resultado primário,,2026-12-21,2033,0.6,0.6678,39,0
+Resultado primário,,2026-12-21,2034,0.7707,0.7176,39,0
+Resultado primário,,2026-12-21,2035,0.8,0.7646,39,0
+PIB Agropecuária,,2026-12-21,2026,4.9,1.5098,55,0
+PIB Agropecuária,,2026-12-21,2027,1.0,1.7305,53,0
+PIB Agropecuária,,2026-12-21,2028,2.53,0.9089,45,0
+PIB Agropecuária,,2026-12-21,2029,2.6,0.8609,39,0
+PIB Agropecuária,,2026-12-21,2030,2.52,0.8167,39,0
+PIB Indústria,,2026-12-21,2026,1.4,0.3566,55,0
+PIB Indústria,,2026-12-21,2027,0.65,0.702,53,0
+PIB Indústria,,2026-12-21,2028,1.5,0.4536,44,0
+PIB Indústria,,2026-12-21,2029,1.8,0.4047,39,0
+PIB Indústria,,2026-12-21,2030,1.9,0.4249,39,0
+PIB Serviços,,2026-12-21,2026,1.4,0.2793,55,0
+PIB Serviços,,2026-12-21,2027,0.8,0.4889,53,0
+PIB Serviços,,2026-12-21,2028,1.6,0.4249,43,0
+PIB Serviços,,2026-12-21,2029,1.9,0.3364,38,0
+PIB Serviços,,2026-12-21,2030,2.0,0.3103,38,0
+PIB Total,,2026-12-21,2026,1.69,0.1038,123,0
+PIB Total,,2026-12-21,2027,0.6,0.4849,122,0
+PIB Total,,2026-12-21,2028,1.6,0.5073,92,0
+PIB Total,,2026-12-21,2029,1.935,0.3566,80,0
+PIB Total,,2026-12-21,2030,2.0,0.3331,79,0
+IPCA Administrados,,2026-12-21,2026,4.2711,0.1546,97,0
+IPCA Administrados,,2026-12-21,2027,5.2952,1.0174,97,0
+IPCA Administrados,,2026-12-21,2028,4.0,0.6123,78,0
+IPCA Administrados,,2026-12-21,2029,3.7,0.5129,62,0
+IPCA Administrados,,2026-12-21,2030,3.6,0.5791,60,0
+Investimento direto no país,,2026-12-21,2026,88.0,9.0166,42,0
+Investimento direto no país,,2026-12-21,2027,80.0,9.3811,42,0
+Investimento direto no país,,2026-12-21,2028,80.0,11.5683,35,0
+Investimento direto no país,,2026-12-21,2029,80.0,12.2241,29,0
+Investimento direto no país,,2026-12-21,2030,80.0,12.9209,28,0
+Resultado nominal,,2026-12-21,2026,-9.15,0.5013,56,0
+Resultado nominal,,2026-12-21,2027,-8.7,0.866,56,0
+Resultado nominal,,2026-12-21,2028,-8.09,1.0244,50,0
+Resultado nominal,,2026-12-21,2029,-7.5406,1.1519,43,0
+Resultado nominal,,2026-12-21,2030,-7.4,1.3567,41,0
+Resultado nominal,,2026-12-21,2031,-7.1135,1.5007,38,0
+Resultado nominal,,2026-12-21,2032,-7.0197,1.592,38,0
+Resultado nominal,,2026-12-21,2033,-6.7,1.6728,38,0
+Resultado nominal,,2026-12-21,2034,-6.5,1.8623,38,0
+Resultado nominal,,2026-12-21,2035,-6.2,2.0008,38,0
+Dívida líquida do setor público,,2026-12-21,2026,70.17,0.7318,57,0
+Dívida líquida do setor público,,2026-12-21,2027,74.4,1.695,57,0
+Dívida líquida do setor público,,2026-12-21,2028,78.3,2.8641,53,0
+Dívida líquida do setor público,,2026-12-21,2029,80.9,4.0643,47,0
+Dívida líquida do setor público,,2026-12-21,2030,83.95,5.2023,44,0
+Dívida líquida do setor público,,2026-12-21,2031,85.8539,6.3952,40,0
+Dívida líquida do setor público,,2026-12-21,2032,87.29,7.6083,40,0
+Dívida líquida do setor público,,2026-12-21,2033,88.6605,8.6497,40,0
+Dívida líquida do setor público,,2026-12-21,2034,89.4357,9.9626,40,0
+Dívida líquida do setor público,,2026-12-21,2035,90.2,11.2469,40,0
+Dívida bruta do governo geral,,2026-12-21,2026,83.7001,0.8598,59,0
+Dívida bruta do governo geral,,2026-12-21,2027,88.0541,2.0657,59,0
+Dívida bruta do governo geral,,2026-12-21,2028,91.95,2.7103,56,0
+Dívida bruta do governo geral,,2026-12-21,2029,94.5,3.7943,49,0
+Dívida bruta do governo geral,,2026-12-21,2030,97.1,4.6823,47,0
+Dívida bruta do governo geral,,2026-12-21,2031,99.4,5.7436,43,0
+Dívida bruta do governo geral,,2026-12-21,2032,100.7166,6.8753,43,0
+Dívida bruta do governo geral,,2026-12-21,2033,101.8435,7.9725,43,0
+Dívida bruta do governo geral,,2026-12-21,2034,102.9,9.1451,43,0
+Dívida bruta do governo geral,,2026-12-21,2035,104.0,10.4938,43,0
+IGP-M,,2026-12-21,2026,6.7748,0.4135,67,0
+IGP-M,,2026-12-21,2027,4.7324,0.9696,68,0
+IGP-M,,2026-12-21,2028,4.0,0.9704,60,0
+IGP-M,,2026-12-21,2029,4.0,0.5856,55,0
+IGP-M,,2026-12-21,2030,4.0,0.5977,53,0
+IPCA,,2026-12-21,2026,5.2028,0.1128,148,0
+IPCA,,2026-12-21,2027,5.3783,0.5159,148,0
+IPCA,,2026-12-21,2028,4.0764,0.4849,132,0
+IPCA,,2026-12-21,2029,4.0,0.5028,122,0
+IPCA,,2026-12-21,2030,3.95,0.56,117,0
+Selic,,2026-12-21,2027,12.75,0.6309,148,0
+Selic,,2026-12-21,2028,11.0,0.9071,133,0
+Selic,,2026-12-21,2029,10.5,1.0906,115,0
+Selic,,2026-12-21,2030,10.0,1.1705,113,0
+Selic,,2026-12-21,2031,10.0,1.1321,57,0
+Câmbio,,2026-12-21,2026,5.68,0.1286,119,0
+Câmbio,,2026-12-21,2027,5.55,0.2251,120,0
+Câmbio,,2026-12-21,2028,5.6,0.3103,94,0
+Câmbio,,2026-12-21,2029,5.61,0.3824,89,0
+Câmbio,,2026-12-21,2030,5.6971,0.4206,87,0
+Taxa de desocupação,,2026-12-21,2026,5.14,0.2233,76,0
+Taxa de desocupação,,2026-12-21,2027,5.7,0.4271,75,0
+Taxa de desocupação,,2026-12-21,2028,6.2,0.5947,59,0
+Taxa de desocupação,,2026-12-21,2029,6.5,0.6852,54,0
+Taxa de desocupação,,2026-12-21,2030,6.5,0.7592,54,0
+PIB Despesa de consumo da administração pública,,2026-12-21,2026,2.0,0.3982,51,0
+PIB Despesa de consumo da administração pública,,2026-12-21,2027,1.1,0.5513,50,0
+PIB Despesa de consumo da administração pública,,2026-12-21,2028,1.45,0.4614,42,0
+PIB Despesa de consumo da administração pública,,2026-12-21,2029,1.5,0.5273,37,0
+PIB Despesa de consumo da administração pública,,2026-12-21,2030,1.5481,0.4968,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-21,2026,0.8,0.6093,51,0
+PIB Formação Bruta de Capital Fixo,,2026-12-21,2027,0.05,1.2737,50,0
+PIB Formação Bruta de Capital Fixo,,2026-12-21,2028,1.4,0.768,42,0
+PIB Formação Bruta de Capital Fixo,,2026-12-21,2029,2.0,0.6232,37,0
+PIB Formação Bruta de Capital Fixo,,2026-12-21,2030,2.0,0.6475,37,0
+PIB Exportação de bens e serviços,,2026-12-21,2026,3.15,1.0607,51,0
+PIB Exportação de bens e serviços,,2026-12-21,2027,3.0,1.6015,50,0
+PIB Exportação de bens e serviços,,2026-12-21,2028,3.0,1.0368,42,0
+PIB Exportação de bens e serviços,,2026-12-21,2029,3.0,0.9458,37,0
+PIB Exportação de bens e serviços,,2026-12-21,2030,3.0,0.9388,37,0
+PIB Importação de bens e serviços,,2026-12-21,2026,3.095,0.7442,51,0
+PIB Importação de bens e serviços,,2026-12-21,2027,1.7,1.4488,50,0
+PIB Importação de bens e serviços,,2026-12-21,2028,2.0,1.1116,42,0
+PIB Importação de bens e serviços,,2026-12-21,2029,2.0,1.2403,37,0
+PIB Importação de bens e serviços,,2026-12-21,2030,2.0,1.2098,37,0
+IPCA Livres,,2026-12-21,2026,5.5406,0.1856,92,0
+IPCA Livres,,2026-12-21,2027,5.3123,0.6549,92,0
+IPCA Livres,,2026-12-21,2028,4.1903,0.5887,74,0
+IPCA Livres,,2026-12-21,2029,4.0,0.5969,60,0
+IPCA Livres,,2026-12-21,2030,3.92,0.6455,60,0
+IPCA Serviços,,2026-12-21,2026,5.53,0.1883,89,0
+IPCA Serviços,,2026-12-21,2027,5.8471,0.8048,89,0
+IPCA Serviços,,2026-12-21,2028,5.0,0.6647,70,0
+IPCA Serviços,,2026-12-21,2029,4.5,0.7101,57,0
+IPCA Serviços,,2026-12-21,2030,4.3,0.7494,57,0
+IPCA Bens industrializados,,2026-12-21,2026,2.9236,0.1775,89,0
+IPCA Bens industrializados,,2026-12-21,2027,3.1096,0.709,89,0
+IPCA Bens industrializados,,2026-12-21,2028,2.7821,0.6278,70,0
+IPCA Bens industrializados,,2026-12-21,2029,3.0,0.7945,57,0
+IPCA Bens industrializados,,2026-12-21,2030,3.0,0.8382,57,0
+IPCA Alimentação no domicílio,,2026-12-21,2026,9.4795,0.7504,90,0
+IPCA Alimentação no domicílio,,2026-12-21,2027,6.7593,1.5506,90,0
+IPCA Alimentação no domicílio,,2026-12-21,2028,4.3022,1.2581,70,0
+IPCA Alimentação no domicílio,,2026-12-21,2029,4.0,0.9073,57,0
+IPCA Alimentação no domicílio,,2026-12-21,2030,4.0,0.9077,57,0
+PIB Despesa de consumo das famílias,,2026-12-21,2026,1.1,0.3414,52,0
+PIB Despesa de consumo das famílias,,2026-12-21,2027,0.7,0.5097,51,0
+PIB Despesa de consumo das famílias,,2026-12-21,2028,1.5,0.3518,43,0
+PIB Despesa de consumo das famílias,,2026-12-21,2029,1.77,0.3161,38,0
+PIB Despesa de consumo das famílias,,2026-12-21,2030,1.7775,0.2726,38,0
 Balança comercial,Exportações,2026-12-18,2026,386.0,13.8761,45,0
 Balança comercial,Exportações,2026-12-18,2027,383.5,19.4366,44,0
 Balança comercial,Exportações,2026-12-18,2028,387.2,19.3855,37,0
@@ -49359,643 +49999,3 @@ Dívida bruta do governo geral,,2025-09-25,2030,92.1,4.7904,43,0
 Dívida bruta do governo geral,,2025-09-25,2031,93.5,5.604,37,0
 Dívida bruta do governo geral,,2025-09-25,2032,94.115,6.3504,36,0
 Dívida bruta do governo geral,,2025-09-25,2033,95.145,6.9904,36,0
-Dívida bruta do governo geral,,2025-09-25,2034,94.12,7.902,33,0
-IGP-M,,2025-09-25,2025,1.0866,0.5538,69,0
-IGP-M,,2025-09-25,2026,4.1788,0.6773,66,0
-IGP-M,,2025-09-25,2027,4.0,0.6563,59,0
-IGP-M,,2025-09-25,2028,4.0,0.6069,54,0
-IGP-M,,2025-09-25,2029,3.75,0.6314,51,0
-IPCA,,2025-09-25,2025,4.8231,0.1453,149,0
-IPCA,,2025-09-25,2026,4.2804,0.3425,146,0
-IPCA,,2025-09-25,2027,3.9,0.457,126,0
-IPCA,,2025-09-25,2028,3.7,0.4582,112,0
-IPCA,,2025-09-25,2029,3.5,0.4864,105,0
-Selic,,2025-09-25,2025,15.0,0.1554,143,0
-Selic,,2025-09-25,2026,12.25,0.7577,141,0
-Selic,,2025-09-25,2027,10.5,0.8248,116,0
-Selic,,2025-09-25,2028,10.0,0.88,103,0
-Selic,,2025-09-25,2029,9.75,0.8806,100,0
-Câmbio,,2025-09-25,2025,5.5,0.1263,122,0
-Câmbio,,2025-09-25,2026,5.6,0.2023,118,0
-Câmbio,,2025-09-25,2027,5.555,0.283,92,0
-Câmbio,,2025-09-25,2028,5.53,0.3271,84,0
-Câmbio,,2025-09-25,2029,5.585,0.3434,82,0
-Taxa de desocupação,,2025-09-25,2025,5.8,0.3827,71,0
-Taxa de desocupação,,2025-09-25,2026,6.4,0.6159,70,0
-Taxa de desocupação,,2025-09-25,2027,7.0,0.8031,55,0
-Taxa de desocupação,,2025-09-25,2028,7.12,0.9172,52,0
-Taxa de desocupação,,2025-09-25,2029,7.21,0.9439,52,0
-PIB Despesa de consumo da administração pública,,2025-09-25,2025,1.3,0.5022,41,0
-PIB Despesa de consumo da administração pública,,2025-09-25,2026,1.7,0.3622,41,0
-PIB Despesa de consumo da administração pública,,2025-09-25,2027,1.225,0.5265,32,0
-PIB Despesa de consumo da administração pública,,2025-09-25,2028,1.5,0.519,30,0
-PIB Despesa de consumo da administração pública,,2025-09-25,2029,1.66,0.5433,29,0
-PIB Formação Bruta de Capital Fixo,,2025-09-25,2025,3.6,1.1505,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-25,2026,1.262,1.1354,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-25,2027,1.89,0.7773,32,0
-PIB Formação Bruta de Capital Fixo,,2025-09-25,2028,2.0,0.7291,30,0
-PIB Formação Bruta de Capital Fixo,,2025-09-25,2029,2.0,0.7971,29,0
-PIB Exportação de bens e serviços,,2025-09-25,2025,3.1,1.3103,41,0
-PIB Exportação de bens e serviços,,2025-09-25,2026,3.2,1.1877,41,0
-PIB Exportação de bens e serviços,,2025-09-25,2027,3.0,1.261,31,0
-PIB Exportação de bens e serviços,,2025-09-25,2028,3.0,0.9677,29,0
-PIB Exportação de bens e serviços,,2025-09-25,2029,3.0,0.9896,28,0
-PIB Importação de bens e serviços,,2025-09-25,2025,5.3,1.3371,41,0
-PIB Importação de bens e serviços,,2025-09-25,2026,2.6,1.4814,41,0
-PIB Importação de bens e serviços,,2025-09-25,2027,2.5,1.7753,31,0
-PIB Importação de bens e serviços,,2025-09-25,2028,2.5,1.2496,29,0
-PIB Importação de bens e serviços,,2025-09-25,2029,2.5,1.2082,28,0
-IPCA Livres,,2025-09-25,2025,4.8297,0.2413,94,0
-IPCA Livres,,2025-09-25,2026,4.3949,0.4665,93,0
-IPCA Livres,,2025-09-25,2027,3.91,0.55,61,0
-IPCA Livres,,2025-09-25,2028,3.705,0.544,56,0
-IPCA Livres,,2025-09-25,2029,3.615,0.5804,54,0
-IPCA Serviços,,2025-09-25,2025,6.1226,0.3508,94,0
-IPCA Serviços,,2025-09-25,2026,5.2445,0.7138,92,0
-IPCA Serviços,,2025-09-25,2027,4.5,0.7586,60,0
-IPCA Serviços,,2025-09-25,2028,4.0,0.7644,56,0
-IPCA Serviços,,2025-09-25,2029,4.0,0.8328,55,0
-IPCA Bens industrializados,,2025-09-25,2025,3.0698,0.2752,91,0
-IPCA Bens industrializados,,2025-09-25,2026,2.7843,0.7397,89,0
-IPCA Bens industrializados,,2025-09-25,2027,3.0,0.9239,58,0
-IPCA Bens industrializados,,2025-09-25,2028,3.0,0.6326,53,0
-IPCA Bens industrializados,,2025-09-25,2029,3.0,0.6782,52,0
-IPCA Alimentação no domicílio,,2025-09-25,2025,4.5212,0.6962,92,0
-IPCA Alimentação no domicílio,,2025-09-25,2026,4.9,1.1053,89,0
-IPCA Alimentação no domicílio,,2025-09-25,2027,4.0,0.9086,58,0
-IPCA Alimentação no domicílio,,2025-09-25,2028,3.9,0.9836,53,0
-IPCA Alimentação no domicílio,,2025-09-25,2029,3.76,1.1687,51,0
-PIB Despesa de consumo das famílias,,2025-09-25,2025,2.1,0.3708,41,0
-PIB Despesa de consumo das famílias,,2025-09-25,2026,2.0,0.5608,41,0
-PIB Despesa de consumo das famílias,,2025-09-25,2027,1.95,0.5717,32,0
-PIB Despesa de consumo das famílias,,2025-09-25,2028,2.0,0.4462,30,0
-PIB Despesa de consumo das famílias,,2025-09-25,2029,2.0,0.4277,29,0
-Balança comercial,Exportações,2025-09-24,2025,342.7555,6.5618,34,0
-Balança comercial,Exportações,2025-09-24,2026,350.9,15.6661,31,0
-Balança comercial,Exportações,2025-09-24,2027,367.5,17.6903,23,0
-Balança comercial,Exportações,2025-09-24,2028,375.0,21.8249,17,0
-Balança comercial,Exportações,2025-09-24,2029,377.0,23.9286,17,0
-Balança comercial,Importações,2025-09-24,2025,279.011,6.1754,34,0
-Balança comercial,Importações,2025-09-24,2026,283.6,14.7881,31,0
-Balança comercial,Importações,2025-09-24,2027,292.0,14.3262,23,0
-Balança comercial,Importações,2025-09-24,2028,300.0,20.2951,17,0
-Balança comercial,Importações,2025-09-24,2029,304.0,24.8665,17,0
-Balança comercial,Saldo,2025-09-24,2025,64.8115,7.8632,34,0
-Balança comercial,Saldo,2025-09-24,2026,68.384,10.4431,31,0
-Balança comercial,Saldo,2025-09-24,2027,75.5,9.953,23,0
-Balança comercial,Saldo,2025-09-24,2028,73.9432,10.9659,17,0
-Balança comercial,Saldo,2025-09-24,2029,72.1324,12.7287,17,0
-Conta corrente,,2025-09-24,2025,-68.0,6.0921,33,0
-Conta corrente,,2025-09-24,2026,-65.1,8.6295,32,0
-Conta corrente,,2025-09-24,2027,-57.5,12.3046,22,0
-Conta corrente,,2025-09-24,2028,-59.0,12.4187,18,0
-Conta corrente,,2025-09-24,2029,-59.0,13.5743,18,0
-Resultado primário,,2025-09-24,2025,-0.5001,0.1335,59,0
-Resultado primário,,2025-09-24,2026,-0.6,0.2478,59,0
-Resultado primário,,2025-09-24,2027,-0.4,0.3684,47,0
-Resultado primário,,2025-09-24,2028,-0.18,0.5044,42,0
-Resultado primário,,2025-09-24,2029,-0.03,0.5667,41,0
-Resultado primário,,2025-09-24,2030,0.1,0.6578,39,0
-Resultado primário,,2025-09-24,2031,0.34,0.7822,35,0
-Resultado primário,,2025-09-24,2032,0.5,0.8444,35,0
-Resultado primário,,2025-09-24,2033,0.555,0.8993,34,0
-Resultado primário,,2025-09-24,2034,0.7,0.9445,33,0
-PIB Agropecuária,,2025-09-24,2025,7.3785,1.3166,50,0
-PIB Agropecuária,,2025-09-24,2026,2.9,1.4598,45,0
-PIB Agropecuária,,2025-09-24,2027,2.8,0.7095,32,0
-PIB Agropecuária,,2025-09-24,2028,2.73,0.7171,31,0
-PIB Agropecuária,,2025-09-24,2029,2.75,0.8266,31,0
-PIB Indústria,,2025-09-24,2025,1.535,0.3718,50,0
-PIB Indústria,,2025-09-24,2026,1.5,0.5008,45,0
-PIB Indústria,,2025-09-24,2027,1.7,0.3964,32,0
-PIB Indústria,,2025-09-24,2028,1.96,0.3297,31,0
-PIB Indústria,,2025-09-24,2029,2.0,0.3516,31,0
-PIB Serviços,,2025-09-24,2025,2.0,0.273,50,0
-PIB Serviços,,2025-09-24,2026,1.9,0.4604,45,0
-PIB Serviços,,2025-09-24,2027,1.8,0.443,32,0
-PIB Serviços,,2025-09-24,2028,2.0,0.4132,31,0
-PIB Serviços,,2025-09-24,2029,2.0,0.4012,30,0
-PIB Total,,2025-09-24,2025,2.1612,0.1723,113,0
-PIB Total,,2025-09-24,2026,1.8,0.326,109,0
-PIB Total,,2025-09-24,2027,1.9,0.407,83,0
-PIB Total,,2025-09-24,2028,2.0,0.383,78,0
-PIB Total,,2025-09-24,2029,2.0,0.3629,74,0
-IPCA Administrados,,2025-09-24,2025,4.7225,0.4475,97,0
-IPCA Administrados,,2025-09-24,2026,3.965,0.6062,96,0
-IPCA Administrados,,2025-09-24,2027,4.0,0.558,63,0
-IPCA Administrados,,2025-09-24,2028,3.6925,0.5647,58,0
-IPCA Administrados,,2025-09-24,2029,3.5,0.5787,56,0
-Investimento direto no país,,2025-09-24,2025,70.0,6.409,30,0
-Investimento direto no país,,2025-09-24,2026,70.0,6.9961,30,0
-Investimento direto no país,,2025-09-24,2027,71.4,9.1059,24,0
-Investimento direto no país,,2025-09-24,2028,75.0,9.2891,19,0
-Investimento direto no país,,2025-09-24,2029,76.5,10.6893,19,0
-Resultado nominal,,2025-09-24,2025,-8.5,0.9449,46,0
-Resultado nominal,,2025-09-24,2026,-8.45,1.0536,46,0
-Resultado nominal,,2025-09-24,2027,-7.46,1.0493,39,0
-Resultado nominal,,2025-09-24,2028,-7.0,1.086,35,0
-Resultado nominal,,2025-09-24,2029,-6.8331,1.2827,33,0
-Resultado nominal,,2025-09-24,2030,-6.43,1.3994,33,0
-Resultado nominal,,2025-09-24,2031,-6.1482,1.5792,30,0
-Resultado nominal,,2025-09-24,2032,-6.05,1.7413,30,0
-Resultado nominal,,2025-09-24,2033,-5.9,1.8399,30,0
-Resultado nominal,,2025-09-24,2034,-5.805,1.9387,30,0
-Dívida líquida do setor público,,2025-09-24,2025,65.8,2.2618,50,0
-Dívida líquida do setor público,,2025-09-24,2026,70.085,2.8883,50,0
-Dívida líquida do setor público,,2025-09-24,2027,73.9,3.7097,43,0
-Dívida líquida do setor público,,2025-09-24,2028,76.0919,4.5544,40,0
-Dívida líquida do setor público,,2025-09-24,2029,78.57,5.3603,37,0
-Dívida líquida do setor público,,2025-09-24,2030,80.2,5.9794,37,0
-Dívida líquida do setor público,,2025-09-24,2031,82.0,7.1054,33,0
-Dívida líquida do setor público,,2025-09-24,2032,82.9744,8.0985,33,0
-Dívida líquida do setor público,,2025-09-24,2033,83.7019,8.9817,33,0
-Dívida líquida do setor público,,2025-09-24,2034,84.5653,9.9153,32,0
-Dívida bruta do governo geral,,2025-09-24,2025,79.9,1.2495,55,0
-Dívida bruta do governo geral,,2025-09-24,2026,84.0,2.0888,55,0
-Dívida bruta do governo geral,,2025-09-24,2027,87.3501,2.9264,48,0
-Dívida bruta do governo geral,,2025-09-24,2028,89.45,3.5876,44,0
-Dívida bruta do governo geral,,2025-09-24,2029,90.97,4.2564,44,0
-Dívida bruta do governo geral,,2025-09-24,2030,92.1,4.7904,43,0
-Dívida bruta do governo geral,,2025-09-24,2031,93.5,5.604,37,0
-Dívida bruta do governo geral,,2025-09-24,2032,94.115,6.3504,36,0
-Dívida bruta do governo geral,,2025-09-24,2033,95.145,6.9904,36,0
-Dívida bruta do governo geral,,2025-09-24,2034,94.12,7.902,33,0
-IGP-M,,2025-09-24,2025,1.09,0.5539,69,0
-IGP-M,,2025-09-24,2026,4.1788,0.6773,66,0
-IGP-M,,2025-09-24,2027,4.0,0.6563,59,0
-IGP-M,,2025-09-24,2028,4.0,0.6069,54,0
-IGP-M,,2025-09-24,2029,3.75,0.6314,51,0
-IPCA,,2025-09-24,2025,4.8267,0.1453,149,0
-IPCA,,2025-09-24,2026,4.2853,0.3422,146,0
-IPCA,,2025-09-24,2027,3.9,0.4563,126,0
-IPCA,,2025-09-24,2028,3.7,0.4574,112,0
-IPCA,,2025-09-24,2029,3.5,0.486,105,0
-Selic,,2025-09-24,2025,15.0,0.1554,143,0
-Selic,,2025-09-24,2026,12.25,0.76,141,0
-Selic,,2025-09-24,2027,10.5,0.8266,116,0
-Selic,,2025-09-24,2028,10.0,0.8852,103,0
-Selic,,2025-09-24,2029,9.75,0.8868,100,0
-Câmbio,,2025-09-24,2025,5.5,0.126,122,0
-Câmbio,,2025-09-24,2026,5.6,0.1957,118,0
-Câmbio,,2025-09-24,2027,5.555,0.2774,92,0
-Câmbio,,2025-09-24,2028,5.52,0.3253,85,0
-Câmbio,,2025-09-24,2029,5.57,0.3415,83,0
-Taxa de desocupação,,2025-09-24,2025,5.8,0.3827,71,0
-Taxa de desocupação,,2025-09-24,2026,6.4,0.6159,70,0
-Taxa de desocupação,,2025-09-24,2027,7.0,0.8031,55,0
-Taxa de desocupação,,2025-09-24,2028,7.12,0.9172,52,0
-Taxa de desocupação,,2025-09-24,2029,7.21,0.9439,52,0
-PIB Despesa de consumo da administração pública,,2025-09-24,2025,1.3,0.5022,41,0
-PIB Despesa de consumo da administração pública,,2025-09-24,2026,1.7,0.3622,41,0
-PIB Despesa de consumo da administração pública,,2025-09-24,2027,1.225,0.5265,32,0
-PIB Despesa de consumo da administração pública,,2025-09-24,2028,1.5,0.519,30,0
-PIB Despesa de consumo da administração pública,,2025-09-24,2029,1.66,0.5433,29,0
-PIB Formação Bruta de Capital Fixo,,2025-09-24,2025,3.6,1.1505,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-24,2026,1.262,1.1354,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-24,2027,1.89,0.7773,32,0
-PIB Formação Bruta de Capital Fixo,,2025-09-24,2028,2.0,0.7291,30,0
-PIB Formação Bruta de Capital Fixo,,2025-09-24,2029,2.0,0.7971,29,0
-PIB Exportação de bens e serviços,,2025-09-24,2025,3.1,1.3103,41,0
-PIB Exportação de bens e serviços,,2025-09-24,2026,3.2,1.1877,41,0
-PIB Exportação de bens e serviços,,2025-09-24,2027,3.0,1.261,31,0
-PIB Exportação de bens e serviços,,2025-09-24,2028,3.0,0.9677,29,0
-PIB Exportação de bens e serviços,,2025-09-24,2029,3.0,0.9896,28,0
-PIB Importação de bens e serviços,,2025-09-24,2025,5.3,1.3371,41,0
-PIB Importação de bens e serviços,,2025-09-24,2026,2.6,1.4814,41,0
-PIB Importação de bens e serviços,,2025-09-24,2027,2.5,1.7753,31,0
-PIB Importação de bens e serviços,,2025-09-24,2028,2.5,1.2496,29,0
-PIB Importação de bens e serviços,,2025-09-24,2029,2.5,1.2082,28,0
-IPCA Livres,,2025-09-24,2025,4.8402,0.2419,94,0
-IPCA Livres,,2025-09-24,2026,4.3949,0.4677,93,0
-IPCA Livres,,2025-09-24,2027,3.91,0.55,61,0
-IPCA Livres,,2025-09-24,2028,3.705,0.544,56,0
-IPCA Livres,,2025-09-24,2029,3.615,0.5804,54,0
-IPCA Serviços,,2025-09-24,2025,6.1226,0.3518,94,0
-IPCA Serviços,,2025-09-24,2026,5.2445,0.7097,92,0
-IPCA Serviços,,2025-09-24,2027,4.5,0.757,60,0
-IPCA Serviços,,2025-09-24,2028,4.0,0.7635,56,0
-IPCA Serviços,,2025-09-24,2029,4.0,0.8321,55,0
-IPCA Bens industrializados,,2025-09-24,2025,3.0698,0.2786,91,0
-IPCA Bens industrializados,,2025-09-24,2026,2.7843,0.7397,89,0
-IPCA Bens industrializados,,2025-09-24,2027,3.0,0.9239,58,0
-IPCA Bens industrializados,,2025-09-24,2028,3.0,0.6326,53,0
-IPCA Bens industrializados,,2025-09-24,2029,3.0,0.6782,52,0
-IPCA Alimentação no domicílio,,2025-09-24,2025,4.5212,0.6967,92,0
-IPCA Alimentação no domicílio,,2025-09-24,2026,4.9,1.1053,89,0
-IPCA Alimentação no domicílio,,2025-09-24,2027,4.0,0.9086,58,0
-IPCA Alimentação no domicílio,,2025-09-24,2028,3.9,0.9836,53,0
-IPCA Alimentação no domicílio,,2025-09-24,2029,3.76,1.1687,51,0
-PIB Despesa de consumo das famílias,,2025-09-24,2025,2.1,0.3708,41,0
-PIB Despesa de consumo das famílias,,2025-09-24,2026,2.0,0.5608,41,0
-PIB Despesa de consumo das famílias,,2025-09-24,2027,1.95,0.5717,32,0
-PIB Despesa de consumo das famílias,,2025-09-24,2028,2.0,0.4462,30,0
-PIB Despesa de consumo das famílias,,2025-09-24,2029,2.0,0.4277,29,0
-Balança comercial,Exportações,2025-09-23,2025,342.7555,6.5618,34,0
-Balança comercial,Exportações,2025-09-23,2026,350.9,15.6661,31,0
-Balança comercial,Exportações,2025-09-23,2027,367.5,17.6903,23,0
-Balança comercial,Exportações,2025-09-23,2028,375.0,21.8249,17,0
-Balança comercial,Exportações,2025-09-23,2029,377.0,23.9286,17,0
-Balança comercial,Importações,2025-09-23,2025,279.011,6.1754,34,0
-Balança comercial,Importações,2025-09-23,2026,283.6,14.7881,31,0
-Balança comercial,Importações,2025-09-23,2027,292.0,14.3262,23,0
-Balança comercial,Importações,2025-09-23,2028,300.0,20.2951,17,0
-Balança comercial,Importações,2025-09-23,2029,304.0,24.8665,17,0
-Balança comercial,Saldo,2025-09-23,2025,64.8115,7.8632,34,0
-Balança comercial,Saldo,2025-09-23,2026,68.384,10.4431,31,0
-Balança comercial,Saldo,2025-09-23,2027,75.5,9.953,23,0
-Balança comercial,Saldo,2025-09-23,2028,73.9432,10.9659,17,0
-Balança comercial,Saldo,2025-09-23,2029,72.1324,12.7287,17,0
-Conta corrente,,2025-09-23,2025,-68.0,6.0921,33,0
-Conta corrente,,2025-09-23,2026,-65.1,8.6295,32,0
-Conta corrente,,2025-09-23,2027,-57.5,12.3046,22,0
-Conta corrente,,2025-09-23,2028,-59.0,12.4187,18,0
-Conta corrente,,2025-09-23,2029,-59.0,13.5743,18,0
-Resultado primário,,2025-09-23,2025,-0.5,0.1357,57,0
-Resultado primário,,2025-09-23,2026,-0.6,0.2512,57,0
-Resultado primário,,2025-09-23,2027,-0.39,0.3772,45,0
-Resultado primário,,2025-09-23,2028,-0.18,0.5192,40,0
-Resultado primário,,2025-09-23,2029,-0.04,0.5768,40,0
-Resultado primário,,2025-09-23,2030,0.1,0.6709,38,0
-Resultado primário,,2025-09-23,2031,0.34,0.7899,35,0
-Resultado primário,,2025-09-23,2032,0.5,0.8506,35,0
-Resultado primário,,2025-09-23,2033,0.555,0.9066,34,0
-Resultado primário,,2025-09-23,2034,0.7,0.9482,33,0
-PIB Agropecuária,,2025-09-23,2025,7.3785,1.3166,50,0
-PIB Agropecuária,,2025-09-23,2026,2.9,1.4598,45,0
-PIB Agropecuária,,2025-09-23,2027,2.8,0.7095,32,0
-PIB Agropecuária,,2025-09-23,2028,2.73,0.7171,31,0
-PIB Agropecuária,,2025-09-23,2029,2.75,0.8266,31,0
-PIB Indústria,,2025-09-23,2025,1.535,0.3731,50,0
-PIB Indústria,,2025-09-23,2026,1.5,0.5008,45,0
-PIB Indústria,,2025-09-23,2027,1.7,0.3964,32,0
-PIB Indústria,,2025-09-23,2028,1.96,0.3297,31,0
-PIB Indústria,,2025-09-23,2029,2.0,0.3516,31,0
-PIB Serviços,,2025-09-23,2025,2.0,0.2698,50,0
-PIB Serviços,,2025-09-23,2026,1.9,0.4604,45,0
-PIB Serviços,,2025-09-23,2027,1.8,0.443,32,0
-PIB Serviços,,2025-09-23,2028,2.0,0.4132,31,0
-PIB Serviços,,2025-09-23,2029,2.0,0.4012,30,0
-PIB Total,,2025-09-23,2025,2.1612,0.1709,112,0
-PIB Total,,2025-09-23,2026,1.8,0.326,109,0
-PIB Total,,2025-09-23,2027,1.9,0.407,83,0
-PIB Total,,2025-09-23,2028,2.0,0.383,78,0
-PIB Total,,2025-09-23,2029,2.0,0.3629,74,0
-IPCA Administrados,,2025-09-23,2025,4.7225,0.4493,97,0
-IPCA Administrados,,2025-09-23,2026,3.9701,0.605,96,0
-IPCA Administrados,,2025-09-23,2027,4.0,0.558,63,0
-IPCA Administrados,,2025-09-23,2028,3.6925,0.5647,58,0
-IPCA Administrados,,2025-09-23,2029,3.5,0.5787,56,0
-Investimento direto no país,,2025-09-23,2025,70.0,6.409,30,0
-Investimento direto no país,,2025-09-23,2026,70.0,6.9961,30,0
-Investimento direto no país,,2025-09-23,2027,71.4,9.1059,24,0
-Investimento direto no país,,2025-09-23,2028,75.0,9.2891,19,0
-Investimento direto no país,,2025-09-23,2029,76.5,10.6893,19,0
-Resultado nominal,,2025-09-23,2025,-8.5,0.9529,44,0
-Resultado nominal,,2025-09-23,2026,-8.45,1.0714,44,0
-Resultado nominal,,2025-09-23,2027,-7.46,1.0684,37,0
-Resultado nominal,,2025-09-23,2028,-7.0,1.1222,33,0
-Resultado nominal,,2025-09-23,2029,-6.7166,1.3138,32,0
-Resultado nominal,,2025-09-23,2030,-6.365,1.4284,32,0
-Resultado nominal,,2025-09-23,2031,-6.1482,1.5965,30,0
-Resultado nominal,,2025-09-23,2032,-6.05,1.7524,30,0
-Resultado nominal,,2025-09-23,2033,-5.9,1.8568,30,0
-Resultado nominal,,2025-09-23,2034,-5.805,1.9655,30,0
-Dívida líquida do setor público,,2025-09-23,2025,65.8,2.3055,48,0
-Dívida líquida do setor público,,2025-09-23,2026,70.1485,2.9463,48,0
-Dívida líquida do setor público,,2025-09-23,2027,73.9,3.8048,41,0
-Dívida líquida do setor público,,2025-09-23,2028,76.0619,4.677,38,0
-Dívida líquida do setor público,,2025-09-23,2029,78.3385,5.4385,36,0
-Dívida líquida do setor público,,2025-09-23,2030,80.25,6.0663,36,0
-Dívida líquida do setor público,,2025-09-23,2031,82.0,7.1119,33,0
-Dívida líquida do setor público,,2025-09-23,2032,82.9744,8.1073,33,0
-Dívida líquida do setor público,,2025-09-23,2033,83.7019,8.9902,33,0
-Dívida líquida do setor público,,2025-09-23,2034,84.5653,9.9267,32,0
-Dívida bruta do governo geral,,2025-09-23,2025,79.95,1.2602,54,0
-Dívida bruta do governo geral,,2025-09-23,2026,84.025,2.0996,54,0
-Dívida bruta do governo geral,,2025-09-23,2027,87.4001,2.9465,47,0
-Dívida bruta do governo geral,,2025-09-23,2028,89.5,3.619,43,0
-Dívida bruta do governo geral,,2025-09-23,2029,91.0,4.2959,43,0
-Dívida bruta do governo geral,,2025-09-23,2030,92.1,4.8364,42,0
-Dívida bruta do governo geral,,2025-09-23,2031,93.5,5.593,37,0
-Dívida bruta do governo geral,,2025-09-23,2032,93.865,6.3406,36,0
-Dívida bruta do governo geral,,2025-09-23,2033,94.7,6.9839,36,0
-Dívida bruta do governo geral,,2025-09-23,2034,94.12,7.8963,33,0
-IGP-M,,2025-09-23,2025,1.09,0.5539,69,0
-IGP-M,,2025-09-23,2026,4.1788,0.6773,66,0
-IGP-M,,2025-09-23,2027,4.0,0.6563,59,0
-IGP-M,,2025-09-23,2028,4.0,0.6069,54,0
-IGP-M,,2025-09-23,2029,3.75,0.6314,51,0
-IPCA,,2025-09-23,2025,4.8267,0.1468,147,0
-IPCA,,2025-09-23,2026,4.2806,0.3432,145,0
-IPCA,,2025-09-23,2027,3.9,0.458,125,0
-IPCA,,2025-09-23,2028,3.7,0.4583,111,0
-IPCA,,2025-09-23,2029,3.5,0.486,105,0
-Selic,,2025-09-23,2025,15.0,0.1568,141,0
-Selic,,2025-09-23,2026,12.5,0.7506,139,0
-Selic,,2025-09-23,2027,10.5,0.8199,115,0
-Selic,,2025-09-23,2028,10.0,0.8852,102,0
-Selic,,2025-09-23,2029,9.75,0.8871,99,0
-Câmbio,,2025-09-23,2025,5.5,0.1234,121,0
-Câmbio,,2025-09-23,2026,5.6,0.1964,117,0
-Câmbio,,2025-09-23,2027,5.56,0.2749,91,0
-Câmbio,,2025-09-23,2028,5.53,0.3192,84,0
-Câmbio,,2025-09-23,2029,5.585,0.3347,82,0
-Taxa de desocupação,,2025-09-23,2025,5.8,0.3806,71,0
-Taxa de desocupação,,2025-09-23,2026,6.4,0.6148,70,0
-Taxa de desocupação,,2025-09-23,2027,7.0,0.8017,55,0
-Taxa de desocupação,,2025-09-23,2028,7.12,0.9172,52,0
-Taxa de desocupação,,2025-09-23,2029,7.21,0.9439,52,0
-PIB Despesa de consumo da administração pública,,2025-09-23,2025,1.3,0.4922,41,0
-PIB Despesa de consumo da administração pública,,2025-09-23,2026,1.7,0.3622,41,0
-PIB Despesa de consumo da administração pública,,2025-09-23,2027,1.225,0.5265,32,0
-PIB Despesa de consumo da administração pública,,2025-09-23,2028,1.5,0.519,30,0
-PIB Despesa de consumo da administração pública,,2025-09-23,2029,1.66,0.5433,29,0
-PIB Formação Bruta de Capital Fixo,,2025-09-23,2025,3.6,1.1505,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-23,2026,1.262,1.1354,41,0
-PIB Formação Bruta de Capital Fixo,,2025-09-23,2027,1.89,0.7773,32,0
-PIB Formação Bruta de Capital Fixo,,2025-09-23,2028,2.0,0.7291,30,0
-PIB Formação Bruta de Capital Fixo,,2025-09-23,2029,2.0,0.7971,29,0
-PIB Exportação de bens e serviços,,2025-09-23,2025,3.1,1.3103,41,0
-PIB Exportação de bens e serviços,,2025-09-23,2026,3.2,1.1877,41,0
-PIB Exportação de bens e serviços,,2025-09-23,2027,3.0,1.261,31,0
-PIB Exportação de bens e serviços,,2025-09-23,2028,3.0,0.9677,29,0
-PIB Exportação de bens e serviços,,2025-09-23,2029,3.0,0.9896,28,0
-PIB Importação de bens e serviços,,2025-09-23,2025,5.3,1.3361,41,0
-PIB Importação de bens e serviços,,2025-09-23,2026,2.6,1.4814,41,0
-PIB Importação de bens e serviços,,2025-09-23,2027,2.5,1.7753,31,0
-PIB Importação de bens e serviços,,2025-09-23,2028,2.5,1.2496,29,0
-PIB Importação de bens e serviços,,2025-09-23,2029,2.5,1.2082,28,0
-IPCA Livres,,2025-09-23,2025,4.8503,0.2414,94,0
-IPCA Livres,,2025-09-23,2026,4.3949,0.4684,93,0
-IPCA Livres,,2025-09-23,2027,3.91,0.55,61,0
-IPCA Livres,,2025-09-23,2028,3.705,0.544,56,0
-IPCA Livres,,2025-09-23,2029,3.615,0.5804,54,0
-IPCA Serviços,,2025-09-23,2025,6.1296,0.3511,94,0
-IPCA Serviços,,2025-09-23,2026,5.255,0.7085,92,0
-IPCA Serviços,,2025-09-23,2027,4.5,0.757,60,0
-IPCA Serviços,,2025-09-23,2028,4.0,0.7635,56,0
-IPCA Serviços,,2025-09-23,2029,4.0,0.8321,55,0
-IPCA Bens industrializados,,2025-09-23,2025,3.0698,0.2786,91,0
-IPCA Bens industrializados,,2025-09-23,2026,2.7843,0.7394,89,0
-IPCA Bens industrializados,,2025-09-23,2027,3.0,0.9239,58,0
-IPCA Bens industrializados,,2025-09-23,2028,3.0,0.6352,53,0
-IPCA Bens industrializados,,2025-09-23,2029,3.0,0.6782,52,0
-IPCA Alimentação no domicílio,,2025-09-23,2025,4.5427,0.6985,92,0
-IPCA Alimentação no domicílio,,2025-09-23,2026,4.9,1.1201,89,0
-IPCA Alimentação no domicílio,,2025-09-23,2027,4.0,0.9086,58,0
-IPCA Alimentação no domicílio,,2025-09-23,2028,3.9,0.9836,53,0
-IPCA Alimentação no domicílio,,2025-09-23,2029,3.76,1.1687,51,0
-PIB Despesa de consumo das famílias,,2025-09-23,2025,2.1,0.3708,41,0
-PIB Despesa de consumo das famílias,,2025-09-23,2026,2.0,0.5608,41,0
-PIB Despesa de consumo das famílias,,2025-09-23,2027,1.95,0.5717,32,0
-PIB Despesa de consumo das famílias,,2025-09-23,2028,2.0,0.4462,30,0
-PIB Despesa de consumo das famílias,,2025-09-23,2029,2.0,0.4277,29,0
-Balança comercial,Exportações,2025-09-22,2025,342.7555,6.5618,34,0
-Balança comercial,Exportações,2025-09-22,2026,350.9,15.6661,31,0
-Balança comercial,Exportações,2025-09-22,2027,367.5,17.6903,23,0
-Balança comercial,Exportações,2025-09-22,2028,375.0,21.8249,17,0
-Balança comercial,Exportações,2025-09-22,2029,377.0,23.9286,17,0
-Balança comercial,Importações,2025-09-22,2025,279.011,6.1754,34,0
-Balança comercial,Importações,2025-09-22,2026,283.6,14.7881,31,0
-Balança comercial,Importações,2025-09-22,2027,292.0,14.3262,23,0
-Balança comercial,Importações,2025-09-22,2028,300.0,20.2951,17,0
-Balança comercial,Importações,2025-09-22,2029,304.0,24.8665,17,0
-Balança comercial,Saldo,2025-09-22,2025,64.8115,7.8632,34,0
-Balança comercial,Saldo,2025-09-22,2026,68.384,10.4431,31,0
-Balança comercial,Saldo,2025-09-22,2027,75.5,9.953,23,0
-Balança comercial,Saldo,2025-09-22,2028,73.9432,10.9659,17,0
-Balança comercial,Saldo,2025-09-22,2029,72.1324,12.7287,17,0
-Conta corrente,,2025-09-22,2025,-68.0,6.0921,33,0
-Conta corrente,,2025-09-22,2026,-65.1,8.6295,32,0
-Conta corrente,,2025-09-22,2027,-57.5,12.3046,22,0
-Conta corrente,,2025-09-22,2028,-59.0,12.4187,18,0
-Conta corrente,,2025-09-22,2029,-59.0,13.5743,18,0
-Resultado primário,,2025-09-22,2025,-0.5,0.1351,56,0
-Resultado primário,,2025-09-22,2026,-0.6,0.2535,56,0
-Resultado primário,,2025-09-22,2027,-0.375,0.3814,44,0
-Resultado primário,,2025-09-22,2028,-0.2,0.5258,39,0
-Resultado primário,,2025-09-22,2029,-0.08,0.5832,39,0
-Resultado primário,,2025-09-22,2030,0.1,0.6677,37,0
-Resultado primário,,2025-09-22,2031,0.32,0.7803,34,0
-Resultado primário,,2025-09-22,2032,0.5,0.8368,34,0
-Resultado primário,,2025-09-22,2033,0.5,0.8992,33,0
-Resultado primário,,2025-09-22,2034,0.65,0.9462,32,0
-PIB Agropecuária,,2025-09-22,2025,7.4,1.327,49,0
-PIB Agropecuária,,2025-09-22,2026,2.95,1.4704,44,0
-PIB Agropecuária,,2025-09-22,2027,2.8,0.7189,31,0
-PIB Agropecuária,,2025-09-22,2028,2.735,0.7281,30,0
-PIB Agropecuária,,2025-09-22,2029,2.75,0.8401,30,0
-PIB Indústria,,2025-09-22,2025,1.52,0.3769,49,0
-PIB Indústria,,2025-09-22,2026,1.5,0.5054,44,0
-PIB Indústria,,2025-09-22,2027,1.7,0.3969,31,0
-PIB Indústria,,2025-09-22,2028,1.8859,0.3334,30,0
-PIB Indústria,,2025-09-22,2029,2.0,0.3571,30,0
-PIB Serviços,,2025-09-22,2025,2.0,0.2725,49,0
-PIB Serviços,,2025-09-22,2026,1.9,0.4652,44,0
-PIB Serviços,,2025-09-22,2027,1.8,0.4439,31,0
-PIB Serviços,,2025-09-22,2028,2.0,0.4056,30,0
-PIB Serviços,,2025-09-22,2029,2.0,0.3937,29,0
-PIB Total,,2025-09-22,2025,2.1612,0.1722,110,0
-PIB Total,,2025-09-22,2026,1.8011,0.3265,107,0
-PIB Total,,2025-09-22,2027,1.9,0.4106,81,0
-PIB Total,,2025-09-22,2028,2.0,0.3834,76,0
-PIB Total,,2025-09-22,2029,2.0,0.363,72,0
-IPCA Administrados,,2025-09-22,2025,4.7108,0.4516,96,0
-IPCA Administrados,,2025-09-22,2026,3.9701,0.6075,95,0
-IPCA Administrados,,2025-09-22,2027,4.0,0.5621,62,0
-IPCA Administrados,,2025-09-22,2028,3.69,0.5686,57,0
-IPCA Administrados,,2025-09-22,2029,3.5,0.582,55,0
-Investimento direto no país,,2025-09-22,2025,70.0,6.409,30,0
-Investimento direto no país,,2025-09-22,2026,70.0,6.9961,30,0
-Investimento direto no país,,2025-09-22,2027,71.4,9.1059,24,0
-Investimento direto no país,,2025-09-22,2028,75.0,9.2891,19,0
-Investimento direto no país,,2025-09-22,2029,76.5,10.6893,19,0
-Resultado nominal,,2025-09-22,2025,-8.5,0.9529,44,0
-Resultado nominal,,2025-09-22,2026,-8.45,1.0714,44,0
-Resultado nominal,,2025-09-22,2027,-7.46,1.0684,37,0
-Resultado nominal,,2025-09-22,2028,-7.0,1.1222,33,0
-Resultado nominal,,2025-09-22,2029,-6.7166,1.3138,32,0
-Resultado nominal,,2025-09-22,2030,-6.365,1.4284,32,0
-Resultado nominal,,2025-09-22,2031,-6.1482,1.5965,30,0
-Resultado nominal,,2025-09-22,2032,-6.05,1.7524,30,0
-Resultado nominal,,2025-09-22,2033,-5.9,1.8568,30,0
-Resultado nominal,,2025-09-22,2034,-5.805,1.9655,30,0
-Dívida líquida do setor público,,2025-09-22,2025,65.8,2.3055,48,0
-Dívida líquida do setor público,,2025-09-22,2026,70.1485,2.9463,48,0
-Dívida líquida do setor público,,2025-09-22,2027,73.9,3.8048,41,0
-Dívida líquida do setor público,,2025-09-22,2028,76.0619,4.677,38,0
-Dívida líquida do setor público,,2025-09-22,2029,78.3385,5.4385,36,0
-Dívida líquida do setor público,,2025-09-22,2030,80.25,6.0663,36,0
-Dívida líquida do setor público,,2025-09-22,2031,82.0,7.1119,33,0
-Dívida líquida do setor público,,2025-09-22,2032,82.9744,8.1073,33,0
-Dívida líquida do setor público,,2025-09-22,2033,83.7019,8.9902,33,0
-Dívida líquida do setor público,,2025-09-22,2034,84.5653,9.9267,32,0
-Dívida bruta do governo geral,,2025-09-22,2025,79.9,1.2695,53,0
-Dívida bruta do governo geral,,2025-09-22,2026,84.0,2.114,53,0
-Dívida bruta do governo geral,,2025-09-22,2027,87.3501,2.9599,46,0
-Dívida bruta do governo geral,,2025-09-22,2028,89.45,3.6457,42,0
-Dívida bruta do governo geral,,2025-09-22,2029,90.97,4.3206,42,0
-Dívida bruta do governo geral,,2025-09-22,2030,92.1,4.8585,41,0
-Dívida bruta do governo geral,,2025-09-22,2031,93.25,5.6257,36,0
-Dívida bruta do governo geral,,2025-09-22,2032,93.73,6.381,35,0
-Dívida bruta do governo geral,,2025-09-22,2033,94.3,7.0245,35,0
-Dívida bruta do governo geral,,2025-09-22,2034,94.06,7.9346,32,0
-IGP-M,,2025-09-22,2025,1.0883,0.5578,68,0
-IGP-M,,2025-09-22,2026,4.2,0.6823,65,0
-IGP-M,,2025-09-22,2027,4.0,0.6619,58,0
-IGP-M,,2025-09-22,2028,4.0,0.6124,53,0
-IGP-M,,2025-09-22,2029,3.725,0.6373,50,0
-IPCA,,2025-09-22,2025,4.8267,0.1474,146,0
-IPCA,,2025-09-22,2026,4.2859,0.3444,144,0
-IPCA,,2025-09-22,2027,3.9,0.458,125,0
-IPCA,,2025-09-22,2028,3.7,0.4583,111,0
-IPCA,,2025-09-22,2029,3.5,0.486,105,0
-Selic,,2025-09-22,2025,15.0,0.1611,139,0
-Selic,,2025-09-22,2026,12.5,0.7558,137,0
-Selic,,2025-09-22,2027,10.5,0.8226,114,0
-Selic,,2025-09-22,2028,10.0,0.8895,101,0
-Selic,,2025-09-22,2029,9.75,0.891,98,0
-Câmbio,,2025-09-22,2025,5.5,0.1244,120,0
-Câmbio,,2025-09-22,2026,5.6,0.1977,116,0
-Câmbio,,2025-09-22,2027,5.555,0.2752,90,0
-Câmbio,,2025-09-22,2028,5.52,0.32,83,0
-Câmbio,,2025-09-22,2029,5.57,0.3361,81,0
-Taxa de desocupação,,2025-09-22,2025,5.87,0.3825,69,0
-Taxa de desocupação,,2025-09-22,2026,6.45,0.6228,68,0
-Taxa de desocupação,,2025-09-22,2027,7.0,0.8113,53,0
-Taxa de desocupação,,2025-09-22,2028,7.27,0.9279,50,0
-Taxa de desocupação,,2025-09-22,2029,7.36,0.9567,50,0
-PIB Despesa de consumo da administração pública,,2025-09-22,2025,1.3,0.4972,40,0
-PIB Despesa de consumo da administração pública,,2025-09-22,2026,1.7,0.3665,40,0
-PIB Despesa de consumo da administração pública,,2025-09-22,2027,1.2,0.5201,31,0
-PIB Despesa de consumo da administração pública,,2025-09-22,2028,1.5,0.5149,29,0
-PIB Despesa de consumo da administração pública,,2025-09-22,2029,1.58,0.5423,28,0
-PIB Formação Bruta de Capital Fixo,,2025-09-22,2025,3.6,1.153,40,0
-PIB Formação Bruta de Capital Fixo,,2025-09-22,2026,1.247,1.1452,40,0
-PIB Formação Bruta de Capital Fixo,,2025-09-22,2027,1.88,0.7898,31,0
-PIB Formação Bruta de Capital Fixo,,2025-09-22,2028,2.0,0.7404,29,0
-PIB Formação Bruta de Capital Fixo,,2025-09-22,2029,2.0,0.8088,28,0
-PIB Exportação de bens e serviços,,2025-09-22,2025,3.15,1.3206,40,0
-PIB Exportação de bens e serviços,,2025-09-22,2026,3.25,1.2017,40,0
-PIB Exportação de bens e serviços,,2025-09-22,2027,3.0,1.261,31,0
-PIB Exportação de bens e serviços,,2025-09-22,2028,3.0,0.9677,29,0
-PIB Exportação de bens e serviços,,2025-09-22,2029,3.0,0.9896,28,0
-PIB Importação de bens e serviços,,2025-09-22,2025,5.25,1.352,40,0
-PIB Importação de bens e serviços,,2025-09-22,2026,2.6,1.4988,40,0
-PIB Importação de bens e serviços,,2025-09-22,2027,2.5,1.7753,31,0
-PIB Importação de bens e serviços,,2025-09-22,2028,2.5,1.2496,29,0
-PIB Importação de bens e serviços,,2025-09-22,2029,2.5,1.2082,28,0
-IPCA Livres,,2025-09-22,2025,4.85,0.2424,93,0
-IPCA Livres,,2025-09-22,2026,4.3947,0.4703,92,0
-IPCA Livres,,2025-09-22,2027,3.9075,0.5542,60,0
-IPCA Livres,,2025-09-22,2028,3.7,0.5475,55,0
-IPCA Livres,,2025-09-22,2029,3.59,0.584,53,0
-IPCA Serviços,,2025-09-22,2025,6.1365,0.3529,93,0
-IPCA Serviços,,2025-09-22,2026,5.26,0.7116,91,0
-IPCA Serviços,,2025-09-22,2027,4.5,0.7608,59,0
-IPCA Serviços,,2025-09-22,2028,4.0,0.7703,55,0
-IPCA Serviços,,2025-09-22,2029,4.0,0.8398,54,0
-IPCA Bens industrializados,,2025-09-22,2025,3.0749,0.2802,90,0
-IPCA Bens industrializados,,2025-09-22,2026,2.7817,0.7407,88,0
-IPCA Bens industrializados,,2025-09-22,2027,3.0,0.9319,57,0
-IPCA Bens industrializados,,2025-09-22,2028,3.0,0.6413,52,0
-IPCA Bens industrializados,,2025-09-22,2029,3.0,0.6848,51,0
-IPCA Alimentação no domicílio,,2025-09-22,2025,4.5321,0.6971,91,0
-IPCA Alimentação no domicílio,,2025-09-22,2026,4.8825,1.1199,88,0
-IPCA Alimentação no domicílio,,2025-09-22,2027,4.0,0.9104,57,0
-IPCA Alimentação no domicílio,,2025-09-22,2028,3.88,0.984,52,0
-IPCA Alimentação no domicílio,,2025-09-22,2029,3.741,1.171,50,0
-PIB Despesa de consumo das famílias,,2025-09-22,2025,2.1,0.3741,40,0
-PIB Despesa de consumo das famílias,,2025-09-22,2026,2.0,0.5619,40,0
-PIB Despesa de consumo das famílias,,2025-09-22,2027,1.9,0.5671,31,0
-PIB Despesa de consumo das famílias,,2025-09-22,2028,2.0,0.4416,29,0
-PIB Despesa de consumo das famílias,,2025-09-22,2029,2.0,0.424,28,0
-Balança comercial,Exportações,2025-09-19,2025,342.9005,6.4178,36,0
-Balança comercial,Exportações,2025-09-19,2026,350.95,15.043,34,0
-Balança comercial,Exportações,2025-09-19,2027,367.5,17.0183,25,0
-Balança comercial,Exportações,2025-09-19,2028,375.0,20.7018,19,0
-Balança comercial,Exportações,2025-09-19,2029,380.0,22.6441,19,0
-Balança comercial,Importações,2025-09-19,2025,279.6493,6.2618,36,0
-Balança comercial,Importações,2025-09-19,2026,284.2575,14.3898,34,0
-Balança comercial,Importações,2025-09-19,2027,292.0,13.9462,25,0
-Balança comercial,Importações,2025-09-19,2028,300.0,19.5288,19,0
-Balança comercial,Importações,2025-09-19,2029,305.0,23.7031,19,0
-Balança comercial,Saldo,2025-09-19,2025,64.8115,7.7331,36,0
-Balança comercial,Saldo,2025-09-19,2026,68.384,10.0651,34,0
-Balança comercial,Saldo,2025-09-19,2027,75.5,9.9316,25,0
-Balança comercial,Saldo,2025-09-19,2028,73.9432,10.6955,19,0
-Balança comercial,Saldo,2025-09-19,2029,72.1324,12.2506,19,0
-Conta corrente,,2025-09-19,2025,-68.322,5.8854,36,0
-Conta corrente,,2025-09-19,2026,-64.5,8.4278,35,0
-Conta corrente,,2025-09-19,2027,-57.5,12.0984,24,0
-Conta corrente,,2025-09-19,2028,-59.0,11.865,20,0
-Conta corrente,,2025-09-19,2029,-59.0,12.9256,20,0
-Resultado primário,,2025-09-19,2025,-0.5051,0.1376,62,0
-Resultado primário,,2025-09-19,2026,-0.6,0.2534,61,0
-Resultado primário,,2025-09-19,2027,-0.3,0.3737,48,0
-Resultado primário,,2025-09-19,2028,-0.135,0.5062,42,0
-Resultado primário,,2025-09-19,2029,0.0,0.5616,42,0
-Resultado primário,,2025-09-19,2030,0.095,0.6429,40,0
-Resultado primário,,2025-09-19,2031,0.3,0.7566,37,0
-Resultado primário,,2025-09-19,2032,0.47,0.8153,37,0
-Resultado primário,,2025-09-19,2033,0.5,0.8733,36,0
-Resultado primário,,2025-09-19,2034,0.6,0.9215,35,0
-PIB Agropecuária,,2025-09-19,2025,7.3435,1.4223,52,0
-PIB Agropecuária,,2025-09-19,2026,3.0,1.4464,48,0
-PIB Agropecuária,,2025-09-19,2027,2.8125,0.7221,34,0
-PIB Agropecuária,,2025-09-19,2028,2.74,0.7649,33,0
-PIB Agropecuária,,2025-09-19,2029,2.75,0.8676,33,0
-PIB Indústria,,2025-09-19,2025,1.52,0.3712,51,0
-PIB Indústria,,2025-09-19,2026,1.5,0.5343,47,0
-PIB Indústria,,2025-09-19,2027,1.7,0.4435,33,0
-PIB Indústria,,2025-09-19,2028,1.98,0.3699,32,0
-PIB Indústria,,2025-09-19,2029,2.0,0.3816,32,0
-PIB Serviços,,2025-09-19,2025,1.97,0.2812,51,0
-PIB Serviços,,2025-09-19,2026,1.9,0.4625,47,0
-PIB Serviços,,2025-09-19,2027,1.8,0.435,33,0
-PIB Serviços,,2025-09-19,2028,2.0,0.3933,32,0
-PIB Serviços,,2025-09-19,2029,2.0,0.3811,31,0
-PIB Total,,2025-09-19,2025,2.1612,0.1942,117,0
-PIB Total,,2025-09-19,2026,1.8006,0.3258,114,0
-PIB Total,,2025-09-19,2027,1.9,0.4095,88,0
-PIB Total,,2025-09-19,2028,2.0,0.3786,83,0
-PIB Total,,2025-09-19,2029,2.0,0.3664,79,0
-IPCA Administrados,,2025-09-19,2025,4.7503,0.4484,100,0
-IPCA Administrados,,2025-09-19,2026,3.9717,0.5941,100,0
-IPCA Administrados,,2025-09-19,2027,4.0,0.5513,65,0
-IPCA Administrados,,2025-09-19,2028,3.6461,0.5569,60,0
-IPCA Administrados,,2025-09-19,2029,3.5,0.5693,58,0
-Investimento direto no país,,2025-09-19,2025,70.0,6.1563,33,0
-Investimento direto no país,,2025-09-19,2026,70.0,7.1187,33,0
-Investimento direto no país,,2025-09-19,2027,71.4,8.9382,26,0
-Investimento direto no país,,2025-09-19,2028,75.0,9.0308,21,0
-Investimento direto no país,,2025-09-19,2029,76.5,10.2996,21,0
-Resultado nominal,,2025-09-19,2025,-8.5,0.9918,50,0
-Resultado nominal,,2025-09-19,2026,-8.4,1.1039,49,0
-Resultado nominal,,2025-09-19,2027,-7.3,1.0893,40,0
-Resultado nominal,,2025-09-19,2028,-7.0,1.1181,35,0
-Resultado nominal,,2025-09-19,2029,-6.4851,1.282,34,0
-Resultado nominal,,2025-09-19,2030,-6.2001,1.3824,34,0
-Resultado nominal,,2025-09-19,2031,-6.0482,1.5336,32,0
-Resultado nominal,,2025-09-19,2032,-5.8685,1.6822,32,0
-Resultado nominal,,2025-09-19,2033,-5.8185,1.7816,32,0
-Resultado nominal,,2025-09-19,2034,-5.7685,1.8896,32,0
-Dívida líquida do setor público,,2025-09-19,2025,65.8,2.202,53,0
-Dívida líquida do setor público,,2025-09-19,2026,70.09,2.8332,52,0
-Dívida líquida do setor público,,2025-09-19,2027,73.9,3.677,44,0
-Dívida líquida do setor público,,2025-09-19,2028,76.0619,4.5639,40,0
-Dívida líquida do setor público,,2025-09-19,2029,78.3385,5.3096,38,0
-Dívida líquida do setor público,,2025-09-19,2030,80.25,5.9244,38,0
-Dívida líquida do setor público,,2025-09-19,2031,82.0,6.9261,35,0
-Dívida líquida do setor público,,2025-09-19,2032,82.9744,7.8831,35,0
-Dívida líquida do setor público,,2025-09-19,2033,83.7019,8.7428,35,0
-Dívida líquida do setor público,,2025-09-19,2034,84.5653,9.6466,34,0
-Dívida bruta do governo geral,,2025-09-19,2025,79.9,1.2379,57,0
-Dívida bruta do governo geral,,2025-09-19,2026,84.0,2.0633,56,0
-Dívida bruta do governo geral,,2025-09-19,2027,87.2,2.9126,48,0
-Dívida bruta do governo geral,,2025-09-19,2028,89.35,3.5504,44,0
-Dívida bruta do governo geral,,2025-09-19,2029,90.92,4.1766,44,0
-Dívida bruta do governo geral,,2025-09-19,2030,92.0,4.6991,43,0
-Dívida bruta do governo geral,,2025-09-19,2031,92.94,5.4891,38,0
-Dívida bruta do governo geral,,2025-09-19,2032,93.5001,6.2633,37,0
-Dívida bruta do governo geral,,2025-09-19,2033,94.0,6.9226,37,0
