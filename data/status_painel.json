@@ -1,10 +1,10 @@
 {
   "ok": true,
   "status": "atencao",
-  "gerado_em": "2026-12-29T01:43:54-03:00",
+  "gerado_em": "2026-12-29T15:23:58-03:00",
   "resumo": {
-    "ok": 27,
-    "atencao": 2,
+    "ok": 28,
+    "atencao": 1,
     "erro": 0
   },
   "fontes": [
@@ -33,9 +33,9 @@
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 500,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 501,
       "mercado": "BR_B3"
     },
     {
@@ -71,11 +71,11 @@
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 2 dias",
-      "referencia": "2026-12-23",
-      "idade_dias": 2,
-      "linhas": 180160,
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-28",
+      "idade_dias": 1,
+      "linhas": 180218,
       "mercado": "BR_B3"
     },
     {
@@ -83,8 +83,8 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
       "linhas": 594,
       "mercado": "US_NYSE"
     },
@@ -193,9 +193,9 @@
       "arquivo": "data/mercado_trabalho/pnad_desemprego.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-01",
-      "idade_dias": 89,
-      "linhas": 176,
+      "referencia": "2026-11-01",
+      "idade_dias": 58,
+      "linhas": 177,
       "mercado": null
     },
     {
@@ -213,8 +213,8 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
       "linhas": 320,
       "mercado": null
     },
@@ -263,9 +263,9 @@
       "arquivo": "data/mundo/dxy_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 506,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 507,
       "mercado": "US_NYSE"
     },
     {
@@ -283,9 +283,9 @@
       "arquivo": "data/curto_prazo/ifix_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 2,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 3,
       "mercado": "BR_B3"
     },
     {
@@ -293,7 +293,7 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 23,
+      "eventos_30d": 27,
       "regioes": [
         "BR",
         "CN",
