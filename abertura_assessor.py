@@ -551,7 +551,7 @@ _NEWS_RULES = [
       ("câmbio", "juro aqui bem acima do lá fora tende a segurar o dólar; "
        "estreitar a diferença pressiona o câmbio.")]),
     ("fiscal",
-     r"fiscal(?:is)?\b|divida|deficit|superavit|arrecadacao|receita federal|orcamento"
+     r"fiscal(?:is)?\b|\bdivida\b|deficit|superavit|arrecadacao|receita federal|orcamento"
      r"|arcabouco|imposto|tribut(?:aria|ario|acao|os|a)?\b|gasto publico|resultado primario",
      "Conta pública mexe com a confiança: dívida subindo rápido faz o "
      "mercado cobrar juro maior pelo prazo longo.",
@@ -566,7 +566,7 @@ _NEWS_RULES = [
       ("câmbio", "desconfiança fiscal pressiona o dólar; consolidação "
        "das contas tende a aliviar.")]),
     ("credito",
-     r"credito|inadimpl|emprestimo|financiamento|spread bancario",
+     r"credito|inadimpl|endividamento|endividados|emprestimo|financiamento|spread bancario",
      "Crédito mostra se famílias e empresas estão pagando: atraso subindo "
      "aperta consumo e lucro de quem empresta.",
      [("bolsa", "bancos e varejo sentem primeiro: atraso maior vira "
@@ -640,7 +640,7 @@ def news_impact(title, summary="", theme="", scope="") -> dict:
     # Título manda no tema: dívida com "Selic" no resumo continua fiscal;
     # PIB com "BC" no título continua atividade.
     prioridade = None
-    if re.search(r"divida|fiscal(?:is)?\b|deficit|superavit|orcamento|arcabouco", titulo_txt):
+    if re.search(r"\bdivida\b|fiscal(?:is)?\b|deficit|superavit|orcamento|arcabouco", titulo_txt):
         prioridade = "fiscal"
     elif re.search(r"\bpib\b|crescimento|atividade|emprego|desemprego|industria|varejo", titulo_txt) \
             and not re.search(r"copom|decisao de juros|taxa de juros", titulo_txt):

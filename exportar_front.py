@@ -879,6 +879,10 @@ def por_que_hoje(ativo, variacao_dia, noticias, hoje):
             break
     if not termos or not noticias:
         return None
+    # Sem movimento no dia não há "por que hoje" (29/12: DI com
+    # 0 bp e a mesma manchete fiscal colada em 5 cards).
+    if variacao_dia is not None and variacao_dia == 0:
+        return None
     limiar = next((v for c, v in _PQ_FORTE if c in nome), 1.5)
     forte = variacao_dia is not None and abs(variacao_dia) >= limiar
     candidatos = []
@@ -1813,16 +1817,18 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
                  "Fato: contenção de gasto decidida alivia a "
                  "trajetória da dívida; prêmio do prazo longo "
                  "tende a cair e o pré travado valoriza.")
-        if tem("inadimplencia") and tem(
+        if tem("inadimplencia", "endividamento") and tem(
                 "sobe", "subiu", "em alta", "aumenta", "aumentou"):
             selo("bolsa", "pressiona",
-                 "Fato: inadimplência subindo aumenta a perda de "
-                 "quem emprestou; ação de banco e de varejo sofre.")
-        elif tem("inadimplencia") and tem(
+                 "Fato: endividamento/inadimplência subindo aumenta "
+                 "a perda de quem emprestou; ação de banco e de "
+                 "varejo sofre.")
+        elif tem("inadimplencia", "endividamento") and tem(
                 "cai", "caiu", "em queda", "recua", "recuou"):
             selo("bolsa", "favorece",
-                 "Fato: inadimplência caindo reduz a perda de quem "
-                 "emprestou; ação de banco e de varejo ganha.")
+                 "Fato: endividamento/inadimplência caindo reduz a "
+                 "perda de quem emprestou; ação de banco e de "
+                 "varejo ganha.")
         if tem("concessoes de credito", "credito concedido") and tem(
                 "sobem", "sobe", "subiu", "em alta", "cresce"):
             selo("bolsa", "favorece",
@@ -1840,6 +1846,50 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
                                  "sinal de atacado pro Banco Central, "
                                  "sem decidir a Selic sozinho. Por "
                                  "isso ▲▼ sem lado.")})
+        return selos[:3]
+    # Desemprego divulgado (29/12: 5,0%, menor da série, sem selo):
+    # emprego forte sustenta renda/lucro (bolsa ▲) e segura o
+    # corte da Selic (pré ▼); desemprego subindo inverte os dois.
+    if tem("desemprego", "desocupacao") and not tem(
+            "deve", "pode", "espera", "projecao", "projeta"):
+        if tem("cai", "caiu", "recua", "recuou", "menor taxa",
+               "menor da serie", "minima"):
+            selo("bolsa", "favorece",
+                 "Fato: desemprego caindo sustenta renda e consumo; "
+                 "receita de varejo e banco ganha.")
+            selo("pré", "pressiona",
+                 "Fato: emprego forte pressiona preço de serviços e "
+                 "segura o corte da Selic; a curva tende a abrir e "
+                 "quem tem pré longo perde na marcação.")
+            return selos[:3]
+        if tem("sobe", "subiu", "avanca", "avancou", "maior taxa"):
+            selo("bolsa", "pressiona",
+                 "Fato: desemprego subindo corta renda e consumo; "
+                 "receita de varejo e banco sofre.")
+            selo("pré", "favorece",
+                 "Fato: emprego fraco alivia a inflação de serviços "
+                 "e abre espaço pra Selic cair; o pré travado "
+                 "valoriza na marcação.")
+            return selos[:3]
+    # Fechamento misto é fato com dois lados (29/12: "Bolsas da
+    # Europa fecham mistas" sem selo): ▲▼ sem lado, não ausência.
+    if tem("bolsas", "bolsa") and tem("mistas", "mista", "misto",
+                                     "mistos"):
+        selos.append({"classe": "bolsa", "estado": "projecao",
+                      "direcao": None, "espera": None,
+                      "porque": ("Fato: fechamento misto — parte das "
+                                 "bolsas subiu, parte caiu; sem um "
+                                 "lado dominante, fica ▲▼ sem lado.")})
+        return selos[:3]
+    # Varejo sob risco publicado por analistas (29/12): projeção
+    # com canal, sem número/base comparável — ▲▼ sem azul.
+    if tem("varejo") and tem("risco", "alertam", "alerta",
+                             "apertam caixa", "recuperacoes"):
+        proj("bolsa", None,
+             "Projeção: juro alto apertando o caixa do varejo "
+             "pressionaria lucro e crédito do setor (▼ na bolsa); "
+             "é alerta de analistas, sem número com base "
+             "comparável — por isso sem azul.")
         return selos[:3]
     # Salário mínimo decretado com número: gasto indexado (INSS/BPC)
     # pressiona o fiscal; renda sustenta consumo. Dois canais, duas
@@ -2232,7 +2282,7 @@ def selos_noticia(categoria: str, titulo: str, expectativas=None,
         proj("bolsa", "pressiona",
              com_base("Projeção: bolsa menor prejudicaria quem está em ações; "
              "azul é o lado projetado.", "ibovespa"))
-    if tem("ormuz", "petroleo") and tem("ameaca", "restringir", "risco"):
+    if tem("ormuz", "petroleo") and tem("ameaca", "restringir", "risco", "pode afetar", "pode beneficiar", "ataque"):
         proj("pré", None,
              "Projeção: choque de petróleo pressionaria a inflação e "
              "a taxa longa; sem choque, o contrário. É risco publicado, "
@@ -2928,7 +2978,7 @@ class Exportador:
             # Subtítulo pós é só consequência: esperado/anterior
             # ficam na linha da agenda, manchete já deu resultado e
             # surpresa — repetir aqui é redundância (23/12).
-            leitura = str(e.get("leitura_pos") or "")
+            leitura = str(e.get("leitura_pos") or "").rstrip(".")
             subtitulo = (f"{leitura[:1].upper() + leitura[1:]}."
                          if leitura else "")
             # Próximo gatilho só se estiver perto; daqui a 5 dias
@@ -3520,6 +3570,24 @@ class Exportador:
             } for r in risks["risks"]],
         }
 
+    def _por_que_hoje_unico(self, ativo, variacao_dia, noticias):
+        """por_que_hoje sem repetir a mesma notícia em vários cards.
+
+        29/12: a manchete fiscal das 19:14 de 28/12 explicava 5
+        cards com sinais opostos. A mesma notícia explica um card
+        (o primeiro); os demais ficam sem bloco ou com outra.
+        """
+        usados = getattr(self, "_pq_usados", None)
+        if usados is None:
+            usados = self._pq_usados = set()
+        restantes = [n for n in noticias
+                     if str(n.get("titulo") or "") not in usados]
+        resultado = por_que_hoje(ativo, variacao_dia, restantes,
+                                 self.agora.date())
+        if resultado:
+            usados.add(resultado["resumo"])
+        return resultado
+
     def mudou(self, noticias=None):
         rows = self.m["abertura"].brazil_close_rows(self.raiz, self.approved, self.auditadas())
         unidades = {"Ibovespa": "pontos", "Dólar PTAX venda": "R$",
@@ -3554,10 +3622,10 @@ class Exportador:
                 "parcial": bool(row.get("parcial")),
                 "fonte": row.get("fonte") or "",
                 "leitura": self._leitura_mudou(row, semana),
-                "por_que_hoje": por_que_hoje(
+                "por_que_hoje": self._por_que_hoje_unico(
                     row["label"],
                     (row.get("horizontes") or {}).get("dia"),
-                    noticias or [], self.agora.date()),
+                    noticias or []),
             })
         return out
 
@@ -3634,8 +3702,14 @@ class Exportador:
                 expectativa_curta = (f"referência Focus IPCA cheio"
                                      f"{ref_mes}: {expectativa_curta}")
             elif "copom" in texto or "selic" in texto:
-                expectativa_curta = (f"referência Focus fim de ano: "
-                                     f"{expectativa_curta}")
+                # Ano explícito: na coluna do Copom de jan/27, o
+                # Focus de fim/2027 sem ano lia como esperado da
+                # reunião (29/12).
+                mano = _re.search(r"fim de (\d{4})", str(expectativa))
+                rotulo_ano = f"fim/{mano.group(1)}" if mano else "fim de ano"
+                expectativa_curta = (
+                    f"referência Focus Selic {rotulo_ano}: "
+                    f"{expectativa_curta}")
             elif "pib" in texto:
                 expectativa_curta = (f"referência Focus PIB no ano: "
                                      f"{expectativa_curta}")
@@ -3764,6 +3838,133 @@ class Exportador:
             }
         return None
 
+    def _resultado_noticia(self, evento, data_evento):
+        """Resultado do release a partir da notícia coletada.
+
+        29/12/2026: IGP-M (0,43%) e desemprego (5,0%) saíram de
+        manhã, estavam nas notícias do site, mas manchete/agenda
+        diziam "resultado ainda não entrou na base" porque só série
+        IBGE e curadoria manual preenchiam resultado. A notícia
+        coletada de fonte principal/oficial, do dia do evento (até
+        2 dias depois), com número no título, é o resultado — com
+        fonte, hora e link declarados. Sem casamento seguro, None:
+        ausência declarada, nunca número inventado.
+        """
+        texto_ev = _sem_acento(evento)
+        # (termos do evento, termos do título, padrão do número)
+        regras = (
+            (("igp-m", "igp "), ("igp-m",),
+             r"igp-m[^.;:]{0,60}?(\d+,\d+)\s*%", "IGP-M", "% no mês"),
+            (("desemprego", "pnad"),
+             ("desemprego", "desocupacao"),
+             r"(?:desemprego|desocupacao)[^.;:]{0,40}?"
+             r"(\d+(?:,\d+)?)\s*%", "Desemprego", "%"),
+            (("caged",), ("caged", "emprego formal"),
+             r"(\d+(?:,\d+)?)\s*mil\s+(?:vagas|empregos|postos)",
+             "Caged", " mil vagas"),
+            (("resultado primario",), ("primario",),
+             r"(superavit|deficit)\s+primario[^.;:]{0,60}?"
+             r"R\$\s*(\d+(?:,\d+)?)\s*bi", "Primário", " bi"),
+        )
+        regra = None
+        for termos_ev, termos_tit, padrao, rotulo, sufixo in regras:
+            if any(t in texto_ev for t in termos_ev):
+                regra = (termos_tit, padrao, rotulo, sufixo)
+                break
+        if regra is None:
+            return None
+        termos_tit, padrao, rotulo, sufixo = regra
+        term = self.m["term"]
+        try:
+            raw = term.read_csv(self.raiz, "data/noticias/noticias.csv")
+        except Exception:
+            return None
+        if raw is None or raw.empty or "titulo" not in raw.columns:
+            return None
+        dia_ev = self.pd.Timestamp(data_evento).normalize()
+        datas = self.pd.to_datetime(raw.get("data"), errors="coerce")
+        if getattr(datas.dtype, "tz", None) is not None:
+            datas = datas.dt.tz_convert("America/Sao_Paulo") \
+                .dt.tz_localize(None)
+        def _prio(fonte):
+            chave = _sem_acento(fonte)
+            if chave == "agencia brasil":
+                return 3
+            if chave in {"ibge", "banco central do brasil", "fgv",
+                         "tesouro nacional"}:
+                return 2
+            return 1
+        candidatos = []
+        for idx, row in raw.iterrows():
+            quando = datas.loc[idx] if idx in datas.index else None
+            if quando is None or self.pd.isna(quando):
+                continue
+            if not (dia_ev <= quando.normalize()
+                    <= dia_ev + self.pd.Timedelta(days=2)):
+                continue
+            titulo = str(row.get("titulo") or "")
+            t = _sem_acento(titulo)
+            if not any(termo in t for termo in termos_tit):
+                continue
+            # Título de espera não é resultado.
+            if any(k in t for k in ("o que esperar", "a espera",
+                                    "aguarda", "sai hoje", "sai amanha",
+                                    "deve sair", "no radar")):
+                continue
+            m = _re.search(padrao, t)
+            if not m:
+                continue
+            candidatos.append((_prio(row.get("fonte")), quando, row, m))
+        if not candidatos:
+            return None
+        candidatos.sort(key=lambda c: (c[0], c[1]), reverse=True)
+        _p, quando, row, m = candidatos[0]
+        fonte = str(row.get("fonte") or "notícia coletada")
+        hora = quando.strftime("%H:%M")
+        if rotulo == "Primário":
+            valor = float(m.group(2).replace(",", "."))
+            if m.group(1) == "deficit":
+                valor = -valor
+            curto = (f"{'superávit' if valor >= 0 else 'déficit'} de "
+                     f"R$ {term.fmt_br(abs(valor), 1)} bi")
+        elif rotulo == "Caged":
+            valor = float(m.group(1).replace(",", "."))
+            # Título de fechamento de vagas é saldo negativo.
+            if any(k in _sem_acento(row.get("titulo"))
+                   for k in ("fecha", "fechou", "perde", "perdeu",
+                             "saldo negativo")):
+                valor = -valor
+            curto = f"{term.fmt_br(valor, 0)} mil vagas"
+        else:
+            valor = float(m.group(1).replace(",", "."))
+            casas = 2 if rotulo == "IGP-M" else 1
+            curto = term.fmt_br(valor, casas, "%")
+            if rotulo == "IGP-M":
+                curto += " no mês"
+                resumo = _sem_acento(row.get("resumo"))
+                m12 = _re.search(
+                    r"(?:fecha o ano|acumulado)[^.;:]{0,40}?"
+                    r"(\d+,\d+)\s*%", _sem_acento(row.get("titulo"))
+                    + " " + resumo)
+                if m12:
+                    curto += (f" · {m12.group(1)}% em 12m")
+        return {
+            "resultado": valor,
+            "resultado_curto": curto,
+            "resultado_texto": (
+                f"{rotulo}: {curto} ({fonte}, "
+                f"{quando.strftime('%d/%m/%Y')} às {hora})"),
+            "resultado_fonte": f"{fonte} ({quando.strftime('%d/%m')} "
+                               f"às {hora})",
+            **({"anterior_curto": _ant.group(1) + "%",
+                "anterior_texto": (
+                    f"IGP-M anterior: {_ant.group(1)}% "
+                    f"({fonte})")}
+               if rotulo == "IGP-M" and (_ant := _re.search(
+                   r"(\d+,\d+)\s*%\s*apurado em",
+                   _sem_acento(row.get("resumo")))) else {}),
+        }
+
     def _finaliza_agenda_item(self, item, divulgado, resultado):
         """Status/surpresa/leitura pós de um item da agenda."""
         item["divulgado"] = bool(divulgado)
@@ -3773,6 +3974,12 @@ class Exportador:
         item.setdefault("resultado_fonte", "")
         item["surpresa"] = ""
         item["leitura_pos"] = ""
+        # Célula de esperado vazia na agenda visual (29/12: PPI,
+        # balanço, produção industrial Eurostat): ausência
+        # declarada, não buraco.
+        if not item.get("expectativa_curta") and "sem consenso" in \
+                _sem_acento(item.get("expectativa")):
+            item["expectativa_curta"] = "sem consenso público ainda"
         # Cenário só de evento futuro de alto impacto; divulgado já
         # tem resultado vs esperado (leitura_pos), cenário seria
         # repetir a espera depois do fato.
@@ -3898,6 +4105,8 @@ class Exportador:
                 resultado = resultado_curado_item
                 if resultado is None:
                     resultado = self._resultado_serie(evento, fim)
+                if resultado is None:
+                    resultado = self._resultado_noticia(evento, fim)
                 if dias < 0 and not resultado:
                     continue  # divulgado ontem sem resultado: fora
             item = {
@@ -3955,6 +4164,9 @@ class Exportador:
                 if divulgado:
                     resultado = self.m["agenda_expectations"] \
                         .resultado_curado(ev, now=self.agora)
+                    if resultado is None:
+                        resultado = self._resultado_noticia(
+                            ev["evento"], dia)
                     if dias < 0 and not resultado:
                         continue
                 if not divulgado:
@@ -4214,9 +4426,9 @@ class Exportador:
             "faixa_longa": r.get("faixa_longa"),
             "spark_12m": r.get("spark_12m") or [],
             "motivo": motivo_overnight(r["label"], noticias or []),
-            "por_que_hoje": por_que_hoje(
+            "por_que_hoje": self._por_que_hoje_unico(
                 r["label"], (r.get("horizontes") or {}).get("dia"),
-                noticias or [], self.agora.date()),
+                noticias or []),
         } for r in rows]
         return out, abertura.overnight_reading(rows)
 

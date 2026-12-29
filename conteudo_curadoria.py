@@ -63,6 +63,13 @@ def clean_news_summary(value: object, max_chars: int = 220) -> str:
     if any(marker.lower() in texto.lower() for marker in boilerplate):
         return ""
     texto = re.sub(r"^(Resumo|Agência Brasil)\s*[:\-]\s*", "", texto, flags=re.I)
+    # Boilerplate de feed (29/12: "The post ... appeared first on
+    # InfoMoney" e crédito de foto do IBGE dentro do resumo).
+    texto = re.sub(r"\s*The post .*? appeared first on [^.]+\.?", "",
+                   texto, flags=re.I)
+    texto = re.sub(r"^.*?Foto:\s*[^/]+/Agência Brasil\s*", "",
+                   texto, flags=re.I)
+    texto = texto.strip()
     if len(texto) <= max_chars:
         return texto
     corte = texto[: max_chars + 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
@@ -238,7 +245,13 @@ def _content_relevance(title: str, summary: str, url: str = "") -> float:
         r"lote da malha|cartao de credito ou debito|"
         r"viagens de ferias|vale mais a pena.*(viagem|ferias)|"
         r"dicas (de|para) (viagem|ferias|economizar)|"
-        r"como (declarar|consultar).*imposto de renda",
+        r"como (declarar|consultar).*imposto de renda|"
+        # Finança pessoal/serviço (29/12: "13º salário: veja como
+        # dividir..." e "Perdão de dívidas do MEI... quem tem
+        # direito" na lista macro, categorizados como fiscal).
+        r"13.? salario.*(dividir|como|veja|o que fazer)|"
+        r"perdao de dividas.*mei|quem tem direito|"
+        r"como (dividir|usar|investir|gastar) (o|seu|a) ",
         texto_titulo,
     ) and not re.search(
         r"selic|copom|ipca|inflacao|focus|fiscal(?:is)?\b|arcabouco|"
@@ -441,16 +454,23 @@ def _tema_repetido(titulo: str) -> str:
     # InfoMoney, IBGE x2, CNN e Poder360 = 5 dos 12 itens): o fato
     # entra uma vez. Chave = indicador + número do título; ângulo
     # com outro número ("alimentos sobem 1,34% no IPCA-15") fica.
-    numero = re.search(r"(\d+,\d+)\s*%", texto)
+    # Número sem decimal também é release (29/12: "Desemprego cai
+    # para 5%" Agência Brasil e "Desocupação cai para 5,0%" IBGE
+    # entraram os dois — o regex exigia vírgula e os nomes do
+    # indicador divergiam). Chave canônica: indicador + valor.
+    numero = re.search(r"(\d+(?:,\d+)?)\s*%", texto)
     if numero:
-        # "Prévia da inflação foi de 0,67%" (IBGE) é o mesmo release
-        # do "IPCA-15 sobe 0,67%" (complementar), sem citar a sigla.
+        valor = f"{float(numero.group(1).replace(',', '.')):.2f}"
         if "ipca-15" in texto or "previa da inflacao" in texto:
-            return f"release_ipca-15_{numero.group(1)}"
-        for indicador in ("ipca", "pib", "desemprego",
-                          "desocupacao", "pnad"):
+            return f"release_ipca-15_{valor}"
+        if "igp-m" in texto or "igp-di" in texto:
+            return f"release_igp_{valor}"
+        if any(t in texto for t in ("desemprego", "desocupacao",
+                                    "pnad")):
+            return f"release_desemprego_{valor}"
+        for indicador in ("ipca", "pib"):
             if indicador in texto:
-                return f"release_{indicador}_{numero.group(1)}"
+                return f"release_{indicador}_{valor}"
     return ""
 
 
