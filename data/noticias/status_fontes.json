@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T14:57:30-03:00",
+  "generated_at": "2026-12-29T15:57:37-03:00",
   "status": "parcial",
   "agencia_brasil_itens_rodada": 23,
   "falhas_fontes": [
@@ -17,30 +17,35 @@
       "fonte": "Banco Mundial",
       "url": "https://www.worldbank.org/en/news/all?format=rss",
       "erro": "feed respondeu sem itens"
+    },
+    {
+      "fonte": "Banco do Japão",
+      "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "erro": "feed respondeu sem itens"
     }
   ],
   "focus_status": "ok",
   "focus_error": null,
   "failures": [],
-  "items": 500,
-  "items_last_7_days": 415,
+  "items": 466,
+  "items_last_7_days": 341,
   "active_sources": 15,
   "source_counts": {
-    "CNN Brasil": 188,
-    "InfoMoney": 75,
-    "Poder360": 63,
-    "Agência Brasil": 55,
-    "Banco do Japão": 28,
-    "Banco da Inglaterra": 16,
+    "CNN Brasil": 157,
+    "InfoMoney": 56,
+    "Poder360": 55,
+    "Agência Brasil": 44,
+    "Banco da Inglaterra": 35,
+    "Federal Reserve": 21,
+    "EIA (energia EUA)": 17,
+    "Banco Central do Brasil": 17,
+    "Banco Central Europeu": 14,
     "NeoFeed": 11,
-    "IBGE": 11,
-    "EIA (energia EUA)": 11,
-    "Banco Central Europeu": 9,
+    "IBGE": 10,
+    "Banco do Canadá": 10,
     "Brazil Journal": 8,
-    "Banco do Canadá": 8,
-    "Federal Reserve": 7,
-    "Banco Central do Brasil": 5,
-    "BIS": 5
+    "BIS": 7,
+    "Banco do Japão": 4
   },
   "cost": "zero"
 }
