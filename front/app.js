@@ -1751,10 +1751,10 @@ function selosNoticia(n, d) {
     if (tem("corte de gastos","contencao de gastos","congelamento de gastos") &&
         tem("anuncia","anunciado","aprovado","aprova","decide","decidiu"))
       selo("pré","favorece","Fato: contenção de gasto decidida alivia a trajetória da dívida; prêmio do prazo longo tende a cair e o pré travado valoriza.");
-    if (tem("inadimplencia") && tem("sobe","subiu","em alta","aumenta","aumentou"))
-      selo("bolsa","pressiona","Fato: inadimplência subindo aumenta a perda de quem emprestou; ação de banco e de varejo sofre.");
-    else if (tem("inadimplencia") && tem("cai","caiu","em queda","recua","recuou"))
-      selo("bolsa","favorece","Fato: inadimplência caindo reduz a perda de quem emprestou; ação de banco e de varejo ganha.");
+    if (tem("inadimplencia","endividamento") && tem("sobe","subiu","em alta","aumenta","aumentou"))
+      selo("bolsa","pressiona","Fato: endividamento/inadimplência subindo aumenta a perda de quem emprestou; ação de banco e de varejo sofre.");
+    else if (tem("inadimplencia","endividamento") && tem("cai","caiu","em queda","recua","recuou"))
+      selo("bolsa","favorece","Fato: endividamento/inadimplência caindo reduz a perda de quem emprestou; ação de banco e de varejo ganha.");
     if (tem("concessoes de credito","credito concedido") &&
         tem("sobem","sobe","subiu","em alta","cresce"))
       selo("bolsa","favorece","Fato: crédito sendo concedido sustenta consumo e receita de banco; quem está em ações ganha.");
@@ -1764,6 +1764,29 @@ function selosNoticia(n, d) {
   if (tem("igp-m","igp-di","igp-10") && !tem("deve","pode","espera","projecao","projeta")) {
     selos.push({classe: "pré", estado: "projecao", direcao: null, espera: null,
       porque: "Fato: IGP-M é o índice da FGV do atacado e dos aluguéis, não o IPCA da meta — mexe em reajuste indexado e é sinal de atacado pro Banco Central, sem decidir a Selic sozinho. Por isso ▲▼ sem lado."});
+    return selos.slice(0, 3);
+  }
+  /* Desemprego divulgado (29/12: 5,0% sem selo): emprego forte
+     sustenta renda/lucro (bolsa ▲) e segura o corte (pré ▼). */
+  if (tem("desemprego","desocupacao") && !tem("deve","pode","espera","projecao","projeta")) {
+    if (tem("cai","caiu","recua","recuou","menor taxa","menor da serie","minima")) {
+      selo("bolsa","favorece","Fato: desemprego caindo sustenta renda e consumo; receita de varejo e banco ganha.");
+      selo("pré","pressiona","Fato: emprego forte pressiona preço de serviços e segura o corte da Selic; a curva tende a abrir e quem tem pré longo perde na marcação.");
+      return selos.slice(0, 3);
+    }
+    if (tem("sobe","subiu","avanca","avancou","maior taxa")) {
+      selo("bolsa","pressiona","Fato: desemprego subindo corta renda e consumo; receita de varejo e banco sofre.");
+      selo("pré","favorece","Fato: emprego fraco alivia a inflação de serviços e abre espaço pra Selic cair; o pré travado valoriza na marcação.");
+      return selos.slice(0, 3);
+    }
+  }
+  if (tem("bolsas","bolsa") && tem("mistas","mista","misto","mistos")) {
+    selos.push({classe: "bolsa", estado: "projecao", direcao: null, espera: null,
+      porque: "Fato: fechamento misto — parte das bolsas subiu, parte caiu; sem um lado dominante, fica ▲▼ sem lado."});
+    return selos.slice(0, 3);
+  }
+  if (tem("varejo") && tem("risco","alertam","alerta","apertam caixa","recuperacoes")) {
+    proj("bolsa", null, "Projeção: juro alto apertando o caixa do varejo pressionaria lucro e crédito do setor (▼ na bolsa); é alerta de analistas, sem número com base comparável — por isso sem azul.");
     return selos.slice(0, 3);
   }
   if (tem("salario minimo") && tem("decreto","confirma","reajuste","alta de","sobe","subiu","aumento")
@@ -1960,7 +1983,7 @@ function selosNoticia(n, d) {
     proj("bolsa","favorece",comBase("Projeção: bolsa maior beneficiaria quem está em ações; azul é o lado projetado.", baseIbov));
   if (tem("bolsa deve cair","ibovespa deve cair","bolsa pode cair","ibovespa pode cair"))
     proj("bolsa","pressiona",comBase("Projeção: bolsa menor prejudicaria quem está em ações; azul é o lado projetado.", baseIbov));
-  if (tem("ormuz","petroleo") && tem("ameaca","restringir","risco"))
+  if (tem("ormuz","petroleo") && tem("ameaca","restringir","risco","pode afetar","pode beneficiar","ataque"))
     proj("pré",null,"Projeção: choque de petróleo encareceria combustível e inflação e abriria a curva, com perda na marcação do pré longo; sem choque, o contrário. É risco publicado, não expectativa de mercado — por isso sem azul. Sem cenário base de preço do petróleo coletado para comparar.");
   return selos.slice(0, 3).map((x) =>
     ({...x, porque: suavizarTaxaAlta(x.porque, selicDe(d))}));
