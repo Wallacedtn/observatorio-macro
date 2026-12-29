@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "status": "ok",
-  "gerado_em": "2026-12-28T21:14:50-03:00",
+  "status": "atencao",
+  "gerado_em": "2026-12-29T01:17:46-03:00",
   "resumo": {
-    "ok": 29,
-    "atencao": 0,
+    "ok": 27,
+    "atencao": 2,
     "erro": 0
   },
   "fontes": [
@@ -14,17 +14,17 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-29",
-      "idade_dias": -1,
+      "idade_dias": 0,
       "linhas": 1462,
       "mercado": null
     },
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "ok",
-      "mensagem": "dentro da janela esperada",
+      "estado": "atencao",
+      "mensagem": "verificar defasagem: 2 dias",
       "referencia": "2026-12-24",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 499,
       "mercado": "BR_B3"
     },
@@ -34,7 +34,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 500,
       "mercado": "BR_B3"
     },
@@ -44,7 +44,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 8369,
       "mercado": "BR_B3"
     },
@@ -54,7 +54,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 3248,
       "mercado": "BR_ANBIMA"
     },
@@ -64,17 +64,17 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 127,
       "mercado": "US_NYSE"
     },
     {
       "nome": "Tesouro Direto",
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
-      "estado": "ok",
-      "mensagem": "dentro da janela esperada",
+      "estado": "atencao",
+      "mensagem": "verificar defasagem: 2 dias",
       "referencia": "2026-12-23",
-      "idade_dias": 1,
+      "idade_dias": 2,
       "linhas": 180160,
       "mercado": "BR_B3"
     },
@@ -84,7 +84,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 594,
       "mercado": "US_NYSE"
     },
@@ -94,7 +94,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
-      "idade_dias": 4,
+      "idade_dias": 5,
       "linhas": 50000,
       "mercado": null
     },
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 57,
+      "idade_dias": 58,
       "linhas": 60,
       "mercado": null
     },
@@ -114,7 +114,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 57,
+      "idade_dias": 58,
       "linhas": 130,
       "mercado": null
     },
@@ -124,7 +124,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 286,
       "mercado": null
     },
@@ -134,7 +134,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 89,
+      "idade_dias": 90,
       "linhas": 24,
       "mercado": null
     },
@@ -144,7 +144,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 60,
       "mercado": null
     },
@@ -154,7 +154,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 60,
       "mercado": null
     },
@@ -164,7 +164,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 60,
       "mercado": null
     },
@@ -174,7 +174,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 57,
+      "idade_dias": 58,
       "linhas": 96,
       "mercado": null
     },
@@ -184,7 +184,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 82,
       "mercado": null
     },
@@ -194,7 +194,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 176,
       "mercado": null
     },
@@ -204,7 +204,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
-      "idade_dias": 27,
+      "idade_dias": 28,
       "linhas": 1498,
       "mercado": null
     },
@@ -214,7 +214,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 320,
       "mercado": null
     },
@@ -224,7 +224,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 57,
+      "idade_dias": 58,
       "linhas": 120,
       "mercado": null
     },
@@ -234,7 +234,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 88,
+      "idade_dias": 89,
       "linhas": 110,
       "mercado": null
     },
@@ -244,7 +244,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 57,
+      "idade_dias": 58,
       "linhas": 120,
       "mercado": null
     },
@@ -253,9 +253,9 @@
       "arquivo": "data/mundo/minerio_ferro_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-24",
+      "referencia": "2026-12-28",
       "idade_dias": 1,
-      "linhas": 504,
+      "linhas": 505,
       "mercado": "US_NYSE"
     },
     {
@@ -264,7 +264,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 506,
       "mercado": "US_NYSE"
     },
@@ -273,9 +273,9 @@
       "arquivo": "data/curto_prazo/di_futuro_janeiro.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
+      "referencia": "2026-12-29",
       "idade_dias": 0,
-      "linhas": 4093,
+      "linhas": 4108,
       "mercado": "BR_B3"
     },
     {
@@ -284,7 +284,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-28",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 2,
       "mercado": "BR_B3"
     },
