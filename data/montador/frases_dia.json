@@ -4,13 +4,13 @@
     "captacao": {
       "direto": [
         "Posso te mostrar uma operação ainda hoje, no penúltimo pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta, de 4,50%.",
-        "Tenho {produto} para te mostrar nessa condição. Hoje saem IGP-M, desemprego e resultado primário, mas nenhum deles, sozinho, tira o juro desse nível: esperar janeiro é esperar sem ganhar nada com a espera.",
+        "Tenho {produto} para te mostrar nessa condição. Os dados de hoje já saíram: IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série. Nenhum dos dois tira o juro desse nível — emprego forte e atacado acima do esperado reforçam a cautela do Banco Central. Esperar janeiro é esperar sem ganhar nada com a espera.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."
       ],
       "consultivo": [
         "Podemos olhar uma operação neste penúltimo pregão do ano? O cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50% — juro alto que não depende do dado de hoje para continuar existindo.",
-        "A agenda de hoje tem IGP-M, desemprego e resultado primário, e amanhã é o último pregão do ano. Esperar janeiro para decidir não muda o essencial: a condição de {produto} existe porque o juro segue alto, e ela se aproveita enquanto está na mesa, não depois que o ciclo virar.",
+        "Os dados de hoje já estão na mesa: IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série; amanhã é o último pregão do ano. Esperar janeiro para decidir não muda o essencial: a condição de {produto} existe porque o juro segue alto, e ela se aproveita enquanto está na mesa, não depois que o ciclo virar.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos taxa, prazo e risco com os números na mesa."
       ]
@@ -24,7 +24,7 @@
       ],
       "consultivo": [
         "Podemos dar um destino melhor para o seu saldo em conta neste penúltimo pregão do ano? Com a Selic em 13,75% e a inflação de 12 meses em 4,82%, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
-        "Hoje saem IGP-M, desemprego e resultado primário — nenhum dado da agenda muda o fato de que o saldo parado não rende. Aplicando em {produto}, o saldo passa a render nesse juro em vez de ficar exposto só à inflação.",
+        "Os dados de hoje já saíram — IGP-M de 0,43% em dezembro e desemprego em 5,0%, a menor taxa da série — e nenhum deles muda o fato de que o saldo parado não rende. Aplicando em {produto}, o saldo passa a render nesse juro em vez de ficar exposto só à inflação.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós definirmos quanto aplicar e em qual prazo."
       ]
@@ -32,7 +32,7 @@
     "realocacao": {
       "direto": [
         "Podemos revisar uma parte da sua alocação hoje, no penúltimo pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta.",
-        "Minha proposta é mover uma parte para {produto} aproveitando essa condição. Hoje saem IGP-M, desemprego e resultado primário, mas esperar esses dados para decidir não muda o quadro: inflação acima do teto não abre espaço para o juro cair logo, e é esse juro que sustenta a taxa de agora.",
+        "Minha proposta é mover uma parte para {produto} aproveitando essa condição. Os dados de hoje já saíram, com IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série: inflação acima do teto e emprego forte não abrem espaço para o juro cair logo, e é esse juro que sustenta a taxa de agora.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós olharmos os números juntos."
       ],
