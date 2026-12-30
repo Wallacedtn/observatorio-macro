@@ -1,43 +1,43 @@
 {
-  "data": "2026-12-29",
+  "data": "2026-12-30",
   "frases": {
     "captacao": {
       "direto": [
-        "Posso te mostrar uma operação ainda hoje, no penúltimo pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta, de 4,50%.",
-        "Tenho {produto} para te mostrar nessa condição. Os dados de hoje já saíram: IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série. Nenhum dos dois tira o juro desse nível — emprego forte e atacado acima do esperado reforçam a cautela do Banco Central. Esperar janeiro é esperar sem ganhar nada com a espera.",
+        "Posso te mostrar uma operação ainda hoje, no último pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta, de 4,50%.",
+        "Tenho {produto} para te mostrar nessa condição. Hoje saem as estatísticas fiscais do Banco Central, sem consenso público ainda, e a dívida subiu 5,4 pontos percentuais em 12 meses: é esse quadro que mantém o prêmio do prazo longo alto. Esperar o próximo pregão, em 4 de janeiro, é esperar sem ganhar nada com a espera.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te passo taxa, prazo e risco."
       ],
       "consultivo": [
-        "Podemos olhar uma operação neste penúltimo pregão do ano? O cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50% — juro alto que não depende do dado de hoje para continuar existindo.",
-        "Os dados de hoje já estão na mesa: IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série; amanhã é o último pregão do ano. Esperar janeiro para decidir não muda o essencial: a condição de {produto} existe porque o juro segue alto, e ela se aproveita enquanto está na mesa, não depois que o ciclo virar.",
+        "Podemos olhar uma operação neste último pregão do ano? O cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50% — juro alto que não depende do dado de hoje para continuar existindo.",
+        "Hoje saem as estatísticas fiscais e, mais tarde, a ata do Fed; nenhum dos dois muda o essencial: a condição de {produto} existe porque o juro segue alto, com o dólar PTAX em R$ 5,6791 no fechamento de ontem. Ela se aproveita enquanto está na mesa, não depois que o ciclo virar.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos taxa, prazo e risco com os números na mesa."
       ]
     },
     "saldo_parado": {
       "direto": [
-        "Aplicamos parte ou a totalidade do seu saldo em conta ainda hoje? É o penúltimo pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta — saldo parado perde para essa inflação todos os dias.",
-        "Com a inflação nesse nível, o juro alto deve ficar onde está por mais tempo. É o rendimento que {produto} captura e que o saldo em conta não captura: esperar janeiro para aplicar é deixar os últimos pregões do ano passarem sem render.",
+        "Aplicamos parte ou a totalidade do seu saldo em conta ainda hoje? É o último pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta — saldo parado perde para essa inflação todos os dias.",
+        "Com a inflação nesse nível, o juro alto deve ficar onde está por mais tempo. É o rendimento que {produto} captura e que o saldo em conta não captura: deixar para o próximo pregão, em 4 de janeiro, é atravessar a virada do ano sem render.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mostro as opções."
       ],
       "consultivo": [
-        "Podemos dar um destino melhor para o seu saldo em conta neste penúltimo pregão do ano? Com a Selic em 13,75% e a inflação de 12 meses em 4,82%, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
-        "Os dados de hoje já saíram — IGP-M de 0,43% em dezembro e desemprego em 5,0%, a menor taxa da série — e nenhum deles muda o fato de que o saldo parado não rende. Aplicando em {produto}, o saldo passa a render nesse juro em vez de ficar exposto só à inflação.",
+        "Podemos dar um destino melhor para o seu saldo em conta neste último pregão do ano? Com a Selic em 13,75% e a inflação de 12 meses em 4,82%, dinheiro parado perde justamente o rendimento que esse juro alto oferece.",
+        "Hoje saem as estatísticas fiscais, sem consenso público ainda, e a dívida subiu 5,4 pontos percentuais em 12 meses — nada disso faz o saldo parado render. Aplicando em {produto}, o saldo passa a render nesse juro em vez de ficar exposto só à inflação.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós definirmos quanto aplicar e em qual prazo."
       ]
     },
     "realocacao": {
       "direto": [
-        "Podemos revisar uma parte da sua alocação hoje, no penúltimo pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta.",
-        "Minha proposta é mover uma parte para {produto} aproveitando essa condição. Os dados de hoje já saíram, com IGP-M de 0,43% em dezembro, acima da projeção de 0,29%, e desemprego em 5,0%, a menor taxa da série: inflação acima do teto e emprego forte não abrem espaço para o juro cair logo, e é esse juro que sustenta a taxa de agora.",
+        "Podemos revisar uma parte da sua alocação hoje, no último pregão do ano? A Selic está em 13,75% e a inflação de 12 meses, em 4,82%, acima do teto da meta.",
+        "Minha proposta é mover uma parte para {produto} aproveitando essa condição. A bolsa subiu 1,37% na semana, mas o juro segue alto e é ele que sustenta a taxa de agora; esperar janeiro é torcer para a condição continuar igual depois da virada.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós olharmos os números juntos."
       ],
       "consultivo": [
-        "Podemos revisitar sua alocação neste penúltimo pregão do ano? A Selic está em 13,75%, a inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50%, e o Focus, no boletim de 24/12, trazia IPCA de 2027 em 5,38% e Selic de fim de 2027 em 12,75%.",
+        "Podemos revisitar sua alocação neste último pregão do ano? A Selic está em 13,75%, a inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50%, e o Focus, no boletim de 24/12, trazia IPCA de 2026 em 5,21% e Selic de fim de 2026 em 13,75%.",
         "O juro alto deve durar, mas o mercado se antecipa: quando a inflação começar a ceder de forma consistente, as taxas se mexem antes de qualquer decisão do Banco Central. Mover uma parte para {produto} agora é usar a condição que esse juro ainda oferece, em vez de esperar um alívio que os números de hoje não mostram.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós compararmos com o que você tem hoje, posição a posição."
@@ -45,14 +45,14 @@
     },
     "dinheiro_novo": {
       "direto": [
-        "Quando esse recurso novo entrar, já deixamos o destino definido? É o penúltimo pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50%.",
-        "Minha sugestão é {produto}, para ele já começar rendendo na chegada. Esperar janeiro para escolher é deixar o recurso parado justamente nos dias em que o juro alto está pagando.",
+        "Quando esse recurso novo entrar, já deixamos o destino definido? É o último pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50%.",
+        "Minha sugestão é {produto}, para ele já começar rendendo na chegada. Esperar o próximo pregão, em 4 de janeiro, para escolher é deixar o recurso parado justamente nos dias em que o juro alto está pagando.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor e data."
       ],
       "consultivo": [
-        "Podemos definir o destino desse recurso novo antes de ele entrar? Neste penúltimo pregão do ano, o cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta.",
-        "O Focus, no boletim de 24/12, trazia IPCA de 2027 em 5,38% e Selic de fim de 2027 em 12,75%: o mercado não precifica alívio rápido do juro. Deixando {produto} escolhido agora, o recurso entra direto rendendo, sem dia parado na conta entre a chegada e a aplicação.",
+        "Podemos definir o destino desse recurso novo antes de ele entrar? Neste último pregão do ano, o cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta.",
+        "O Focus, no boletim de 24/12, trazia câmbio de fim de 2026 em R$ 5,67 e Selic em 13,75%: o mercado não precifica alívio rápido do juro. Deixando {produto} escolhido agora, o recurso entra direto rendendo, sem dia parado na conta entre a chegada e a aplicação.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós alinharmos valor, data e prazo."
       ]
@@ -60,12 +60,12 @@
     "liquidez_vencendo": {
       "direto": [
         "Com esse vencimento chegando fora, podemos trazer o recurso para cá ainda hoje? Tenho {produto} para reaplicar o valor na sequência, sem intervalo parado entre um vencimento e outro.",
-        "O cenário ajuda quem reaplica agora: Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, mantêm o juro alto. Esperar janeiro para resolver o destino é perder rendimento nos últimos pregões do ano.",
+        "O cenário ajuda quem reaplica agora: Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, mantêm o juro alto. Esperar o próximo pregão, em 4 de janeiro, para resolver o destino é perder rendimento na virada do ano.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos a transferência."
       ],
       "consultivo": [
-        "Posso te propor o destino desse vencimento antes de ele cair na conta? Estamos no penúltimo pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta.",
+        "Posso te propor o destino desse vencimento antes de ele cair na conta? Estamos no último pregão do ano, com a Selic em 13,75% e a inflação de 12 meses em 4,82%, acima do teto da meta.",
         "Com o juro nesse nível, a condição de {produto} que consigo agora é a que esse cenário sustenta. Trazendo o recurso para cá com a reaplicação já combinada, você não perde um dia de rendimento entre o vencimento e a nova aplicação — e não fica refém do calendário apertado da virada do ano.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós combinarmos valor e data da transferência."
@@ -74,26 +74,26 @@
     "retencao": {
       "direto": [
         "Antes de você fechar qualquer movimentação, posso te mostrar uma alternativa aqui? Tenho {produto} e te passo taxa, prazo, risco e rendimento líquido para comparar item a item.",
-        "O momento reforça a comparação: penúltimo pregão do ano, Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta. Vale comparar com a condição que esse juro sustenta agora, e não com a promessa de uma condição em janeiro.",
+        "O momento reforça a comparação: último pregão do ano, Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta. Vale comparar com a condição que esse juro sustenta agora, e não com a promessa de uma condição em janeiro.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário que eu te mando os números."
       ],
       "consultivo": [
         "Posso te mostrar a conta completa antes de você movimentar? Se a decisão for pelos números, é essa conta que vale. O cenário é Selic em 13,75% e inflação de 12 meses em 4,82%, acima do teto da meta, de 4,50%.",
-        "No penúltimo pregão do ano, comparar com calma importa ainda mais: a condição de {produto} que tenho agora existe porque esse juro segue alto. Esperar janeiro para comparar é comparar depois, com outra condição na mesa — a de hoje é a que eu consigo te passar item a item.",
+        "Neste último pregão do ano, comparar com calma importa ainda mais: a condição de {produto} que tenho agora existe porque esse juro segue alto. Esperar janeiro para comparar é comparar depois, com outra condição na mesa — a de hoje é a que eu consigo te passar item a item.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós passarmos item a item."
       ]
     },
     "previdencia": {
       "direto": [
-        "Podemos falar do seu aporte em previdência ainda hoje, no penúltimo pregão do ano? Quero te mostrar {produto} e como ele se combina com o seu imposto e a sucessão.",
+        "Podemos falar do seu aporte em previdência ainda hoje, no último pregão do ano? Quero te mostrar {produto} e como ele se combina com o seu imposto e a sucessão.",
         "Aqui o prazo é concreto: se o seu caso for PGBL e você declarar no modelo completo, é o aporte feito neste ano que deduz no Imposto de Renda, até 12% da renda tributável. Deixar para janeiro é abrir mão desse benefício. E o aporte entra com a Selic em 13,75%, juro alto que a inflação de 4,82% em 12 meses não deixa cair tão cedo.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós desenharmos isso."
       ],
       "consultivo": [
-        "Podemos revisitar sua previdência neste penúltimo pregão do ano? Se for PGBL e você declarar no modelo completo, o aporte feito ainda neste ano deduz até 12% da renda tributável, e a previdência ainda organiza a sucessão fora do inventário.",
+        "Podemos revisitar sua previdência neste último pregão do ano? Se for PGBL e você declarar no modelo completo, o aporte feito ainda neste ano deduz até 12% da renda tributável, e a previdência ainda organiza a sucessão fora do inventário.",
         "Esse é um prazo de calendário, não de mercado: virado o ano, o benefício fiscal deste ano não volta. E o aporte entra num juro alto, com a Selic em 13,75% e a inflação de 12 meses em 4,82%: nós escolhemos {produto} agora e o recurso já entra rendendo.",
         "{argumento_tipo}",
         "Me sinaliza o melhor horário para nós montarmos os dois cenários com os seus números."
