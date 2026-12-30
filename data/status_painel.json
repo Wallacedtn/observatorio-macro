@@ -1,10 +1,10 @@
 {
   "ok": true,
-  "status": "atencao",
-  "gerado_em": "2026-12-29T16:03:51-03:00",
+  "status": "ok",
+  "gerado_em": "2026-12-29T23:47:58-03:00",
   "resumo": {
-    "ok": 28,
-    "atencao": 1,
+    "ok": 29,
+    "atencao": 0,
     "erro": 0
   },
   "fontes": [
@@ -13,19 +13,19 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-29",
-      "idade_dias": 0,
+      "referencia": "2026-12-30",
+      "idade_dias": -1,
       "linhas": 1462,
       "mercado": null
     },
     {
       "nome": "CDI",
       "arquivo": "data/curto_prazo/cdi_diario.csv",
-      "estado": "atencao",
-      "mensagem": "verificar defasagem: 2 dias",
-      "referencia": "2026-12-24",
-      "idade_dias": 2,
-      "linhas": 499,
+      "estado": "ok",
+      "mensagem": "dentro da janela esperada",
+      "referencia": "2026-12-28",
+      "idade_dias": 1,
+      "linhas": 500,
       "mercado": "BR_B3"
     },
     {
@@ -43,9 +43,9 @@
       "arquivo": "data/curto_prazo/ibovespa_ipea.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 8369,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 8370,
       "mercado": "BR_B3"
     },
     {
@@ -53,9 +53,9 @@
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 3248,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 3267,
       "mercado": "BR_ANBIMA"
     },
     {
@@ -63,9 +63,9 @@
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 127,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 128,
       "mercado": "US_NYSE"
     },
     {
@@ -85,7 +85,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-29",
       "idade_dias": 0,
-      "linhas": 594,
+      "linhas": 595,
       "mercado": "US_NYSE"
     },
     {
@@ -253,9 +253,9 @@
       "arquivo": "data/mundo/minerio_ferro_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-28",
-      "idade_dias": 1,
-      "linhas": 505,
+      "referencia": "2026-12-29",
+      "idade_dias": 0,
+      "linhas": 506,
       "mercado": "US_NYSE"
     },
     {
@@ -300,7 +300,7 @@
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-29"
+      "auditada_em": "2026-12-30"
     }
   ]
 }
