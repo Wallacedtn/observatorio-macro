@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "gerado_em": "2026-12-30T03:35:51",
-  "eventos_total": 1153,
-  "eventos_proximos_60d": 53,
+  "gerado_em": "2026-12-30T18:10:41",
+  "eventos_total": 1284,
+  "eventos_proximos_60d": 71,
   "fontes": {
     "BLS_ics": 0,
     "BEA_ics": 106,
@@ -11,9 +11,9 @@
     "BCB_ics": 787,
     "ECB_html": 16,
     "Eurostat_html": 84,
-    "NBS_html": 142,
+    "NBS_html": 273,
     "GACC_html": 0,
-    "CN": 142
+    "CN": 273
   },
   "observacao": "Cobertura: BR (IBGE + BCB), EUA (BLS + BEA + Fed/FOMC), Europa (Eurostat + ECB), China (NBS + GACC)."
 }
