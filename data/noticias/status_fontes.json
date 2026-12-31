@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:17:16-03:00",
+  "generated_at": "2026-12-31T14:31:29-03:00",
   "status": "parcial",
   "agencia_brasil_itens_rodada": 21,
   "falhas_fontes": [
@@ -23,24 +23,24 @@
   "focus_error": null,
   "failures": [],
   "items": 500,
-  "items_last_7_days": 441,
+  "items_last_7_days": 379,
   "active_sources": 15,
   "source_counts": {
-    "CNN Brasil": 187,
-    "InfoMoney": 87,
-    "Poder360": 64,
-    "Agência Brasil": 61,
-    "Banco do Japão": 30,
-    "NeoFeed": 16,
-    "IBGE": 10,
-    "Banco da Inglaterra": 10,
+    "CNN Brasil": 169,
+    "InfoMoney": 71,
+    "Poder360": 57,
+    "Agência Brasil": 56,
+    "Banco do Japão": 27,
+    "Banco da Inglaterra": 20,
+    "Federal Reserve": 18,
+    "EIA (energia EUA)": 16,
+    "NeoFeed": 13,
+    "Banco Central Europeu": 11,
+    "Banco do Canadá": 10,
+    "Banco Central do Brasil": 9,
     "Brazil Journal": 8,
-    "Banco Central Europeu": 7,
-    "Federal Reserve": 6,
-    "EIA (energia EUA)": 4,
-    "Banco Central do Brasil": 4,
-    "Banco do Canadá": 4,
-    "BIS": 2
+    "IBGE": 8,
+    "BIS": 7
   },
   "cost": "zero"
 }
