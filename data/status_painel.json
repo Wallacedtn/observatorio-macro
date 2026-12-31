@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-30T23:51:34-03:00",
+  "gerado_em": "2026-12-31T00:46:02-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -14,7 +14,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-31",
-      "idade_dias": -1,
+      "idade_dias": 0,
       "linhas": 1462,
       "mercado": null
     },
@@ -54,7 +54,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 3286,
       "mercado": "BR_ANBIMA"
     },
@@ -64,7 +64,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 129,
       "mercado": "US_NYSE"
     },
@@ -84,7 +84,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 596,
       "mercado": "US_NYSE"
     },
@@ -94,7 +94,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
-      "idade_dias": 6,
+      "idade_dias": 7,
       "linhas": 50000,
       "mercado": null
     },
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 60,
       "mercado": null
     },
@@ -114,7 +114,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 130,
       "mercado": null
     },
@@ -124,7 +124,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 286,
       "mercado": null
     },
@@ -134,7 +134,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 91,
+      "idade_dias": 92,
       "linhas": 24,
       "mercado": null
     },
@@ -144,7 +144,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 60,
       "mercado": null
     },
@@ -154,7 +154,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 60,
       "mercado": null
     },
@@ -164,7 +164,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 60,
       "mercado": null
     },
@@ -174,7 +174,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 96,
       "mercado": null
     },
@@ -184,7 +184,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 82,
       "mercado": null
     },
@@ -194,7 +194,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 177,
       "mercado": null
     },
@@ -204,7 +204,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
-      "idade_dias": 29,
+      "idade_dias": 30,
       "linhas": 1498,
       "mercado": null
     },
@@ -213,7 +213,7 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
+      "referencia": "2026-12-31",
       "idade_dias": 0,
       "linhas": 320,
       "mercado": null
@@ -224,7 +224,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 120,
       "mercado": null
     },
@@ -234,7 +234,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 90,
+      "idade_dias": 91,
       "linhas": 110,
       "mercado": null
     },
@@ -244,7 +244,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 59,
+      "idade_dias": 60,
       "linhas": 120,
       "mercado": null
     },
@@ -254,7 +254,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 507,
       "mercado": "US_NYSE"
     },
@@ -264,7 +264,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
-      "idade_dias": 0,
+      "idade_dias": 1,
       "linhas": 508,
       "mercado": "US_NYSE"
     },
