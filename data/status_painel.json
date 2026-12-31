@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-31T00:46:02-03:00",
+  "gerado_em": "2026-12-31T15:19:37-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -23,9 +23,9 @@
       "arquivo": "data/curto_prazo/cdi_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-29",
-      "idade_dias": 1,
-      "linhas": 500,
+      "referencia": "2026-12-30",
+      "idade_dias": 0,
+      "linhas": 501,
       "mercado": "BR_B3"
     },
     {
@@ -33,9 +33,9 @@
       "arquivo": "data/curto_prazo/ptax_venda.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
+      "referencia": "2026-12-31",
       "idade_dias": 0,
-      "linhas": 501,
+      "linhas": 502,
       "mercado": "BR_B3"
     },
     {
@@ -53,9 +53,9 @@
       "arquivo": "data/curvas_tesouro/curvas_anbima/curvas_anbima_full.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
-      "idade_dias": 1,
-      "linhas": 3286,
+      "referencia": "2026-12-31",
+      "idade_dias": 0,
+      "linhas": 3305,
       "mercado": "BR_ANBIMA"
     },
     {
@@ -63,9 +63,9 @@
       "arquivo": "data/curto_prazo/risco_brasil_spread_10y.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
-      "idade_dias": 1,
-      "linhas": 129,
+      "referencia": "2026-12-31",
+      "idade_dias": 0,
+      "linhas": 130,
       "mercado": "US_NYSE"
     },
     {
@@ -73,9 +73,9 @@
       "arquivo": "data/curvas_tesouro/tesouro_direto/tesouro_direto_bruto.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-29",
-      "idade_dias": 1,
-      "linhas": 180276,
+      "referencia": "2026-12-30",
+      "idade_dias": 0,
+      "linhas": 180334,
       "mercado": "BR_B3"
     },
     {
@@ -83,8 +83,8 @@
       "arquivo": "data/mundo/mercados_globais.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
-      "idade_dias": 1,
+      "referencia": "2026-12-31",
+      "idade_dias": 0,
       "linhas": 596,
       "mercado": "US_NYSE"
     },
@@ -263,9 +263,9 @@
       "arquivo": "data/mundo/dxy_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
-      "idade_dias": 1,
-      "linhas": 508,
+      "referencia": "2026-12-31",
+      "idade_dias": 0,
+      "linhas": 509,
       "mercado": "US_NYSE"
     },
     {
