@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2027-01-01T00:52:40-03:00",
+  "gerado_em": "2027-01-01T15:38:07-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -213,8 +213,8 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-31",
-      "idade_dias": 1,
+      "referencia": "2027-01-01",
+      "idade_dias": 0,
       "linhas": 320,
       "mercado": null
     },
@@ -233,9 +233,9 @@
       "arquivo": "data/fiscal/divida_publica_federal_tri.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-10-01",
-      "idade_dias": 92,
-      "linhas": 110,
+      "referencia": "2026-11-01",
+      "idade_dias": 61,
+      "linhas": 111,
       "mercado": null
     },
     {
