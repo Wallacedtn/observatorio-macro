@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T18:48:27-03:00",
+  "generated_at": "2027-01-01T19:52:56-03:00",
   "status": "parcial",
   "agencia_brasil_itens_rodada": 17,
   "falhas_fontes": [
@@ -22,12 +22,12 @@
   "focus_status": "ok",
   "focus_error": null,
   "failures": [],
-  "items": 495,
-  "items_last_7_days": 344,
+  "items": 498,
+  "items_last_7_days": 347,
   "active_sources": 15,
   "source_counts": {
     "CNN Brasil": 156,
-    "Poder360": 58,
+    "Poder360": 61,
     "InfoMoney": 57,
     "Agência Brasil": 51,
     "Banco da Inglaterra": 35,
