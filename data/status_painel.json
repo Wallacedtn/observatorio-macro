@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2026-12-31T15:19:37-03:00",
+  "gerado_em": "2026-12-31T23:51:38-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -13,8 +13,8 @@
       "arquivo": "data/curto_prazo/selic_meta_aa.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-31",
-      "idade_dias": 0,
+      "referencia": "2027-01-01",
+      "idade_dias": -1,
       "linhas": 1462,
       "mercado": null
     },
@@ -25,7 +25,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-30",
       "idade_dias": 0,
-      "linhas": 501,
+      "linhas": 500,
       "mercado": "BR_B3"
     },
     {
@@ -35,7 +35,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-31",
       "idade_dias": 0,
-      "linhas": 502,
+      "linhas": 501,
       "mercado": "BR_B3"
     },
     {
@@ -85,7 +85,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-31",
       "idade_dias": 0,
-      "linhas": 596,
+      "linhas": 597,
       "mercado": "US_NYSE"
     },
     {
@@ -175,7 +175,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 60,
-      "linhas": 96,
+      "linhas": 95,
       "mercado": null
     },
     {
@@ -225,7 +225,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 60,
-      "linhas": 120,
+      "linhas": 119,
       "mercado": null
     },
     {
@@ -245,7 +245,7 @@
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
       "idade_dias": 60,
-      "linhas": 120,
+      "linhas": 119,
       "mercado": null
     },
     {
@@ -253,9 +253,9 @@
       "arquivo": "data/mundo/minerio_ferro_diario.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2026-12-30",
-      "idade_dias": 1,
-      "linhas": 507,
+      "referencia": "2026-12-31",
+      "idade_dias": 0,
+      "linhas": 508,
       "mercado": "US_NYSE"
     },
     {
@@ -293,14 +293,14 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 42,
+      "eventos_30d": 41,
       "regioes": [
         "BR",
         "CN",
         "EU",
         "US"
       ],
-      "auditada_em": "2026-12-31"
+      "auditada_em": "2027-01-01"
     }
   ]
 }
