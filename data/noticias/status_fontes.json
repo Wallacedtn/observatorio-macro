@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:56:12-03:00",
+  "generated_at": "2027-01-01T22:31:15-03:00",
   "status": "parcial",
   "agencia_brasil_itens_rodada": 17,
   "falhas_fontes": [
@@ -23,11 +23,11 @@
   "focus_error": null,
   "failures": [],
   "items": 500,
-  "items_last_7_days": 355,
+  "items_last_7_days": 356,
   "active_sources": 15,
   "source_counts": {
     "CNN Brasil": 159,
-    "Poder360": 62,
+    "Poder360": 63,
     "InfoMoney": 61,
     "Agência Brasil": 51,
     "Banco da Inglaterra": 35,
@@ -35,8 +35,8 @@
     "Federal Reserve": 21,
     "EIA (energia EUA)": 18,
     "Banco Central Europeu": 14,
-    "Banco Central do Brasil": 11,
     "Banco do Canadá": 10,
+    "Banco Central do Brasil": 10,
     "NeoFeed": 9,
     "Brazil Journal": 8,
     "IBGE": 8,
