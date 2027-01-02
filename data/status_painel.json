@@ -1,7 +1,7 @@
 {
   "ok": true,
   "status": "ok",
-  "gerado_em": "2027-01-01T23:46:55-03:00",
+  "gerado_em": "2027-01-02T00:35:33-03:00",
   "resumo": {
     "ok": 29,
     "atencao": 0,
@@ -14,7 +14,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2027-01-02",
-      "idade_dias": -1,
+      "idade_dias": 0,
       "linhas": 1462,
       "mercado": null
     },
@@ -94,7 +94,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-24",
-      "idade_dias": 8,
+      "idade_dias": 9,
       "linhas": 50000,
       "mercado": null
     },
@@ -104,7 +104,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 60,
       "mercado": null
     },
@@ -114,7 +114,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 130,
       "mercado": null
     },
@@ -124,7 +124,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 92,
+      "idade_dias": 93,
       "linhas": 286,
       "mercado": null
     },
@@ -134,7 +134,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-09-30",
-      "idade_dias": 93,
+      "idade_dias": 94,
       "linhas": 24,
       "mercado": null
     },
@@ -144,7 +144,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 92,
+      "idade_dias": 93,
       "linhas": 60,
       "mercado": null
     },
@@ -154,7 +154,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 92,
+      "idade_dias": 93,
       "linhas": 60,
       "mercado": null
     },
@@ -164,7 +164,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 92,
+      "idade_dias": 93,
       "linhas": 60,
       "mercado": null
     },
@@ -174,7 +174,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 95,
       "mercado": null
     },
@@ -184,7 +184,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-10-01",
-      "idade_dias": 92,
+      "idade_dias": 93,
       "linhas": 82,
       "mercado": null
     },
@@ -194,7 +194,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 177,
       "mercado": null
     },
@@ -204,7 +204,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-12-01",
-      "idade_dias": 31,
+      "idade_dias": 32,
       "linhas": 1498,
       "mercado": null
     },
@@ -213,7 +213,7 @@
       "arquivo": "data/noticias/noticias.csv",
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
-      "referencia": "2027-01-01",
+      "referencia": "2027-01-02",
       "idade_dias": 0,
       "linhas": 320,
       "mercado": null
@@ -224,7 +224,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 119,
       "mercado": null
     },
@@ -234,7 +234,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 111,
       "mercado": null
     },
@@ -244,7 +244,7 @@
       "estado": "ok",
       "mensagem": "dentro da janela esperada",
       "referencia": "2026-11-01",
-      "idade_dias": 61,
+      "idade_dias": 62,
       "linhas": 119,
       "mercado": null
     },
@@ -293,7 +293,7 @@
       "arquivo": "data/agenda/agenda_releases.csv",
       "estado": "ok",
       "mensagem": "cobertura futura confirmada",
-      "eventos_30d": 42,
+      "eventos_30d": 44,
       "regioes": [
         "BR",
         "CN",
